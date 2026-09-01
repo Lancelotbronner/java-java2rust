@@ -8,20 +8,18 @@ public class StringExpConvTest {
 	public void canConvertStringConcatenationToRust() {
 		String java = """
 			class A {
-			    void concat(int i) {
-			        String s = "5 choose " + i + "gdgahdgs";
-			    }
+				void concat(int i) {
+					String s = "5 choose " + i + "gdgahdgs";
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn concat(&self, i: i32) {
-			        let s: String = format!("5 choose {}gdgahdgs", i);
-			    }
-			
+				fn concat(&self, i: i32) {
+					let s: String = format!("5 choose {}gdgahdgs", i);
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

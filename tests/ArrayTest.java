@@ -9,22 +9,20 @@ public class ArrayTest {
 	public void canConvertArrayAccessToRust() {
 		String java = """
 			class A {
-			    void access(int[] arr) {
-			        int x = arr[0];
-			        arr[1] = 10;
-			    }
+				void access(int[] arr) {
+					int x = arr[0];
+					arr[1] = 10;
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn access(&self, arr: &[i32]) {
-			        let x: i32 = arr[0];
-			        arr[1] = 10;
-			    }
-			
+				fn access(&self, arr: &mut [i32]) {
+					let x: i32 = arr[0];
+					arr[1] = 10;
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -34,20 +32,18 @@ public class ArrayTest {
 	public void canConvertArrayInitializationToRust() {
 		String java = """
 			class A {
-			    void init() {
-			        int[] arr = {1, 2, 3};
-			    }
+				void init() {
+					int[] arr = {1, 2, 3};
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn init(&self) {
-			        let arr: vec![i32] = vec![1, 2, 3, ];
-			    }
-			
+				fn init(&self) {
+					let arr: Vec<i32> = vec![1, 2, 3];
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

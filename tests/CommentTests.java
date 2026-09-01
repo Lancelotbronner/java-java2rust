@@ -18,17 +18,17 @@ public class CommentTests {
 				  /**
 				   * Just javadoc
 				   */
-				   int ohyes();
+				   int world();
 				}
 				""", """
 				/// Interface comment
 				pub trait X {
 					/// Hello
-				    // World
-				    fn  hello(&self) -> i32 ;
+					// World
+					fn hello(&self) -> i32;
 				
-				    /// Just javadoc
-				    fn  ohyes(&self) -> i32 ;
+					/// Just javadoc
+					fn world(&self) -> i32;
 				}
 				""");
 	}
@@ -46,15 +46,13 @@ public class CommentTests {
 				/**
 				 * Class.
 				 */
-				public class C{}
+				public class C {}
 				""", """
-				/// License
+				///! License
 				// Comment
-				mod y;
 				
 				/// Class.
-				pub struct C {
-				}
+				pub struct C;
 				""");
 	}
 
@@ -63,15 +61,13 @@ public class CommentTests {
 		Java2Rust.assertConversion(
 			"""
 				public class C {
-					public void glfwErrorCapture() {
-					}
+					public void glfwErrorCapture() {}
 				}
 				""", """
-				pub struct C {}
+				pub struct C;
 				
 				impl C {
-				    fn glfw_error_capture(&self) {
-				    }
+					pub fn glfw_error_capture(&self) {}
 				}
 				""");
 	}

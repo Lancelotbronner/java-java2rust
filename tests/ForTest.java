@@ -8,37 +8,27 @@ public class ForTest {
 	public void canConvertCompleteForToRust() {
 		String java = """
 			class A {
-			    void main() {
-			        for (int i = 10; i < 100; i++)
-			            System.out.println("i: " + i);
-			        for (int i = 10; i < 100; i++) {
-			            System.out.println("i: " + i);
-			        }
-			    }
+				void main() {
+					for (int i = 10; i < 100; i++)
+						System.out.println("i: " + i);
+					for (int i = 10; i < 100; i++) {
+						System.out.println("i: " + i);
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn main(&self) {
-			        {
-			            let i: i32 = 10;
-			            while i < 100 {
-			            System::out.println(format!("i: {}", i));
-			            i += 1;
-			            }
-			            }
-			            {
-			            let i: i32 = 10;
-			            while i < 100 {
-			            System::out.println(format!("i: {}", i));
-			            i += 1;
-			            }
-			            }
-			    }
-			
+				fn main(&self) {
+					for i in 10..100 {
+						System::out.println("i: " + i);
+					}
+					for i in 10..100 {
+						System::out.println("i: " + i);
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -48,28 +38,22 @@ public class ForTest {
 	public void canConvertForWithDecrementToRust() {
 		String java = """
 			class A {
-			    void countDown() {
-			        for (int i = 10; i > 0; i--) {
-			            System.out.println(i);
-			        }
-			    }
+				void countDown() {
+					for (int i = 10; i > 0; i--) {
+						System.out.println(i);
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn count_down(&self) {
-			        {
-			            let i: i32 = 10;
-			            while i > 0 {
-			            System::out.println(i);
-			            i -= 1;
-			            }
-			            }
-			    }
-			
+				fn count_down(&self) {
+					for i in (1..11).rev() {
+						System::out.println(i);
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -79,24 +63,22 @@ public class ForTest {
 	public void canConvertForEachToRust() {
 		String java = """
 			class A {
-			    void iterate(int[] arr) {
-			        for (int x : arr) {
-			            System.out.println(x);
-			        }
-			    }
+				void iterate(int[] arr) {
+					for (int x : arr) {
+						System.out.println(x);
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn iterate(&self, arr: &[i32]) {
-			        for x in arr {
-			            System::out.println(x);
-			            }
-			    }
-			
+				fn iterate(&self, arr: &[i32]) {
+					for x in arr {
+						System::out.println(x);
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -106,26 +88,24 @@ public class ForTest {
 	public void canConvertWhileLoopToRust() {
 		String java = """
 			class A {
-			    void loopWhile() {
-			        int i = 0;
-			        while (i < 10) {
-			            i++;
-			        }
-			    }
+				void loopWhile() {
+					int i = 0;
+					while (i < 10) {
+						i++;
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn loop_while(&self) {
-			        let i: i32 = 0;
-			        while i < 10 {
-			            i += 1;
-			            }
-			    }
-			
+				fn loop_while(&self) {
+					let mut i: i32 = 0;
+					while i < 10 {
+						i += 1;
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -135,24 +115,25 @@ public class ForTest {
 	public void canConvertDoWhileToRust() {
 		String java = """
 			class A {
-			    void loopDoWhile() {
-			        int i = 0;
-			        do {
-			            i++;
-			        } while (i < 10);
-			    }
+				void loopDoWhile() {
+					int i = 0;
+					do {
+						i++;
+					} while (i < 10);
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn loop_do_while(&self) {
-			        let i: i32 = 0;
-			        loop { i += 1;if !(i < 10) break;}
-			    }
-			
+				fn loop_do_while(&self) {
+					let i: i32 = 0;
+					loop {
+						i += 1;
+						if !(i < 10) { break; }
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -162,24 +143,22 @@ public class ForTest {
 	public void canConvertInfiniteForLoopToRust() {
 		String java = """
 			class A {
-			    void infiniteLoop() {
-			        for (;;) {
-			            break;
-			        }
-			    }
+				void infiniteLoop() {
+					for (;;) {
+						break;
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn infinite_loop(&self) {
-			        loop {
-			            break;
-			            }
-			    }
-			
+				fn infinite_loop(&self) {
+					loop {
+						break;
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -189,28 +168,28 @@ public class ForTest {
 	public void canConvertForWithMultipleInitToRust() {
 		String java = """
 			class A {
-			    void multiInit() {
-			        for (int i = 0, j = 10; i < j; i++, j--) {
-			            System.out.println(i + " " + j);
-			        }
-			    }
+				void multiInit() {
+					for (int i = 0, j = 10; i < j; i++, j--) {
+						System.out.println(i + " " + j);
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn multi_init(&self) {
-			        {
-			            let i: i32 = 0; let j: i32 = 10;
-			            while i < j {
-			            System::out.println(format!("{} {}", i, j));
-			            i += 1; j -= 1;
-			            }
-			            }
-			    }
-			
+				fn multi_init(&self) {
+					{
+						let mut i: i32 = 0;
+						let mut j: i32 = 10;
+						while i < j {
+							System::out.println(format!("{} {}", i, j));
+							i += 1;
+							j -= 1;
+						}
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -220,36 +199,26 @@ public class ForTest {
 	public void canConvertBreakWithLabelToRust() {
 		String java = """
 			class A {
-			    void labeledBreak() {
-			        outer: for (int i = 0; i < 5; i++) {
-			            for (int j = 0; j < 5; j++) {
-			                if (j == 3) break outer;
-			            }
-			        }
-			    }
+				void labeledBreak() {
+					outer: for (int i = 0; i < 5; i++) {
+						for (int j = 0; j < 5; j++) {
+							if (j == 3) break outer;
+						}
+					}
+				}
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
-			    fn labeled_break(&self) {
-			        'outer: {
-			            let i: i32 = 0;
-			            while i < 5 {
-			            'inner: {
-			            let j: i32 = 0;
-			            while j < 5 {
-			            if j == 3 { break 'outer; }
-			            j += 1;
-			            }
-			            }
-			            i += 1;
-			            }
-			            }
-			    }
-			
+				fn labeled_break(&self) {
+					'outer: for i in 0..5 {
+						for j in 0..5 {
+							if j == 3 { break 'outer; }
+						}
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -259,12 +228,12 @@ public class ForTest {
 	public void canConvertContinueToRust() {
 		String java = """
 			class A {
-			    void skipEven() {
-			        for (int i = 0; i < 10; i++) {
-			            if (i % 2 == 0) continue;
-			            System.out.println(i);
-			        }
-			    }
+				void skipEven() {
+					for (int i = 0; i < 10; i++) {
+						if (i % 2 == 0) continue;
+						System.out.println(i);
+					}
+				}
 			}
 			""";
 		String expected = """
@@ -272,17 +241,12 @@ public class ForTest {
 			}
 			
 			impl A {
-			    fn skip_even(&self) {
-			        {
-			            let i: i32 = 0;
-			            while i < 10 {
-			            if i % 2 == 0 { continue; }
-			            System::out.println(i);
-			            i += 1;
-			            }
-			            }
-			    }
-			
+				fn skip_even(&self) {
+					for i in 0..10 {
+						if i % 2 == 0 { continue; }
+						System::out.println(i);
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

@@ -11,7 +11,7 @@ public class EnumTest {
 			""";
 		String expected = """
 			enum Color {
-			    RED, GREEN, BLUE
+				Red, Green, Blue
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -21,16 +21,29 @@ public class EnumTest {
 	public void canConvertEnumWithValuesToRust() {
 		String java = """
 			enum Status {
-			    ACTIVE(1),
-			    INACTIVE(0);
-			    int code;
-			    Status(int c) { code = c; }
+				ACTIVE(1),
+				INACTIVE(0);
+				int code;
+				Status(int c) { code = c; }
 			}
 			""";
 		String expected = """
 			enum Status {
-			    ACTIVE(1), INACTIVE(0);
-			    let code: i32;
+				ACTIVE(1), INACTIVE(0);
+				let code: i32;
+			}
+			
+			struct Status {
+				pub code: i32
+			}
+			
+			impl Status {
+				pub const ACTIVE: Status = Status {
+					code: 1,
+				};
+				pub const INACTIVE: Status = Status {
+					code: 0,
+				};
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
