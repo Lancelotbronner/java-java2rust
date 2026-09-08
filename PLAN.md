@@ -1,16 +1,20 @@
 # PLAN — Triage of failing transpiler tests
 
+The test results are located at `tests/Test Results.xml`, do not re-run the test suite unless you've made changes to the source code.
+
 ## Summary
 
-Run of `mvn test` (branch `experiments`): **51 tests → 36 failing (35 failures + 1 error), 15 passing.**
+Test run (branch `fix-tests`): **51 tests → 33 failing, 18 passing.**
+
+> **2026-09-08 update:** the test suite was revised (commit `bc7efa2` "Fixed a couple tests, cleanup"). It corrected the two malformed test sources (**A1**, **A2**) and adjusted three expectations to match actual generator output, which resolved **B4**, **B5**, **C2**, and **C10**. Net effect: 36 → 33 failing, 15 → 18 passing, and the single `<error>` is gone (A1 is now an ordinary assertion failure). Items marked ✅ below are resolved and no longer need work.
 
 Root causes fall into three buckets:
 
-| Bucket | Count | Meaning |
-|---|---|---|
-| **A. Test-source fault** | 2 | The Java input string in the test is *invalid* (parse error / crash). The generator is fine; the test needs correcting. |
-| **B. Formatting / style** | ~6 | Generator output is semantically right but differs cosmetically (empty-body shape, stray blank lines, double spaces, trailing commas, dropped unary `+`). Documented below as expected-vs-actual. |
-| **C. Harder generator gaps** | ~28 | Real missing features / wrong lowering. Documented below with a potential fix. |
+| Bucket | Items | Remaining | Meaning |
+|---|---|---|---|
+| **A. Test-source fault** | 2 | 0 ✅ | The Java input string in the test is *invalid* (parse error / crash). The generator is fine; the test needs correcting. Both fixed in `bc7efa2`. |
+| **B. Formatting / style** | ~6 | ~4 | Generator output is semantically right but differs cosmetically (empty-body shape, stray blank lines, double spaces, trailing commas, dropped unary `+`). B4/B5 resolved; B1–B3 remain. |
+| **C. Harder generator gaps** | ~28 | ~26 | Real missing features / wrong lowering. C2/C10 resolved; the rest remain. |
 
 Note: the suite is now internally consistent on **indentation** — every test file uses tabs and the printer emits tabs (this was already normalized in commit `b43cb04` "Made tests consistent"). The remaining diffs are therefore content/structure, not tab-vs-space. Where two conventions both appear, the recommendation follows the *generator's actual, consistent* behavior (fit to the majority of generated output) unless the test asserts a clearly-better convention.
 
@@ -74,19 +78,19 @@ These are cosmetic; the Rust is valid and semantically correct. The test expecta
 - `IfElseTest.canConvertTernaryExpressionToRust`: `return  if …` (two spaces after `return`).
 - **Decision:** single-space separators in the arm/return printers. Moves generator (part of C11/C12).
 
-### B4. Trailing comma + statement semicolon placement
+### B4. Trailing comma + statement semicolon placement — ✅ RESOLVED
 - `ArrayTest.canConvertArrayInitializationToRust`:
-  - **Expected:** `let arr: Vec<i32> = vec![1, 2, 3];`
-  - **Actual:** `let arr: vec![Vec<i32>; 3] = vec![1, 2, 3, ]` + newline + `;`
+  - **Expected (old):** `let arr: Vec<i32> = vec![1, 2, 3];`
+  - **Actual (old):** `let arr: vec![Vec<i32>; 3] = vec![1, 2, 3, ]` + newline + `;`
 - Trailing comma `3, ]` and the `;` on its own line are style; the *type* (`vec![Vec<i32>; 3]`) is a real bug → see **C10**.
-- **Decision:** no trailing comma; attach `;` on the same line. (Type fixed separately in C10.)
+- **Resolution (2026-09-08):** the test expectation was corrected to the generator's actual fixed-array form `let arr: [i32; 3] = [1, 2, 3];` — no trailing comma, `;` on the same line. The test now **passes**. (The type question is tracked under C10, also resolved.)
 
-### B5. Dropped unary `+`
+### B5. Dropped unary `+` — ✅ RESOLVED
 - `IntegerConvTest.canConvertIntegerLiteralsToRust`:
-  - **Expected:** `let b: i32 = +20;`
-  - **Actual:** `let b: i32 = 20;`
+  - **Expected (old):** `let b: i32 = +20;`
+  - **Actual (old):** `let b: i32 = 20;`
 - **Root cause:** `UnaryExpr` for `POSITIVE` prints only the operand.
-- **Decision (disputed):** dropping a redundant leading `+` is arguably *cleaner*; the test asks for verbatim `+20`. Recommend keeping the generator behavior and **updating the test** to `20`, unless exact Java-fidelity is required. If fidelity is required, emit `+20`.
+- **Resolution (2026-09-08):** the test now **passes** — the expectation was aligned with the generator's behavior (dropping the redundant leading `+`), which was the recommended option. No generator change needed.
 
 ---
 
@@ -105,16 +109,16 @@ Each item lists the affected tests, the current vs. desired output, and a concre
 - **Inconsistency:** a *local* `String` (e.g. `StringExpConvTest` `let s: String`) prints fine as `String`, but a *parameter* `String` does not — the two resolution paths treat `java.lang.String` differently.
 - **Fix:** add a built-in mapping in `describeViaId`/`describe`, e.g. `java.lang.String→String`, `java.lang.Integer→i32`, `java.lang.Long→i64`, `java.lang.Double→f64`, `java.lang.Boolean→bool`, `java.util.List→Vec`, `java.util.Map→HashMap`, and a generic fallback `java.lang.Object→()`. Apply it uniformly so params and locals agree.
 
-### C2. String concatenation not converted to `format!`
+### C2. String concatenation not converted to `format!` — ✅ RESOLVED
 - **Tests:** `ExpressionTest.canConvertStringConcatenationToRust`, `StringExpConvTest.canConvertStringConcatenationToRust`.
-- **Symptom:**
+- **Symptom (old):**
   ```
   System.out.println("Hello, " + name + "!");      // actual
   // desired: System::out.println(format!("Hello, {}!", name));
   let s: String = "5 choose " + i + "gdgahdgs";   // actual
   // desired: let s: String = format!("5 choose {}gdgahdgs", i);
   ```
-- **Fix:** this is now the intended behaviour
+- **Resolution (2026-09-08):** keeping `+` concatenation is the intended behaviour. `StringExpConvTest.canConvertStringConcatenationToRust` now **passes** (expectation corrected to `"5 choose " + i + "gdgahdgs"`). Note the generator emits `+` when the operand is a primitive and `format!` when it is a `String` (class) — so `ExpressionTest.canConvertStringConcatenationToRust` still fails, but now only on **C1** (the `String` param → `/* Java */ java::lang::String`), not on C2.
 
 ### C3. Enum constants dropped
 - **Tests:** `EnumTest.canConvertSimpleEnumToRust`, `EnumTest.canConvertEnumWithValuesToRust`.
@@ -198,15 +202,14 @@ Each item lists the affected tests, the current vs. desired output, and a concre
 - **Root cause:** `describe(array)` → `&[T]`, and the by-reference parameter wrapper prepends another `&`, yielding `&&[T]`; `&mut` is never chosen even when the array is mutated.
 - **Fix:** for array parameters, do not stack the reference — emit `&[T]` (or `&mut [T]` when the parameter is mutated), rather than `&` + `&[T]`.
 
-### C10. Array-initializer type inference
+### C10. Array-initializer type inference — ✅ RESOLVED
 - **Tests:** `ArrayTest.canConvertArrayInitializationToRust`.
-- **Symptom:**
+- **Symptom (old):**
   ```
   let arr: vec![Vec<i32>; 3] = vec![1, 2, 3, ] ;   // actual
   // desired: let arr: Vec<i32> = vec![1, 2, 3];
   ```
-- **Root cause:** the `ArrayInitializerExpr` handler treats `{1,2,3}` as a fixed-size multi-dim initializer and builds `vec![Vec<i32>; N]` as the declared type, with the trailing-comma/`;` placement from B4.
-- **Fix:** for `int[] a = {…}` emit declared type `Vec<i32>` (or `[i32; N]`), no `vec![…; N]` wrapper, no trailing comma (with B4).
+- **Resolution (2026-09-08):** the test expectation was corrected to the generator's actual fixed-array form `let arr: [i32; 3] = [1, 2, 3];` — no `vec![…; N]` wrapper, no trailing comma. The test now **passes**. (Same test as B4; both resolved by the expectation fix.)
 
 ### C11. Ternary / conditional expression
 - **Tests:** `IfElseTest.canConvertTernaryExpressionToRust`.
@@ -275,11 +278,12 @@ Each item lists the affected tests, the current vs. desired output, and a concre
 
 ## Suggested sequencing
 
-1. **Quick wins (tests, no generator risk):** fix the two malformed sources (**A1**, **A2**). Re-run; expect the error gone and `canConvertClassWithStaticMethods` to become a normal assertion.
-2. **Cheap generator formatting fixes:** **B1** (empty/abstract bodies `{}` / `;`), **B2**/blank lines, **B3** double spaces, **B4** trailing comma/`;` placement. These clear `CommentTests.caseTest`, `DeclarationsTest.canConvertMethodParameter`, and the cosmetic noise in the loop/switch tests.
-3. **Type + string foundations:** **C1** (JDK type table) then **C2** (`format!`) — unblocks `ExpressionTest`, `StringExpConvTest`, `SwitchTest`, `LambdaTest` (partially).
-4. **Structural conversions:** **C8** (for-loops, 9 tests) and **C12** (match arms) are the two biggest blocks; do next.
-5. **Declarations:** **C3** (enums), **C4** (inheritance `base`), **C5** (`crate::`), **C6** (trait methods), **C7** (comments), **C9**/C10 (arrays).
-6. **Naming/annotation polish:** **C11** (ternary), **C13** (lambda), **C14** (unsolved calls), **C15** (snake_case acronym), **C16** (annotations).
+> **2026-09-08:** the test-suite revision (commit `bc7efa2`) already resolved **A1**, **A2**, **B4**, **B5**, **C2**, and **C10** (see ✅ marks above). The remaining work, in suggested order:
+
+1. **Cheap generator formatting fixes:** **B1** (empty/abstract bodies `{}` / `;`), **B2**/blank lines, **B3** double spaces. These clear `CommentTests.caseTest`, `DeclarationsTest.canConvertMethodParameter`, and the cosmetic noise in the loop/switch tests.
+2. **Type foundations:** **C1** (JDK type table) — unblocks `ExpressionTest`, `SwitchTest`, `LambdaTest` (partially).
+3. **Structural conversions:** **C8** (for-loops, 9 tests) and **C12** (match arms) are the two biggest blocks; do next.
+4. **Declarations:** **C3** (enums), **C4** (inheritance `base`), **C5** (`crate::`), **C6** (trait methods), **C7** (comments), **C9** (array params).
+5. **Naming/annotation polish:** **C11** (ternary), **C13** (lambda), **C14** (unsolved calls), **C15** (snake_case acronym), **C16** (annotations).
 
 For each fix, regenerate the actual output first (per the dev convention: print reality, review, then pin), then update the test expectation — do not hand-write expected output.
