@@ -139,21 +139,23 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				sb.append(acceptAndCut(t, arg));
 				reverse(dims);
 				for (Integer i : dims) {
-					sb.insert(0, "vec![");
+					sb.insert(0, "[");
 					sb.append("; ").append(i).append("]");
 				}
 				printer.print(": ");
 				printer.print(sb.toString());
 				printer.print(" = ");
 			}
-			printer.print("vec![");
+			printer.print("[");
 
+			int mark = printer.push();
 			for (Expression val : n.getValues()) {
 				val.accept(this, null);
+				printer.update(mark);
 				printer.print(", ");
 			}
-			printer.println("]");
-
+			printer.pop();
+			printer.print("]");
 		}
 	}
 
@@ -268,8 +270,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final BlockStmt n, final Object arg) {
 		printOrphanCommentsBeforeThisChildNode(n);
 		printJavaComment(n.getComment().orElse(null), arg);
-		printer.println("{");
+		printer.print("{");
 		if (n.getStatements() != null) {
+			printer.println();
 			printer.indent();
 			for (final Statement s : n.getStatements()) {
 				s.accept(this, arg);
@@ -1142,7 +1145,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					printer.print(param.name);
 				} else {
 					Node parent = java.getWrappedNode().getParentNode().orElse(null);
-					if (parent instanceof LambdaExpr){}else {
+					if (parent instanceof LambdaExpr) {} else {
 						//TODO: This may happen in sub-method declarations such as anonymous classes, use a method stack instead.
 						//TODO: This may happen in catch clauses
 						System.err.printf(
@@ -1261,6 +1264,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		n.getType().accept(this, arg);
 	}
 
+	@Override
+	public void visit(final PrimitiveType n, final Object arg) {
+		printJavaComment(n.getComment().orElse(null), arg);
+		printer.print(descriptionOf(n.getType()));
+	}
+
 	public static String descriptionOf(PrimitiveType.Primitive primitive) {
 		return switch (primitive) {
 			case BOOLEAN -> "bool";
@@ -1272,12 +1281,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			case LONG -> "i64";
 			case SHORT -> "i16";
 		};
-	}
-
-	@Override
-	public void visit(final PrimitiveType n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print(descriptionOf(n.getType()));
 	}
 
 	@Override
@@ -1301,13 +1304,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(ArrayType n, Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 
-		for (int i = 0; i < n.getArrayLevel(); i++) {
-			printer.print("Vec<");
-		}
+		for (int i = 0; i < n.getArrayLevel() - 1; i++)
+			printer.print("[");
 		n.getElementType().accept(this, arg);
-		for (int i = 0; i < n.getArrayLevel(); i++) {
-			printer.print(">");
-		}
+		for (int i = 0; i < n.getArrayLevel() - 1; i++)
+			printer.print("; _]");
 	}
 
 	@Override
@@ -1577,25 +1578,43 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(UnaryExpr n, Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		String unarySuffix = "";
+		printJavaComment(n.getComment().orElse(null), arg);
+		switch (n.getOperator()) {
+		case PLUS:
+			printer.print("+");
+			break;
+		case MINUS:
+			printer.print("-");
+			break;
+		case BITWISE_COMPLEMENT:
+			printer.print("~");
+			break;
+		case LOGICAL_COMPLEMENT:
+			printer.print("!");
+			break;
+		case PREFIX_INCREMENT:
+		case PREFIX_DECREMENT:
+		case POSTFIX_INCREMENT:
+		case POSTFIX_DECREMENT:
+			break;
+		}
+
+		n.getExpression().accept(this, arg);
+
 		switch (n.getOperator()) {
 		case PREFIX_INCREMENT:
-			unarySuffix = " += 1";
 		case POSTFIX_INCREMENT:
-			if (unarySuffix.isEmpty())
-				unarySuffix = " += 1" + (isEmbeddedInStmt(n) ? " !!!check!!! post increment" : "");
+			printer.print(" += 1");
+			if (isEmbeddedInStmt(n))
+				printer.print(" /* check: UnaryExpr */");
+			break;
 		case PREFIX_DECREMENT:
-			if (unarySuffix.isEmpty())
-				unarySuffix = " -= 1";
 		case POSTFIX_DECREMENT:
-			if (unarySuffix.isEmpty())
-				unarySuffix = " -= 1" + (isEmbeddedInStmt(n) ? " !!!check!!! post decrement" : "");
-		case PLUS:
-			n.getExpression().accept(this, arg);
-			printer.print(unarySuffix);
+			printer.print(" -= 1");
+			if (isEmbeddedInStmt(n))
+				printer.print("/* check: UnaryExpr */");
 			break;
 		default:
-			orgVisit(n, arg);
 		}
 	}
 
@@ -1981,48 +2000,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.println("*/");
 	}
 
-	boolean isEmbeddedInStmt(UnaryExpr n) {
-		Node parent = n.getParentNode().get();
-		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
-	}
-
-	private void orgVisit(final UnaryExpr n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		switch (n.getOperator()) {
-		case PLUS:
-			printer.print("+");
-			break;
-		case MINUS:
-			printer.print("-");
-			break;
-		case BITWISE_COMPLEMENT:
-			printer.print("~");
-			break;
-		case LOGICAL_COMPLEMENT:
-			printer.print("!");
-			break;
-		case PREFIX_INCREMENT:
-			printer.print("++");
-			break;
-		case PREFIX_DECREMENT:
-			printer.print("--");
-			break;
-		default:
-		}
-
-		n.getExpression().accept(this, arg);
-
-		switch (n.getOperator()) {
-		case POSTFIX_INCREMENT:
-			printer.print("++");
-			break;
-		case POSTFIX_DECREMENT:
-			printer.print("--");
-			break;
-		default:
-		}
-	}
-
 	private String toSnakeIfNecessary(String n) {
 		String name = transpiler.nameOf(n);
 		if (name != null)
@@ -2176,6 +2153,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (javacomment != null) {
 			javacomment.accept(this, arg);
 		}
+	}
+
+	boolean isEmbeddedInStmt(UnaryExpr n) {
+		Node parent = n.getParentNode().get();
+		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
 	}
 
 	String replaceLengthAtEnd(String fieldAccess) {

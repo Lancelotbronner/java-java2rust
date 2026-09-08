@@ -95,6 +95,10 @@ public class RustPrinter {
 		return marks.size();
 	}
 
+	public void update(int mark) {
+		marks.set(mark - 1, buf.length());
+	}
+
 	public String getMark(int mark) {
 		return buf.substring(marks.get(mark - 1));
 	}

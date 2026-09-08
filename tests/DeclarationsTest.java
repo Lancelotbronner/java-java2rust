@@ -43,7 +43,7 @@ public class DeclarationsTest {
 				struct A;
 				
 				impl A {
-					fn m(i: i32) {}
+					fn m(&self, i: i32) {}
 				}
 				""");
 	}
@@ -61,7 +61,7 @@ public class DeclarationsTest {
 				class B extends A {
 					int y;
 					@Override
-					int getX() { return 0: }
+					int getX() { return 0; }
 					int getY() { return y; }
 					void setY(int y) { this.y = y; }
 				}
@@ -177,8 +177,8 @@ public class DeclarationsTest {
 	public void canConvertClassWithStaticMethods() {
 		Java2Rust.assertConversion(
 			"""
-				class A { void static m(); }
-				class B extends A { void static n(); }
+				class A { static void m(); }
+				class B extends A { static void n(); }
 				""", """
 				struct A;
 				

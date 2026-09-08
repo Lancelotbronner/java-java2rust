@@ -29,7 +29,7 @@ These two tests feed the generator **invalid Java**, so they fail before any con
   int getX() { return 0: }
   ```
   The stray `:` makes the method body unparseable; JavaParser yields a node the symbol solver cannot resolve, and `td.resolve()` throws. Verified in isolation: `Java2Rust.test("class A { int x; int getX() { return 0: } }")` throws the same `IllegalStateException`.
-- **Fix (test):** change `return 0:` → `return 0;` (line 64).
+- **Fix (test):** change `return 0:` → `return 0;` (line 64). ✅ **APPLIED** — `return 0:` corrected. The test now parses; it fails only on documented generator gaps (C4 `base:` field + inherited methods, C15 `getX`→`getx`, expression-body style + trailing `;`).
 - **Secondary (generator robustness):** `TranspilerTypeSolver.reload()/visit()` should wrap per-node `resolve()` in a try/catch (the solver already uses `IGNORE_ALL` for type-solving, but `reload` does not guard individual `td.resolve()`), so one malformed node cannot abort `preanalyze()` for the whole crate.
 
 ### A2. `DeclarationsTest.canConvertClassWithStaticMethods`
@@ -41,7 +41,7 @@ These two tests feed the generator **invalid Java**, so they fail before any con
   class B extends A { void static n(); }
   ```
   Java requires `static void m()` (modifiers precede the type). `void static …` is rejected, so the whole compilation unit fails to parse.
-- **Fix (test):** rewrite as `static void m()` / `static void n()`. Once parseable, the expected `fn m() {}` / `fn n() {}` (static, no `self`) becomes a normal generator check.
+- **Fix (test):** rewrite as `static void m()` / `static void n()`. ✅ **APPLIED** — modifier order corrected (JavaParser accepts the body-less `static void m();`). The test now parses; it fails on (1) **C17** static methods still get `&self` (expected `fn m()`), (2) **B1** body rendered `;` not `{}`, (3) **C4** `base: A` field missing.
 
 ---
 
@@ -114,7 +114,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   let s: String = "5 choose " + i + "gdgahdgs";   // actual
   // desired: let s: String = format!("5 choose {}gdgahdgs", i);
   ```
-- **Fix:** in the `BinaryExpr` handler, when operator is `+` and either side is a `String` (or the type resolves to `java.lang.String`), collect the operands into `format!("…{}…", arg, arg)`, folding string literals into the format template.
+- **Fix:** this is now the intended behaviour
 
 ### C3. Enum constants dropped
 - **Tests:** `EnumTest.canConvertSimpleEnumToRust`, `EnumTest.canConvertEnumWithValuesToRust`.
@@ -250,11 +250,15 @@ Each item lists the affected tests, the current vs. desired output, and a concre
 - **Root cause:** when a method call's target is unsolved, the printer passes the name through unchanged instead of applying `camelCaseToSnakeCase`. (These inputs are intentionally unresolved single-class snippets.)
 - **Fix:** in the `MethodCallExpr` handler, apply `Java2Rust.camelCaseToSnakeCase` to the method name even when the scope/target is unsolved.
 
-### C15. `camelCaseToSnakeCase` acronym handling
-- **Tests:** `SnakeTest.testMethodDecl` (`methodMIs` → expects `method_m_is`).
-- **Symptom:** `fn methodm_is(&self) …` — the `MIs` run collapses to `m_is` instead of `_m_is`.
-- **Root cause:** in `Java2Rust.camelCaseToSnakeCase`, an uppercase letter is only underscored when the *next* char is not uppercase; a run of capitals (`MI`) is treated as a single acronym, so only its last letter gets a separator.
-- **Fix:** decide the acronym convention and apply it consistently. If `methodMIs` → `method_m_is` (underscore between every camel word), insert an underscore before an uppercase letter whenever the preceding char is lowercase **or** the following char is lowercase (i.e. treat each run boundary separately). Verify against `testPascalCaseToSnake`/`testAllLowerCase` (currently passing) so the fix doesn't regress them.
+### C15. `camelCaseToSnakeCase` handles consecutive / trailing capitals wrong
+- **Tests:** `SnakeTest.testMethodDecl` (`methodMIs` → expects `method_m_is`); also surfaced by the fixed **A1** — every getter/setter is misnamed: `getX`→`getx`, `setX`→`setx`, `getY`→`gety`… (expected `get_x`, `set_x`, `get_y`…).
+- **Symptom:**
+  ```
+  fn getx(&self) -> i32 { return self.x; }     // actual   (expected fn get_x)
+  fn methodm_is(&self) …                        // actual   (expected method_m_is)
+  ```
+- **Root cause:** `Java2Rust.camelCaseToSnakeCase` adds an underscore before an uppercase letter only when the *next* char is not uppercase, and it reads the next char with `ArrayUtils.get(chars, i + 1, 'A')` — the out-of-bounds default is `'A'` (uppercase). So a *trailing* capital (`getX`) sees `next='A'` → no separator → `getx`; and a run of capitals (`MIs`) is treated as one acronym so only its last letter separates → `methodm_is`. (`pascalCaseToSnakeCase` uses default `'\0'`, so it doesn't have the trailing-case bug.)
+- **Fix:** insert an underscore before an uppercase letter when the *preceding* char is lowercase **or** the *following* char is lowercase (standard camel→snake). Verify against `testPascalCaseToSnake`/`testAllLowerCase` (currently passing) so the fix doesn't regress them. This is high-impact: it affects every getter/setter name.
 
 ### C16. Annotations not converted
 - **Tests:** `SnakeTest.testTestAnnotation`.

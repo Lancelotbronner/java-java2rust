@@ -8,9 +8,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class SnakeTest {
 	@Test
 	public void testMethodCall() {
-		String result = Java2Rust.test("class A { void m() { xAA.xAAB(); } }");
-		assertTrue(result.contains("x_a_a.x_a_a_b"));
+		String java = "class A { void m() { xAA.xAAB(); } }";
+		String expected = """
+		struct A;
+		
+		impl A {
+			fn m(&self) {
+				x_a_a.x_a_a_b();
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
 	}
+
+	//TODO: Convert the rest of the tests to Java2Rust.assertConversion
 
 	@Test
 	public void testVarDecl() {

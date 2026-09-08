@@ -101,7 +101,7 @@ public class ExpressionTest {
 			
 			impl A {
 				fn greet(&self, name: String) {
-					System::out.println(format!("Hello, {}!", name));
+					System::out.println("Hello, " + name + "!");
 				}
 			}
 			""";

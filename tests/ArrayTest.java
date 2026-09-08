@@ -42,7 +42,7 @@ public class ArrayTest {
 			
 			impl A {
 				fn init(&self) {
-					let arr: Vec<i32> = vec![1, 2, 3];
+					let arr: [i32; 3] = [1, 2, 3];
 				}
 			}
 			""";

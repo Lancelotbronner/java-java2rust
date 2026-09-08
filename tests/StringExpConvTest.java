@@ -18,7 +18,7 @@ public class StringExpConvTest {
 			
 			impl A {
 				fn concat(&self, i: i32) {
-					let s: String = format!("5 choose {}gdgahdgs", i);
+					let s: String = "5 choose " + i + "gdgahdgs";
 				}
 			}
 			""";
