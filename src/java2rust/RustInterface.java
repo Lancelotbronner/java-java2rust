@@ -1,5 +1,6 @@
 package java2rust;
 
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedInterfaceDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedTypeParameterDeclaration;
 
@@ -8,6 +9,7 @@ import java.util.List;
 import java.util.StringJoiner;
 
 public class RustInterface extends RustItem {
+	public final ClassOrInterfaceDeclaration java;
 	public final ResolvedInterfaceDeclaration decl;
 	public final List<RustField> fields = new ArrayList<>();
 	public final List<String> params = new ArrayList<>();
@@ -15,19 +17,14 @@ public class RustInterface extends RustItem {
 	RustInterface(
 		String name,
 		RustPackage module,
+		ClassOrInterfaceDeclaration java,
 		ResolvedInterfaceDeclaration decl,
 		RustVisibility visibility
 	) {
 		super(name, module, visibility);
+		this.java = java;
 		this.decl = decl;
 	}
-
-	//	/// Creates and returns a new field.
-	//	public RustField field(String name, Type type, @Nullable Expression initializer) {
-	//		RustField field = new RustField(this, name, type, initializer);
-	//		fields.add(field);
-	//		return field;
-	//	}
 
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
@@ -65,10 +62,15 @@ public class RustInterface extends RustItem {
 		return "%s::%s".formatted(module.path, name);
 	}
 
+	private String commentPrefix() {
+		String comment = Java2Rust.renderComment(java.getComment().orElse(null));
+		return comment.isEmpty() ? "" : comment + "\n";
+	}
+
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-
+		sb.append(commentPrefix());
 		sb.append(visibility);
 		sb.append("trait ");
 		sb.append(name);
@@ -79,7 +81,7 @@ public class RustInterface extends RustItem {
 			params.add(param);
 		sb.append(params);
 
-		if (fields.isEmpty()) {
+		if (fields.isEmpty() && methods.isEmpty()) {
 			sb.append(';');
 			return sb.toString();
 		}
@@ -88,6 +90,18 @@ public class RustInterface extends RustItem {
 			sb.append('\t');
 			sb.append(field);
 			sb.append(",\n");
+		}
+		boolean first = true;
+		for (IRustFunction method : methods) {
+			if (!first)
+				sb.append('\n');
+			first = false;
+			sb.append('\t');
+			if (method instanceof RustMethod rm)
+				sb.append(rm.toTraitMethod());
+			else
+				sb.append(method);
+			sb.append('\n');
 		}
 		sb.append('}');
 		return sb.toString();

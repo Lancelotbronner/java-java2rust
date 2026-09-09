@@ -2,7 +2,9 @@ package java2rust;
 
 import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.ast.PackageDeclaration;
 import com.github.javaparser.ast.body.*;
+import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.stmt.ThrowStmt;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
@@ -10,6 +12,9 @@ import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Stack;
@@ -20,11 +25,22 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	private final Stack<RustItem> items = new Stack<>();
 	private final Stack<FieldDeclaration> fields = new Stack<>();
 	private final Stack<IRustFunction> functions = new Stack<>();
+	private final Map<RustItem, Integer> orphanCursors = new HashMap<>();
 	private boolean isMutableScope;
 
 	public DeclVisitor(JavaTranspiler transpiler, RustPackage module) {
 		this.transpiler = transpiler;
 		modules.push(module);
+	}
+
+	private List<Comment> getParentOrphans(RustItem item) {
+		if (item instanceof RustClass c)
+			return c.java.getOrphanComments();
+		if (item instanceof RustInterface i)
+			return i.java.getOrphanComments();
+		if (item instanceof RustEnum e)
+			return e.java.getOrphanComments();
+		return List.of();
 	}
 
 	@Override
@@ -36,6 +52,12 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
+	public void visit(PackageDeclaration n, Object arg) {
+		modules.peek().setPackageComment(n.getComment().orElse(null));
+		super.visit(n, arg);
+	}
+
+	@Override
 	public void visit(ClassOrInterfaceDeclaration n, Object arg) {
 		RustItem item;
 		if (n.isInterface()) {
@@ -43,6 +65,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 				.peek()
 				.trait(
 					n.getNameAsString(),
+					n,
 					n.resolve().asInterface(),
 					RustVisibility.pub(n.isPublic()));
 		} else {
@@ -50,6 +73,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 				.peek()
 				.clazz(
 					n.getNameAsString(),
+					n,
 					n.resolve().asClass(),
 					RustVisibility.pub(n.isPublic()));
 		}
@@ -133,6 +157,22 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			RustMethod method = items.peek().method(n);
 			transpiler.register(method);
 			transpiler.registerName(method.id, method.name);
+			// Attribute orphan comments that precede this method
+			RustItem parent = items.peek();
+			List<Comment> orphans = getParentOrphans(parent);
+			int cursor = orphanCursors.getOrDefault(parent, 0);
+			while (cursor < orphans.size()) {
+				Comment orphan = orphans.get(cursor);
+				if (!orphan.getRange().isPresent() || !n.getRange().isPresent())
+					break;
+				if (orphan.getRange().get().isBefore(n.getRange().get())) {
+					method.orphans.add(orphan);
+					cursor++;
+				} else {
+					break;
+				}
+			}
+			orphanCursors.put(parent, cursor);
 			functions.push(method);
 			super.visit(n, arg);
 			functions.pop();

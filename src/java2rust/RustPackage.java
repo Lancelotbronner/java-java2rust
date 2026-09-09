@@ -1,7 +1,9 @@
 package java2rust;
 
 import com.github.javaparser.ast.ImportDeclaration;
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.EnumDeclaration;
+import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedInterfaceDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedRecordDeclaration;
@@ -19,6 +21,7 @@ public final class RustPackage extends RustItem {
 	public final String id;
 	public final String path;
 	public final RustJar crate;
+	private String packageComment;
 	private final List<RustImport> imports = new ArrayList<>();
 	private final List<RustPackage> subpackages = new ArrayList<>();
 	private final List<RustItem> items = new ArrayList<>();
@@ -33,6 +36,12 @@ public final class RustPackage extends RustItem {
 
 	public boolean isEmpty() {
 		return items.isEmpty() && subpackages.isEmpty();
+	}
+
+	public void setPackageComment(Comment c) {
+		String rendered = Java2Rust.renderInnerComment(c);
+		if (!rendered.isEmpty())
+			packageComment = rendered;
 	}
 
 	/// Returns a stream that iterates through parent modules starting at the current module.
@@ -118,9 +127,14 @@ public final class RustPackage extends RustItem {
 	}
 
 	/// Declares and returns a new class.
-	public RustClass clazz(String name, ResolvedClassDeclaration decl, RustVisibility visibility) {
+	public RustClass clazz(
+		String name,
+		ClassOrInterfaceDeclaration java,
+		ResolvedClassDeclaration decl,
+		RustVisibility visibility
+	) {
 		//TODO: Ensure struct name is PascalCase
-		RustClass item = new RustClass(name, this, decl, visibility);
+		RustClass item = new RustClass(name, this, java, decl, visibility);
 		items.add(item);
 		return item;
 	}
@@ -145,11 +159,12 @@ public final class RustPackage extends RustItem {
 	/// Declares and returns a new trait.
 	public RustInterface trait(
 		String name,
+		ClassOrInterfaceDeclaration java,
 		ResolvedInterfaceDeclaration decl,
 		RustVisibility visibility
 	) {
 		//TODO: Ensure trait name is PascalCase
-		RustInterface item = new RustInterface(name, this, decl, visibility);
+		RustInterface item = new RustInterface(name, this, java, decl, visibility);
 		items.add(item);
 		return item;
 	}
@@ -222,6 +237,9 @@ public final class RustPackage extends RustItem {
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
+
+		if (packageComment != null)
+			sb.append(packageComment).append("\n\n");
 
 		if (!subpackages.isEmpty()) {
 			for (RustPackage submodule : subpackages)

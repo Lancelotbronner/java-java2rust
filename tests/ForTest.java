@@ -50,7 +50,7 @@ public class ForTest {
 			
 			impl A {
 				fn count_down(&self) {
-					for i in (1..11).rev() {
+					for i in ((0 + 1)..(10 + 1)).rev() {
 						System::out.println(i);
 					}
 				}
@@ -128,10 +128,12 @@ public class ForTest {
 			
 			impl A {
 				fn loop_do_while(&self) {
-					let i: i32 = 0;
+					let mut i: i32 = 0;
 					loop {
 						i += 1;
-						if !(i < 10) { break; }
+						if !(i < 10) {
+							break;
+						}
 					}
 				}
 			}
@@ -184,7 +186,7 @@ public class ForTest {
 						let mut i: i32 = 0;
 						let mut j: i32 = 10;
 						while i < j {
-							System::out.println(format!("{} {}", i, j));
+							System::out.println(i + " " + j);
 							i += 1;
 							j -= 1;
 						}
@@ -215,7 +217,9 @@ public class ForTest {
 				fn labeled_break(&self) {
 					'outer: for i in 0..5 {
 						for j in 0..5 {
-							if j == 3 { break 'outer; }
+							if j == 3 {
+								break 'outer;
+							}
 						}
 					}
 				}
@@ -237,13 +241,14 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A {
-			}
+			struct A;
 			
 			impl A {
 				fn skip_even(&self) {
 					for i in 0..10 {
-						if i % 2 == 0 { continue; }
+						if i % 2 == 0 {
+							continue;
+						}
 						System::out.println(i);
 					}
 				}

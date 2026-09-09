@@ -37,6 +37,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public @Nullable IRustFunction method;
 	private boolean isVarDeclStmt = true;
 	private boolean isMutating = false;
+	private boolean lastSwitchEntry = false;
 
 	public RustVisitor(
 		JavaTranspiler transpiler
@@ -522,7 +523,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ConditionalExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print(" if ");
+		printer.print("if ");
 		n.getCondition().accept(this, arg);
 		printer.print(" { ");
 		n.getThenExpr().accept(this, arg);
@@ -587,12 +588,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final DoStmt n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print("loop { ");
-		n.getBody().accept(this, arg);
+		printer.println("loop {");
+		printer.indent();
+		printBodyUnwrapped(n.getBody(), arg);
 		printer.print("if !(");
 		n.getCondition().accept(this, arg);
-		printer.print(") break;");
-		printer.print("}");
+		printer.print(") { break; }");
+		printer.println();
+		printer.unindent();
+		printer.println("}");
 	}
 
 	@Override
@@ -639,7 +643,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final EnumConstantDeclaration n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print(n.getName().asString());
+		printer.print(Java2Rust.toPascalCase(n.getName().asString()));
 
 		if (n.getArguments() != null) {
 			printArguments(n.getArguments(), arg);
@@ -679,7 +683,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.println(" {");
 		printer.indent();
 		if (n.getEntries() != null) {
-			printer.println();
 			for (final Iterator<EnumConstantDeclaration> i = n
 				.getEntries()
 				.iterator(); i.hasNext(); ) {
@@ -832,39 +835,95 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ForStmt n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		if (n.getInitialization() != null && !n.getInitialization().isEmpty()) {
-			printer.println(" {");
-			printer.indent();
-			for (final Expression e : n.getInitialization()) {
-				e.accept(this, arg);
-				printer.println(";");
+		final List<Expression> init = n.getInitialization();
+		final Optional<Expression> compare = n.getCompare();
+		final List<Expression> update = n.getUpdate();
+		final boolean hasInit = init != null && !init.isEmpty();
+		final boolean hasUpdate = update != null && !update.isEmpty();
+
+		// Range iterator: for (int i = lo; i < hi; i++)  ->  for i in lo..hi { body }
+		//                 for (int i = hi; i > lo; i--)  ->  for i in (lo+1)..(hi+1).rev() { body }
+		if (hasInit && init.size() == 1 && hasUpdate && update.size() == 1 && compare.isPresent() && init.get(
+			0) instanceof VariableDeclarationExpr vde && vde.getVariables().size() == 1) {
+			final VariableDeclarator var = vde.getVariables().get(0);
+			final String varName = var.getName().asString();
+			final Expression initValue = var.getInitializer().orElse(null);
+			final Expression cmp = compare.get();
+			final Expression upd = update.get(0);
+			if (initValue != null && cmp instanceof BinaryExpr be && isNameExpr(
+				be.getLeft(),
+				varName)) {
+				if (be.getOperator() == BinaryExpr.Operator.LESS && isIncrementOf(upd, varName)) {
+					printer.print("for " + varName + " in ");
+					initValue.accept(this, arg);
+					printer.print("..");
+					be.getRight().accept(this, arg);
+					printer.print(" ");
+					encapsulateIfNotBlock(n.getBody(), arg);
+					return;
+				}
+				if (be.getOperator() == BinaryExpr.Operator.GREATER && isDecrementOf(
+					upd,
+					varName)) {
+					printer.print("for " + varName + " in ((" + be.getRight() + " + 1)..(" + initValue + " + 1)).rev() ");
+					encapsulateIfNotBlock(n.getBody(), arg);
+					return;
+				}
 			}
-		}
-		if (n.getCompare().isPresent()) {
-			printer.print("while ");
-			n.getCompare().get().accept(this, arg);
-		} else {
-			printer.print("loop ");
-		}
-		if (n.getUpdate() != null && !n.getUpdate().isEmpty()) {
-			printer.println(" {");
-			printer.indent();
 		}
 
-		encapsulateIfNotBlock(n.getBody(), arg);
-		printer.println();
-		if (n.getUpdate() != null && !n.getUpdate().isEmpty()) {
-			for (final Expression e : n.getUpdate()) {
+		// Infinite: for (;;)  ->  loop { body }
+		if (!hasInit && compare.isEmpty() && !hasUpdate) {
+			printer.print("loop ");
+			encapsulateIfNotBlock(n.getBody(), arg);
+			return;
+		}
+
+		// Fallback: { <init>; while <cond> { <body>; <update>; } }
+		printer.println("{");
+		printer.indent();
+		if (hasInit) {
+			isMutating = true;
+			for (final Expression e : init) {
 				e.accept(this, arg);
 				printer.println(";");
 			}
-			printer.unindent();
-			printer.println(" }");
+			isMutating = false;
 		}
-		if (n.getInitialization() != null && !n.getInitialization().isEmpty()) {
-			printer.unindent();
-			printer.println(" }");
+		if (compare.isPresent()) {
+			printer.print("while ");
+			compare.get().accept(this, arg);
+		} else {
+			printer.print("loop");
 		}
+		printer.println(" {");
+		printer.indent();
+		printBodyUnwrapped(n.getBody(), arg);
+		if (hasUpdate)
+			for (final Expression e : update) {
+				e.accept(this, arg);
+				printer.println(";");
+			}
+		printer.unindent();
+		printer.println("}");
+		printer.unindent();
+		printer.println("}");
+	}
+
+	boolean isNameExpr(final Expression e, final String varName) {
+		return e instanceof NameExpr ne && ne.getNameAsString().equals(varName);
+	}
+
+	boolean isIncrementOf(final Expression e, final String varName) {
+		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT) && isNameExpr(
+			ue.getExpression(),
+			varName);
+	}
+
+	boolean isDecrementOf(final Expression e, final String varName) {
+		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) && isNameExpr(
+			ue.getExpression(),
+			varName);
 	}
 
 	@Override
@@ -883,7 +942,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (!thenBlock) {
 			printer.unindent();
 			printer.println();
-			printer.println("}");
+			printer.print("}");
 		}
 		if (n.getElseStmt().isPresent()) {
 			if (thenBlock)
@@ -900,7 +959,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (!(elseIf || elseBlock)) {
 				printer.unindent();
 				printer.println();
-				printer.println("}");
+				printer.print("}");
 			}
 		}
 	}
@@ -1410,20 +1469,37 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 
 		printer.print(" => ");
-		Statement first = n.getStatements().getFirst().orElse(null);
-		if (n.getStatements().size() == 1 && first != null && first.isExpressionStmt()) {
-			first.asExpressionStmt().getExpression().accept(this, arg);
-			printer.println(",");
-		} else {
-			printer.println(" {");
-			printer.indent();
-			for (final Statement s : n.getStatements()) {
-				s.accept(this, arg);
-				printer.println();
+
+		final List<Statement> stmts = n.getStatements();
+		final boolean isLast = this.lastSwitchEntry;
+
+		// Single return / expression statement -> value form
+		if (stmts.size() == 1) {
+			final Statement first = stmts.get(0);
+			if (first instanceof ReturnStmt rs) {
+				if (rs.getExpression().isPresent())
+					rs.getExpression().get().accept(this, arg);
+				printer.println(isLast ? "" : ",");
+				return;
 			}
-			printer.unindent();
-			printer.println("}");
+			if (first instanceof ExpressionStmt es) {
+				es.getExpression().accept(this, arg);
+				printer.println(isLast ? "" : ",");
+				return;
+			}
 		}
+
+		// Block form (drop unlabeled break)
+		printer.println(" {");
+		printer.indent();
+		for (final Statement s : stmts) {
+			if (s instanceof BreakStmt bs && bs.getLabel().isEmpty())
+				continue;
+			s.accept(this, arg);
+			printer.println();
+		}
+		printer.unindent();
+		printer.println(isLast ? "}" : "},");
 	}
 
 	@Override
@@ -1434,13 +1510,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.println(" {");
 		if (n.getEntries() != null) {
 			printer.indent();
-			for (final SwitchEntry e : n.getEntries()) {
-				e.accept(this, arg);
+			final int size = n.getEntries().size();
+			for (int i = 0; i < size; i++) {
+				this.lastSwitchEntry = (i == size - 1);
+				n.getEntries().get(i).accept(this, arg);
 			}
 			printer.unindent();
 		}
 		printer.print("}");
-
 	}
 
 	@Override
@@ -1637,31 +1714,24 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			final VariableDeclarator v = i.next();
 			v.accept(this, n.getCommonType());
 			if (i.hasNext())
-				printer.print("; ");
+				printer.println(";");
 		}
 	}
 
 	@Override
 	public void visit(final VariableDeclarator n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		String name = acceptAndCut(n.getName(), arg);
 
 		if (!this.isVarDeclStmt) {
-			printer.print(name);
+			n.getName().accept(this, arg);
 			return;
 		}
 
-		boolean isConstant = false;
-		if (Character.isUpperCase(name.charAt(0))) {
-			printer.print("const ");
-			isConstant = true;
-		} else {
-			printer.print("let ");
-			//			if (idTracker.isChanged(name, n)) {
-			//				printer.print("mut ");
-			//			}
-		}
-		printer.print(name);
+		printer.print("let ");
+		if (isMutating)
+			printer.print("mut ");
+
+		visit(n.getName(), arg);
 		boolean isInitializedArray = n.getInitializer().isPresent() && (n
 			.getInitializer()
 			.get() instanceof ArrayInitializerExpr || n
@@ -1669,13 +1739,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			.get() instanceof ArrayCreationExpr);
 		if (arg instanceof Type t && !isInitializedArray) {
 			printer.print(": ");
-			String tmp = acceptAndCut(t, null);
-
-			if (isConstant && tmp.equals("String")) {
-				printer.print("&'static str");
-			} else {
-				printer.print(tmp);
-			}
+			t.accept(this, arg);
 		}
 		if (n.getInitializer().isPresent()) {
 			if (!isInitializedArray)
@@ -1719,12 +1783,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printJavaComment(n.getComment().orElse(null), arg);
 
 		List<Parameter> parameters = n.getParameters();
-		boolean printPar = n.isEnclosingParameters();
 
 		printer.print("|");
-		if (printPar) {
-			printer.print("(");
-		}
 		if (parameters != null) {
 			for (Iterator<Parameter> i = parameters.iterator(); i.hasNext(); ) {
 				Parameter p = i.next();
@@ -1734,10 +1794,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				}
 			}
 		}
-		if (printPar) {
-			printer.print(")");
-		}
-		printer.print("|");
+		printer.print("| ");
 
 		Statement body = n.getBody();
 		if (body instanceof ExpressionStmt stmt) {
@@ -2000,6 +2057,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.println("*/");
 	}
 
+	boolean isEmbeddedInStmt(UnaryExpr n) {
+		Node parent = n.getParentNode().get();
+		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
+	}
+
 	private String toSnakeIfNecessary(String n) {
 		String name = transpiler.nameOf(n);
 		if (name != null)
@@ -2063,6 +2125,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 		}
 		printer.print(")");
+	}
+
+	void printBodyUnwrapped(final Statement n, final Object arg) {
+		if (n instanceof BlockStmt bs) {
+			for (final Statement s : bs.getStatements()) {
+				s.accept(this, arg);
+				printer.println();
+			}
+		} else {
+			n.accept(this, arg);
+			printer.println();
+		}
 	}
 
 	private void printOrphanCommentsBeforeThisChildNode(final Node node) {
@@ -2153,11 +2227,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (javacomment != null) {
 			javacomment.accept(this, arg);
 		}
-	}
-
-	boolean isEmbeddedInStmt(UnaryExpr n) {
-		Node parent = n.getParentNode().get();
-		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
 	}
 
 	String replaceLengthAtEnd(String fieldAccess) {

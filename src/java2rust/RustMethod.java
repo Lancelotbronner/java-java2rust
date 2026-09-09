@@ -1,12 +1,16 @@
 package java2rust;
 
 import com.github.javaparser.ast.body.MethodDeclaration;
+import com.github.javaparser.ast.comments.Comment;
+import com.github.javaparser.ast.expr.AnnotationExpr;
 import com.github.javaparser.ast.type.ReferenceType;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
 import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -20,6 +24,8 @@ public class RustMethod implements IRustFunction {
 	private final RustParams params;
 	private final Set<ResolvedType> thrown = new HashSet<>();
 	private final RustCalls calls = new RustCalls();
+	public final List<Comment> orphans = new ArrayList<>();
+	public final List<String> attributes = new ArrayList<>();
 	public RustItem item;
 	private String returnType;
 	private String body;
@@ -32,6 +38,11 @@ public class RustMethod implements IRustFunction {
 		this.visibility = RustVisibility.pub(java.isPublic());
 		this.name = Java2Rust.camelCaseToSnakeCase(java.getNameAsString());
 		params = new RustParams(RustSelf.REF, java.getParameters());
+		for (AnnotationExpr a : java.getAnnotations()) {
+			String attr = toRustAttribute(a);
+			if (attr != null)
+				attributes.add(attr);
+		}
 	}
 
 	public void analyze(JavaTranspiler transpiler, RustItem item) {
@@ -45,9 +56,9 @@ public class RustMethod implements IRustFunction {
 			thrown.add(ty.resolve());
 		// Method analysis
 		String successType = transpiler.describe(java.getType());
-		returnType = java.getType().isVoidType() ? " " : " -> %s ".formatted(successType);
+		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
 		if (java.getBody().isPresent())
-			body = transpiler.describe(java.getBody().orElse(null), this);
+			body = " " + transpiler.describe(java.getBody().orElse(null), this);
 		else
 			body = ";";
 		if (!thrown.isEmpty()) {
@@ -60,9 +71,42 @@ public class RustMethod implements IRustFunction {
 		}
 	}
 
+	private String commentPrefix() {
+		StringBuilder sb = new StringBuilder();
+		for (Comment orphan : orphans) {
+			String rendered = Java2Rust.renderComment(orphan);
+			if (!rendered.isEmpty())
+				sb.append(rendered).append('\n');
+		}
+		String comment = Java2Rust.renderComment(java.getComment().orElse(null));
+		if (!comment.isEmpty())
+			sb.append(comment).append('\n');
+		return sb.toString();
+	}
+
+	private String attributesPrefix() {
+		StringBuilder sb = new StringBuilder();
+		for (String attr : attributes)
+			sb.append(attr).append('\n');
+		return sb.toString();
+	}
+
+	/// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.
+	private static String toRustAttribute(AnnotationExpr a) {
+		return switch (a.getName().getIdentifier()) {
+			case "Test" -> "#[test]";
+			default -> null;
+		};
+	}
+
 	@Override
 	public String toString() {
-		return visibility + "fn " + name + typarams + params + returnType + body;
+		return commentPrefix() + attributesPrefix() + visibility + "fn " + name + typarams + params + returnType + body;
+	}
+
+	/// Renders this method as a trait method declaration (no `pub` visibility).
+	public String toTraitMethod() {
+		return commentPrefix() + "fn " + name + typarams + params + returnType + body;
 	}
 
 	@Override

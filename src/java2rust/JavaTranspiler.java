@@ -9,6 +9,7 @@ import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.quality.NotNull;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
+import com.github.javaparser.resolution.types.ResolvedReferenceType;
 import com.github.javaparser.resolution.types.ResolvedType;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
@@ -30,6 +31,25 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 public final class JavaTranspiler {
+	/// Built-in mapping from common JDK types to their Rust equivalents.
+	/// Consulted in describeViaId before the /* Java */ fallback so that
+	/// params and locals agree on how JDK types are rendered.
+	private static final Map<String, String> JDK_TYPES = Map.ofEntries(
+		Map.entry("java.lang.String", "String"),
+		Map.entry("java.lang.Integer", "i32"),
+		Map.entry("java.lang.Long", "i64"),
+		Map.entry("java.lang.Double", "f64"),
+		Map.entry("java.lang.Float", "f32"),
+		Map.entry("java.lang.Boolean", "bool"),
+		Map.entry("java.lang.Byte", "i8"),
+		Map.entry("java.lang.Short", "i16"),
+		Map.entry("java.lang.Character", "u16"),
+		Map.entry("java.lang.Object", "()"),
+		Map.entry("java.util.List", "Vec"),
+		Map.entry("java.util.Map", "HashMap"),
+		Map.entry("java.util.Set", "HashSet")
+	);
+
 	public final List<RustJar> crates = new ArrayList<>();
 	public final JavaSymbolSolver solver;
 	public final TranspilerTypeSolver externalTypeSolver;
@@ -246,6 +266,8 @@ public final class JavaTranspiler {
 	private String describeViaId(@NotNull String id, Supplier<String> insert) {
 		if (names.get(id) instanceof String name)
 			return name;
+		if (JDK_TYPES.get(id) instanceof String mapped)
+			return mapped;
 		if (errors.add(id))
 			System.err.printf("Unknown identifier (not related to type solving) '%s'%n", id);
 		//		String name = insert.get().replace(".", "::");
@@ -260,6 +282,17 @@ public final class JavaTranspiler {
 	public String nameOf(String id, String defaultValue) {
 		String name = names.get(id);
 		return name == null ? defaultValue : name;
+	}
+
+	/// Returns true if a reference type should be printed with a leading `&`
+	/// in a method parameter. JDK-mapped types (String, i32, Vec, …) are
+	/// passed by value, so they do not need a reference; custom class
+	/// reference types do.
+	public boolean needsRef(@NotNull ResolvedType ty) {
+		if (!ty.isReferenceType())
+			return false;
+		String id = ty.asReferenceType().getId();
+		return !JDK_TYPES.containsKey(id);
 	}
 
 	public String describe(Expression expr) {

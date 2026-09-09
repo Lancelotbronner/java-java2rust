@@ -23,15 +23,17 @@ public class SwitchTest {
 			impl A {
 				fn day_name(&self, day: i32) -> String {
 					match day {
-						1 => "Monday", 
-						2 => "Tuesday", 
-						_ => "Unknown" 
+						1 => "Monday",
+						2 => "Tuesday",
+						_ => "Unknown",
 					}
 				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	//TODO: Add test for switch expression
 
 	@Test
 	public void canConvertSwitchWithBlocks() {
@@ -41,12 +43,15 @@ public class SwitchTest {
 					switch (code) {
 						case 1:
 							System.out.println("one");
+							System.out.println(1);
 							break;
 						case 2:
 							System.out.println("two");
+							System.out.println(2);
 							break;
 						default:
 							System.out.println("other");
+							System.out.println(code);
 					}
 				}
 			}
@@ -59,12 +64,15 @@ public class SwitchTest {
 					match code {
 						1 => {
 							System::out.println("one");
+							System::out.println(1);
 						},
 						2 => {
 							System::out.println("two");
+							System::out.println(2);
 						},
 						_ => {
 							System::out.println("other");
+							System::out.println(code);
 						}
 					}
 				}

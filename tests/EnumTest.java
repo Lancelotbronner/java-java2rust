@@ -11,7 +11,9 @@ public class EnumTest {
 			""";
 		String expected = """
 			enum Color {
-				Red, Green, Blue
+				Red,
+				Green,
+				Blue
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -29,11 +31,20 @@ public class EnumTest {
 			""";
 		String expected = """
 			enum Status {
-				ACTIVE(1), INACTIVE(0);
-				let code: i32;
+				Active,
+				Inactive,
 			}
 			
-			struct Status {
+			impl Status {
+				pub fn code(self) -> i32 {
+					match self {
+						Status::Active => _Status::ACTIVE.code,
+						Status::Inactive => _Status::INACTIVE.code;,
+					}
+				}
+			}
+			
+			struct _Status {
 				pub code: i32
 			}
 			

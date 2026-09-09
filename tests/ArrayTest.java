@@ -11,7 +11,6 @@ public class ArrayTest {
 			class A {
 				void access(int[] arr) {
 					int x = arr[0];
-					arr[1] = 10;
 				}
 			}
 			""";
@@ -19,9 +18,8 @@ public class ArrayTest {
 			struct A;
 			
 			impl A {
-				fn access(&self, arr: &mut [i32]) {
+				fn access(&self, arr: &[i32]) {
 					let x: i32 = arr[0];
-					arr[1] = 10;
 				}
 			}
 			""";

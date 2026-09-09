@@ -7,6 +7,8 @@ public class RustParam {
 	public boolean isMutable;
 	public final String name;
 	private String type;
+	private boolean needsRef;
+	private boolean isArray;
 	private String cache;
 
 	public RustParam(Parameter java) {
@@ -16,18 +18,33 @@ public class RustParam {
 
 	public void analyze(JavaTranspiler transpiler) {
 		type = transpiler.describe(java.getType());
+		needsRef = transpiler.needsRef(java.getType().resolve());
+		isArray = java.getType().isArrayType();
 		cache = toRust();
 	}
 
 	private String toRust() {
 		StringBuilder sb = new StringBuilder();
-		if (isMutable)
-			sb.append("mut ");
-		sb.append(name);
-		sb.append(": ");
-		if (java.getType().isReferenceType())
-			sb.append("&");
-		sb.append(type);
+		if (isArray) {
+			// describe(int[]) returns &[T]; for mutable, transform to &mut [T]
+			String refType = (isMutable && type.startsWith("&"))
+				? "&mut " + type.substring(1)
+				: type;
+			sb.append(name).append(": ").append(refType);
+		} else if (needsRef) {
+			// Non-array reference types: name: &Type or name: &mut Type
+			sb.append(name).append(": ");
+			if (isMutable)
+				sb.append("&mut ");
+			else
+				sb.append("&");
+			sb.append(type);
+		} else {
+			// Value types (primitives, JDK-mapped): mut name: Type
+			if (isMutable)
+				sb.append("mut ");
+			sb.append(name).append(": ").append(type);
+		}
 		return sb.toString();
 	}
 

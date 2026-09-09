@@ -44,10 +44,15 @@ public class RustEnum extends RustItem {
 		return field;
 	}
 
+	private String commentPrefix() {
+		String comment = Java2Rust.renderComment(java.getComment().orElse(null));
+		return comment.isEmpty() ? "" : comment + "\n";
+	}
+
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-
+		sb.append(commentPrefix());
 		sb.append(visibility);
 		sb.append("enum ");
 		sb.append(name);

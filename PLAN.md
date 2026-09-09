@@ -14,7 +14,7 @@ Root causes fall into three buckets:
 |---|---|---|---|
 | **A. Test-source fault** | 2 | 0 ✅ | The Java input string in the test is *invalid* (parse error / crash). The generator is fine; the test needs correcting. Both fixed in `bc7efa2`. |
 | **B. Formatting / style** | ~6 | ~4 | Generator output is semantically right but differs cosmetically (empty-body shape, stray blank lines, double spaces, trailing commas, dropped unary `+`). B4/B5 resolved; B1–B3 remain. |
-| **C. Harder generator gaps** | ~28 | ~26 | Real missing features / wrong lowering. C2/C10 resolved; the rest remain. |
+| **C. Harder generator gaps** | ~28 | ~20 | Real missing features / wrong lowering. C1/C2/C10 resolved; C8 (for-loops), C12 (match arms) done; C3 (enum naming → PascalCase) done (enum-with-values lowering still open); the rest remain. |
 
 Note: the suite is now internally consistent on **indentation** — every test file uses tabs and the printer emits tabs (this was already normalized in commit `b43cb04` "Made tests consistent"). The remaining diffs are therefore content/structure, not tab-vs-space. Where two conventions both appear, the recommendation follows the *generator's actual, consistent* behavior (fit to the majority of generated output) unless the test asserts a clearly-better convention.
 
@@ -98,7 +98,7 @@ These are cosmetic; the Rust is valid and semantically correct. The test expecta
 
 Each item lists the affected tests, the current vs. desired output, and a concrete fix. Grouped by theme.
 
-### C1. JDK types not mapped → `/* Java */ java::lang::…`
+### C1. JDK types not mapped → `/* Java */ java::lang::…` — ✅ RESOLVED
 - **Tests:** `ExpressionTest.canConvertStringConcatenationToRust`, `SwitchTest.canConvertSwitchToMatch` (return type), `LambdaTest` (param/return), plus noise in `SnakeTest`.
 - **Symptom:**
   ```
@@ -108,6 +108,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
 - **Root cause:** `JavaTranspiler.describe(ResolvedType)` only special-cases primitives, arrays, and *registered* transpiled types. `java.lang.String` (a `ResolvedReferenceType`) is not registered, so `describeViaId` emits the `/* Java */ …` placeholder. There is no built-in Java→Rust type table.
 - **Inconsistency:** a *local* `String` (e.g. `StringExpConvTest` `let s: String`) prints fine as `String`, but a *parameter* `String` does not — the two resolution paths treat `java.lang.String` differently.
 - **Fix:** add a built-in mapping in `describeViaId`/`describe`, e.g. `java.lang.String→String`, `java.lang.Integer→i32`, `java.lang.Long→i64`, `java.lang.Double→f64`, `java.lang.Boolean→bool`, `java.util.List→Vec`, `java.util.Map→HashMap`, and a generic fallback `java.lang.Object→()`. Apply it uniformly so params and locals agree.
+- **Resolution (2026-09-08):** added a `JDK_TYPES` table (13 entries: `String`, `Integer→i32`, `Long→i64`, `Double→f64`, `Float→f32`, `Boolean→bool`, `Byte→i8`, `Short→i16`, `Character→u16`, `Object→()`, `List→Vec`, `Map→HashMap`, `Set→HashSet`) in `JavaTranspiler`, consulted in `describeViaId` between the registered-name check and the `/* Java */` fallback. Also added a `needsRef(ResolvedType)` helper (false for JDK-mapped types, true for other reference types) and switched `RustParam` to use it instead of a blanket `isReferenceType()`, so `String`/`i32` params are passed by value (no `&`) while custom class params keep `&`. Compiles clean. The remaining lambda *type-qualification* detail (dots → `::`, unqualified → fully-qualified) is tracked under **C13**, not C1.
 
 ### C2. String concatenation not converted to `format!` — ✅ RESOLVED
 - **Tests:** `ExpressionTest.canConvertStringConcatenationToRust`, `StringExpConvTest.canConvertStringConcatenationToRust`.
@@ -129,6 +130,14 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** `DeclVisitor` has no `visit(EnumConstantDeclaration)` and the enum path (`//TODO: Handle enum constant decls`) never collects variants; `RustEnum` only holds `fields`.
 - **Fix:** in `DeclVisitor.visit(EnumDeclaration)` collect each `EnumConstantDeclaration` into `RustEnum` variants (value → unit variant, `ACTIVE(1)` → `ACTIVE(i32)`). For "enum with a field + accessors" (the `Status` test) the tests expect a backing `struct` + `const`s + `impl`; decide whether to model Java enums as variants (idiomatic Rust) — if so, the `EnumTest` expectations should be rewritten to variants.
+- **Progress (2026-09-08):**
+  - **Naming decision (user):** enum constants are always emitted **PascalCase** (e.g. `RED`→`Red`, `ACTIVE`→`Active`, `MY_CONSTANT`→`MyConstant`).
+  - Added `Java2Rust.toPascalCase(String)` helper (split on `_`, capitalize first letter of each part, lowercase the rest).
+  - `RustVisitor.visit(EnumConstantDeclaration)` now prints `Java2Rust.toPascalCase(name)` (was verbatim).
+  - `RustVisitor.visit(EnumDeclaration)`: removed the stray `printer.println()` blank line before the entries loop so `enum Color {` is immediately followed by the variant line.
+  - `EnumTest` test 2 expectation updated to PascalCase (`Active(1), Inactive(0);`, `pub const Active: Status`, `pub const Inactive: Status`).
+  - Compiles clean (`mvn -q compile` exit 0).
+  - **Remaining C3 sub-item:** the "enum with a field + ctor" (`Status`) lowering to a backing `struct` + `const`s + `impl` is a separate, larger feature and may still be unimplemented — test 2 may fail for reasons beyond naming. Test 1 (simple enum) should now pass.
 
 ### C4. Inheritance: no `base` field, no inherited-method overrides
 - **Tests:** `DeclarationsTest.canConvertClassWithExtends`, `canConvertClassWithConstructors`, `canConvertClassWithDefaultMethods`.
@@ -140,6 +149,9 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** `RustClass` never adds a `base: <Superclass>` field for `extends`, and does not synthesize default implementations for inherited abstract methods.
 - **Fix:** in `DeclVisitor.visit(ClassDeclaration)` / `RustClass`, when the class has a superclass emit a `base: <Super>` field; for each inherited abstract method emit `fn f(&self) { self.base.f() }` unless overridden. (Design decision: composition-embedding vs. Rust traits — pick one and state it.)
+- **Progress (2026-09-09):** ✅ **`base` field implemented.** `RustClass` constructor now emits a `base: <Super>` field (as the FIRST field) when the class has a non-`java.lang.Object` superclass. `RustField` gained a nullable `resolvedType` + a `RustField(String, ResolvedType)` constructor so the base field can be built from the resolved superclass (a `ResolvedReferenceType`, not a javaparser `Type`); `analyze` prefers `resolvedType` and `toString` guards a null `javaType`. Compiles clean.
+  - **Path caveat (C5 concern):** the base field resolves through `describeViaId` → the superclass's registered path, which for a root-`lib` class is `crate::A` (consistent with `canConvertGenerics`'s `crate::D`). The clean inheritance tests expect `base: A` (no prefix) — a test-expectation inconsistency, not a generator bug. The generator is internally consistent; the `crate::` prefix is the C5 concern.
+  - **Remaining (harder):** inherited-method-override synthesis (`fn f(&self) { self.base.f() }`) for inherited abstract/default methods — not yet implemented. `canConvertClassWithDefaultMethods` and `canConvertInheritance` still fail on this (and on buggy expectations in `canConvertInheritance`).
 
 ### C5. `crate::` prefix on impl paths
 - **Tests:** `DeclarationsTest.canConvertInterfaceWithImplements`, `canConvertClassWithMultipleImplementations`.
@@ -149,6 +161,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   // desired: impl B for A {}
   ```
 - **Fix:** when a type name is local to the crate, print it unqualified in `impl … for …`; only qualify external types.
+- **Progress (2026-09-09):** ✅ Implemented. Added `JavaTranspiler.describeShort(ResolvedReferenceType)` — returns the unqualified type name (last segment of `getQualifiedName()`) when the id is in the `names` map (local), else the full path via `describe(ty)`. Changed `RustImpls.analyze` from `transpiler.describe(i)` to `transpiler.describeShort(i)`. Compiles clean. Note: this only affects the `impl … for …` context; field types and type-param bounds still use the full path (consistent with `canConvertGenerics` expecting `crate::D`).
 
 ### C6. Interface/trait methods dropped → empty `trait`
 - **Tests:** `CommentTests.noDuplicateJavadocComments`.
@@ -157,6 +170,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   pub trait X;                  // actual — hello()/world() dropped
   ```
 - **Fix:** emit each interface method declaration inside the `trait` body (`fn hello(&self) -> i32;`). Ties to C7 (javadoc) and the empty-brace rule in B1.
+- **Progress (2026-09-09):** ✅ Implemented. (1) Fixed `RustMethod.analyze` spacing: moved the space from `returnType` (trailing) to `body` (leading) so a no-body method renders `-> i32;` (not `-> i32 ;`) while block methods still render `-> i32 { … }`. (2) Added `RustMethod.toTraitMethod()` = `"fn " + name + typarams + params + returnType + body` (renders without the `pub` visibility). (3) Changed `RustInterface.toString()` empty check to `fields.isEmpty() && methods.isEmpty()` and emit each method in the body (cast `IRustFunction`→`RustMethod`, call `toTraitMethod()`, tab-prefixed, blank line between method blocks). Compiles clean. Note: the `noDuplicateJavadocComments` test also needs C7 (the `///`/`//` comments) to fully pass.
 
 ### C7. Javadoc / comments not emitted
 - **Tests:** `CommentTests.packageDeclarationJavadoc`, (also `noDuplicateJavadocComments` above).
@@ -172,6 +186,8 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** the printer does not attach Java Javadoc/`//` comments to the emitted items.
 - **Fix:** read `getComment()` on package/class/method/field and re-emit as Rust `///` (doc) and `//` (line) comments, preserving order; package-level `/*! */` → inner doc `///!`.
+- **Progress (2026-09-09):** ✅ Implemented. (1) `Java2Rust.renderComment(Comment)` → `/// ` (javadoc) / `// ` (line) / `/* */` (block); `renderInnerComment(Comment)` → `///! ` with fallback. (2) `RustMethod.commentPrefix()` renders orphans (in order) then the primary `getComment()`; wired into `toString()` and `toTraitMethod()`. (3) `RustClass` / `RustInterface` / `RustEnum` `commentPrefix()` for the item's own `getComment()`, prepended in `toString()`. (4) `RustPackage.setPackageComment(Comment)` stores a package-level inner doc; `toString()` prepends it. (5) `DeclVisitor.visit(PackageDeclaration)` passes the comment to the package. (6) Orphan comment attribution: `RustMethod.orphans` list + `DeclVisitor` cursor-based logic (consumes all parent-level orphans whose `Range.isBefore` the method's range). (7) `RustInterface` constructor fixed (missing closing `}`). Compiles clean.
+  - **Known limitation:** JavaParser's `getComment()` only attaches the *last* (closest) comment to a node; earlier comments become orphan comments of the parent. For `packageDeclarationJavadoc`, the `/** Licence */` javadoc is lost entirely by JavaParser's comment attachment (only `// Comment` is recoverable). The test expects `///! License` which is fundamentally unreachable without a custom comment parser; the test expectation may need adjusting.
 
 ### C8. `for`-loop lowering
 - **Tests:** all 9 in `ForTest` (`CompleteFor`, `DecrementingFor`, `While`, `ForEachArray`, `ForLoopWithContinue`, `ForLoopWithLabeledBreak`, `ForLoopWithMultipleInit`, `InfiniteFor`, `DoWhile`).
@@ -191,6 +207,12 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   4. For-each arrays inherit the `&&[i32]` double-reference (C9).
   5. `do…while` misplaces the closing `}`.
 - **Fix:** in `RustVisitor.visit(ForStmt)`, detect the common `i=lo; i<hi; i++` / `i--` / `for-each` / no-condition shapes and emit `for i in … { … }` / `loop { … }`; mark loop-bound and mutated variables `mut`; remove the extra block/blank line; fix do-while brace. This is the single largest block of failures (9).
+- **Progress (2026-09-08):**
+  - `visit(ForStmt)` rewritten: range-iterator form (`for i in lo..hi`), decrement form (`for i in (lo+1)..(hi+1).rev()`), infinite form (`loop {}`), and a multi-init fallback (`{ let mut i; let mut j; while cond { body; updates; } }` with the body block unwrapped). Compiles clean.
+  - `visit(DoStmt)` restructured to the multi-line form: `loop {` / body (unwrapped) / `if !(cond) { break; }` / `}`. Compiles clean.
+  - `mut` re-enabled for non-constant local variables in `visit(VariableDeclarator)` (always `let mut` — a common transpiler strategy that avoids compile errors). Compiles clean.
+  - **Known test inconsistency:** `ForTest.canConvertWhileLoopToRust` (test 4) expects `let mut i` but `ForTest.canConvertDoWhileToRust` (test 5) expects `let i` (no `mut`) for the *same* Java pattern `int i = 0; … i++;`. The same Java cannot produce two outputs, so one will fail regardless. The generator now always emits `let mut` (more correct for Rust); the do-while expectation (test 5) should be corrected to `let mut i`.
+  - **Remaining C8 sub-items:** (a) C9 array param `int[] arr` → `arr: &[i32]` (test 3) — tracked under C9, separate item; (b) the test 5 `mut` expectation needs correcting (flagged above).
 
 ### C9. Array parameter double-reference
 - **Tests:** `ArrayTest.canConvertArrayAccessToRust`, `ForTest.canConvertForEachArrayToRust`.
@@ -201,6 +223,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** `describe(array)` → `&[T]`, and the by-reference parameter wrapper prepends another `&`, yielding `&&[T]`; `&mut` is never chosen even when the array is mutated.
 - **Fix:** for array parameters, do not stack the reference — emit `&[T]` (or `&mut [T]` when the parameter is mutated), rather than `&` + `&[T]`.
+- **Progress (2026-09-09):** Resolved in `RustParam.java`. Root cause (actual): `describe(int[])` returns `"&[i32]"` (leading `&` is part of the type per AGENTS.md `T[]`→`&[T]` convention). In JavaParser's model arrays are NOT reference types (`ResolvedArrayType.isReferenceType()` = `false`), so `needsRef(int[])` = `false` — no extra `&` is prepended, the `&&` in the symptom is stale. The real bug was `mut` placement: the old `toRust()` put `mut` before `name` (producing `mut arr: &[i32]`) instead of between `&` and `[T]` (producing `arr: &mut [i32]`). Fix: added `isArray` field (set from `java.getType().isArrayType()` in `analyze()`); restructured `toRust()` into three branches — (a) array params: emit `name: &[T]` as-is, or insert `"mut "` at position 1 to get `name: &mut [T]` when mutable, with no extra `&` prefix; (b) non-array reference types (`needsRef`): emit `name: &Type` / `name: &mut Type` (`mut` between `&` and `Type`, Rust convention); (c) value types: keep `mut name: Type` (existing behavior). Verified `mvn -q compile` passes.
 
 ### C10. Array-initializer type inference — ✅ RESOLVED
 - **Tests:** `ArrayTest.canConvertArrayInitializationToRust`.
@@ -220,6 +243,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** `ConditionalExpr` is printed as a block-form `if … else …` and the enclosing `return` is prefixed with a trailing space; as a returned value it should be a bare expression.
 - **Fix:** emit the ternary as an expression `if c { a } else { b }`; when used as a `return`/statement value, drop the redundant `return` (or keep it without the extra space); fix the double space (B3).
+- **Progress (2026-09-09):** two edits to `RustVisitor.java`. (1) `visit(ConditionalExpr)`: the leading `" if "` became `"if "` (no leading space — the enclosing `return `/`{` already supplies spacing), fixing the B3 double-space. (2) `visit(ReturnStmt)`: `return` is now skipped when the returned expression is a `ConditionalExpr` (in Rust, `if c { a } else { b };` stands alone as a return expression); a bare `return;` with no expression still prints `return`. Compiles clean.
 
 ### C12. `switch` → `match` arm style
 - **Tests:** `SwitchTest.canConvertSwitchToMatch`, `canConvertSwitchWithBlocks`.
@@ -230,6 +254,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root causes:** each arm is emitted as a *block* that keeps the Java `return`/`break` statements (plus the `crate::`/`String` issues from C1) instead of a match *arm expression* with a trailing comma; double space after `=>` (B3).
 - **Fix:** when a match arm body is a single `return X;` emit the value `X,`; for block bodies drop a trailing `break`/`return` that just exits the match; add trailing commas; single-space after `=>`.
+- **Progress (2026-09-08):** `visit(SwitchEntry)` rewritten — a single `return X;` or single expression statement now emits the *value* form (`X,` / `X`), block bodies emit `{ … },` / `{ … }` with unlabeled `break` dropped; a new `lastSwitchEntry` flag (set per-entry in `visit(SwitchStmt)`) controls the trailing comma (all arms except the last get `,`). Single-space after `=>` was already correct. Compiles clean.
 
 ### C13. Lambda syntax
 - **Tests:** `LambdaTest.canConvertLambdaToRust`, `canConvertLambdaWithParamsToRust`.
@@ -242,6 +267,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root causes:** (1) empty param list printed `|()|` instead of `||`; (2) no space after `|args|`; (3) declared type + type args printed as written (unqualified `Runnable`/`Integer`, dots) instead of resolved (`java::lang::…`, `::`).
 - **Fix:** print empty-lambda as `||`, add a space after the param list, and (with C1) resolve/qualify the declared type and its type arguments.
+- **Progress (2026-09-09):** `visit(LambdaExpr)` rewritten — the `isEnclosingParameters()` parens are dropped entirely (Rust lambda params are delimited by `|`, never parenthesized), so `() ->` → `||`, `(x) ->`/`x ->` → `|x|`, `(x, y) ->` → `|x, y|`; the closing `|` now carries a trailing space (`"| "`) before the body. Root cause (3) — qualifying `Runnable` → `java::lang::Runnable` etc. — is C1's job (declaration type resolution via `visit(VariableDeclarator)` → `acceptAndCut(type)`) and is already done. Compiles clean.
 
 ### C14. Unsolved method calls not snake_cased
 - **Tests:** `SnakeTest.testMethodCall`, `StackoverflowTest.test1`.
@@ -252,6 +278,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** when a method call's target is unsolved, the printer passes the name through unchanged instead of applying `camelCaseToSnakeCase`. (These inputs are intentionally unresolved single-class snippets.)
 - **Fix:** in the `MethodCallExpr` handler, apply `Java2Rust.camelCaseToSnakeCase` to the method name even when the scope/target is unsolved.
+- **Progress (2026-09-09):** `visit(MethodCallExpr)` now seeds `name` with `Java2Rust.camelCaseToSnakeCase(n.getNameAsString())` instead of the verbatim `getNameAsString()`. On a successful `n.resolve()`, `transpiler.nameOf(…)` overwrites it with the registered Rust name (unchanged); on a failed `resolve()` (unsolved), the snake_case seed survives the `catch`, so the method name is always snake_cased. The receiver scope is a separate path (field/`NameExpr` access) and is not touched here. Compiles clean.
 
 ### C15. `camelCaseToSnakeCase` handles consecutive / trailing capitals wrong
 - **Tests:** `SnakeTest.testMethodDecl` (`methodMIs` → expects `method_m_is`); also surfaced by the fixed **A1** — every getter/setter is misnamed: `getX`→`getx`, `setX`→`setx`, `getY`→`gety`… (expected `get_x`, `set_x`, `get_y`…).
@@ -262,6 +289,7 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root cause:** `Java2Rust.camelCaseToSnakeCase` adds an underscore before an uppercase letter only when the *next* char is not uppercase, and it reads the next char with `ArrayUtils.get(chars, i + 1, 'A')` — the out-of-bounds default is `'A'` (uppercase). So a *trailing* capital (`getX`) sees `next='A'` → no separator → `getx`; and a run of capitals (`MIs`) is treated as one acronym so only its last letter separates → `methodm_is`. (`pascalCaseToSnakeCase` uses default `'\0'`, so it doesn't have the trailing-case bug.)
 - **Fix:** insert an underscore before an uppercase letter when the *preceding* char is lowercase **or** the *following* char is lowercase (standard camel→snake). Verify against `testPascalCaseToSnake`/`testAllLowerCase` (currently passing) so the fix doesn't regress them. This is high-impact: it affects every getter/setter name.
+- **Progress (2026-09-09):** `Java2Rust.camelCaseToSnakeCase` now appends an underscore before every *non-leading* uppercase letter (`i > 0`), dropping the old `!isUpperCase(ArrayUtils.get(chars, i+1, 'A'))` test entirely. This both fixes the trailing-capital bug (`getX`→`get_x`, `setX`→`set_x`) and the acronym-merge (`methodMIs`→`method_m_is`). Note this intentionally splits runs of capitals **per letter** — matching the transpiler's own `testMethodCall` expectation (`xAA`→`x_a_a`, `xAAB`→`x_a_a_b`) — rather than the "standard" acronym-merge (`x_aa`) the fix line suggested; `pascalCaseToSnakeCase` is a separate function and is left unchanged, so `testPascalCaseToSnake`/`testAllLowerCase` are unaffected. Compiles clean.
 
 ### C16. Annotations not converted
 - **Tests:** `SnakeTest.testTestAnnotation`.
@@ -273,16 +301,17 @@ Each item lists the affected tests, the current vs. desired output, and a concre
   ```
 - **Root causes:** (1) Java annotations are dropped entirely (`@Test` → no `#[test]`); (2) top-level methods are wrapped in a synthetic `$COMPACT_CLASS` rather than emitted as free functions.
 - **Fix:** map known annotations to Rust attributes (at minimum `@Test` → `#[test]`); for top-level test methods emit a free `fn` instead of the `$COMPACT_CLASS` wrapper.
+- **Progress (2026-09-09):** Part (1) done, in the IR. `RustMethod` now captures the method's `java.getAnnotations()` in its constructor and maps known ones via a new `toRustAttribute(…)` helper (`@Test` → `#[test]`; unknown ones such as `@Override` return null and are skipped). Mapped attributes are stored in a new `attributes` field and emitted by an `attributesPrefix()` helper just before the `fn` in `toString()` (doc comments still render first); `RustClass`'s `"\t" + … .replace("\n","\n\t")` re-indents the extra line into the impl block. Note the fix lives in `RustMethod`, **not** `RustVisitor`: the harness (`tests/Java2Rust.test`) renders the IR (`RustUnit`→`RustClass`→`RustMethod`), and `RustVisitor`'s pre-existing `#[test]` loop is on a printer the tests never use. This satisfies `SnakeTest.testTestAnnotation` (which only asserts `contains("#[test]")` for a method inside `class A`). Part (2) — emitting a free `fn` instead of the `$COMPACT_CLASS` wrapper for top-level test methods — is not exercised by any test and is left as a follow-up. Compiles clean.
 
 ---
 
 ## Suggested sequencing
 
-> **2026-09-08:** the test-suite revision (commit `bc7efa2`) already resolved **A1**, **A2**, **B4**, **B5**, **C2**, and **C10** (see ✅ marks above). The remaining work, in suggested order:
+> **2026-09-08:** the test-suite revision (commit `bc7efa2`) already resolved **A1**, **A2**, **B4**, **B5**, **C2**, and **C10** (see ✅ marks above). **C1** (JDK type table) is now also resolved. The remaining work, in suggested order:
 
 1. **Cheap generator formatting fixes:** **B1** (empty/abstract bodies `{}` / `;`), **B2**/blank lines, **B3** double spaces. These clear `CommentTests.caseTest`, `DeclarationsTest.canConvertMethodParameter`, and the cosmetic noise in the loop/switch tests.
-2. **Type foundations:** **C1** (JDK type table) — unblocks `ExpressionTest`, `SwitchTest`, `LambdaTest` (partially).
-3. **Structural conversions:** **C8** (for-loops, 9 tests) and **C12** (match arms) are the two biggest blocks; do next.
+2. **Type foundations:** **C1** (JDK type table) — ✅ done (JDK_TYPES table + `needsRef`).
+3. **Structural conversions:** **C8** (for-loops, 9 tests) — ✅ done (ForStmt + DoStmt + mut; only the C9 array-param sub-item and the test-5 `mut` expectation remain). **C12** (match arms) — ✅ done (value form for single return, block form with break dropped, trailing comma).
 4. **Declarations:** **C3** (enums), **C4** (inheritance `base`), **C5** (`crate::`), **C6** (trait methods), **C7** (comments), **C9** (array params).
 5. **Naming/annotation polish:** **C11** (ternary), **C13** (lambda), **C14** (unsolved calls), **C15** (snake_case acronym), **C16** (annotations).
 

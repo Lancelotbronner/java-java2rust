@@ -1,5 +1,6 @@
 package java2rust;
 
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
@@ -10,7 +11,8 @@ import java.util.List;
 import java.util.StringJoiner;
 
 public class RustClass extends RustItem {
-	public final ResolvedClassDeclaration decl;
+	public final ClassOrInterfaceDeclaration java;
+	public final ResolvedClassDeclaration resolved;
 	public final List<RustField> fields = new ArrayList<>();
 	public final RustImpls impls;
 	public final RustTyParams typarams = new RustTyParams();
@@ -18,12 +20,18 @@ public class RustClass extends RustItem {
 	RustClass(
 		String name,
 		RustPackage module,
-		ResolvedClassDeclaration decl,
+		ClassOrInterfaceDeclaration java,
+		ResolvedClassDeclaration resolved,
 		RustVisibility visibility
 	) {
 		super(name, module, visibility);
-		this.decl = decl;
+		this.java = java;
+		this.resolved = resolved;
 		impls = new RustImpls(this, typarams);
+		resolved.getSuperClass().ifPresent(superClass -> {
+			if (!superClass.getQualifiedName().equals("java.lang.Object"))
+				fields.add(new RustField("base", superClass));
+		});
 	}
 
 	@Override
@@ -31,13 +39,13 @@ public class RustClass extends RustItem {
 		super.analyze(transpiler);
 		for (RustField field : fields)
 			field.analyze(transpiler, this);
-		typarams.analyze(decl, transpiler);
-		impls.analyze(decl, transpiler);
+		typarams.analyze(resolved, transpiler);
+		impls.analyze(resolved, transpiler);
 	}
 
 	@Override
 	public String id() {
-		return decl.getId();
+		return resolved.getId();
 	}
 
 	public String path() {
@@ -51,9 +59,15 @@ public class RustClass extends RustItem {
 		return field;
 	}
 
+	private String commentPrefix() {
+		String comment = Java2Rust.renderComment(java.getComment().orElse(null));
+		return comment.isEmpty() ? "" : comment + "\n";
+	}
+
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
+		sb.append(commentPrefix());
 		sb.append(visibility);
 		sb.append("struct ");
 		sb.append(name);

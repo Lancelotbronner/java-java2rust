@@ -105,7 +105,7 @@ public class IfElseTest {
 			
 			impl A {
 				fn abs(&self, x: i32) -> i32 {
-					if x > 0 { x } else { -x };
+					return if x > 0 { x } else { -x };
 				}
 			}
 			""";
