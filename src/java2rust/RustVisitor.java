@@ -1477,18 +1477,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (first instanceof ReturnStmt rs) {
 				if (rs.getExpression().isPresent())
 					rs.getExpression().get().accept(this, arg);
-				printer.println(isLast ? "" : ",");
+				printer.println(",");
 				return;
 			}
 			if (first instanceof ExpressionStmt es) {
 				es.getExpression().accept(this, arg);
-				printer.println(isLast ? "" : ",");
+				printer.println(",");
 				return;
 			}
 		}
 
 		// Block form (drop unlabeled break)
-		printer.println(" {");
+		printer.println("{");
 		printer.indent();
 		for (final Statement s : stmts) {
 			if (s instanceof BreakStmt bs && bs.getLabel().isEmpty())

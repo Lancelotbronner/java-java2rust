@@ -18,7 +18,6 @@ The 23 failures cluster into nine themes. Resolved items from earlier runs (JDK 
 | 4 | `impl X for A` printed `crate::X` | `DeclarationsTest.canConvertInterfaceWithImplements`, `.canConvertClassWithMultipleImplementations` |
 | 5 | Inherited-method override not synthesized | `DeclarationsTest.canConvertClassWithDefaultMethods` (also `.canConvertInheritance`) |
 | 6 | Full inheritance chain + getter/setter body style | `DeclarationsTest.canConvertInheritance` |
-| 8 | Abstract (no-body) method `;` not `{}` | `DeclarationsTest.canConvertClassWithDefaultMethods`, `.canConvertClassWithStaticMethods` |
 | 9 | Static method takes `&self` | `DeclarationsTest.canConvertClassWithStaticMethods` |
 | 10 | `for` loop variable not `mut` | `ForTest.canConvertWhileLoopToRust` |
 | 11 | `do…while` (`mut` + break style + stray blank line) | `ForTest.canConvertDoWhileToRust` |
@@ -31,7 +30,7 @@ The 23 failures cluster into nine themes. Resolved items from earlier runs (JDK 
 | 18 | Package inner doc `///!` lost | `CommentTests.packageDeclarationJavadoc` |
 | 19 | Comment indentation in trait/impl body | `CommentTests.noDuplicateJavadocComments` |
 
-A single test may list under several items when it has multiple independent causes (e.g. `canConvertClassWithDefaultMethods` is affected by items 3, 5, and 8). Each item states the specific diff it owns.
+A single test may list under several items when it has multiple independent causes (e.g. `canConvertClassWithDefaultMethods` is affected by items 3, 5). Each item states the specific diff it owns.
 
 ---
 
@@ -93,12 +92,6 @@ A single test may list under several items when it has multiple independent caus
 ---
 
 ## Theme 4 — Method body shape
-
-### 8. Abstract (no-body) method `;` not `{}`
-- **Tests:** `DeclarationsTest.canConvertClassWithDefaultMethods` (the `fn g`), `.canConvertClassWithStaticMethods` (the `fn m`/`fn n`).
-- **Actual:** `fn f(&self);` (a method with no body sets `body = ";"`).
-- **Expected:** `fn f(&self) {}` / `fn m() {}`.
-- **Root cause:** a *body-less* (abstract) method sets `body = ";"`, producing `fn … ;` instead of `{}`.
 
 ### 9. Static method takes `&self`
 - **Tests:** `DeclarationsTest.canConvertClassWithStaticMethods`.
@@ -212,7 +205,7 @@ A single test may list under several items when it has multiple independent caus
 
 Order the work so shared root causes are fixed once, cheap formatting first, larger lowering last:
 
-1. **Cheap IR formatting (items 8, 13, 14):** empty `{}` body, abstract `;`→`{}`, match double-space, match trailing comma. Independent, low-risk.
+1. **Cheap IR formatting (items 13, 14):** empty `{}` body, abstract `;`→`{}`, match double-space, match trailing comma. Independent, low-risk.
 2. **`crate::` local-type qualification (items 3, 4):** one decision + one helper (short name for local ids) routed through the base field and `RustImpls.analyze`. Resolve the item-3 consistency question (field short vs. generic qualified) before coding.
 3. **Inheritance (items 5, 6):** inherited-method override synthesis, then the getter/setter expression-body style.
 4. **Loops (items 10, 11, 12):** mark mutated loop variables `mut`, expand the one-line break to a block, and drop the stray extra block/blank line in the lowered forms.

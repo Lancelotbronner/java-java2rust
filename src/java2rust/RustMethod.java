@@ -59,8 +59,6 @@ public class RustMethod implements IRustFunction {
 		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
 		if (java.getBody().isPresent())
 			body = " " + transpiler.describe(java.getBody().orElse(null), this);
-		else
-			body = ";";
 		if (!thrown.isEmpty()) {
 			String errorType = thrown
 				.stream()
@@ -91,6 +89,10 @@ public class RustMethod implements IRustFunction {
 		return sb.toString();
 	}
 
+	private boolean hasBody() {
+		return java.getBody().isPresent();
+	}
+
 	/// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.
 	private static String toRustAttribute(AnnotationExpr a) {
 		return switch (a.getName().getIdentifier()) {
@@ -101,12 +103,12 @@ public class RustMethod implements IRustFunction {
 
 	@Override
 	public String toString() {
-		return commentPrefix() + attributesPrefix() + visibility + "fn " + name + typarams + params + returnType + body;
+		return commentPrefix() + attributesPrefix() + visibility + "fn " + name + typarams + params + returnType + (hasBody() ? body : " {}");
 	}
 
 	/// Renders this method as a trait method declaration (no `pub` visibility).
 	public String toTraitMethod() {
-		return commentPrefix() + "fn " + name + typarams + params + returnType + body;
+		return commentPrefix() + "fn " + name + typarams + params + returnType + (hasBody() ? body : ";");
 	}
 
 	@Override
