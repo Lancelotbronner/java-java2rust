@@ -48,6 +48,10 @@ public class DeclarationsTest {
 				""");
 	}
 
+	//TODO: Move inheritance-related tests to a new InheritanceTests file
+
+	//TODO: New output decisions: subclasses should flatten fields instead of inline. Superclasses should have traits that subclass implement.
+
 	@Test
 	public void canConvertInheritance() {
 		Java2Rust.assertConversion(

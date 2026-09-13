@@ -38,23 +38,10 @@ public class EnumTest {
 			impl Status {
 				pub fn code(self) -> i32 {
 					match self {
-						Status::Active => _Status::ACTIVE.code,
-						Status::Inactive => _Status::INACTIVE.code;,
+						Status::Active => 1,
+						Status::Inactive => 0,
 					}
 				}
-			}
-			
-			struct _Status {
-				pub code: i32
-			}
-			
-			impl Status {
-				pub const ACTIVE: Status = Status {
-					code: 1,
-				};
-				pub const INACTIVE: Status = Status {
-					code: 0,
-				};
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

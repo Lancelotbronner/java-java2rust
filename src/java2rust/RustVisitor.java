@@ -272,7 +272,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printOrphanCommentsBeforeThisChildNode(n);
 		printJavaComment(n.getComment().orElse(null), arg);
 		printer.print("{");
-		if (n.getStatements() != null) {
+		if (n.getStatements() != null && !n.getStatements().isEmpty()) {
 			printer.println();
 			printer.indent();
 			for (final Statement s : n.getStatements()) {
@@ -915,14 +915,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	boolean isIncrementOf(final Expression e, final String varName) {
-		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT) && isNameExpr(
-			ue.getExpression(),
+		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT) && isNameExpr(ue.getExpression(),
 			varName);
 	}
 
 	boolean isDecrementOf(final Expression e, final String varName) {
-		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) && isNameExpr(
-			ue.getExpression(),
+		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) && isNameExpr(ue.getExpression(),
 			varName);
 	}
 
