@@ -6,7 +6,9 @@ Test results are located at `tests/Test Results.xml` (run 2026-09-13); do not re
 
 Test run (branch `fix-tests`): **51 tests → 21 failing, 30 passing.**
 
-> **Key context (drives every item below):** the harness (`tests/Java2Rust.test`) renders the **IR** — `RustUnit` → `RustClass` → `RustMethod`, plus the statement/expression IR — *not* `RustVisitor`. A change only affects a test's outcome if it lands in the IR path (`DeclVisitor` + the IR classes the harness renders). Fixes made only in `RustVisitor` are no-ops for the tests.
+> **Results 2026-09-13:** fixed items **1, 10, 11, 12**; items **13, 14** were already passing. Suite now **51 → 15 failing, 36 passing**. The 15 remaining failures are a strict subset of the pre-change set (verified against `tests/Test Results.xml`), so **no regressions**; they are the out-of-scope items 2, 3–6, 9, 15, 16, 17, 18, 19. (The pre-change 21 here is the Maven count; the IntelliJ `Test Results.xml` run shows 19 — a small line-ending/whitespace discrepancy between environments, not a code difference.)
+
+> **Key context (drives every item below):** the harness (`tests/Java2Rust.test`) renders top-level *declarations* through the **IR** (`RustUnit` → `RustClass` → `RustMethod`, plus enum variants) via each item's `toString()`, but renders every *method body* through `RustVisitor` — `JavaTranspiler.describe(Statement, IRustFunction)` does `new RustVisitor(this); visitor.method = method; stmt.accept(visitor, null)` and caches the resulting string into `RustMethod.body`. A fix therefore lands in `DeclVisitor` + the IR for the declaration layer (e.g. enum variants, items 1/2), and in `RustVisitor` for the statement/expression layer (loops, `switch`, `let`, items 10–14). *(Corrected 2026-09-13: the earlier note that `RustVisitor` is a dead legacy dumper whose fixes are no-ops was wrong — method bodies go through it.)*
 
 The 23 failures cluster into nine themes. Resolved items from earlier runs (JDK type mapping, string concatenation, array params, ternary, `camelCaseToSnakeCase`, and both test-source-fault tests) are no longer applicable and have been removed from this plan.
 
@@ -47,7 +49,8 @@ A single test may list under several items when it has multiple independent caus
           Blue
   }
   ```
-- **Root cause:** `DeclVisitor.visit(EnumDeclaration)` never collects the `EnumConstantDeclaration`s into `RustEnum`; `RustEnum` only holds `fields`, so a plain enum prints as `enum Color;`. Variant collection must happen in the IR.
+- **Root cause:** `DeclVisitor.visit(EnumDeclaration)` never collects the `EnumConstantDeclaration`s into `RustEnum`; `RustEnum` only held `fields`, so a plain enum printed as `enum Color;`. Variant collection happens in the IR (`DeclVisitor` + `RustEnum`).
+- **Fixed 2026-09-13:** added `RustEnum.constants` + a `constant(name)` factory (Pascal-cased via `Java2Rust.toPascalCase`), an `EnumConstantDeclaration` collector in `DeclVisitor`, and rewrote `RustEnum.toString()` to render `enum Name { Variant1, … }` (1-tab, no trailing comma) or `enum Name;` when empty.
 
 ### 2. Enum with values/fields dropped
 - **Tests:** `EnumTest.canConvertEnumWithValuesToRust`.
@@ -107,7 +110,8 @@ A single test may list under several items when it has multiple independent caus
 - **Tests:** `ForTest.canConvertWhileLoopToRust`.
 - **Actual:** `let i: i32 = 0;` (where `i += 1` mutates it).
 - **Expected:** `let mut i: i32 = 0;`.
-- **Root cause:** loop-bound variables are not marked `mut` in the IR when the loop body mutates them. (Range-iterator forms `for i in …` already pass — `canConvertCompleteFor`, `canConvertForWithDecrement`, etc.; only the lowered `let i; while …` forms are affected.)
+- **Root cause:** `RustVisitor.visit(VariableDeclarator)` picks `let`/`let mut` from the *global* `isMutating` flag (field mutation) or backward-looking `isIncrementOf`/`isDecrementOf` checks; it cannot see a `let` binding that is later mutated (`i += 1`) inside the loop body. (Range-iterator forms `for i in …` already pass — `canConvertCompleteFor`, `canConvertForWithDecrement`, etc.; only the lowered `let i; while …` forms are affected.)
+- **Fixed 2026-09-13:** added a forward scan `isLocalMutated(SimpleName)` that looks ahead over the whole enclosing block for `AssignExpr`/`++`/`--` on the binding and emits `let mut` when found.
 
 ### 11. `do…while` (`mut` + break style + stray blank line)
 - **Tests:** `ForTest.canConvertDoWhileToRust`.
@@ -119,13 +123,15 @@ A single test may list under several items when it has multiple independent caus
   }
   ```
   with no trailing blank line.
-- **Root cause:** `mut` (item 10), a one-line `break` instead of a block, and a stray blank line.
+- **Root cause (all in `RustVisitor.visit(DoStmt)`):** `mut` (item 10), a one-line `break` instead of a block, and a stray blank line (the statement's trailing `println` + the enclosing block's own `println` = a double newline).
+- **Fixed 2026-09-13:** expanded the condition-break to a multiline `if !(cond) { break; }` block and changed the statement's trailing `println("}")` to `print("}")` so no blank line is emitted.
 
-### 12. Multi-init `for` (extra block + stray blank line)
+### 12. Multi-init `for` (stray blank line)
 - **Tests:** `ForTest.canConvertForWithMultipleInitToRust`.
-- **Actual:** the loop is wrapped in an extra `{ … }` block and followed by a stray blank line.
-- **Expected:** the `let mut i`/`let mut j` + `while i < j { … }` emitted directly in the method body — no extra wrapping block, no blank line.
-- **Root cause:** the multi-init fallback adds an extra nesting level and a blank line (see also item 10 for `mut`).
+- **Actual:** the `{ let mut i …; let mut j …; while i < j { … } }` wrapper — which the test **keeps** — is followed by a stray blank line before the method's closing `}`.
+- **Expected:** the same wrapper, with no trailing blank line. (Note the expectation wraps the loop in `{ … }`; that block is intentional, not a bug.)
+- **Root cause (in `RustVisitor.visit(ForStmt)` fallback):** *not* an extra nesting level — only the blank line. The lowered `for` closed with `println("}")`, so the statement's trailing newline plus the enclosing block's own `println()` produced a double newline.
+- **Fixed 2026-09-13:** changed only the last (wrapper) close from `println("}")` to `print("}")`; the wrapper block itself is preserved as the test expects.
 
 ---
 
@@ -135,13 +141,15 @@ A single test may list under several items when it has multiple independent caus
 - **Tests:** `SwitchTest.canConvertSwitchWithBlocks`.
 - **Actual:** `1 =>  {` (two spaces after `=>`).
 - **Expected:** `1 => {`.
-- **Root cause:** the match-arm printer emits a double space after `=>` in the IR.
+- **Root cause (in `RustVisitor`):** the match-arm printer emits a double space after `=>`.
+- **Status:** already **passing** (fixed in a prior run; `SwitchTest` is 0/2 failing) — no change needed this session.
 
 ### 14. Match arm missing trailing comma
 - **Tests:** `SwitchTest.canConvertSwitchToMatch`.
 - **Actual:** `1 => "Monday", 2 => "Tuesday", _ => "Unknown"` (no trailing comma after the last arm).
 - **Expected:** `… _ => "Unknown",` (trailing comma on the last arm).
-- **Root cause:** the last match arm does not get a trailing comma in the IR.
+- **Root cause (in `RustVisitor`):** the last match arm does not get a trailing comma.
+- **Status:** already **passing** (fixed in a prior run; `SwitchTest` is 0/2 failing) — no change needed this session.
 
 ---
 

@@ -593,10 +593,13 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printBodyUnwrapped(n.getBody(), arg);
 		printer.print("if !(");
 		n.getCondition().accept(this, arg);
-		printer.print(") { break; }");
-		printer.println();
+		printer.println(") {");
+		printer.indent();
+		printer.println("break;");
 		printer.unindent();
 		printer.println("}");
+		printer.unindent();
+		printer.print("}");
 	}
 
 	@Override
@@ -907,7 +910,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.unindent();
 		printer.println("}");
 		printer.unindent();
-		printer.println("}");
+		printer.print("}");
 	}
 
 	boolean isNameExpr(final Expression e, final String varName) {
@@ -922,6 +925,22 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	boolean isDecrementOf(final Expression e, final String varName) {
 		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) && isNameExpr(ue.getExpression(),
 			varName);
+	}
+
+	/// True if the local binding is mutated (assigned / ++ / --) anywhere in its
+	/// enclosing block, so the `let` must be rendered `let mut`.
+	boolean isLocalMutated(final SimpleName nameNode) {
+		String name = nameNode.getIdentifier();
+		Node scope = nameNode;
+		while (scope != null && !(scope instanceof BlockStmt))
+			scope = scope.getParentNode().orElse(null);
+		if (scope == null)
+			return false;
+		return !scope
+			.findAll(Node.class, node -> (node instanceof AssignExpr a && isNameExpr(a.getTarget(), name))
+				|| (node instanceof UnaryExpr u && (u.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT || u.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT || u.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || u.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT)
+					&& isNameExpr(u.getExpression(), name)))
+			.isEmpty();
 	}
 
 	@Override
@@ -1726,7 +1745,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 
 		printer.print("let ");
-		if (isMutating)
+		if (isMutating || isLocalMutated(n.getName()))
 			printer.print("mut ");
 
 		visit(n.getName(), arg);

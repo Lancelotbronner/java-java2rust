@@ -14,6 +14,7 @@ public class RustEnum extends RustItem {
 	public final ResolvedEnumDeclaration resolved;
 
 	public final List<RustField> fields = new ArrayList<>();
+	public final List<String> constants = new ArrayList<>();
 
 	RustEnum(EnumDeclaration java, RustPackage module) {
 		super(java.getNameAsString(), module, RustVisibility.pub(java.isPublic()));
@@ -44,6 +45,11 @@ public class RustEnum extends RustItem {
 		return field;
 	}
 
+	/// Registers an enum constant as a unit variant.
+	public void constant(String name) {
+		constants.add(Java2Rust.toPascalCase(name));
+	}
+
 	private String commentPrefix() {
 		String comment = Java2Rust.renderComment(java.getComment().orElse(null));
 		return comment.isEmpty() ? "" : comment + "\n";
@@ -57,16 +63,22 @@ public class RustEnum extends RustItem {
 		sb.append("enum ");
 		sb.append(name);
 
-		if (fields.isEmpty()) {
+		if (constants.isEmpty() && fields.isEmpty()) {
 			sb.append(';');
 			return sb.toString();
 		}
 
 		sb.append(" {\n");
-		for (RustField field : fields) {
+		List<String> lines = new ArrayList<>();
+		lines.addAll(constants);
+		for (RustField field : fields)
+			lines.add(field.toString());
+		for (int i = 0; i < lines.size(); i++) {
 			sb.append('\t');
-			sb.append(field);
-			sb.append(",\n");
+			sb.append(lines.get(i));
+			if (i < lines.size() - 1)
+				sb.append(',');
+			sb.append('\n');
 		}
 		sb.append('}');
 

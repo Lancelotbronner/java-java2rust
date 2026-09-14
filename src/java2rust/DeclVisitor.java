@@ -109,6 +109,13 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
+	public void visit(EnumConstantDeclaration n, Object arg) {
+		if (items.peek() instanceof RustEnum e)
+			e.constant(n.getNameAsString());
+		super.visit(n, arg);
+	}
+
+	@Override
 	public void visit(FieldDeclaration n, Object arg) {
 		fields.push(n);
 		super.visit(n, arg);
