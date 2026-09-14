@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for if-else statement conversion.
- */
 public class IfElseTest {
+	//TODO: Add more tests for other enum-related Java features if applicable
+
 	@Test
 	public void canConvertSimpleIfToRust() {
 		String java = """

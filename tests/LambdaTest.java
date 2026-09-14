@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for lambda expression conversion.
- */
 public class LambdaTest {
+	//TODO: Add more tests for other lambda-related Java features if applicable
+
 	@Test
 	public void canConvertLambdaToRust() {
 		String java = """

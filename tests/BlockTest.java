@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for block statement conversion.
- */
 public class BlockTest {
+	//TODO: Add more tests for other block-related Java features if applicable
+
 	@Test
 	public void canConvertBlockStatementsToRust() {
 		String java = """

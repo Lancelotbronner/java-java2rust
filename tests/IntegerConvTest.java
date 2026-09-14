@@ -1,9 +1,9 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for integer literal conversion.
- */
 public class IntegerConvTest {
+	//TODO: Add more tests for other literal-related (boolean, integer, floating point) Java features if applicable
+	//TODO: Rename to NumberConvTest as that is closer to what its doing
+
 	@Test
 	public void canConvertIntegerLiteralsToRust() {
 		String java = """

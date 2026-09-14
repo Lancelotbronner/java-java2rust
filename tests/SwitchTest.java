@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for switch statement conversion.
- */
 public class SwitchTest {
+	//TODO: Add more tests for other switch-related Java features if applicable
+
 	@Test
 	public void canConvertSwitchToMatch() {
 		String java = """

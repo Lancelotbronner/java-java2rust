@@ -2,10 +2,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Created by aschoerk on 01.05.16.
- */
 public class SnakeTest {
+	//TODO: Add more tests for other naming transformations (to snake-case, to pascal-case, etc.)
+	//TODO: Rename to NameTest as that is closer to what these tests check
+
 	@Test
 	public void testMethodCall() {
 		String java = "class A { void m() { xAA.xAAB(); } }";

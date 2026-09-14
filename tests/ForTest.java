@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * @author aschoerk
- */
 public class ForTest {
+	//TODO: Add more tests for other loop-related Java features if applicable
+
 	@Test
 	public void canConvertCompleteForToRust() {
 		String java = """

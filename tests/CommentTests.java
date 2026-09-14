@@ -1,6 +1,9 @@
 import org.junit.jupiter.api.Test;
 
 public class CommentTests {
+	//TODO: Rename file and class to CommentTest to match the other files
+	//TODO: Add more tests for other comment-related or javadoc-related Java features if applicable
+
 	@Test
 	public void noDuplicateJavadocComments() {
 		Java2Rust.assertConversion(

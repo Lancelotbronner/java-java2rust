@@ -1,10 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-
-/**
- * Tests for array conversion.
- */
 public class ArrayTest {
+	//TODO: Add more tests for other array-related Java features if applicable
+
 	@Test
 	public void canConvertArrayAccessToRust() {
 		String java = """

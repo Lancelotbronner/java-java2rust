@@ -1,6 +1,9 @@
 import org.junit.jupiter.api.Test;
 
 public class DeclarationsTest {
+	//TODO: Add more tests for other declaration-related (class, record, etc.) Java features if applicable
+	//TODO: Split into ClassTest and RecordTest files
+
 	@Test
 	public void canConvertFieldDeclaration() {
 		Java2Rust.assertConversion(
@@ -50,7 +53,8 @@ public class DeclarationsTest {
 
 	//TODO: Move inheritance-related tests to a new InheritanceTests file
 
-	//TODO: New output decisions: subclasses should flatten fields instead of inline. Superclasses should have traits that subclass implement.
+	//TODO: New output decisions: subclasses should flatten fields instead of inline.
+	//TODO: Superclasses should have traits that subclass implement.
 
 	@Test
 	public void canConvertInheritance() {
@@ -235,6 +239,8 @@ public class DeclarationsTest {
 				}
 				""");
 	}
+
+	//TODO: Convert the following commented tests to Java2Rust.assertConversion
 
 	@Test
 	public void canConvertVariableDeclaration() {

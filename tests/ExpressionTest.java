@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for expression conversions.
- */
 public class ExpressionTest {
+	//TODO: Add more tests for other expression-related Java features if applicable
+
 	@Test
 	public void canConvertBinaryExpressionsToRust() {
 		String java = """

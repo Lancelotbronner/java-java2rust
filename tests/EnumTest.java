@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for enum conversion.
- */
 public class EnumTest {
+	//TODO: Add more tests for other enum-related Java features if applicable
+
 	@Test
 	public void canConvertSimpleEnumToRust() {
 		String java = """

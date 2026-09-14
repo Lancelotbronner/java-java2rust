@@ -1,9 +1,8 @@
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for try-catch conversion.
- */
 public class TryCatchTest {
+	//TODO: Add more tests for other error handling related Java features if applicable
+
 	@Test
 	public void canConvertTryCatchToRust() {
 		String java = """
