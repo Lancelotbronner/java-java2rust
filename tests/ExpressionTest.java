@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class ExpressionTest {
-	//TODO: Add more tests for other expression-related Java features if applicable
 
 	@Test
 	public void canConvertBinaryExpressionsToRust() {
@@ -119,11 +118,36 @@ public class ExpressionTest {
 			""";
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn increment(&self, x: i32) {
 					x += 1;
 					x -= 1;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertAssignmentOperatorsToRust() {
+		String java = """
+			class A {
+				void assign() {
+					int a = 0;
+					a += 1;
+					a -= 2;
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn assign(&self) {
+					let mut a: i32 = 0;
+					a += 1;
+					a -= 2;
 				}
 			}
 			""";

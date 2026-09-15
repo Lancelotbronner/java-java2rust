@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class TryCatchTest {
-	//TODO: Add more tests for other error handling related Java features if applicable
 
 	@Test
 	public void canConvertTryCatchToRust() {
@@ -32,6 +31,27 @@ public class TryCatchTest {
 						Err(e) => Err(e)?,
 						Ok => (),
 					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertThrowToRust() {
+		String java = """
+			class A {
+				void risky() {
+					throw new IllegalStateException("bad");
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn risky(&self) /* thrown(java.lang.IllegalStateException) */ {
+					return Err(IllegalStateException::new("bad"));
 				}
 			}
 			""";

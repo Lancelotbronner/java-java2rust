@@ -1,8 +1,6 @@
 import org.junit.jupiter.api.Test;
 
-public class IntegerConvTest {
-	//TODO: Add more tests for other literal-related (boolean, integer, floating point) Java features if applicable
-	//TODO: Rename to NumberConvTest as that is closer to what its doing
+public class NumberConvTest {
 
 	@Test
 	public void canConvertIntegerLiteralsToRust() {
@@ -17,7 +15,7 @@ public class IntegerConvTest {
 			""";
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn literals(&self) {
 					let a: i32 = 10;
@@ -42,12 +40,35 @@ public class IntegerConvTest {
 			""";
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn doubles(&self) {
 					let a: f64 = 1.5;
 					let b: f64 = 2.0;
 					let c: f64 = 1e10;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertBooleanLiteralsToRust() {
+		String java = """
+			class A {
+				void booleans() {
+					boolean a = true;
+					boolean b = false;
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn booleans(&self) {
+					let a: bool = true;
+					let b: bool = false;
 				}
 			}
 			""";

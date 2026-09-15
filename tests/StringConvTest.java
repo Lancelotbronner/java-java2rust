@@ -1,8 +1,6 @@
 import org.junit.jupiter.api.Test;
 
-public class StringExpConvTest {
-	//TODO: Rename to StringConvTest
-	//TODO: Add more tests for other string literal and string concatenation related Java features if applicable
+public class StringConvTest {
 
 	@Test
 	public void canConvertStringConcatenationToRust() {
@@ -15,10 +13,31 @@ public class StringExpConvTest {
 			""";
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn concat(&self, i: i32) {
 					let s: String = "5 choose " + i + "gdgahdgs";
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertStringLiteralToRust() {
+		String java = """
+			class A {
+				void m() {
+					String s = "hello";
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn m(&self) {
+					let s: String = "hello";
 				}
 			}
 			""";

@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class ForTest {
-	//TODO: Add more tests for other loop-related Java features if applicable
 
 	@Test
 	public void canConvertCompleteForToRust() {
@@ -241,7 +240,7 @@ public class ForTest {
 			""";
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn skip_even(&self) {
 					for i in 0..10 {
@@ -249,6 +248,37 @@ public class ForTest {
 							continue;
 						}
 						System::out.println(i);
+					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertWhileWithBreakToRust() {
+		String java = """
+			class A {
+				void loop() {
+					int i = 0;
+					while (i < 10) {
+						i++;
+						if (i == 7) break;
+					}
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn loop(&self) {
+					let mut i: i32 = 0;
+					while i < 10 {
+						i += 1;
+						if i == 7 {
+							break;
+						}
 					}
 				}
 			}

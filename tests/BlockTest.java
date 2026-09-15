@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class BlockTest {
-	//TODO: Add more tests for other block-related Java features if applicable
 
 	@Test
 	public void canConvertBlockStatementsToRust() {
@@ -26,6 +25,33 @@ public class BlockTest {
 						let y: i32 = 2;
 					}
 					System::out.println("done");
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertBlockWithDeclarationsToRust() {
+		String java = """
+			class A {
+				void m() {
+					{ int x = 5; }
+					{ int y = 6; }
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn m(&self) {
+					{
+						let x: i32 = 5;
+					}
+					{
+						let y: i32 = 6;
+					}
 				}
 			}
 			""";

@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class IfElseTest {
-	//TODO: Add more tests for other enum-related Java features if applicable
 
 	@Test
 	public void canConvertSimpleIfToRust() {
@@ -101,10 +100,35 @@ public class IfElseTest {
 			""";
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn abs(&self, x: i32) -> i32 {
 					return if x > 0 { x } else { -x };
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertIfWithComparisonToRust() {
+		String java = """
+			class A {
+				void check(int x) {
+					if (x == 5) {
+						System.out.println("five");
+					}
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn check(&self, x: i32) {
+					if x == 5 {
+						System::out.println("five");
+					}
 				}
 			}
 			""";

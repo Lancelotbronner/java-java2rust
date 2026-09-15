@@ -1,0 +1,228 @@
+import org.junit.jupiter.api.Test;
+
+public class InheritanceTests {
+
+	// Output decision: subclasses flatten inherited fields into their own struct
+	// instead of holding an inline base field.
+
+	@Test
+	public void canConvertClassWithExtends() {
+		String java = """
+			class A { int b; }
+			class B extends A { int c = 5; }
+			""";
+		String expected = """
+			struct A {
+				b: i32,
+			}
+
+			struct B {
+				b: i32,
+				c: i32 = 5,
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertClassWithConstructors() {
+		String java = """
+			class A { int x = 10; }
+			class B extends A { int y = 20; }
+			""";
+		String expected = """
+			struct A {
+				x: i32 = 10,
+			}
+
+			struct B {
+				x: i32 = 10,
+				y: i32 = 20,
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertClassWithStaticMethods() {
+		String java = """
+			class A { static void m(); }
+			class B extends A { static void n(); }
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn m() {}
+			}
+
+			struct B;
+
+			impl B {
+				fn n() {}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// Output decision: superclasses get a trait that subclasses implement
+	// (via supertraits); each class re-implements its ancestors' traits.
+
+	@Test
+	public void canConvertClassWithDefaultMethods() {
+		String java = """
+			class A { void f(); }
+			class B extends A { void g(); }
+			""";
+		String expected = """
+			trait A {
+				fn f(&self);
+			}
+
+			struct A;
+
+			impl A for A {
+				fn f(&self) {}
+			}
+
+			trait B: A {
+				fn g(&self);
+			}
+
+			struct B;
+
+			impl A for B {
+				fn f(&self) {}
+			}
+
+			impl B for B {
+				fn g(&self) {}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertInheritance() {
+		String java = """
+			class A {
+				int x;
+				int getX() { return x; }
+				void setX(int x) { this.x = x; }
+			}
+
+			class B extends A {
+				int y;
+				@Override
+				int getX() { return 0; }
+				int getY() { return y; }
+				void setY(int y) { this.y = y; }
+			}
+
+			class C extends B {
+				int z;
+				int getZ() { return z; }
+				void setZ(int z) { this.z = z; }
+			}
+			""";
+		String expected = """
+			trait A {
+				fn get_x(&self) -> i32;
+				fn set_x(&mut self, x: i32);
+			}
+
+			struct A {
+				x: i32,
+			}
+
+			impl A for A {
+				fn get_x(&self) -> i32 { self.x }
+				fn set_x(&mut self, x: i32) { self.x = x }
+			}
+
+			trait B: A {
+				fn get_y(&self) -> i32;
+				fn set_y(&mut self, y: i32);
+			}
+
+			struct B {
+				x: i32,
+				y: i32,
+			}
+
+			impl A for B {
+				fn get_x(&self) -> i32 { 0 }
+				fn set_x(&mut self, x: i32) { self.x = x }
+			}
+
+			impl B for B {
+				fn get_y(&self) -> i32 { self.y }
+				fn set_y(&mut self, y: i32) { self.y = y }
+			}
+
+			trait C: B {
+				fn get_z(&self) -> i32;
+				fn set_z(&mut self, z: i32);
+			}
+
+			struct C {
+				x: i32,
+				y: i32,
+				z: i32,
+			}
+
+			impl A for C {
+				fn get_x(&self) -> i32 { 0 }
+				fn set_x(&mut self, x: i32) { self.x = x }
+			}
+
+			impl B for C {
+				fn get_y(&self) -> i32 { self.y }
+				fn set_y(&mut self, y: i32) { self.y = y }
+			}
+
+			impl C for C {
+				fn get_z(&self) -> i32 { self.z }
+				fn set_z(&mut self, z: i32) { self.z = z }
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertInterfaceWithImplements() {
+		String java = """
+			interface B {};
+			class A implements B { }
+			""";
+		String expected = """
+			trait B;
+
+			struct A;
+
+			impl crate::B for A {}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertClassWithMultipleImplementations() {
+		String java = """
+			interface B {};
+			interface C {};
+			class A implements B, C { }
+			""";
+		String expected = """
+			trait B;
+
+			trait C;
+
+			struct A;
+
+			impl crate::B for A {}
+
+			impl crate::C for A {}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+}

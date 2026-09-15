@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class LambdaTest {
-	//TODO: Add more tests for other lambda-related Java features if applicable
 
 	@Test
 	public void canConvertLambdaToRust() {
@@ -39,6 +38,27 @@ public class LambdaTest {
 			impl A {
 				fn process(&self) {
 					let f: java::util::function::Function<java::lang::Integer, java::lang::Integer> = |x| x * 2;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertLambdaClosureToRust() {
+		String java = """
+			class A {
+				void process() {
+					Runnable r = () -> System.out.println("hello");
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn process(&self) {
+					let r: Runnable = || System::out.println("hello");
 				}
 			}
 			""";

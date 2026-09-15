@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
 public class SwitchTest {
-	//TODO: Add more tests for other switch-related Java features if applicable
 
 	@Test
 	public void canConvertSwitchToMatch() {
@@ -32,7 +31,34 @@ public class SwitchTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	//TODO: Add test for switch expression
+	@Test
+	public void canConvertSwitchExpressionToMatch() {
+		String java = """
+			class A {
+				int square(int x) {
+					return switch (x) {
+						case 0 -> 0;
+						case 1 -> 1;
+						default -> x * x;
+					};
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn square(&self, x: i32) -> i32 {
+					match x {
+						0 => 0,
+						1 => 1,
+						_ => x * x,
+					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 
 	@Test
 	public void canConvertSwitchWithBlocks() {

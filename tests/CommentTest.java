@@ -1,8 +1,6 @@
 import org.junit.jupiter.api.Test;
 
-public class CommentTests {
-	//TODO: Rename file and class to CommentTest to match the other files
-	//TODO: Add more tests for other comment-related or javadoc-related Java features if applicable
+public class CommentTest {
 
 	@Test
 	public void noDuplicateJavadocComments() {
@@ -71,6 +69,28 @@ public class CommentTests {
 				
 				impl C {
 					pub fn glfw_error_capture(&self) {}
+				}
+				""");
+	}
+
+	@Test
+	public void canConvertLineComment() {
+		Java2Rust.assertConversion(
+			"""
+				public class C {
+					void m() {
+						// a line comment
+						int i = 1;
+					}
+				}
+				""", """
+				struct C;
+
+				impl C {
+					fn m(&self) {
+						// a line comment
+						let i: i32 = 1;
+					}
 				}
 				""");
 	}
