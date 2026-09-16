@@ -1,15 +1,13 @@
 # Test Coverage — Java language features (up to Java 25)
 
 This document maps which Java language features the test suite exercises, which Java
-release each feature dates from, and which features have **no** test yet.
+release each feature dates from, and which features have **no** test.
 
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 112 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of 2026-09-15 (`mvn -q test`): 96 pass, 16 fail. The 16 known failures are: `CommentTest` (3), `EnumTest.canConvertEnumWithValuesToRust`, `ExceptionTest.canConvertMultiCatchWithFinallyToRust`, `InheritanceTest` (5: extends/constructors/static/defaultMethods/inheritance), `InnerClassTest.canConvertInnerClassesToRust`, `LambdaTest.canConvertLambdaToRust` + `canConvertLambdaWithParamsToRust`, `NameTest.testMethodCall`, `StringTest.canConvertStringConcatenationToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`.
-- JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`).
-- Some preview features (string templates, unnamed patterns & variables, unnamed classes & instance main, flexible constructor bodies, local methods) are **unparseable at `JAVA_25`** with this parser version; their entries below are marked "Excluded — unparseable at JAVA_25" instead of being tested.
-- As of 2026-09-15, every entry in the "Not covered" and "Cross-cutting coverage gaps" sections is marked as **Tested** (the covering test is named) or **Excluded** (with a short reason). No unmarked entries remain.
+- As of 2026-09-15 (`mvn -q test`, freshly re-verified today): 112 run, 96 pass, 16 fail, 0 errors. The 16 known failures are: `CommentTest` (3), `EnumTest.canConvertEnumWithValuesToRust`, `ExceptionTest.canConvertMultiCatchWithFinallyToRust`, `InheritanceTest` (5: extends/constructors/static/defaultMethods/inheritance), `InnerClassTest.canConvertInnerClassesToRust`, `LambdaTest.canConvertLambdaToRust` + `canConvertLambdaWithParamsToRust`, `NameTest.testMethodCall`, `StringTest.canConvertStringConcatenationToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`.
+- JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
 
@@ -41,7 +39,7 @@ Notes:
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
-| `StringTest.java` | 4 → see below | string literal, concat, `String` methods (Java 11), text blocks |
+| `StringTest.java` | 4 | string literal, concat, `String` methods (Java 11), text blocks |
 | `SuperThisTest.java` | 1 | `super.` / `this.` access |
 | `VarTest.java` | 1 | `var` inference |
 
@@ -90,7 +88,7 @@ Notes:
 | Method with parameter | 1.0 | `ClassTest`: canConvertMethodParameter | Pass |
 | Local variable declaration (`let`) | 1.0 | `ClassTest`: canConvertVariableDeclaration | Pass |
 | Instance method → `&self`, static → `&self` | 1.0 | `ClassTest`: putSelfAsParam | Pass |
-| Local block / nested block / scope | 1.0 | `BlockTest`: both tests | Pass |
+| Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
 | Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Failing / Failing / Pass |
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass |
 | Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass |
@@ -155,137 +153,23 @@ By Java release, how many *test-relevant* language features have at least one te
 - **Java 17:** sealed (final), record patterns, pattern-matching `switch` (preview).
 - **Java 21:** pattern-matching `switch` + record patterns (final, JEP 441).
 - **Java 25:** markdown doc comments (JEP 540).
-- **Java 18, 19–20, 22–24:** no source-language features to test (see "Not covered" for the exclusions).
+- **Java 18, 19–20, 22–24:** no parseable source-language features to test (the only source features in these releases are unparseable at `JAVA_25`, see "Not covered").
 
-## Not covered (no test)
+## Not covered (unparseable at JAVA_25)
 
-Java language features, by release, that had **no** dedicated test. As of 2026-09-15
-every entry below is marked **Tested** (with the covering test) or **Excluded** (with a reason).
+Source-language features that no test can exercise with JavaParser 3.28.2 at the
+default `JAVA_25` language level (preview/failed JEPs):
 
-### Java 7
-- Switch on `String` — **Tested** — `SwitchTest.canConvertSwitchOnStringToRust`
-
-### Java 8
-- Method references (`::`) — **Tested** — `LambdaTest.canConvertMethodRefsToRust`
-- Streams (`Stream`, terminal/intermediate ops) — **Tested** — `StreamTest.canConvertStreamsToRust`
-- Optional / `java.util.Optional` — **Tested** — `OptionalTest.canConvertOptionalToRust`
-- Default methods on interfaces — **Tested** — `InheritanceTest.canConvertDefaultInterfaceMethodToRust` (the *class* default-method supertrait path is covered by `InheritanceTest` as well)
-- Multiple functional-interface parameters, `Supplier`/`Consumer`/`Predicate`/`BiFunction`, etc. — **Tested** — `LambdaTest.canConvertFunctionalInterfacesToRust`
-
-### Java 9
-- `List.of` / `Map.of` / `Set.of` factory methods — **Tested** — `CollectionsFactoryTest.canConvertCollectionsFactoriesToRust`
-- Private interface methods — **Tested** — `InheritanceTest.canConvertPrivateInterfaceMethodToRust`
-- Multi-release JARs — **Excluded** — packaging (not a source feature)
-
-### Java 10
-- `var` local type inference — **Tested** — `VarTest.canConvertVarInferenceToRust`
-
-### Java 11
-- `String` methods (`isBlank`, `strip`, `lines`, `repeat`) — **Tested** — `StringTest.canConvertStringMethodsToRust`
-- `Files.readString` / `writeString` — **Tested** — `StringTest.canConvertStringMethodsToRust`
-
-### Java 12–13
-- Switch expressions with `->` using yield (13) — **Tested** — `SwitchTest.canConvertYieldToRust`
-- `Optional.isEmpty()` — **Tested** — `OptionalTest.canConvertOptionalToRust`
-
-### Java 14
-- Pattern matching for `instanceof` (1st preview; final in 16) — **Tested** — `PatternSwitchTest.canConvertInstanceofPatternToRust`
-
-### Java 15
-- Text blocks (`"""`) — Java source text blocks, *as a language feature* — **Tested** — `StringTest.canConvertTextBlockToRust`
-- Sealed classes (preview) — **Tested** — `SealedClassTest.canConvertSealedClassesToRust`
-
-### Java 16
-- Records (simple `record P(a,b)` covered by `RecordTest`); record *with explicit bodies, accessors, `equals`/`hashCode`/`toString`, inheritance* — **Tested** — `RecordTest.canConvertRecordWithBodyToRust`, `RecordTest.canConvertRecordImplementsToRust`
-- `instanceof` pattern matching (promoted to final) — **Tested** — `PatternSwitchTest.canConvertInstanceofPatternToRust`
-- Sealed classes (final) — **Tested** — `SealedClassTest.canConvertSealedClassesToRust`
-
-### Java 17
-- Sealed classes / non-sealed — **Tested** — `SealedClassTest.canConvertSealedClassesToRust`
-- Record patterns (preview) — **Tested** — `PatternSwitchTest.canConvertRecordPatternToRust`
-- Pattern matching for `switch` (preview) — **Tested** — `PatternSwitchTest.canConvertPatternSwitchToRust`
-- `switch` with guarded patterns — **Tested** — `PatternSwitchTest.canConvertGuardedPatternsToRust`
-
-### Java 18
-- No new source-language features (carried record-pattern / pattern-switch previews from 17) — **Excluded** — no source feature in Java 18
-
-### Java 19
-- String templates (1st preview) — **Excluded** — unparseable at JAVA_25
-
-### Java 20
-- Structured concurrency (preview) — **Excluded** — API (not a source-language feature)
-
-### Java 21
-- Pattern matching for `switch` (final, JEP 441) — **Tested** — `PatternSwitchTest.canConvertPatternSwitchToRust`
-- Record patterns (final, part of JEP 441) — **Tested** — `PatternSwitchTest.canConvertRecordPatternToRust`
-- String templates (2nd preview) — **Excluded** — unparseable at JAVA_25
-- Virtual threads (final — API, not a source-language feature) — **Excluded** — API
-- Sequenced collections (final — API) — **Excluded** — API
-
-### Java 22
-- Unnamed patterns & variables (final, JEP 473) — **Excluded** — unparseable at JAVA_25
-- Class-file API (JEP 457) — **Excluded** — API
-- Unnamed classes & instance main (preview) — **Excluded** — unparseable at JAVA_25
-- Foreign Function & Memory API (JEP 454 — API, not a source feature) — **Excluded** — API
-
-### Java 23
-- String templates (3rd preview) — **Excluded** — unparseable at JAVA_25
-- Scoped values (preview) — **Excluded** — API
-
-### Java 24
-- String templates (4th preview) — **Excluded** — unparseable at JAVA_25
-- Module-Path Class-File API (JEP 468) — **Excluded** — API
-- Deprecate the Applet API (JEP 499) — **Excluded** — API
-
-### Java 25
-- Structured concurrency (JEP 505 — API, not a source-language feature) — **Excluded** — API
-- Generational Zen GC (JEP 514 — VM, not source) — **Excluded** — VM
-- Markdown Doc Comments (JEP 540) — a new javadoc flavor — **Tested** — `CommentTest.canConvertMarkdownDocCommentsToRust`
-- Agent API (JEP 512 — API, not source feature) — **Excluded** — API
-- Flexible Constructor Bodies (JEP 513) — `private` in explicit constructor bodies — **Excluded** — unparseable at JAVA_25
-- Key Encapsulation / Agent API — **Excluded** — API
-
-## Cross-cutting coverage gaps (any release)
-
-Regardless of Java version, these common Java constructs previously had no test.
-As of 2026-09-15 every entry below is marked **Tested** or **Excluded**:
-
-- `abstract` classes / methods — **Tested** — `ModifierTest.canConvertAbstractClassToRust`
-- `final` classes / methods / parameters — **Tested** — `ModifierTest.canConvertFinalClassToRust`
-- `protected` / package-private access modifiers — **Tested** — `ModifierTest.canConvertAccessModifiersToRust`
-- `synchronized` methods / blocks — **Tested** — `ModifierTest.canConvertSynchronizedToRust`
-- `native` methods — **Tested** — `ModifierTest.canConvertNativeMethodToRust`
-- `strictfp` — **Tested** — `ModifierTest.canConvertStrictfpToRust`
-- `assert` — **Tested** — `AssertTest.canConvertAssertToRust`
-- Ternary with statement (n/a) — **Excluded** — n/a
-- Anonymous class expressions (`new X() { ... }`) — **Tested** — `InnerClassTest.canConvertAnonymousClassToRust`
-- Inner / member / local / static-nested classes — **Tested** — `InnerClassTest.canConvertInnerClassesToRust`
-- Enum with methods, abstract enum methods, enum implementing interfaces — **Tested** — `EnumTest.canConvertEnumWithMethodsToRust`, `EnumTest.canConvertAbstractEnumImplementsToRust`
-- Generics: type *bounds* on methods, wildcards (`? extends`/`? super`), erasure, `@FunctionalInterface` — **Tested** — `GenericsTest.canConvertGenericsBoundsAndWildcardsToRust`, `LambdaTest.canConvertFunctionalInterfacesToRust`
-- `try-with-resources` (`AutoCloseable`) — **Tested** — `ExceptionTest.canConvertTryWithResourcesToRust`
-- Multiple `catch` clauses / multi-catch (`A | B`) — **Tested** — `ExceptionTest.canConvertMultiCatchWithFinallyToRust`
-- `finally` blocks — **Tested** — `ExceptionTest.canConvertMultiCatchWithFinallyToRust`
-- Nested `try`/`catch` — **Tested** — `ExceptionTest.canConvertNestedTryRethrowToRust`
-- `super.` / `this.` qualified member access — **Tested** — `SuperThisTest.canConvertSuperThisAccessToRust`
-- `new` with anonymous constructor args beyond trivial — **Tested** — `InnerClassTest.canConvertAnonymousClassToRust`
-- `return` in nested lambdas / methods with side effects — **Tested** — `LambdaTest.canConvertLambdaReturnSideEffectToRust`
-- `throw` of existing exception variable (rethrow) — **Tested** — `ExceptionTest.canConvertNestedTryRethrowToRust`
-- Checked vs unchecked exceptions — **Tested** — `ExceptionTest.canConvertCheckedUncheckedExceptionsToRust`
-- `@Deprecated`, `@FunctionalInterface`, `@SafeVarargs`, `@SuppressWarnings` (plus `@Test`, `@Override`) — **Tested** — `AnnotationTest.canConvertMiscAnnotationsToRust`, `LambdaTest.canConvertFunctionalInterfacesToRust`
-- `package` statements / `import` handling — **Tested** — `ImportPackageTest.canConvertPackageAndImportsToRust`; multi-file / multi-package — **Excluded** — single-file harness
-- `enum` with `values()` / `valueOf()` — **Tested** — `EnumTest.canConvertEnumValuesValueOfToRust`
-- `String` `equals` / identity comparisons beyond `==` — **Tested** — `StringTest.canConvertStringMethodsToRust`
-- `char` / `byte` / `short` / `long` literal types — **Tested** — `LiteralTest.canConvertPrimitiveLiteralsToRust`
-- Bitwise operators `& | ^ << >> >>> ~` — **Tested** — `ExpressionTest.canConvertBitwiseOperatorsToRust`
-- Conditional / `?:` with side effects, ternary in method returns — **Tested** — `IfElseTest.canConvertTernaryWithSideEffectsToRust`
-- `var` (Java 10) — **Tested** — `VarTest.canConvertVarInferenceToRust`
-- Nested generic instantiations `Map<String, List<Integer>>` — **Tested** — `GenericsTest.canConvertNestedGenericsToRust`
-- Type inference on method invocations — **Tested** — `GenericsTest.canConvertGenericsBoundsAndWildcardsToRust`
+| Feature | Java | JEP |
+|---|---|---|
+| String templates (1st–4th preview) | 19, 21, 23, 24 | 378, 434, 461, 485 |
+| Unnamed patterns & variables (final) | 22 | 473 |
+| Unnamed classes & instance `main` (preview) | 22 | 445 |
+| Flexible constructor bodies (preview) | 25 | 513 |
 
 ## Suggested next test files
 
-> The 12 suggestions from the original draft are all implemented (see the Test files table above).
-> The remaining real gaps, ordered by likely value / likelihood of passing:
+> Remaining real gaps, ordered by likely value / likelihood of passing:
 
 1. `InheritanceTest` — constructors with `super(...)` / `this(...)` delegation (not yet exercised).
 2. `SwitchTest` — switch **expression** with `default ->`, and no-default expression (the arrow-expression path is a known failure, so pin what actually prints first).
