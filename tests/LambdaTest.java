@@ -64,4 +64,88 @@ public class LambdaTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	@Test
+	public void canConvertFunctionalInterfacesToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					@FunctionalInterface
+					interface Converter {
+						String convert(int x);
+					}
+					java.util.function.Supplier<String> s = () -> "x";
+					java.util.function.Consumer<Integer> c = v -> System.out.println(v);
+					java.util.function.Predicate<String> p = x -> x.isEmpty();
+					java.util.function.BiFunction<String, Integer, String> b = (x, y) -> x + y;
+					Converter conv = x -> "n" + x;
+				}
+				""", """
+				pub struct A {
+					s: /* Java */ java::util::function::Supplier /**/ = || "x",
+					c: /* Java */ java::util::function::Consumer /**/ = |v| System::out.println(v),
+					p: /* Java */ java::util::function::Predicate /**/ = |x| x.isEmpty(),
+					b: /* Java */ java::util::function::BiFunction /**/ = |x, y| x + y,
+					conv: crate::Converter = |x| "n" + x,
+				}
+
+				trait Converter {
+					fn convert(&self, x: i32) -> String;
+				}""");
+	}
+
+	@Test
+	public void canConvertMethodRefsToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					Runnable r1 = this::m;
+					Runnable r2 = A::n;
+					java.util.function.Supplier<String> s = String::new;
+					void m() {}
+					static void n() {}
+				}
+				""", """
+				pub struct A {
+					r1: /* Java */ java::lang::Runnable /**/ = self::m,
+					r2: /* Java */ java::lang::Runnable /**/ = A::n,
+					s: /* Java */ java::util::function::Supplier /**/ = String::new,
+				}
+
+				impl A {
+					fn m(&self) {}
+
+					fn n(&self) {}
+				}""");
+	}
+
+	@Test
+	public void canConvertLambdaReturnSideEffectToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					int x;
+					int m() {
+						java.util.function.Supplier<Integer> s = () -> {
+							x = 1;
+							return x;
+						};
+						return s.get();
+					}
+				}
+				""", """
+				pub struct A {
+					x: i32,
+				}
+
+				impl A {
+					fn m(&self) -> i32 {
+						let s: java.util.function.Supplier<Integer> = || {
+							self.x = 1;
+							return self.x;
+						};
+						return s.get();
+					}
+				}""");
+	}
 }

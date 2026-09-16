@@ -64,4 +64,35 @@ public class ArrayTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	@Test
+	public void canConvertArrayDeclaration() {
+		String java = """
+			class A { void m() { int[] b = { 1, 2 }; } }
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn m(&self) {
+					let b: [i32; 2] = [1, 2];
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+
+		String java2 = """
+			class A { void m() { int[][] d = { { 1, 4, 5, 6 }, { 1, 6 } }; } }
+			""";
+		String expected2 = """
+			struct A;
+
+			impl A {
+				fn m(&self) {
+					let d: [[[i32; _]; 4]; 2] = [[1, 4, 5, 6], [1, 6]];
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java2, expected2);
+	}
 }

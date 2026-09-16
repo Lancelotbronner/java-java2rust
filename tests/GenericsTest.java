@@ -40,6 +40,22 @@ public class GenericsTest {
 	}
 
 	@Test
+	public void canConvertGenerics() {
+		String java = """
+			class D {}
+			class A<B, C extends D, E> { C i; }
+			""";
+		String expected = """
+			struct D;
+
+			struct A<B, C: crate::D, E> {
+				i: C,
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
 	public void canConvertNestedGenericsToRust() {
 		Java2Rust.assertConversion(
 			"""

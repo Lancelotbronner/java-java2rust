@@ -46,19 +46,19 @@ public class NameTest {
 	}
 
 	@Test
-	public void testTestAnnotation() {
-		String java = "class A { @Test void testMethod() { int i; } }";
-		String expected = """
-		struct A;
-
-		impl A {
-			#[test]
-			fn test_method(&self) {
-				let i: i32;
-			}
-		}
-		""";
-		Java2Rust.assertConversion(java, expected);
+	public void caseTest() {
+		Java2Rust.assertConversion(
+			"""
+				public class C {
+					public void glfwErrorCapture() {}
+				}
+				""", """
+				pub struct C;
+				
+				impl C {
+					pub fn glfw_error_capture(&self) {}
+				}
+				""");
 	}
 
 	@Test

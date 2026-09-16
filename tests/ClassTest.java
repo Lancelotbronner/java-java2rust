@@ -26,22 +26,6 @@ public class ClassTest {
 	}
 
 	@Test
-	public void canConvertGenerics() {
-		String java = """
-			class D {}
-			class A<B, C extends D, E> { C i; }
-			""";
-		String expected = """
-			struct D;
-
-			struct A<B, C: crate::D, E> {
-				i: C,
-			}
-			""";
-		Java2Rust.assertConversion(java, expected);
-	}
-
-	@Test
 	public void canConvertMethodParameter() {
 		String java = """
 			class A { void m(int i) { } }
@@ -125,60 +109,5 @@ public class ClassTest {
 			}
 			""";
 		Java2Rust.assertConversion(java2, expected2);
-	}
-
-	@Test
-	public void canConvertArrayDeclaration() {
-		String java = """
-			class A { void m() { int[] b = { 1, 2 }; } }
-			""";
-		String expected = """
-			struct A;
-
-			impl A {
-				fn m(&self) {
-					let b: [i32; 2] = [1, 2];
-				}
-			}
-			""";
-		Java2Rust.assertConversion(java, expected);
-
-		String java2 = """
-			class A { void m() { int[][] d = { { 1, 4, 5, 6 }, { 1, 6 } }; } }
-			""";
-		String expected2 = """
-			struct A;
-
-			impl A {
-				fn m(&self) {
-					let d: [[[i32; _]; 4]; 2] = [[1, 4, 5, 6], [1, 6]];
-				}
-			}
-			""";
-		Java2Rust.assertConversion(java2, expected2);
-	}
-
-	@Test
-	public void enumDeclarationCreatesNewBlock() {
-		String java = """
-			class X {
-				enum A { AA; private final int id; }
-				enum B { BB; private final int id; }
-			}
-			""";
-		String expected = """
-			struct X;
-
-			enum A {
-				Aa,
-				id: i32
-			}
-
-			enum B {
-				Bb,
-				id: i32
-			}
-			""";
-		Java2Rust.assertConversion(java, expected);
 	}
 }

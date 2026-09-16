@@ -58,19 +58,18 @@ public class CommentTest {
 	}
 
 	@Test
-	public void caseTest() {
+	public void canConvertMarkdownDocCommentsToRust() {
 		Java2Rust.assertConversion(
 			"""
-				public class C {
-					public void glfwErrorCapture() {}
+				/** # Title
+				 * Some **bold** and `code` text.
+				 */
+				public class A {
 				}
 				""", """
-				pub struct C;
-				
-				impl C {
-					pub fn glfw_error_capture(&self) {}
-				}
-				""");
+				/// # Title
+				/// Some **bold** and `code` text.
+				pub struct A;""");
 	}
 
 	@Test

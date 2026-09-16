@@ -68,4 +68,62 @@ public class PatternSwitchTest {
 				}""");
 	}
 
+	@Test
+	public void canConvertInstanceofPatternToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					void m(Object o) {
+						if (o instanceof String s) {
+							System.out.println(s.length());
+						}
+						if (!(o instanceof Integer i)) {
+							System.out.println("not int");
+						}
+					}
+				}
+				""", """
+				pub struct A;
+
+				impl A {
+					fn m(&self, o: ()) {
+						if o instanceof String {
+							System::out.println(&s.length());
+						}
+						if !(o instanceof Integer) {
+							System::out.println("not int");
+						}
+					}
+				}""");
+	}
+
+	@Test
+	public void canConvertRecordPatternToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public record Pair(int a, int b) {
+				}
+				public class A {
+					int sum(Object o) {
+						if (o instanceof Pair(int x, int y)) {
+							return x + y;
+						}
+						return 0;
+					}
+				}
+				""", """
+				#[derive(Debug, Hash, Eq, PartialEq)]
+				pub struct Pair;
+
+				pub struct A;
+
+				impl A {
+					fn sum(&self, o: ()) -> i32 {
+						if o instanceof Pair {
+							return x + y;
+						}
+						return 0;
+					}
+				}""");
+	}
 }

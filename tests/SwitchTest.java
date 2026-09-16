@@ -105,4 +105,61 @@ public class SwitchTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	@Test
+	public void canConvertSwitchOnStringToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					int switchString(String s) {
+						switch (s) {
+							case "a": return 1;
+							default: return 0;
+						}
+					}
+				}
+				""", """
+				pub struct A;
+
+				impl A {
+					fn switch_string(&self, s: String) -> i32 {
+						match s {
+							"a" => 1,
+							_ => 0,
+						}
+					}
+				}""");
+	}
+
+	@Test
+	public void canConvertYieldToRust() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					int m(String s) {
+						return switch (s) {
+							case "a" -> {
+								yield 1;
+							}
+							default -> 0;
+						};
+					}
+				}
+				""", """
+				pub struct A;
+
+				impl A {
+					fn m(&self, s: String) -> i32 {
+						return match s {
+						"a" => {
+							{
+								/* YieldStmtyield 1;
+								*/\s
+							}
+						},
+						_ => 0,
+						};
+					}
+				}""");
+	}
 }
