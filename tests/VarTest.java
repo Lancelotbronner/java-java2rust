@@ -18,12 +18,9 @@ public class VarTest {
 				
 				impl A {
 					fn m(&self) {
-						let x: /* VarTypevar
-						*/  = 1;
-						let s: /* VarTypevar
-						*/  = "str";
-						let l: /* VarTypevar
-						*/  = java.util.List::of(1, 2);
+						let x = 1;
+						let s = "str";
+						let l = java::util::List::of(1, 2);
 					}
 				}""");
 	}

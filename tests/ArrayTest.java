@@ -58,7 +58,7 @@ public class ArrayTest {
 
 			impl A {
 				fn init(&self) {
-					let a: [[[i32; _]; 2]; 2] = [[1, 2], [3, 4]];
+					let a: [[i32; _]; _] = [[1, 2], [3, 4]];
 				}
 			}
 			""";
@@ -75,7 +75,7 @@ public class ArrayTest {
 
 			impl A {
 				fn m(&self) {
-					let b: [i32; 2] = [1, 2];
+					let b: [i32; _] = [1, 2];
 				}
 			}
 			""";
@@ -89,7 +89,7 @@ public class ArrayTest {
 
 			impl A {
 				fn m(&self) {
-					let d: [[[i32; _]; 4]; 2] = [[1, 4, 5, 6], [1, 6]];
+					let d: [[i32; _]; _] = [[1, 4, 5, 6], [1, 6]];
 				}
 			}
 			""";

@@ -52,7 +52,7 @@ mvn -q test
 
 (Or run any single test class from IDEA.)
 
-> **Current state (2026-09-16, `mvn test`): 125 run, 109 pass, 16 fail, 0 errors.** The 16 failures are a small set of *known baseline failures* (generators emit output that differs from the pinned expectation); they are documented and expected, not regressions. Only regressions against that baseline matter. `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Before adding or trusting a test, print the actual output first (see Development Conventions). Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-09-16, `mvn test`): 125 run, 109 pass, 16 fail, 0 errors.** The 16 failures are a small set of *known baseline failures* (generators emit output that differs from the pinned expectation); they are documented and expected, not regressions. Only regressions against that baseline matter. `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -82,10 +82,6 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 
 - Java source uses **tabs**; public fields with `///` doc comments (Rust-style) for IR classes; jspecify `@NonNull`/`@Nullable` annotations.
 - Naming is snake_case via `Java2Rust.camelCaseToSnakeCase` (crate names: dashes → underscores).
-- **Test pattern**: `Java2Rust.assertConversion(java, expectedRust)` with text blocks; expected output is exact (trimmed). When a construct's output is in question, first print reality:
-  ```bash
-  # drop a throwaway main that calls Java2Rust.test("...") and prints the result
-  ```
-  Do not hand-write expected output — generate it, review it, then pin it.
+- **Test pattern**: `Java2Rust.assertConversion(java, expectedRust)` with text blocks; expected output is exact (trimmed).
 - `target/` (Maven) and `out/` (IntelliJ) are build output (both gitignored).
 - The `stderr.log` at the repo root is a stale captured log, not a build artifact.

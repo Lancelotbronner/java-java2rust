@@ -17,8 +17,8 @@ public class AssertTest {
 				
 				impl A {
 					fn m(&self, x: i32) {
-						assert!( x > 0);
-						assert!( x > 0 : "must be positive");
+						assert!(x > 0);
+						assert!(x > 0, "must be positive");
 					}
 				}""");
 	}
@@ -37,7 +37,7 @@ public class AssertTest {
 		
 		impl A {
 			fn m(&self, x: i32) {
-				assert!( x > 0 : "x must be positive");
+				assert!(x > 0, "x must be positive");
 			}
 		}
 		""";

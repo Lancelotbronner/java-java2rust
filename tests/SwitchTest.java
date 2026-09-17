@@ -140,6 +140,7 @@ public class SwitchTest {
 						return switch (s) {
 							case "a" -> {
 								yield 1;
+								return 0;
 							}
 							default -> 0;
 						};
@@ -149,15 +150,10 @@ public class SwitchTest {
 				pub struct A;
 
 				impl A {
-					fn m(&self, s: String) -> i32 {
+					gen fn m(&self, s: String) -> i32 {
 						return match s {
-						"a" => {
-							{
-								/* YieldStmtyield 1;
-								*/\s
-							}
-						},
-						_ => 0,
+							"a" => yield 1,
+							_ => 0,
 						};
 					}
 				}""");
