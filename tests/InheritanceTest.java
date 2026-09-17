@@ -272,4 +272,38 @@ public class InheritanceTest {
 					fn helper(&self) {}
 				}""");
 	}
+	@Test
+	public void canConvertConstructorDelegationToRust() {
+		String java = """
+		class A { int x; A() { this(5); } A(int x) { super(); this.x = x; } }
+		class B extends A { B() { super(3); } }
+		""";
+		String expected = """
+		struct A {
+			x: i32,
+		}
+		
+		impl A {
+			fn new() -> crate::A {
+				this(5);
+			}
+		
+			fn new(x: i32) -> crate::A {
+				super();
+				self.x = x;
+			}
+		}
+		
+		struct B {
+			base: crate::A,
+		}
+		
+		impl B {
+			fn new() -> crate::B {
+				super(3);
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

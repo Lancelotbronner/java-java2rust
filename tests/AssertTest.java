@@ -23,4 +23,24 @@ public class AssertTest {
 				}""");
 	}
 
+	@Test
+	public void canConvertAssertWithMessageToRust() {
+		String java = """
+		public class A {
+			void m(int x) {
+				assert x > 0 : "x must be positive";
+			}
+		}
+		""";
+		String expected = """
+		pub struct A;
+		
+		impl A {
+			fn m(&self, x: i32) {
+				assert!( x > 0 : "x must be positive");
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

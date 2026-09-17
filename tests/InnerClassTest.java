@@ -88,4 +88,16 @@ public class InnerClassTest {
 				},
 				}""");
 	}
+	@Test
+	public void canConvertAnonClassWithCtorArgsToRust() {
+		String java = """
+		public class A {
+			Object m(Object o) {
+				return new Object(o) { public String toString() { return "anon"; } };
+			}
+		}
+		""";
+		String expected = "pub struct A;\n\nimpl A {\n\tfn m(&self, o: ()) -> () {\n\t\treturn Object::new(o) {\n\t\t\tpub fn to_string(&self) -> String {\n\t\t\t\treturn \"anon\";\n\t\t\t}\n\t\n\t\t};\n\t}\n\n\tpub fn to_string(&self) -> String {\n\t\treturn \"anon\";\n\t}\n}";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

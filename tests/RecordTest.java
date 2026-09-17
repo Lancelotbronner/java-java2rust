@@ -48,4 +48,19 @@ public class RecordTest {
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct P2;""");
 	}
+	@Test
+	public void canConvertRecordCustomMethodsToRust() {
+		String java = """
+		public record P(int a) {
+			@Override public boolean equals(Object o) { return true; }
+			@Override public int hashCode() { return a; }
+			@Override public String toString() { return String.valueOf(a); }
+		}
+		""";
+		String expected = """
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		pub struct P;
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

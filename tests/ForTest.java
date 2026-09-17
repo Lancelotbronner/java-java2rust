@@ -285,4 +285,65 @@ public class ForTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+	@Test
+	public void canConvertLabeledContinueInnerToRust() {
+		String java = """
+		public class A {
+			void m() {
+				outer: for (int i = 0; i < 10; i++) {
+					for (int j = 0; j < 10; j++) {
+						if (j == 5) continue outer;
+					}
+				}
+			}
+		}
+		""";
+		String expected = """
+		pub struct A;
+		
+		impl A {
+			fn m(&self) {
+				'outer: for i in 0..10 {
+					for j in 0..10 {
+						if j == 5 {
+							continue 'outer;
+						}
+					}
+				}
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
+	@Test
+	public void canConvertDoWhileWithBreakToRust() {
+		String java = """
+		public class A {
+			void m(int x) {
+				do {
+					if (x < 0) break;
+					x++;
+				} while (x < 10);
+			}
+		}
+		""";
+		String expected = """
+		pub struct A;
+		
+		impl A {
+			fn m(&self, x: i32) {
+				loop {
+					if x < 0 {
+						break;
+					}
+					x += 1;
+					if !(x < 10) {
+						break;
+					}
+				}
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

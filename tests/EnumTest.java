@@ -144,4 +144,27 @@ public class EnumTest {
 					Red
 				}""");
 	}
+	@Test
+	public void canConvertEnumImplementsMultipleToRust() {
+		String java = """
+		interface I {}
+		interface J {}
+		enum E implements I, J {
+			A { int n() { return 1; } },
+			B;
+			int n();
+		}
+		""";
+		String expected = """
+		trait I;
+		
+		trait J;
+		
+		enum E {
+			A,
+			B
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

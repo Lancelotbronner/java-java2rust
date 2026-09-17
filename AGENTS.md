@@ -2,7 +2,7 @@
 
 A Java → Rust transpiler, written in Java. It uses JavaParser (3.28.2) with its symbol solver to convert Java sources — files, directories, or Maven sources jars — into compilable Rust crates. This fork was rewritten from scratch (the original forked code only serves as a feature reminder, it isn't called).
 
-`PLAN.md` contains the active work plan, if any.
+`PLAN.md` is a historical triage doc for an earlier, smaller test suite (51 tests, branch `fix-tests`); it is no longer the source of truth. The kept-current coverage/known-failure map lives in `tests/Coverage.md`.
 
 ## Build system
 
@@ -52,7 +52,7 @@ mvn -q test
 
 (Or run any single test class from IDEA.)
 
-> ⚠️ **As of 2026-08-31 (branch `experiments`), 48 of 51 tests fail (47 failures + 1 error).** The expectations are stale relative to current output — e.g. tests expect 4-space indentation while the printer emits tabs, and expect `struct A { }` while the code emits `struct A;`. Before adding or trusting tests, print the actual output first (see Development Conventions). Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-09-16, `mvn test`): 125 run, 109 pass, 16 fail, 0 errors.** The 16 failures are a small set of *known baseline failures* (generators emit output that differs from the pinned expectation); they are documented and expected, not regressions. Only regressions against that baseline matter. `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Before adding or trusting a test, print the actual output first (see Development Conventions). Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -61,15 +61,15 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 - **`src/cli/Main.java`** — picocli entry point (`cli.Main`); wires parser config + symbol solver into a `JavaTranspiler` and runs the pipeline.
 - **`src/java2rust/JavaTranspiler.java`** — the driver. Owns: the `crates` list, a `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), the name registry (type id → Rust name; unregistered ids print as `/* Java */`), and the method registry (qualified signature → `RustMethod`, used to share a single `RustMethod` per Java method across units).
 - **`src/java2rust/DeclVisitor.java`** — `VoidVisitorAdapter` that walks each `CompilationUnit` and builds the Rust IR tree (`RustJar` → `RustPackage` modules → `RustUnit` → items), registering every item's name with the transpiler.
-- **`src/java2rust/RustVisitor.java`** (~2300 lines) — the heart of the transpiler: converts AST statements/expressions into printed Rust. Most of the TODOs in `PLAN.md` live here.
+- **`src/java2rust/RustVisitor.java`** (~2300 lines) — the heart of the transpiler: converts AST statements/expressions into printed Rust. Most of the outstanding transpiler TODOs live here.
 - **IR classes**: `RustJar` (crate, emits `Cargo.toml`), `RustPackage` (module), `RustUnit` (file), `RustClass`/`RustEnum`/`RustInterface`/`RustRecord` (type items), `RustMethod`/`RustConstructor`/`RustField`/`RustParam`/`RustParams`, `RustImpls`, `RustVisibility`, `RustSelf`, `RustStatic`, `RustInitializer`. `IRustFunction` is the common interface (method/lambda context). `RustPrinter` is the indentation-aware output builder.
 - **`src/java2rust/TranspilerTypeSolver.java`** — feedback loop: resolves already-transpiled types back into the symbol solver so later analysis sees the Rust names.
 - **`src/javaparser/SourceZipTypeSolver.java`** — type solver over a Maven `-sources.jar`.
 - **`src/java2rust/IdTracker.java` / `IdTrackerVisitor.java`** — tracks Java element ids for import/name resolution.
 - **`src/java2rust/RustCalls.java`** — call-graph tracking of thrown exceptions (analysis exists; generated error-propagation code is still partial).
 - **`src/java2rust/Java2Rust.java`** — test harness: `test(String java)` runs the full pipeline on a single source string, `assertConversion(java, rust)` asserts trimmed equality; plus the snake_case helpers used for naming.
-- **`tests/`** — JUnit tests, one class per language construct (blocks, if/else, try-catch, for, switch, enum, lambda, arrays, expressions, comments, snake_case, …).
-- **`generated/`** — output of the transpiler on this project + commons-lang3 (the "transpiled project itself", used to compare output between changes). Currently empty in this checkout; regenerate with the CLI command above (needs the `-sources.jar`s in `~/.m2`).
+- **`tests/`** — 29 JUnit test classes, one per language construct (class, blocks, if/else, for, switch, enum, lambda, arrays, expressions, exceptions, generics, records, comments, strings, modifiers, snake_case, …). `tests/Coverage.md` is the canonical coverage map (kept current); `tests/Test Results.xml` is a stale captured IntelliJ run (not a live artifact).
+- **`generated/`** — output of the transpiler on this project + commons-lang3 + javaparser-core (the "transpiled project itself", used to compare output between changes); currently populated with `java_java2rust/`, `commons_lang3/`, `javaparser_core/`. Regenerate with the CLI command above (needs the `-sources.jar`s in `~/.m2`).
 
 ### Behavior to know
 

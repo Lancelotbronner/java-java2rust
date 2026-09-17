@@ -186,4 +186,28 @@ public class ExpressionTest {
 					}
 				}""");
 	}
+	@Test
+	public void canConvertPrecedenceShortCircuitToRust() {
+		String java = """
+		public class A {
+			boolean m(boolean a, boolean b, boolean c) {
+				boolean x = a && b || c;
+				x = x && (a || c);
+				return x;
+			}
+		}
+		""";
+		String expected = """
+		pub struct A;
+		
+		impl A {
+			fn m(&self, a: bool, b: bool, c: bool) -> bool {
+				let mut x: bool = a && b || c;
+				x = x && (a || c);
+				return x;
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

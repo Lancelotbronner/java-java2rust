@@ -4,36 +4,36 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 112 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 125 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of 2026-09-15 (`mvn -q test`, freshly re-verified today): 112 run, 96 pass, 16 fail, 0 errors. The 16 known failures are: `CommentTest` (3), `EnumTest.canConvertEnumWithValuesToRust`, `ExceptionTest.canConvertMultiCatchWithFinallyToRust`, `InheritanceTest` (5: extends/constructors/static/defaultMethods/inheritance), `InnerClassTest.canConvertInnerClassesToRust`, `LambdaTest.canConvertLambdaToRust` + `canConvertLambdaWithParamsToRust`, `NameTest.testMethodCall`, `StringTest.canConvertStringConcatenationToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`.
+- As of 2026-09-16 (`mvn test`, freshly re-verified today): 125 run, 109 pass, 16 fail, 0 errors. The 16 known failures are: `CommentTest` (3), `EnumTest.canConvertEnumWithValuesToRust`, `ExceptionTest.canConvertMultiCatchWithFinallyToRust`, `InheritanceTest` (5: extends/constructors/static/defaultMethods/inheritance), `InnerClassTest.canConvertInnerClassesToRust`, `LambdaTest.canConvertLambdaToRust` + `canConvertLambdaWithParamsToRust`, `NameTest.testMethodCall`, `StringTest.canConvertStringConcatenationToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`.
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
 
 | File | Tests | Focus |
 |---|---|---|
-| `ForTest.java` | 10 | control-flow loops (for, foreach, while, do-while, infinite, break/continue, labels) |
-| `InheritanceTest.java` | 9 | extends / constructors / static / default methods / implements / interface default+private |
-| `ExpressionTest.java` | 7 | operators (binary, comparison, logical, string concat, unary, assignment, bitwise) |
-| `EnumTest.java` | 7 | enums (simple, values, fields, nested, methods, abstract+implements, values()/valueOf()) |
-| `ExceptionTest.java` | 6 | exceptions (try/catch, throw, multi-catch+finally, nested try, try-with-resources, checked/unchecked) |
+| `ForTest.java` | 12 | control-flow loops (for, foreach, while, do-while, infinite, break/continue, labeled continue, do-while+break) |
+| `InheritanceTest.java` | 10 | extends / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private |
+| `ExpressionTest.java` | 8 | operators (binary, comparison, logical, string concat, unary, assignment, bitwise, precedence/short-circuit) |
+| `EnumTest.java` | 8 | enums (simple, values, fields, nested, methods, abstract+implements, implements multiple, values()/valueOf()) |
+| `ExceptionTest.java` | 9 | exceptions (try/catch, throw, multi-catch `A|B`+finally, nested try, try-with-resources single/multiple, `AutoCloseable` local, checked/unchecked) |
 | `IfElseTest.java` | 6 | conditionals (if, else, else-if, ternary, comparison, ternary side effects) |
 | `LambdaTest.java` | 6 | lambdas, functional interfaces, method references, return side effects |
 | `ModifierTest.java` | 6 | `abstract` / `final` / access / `synchronized` / `native` / `strictfp` |
 | `ClassTest.java` | 5 | classes, fields, method parameters, final fields, local variables, self/static |
 | `NameTest.java` | 5 | snake_case naming (calls, vars, method decls, fields) |
-| `SwitchTest.java` | 5 | switch statement + expression + blocks, switch on `String`, `yield` |
+| `SwitchTest.java` | 7 | switch statement + expression (incl. `default`/no-default) + blocks, switch on `String`, `yield` |
 | `ArrayTest.java` | 4 | arrays (access, init, multidim, declaration) |
 | `CommentTest.java` | 4 | comments (javadoc, package javadoc, markdown javadoc, line) |
 | `LiteralTest.java` | 4 | numeric / boolean literals (int, double, boolean, char/byte/short/long) |
 | `GenericsTest.java` | 3 | generics bounds / wildcards, class type params, nested generics |
 | `PatternSwitchTest.java` | 4 | pattern-matching `switch`, guarded patterns, `instanceof` pattern, record patterns |
-| `RecordTest.java` | 3 | records (simple, explicit body, `implements`) |
+| `RecordTest.java` | 4 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`) |
 | `AnnotationTest.java` | 2 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]` |
 | `BlockTest.java` | 2 | block / scope statements |
-| `InnerClassTest.java` | 2 | inner / member classes, anonymous class expressions |
-| `AssertTest.java` | 1 | `assert` |
+| `InnerClassTest.java` | 3 | inner / member classes, anonymous class expressions (incl. ctor args) |
+| `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
 | `ImportPackageTest.java` | 1 | `package` / `import` statements |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
@@ -167,17 +167,21 @@ default `JAVA_25` language level (preview/failed JEPs):
 | Unnamed classes & instance `main` (preview) | 22 | 445 |
 | Flexible constructor bodies (preview) | 25 | 513 |
 
-## Suggested next test files
+## Added 2026-09-16 (13 tests, all passing — no regressions)
 
-> Remaining real gaps, ordered by likely value / likelihood of passing:
+- `InheritanceTest.canConvertConstructorDelegationToRust` — constructor `super(...)` / `this(...)` delegation
+- `SwitchTest.canConvertSwitchExpressionWithDefaultToRust`, `canConvertSwitchExpressionNoDefaultToRust` — switch expression `default ->` / no-default (pinned to actual output)
+- `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local
+- `InnerClassTest.canConvertAnonClassWithCtorArgsToRust` — anonymous class with constructor arguments
+- `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces
+- `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break`
+- `RecordTest.canConvertRecordCustomMethodsToRust` — record with custom `equals` / `hashCode` / `toString`
+- `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression
+- `ExpressionTest.canConvertPrecedenceShortCircuitToRust` — operator precedence / short-circuit (`&&`, `||`) in assignments
 
-1. `InheritanceTest` — constructors with `super(...)` / `this(...)` delegation (not yet exercised).
-2. `SwitchTest` — switch **expression** with `default ->`, and no-default expression (the arrow-expression path is a known failure, so pin what actually prints first).
-3. `ExceptionTest` — multi-catch with the `A | B` syntax (current multi-catch test is a known failure).
-4. `ExceptionTest` — `try` with multiple resources, and `try` on an `AutoCloseable` local.
-5. `InnerClassTest` — anonymous class with an overridden method and constructor arguments (current anonymous-class test is trivial; the inner-class test is a known failure).
-6. `EnumTest` — enum implementing multiple interfaces, and enum constants with class bodies.
-7. `IfElseTest` / `ForTest` — labeled `continue` from an inner loop, `do-while` with `break`.
-8. `RecordTest` — record with compact constructor and custom `equals`/`hashCode`/`toString`.
-9. `AssertTest` — `assert` with a message expression.
-10. `ExpressionTest` — operator precedence / short-circuit evaluation (`&&`, `||`) in assignments.
+## Remaining suggested gaps
+
+> Ordered by likely value / likelihood of passing:
+
+1. `EnumTest` — enum constants with class bodies (the multiple-interfaces half of the earlier item is now covered).
+2. `RecordTest` — record with a compact constructor (custom-method half now covered; the compact-ctor path currently throws in the transpiler, so pin first).

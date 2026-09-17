@@ -162,4 +162,46 @@ public class SwitchTest {
 					}
 				}""");
 	}
+	@Test
+	public void canConvertSwitchExpressionWithDefaultToRust() {
+		String java = """
+		public class A {
+			int m(int x) { return switch (x) { case 1 -> 10; case 2 -> 20; default -> 0; }; }
+		}
+		""";
+		String expected = """
+		pub struct A;
+		
+		impl A {
+			fn m(&self, x: i32) -> i32 {
+				return match x {
+				1 => 10,
+				2 => 20,
+				_ => 0,
+				};
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
+	@Test
+	public void canConvertSwitchExpressionNoDefaultToRust() {
+		String java = """
+		public class A {
+			int m(boolean x) { return switch (x) { case true -> 1; }; }
+		}
+		""";
+		String expected = """
+		pub struct A;
+		
+		impl A {
+			fn m(&self, x: bool) -> i32 {
+				return match x {
+				true => 1,
+				};
+			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }
