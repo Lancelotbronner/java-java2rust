@@ -1,6 +1,6 @@
 # java2rust
 
-A Java → Rust transpiler, written in Java. It uses JavaParser (3.28.2) with its symbol solver to convert Java sources — files, directories, or Maven sources jars — into compilable Rust crates. This fork was rewritten from scratch (the original forked code only serves as a feature reminder, it isn't called).
+A Java → Rust nightly transpiler, written in Java. It uses JavaParser (3.28.2) with its symbol solver to convert Java sources — files, directories, or Maven sources jars — into compilable Rust crates. This fork was rewritten from scratch (the original forked code only serves as a feature reminder, it isn't called).
 
 `PLAN.md` is a historical triage doc for an earlier, smaller test suite (51 tests, branch `fix-tests`); it is no longer the source of truth. The kept-current coverage/known-failure map lives in `tests/Coverage.md`.
 
@@ -49,8 +49,6 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 ```bash
 mvn -q test
 ```
-
-(Or run any single test class from IDEA.)
 
 > **Current state (2026-09-16, `mvn test`): 125 run, 109 pass, 16 fail, 0 errors.** The 16 failures are a small set of *known baseline failures* (generators emit output that differs from the pinned expectation); they are documented and expected, not regressions. Only regressions against that baseline matter. `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 

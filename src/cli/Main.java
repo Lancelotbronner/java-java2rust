@@ -10,6 +10,8 @@ import picocli.CommandLine.Parameters;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 @CommandLine.Command(name = "java2rust", version = "java2rust 1.0", mixinStandardHelpOptions = true)
 public class Main implements Runnable {
@@ -82,5 +84,30 @@ public class Main implements Runnable {
 		}
 
 		System.out.println("==> Done!");
+	}
+
+	@CommandLine.Command(name = "tests", description = "[developer tool] Validates unit tests.")
+	void tests(
+		@Parameters(arity = "1..*", paramLabel = "<input>", description = "The files or directories containing the unit tests to validate.", index = "0")
+		File[] inputs
+	) {
+		TestParser parser = new TestParser(languageLevel);
+		Arrays.stream(inputs).forEach(parser::process);
+
+		ProcessBuilder rustfmt = new ProcessBuilder("~/.cargo/bin/rustfmt", "+nightly", "--edition", "2024", "--emit", "stdout");
+		for (TestParser.Test test : parser.tests) {
+			System.out.printf("=== %s.%s.%d ===%n", test.suite(), test.name(), test.ordinal());
+			//TODO: Parse the Java snippet and report parse errors if any
+			//TODO: Generate the Rust snippet using the generator and report whether the test passes or fails
+			ProcessBuilder echo = new ProcessBuilder("echo", test.rust());
+			try {
+				List<Process> processes = ProcessBuilder.startPipeline(Arrays.asList(echo, rustfmt));
+				Process process = processes.getLast();
+				String output = process.inputReader().readAllAsString();
+				System.out.println(output);
+			} catch (IOException e) {
+				System.err.printf("CHECK %s.%s.%d: %s%n", test.suite(), test.name(), test.ordinal(), e);
+			}
+		}
 	}
 }
