@@ -37,10 +37,23 @@ mvn -q compile exec:java
 
 (Overrides, e.g. a different output directory: pass your own `java` invocation, or temporarily edit the plugin's `<arguments>`.)
 
-- `<output>` (positional): directory where the generated crates are written.
+- `<output>` (positional, optional): directory where the generated crates are written. Required for the main command (omitting it prints a clear error); the `tests` subcommand does not use it.
 - `--sources`: Java files or directories (a directory is read through its `src/` subfolder).
 - `--maven` `groupId:artifactId:version`: looked up in `~/.m2/repository`; if a `-sources.jar` exists it is parsed as a source crate, otherwise the plain jar is registered for type solving.
 - `--language`: parser language level (default `JAVA_25`).
+
+### Validate unit tests (`tests` subcommand)
+
+A developer tool that validate that the JUnit suite is using valid Java and Rust. For every `Java2Rust.assertConversion(java, rust)` call in the given test files/directories it (1) parses the `java` snippet and reports any parse problems, (2) uses `rustfmt` to parse the `rust` snippet and reports any parse problems, and (3) prints the invalid snippet for additional context. It ends with a `N valid, M invalid` summary.
+
+It only reads test sources (never writes crates), so `<output>` is not required. It requires `~/.cargo/bin/rustfmt` with the `nightly` toolchain.
+
+```bash
+mvn -q compile dependency:build-classpath -Dmdep.outputFile=/tmp/cp.txt
+java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main tests tests/IfElseTest.java   # one file, or `tests tests` for the whole suite
+```
+
+It shares `JavaTranspiler.transpile` with the JUnit harness (`tests/Java2Rust.java`), so there is a single "transpile one snippet" implementation.
 
 ### Run the tests
 

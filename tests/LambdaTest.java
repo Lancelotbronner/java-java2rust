@@ -140,7 +140,7 @@ public class LambdaTest {
 
 				impl A {
 					fn m(&self) -> i32 {
-						let s: java.util.function.Supplier<Integer> = || {
+						let s: java::util::function::Supplier<Integer> = || {
 							self.x = 1;
 							return self.x;
 						};

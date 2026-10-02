@@ -85,6 +85,9 @@ public class ExpressionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: Java `+` string concatenation has no direct Rust operator (`String +
+	// &str` and `&str + &String` are E0369); the expectation uses the canonical
+	// `format!` idiom. `System` has no Rust mapping pending a design decision.
 	@Test
 	public void canConvertStringConcatenationToRust() {
 		String java = """
@@ -99,13 +102,15 @@ public class ExpressionTest {
 			
 			impl A {
 				fn greet(&self, name: String) {
-					System::out.println("Hello, " + name + "!");
+					System::out.println(format!("Hello, {name}!"));
 				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: the generator emits by-value parameters without `mut`; `x++`/`x--`
+	// (E0384, immutable argument) require a `mut` parameter in Rust.
 	@Test
 	public void canConvertUnaryOperatorsToRust() {
 		String java = """
@@ -120,7 +125,7 @@ public class ExpressionTest {
 			struct A;
 
 			impl A {
-				fn increment(&self, x: i32) {
+				fn increment(&self, mut x: i32) {
 					x += 1;
 					x -= 1;
 				}
@@ -154,6 +159,9 @@ public class ExpressionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: `~` is not a Rust operator; the expectation uses `!` (bitwise not).
+	// Java's `>>>` (logical shift) has no direct signed-integer equivalent in Rust;
+	// the generator emits `>>` with a `/* unsigned */` marker.
 	@Test
 	public void canConvertBitwiseOperatorsToRust() {
 		Java2Rust.assertConversion(
@@ -181,7 +189,7 @@ public class ExpressionTest {
 						r = a << 2;
 						r = a /* signed */ >> 2;
 						r = a /* unsigned */ >> 2;
-						r = ~a;
+						r = !a;
 						return r;
 					}
 				}""");

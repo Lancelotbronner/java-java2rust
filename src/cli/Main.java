@@ -1,7 +1,10 @@
 package cli;
 
+import com.github.javaparser.ParseResult;
 import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.Problem;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.CompilationUnit;
 import java2rust.JavaTranspiler;
 import java2rust.RustJar;
 import picocli.CommandLine;
@@ -10,20 +13,11 @@ import picocli.CommandLine.Parameters;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.Arrays;
-import java.util.List;
 
 @CommandLine.Command(name = "java2rust", version = "java2rust 1.0", mixinStandardHelpOptions = true)
 public class Main implements Runnable {
-	@Parameters(paramLabel = "<output>", description = "The directory in which to generate Rust crates.", index = "0")
-	private File output;
-
-	@Option(names = "--sources", description = "Java files or directories to convert to Rust crates.")
-	private File[] sources;
-
-	@Option(names = "--maven")
-	private String[] maven;
-
 	@Option(names = "--language")
 	private ParserConfiguration.LanguageLevel languageLevel = ParserConfiguration.LanguageLevel.JAVA_25;
 
@@ -32,8 +26,17 @@ public class Main implements Runnable {
 		System.exit(exitCode);
 	}
 
-	@Override
-	public void run() {
+	@CommandLine.Command(name = "transpile", description = "Transpiles a Java project into Rust crates.")
+	void transpile(
+		@Parameters(paramLabel = "<output>", description = "The directory in which to generate Rust crates.", index = "0") File output,
+		@Option(names = "--sources", description = "Java files or directories to convert to Rust crates.") File[] sources,
+		@Option(names = "--maven") String[] maven
+	) {
+		if (output == null)
+			throw new CommandLine.ParameterException(
+				new CommandLine(this),
+				"Missing required parameter: <output>");
+
 		ParserConfiguration config = new ParserConfiguration();
 		config.setLanguageLevel(languageLevel);
 		StaticJavaParser.setConfiguration(config);
@@ -62,9 +65,9 @@ public class Main implements Runnable {
 		if (hasError)
 			return;
 
-		for (File sources : this.sources) {
-			System.out.printf("=> %s\n", sources);
-			transpiler.addSourceDirectory(sources);
+		for (File source : sources) {
+			System.out.printf("=> %s\n", source);
+			transpiler.addSourceDirectory(source);
 		}
 
 		System.out.printf("==> Processing %s Java files...\n", transpiler.crates.size());
@@ -86,28 +89,79 @@ public class Main implements Runnable {
 		System.out.println("==> Done!");
 	}
 
-	@CommandLine.Command(name = "tests", description = "[developer tool] Validates unit tests.")
+	@CommandLine.Command(name = "tests", description = "[developer tool] Validates that unit tests have valid Java and Rust.")
 	void tests(
-		@Parameters(arity = "1..*", paramLabel = "<input>", description = "The files or directories containing the unit tests to validate.", index = "0")
-		File[] inputs
+		@Parameters(arity = "1..*", paramLabel = "<input>", description = "The files or directories containing the unit tests to validate.", index = "0") File[] inputs
 	) {
 		TestParser parser = new TestParser(languageLevel);
 		Arrays.stream(inputs).forEach(parser::process);
 
-		ProcessBuilder rustfmt = new ProcessBuilder("~/.cargo/bin/rustfmt", "+nightly", "--edition", "2024", "--emit", "stdout");
+		int passed = 0, failed = 0;
 		for (TestParser.Test test : parser.tests) {
 			System.out.printf("=== %s.%s.%d ===%n", test.suite(), test.name(), test.ordinal());
-			//TODO: Parse the Java snippet and report parse errors if any
-			//TODO: Generate the Rust snippet using the generator and report whether the test passes or fails
-			ProcessBuilder echo = new ProcessBuilder("echo", test.rust());
-			try {
-				List<Process> processes = ProcessBuilder.startPipeline(Arrays.asList(echo, rustfmt));
-				Process process = processes.getLast();
-				String output = process.inputReader().readAllAsString();
-				System.out.println(output);
-			} catch (IOException e) {
-				System.err.printf("CHECK %s.%s.%d: %s%n", test.suite(), test.name(), test.ordinal(), e);
+
+			// Validate the input Java: parse it and report any problems.
+			ParseResult<CompilationUnit> javaResult = parser.parse(test.java());
+			if (!javaResult.isSuccessful()) {
+				for (Problem p : javaResult.getProblems())
+					System.err.printf("%s%n", p);
 			}
+
+			// rustfmt will report invalid syntax, this is critical to ensure our tests expect valid Rust.
+			String expected = rustfmt(test.rust(), test);
+
+			if (expected == null || !javaResult.isSuccessful()) {
+				System.out.println("--- Java ---");
+				System.out.println(test.java());
+				System.out.println("--- Rust ---");
+				System.out.println(test.rust());
+				failed++;
+				continue;
+			}
+
+			passed++;
 		}
+		System.out.printf("%n%d valid, %d invalid%n", passed, failed);
+	}
+
+	/// Runs `input` through rustfmt, returning the formatted output or null on failure.
+	private String rustfmt(String input, TestParser.Test test) {
+		String rustfmtPath = Paths
+			.get(System.getProperty("user.home"), ".cargo", "bin", "rustfmt")
+			.toString();
+		try {
+			Process process = new ProcessBuilder(
+				rustfmtPath,
+				"+nightly",
+				"--edition",
+				"2024",
+				"--emit",
+				"stdout").start();
+			process.outputWriter().write(input);
+			process.outputWriter().close();
+			String output = process.inputReader().readAllAsString();
+			int exit = process.waitFor();
+			if (exit != 0) {
+				String err = process.errorReader().readAllAsString();
+				System.err.printf("%s", err);
+				return null;
+			}
+			return output;
+		} catch (IOException | InterruptedException e) {
+			if (e instanceof InterruptedException)
+				Thread.currentThread().interrupt();
+			System.err.printf(
+				"RUSTFMT %s.%s.%d: %s%n",
+				test.suite(),
+				test.name(),
+				test.ordinal(),
+				e);
+			return null;
+		}
+	}
+
+	@Override
+	public void run() {
+
 	}
 }

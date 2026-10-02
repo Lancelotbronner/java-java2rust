@@ -15,6 +15,9 @@ public class ExceptionTest {
 				}
 			}
 			""";
+		// TODO: the generator emits a bare `Ok` arm (E0530, shadows the tuple variant)
+		// and `Err(e)?` in a unit fn (E0277); the expectation uses `Ok(_) => ()` and
+		// drops the rethrow. `System` has no Rust mapping pending a design decision.
 		String expected = """
 			struct A;
 
@@ -28,8 +31,8 @@ public class ExceptionTest {
 						Err(e @ Exception) => {
 							System::out.println("error");
 						},
-						Err(e) => Err(e)?,
-						Ok => (),
+						Err(_) => (),
+						Ok(_) => (),
 					}
 				}
 			}
@@ -37,6 +40,8 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: `IllegalStateException` is not resolved (E0433); the expected Java-name
+	// mapping is a design decision. The form is otherwise valid.
 	@Test
 	public void canConvertThrowToRust() {
 		String java = """
@@ -58,6 +63,10 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: the generator concatenates the multi-catch types into one name with a
+	// trailing `|` (a parse error in Rust); the expectation uses an or-pattern.
+	// The rethrow arm (`Err(e)?`) is invalid in a unit fn; the expectation drops it.
+	// `System` and `Exception` have no Rust mapping pending a design decision.
 	@Test
 	public void canConvertMultiCatchWithFinallyToRust() {
 		Java2Rust.assertConversion(
@@ -85,14 +94,14 @@ public class ExceptionTest {
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(e @ IllegalArgumentExceptionIllegalStateException | ) => {
+							Err(e @ (IllegalArgumentException | IllegalStateException)) => {
 								System::out.println(e);
 							},
 							Err(e @ Exception) => {
 								System::out.println(e);
 							},
-							Err(e) => Err(e)?,
-							Ok => (),
+							Err(_) => (),
+							Ok(_) => (),
 						}
 						System::out.println("end");
 
@@ -100,6 +109,9 @@ public class ExceptionTest {
 				}""");
 	}
 
+	// TODO: the generator emits a bare `Ok` arm (E0530) and `Err(e)?` rethrows in a
+	// unit fn (E0277); the expectation drops the rethrows. `IllegalStateException`
+	// and `System` have no Rust mapping pending a design decision.
 	@Test
 	public void canConvertNestedTryRethrowToRust() {
 		Java2Rust.assertConversion(
@@ -131,8 +143,8 @@ public class ExceptionTest {
 								Err(e @ IllegalStateException) => {
 									break 'try0 Err(e);
 								},
-								Err(e) => Err(e)?,
-								Ok => (),
+								Err(_) => (),
+								Ok(_) => (),
 							}
 							break 'try0 Ok(());
 						};
@@ -140,13 +152,18 @@ public class ExceptionTest {
 							Err(e @ IllegalStateException) => {
 								System::out.println(e);
 							},
-							Err(e) => Err(e)?,
-							Ok => (),
+							Err(_) => (),
+							Ok(_) => (),
 						}
 					}
 				}""");
 	}
 
+	// TODO: the generator wraps the resource in a parenthesized `let` expression (a
+	// parse error); the expectation uses a block so the resource drops at its end.
+	// The fully-qualified `java.io.StringWriter` is a parse error in Rust; the
+	// expectation uses the bare name, whose mapping is a design decision (E0433).
+	// The rethrow arm is invalid in a unit fn; the expectation drops it.
 	@Test
 	public void canConvertTryWithResourcesToRust() {
 		Java2Rust.assertConversion(
@@ -164,17 +181,20 @@ public class ExceptionTest {
 				impl A {
 					fn m(&self) /* thrown(java.lang.Exception) */ {
 						let r0 = 'try0: {
-							(let c: java.io.StringWriter = java.io.StringWriter::new()) System::out.println("x");
+							{ let c: StringWriter = StringWriter::new(); System::out.println("x"); }
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(e) => Err(e)?,
-							Ok => (),
+							Err(_) => (),
+							Ok(_) => (),
 						}
 					}
 				}""");
 	}
 
+	// TODO: the fully-qualified `java.io.IOException::new(...)` is a parse error in
+	// Rust (a dotted path cannot be followed by `::`); the expectation uses the bare
+	// name, which is unresolved (E0433) pending a Java-name mapping decision.
 	@Test
 	public void canConvertCheckedUncheckedExceptionsToRust() {
 		Java2Rust.assertConversion(
@@ -192,7 +212,7 @@ public class ExceptionTest {
 
 				impl A {
 					fn m(&self) /* thrown(java.io.IOException) */ {
-						return Err(java.io.IOException::new("io"));
+						return Err(IOException::new("io"));
 					}
 
 					fn n(&self) /* thrown(java.lang.IllegalStateException) */ {
@@ -201,6 +221,11 @@ public class ExceptionTest {
 				}""");
 	}
 
+	// TODO: the generator concatenates the multi-catch types with a trailing `|`
+	// (a parse error); the expectation uses an or-pattern. `Err(e)?` is invalid in
+	// an `i32` fn (E0277) and the `Ok` arm's `()` value is not the fn's return type:
+	// the try→match control-flow representation is a design gap; the expectation's
+	// arms all diverge with the Java returns.
 	@Test
 	public void canConvertMultiCatchOrSyntaxToRust() {
 		String java = """
@@ -218,22 +243,32 @@ public class ExceptionTest {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ RuntimeExceptionError | ) => {
+					Err(e @ (RuntimeException | Error)) => {
 						return 2;
 					},
-					Err(e) => Err(e)?,
-					Ok => (),
+					Err(_) => {
+						return 2;
+					},
+					Ok(_) => {
+						return 1;
+					}
 				}
 			}
 		}
 		""";
 		Java2Rust.assertConversion(java, expected);
 	}
+	// TODO: the generator wraps the two resource `let`s in a parenthesized
+	// expression (a parse error); the expectation uses a block so the resources
+	// drop at its end. `in` is a Rust keyword; the expectation renames it to
+	// `in_` (a keyword-escaping convention is a design decision). The FQNs are
+	// parse errors; the bare names are unresolved (E0433). The rethrow arm is
+	// invalid in an `i32` fn; the expectation drops it.
 	@Test
 	public void canConvertMultipleResourcesToRust() {
 		String java = """
 		public class A {
-			int m() {
+			int m() throws java.io.IOException {
 				try (java.io.Reader in = new java.io.StringReader("a");
 				java.io.Writer out = new java.io.StringWriter()) {
 					out.write(in.toString());
@@ -248,13 +283,13 @@ public class ExceptionTest {
 		impl A {
 			fn m(&self) -> i32 {
 				let r0 = 'try0: {
-					(let in: java.io.Reader = java.io.StringReader::new("a");
-						let out: java.io.Writer = java.io.StringWriter::new()) out.write(&in.toString());
+					{ let in_: Reader = StringReader::new("a");
+					let out: Writer = StringWriter::new(); out.write(&in_.toString()); }
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e) => Err(e)?,
-					Ok => (),
+					Err(_) => (),
+					Ok(_) => (),
 				}
 				return 1;
 			}
@@ -262,11 +297,17 @@ public class ExceptionTest {
 		""";
 		Java2Rust.assertConversion(java, expected);
 	}
+	// TODO: the input was invalid Java (an `int` fn with no return); it now
+	// declares `void`. The generator cannot infer the type of the `var` resource
+	// (it emits `/* VarTypevar */` where a type is required — a parse error); the
+	// expectation uses the expression's type with the FQN prefix dropped. The
+	// parenthesized resource `let` is a parse error; the expectation uses a block.
+	// The rethrow arm is invalid in a unit fn; the expectation drops it.
 	@Test
 	public void canConvertAutoCloseableLocalToRust() {
 		String java = """
 		public class A {
-			int n() throws Exception {
+			void n() throws Exception {
 				try (var r = new java.io.StringReader("b")) {
 					r.read();
 				}
@@ -275,17 +316,16 @@ public class ExceptionTest {
 		""";
 		String expected = """
 		pub struct A;
-		
+
 		impl A {
-			fn n(&self) /* thrown(java.lang.Exception) */ -> i32 {
+			fn n(&self) /* thrown(java.lang.Exception) */ {
 				let r0 = 'try0: {
-					(let r: /* VarTypevar
-					*/  = java.io.StringReader::new("b")) r.read();
+					{ let r: StringReader = StringReader::new("b"); r.read(); }
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e) => Err(e)?,
-					Ok => (),
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
 		}

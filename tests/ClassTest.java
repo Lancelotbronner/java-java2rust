@@ -14,6 +14,9 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 
+		// TODO: field initializers have no stable Rust equivalent (E0658 field defaults);
+		// pending a design decision (Default impl / constructor / const) the expectation
+		// omits the initializer — the generator currently emits `i: i32 = 1,`.
 		String java2 = """
 			class A { int i = 1; }
 			""";
@@ -40,6 +43,9 @@ public class ClassTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: `final int a = 10;` — the initializer has no stable Rust equivalent (E0658
+	// field defaults); pending a design decision (Default impl / constructor / const)
+	// the expectation omits it — the generator currently emits `a: i32 = 10,`.
 	@Test
 	public void canConvertClassWithFinalVariables() {
 		String java = """

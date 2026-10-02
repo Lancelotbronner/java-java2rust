@@ -135,6 +135,10 @@ public class IfElseTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: Java post-increment `x++` is an expression (yields the old value); the
+	// generator's `x += 1` block is `()`, which mismatches the `i32` annotation
+	// (E0308). The expectation captures the old value, increments, and yields the
+	// old value (the `/* check: UnaryExpr */` markers are generator artifacts).
 	@Test
 	public void canConvertTernaryWithSideEffectsToRust() {
 		Java2Rust.assertConversion(
@@ -152,7 +156,7 @@ public class IfElseTest {
 				impl A {
 					fn m(&self, b: bool) -> i32 {
 						let mut x: i32 = 1;
-						let side: i32 = if b { x += 1 /* check: UnaryExpr */ } else { x -= 1/* check: UnaryExpr */ };
+						let side: i32 = if b { let v = x; x += 1; v } else { let v = x; x -= 1; v };
 						return if b { self.m(false) } else { side };
 					}
 				}""");

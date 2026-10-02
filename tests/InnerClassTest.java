@@ -33,7 +33,7 @@ public class InnerClassTest {
 					        return 2;
 					    }
 					}
-						*/\s
+						*/
 					}
 				}
 				
@@ -67,26 +67,30 @@ public class InnerClassTest {
 		Java2Rust.assertConversion(
 			"""
 				public class A {
-					Runnable r = new Runnable() {
-						public void run() { System.out.println("run"); }
-					};
-					java.io.StringWriter w = new java.io.StringWriter(32) {
-						void x() {}
-					};
+					void tmp() {
+						Runnable r = new Runnable() {
+							public void run() { System.out.println("run"); }
+						};
+						java.io.StringWriter w = new java.io.StringWriter(32) {
+							void x() {}
+						};
+					}
 				}
 				""", """
-				pub struct A {
-					r: /* Java */ java::lang::Runnable /**/ = Runnable::new() {
-					pub fn run(&self) {
+				pub struct A;
+				
+				impl A {
+					fn tmp(&self) {
+						//TODO: this is an anonymous class declaration. How do we represent that in Rust? Runnable is a trait here.
+						let r: java::lang::Runnable = Runnable::new() {
 						System::out.println("run");
+				
+						let w: java::io::StringWriter = java::io::StringWriter::new(32) {
+							fn x(&self) {}
+						},
 					}
-
-				},
-					w: /* Java */ java::io::StringWriter /**/ = java.io.StringWriter::new(32) {
-					fn x(&self) {}
-
-				},
-				}""");
+				}
+				""");
 	}
 	@Test
 	public void canConvertAnonClassWithCtorArgsToRust() {
@@ -97,7 +101,18 @@ public class InnerClassTest {
 			}
 		}
 		""";
-		String expected = "pub struct A;\n\nimpl A {\n\tfn m(&self, o: ()) -> () {\n\t\treturn Object::new(o) {\n\t\t\tpub fn to_string(&self) -> String {\n\t\t\t\treturn \"anon\";\n\t\t\t}\n\t\n\t\t};\n\t}\n\n\tpub fn to_string(&self) -> String {\n\t\treturn \"anon\";\n\t}\n}";
+		String expected = """
+			pub struct A;
+			
+			impl A {
+				fn m(&self, o: Object) -> impl Object {
+					return Object::new(o) {
+						pub fn to_string(&self) -> String {
+							return "anon";
+						}
+					};
+				}
+			}""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

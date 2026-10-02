@@ -1,5 +1,6 @@
 package java2rust;
 
+import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.Expression;
@@ -204,6 +205,33 @@ public final class JavaTranspiler {
 	public void generate(Path output) throws IOException {
 		for (RustJar jar : crates)
 			jar.generate(output);
+	}
+
+	/// Runs the full pipeline (preanalyze + analyze) on a single Java source
+	/// string and returns the generated Rust. Shared by the JUnit test harness
+	/// and the `tests` CLI subcommand so there is one implementation of the
+	/// "transpile one snippet" path.
+	public static String transpile(String java, ParserConfiguration.LanguageLevel languageLevel) {
+		JavaTranspiler transpiler = new JavaTranspiler();
+		ParserConfiguration config = new ParserConfiguration();
+		config.setLanguageLevel(languageLevel);
+		config.setSymbolResolver(transpiler.solver);
+		StaticJavaParser.setConfiguration(config);
+		transpiler.addSourceCode("test.java", java);
+		transpiler.preanalyze();
+		transpiler.analyze();
+		StringBuilder sb = new StringBuilder();
+		RustJar crate = transpiler.crates.getFirst();
+		for (RustUnit unit : crate.units) {
+			if (crate.units.size() > 1) {
+				sb.append("// ");
+				sb.append(unit.path);
+			}
+			sb.append("\n");
+			sb.append(unit);
+			sb.append("\n");
+		}
+		return sb.toString().trim();
 	}
 
 	public void register(RustItem item) {

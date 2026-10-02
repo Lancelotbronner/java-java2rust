@@ -2,6 +2,8 @@ import org.junit.jupiter.api.Test;
 
 public class ForTest {
 
+	// TODO: `&str + i32` is not a Rust operator (E0369); the expectation uses
+	// `format!`. `System` has no Rust mapping pending a design decision.
 	@Test
 	public void canConvertCompleteForToRust() {
 		String java = """
@@ -21,10 +23,10 @@ public class ForTest {
 			impl A {
 				fn main(&self) {
 					for i in 10..100 {
-						System::out.println("i: " + i);
+						System::out.println(format!("i: {i}"));
 					}
 					for i in 10..100 {
-						System::out.println("i: " + i);
+						System::out.println(format!("i: {i}"));
 					}
 				}
 			}
@@ -164,6 +166,8 @@ public class ForTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: `i32 + &str` is not a Rust operator (E0277); the expectation uses
+	// `format!`. `System` has no Rust mapping pending a design decision.
 	@Test
 	public void canConvertForWithMultipleInitToRust() {
 		String java = """
@@ -184,7 +188,7 @@ public class ForTest {
 						let mut i: i32 = 0;
 						let mut j: i32 = 10;
 						while i < j {
-							System::out.println(i + " " + j);
+							System::out.println(format!("{i} {j}"));
 							i += 1;
 							j -= 1;
 						}
@@ -255,6 +259,9 @@ public class ForTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// TODO: `loop` is a Rust keyword; the method name is a parse error as emitted.
+	// The expectation suffixes it with `_` (a keyword-escaping convention is a
+	// design decision).
 	@Test
 	public void canConvertWhileWithBreakToRust() {
 		String java = """
@@ -272,7 +279,7 @@ public class ForTest {
 			struct A;
 
 			impl A {
-				fn loop(&self) {
+				fn loop_(&self) {
 					let mut i: i32 = 0;
 					while i < 10 {
 						i += 1;
@@ -315,6 +322,8 @@ public class ForTest {
 		""";
 		Java2Rust.assertConversion(java, expected);
 	}
+	// TODO: the generator emits by-value parameters without `mut`; `x++`
+	// (E0384, immutable argument) requires a `mut` parameter in Rust.
 	@Test
 	public void canConvertDoWhileWithBreakToRust() {
 		String java = """
@@ -329,9 +338,9 @@ public class ForTest {
 		""";
 		String expected = """
 		pub struct A;
-		
+
 		impl A {
-			fn m(&self, x: i32) {
+			fn m(&self, mut x: i32) {
 				loop {
 					if x < 0 {
 						break;

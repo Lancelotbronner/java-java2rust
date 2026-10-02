@@ -13,7 +13,7 @@ public class SealedClassTest {
 				public non-sealed class B implements I {
 				}
 				""", """
-				pub trait I;
+				pub trait I {}
 				
 				pub struct A;
 				

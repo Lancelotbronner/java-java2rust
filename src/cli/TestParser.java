@@ -24,18 +24,24 @@ public class TestParser {
 	public final List<Test> tests = new ArrayList<>();
 
 	public TestParser(ParserConfiguration.LanguageLevel languageLevel) {
-		var config = new ParserConfiguration().setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
+		var config = new ParserConfiguration().setLanguageLevel(languageLevel);
 		parser = new JavaParser(config);
+	}
+
+	/// Parses a Java snippet, returning the result (including any problems).
+	public ParseResult<CompilationUnit> parse(String java) {
+		return parser.parse(java);
 	}
 
 	public void process(File file) {
 		File[] items = file.listFiles();
 		if (items != null) {
-			Arrays.stream(items).forEach(this::process);
 			for (File item : items)
 				process(item);
 			return;
 		}
+		if (!file.getName().endsWith(".java"))
+			return;
 
 		Path path = file.toPath();
 		String suite = file.getName().replace(".java", "");
@@ -115,9 +121,9 @@ public class TestParser {
 			return v;
 		}
 		if (arg instanceof TextBlockLiteralExpr t)
-			return t.getValue() + "\n";
+			return t.translateEscapes() + "\n";
 		if (arg instanceof StringLiteralExpr s)
-			return s.getValue() + "\n";
+			return new TextBlockLiteralExpr(s.getValue()).translateEscapes() + "\n";
 		System.err.printf(
 			"WARN %s.%s #%d (%s): non-literal arg: %s%n",
 			cls,

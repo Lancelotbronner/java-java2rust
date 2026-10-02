@@ -2,6 +2,8 @@ import org.junit.jupiter.api.Test;
 
 public class CommentTest {
 
+	// TODO: the expectation (indented `// World` / `fn hello` / `fn world`) is the intended
+	// form; the generator currently emits those lines without the trait-body indentation.
 	@Test
 	public void noDuplicateJavadocComments() {
 		Java2Rust.assertConversion(
@@ -83,7 +85,7 @@ public class CommentTest {
 					}
 				}
 				""", """
-				struct C;
+				pub struct C;
 
 				impl C {
 					fn m(&self) {
