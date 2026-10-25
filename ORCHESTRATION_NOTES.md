@@ -88,9 +88,12 @@ T5 → T11 → T8 → T9 → T10 → T12**.
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that
-  omits Homebrew. Use absolute paths: `mvn` = `/opt/homebrew/bin/mvn`,
-  `java` = `/opt/homebrew/bin/java`. Prefix commands with
-  `PATH=/opt/homebrew/bin:$PATH ...` when needed.
+  omits Homebrew. Use `/opt/homebrew/bin/mvn` (works; Maven finds its JDK via
+  JAVA_HOME). Note: `/opt/homebrew/bin/java` does **not** exist — the JDK lives at
+  `/opt/homebrew/Cellar/openjdk/27.0.1.0.3/libexec/openjdk.jdk/Contents/Home`.
+- **Stale surefire reports:** `mvn -q test` after a *compile failure* leaves the
+  previous run's `target/surefire-reports/` in place. After any failed build,
+  check the log for `COMPILATION ERROR` before trusting report totals.
 - **`rustfmt` is not on a usable nightly.** `~/.cargo/bin/rustfmt` is stable
   1.9.0 with no rustup/nightly toolchain, so the `tests` CLI validation subcommand
   (which requires nightly rustfmt) **cannot run** in this environment. Unit-test

@@ -6,7 +6,7 @@ release each feature dates from, and which features have **no** test.
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 124 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-10-24** (`mvn test`, freshly re-verified): **124 run, 75 pass, 49 fail, 0 errors**. See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
+- As of **2026-10-25** (T7, `mvn test`, freshly re-verified): **124 run, 87 pass, 37 fail, 0 errors**. See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
@@ -75,7 +75,7 @@ Notes:
 | Comparison operators `== != < > <= >=` | 1.0 | `ExpressionTest`: canConvertComparisonOperatorsToRust | Pass |
 | Logical operators `&& \|\| !` | 1.0 | `ExpressionTest`: canConvertLogicalOperatorsToRust | Pass |
 | String concatenation `+` (→ `format!`, D10) | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Pass / Pass |
-| Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Failing |
+| Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Pass |
 | Compound assignment `+= -=` | 1.0 | `ExpressionTest`: canConvertAssignmentOperatorsToRust | Pass |
 | Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Pass |
 | Integer / double / boolean literals | 1.0 | `LiteralTest`: canConvertIntegerLiteralsToRust, canConvertDoubleLiteralsToRust, canConvertBooleanLiteralsToRust | Pass |
@@ -218,6 +218,10 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
     `PatternSwitchTest.canConvertPatternSwitchToRust` (D10: `"pair " + x + y` →
     `format!("pair {x}{y}")`),
     `StreamTest.canConvertStreamsToRust` (D10: `s + "!"` → `format!("{s}!")`).
+  - fixed by T7 (2026-10-25, `mut` on parameters targeted by `++`/`--`):
+    `ExpressionTest.canConvertUnaryOperatorsToRust`,
+    `ForTest.canConvertDoWhileWithBreakToRust`
+    — remaining failures: 37.
 - `GenericsTest` (3): all
 - `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
 - `ImportPackageTest` (1): canConvertPackageAndImportsToRust
@@ -263,7 +267,7 @@ Notes:
 - `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local (all **Failing** as of 2026-10-24)
 - `InnerClassTest.canConvertAnonClassWithCtorArgsToRust` — anonymous class with constructor arguments (**Failing** as of 2026-10-24)
 - `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces (**Failing** as of 2026-10-24)
-- `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break` (do-while+break **Failing** as of 2026-10-24)
+- `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break` (do-while+break **Pass** as of 2026-10-25, T7)
 - `RecordTest.canConvertRecordCustomMethodsToRust` — record with custom `equals` / `hashCode` / `toString`
 - `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression (re-pinned to `assert!(cond, "msg")`; **Pass** as of 2026-10-25, T4)
 - `ExpressionTest.canConvertPrecedenceShortCircuitToRust` — operator precedence / short-circuit (`&&`, `||`) in assignments

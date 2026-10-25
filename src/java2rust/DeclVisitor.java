@@ -52,6 +52,19 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
+	public void visit(UnaryExpr n, Object arg) {
+		if (n.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT
+			|| n.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT
+			|| n.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT
+			|| n.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) {
+			isMutableScope = true;
+			n.getExpression().accept(this, arg);
+			isMutableScope = false;
+		} else
+			super.visit(n, arg);
+	}
+
+	@Override
 	public void visit(PackageDeclaration n, Object arg) {
 		modules.peek().setPackageComment(n.getComment().orElse(null));
 		super.visit(n, arg);
