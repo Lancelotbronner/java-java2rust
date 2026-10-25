@@ -13,7 +13,7 @@ public class RustParam {
 
 	public RustParam(Parameter java) {
 		this.java = java;
-		name = Java2Rust.camelCaseToSnakeCase(java.getNameAsString());
+		name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(java.getNameAsString()));
 	}
 
 	public void analyze(JavaTranspiler transpiler) {

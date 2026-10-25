@@ -36,7 +36,7 @@ public class RustMethod implements IRustFunction {
 		this.resolved = resolved == null ? java.resolve() : resolved;
 		id = this.resolved.getQualifiedSignature();
 		this.visibility = RustVisibility.pub(java.isPublic());
-		this.name = Java2Rust.camelCaseToSnakeCase(java.getNameAsString());
+		this.name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(java.getNameAsString()));
 		params = new RustParams(RustSelf.REF, java.getParameters());
 		for (AnnotationExpr a : java.getAnnotations()) {
 			String attr = toRustAttribute(a);

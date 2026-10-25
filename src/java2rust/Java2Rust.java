@@ -8,6 +8,8 @@ import com.github.javaparser.ast.comments.JavadocComment;
 import com.github.javaparser.ast.comments.LineComment;
 import org.apache.commons.lang3.ArrayUtils;
 
+import java.util.Set;
+
 public class Java2Rust {
 	/*
 	public static String convert(CompilationUnit unit, RustModule mod) {
@@ -74,6 +76,24 @@ public class Java2Rust {
 			i++;
 		}
 		return sb.toString();
+	}
+
+	/// Rust keywords and reserved words that must not be used as identifiers.
+	private static final Set<String> RUST_KEYWORDS = Set.of(
+		"as", "async", "await", "break", "const", "continue", "crate", "dyn",
+		"else", "enum", "extern", "false", "fn", "for", "if", "impl", "in",
+		"let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return",
+		"self", "Self", "static", "struct", "super", "trait", "true", "type",
+		"unsafe", "use", "where", "while",
+		"abstract", "become", "box", "do", "final", "macro", "override",
+		"priv", "typeof", "unsized", "virtual", "yield", "try");
+
+	/// Escapes a name that collides with a Rust keyword by appending a trailing
+	/// underscore (`loop` -> `loop_`); other names are returned unchanged.
+	public static String escapeKeyword(String name) {
+		if (RUST_KEYWORDS.contains(name))
+			return name + "_";
+		return name;
 	}
 
 	public static String toPascalCase(String java) {

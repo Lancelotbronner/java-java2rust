@@ -56,7 +56,7 @@ Notes:
 | `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Failing |
 | Infinite `for(;;)` | 1.0 | `ForTest`: canConvertInfiniteForLoopToRust | Pass |
 | `for-each` | 5 | `ForTest`: canConvertForEachToRust | Pass |
-| `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass / Failing |
+| `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass |
 | `do-while` | 1.0 | `ForTest`: canConvertDoWhileToRust | Pass |
 | Labeled `break` / `continue` | 1.0 | `ForTest`: canConvertBreakWithLabelToRust, canConvertContinueToRust | Pass |
 | Switch **statement** (label + fallthrough, blocks) | 1.0 | `SwitchTest`: canConvertSwitchToMatch, canConvertSwitchWithBlocks | Pass |
@@ -77,7 +77,7 @@ Notes:
 | String concatenation `+` | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Failing / Failing |
 | Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Failing |
 | Compound assignment `+= -=` | 1.0 | `ExpressionTest`: canConvertAssignmentOperatorsToRust | Pass |
-| Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Failing |
+| Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Pass |
 | Integer / double / boolean literals | 1.0 | `LiteralTest`: canConvertIntegerLiteralsToRust, canConvertDoubleLiteralsToRust, canConvertBooleanLiteralsToRust | Pass |
 | `char` / `byte` / `short` / `long` literals | 1.0 | `LiteralTest`: canConvertPrimitiveLiteralsToRust | Pass |
 | Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration | Pass |
@@ -118,7 +118,7 @@ Notes:
 | Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust | Failing |
 | `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Pass |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
-| `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Failing |
+| `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass |
 | Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
 | Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Pass |
@@ -183,12 +183,13 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
 
 - `AnnotationTest` (2): canConvertMiscAnnotationsToRust, testTestAnnotation
 - `ArrayTest` (2): canConvertArrayDeclaration, canConvertMultidimensionalArrayToRust
-- `AssertTest` (2): canConvertAssertToRust, canConvertAssertWithMessageToRust
 - `CommentTest` (2): noDuplicateJavadocComments, packageDeclarationJavadoc
 - `EnumTest` (4): canConvertEnumWithValuesToRust, enumDeclarationCreatesNewBlock, canConvertEnumWithMethodsToRust, canConvertEnumImplementsMultipleToRust
 - `ExceptionTest` (8): canConvertTryCatchToRust, canConvertMultiCatchWithFinallyToRust, canConvertNestedTryRethrowToRust, canConvertTryWithResourcesToRust, canConvertCheckedUncheckedExceptionsToRust, canConvertMultiCatchOrSyntaxToRust, canConvertMultipleResourcesToRust, canConvertAutoCloseableLocalToRust
 - `ExpressionTest` (3): canConvertStringConcatenationToRust, canConvertUnaryOperatorsToRust, canConvertBitwiseOperatorsToRust
 - `ForTest` (4): canConvertCompleteForToRust, canConvertForWithMultipleInitToRust, canConvertWhileWithBreakToRust, canConvertDoWhileWithBreakToRust
+  - fixed by T4 (2026-10-25): `AssertTest` (2), `ExpressionTest.canConvertBitwiseOperatorsToRust`,
+    `ForTest.canConvertWhileWithBreakToRust`, `NameTest.testMethodCall` — remaining failures: 52
 - `GenericsTest` (3): all
 - `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
 - `ImportPackageTest` (1): canConvertPackageAndImportsToRust
@@ -236,7 +237,7 @@ Notes:
 - `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces (**Failing** as of 2026-10-24)
 - `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break` (do-while+break **Failing** as of 2026-10-24)
 - `RecordTest.canConvertRecordCustomMethodsToRust` — record with custom `equals` / `hashCode` / `toString`
-- `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression (**Failing** as of 2026-10-24)
+- `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression (re-pinned to `assert!(cond, "msg")`; **Pass** as of 2026-10-25, T4)
 - `ExpressionTest.canConvertPrecedenceShortCircuitToRust` — operator precedence / short-circuit (`&&`, `||`) in assignments
 
 ## Remaining suggested gaps

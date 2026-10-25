@@ -192,10 +192,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final AssertStmt n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print("assert!( ");
+		printer.print("assert!(");
 		n.getCheck().accept(this, arg);
 		if (n.getMessage().isPresent()) {
-			printer.print(" : ");
+			printer.print(", ");
 			n.getMessage().get().accept(this, arg);
 		}
 		printer.print(");");
@@ -1084,6 +1084,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				scope = resolved.isStatic() ? transpiler.describe(resolved.declaringType()) : "self";
 		} catch (Throwable e) {
 			System.err.printf("In MethodCallExpr: %s\n", e.getLocalizedMessage());
+			// Unresolved call: fall back to the raw name through the same
+			// snake_case/keyword path as resolved names.
+			name = toSnakeIfNecessary(name);
 		}
 
 		if (isWithinTry && thrown != null)
@@ -1240,7 +1243,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 		} catch (UnsolvedSymbolException e) {
 			//TODO: Check that this name actually resolves to a type first
-			printer.print(n.getNameAsString());
+			printer.print(name);
 		} catch (Throwable t) {
 			if (t.getLocalizedMessage() != null)
 				System.err.printf("In NameExpr: %s\n", t.getLocalizedMessage());
@@ -1681,7 +1684,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print("-");
 			break;
 		case BITWISE_COMPLEMENT:
-			printer.print("~");
+			printer.print("!");
 			break;
 		case LOGICAL_COMPLEMENT:
 			printer.print("!");
@@ -1943,10 +1946,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(VarType n, Object arg) {
-		printer.startComment();
-		printer.print("VarType");
-		printer.println(n.toString());
-		printer.endComment();
+		// `var` inference: Rust infers the type, so emit nothing.
 	}
 
 	@Override
@@ -2083,7 +2083,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		String name = transpiler.nameOf(n);
 		if (name != null)
 			return name;
-		return Java2Rust.identifier(n);
+		return Java2Rust.escapeKeyword(Java2Rust.identifier(n));
 	}
 
 	private void replaceThrows(MethodDeclaration n, Object arg, String typeString) {

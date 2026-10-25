@@ -15,14 +15,14 @@ public class RustField {
 	public String rustInitializer;
 
 	RustField(String name, @Nullable Type javaType, @Nullable Expression javaInitializer) {
-		this.name = Java2Rust.camelCaseToSnakeCase(name);
+		this.name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(name));
 		this.javaType = javaType;
 		this.resolvedType = null;
 		this.javaInitializer = javaInitializer;
 	}
 
 	RustField(String name, @Nullable ResolvedType resolvedType) {
-		this.name = Java2Rust.camelCaseToSnakeCase(name);
+		this.name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(name));
 		this.javaType = null;
 		this.resolvedType = resolvedType;
 		this.javaInitializer = null;
