@@ -17,18 +17,479 @@ use crate::com::github::javaparser::resolution::declarations::ResolvedEnumDeclar
 use java::util::Optional;
 use java::util::function::Consumer;
 
+/// The declaration of an enum.<br>{@code enum X { ... }}
+/// @author Julio Vilmar Gesser
+pub trait EnumDeclaration: com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_entries(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_entry(&self, i: i32) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+	fn set_entry(&self, i: i32, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn add_entry(&self, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn set_entries(&mut self, entries: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn add_enum_constant(&self, name: String) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+}
+
 pub struct EnumDeclaration {
+	annotations: com::github::javaparser::ast::node_list::NodeList,
 	implemented_types: com::github::javaparser::ast::node_list::NodeList,
 	entries: com::github::javaparser::ast::node_list::NodeList,
 }
 
+impl com::github::javaparser::ast::node::Node for EnumDeclaration {
+	/// Called in every constructor for node specific code.
+	/// It can't be written in the constructor itself because it will
+	/// be overwritten during code generation.
+	fn custom_initialization(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	/*
+	     * returns a default printer configuration
+	     */
+	fn get_default_printer_configuration(&self)nullnull
+	/// This is a comment associated with this node.
+	/// @return comment property
+	fn get_comment(&self)nullnull
+	/// @return the range of characters in the source code that this node covers.
+	fn get_range(&self)nullnull
+	/// @return the range of tokens that this node covers.
+	fn get_token_range(&self)nullnull
+	fn set_token_range(&mut self, token_range: null)nullnull
+	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
+	/// no range information is known, or that it is not of interest.
+	fn set_range(&mut self, range: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_comment(&mut self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_line_comment(&self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_block_comment(&self, comment: null)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	fn hash_code(&self)nullnull
+	fn equals(&self, obj: null)nullnull
+	fn get_parent_node(&self)nullnull
+	/// Contains all nodes that have this node set as their parent.
+	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
+	/// @return all nodes that have this node as their parent.
+	fn get_child_nodes(&self)nullnull
+	fn add_orphan_comment(&self, comment: null)nullnull
+	fn remove_orphan_comment(&self, comment: null)nullnull
+	/// This is a list of Comment which are inside the node and are not associated
+	/// with any meaningful AST Node.
+	/// <p>
+	/// For example, comments at the end of methods (immediately before the parenthesis)
+	/// or at the end of CompilationUnit are orphan comments.
+	/// <p>
+	/// When more than one comment preceeds a statement, the one immediately preceding it
+	/// it is associated with the statements, while the others are orphans.
+	/// <p>
+	/// Changes to this list are not persisted.
+	/// @return all comments that cannot be attributed to a concept
+	fn get_orphan_comments(&self)nullnull
+	/// This is the list of Comment which are contained in the Node either because
+	/// they are properly associated to one of its children or because they are floating
+	/// around inside the Node
+	/// @return all Comments within the node as a list
+	fn get_all_contained_comments(&self)nullnull
+	/// Assign a new parent to this node, removing it
+	/// from the list of children of the previous parent, if any.
+	/// @param newParentNode node to be set as parent
+	fn set_parent_node(&mut self, new_parent_node: null)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)nullnull
+	/// Recursively finds all nodes of a certain type.
+	/// @param clazz the type of node to find.
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_child_nodes_by_type(&self, clazz: null)nullnull
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_nodes_by_type(&self, clazz: null)nullnull
+	/// Gets data for this node using the given key.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @throws IllegalStateException if the key was not set in this node.
+	/// @see Node#containsData(DataKey)
+	/// @see DataKey
+	fn get_data(&self, key: null)nullnull
+	/// Gets data for this node using the given key or returns an {@code Optional.empty()}.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @see DataKey
+	fn find_data(&self, key: null)nullnull
+	/// This method was added to support the clone method.
+	/// @return all known data keys.
+	fn get_data_keys(&self)nullnull
+	/// Sets data for this node using the given key.
+	/// For information on creating DataKey, see {@link DataKey}.
+	/// @param <M>    The type of data
+	/// @param key    The singleton key for the data
+	/// @param object The data object
+	/// @see DataKey
+	fn set_data(&mut self, key: null, object: null)nullnull
+	/// @return does this node have data for this key?
+	/// @see DataKey
+	fn contains_data(&self, key: null)nullnull
+	/// Remove data by key.
+	/// @see DataKey
+	fn remove_data(&self, key: null)nullnull
+	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.entries.size() {
+			if self.entries.get(i) == node {
+				self.entries.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.entries.size() {
+			if self.entries.get(i) == node {
+				self.entries.set(i, replacement_node as EnumConstantDeclaration)?;
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node);
+	}
+	/// Forcibly removes this node from the AST.
+	/// If it cannot be removed from the parent with remove(),
+	/// it will try to remove its parent instead,
+	/// until it finds a node that can be removed,
+	/// or no parent can be found.
+	/// <p>
+	/// Since everything at CompilationUnit level is removable,
+	/// this method will only (silently) fail when the node is in a detached AST fragment.
+	fn remove_forced(&self)nullnull
+	fn get_parent_node_for_children(&self)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
+	fn unregister(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	/// Register the observer for the current node and all the contained node and nodelists, recursively.
+	fn register_for_subtree(&self, observer: null)nullnull
+	fn is_registered(&self, observer: null)nullnull
+	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.entries.size() {
+			if self.entries.get(i) == node {
+				self.entries.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn remove_comment(&self)nullnull
+	fn clone(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.accept(CloneVisitor::new(), null) as EnumDeclaration }
+	fn get_meta_model(&self) -> com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel { JavaParserMetaModel::enumDeclarationMetaModel }
+	/// @return whether this node was successfully parsed or not.
+	/// If it was not, only the range and tokenRange fields will be valid.
+	fn get_parsed(&self)nullnull
+	/// Used by the parser to flag unparsable nodes.
+	fn set_parsed(&mut self, parsed: null)nullnull
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.entries.size() {
+			if self.entries.get(i) == node {
+				self.entries.set(i, replacement_node as EnumConstantDeclaration)?;
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node);
+	}
+	/// Finds the root node of this AST by finding the topmost parent.
+	fn find_root_node(&self)nullnull
+	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
+	fn find_compilation_unit(&self)nullnull
+	fn get_line_ending_style_or_default(&self, default_line_separator: null)nullnull
+	fn get_line_ending_style(&self)nullnull
+	fn get_symbol_resolver(&self)nullnull
+	fn tree_iterator(&self, traversal: null)nullnull
+	fn tree_iterable(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/*
+	     * Find a node by a range. The search is performed on the current node and its children.
+	     */
+	fn find_by_range(&self, range: null)nullnull
+	/// Determines whether this node is an ancestor of the given node. A node is <i>not</i> an ancestor of itself.
+	/// @param descendant the node for which to determine whether it has this node as an ancestor.
+	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
+	/// @see HasParentNode#isDescendantOf(Node)
+	fn is_ancestor_of(&self, descendant: null)nullnull
+	/*
+	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
+	     */
+	fn has_scope(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
+	fn in_phantom_node(&self, node: null, levels: null)nullnull
+}
+
+impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for EnumDeclaration {
+	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+		if annotations == self.annotations {
+			return self as T;
+		}
+		self.notify_property_change(ObservableProperty::ANNOTATIONS, self.annotations, annotations);
+		if self.annotations != null {
+			self.annotations.set_parent_node(null);
+		}
+		self.annotations = annotations;
+		self.set_as_parent_node_of(annotations);
+		return self as T;
+	}
+	fn is_annotation_declaration(&self) -> bool { false }
+	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_annotation_member_declaration(&self) -> bool { false }
+	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_callable_declaration(&self) -> bool { false }
+	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_class_or_interface_declaration(&self) -> bool { false }
+	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_constructor_declaration(&self) -> bool { false }
+	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_compact_constructor_declaration(&self) -> bool { false }
+	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_enum_constant_declaration(&self) -> bool { false }
+	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_enum_declaration(&self) -> bool { true }
+	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self }
+	fn is_field_declaration(&self) -> bool { false }
+	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_initializer_declaration(&self) -> bool { false }
+	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_method_declaration(&self) -> bool { false }
+	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_type_declaration(&self)nullnull
+	fn as_type_declaration(&self)nullnull
+	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_type_declaration(&self, action: null)nullnull
+	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_type_declaration(&self)nullnull
+	fn is_record_declaration(&self) -> bool { false }
+	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+}
+
+impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for EnumDeclaration {
+	/// Adds the given declaration to the specified type.
+	/// @param decl member declaration
+	fn add_member(&self, decl: null)nullnull
+	fn get_members(&self)nullnull
+	/// Return the modifiers of this type declaration.
+	/// @return modifiers
+	/// @see Modifier
+	fn get_modifiers(&self)nullnull
+	fn set_members(&mut self, members: null)nullnull
+	fn set_modifiers(&mut self, modifiers: null)nullnull
+	fn set_name(&mut self, name: null)nullnull
+	fn get_name(&self)nullnull
+	/// @return is this type's parent a CompilationUnit?
+	fn is_top_level_type(&self)nullnull
+	/// @return methods or constructors whose signatures match the passed signature.
+	fn get_callables_with_signature(&self, signature: null)nullnull
+	/// Returns the fully qualified name of this type, derived only from information available in this compilation unit. (So no symbol solving happens.)
+	/// If the declared type is a local class declaration, it will return Optional.empty().
+	/// If the declared type is a local record declaration, it will return Optional.empty().
+	/// If the declared type is not contained in a compilation unit, it will return Optional.empty().
+	/// @see com.github.javaparser.ast.stmt.LocalClassDeclarationStmt
+	/// @see com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt
+	fn get_fully_qualified_name(&self)nullnull
+	/// @return is this type's parent a TypeDeclaration?
+	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
+	fn is_nested_type(&self)nullnull
+	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedEnumDeclaration.class) }
+}
+
+impl com::github::javaparser::ast::body::enum_declaration::EnumDeclaration for EnumDeclaration {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_entries(&self) -> com::github::javaparser::ast::node_list::NodeList { self.entries }
+	fn get_entry(&self, i: i32) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration { self.get_entries().get(i) }
+	fn set_entry(&self, i: i32, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		self.get_entries().set(i, element)?;
+		return self;
+	}
+	fn add_entry(&self, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		self.get_entries().add(element);
+		return self;
+	}
+	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.implemented_types }
+	fn set_entries(&mut self, entries: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(entries)?;
+		if entries == self.entries {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::ENTRIES, self.entries, entries);
+		if self.entries != null {
+			self.entries.set_parent_node(null);
+		}
+		self.entries = entries;
+		self.set_as_parent_node_of(entries);
+		return self;
+	}
+	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
+		if implemented_types == self.implementedTypes {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::IMPLEMENTED_TYPES, self.implementedTypes, implemented_types);
+		if self.implementedTypes != null {
+			self.implementedTypes.set_parent_node(null);
+		}
+		self.implementedTypes = implemented_types;
+		self.set_as_parent_node_of(implemented_types);
+		return self;
+	}
+	fn add_enum_constant(&self, name: String) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
+		let enum_constant: EnumConstantDeclaration = EnumConstantDeclaration::new(name);
+		self.get_entries().add(enum_constant);
+		return enum_constant;
+	}
+}
+
 impl EnumDeclaration {
 	pub fn new() -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		this(null, NodeList<>::new(), NodeList<>::new(), SimpleName::new(), NodeList<>::new(), NodeList<>::new(), NodeList<>::new());
+		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		this(null, modifiers, NodeList<>::new(), SimpleName::new(name), NodeList<>::new(), NodeList<>::new(), NodeList<>::new());
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &com::github::javaparser::ast::node_list::NodeList, entries: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
@@ -40,167 +501,6 @@ impl EnumDeclaration {
 		self.set_implemented_types(implemented_types);
 		self.set_entries(entries);
 		self.custom_initialization();
-	}
-
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: &A) -> R {
-		return v.visit(self, arg);
-	}
-
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: &A) {
-		v.visit(self, arg);
-	}
-
-	pub fn get_entries(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.entries;
-	}
-
-	pub fn get_entry(&self, i: i32) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		return self.get_entries().get(i);
-	}
-
-	pub fn set_entry(&self, i: i32, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		self.get_entries().set(i, element)?;
-		return self;
-	}
-
-	pub fn add_entry(&self, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		self.get_entries().add(element);
-		return self;
-	}
-
-	pub fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.implemented_types;
-	}
-
-	pub fn set_entries(&mut self, entries: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(entries)?;
-		if entries == self.entries {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::ENTRIES, self.entries, entries);
-		if self.entries != null {
-			self.entries.set_parent_node(null);
-		}
-	
-		self.entries = entries;
-		self.set_as_parent_node_of(entries);
-		return self;
-	}
-
-	pub fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
-		if implemented_types == self.implementedTypes {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::IMPLEMENTED_TYPES, self.implementedTypes, implemented_types);
-		if self.implementedTypes != null {
-			self.implementedTypes.set_parent_node(null);
-		}
-	
-		self.implementedTypes = implemented_types;
-		self.set_as_parent_node_of(implemented_types);
-		return self;
-	}
-
-	pub fn add_enum_constant(&self, name: &/* Java */ java::lang::String /**/) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
-		let enum_constant: EnumConstantDeclaration = EnumConstantDeclaration::new(name);
-		self.get_entries().add(enum_constant);
-		return enum_constant;
-	}
-
-	pub fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
-		if node == null {
-			return false;
-		}
-		 {
-			let i: i32 = 0;
-			while i < self.entries.size() {
-				{
-					if self.entries.get(i) == node {
-						self.entries.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.implemented_types.size() {
-				{
-					if self.implemented_types.get(i) == node {
-						self.implemented_types.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return super.remove(node);
-	}
-
-	pub fn clone(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		return self.accept(CloneVisitor::new(), null) as EnumDeclaration;
-	}
-
-	pub fn get_meta_model(&self) -> com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel {
-		return JavaParserMetaModel::enumDeclarationMetaModel;
-	}
-
-	pub fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException) */ -> bool {
-		if node == null {
-			return false;
-		}
-		 {
-			let i: i32 = 0;
-			while i < self.entries.size() {
-				{
-					if self.entries.get(i) == node {
-						self.entries.set(i, replacement_node as EnumConstantDeclaration)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.implemented_types.size() {
-				{
-					if self.implemented_types.get(i) == node {
-						self.implemented_types.set(i, replacement_node as ClassOrInterfaceType)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return super.replace(node, replacement_node);
-	}
-
-	pub fn is_enum_declaration(&self) -> bool {
-		return true;
-	}
-
-	pub fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		return self;
-	}
-
-	pub fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {
-		action.accept(self);
-	}
-
-	pub fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration {
-		return self.get_symbol_resolver().resolve_declaration(self, ResolvedEnumDeclaration.class);
-	}
-
-	pub fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ {
-		return Optional::of(self);
 	}
 }
 

@@ -2,4 +2,13 @@ use crate::com::github::javaparser::ast::Modifier::Keyword::ABSTRACT;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
 
-pub trait NodeWithAbstractModifier<N: com::github::javaparser::ast::node::Node>;
+/// A node that can be abstract.
+pub trait NodeWithAbstractModifier: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: com::github::javaparser::ast::node::Node> {
+	fn is_abstract(&self) -> bool {
+		return self.has_modifier(Keyword::Abstract);
+	}
+
+	fn set_abstract(&self, set: bool) -> N {
+		return self.set_modifier(Keyword::Abstract, set);
+	}
+}

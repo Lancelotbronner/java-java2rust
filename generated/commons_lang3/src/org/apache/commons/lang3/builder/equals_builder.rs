@@ -10,38 +10,163 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 use crate::org::apache::commons::lang3::ClassUtils;
 use crate::org::apache::commons::lang3::tuple::Pair;
 
+/// Assists in implementing {@link Object#equals(Object)} methods.
+/// <p>This class provides methods to build a good equals method for any
+/// class. It follows rules laid out in
+/// <a href="https://www.oracle.com/java/technologies/effectivejava.html">Effective Java</a>
+/// , by Joshua Bloch. In particular the rule for comparing {@code doubles},
+/// {@code floats}, and arrays can be tricky. Also, making sure that
+/// {@code equals()} and {@code hashCode()} are consistent can be
+/// difficult.</p>
+/// <p>Two Objects that compare as equals must generate the same hash code,
+/// but two Objects with the same hash code do not have to be equal.</p>
+/// <p>All relevant fields should be included in the calculation of equals.
+/// Derived fields may be ignored. In particular, any field used in
+/// generating a hash code must be used in the equals method, and vice
+/// versa.</p>
+/// <p>Typical use for the code is as follows:</p>
+/// <pre>
+/// public boolean equals(Object obj) {
+/// if (obj == null) { return false; }
+/// if (obj == this) { return true; }
+/// if (obj.getClass() != getClass()) {
+/// return false;
+/// }
+/// MyClass rhs = (MyClass) obj;
+/// return new EqualsBuilder()
+/// .appendSuper(super.equals(obj))
+/// .append(field1, rhs.field1)
+/// .append(field2, rhs.field2)
+/// .append(field3, rhs.field3)
+/// .isEquals();
+/// }
+/// </pre>
+/// <p>Alternatively, there is a method that uses reflection to determine
+/// the fields to test. Because these fields are usually private, the method,
+/// {@code reflectionEquals}, uses {@code AccessibleObject.setAccessible} to
+/// change the visibility of the fields. This will fail under a security
+/// manager, unless the appropriate permissions are set up correctly. It is
+/// also slower than testing explicitly.  Non-primitive fields are compared using
+/// {@code equals()}.</p>
+/// <p>A typical invocation for this method would look like:</p>
+/// <pre>
+/// public boolean equals(Object obj) {
+/// return EqualsBuilder.reflectionEquals(this, obj);
+/// }
+/// </pre>
+/// <p>The {@link EqualsExclude} annotation can be used to exclude fields from being
+/// used by the {@code reflectionEquals} methods.</p>
+/// @since 1.0
 pub struct EqualsBuilder {
 	is_equals: bool = true,
 	test_transients: bool,
 	test_recursive: bool,
-	bypass_reflection_classes: /* Java */ java::util::List /**/,
+	bypass_reflection_classes: Vec</* Java */ java::lang::Class /**/>,
 	reflect_up_to_class: /* Java */ java::lang::Class /**/,
-	exclude_fields: &[/* Java */ java::lang::String /**/],
+	exclude_fields: &[String],
 }
 
 impl EqualsBuilder {
 	static REGISTRY: /* Java */ java::lang::ThreadLocal /**/ = ThreadLocal::withInitial(HashSet::new);
 
-	fn get_register_pair(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) -> org::apache::commons::lang3::tuple::pair::Pair {
+	/*
+	     * NOTE: we cannot store the actual objects in a HashSet, as that would use the very hashCode()
+	     * we are in the process of calculating.
+	     *
+	     * So we generate a one-to-one mapping from the original object to a new object.
+	     *
+	     * Now HashSet uses equals() to determine if two elements with the same hash code really
+	     * are equal, so we also need to ensure that the replacement objects are only equal
+	     * if the original objects are identical.
+	     *
+	     * The original implementation (2.4 and before) used the System.identityHashCode()
+	     * method - however this is not guaranteed to generate unique ids (e.g. LANG-459)
+	     *
+	     * We now use the IDKey helper class (adapted from org.apache.axis.utils.IDKey)
+	     * to disambiguate the duplicate ids.
+	     */
+	/// Converters value pair into a register pair.
+	/// @param lhs {@code this} object
+	/// @param rhs the other object
+	/// @return the pair
+	fn get_register_pair(lhs: (), rhs: ()) -> org::apache::commons::lang3::tuple::pair::Pair {
 		return Pair::of(IDKey::new(lhs), IDKey::new(rhs));
 	}
 
-	fn get_registry(&self) -> /* Java */ java::util::Set /**/ {
+	/// Gets the registry of object pairs being traversed by the reflection
+	/// methods in the current thread.
+	/// @return Set the registry of objects being traversed
+	/// @since 3.0
+	fn get_registry() -> HashSet<org::apache::commons::lang3::tuple::pair::Pair> {
 		return self.REGISTRY.get();
 	}
 
-	fn is_registered(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) -> bool {
-		/* final */ let registry: Set<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
+	/// Tests whether the registry contains the given object pair.
+	/// <p>
+	/// Used by the reflection methods to avoid infinite loops.
+	/// Objects might be swapped therefore a check is needed if the object pair
+	/// is registered in given or swapped order.
+	/// </p>
+	/// @param lhs {@code this} object to lookup in registry
+	/// @param rhs the other object to lookup on registry
+	/// @return boolean {@code true} if the registry contains the given object.
+	/// @since 3.0
+	fn is_registered(lhs: (), rhs: ()) -> bool {
+		/* final */ let registry: HashSet<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		/* final */ let pair: Pair<IDKey, IDKey> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs);
 		/* final */ let swapped_pair: Pair<IDKey, IDKey> = Pair::of(&pair.get_right(), &pair.get_left());
 		return registry != null && (registry.contains(pair) || registry.contains(swapped_pair));
 	}
 
-	pub fn reflection_equals(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/, test_transients: bool) -> bool {
+	/// This method uses reflection to determine if the two {@link Object}s
+	/// are equal.
+	/// <p>It uses {@code AccessibleObject.setAccessible} to gain access to private
+	/// fields. This means that it will throw a security exception if run under
+	/// a security manager, if the permissions are not set up correctly. It is also
+	/// not as efficient as testing explicitly. Non-primitive fields are compared using
+	/// {@code equals()}.</p>
+	/// <p>If the TestTransients parameter is set to {@code true}, transient
+	/// members will be tested, otherwise they are ignored, as they are likely
+	/// derived fields, and not part of the value of the {@link Object}.</p>
+	/// <p>Static fields will not be tested. Superclass fields will be included.</p>
+	/// @param lhs  {@code this} object
+	/// @param rhs  the other object
+	/// @param testTransients  whether to include transient fields
+	/// @return {@code true} if the two Objects have tested equals.
+	/// @see EqualsExclude
+	pub fn reflection_equals(lhs: (), rhs: (), test_transients: bool) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, test_transients, null);
 	}
 
-	pub fn reflection_equals(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/, test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, test_recursive: bool, exclude_fields: &/* Java */ java::lang::String /**/) -> bool {
+	/// This method uses reflection to determine if the two {@link Object}s
+	/// are equal.
+	/// <p>It uses {@code AccessibleObject.setAccessible} to gain access to private
+	/// fields. This means that it will throw a security exception if run under
+	/// a security manager, if the permissions are not set up correctly. It is also
+	/// not as efficient as testing explicitly. Non-primitive fields are compared using
+	/// {@code equals()}.</p>
+	/// <p>If the testTransients parameter is set to {@code true}, transient
+	/// members will be tested, otherwise they are ignored, as they are likely
+	/// derived fields, and not part of the value of the {@link Object}.</p>
+	/// <p>Static fields will not be included. Superclass fields will be appended
+	/// up to and including the specified superclass. A null superclass is treated
+	/// as java.lang.Object.</p>
+	/// <p>If the testRecursive parameter is set to {@code true}, non primitive
+	/// (and non primitive wrapper) field types will be compared by
+	/// {@link EqualsBuilder} recursively instead of invoking their
+	/// {@code equals()} method. Leading to a deep reflection equals test.
+	/// @param lhs  {@code this} object
+	/// @param rhs  the other object
+	/// @param testTransients  whether to include transient fields
+	/// @param reflectUpToClass  the superclass to reflect up to (inclusive),
+	/// may be {@code null}
+	/// @param testRecursive  whether to call reflection equals on non-primitive
+	/// fields recursively.
+	/// @param excludeFields  array of field names to exclude from testing
+	/// @return {@code true} if the two Objects have tested equals.
+	/// @see EqualsExclude
+	/// @since 3.6
+	pub fn reflection_equals(lhs: (), rhs: (), test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, test_recursive: bool, exclude_fields: &[String]) -> bool {
 		if lhs == rhs {
 			return true;
 		}
@@ -53,24 +178,87 @@ impl EqualsBuilder {
 	// @formatter:on
 	}
 
-	pub fn reflection_equals(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/, test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, exclude_fields: &/* Java */ java::lang::String /**/) -> bool {
+	/// This method uses reflection to determine if the two {@link Object}s
+	/// are equal.
+	/// <p>It uses {@code AccessibleObject.setAccessible} to gain access to private
+	/// fields. This means that it will throw a security exception if run under
+	/// a security manager, if the permissions are not set up correctly. It is also
+	/// not as efficient as testing explicitly. Non-primitive fields are compared using
+	/// {@code equals()}.</p>
+	/// <p>If the testTransients parameter is set to {@code true}, transient
+	/// members will be tested, otherwise they are ignored, as they are likely
+	/// derived fields, and not part of the value of the {@link Object}.</p>
+	/// <p>Static fields will not be included. Superclass fields will be appended
+	/// up to and including the specified superclass. A null superclass is treated
+	/// as java.lang.Object.</p>
+	/// @param lhs  {@code this} object
+	/// @param rhs  the other object
+	/// @param testTransients  whether to include transient fields
+	/// @param reflectUpToClass  the superclass to reflect up to (inclusive),
+	/// may be {@code null}
+	/// @param excludeFields  array of field names to exclude from testing
+	/// @return {@code true} if the two Objects have tested equals.
+	/// @see EqualsExclude
+	/// @since 2.0
+	pub fn reflection_equals(lhs: (), rhs: (), test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, exclude_fields: &[String]) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, test_transients, reflect_up_to_class, false, exclude_fields);
 	}
 
-	pub fn reflection_equals(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/, exclude_fields: &/* Java */ java::util::Collection /**/) -> bool {
+	/// This method uses reflection to determine if the two {@link Object}s
+	/// are equal.
+	/// <p>It uses {@code AccessibleObject.setAccessible} to gain access to private
+	/// fields. This means that it will throw a security exception if run under
+	/// a security manager, if the permissions are not set up correctly. It is also
+	/// not as efficient as testing explicitly. Non-primitive fields are compared using
+	/// {@code equals()}.</p>
+	/// <p>Transient members will be not be tested, as they are likely derived
+	/// fields, and not part of the value of the Object.</p>
+	/// <p>Static fields will not be tested. Superclass fields will be included.</p>
+	/// @param lhs  {@code this} object
+	/// @param rhs  the other object
+	/// @param excludeFields  Collection of String field names to exclude from testing
+	/// @return {@code true} if the two Objects have tested equals.
+	/// @see EqualsExclude
+	pub fn reflection_equals(lhs: (), rhs: (), exclude_fields: &/* Java */ java::util::Collection /**/) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
-	pub fn reflection_equals(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/, exclude_fields: &/* Java */ java::lang::String /**/) -> bool {
+	/// This method uses reflection to determine if the two {@link Object}s
+	/// are equal.
+	/// <p>It uses {@code AccessibleObject.setAccessible} to gain access to private
+	/// fields. This means that it will throw a security exception if run under
+	/// a security manager, if the permissions are not set up correctly. It is also
+	/// not as efficient as testing explicitly. Non-primitive fields are compared using
+	/// {@code equals()}.</p>
+	/// <p>Transient members will be not be tested, as they are likely derived
+	/// fields, and not part of the value of the Object.</p>
+	/// <p>Static fields will not be tested. Superclass fields will be included.</p>
+	/// @param lhs  {@code this} object
+	/// @param rhs  the other object
+	/// @param excludeFields  array of field names to exclude from testing
+	/// @return {@code true} if the two Objects have tested equals.
+	/// @see EqualsExclude
+	pub fn reflection_equals(lhs: (), rhs: (), exclude_fields: &[String]) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, false, null, exclude_fields);
 	}
 
-	fn register(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) {
+	/// Registers the given object pair.
+	/// Used by the reflection methods to avoid infinite loops.
+	/// @param lhs {@code this} object to register
+	/// @param rhs the other object to register
+	fn register(lhs: (), rhs: ()) {
 		org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry().add(&org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
 	}
 
-	fn unregister(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) {
-		/* final */ let registry: Set<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
+	/// Unregisters the given object pair.
+	/// <p>
+	/// Used by the reflection methods to avoid infinite loops.
+	/// </p>
+	/// @param lhs {@code this} object to unregister
+	/// @param rhs the other object to unregister
+	/// @since 3.0
+	fn unregister(lhs: (), rhs: ()) {
+		/* final */ let registry: HashSet<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		registry.remove(&org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
 		if registry.isEmpty() {
 			self.REGISTRY.remove();
@@ -79,11 +267,15 @@ impl EqualsBuilder {
 
 	pub fn new() -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		// set up default classes to bypass reflection for
-		self.bypass_reflection_classes = ArrayList<>::new(1);
+		self.bypass_reflection_classes = ArrayList::new(1);
 		//hashCode field being lazy but not transient
 		self.bypass_reflection_classes.add(String.class);
 	}
 
+	/// Test if two {@code booleans}s are equal.
+	/// @param lhs  the left-hand side {@code boolean}
+	/// @param rhs  the right-hand side {@code boolean}
+	/// @return {@code this} instance.
 	pub fn append(&mut self, lhs: bool, rhs: bool) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
@@ -92,7 +284,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[bool], rhs: &&[bool]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code boolean}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(boolean, boolean)} is used.</p>
+	/// @param lhs  the left-hand side {@code boolean[]}
+	/// @param rhs  the right-hand side {@code boolean[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[bool], rhs: &[bool]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -107,19 +305,20 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code byte}s are equal.
+	/// @param lhs  the left-hand side {@code byte}
+	/// @param rhs  the right-hand side {@code byte}
+	/// @return {@code this} instance.
 	pub fn append(&mut self, lhs: i8, rhs: i8) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
@@ -127,7 +326,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[i8], rhs: &&[i8]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code byte}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(byte, byte)} is used.</p>
+	/// @param lhs  the left-hand side {@code byte[]}
+	/// @param rhs  the right-hand side {@code byte[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[i8], rhs: &[i8]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -142,19 +347,20 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code char}s are equal.
+	/// @param lhs  the left-hand side {@code char}
+	/// @param rhs  the right-hand side {@code char}
+	/// @return {@code this} instance.
 	pub fn append(&mut self, lhs: u16, rhs: u16) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
@@ -162,7 +368,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[u16], rhs: &&[u16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code char}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(char, char)} is used.</p>
+	/// @param lhs  the left-hand side {@code char[]}
+	/// @param rhs  the right-hand side {@code char[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[u16], rhs: &[u16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -177,19 +389,24 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code double}s are equal by testing that the
+	/// pattern of bits returned by {@code doubleToLong} are equal.
+	/// <p>This handles NaNs, Infinities, and {@code -0.0}.</p>
+	/// <p>It is compatible with the hash code generated by
+	/// {@link HashCodeBuilder}.</p>
+	/// @param lhs  the left-hand side {@code double}
+	/// @param rhs  the right-hand side {@code double}
+	/// @return {@code this} instance.
 	pub fn append(&self, lhs: f64, rhs: f64) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			return self.append(&Double::doubleToLongBits(lhs), &Double::doubleToLongBits(rhs));
@@ -197,7 +414,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[f64], rhs: &&[f64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code double}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(double, double)} is used.</p>
+	/// @param lhs  the left-hand side {@code double[]}
+	/// @param rhs  the right-hand side {@code double[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[f64], rhs: &[f64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -212,19 +435,24 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code float}s are equal by testing that the
+	/// pattern of bits returned by doubleToLong are equal.
+	/// <p>This handles NaNs, Infinities, and {@code -0.0}.</p>
+	/// <p>It is compatible with the hash code generated by
+	/// {@link HashCodeBuilder}.</p>
+	/// @param lhs  the left-hand side {@code float}
+	/// @param rhs  the right-hand side {@code float}
+	/// @return {@code this} instance.
 	pub fn append(&self, lhs: f32, rhs: f32) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			return self.append(&Float::floatToIntBits(lhs), &Float::floatToIntBits(rhs));
@@ -232,7 +460,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[f32], rhs: &&[f32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code float}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(float, float)} is used.</p>
+	/// @param lhs  the left-hand side {@code float[]}
+	/// @param rhs  the right-hand side {@code float[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[f32], rhs: &[f32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -247,19 +481,20 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code int}s are equal.
+	/// @param lhs  the left-hand side {@code int}
+	/// @param rhs  the right-hand side {@code int}
+	/// @return {@code this} instance.
 	pub fn append(&mut self, lhs: i32, rhs: i32) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
@@ -267,7 +502,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[i32], rhs: &&[i32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code int}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(int, int)} is used.</p>
+	/// @param lhs  the left-hand side {@code int[]}
+	/// @param rhs  the right-hand side {@code int[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[i32], rhs: &[i32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -282,19 +523,22 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code long}s are equal.
+	/// @param lhs
+	/// the left-hand side {@code long}
+	/// @param rhs
+	/// the right-hand side {@code long}
+	/// @return {@code this} instance.
 	pub fn append(&mut self, lhs: i64, rhs: i64) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
@@ -302,7 +546,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[i64], rhs: &&[i64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code long}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(long, long)} is used.</p>
+	/// @param lhs  the left-hand side {@code long[]}
+	/// @param rhs  the right-hand side {@code long[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[i64], rhs: &[i64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -317,20 +567,25 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
-	pub fn append(&mut self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Test if two {@link Object}s are equal using either
+	/// #{@link #reflectionAppend(Object, Object)}, if object are non
+	/// primitives (or wrapper of primitives) or if field {@code testRecursive}
+	/// is set to {@code false}. Otherwise, using their
+	/// {@code equals} method.
+	/// @param lhs  the left-hand side object
+	/// @param rhs  the right-hand side object
+	/// @return {@code this} instance.
+	pub fn append(&mut self, lhs: (), rhs: ()) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -355,7 +610,15 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[/* Java */ java::lang::Object /**/], rhs: &&[/* Java */ java::lang::Object /**/]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Performs a deep comparison of two {@link Object} arrays.
+	/// <p>This also will be called for the top level of
+	/// multi-dimensional, ragged, and multi-typed arrays.</p>
+	/// <p>Note that this method does not compare the type of the arrays; it only
+	/// compares the contents.</p>
+	/// @param lhs  the left-hand side {@code Object[]}
+	/// @param rhs  the right-hand side {@code Object[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[()], rhs: &[()]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -370,19 +633,20 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
+	/// Test if two {@code short}s are equal.
+	/// @param lhs  the left-hand side {@code short}
+	/// @param rhs  the right-hand side {@code short}
+	/// @return {@code this} instance.
 	pub fn append(&mut self, lhs: i16, rhs: i16) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
@@ -390,7 +654,13 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn append(&self, lhs: &&[i16], rhs: &&[i16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Deep comparison of array of {@code short}. Length and all
+	/// values are compared.
+	/// <p>The method {@link #append(short, short)} is used.</p>
+	/// @param lhs  the left-hand side {@code short[]}
+	/// @param rhs  the right-hand side {@code short[]}
+	/// @return {@code this} instance.
+	pub fn append(&self, lhs: &[i16], rhs: &[i16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -405,45 +675,49 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < lhs.length && self.is_equals {
-				{
-					self.append(lhs[i], rhs[i]);
-				}
+				self.append(lhs[i], rhs[i]);
 				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return self;
 	}
 
-	fn append_array(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) {
+	/// Test if an {@link Object} is equal to an array.
+	/// @param lhs  the left-hand side object, an array
+	/// @param rhs  the right-hand side object
+	fn append_array(&self, lhs: (), rhs: ()) {
 		// This handles multidimensional arrays of the same depth
 		if lhs.getClass() != rhs.getClass() {
 			self.set_equals(false);
-		} else if lhs instanceof Vec<i64> {
-			.append(lhs as Vec<i64>, rhs as Vec<i64>);
-		} else if lhs instanceof Vec<i32> {
-			.append(lhs as Vec<i32>, rhs as Vec<i32>);
-		} else if lhs instanceof Vec<i16> {
-			self.append(lhs as Vec<i16>, rhs as Vec<i16>);
-		} else if lhs instanceof Vec<char> {
-			self.append(lhs as Vec<char>, rhs as Vec<char>);
-		} else if lhs instanceof Vec<i8> {
-			self.append(lhs as Vec<i8>, rhs as Vec<i8>);
-		} else if lhs instanceof Vec<f64> {
-			self.append(lhs as Vec<f64>, rhs as Vec<f64>);
-		} else if lhs instanceof Vec<f32> {
-			self.append(lhs as Vec<f32>, rhs as Vec<f32>);
-		} else if lhs instanceof Vec<bool> {
-			self.append(lhs as Vec<bool>, rhs as Vec<bool>);
+		} else if lhs instanceof [i64; _] {
+			.append(lhs as [i64; _], rhs as [i64; _]);
+		} else if lhs instanceof [i32; _] {
+			.append(lhs as [i32; _], rhs as [i32; _]);
+		} else if lhs instanceof [i16; _] {
+			self.append(lhs as [i16; _], rhs as [i16; _]);
+		} else if lhs instanceof [char; _] {
+			.append(lhs as [char; _], rhs as [char; _]);
+		} else if lhs instanceof [i8; _] {
+			.append(lhs as [i8; _], rhs as [i8; _]);
+		} else if lhs instanceof [f64; _] {
+			self.append(lhs as [f64; _], rhs as [f64; _]);
+		} else if lhs instanceof [f32; _] {
+			.append(lhs as [f32; _], rhs as [f32; _]);
+		} else if lhs instanceof [bool; _] {
+			self.append(lhs as [bool; _], rhs as [bool; _]);
 		} else {
 			// Not an array of primitives
-			self.append(lhs as Vec<Object>, rhs as Vec<Object>);
+			self.append(lhs as [(); _], rhs as [(); _]);
 		}
 	}
 
+	/// Adds the result of {@code super.equals()} to this builder.
+	/// @param superEquals  the result of calling {@code super.equals()}
+	/// @return {@code this} instance.
+	/// @since 2.0
 	pub fn append_super(&mut self, super_equals: bool) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
@@ -452,15 +726,42 @@ impl EqualsBuilder {
 		return self;
 	}
 
-	pub fn build(&self) -> /* Java */ java::lang::Boolean /**/ {
+	/// Returns {@code true} if the fields that have been checked
+	/// are all equal.
+	/// @return {@code true} if all of the fields that have been checked
+	/// are equal, {@code false} otherwise.
+	/// @since 3.0
+	pub fn build(&self) -> bool {
 		return Boolean::valueOf(&self.is_equals());
 	}
 
+	/// Returns {@code true} if the fields that have been checked
+	/// are all equal.
+	/// @return boolean
 	pub fn is_equals(&self) -> bool {
 		return self.is_equals;
 	}
 
-	pub fn reflection_append(&mut self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Tests if two {@code objects} by using reflection.
+	/// <p>It uses {@code AccessibleObject.setAccessible} to gain access to private
+	/// fields. This means that it will throw a security exception if run under
+	/// a security manager, if the permissions are not set up correctly. It is also
+	/// not as efficient as testing explicitly. Non-primitive fields are compared using
+	/// {@code equals()}.</p>
+	/// <p>If the testTransients field is set to {@code true}, transient
+	/// members will be tested, otherwise they are ignored, as they are likely
+	/// derived fields, and not part of the value of the {@link Object}.</p>
+	/// <p>Static fields will not be included. Superclass fields will be appended
+	/// up to and including the specified superclass in field {@code reflectUpToClass}.
+	/// A null superclass is treated as java.lang.Object.</p>
+	/// <p>Field names listed in field {@code excludeFields} will be ignored.</p>
+	/// <p>If either class of the compared objects is contained in
+	/// {@code bypassReflectionClasses}, both objects are compared by calling
+	/// the equals method of the left-hand side object with the right-hand side object as an argument.</p>
+	/// @param lhs  the left-hand side object
+	/// @param rhs  the right-hand side object
+	/// @return {@code this} instance.
+	pub fn reflection_append(&mut self, lhs: (), rhs: ()) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -477,7 +778,7 @@ impl EqualsBuilder {
 		// then a subclass can test equals to a superclass.
 		/* final */ let lhs_class: Class<?> = lhs.getClass();
 		/* final */ let rhs_class: Class<?> = rhs.getClass();
-		let test_class: Class<?>;
+		let mut test_class: Class<?>;
 		if lhs_class.isInstance(rhs) {
 			test_class = lhs_class;
 			if !rhs_class.isInstance(lhs) {
@@ -519,77 +820,113 @@ impl EqualsBuilder {
 				// exception and we know that the objects are not equal.
 				self.is_equals = false;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		return self;
 	}
 
-	fn reflection_append(&self, lhs: &/* Java */ java::lang::Object /**/, rhs: &/* Java */ java::lang::Object /**/, clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	/// Appends the fields and values defined by the given object of the
+	/// given Class.
+	/// @param lhs  the left-hand side object
+	/// @param rhs  the right-hand side object
+	/// @param clazz  the class to append details of
+	fn reflection_append(&self, lhs: (), rhs: (), clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ {
 		if org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::is_registered(lhs, rhs) {
 			return;
 		}
 		let r0 = 'try0: {
 			org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::register(lhs, rhs);
-			/* final */ let fields: Vec<Field> = clazz.getDeclaredFields();
+			/* final */ let fields: [Field; _] = clazz.getDeclaredFields();
 			AccessibleObject::setAccessible(fields, true);
-			 {
-				let i: i32 = 0;
+			{
+				let mut i: i32 = 0;
 				while i < fields.length && self.is_equals {
-					{
-						/* final */ let field: Field = fields[i];
-						if !ArrayUtils::contains(self.exclude_fields, &field.getName()) && !field.getName().contains("$") && (self.test_transients || !Modifier::isTransient(&field.getModifiers())) && !Modifier::isStatic(&field.getModifiers()) && !field.isAnnotationPresent(EqualsExclude.class) {
-							self.append(&match Reflection::get_unchecked(field, lhs) {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							}, &match Reflection::get_unchecked(field, rhs) {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							});
-						}
+					/* final */ let field: Field = fields[i];
+					if !ArrayUtils::contains(self.exclude_fields, &field.getName()) && !field.getName().contains("$") && (self.test_transients || !Modifier::isTransient(&field.getModifiers())) && !Modifier::isStatic(&field.getModifiers()) && !field.isAnnotationPresent(EqualsExclude.class) {
+						self.append(&match Reflection::get_unchecked(field, lhs) {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						}, &match Reflection::get_unchecked(field, rhs) {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						});
 					}
 					i += 1;
-				 }
-			 }
-	
+				}
+			}
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::unregister(lhs, rhs);
-	
+
 	}
 
+	/// Reset the EqualsBuilder so you can use the same object again.
+	/// @since 2.5
 	pub fn reset(&mut self) {
 		self.is_equals = true;
 	}
 
-	pub fn set_bypass_reflection_classes(&mut self, bypass_reflection_classes: &/* Java */ java::util::List /**/) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Sets {@link Class}es whose instances should be compared by calling their {@code equals}
+	/// although being in recursive mode. So the fields of these classes will not be compared recursively by reflection.
+	/// <p>Here you should name classes having non-transient fields which are cache fields being set lazily.<br>
+	/// Prominent example being {@link String} class with its hash code cache field. Due to the importance
+	/// of the {@link String} class, it is included in the default bypasses classes. Usually, if you use
+	/// your own set of classes here, remember to include {@link String} class, too.</p>
+	/// @param bypassReflectionClasses  classes to bypass reflection test
+	/// @return {@code this} instance.
+	/// @see #setTestRecursive(boolean)
+	/// @since 3.8
+	pub fn set_bypass_reflection_classes(&mut self, bypass_reflection_classes: Vec</* Java */ java::lang::Class /**/>) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.bypassReflectionClasses = bypass_reflection_classes;
 		return self;
 	}
 
+	/// Sets the {@code isEquals} value.
+	/// @param isEquals The value to set.
+	/// @since 2.1
 	fn set_equals(&mut self, is_equals: bool) {
 		self.isEquals = is_equals;
 	}
 
-	pub fn set_exclude_fields(&mut self, exclude_fields: &/* Java */ java::lang::String /**/) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	/// Sets field names to be excluded by reflection tests.
+	/// @param excludeFields the fields to exclude
+	/// @return {@code this} instance.
+	/// @since 3.6
+	pub fn set_exclude_fields(&mut self, exclude_fields: &[String]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.excludeFields = exclude_fields;
 		return self;
 	}
 
+	/// Sets the superclass to reflect up to at reflective tests.
+	/// @param reflectUpToClass the super class to reflect up to
+	/// @return {@code this} instance.
+	/// @since 3.6
 	pub fn set_reflect_up_to_class(&mut self, reflect_up_to_class: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.reflectUpToClass = reflect_up_to_class;
 		return self;
 	}
 
+	/// Sets whether to test fields recursively, instead of using their equals method, when reflectively comparing objects.
+	/// String objects, which cache a hash value, are automatically excluded from recursive testing.
+	/// You may specify other exceptions by calling {@link #setBypassReflectionClasses(List)}.
+	/// @param testRecursive whether to do a recursive test
+	/// @return {@code this} instance.
+	/// @see #setBypassReflectionClasses(List)
+	/// @since 3.6
 	pub fn set_test_recursive(&mut self, test_recursive: bool) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.testRecursive = test_recursive;
 		return self;
 	}
 
+	/// Sets whether to include transient fields when reflectively comparing objects.
+	/// @param testTransients whether to test transient fields
+	/// @return {@code this} instance.
+	/// @since 3.6
 	pub fn set_test_transients(&mut self, test_transients: bool) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.testTransients = test_transients;
 		return self;

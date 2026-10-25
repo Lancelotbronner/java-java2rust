@@ -1,4 +1,9 @@
-pub struct Java13PreviewValidator;
+/// This validator validates according to Java 13 syntax rules -- including incubator/preview/second preview features.
+/// @see <a href="https://openjdk.java.net/projects/jdk/13/">https://openjdk.java.net/projects/jdk/13/</a>
+pub struct Java13PreviewValidator {
+	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
+	var_also_in_lambda_parameters: com::github::javaparser::ast::validator::validator::Validator,
+}
 
 impl Java13PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::validator::language_level_validations::java13_preview_validator::Java13PreviewValidator {
@@ -7,7 +12,7 @@ impl Java13PreviewValidator {
 		// No new incubator language features added within Java 13
 		// Preview
 		// Text Block Literals - first preview within Java 13 - https://openjdk.java.net/jeps/355
-		self.remove()?;
+		self.remove(no_text_block_literal)?;
 		// 2nd Preview
 		{
 			/* 
@@ -18,9 +23,9 @@ impl Java13PreviewValidator {
 	             *     <li>Yield keyword -- introduced within Java 13 preview.</li>
 	             * </ul>
 	             */ 
-			self.remove()?;
-			self.remove()?;
-			self.remove()?;
+			self.remove(no_switch_expressions)?;
+			self.remove(only_one_label_in_switch_case)?;
+			self.remove(no_yield)?;
 		}
 	}
 }

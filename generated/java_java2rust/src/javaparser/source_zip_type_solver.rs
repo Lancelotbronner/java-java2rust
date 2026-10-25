@@ -13,11 +13,12 @@ use java::io::IOException;
 use java::nio::file::Path;
 use java::util;
 
+/// @author Christophe Bronner
 pub struct SourceZipTypeSolver {
 	sources: com::github::javaparser::utils::source_zip::SourceZip,
-	paths: /* Java */ java::util::List /**/ = ArrayList<>::new(),
-	types: /* Java */ java::util::HashMap /**/ = HashMap<>::new(),
-	common_prefix: /* Java */ java::lang::String /**/ = "",
+	paths: Vec</* Java */ java::nio::file::Path /**/>,
+	types: /* Java */ java::util::HashMap /**/,
+	common_prefix: String = "",
 	parent: com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -33,8 +34,8 @@ impl SourceZipTypeSolver {
 		self.parse_if_necessary()?;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "SourceZipTypeSolver{" + "zipPath=" + self.sources.get_zip_path() + ", parent=" + self.parent + '}';
+	pub fn to_string(&self) -> String {
+		return format!("SourceZipTypeSolver{zipPath={a0 = self.sources.get_zip_path()}, parent={a1 = self.parent}{a2 = '}'}");
 	}
 
 	pub fn get_parent(&self) -> com::github::javaparser::resolution::type_solver::TypeSolver {
@@ -52,35 +53,31 @@ impl SourceZipTypeSolver {
 		self.parent = parent;
 	}
 
-	pub fn try_to_solve_type(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		if !name.startsWith(self.common_prefix) {
 			return SymbolReference::unsolved();
 		}
-	
 		let td: TypeDeclaration<?> = self.types.get(name);
 		if td == null {
 			return SymbolReference::unsolved();
 		}
-	
-		return SymbolReference.solved(&JavaParserFacade.get(self).getTypeDeclaration(td));
+		return SymbolReference.solved(&JavaParserFacade.get(self).get_type_declaration(td));
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &/* Java */ java::lang::String /**/, simple_type_name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		return self.try_to_solve_type(qualified_module_name + "." + simple_type_name);
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: String, simple_type_name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+		return self.try_to_solve_type(format!("{qualified_module_name}.{simple_type_name}"));
 	}
 
-	pub fn parse_if_necessary(&mut self) /* thrown(java.io.IOException | java.lang.RuntimeException) */ {
+	pub fn parse_if_necessary(&mut self) /* thrown(java.io.IOException | java.lang.AssertionError | java.lang.RuntimeException) */ {
 		if !self.types.isEmpty() {
 			return;
 		}
-	
 		let r0 = 'try0: {
-			match self.sources.parse(|(path, result)|{
+			match self.sources.parse(|path, result| {
 				self.paths.add(path);
 				if result.get_result().isEmpty() {
 					return;
 				}
-	
 				for td in result.get_result().get().get_types() {
 					self.accept(td);
 				}
@@ -93,10 +90,10 @@ impl SourceZipTypeSolver {
 		};
 		match r0 {
 			Err(e @ IOException) => {
-				break 'try0 Err(RuntimeException::new("Issue while parsing while type solving: " + self.sources.get_zip_path().toAbsolutePath(), e));
+				break 'try0 Err(RuntimeException::new(format!("Issue while parsing while type solving: {a0 = self.sources.get_zip_path().toAbsolutePath()}"), e));
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 	}
 
@@ -104,7 +101,6 @@ impl SourceZipTypeSolver {
 		if node instanceof TypeDeclaration<?> {
 			self.types.put(&td.get_fully_qualified_name().orElse(&td.get_name_as_string()), td);
 		}
-	
 		node.get_child_nodes().forEach(self::accept);
 	}
 }

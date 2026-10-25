@@ -2,6 +2,13 @@ use java::io::Serializable;
 use java::util::Objects;
 use java::util::concurrent::atomic::AtomicReference;
 
+/// A mutable {@link Object} wrapper.
+/// <p>
+/// This class was created before the introduction of the the {@link java.util.concurrent.atomic} package and the {@link AtomicReference} class.
+/// </p>
+/// @param <T> the type to set and get.
+/// @see AtomicReference
+/// @since 2.1
 pub struct MutableObject<T> {
 	value: T,
 }
@@ -9,14 +16,20 @@ pub struct MutableObject<T> {
 impl<T> MutableObject {
 	static serialVersionUID: i64 = 86241875189;
 
-	pub fn new() -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {
-	}
+	pub fn new() -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {}
 
-	pub fn new(value: &T) -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {
+	pub fn new(value: T) -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {
 		self.value = value;
 	}
 
-	pub fn equals(&self, obj: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Compares this object against the specified object. The result is {@code true} if and only if the argument
+	/// is not {@code null} and is a {@link MutableObject} object that contains the same {@link T}
+	/// value as this object.
+	/// @param obj  the object to compare with, {@code null} returns {@code false}.
+	/// @return  {@code true} if the objects are the same;
+	/// {@code true} if the objects have equivalent {@code value} fields;
+	/// {@code false} otherwise.
+	pub fn equals(&self, obj: ()) -> bool {
 		if obj == null {
 			return false;
 		}
@@ -30,19 +43,28 @@ impl<T> MutableObject {
 		return false;
 	}
 
+	/// Gets the value.
+	/// @return the value, may be null.
+	/// @deprecated Use {@link #get()}.
 	pub fn get_value(&self) -> T {
 		return self.value;
 	}
 
+	/// Returns the value's hash code or {@code 0} if the value is {@code null}.
+	/// @return the value's hash code or {@code 0} if the value is {@code null}.
 	pub fn hash_code(&self) -> i32 {
 		return Objects::hashCode(self.value);
 	}
 
-	pub fn set_value(&mut self, value: &T) {
+	/// Sets the value.
+	/// @param value  the value to set.
+	pub fn set_value(&mut self, value: T) {
 		self.value = value;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	/// Returns the String value of this mutable.
+	/// @return the mutable value as a string.
+	pub fn to_string(&self) -> String {
 		return Objects::toString(self.value);
 	}
 }

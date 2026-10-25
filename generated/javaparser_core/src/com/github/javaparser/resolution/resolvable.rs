@@ -1,1 +1,3 @@
-pub trait Resolvable<T>;
+pub trait Resolvable<T> {
+	fn resolve(&self) -> T;
+}

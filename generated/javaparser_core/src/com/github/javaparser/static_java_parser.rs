@@ -22,210 +22,392 @@ use java::io;
 use java::nio::charset::Charset;
 use java::nio::file::Path;
 
+/// A simpler, static API than {@link JavaParser}.
 pub struct StaticJavaParser;
 
 impl StaticJavaParser {
 	static localConfiguration: /* Java */ java::lang::ThreadLocal /**/ = ThreadLocal::withInitial(ParserConfiguration::new);
 
-	pub fn get_configuration(&self) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	/// Get the configuration for the parse... methods. Deprecated method.
+	/// @deprecated use {@link #getParserConfiguration()} instead
+	pub fn get_configuration() -> com::github::javaparser::parser_configuration::ParserConfiguration {
 		return com::github::javaparser::static_java_parser::StaticJavaParser::get_parser_configuration();
 	}
 
-	pub fn get_parser_configuration(&self) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	/// Get the configuration for the parse... methods.
+	pub fn get_parser_configuration() -> com::github::javaparser::parser_configuration::ParserConfiguration {
 		return self.local_configuration.get();
 	}
 
-	pub fn set_configuration(&self, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
+	/// Set the configuration for the static parse... methods.
+	/// This is a STATIC field, so modifying it will directly change how all static parse... methods work!
+	pub fn set_configuration(configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
 		Preconditions::check_not_null(configuration, "Parameter configuration can't be null.")?;
 		self.local_configuration.set(configuration);
 	}
 
-	pub fn parse(&self, in: &/* Java */ java::io::InputStream /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.RuntimeException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		Preconditions::check_not_null(in, "Parameter in can't be null.")?;
+	/// Parses the Java code contained in the {@link InputStream} and returns a
+	/// {@link CompilationUnit} that represents it.
+	/// @param in {@link InputStream} containing Java source code. It will be closed after parsing.
+	/// @param encoding encoding of the source code
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @deprecated set the encoding in the {@link ParserConfiguration}
+	pub fn parse(in_: &/* Java */ java::io::InputStream /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		Preconditions::check_not_null(in_, "Parameter in can't be null.")?;
 		Preconditions::check_not_null(encoding, "Parameter encoding can't be null.")?;
-		return com::github::javaparser::static_java_parser::StaticJavaParser::handle_result(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser().parse(in, encoding)?)?;
+		return com::github::javaparser::static_java_parser::StaticJavaParser::handle_result(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser().parse(in_, encoding)?)?;
 	}
 
-	pub fn parse(&self, in: &/* Java */ java::io::InputStream /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.RuntimeException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		Preconditions::check_not_null(in, "Parameter in can't be null.")?;
-		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse(in)?;
+	/// Parses the Java code contained in the {@link InputStream} and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param in {@link InputStream} containing Java source code. It will be closed after parsing.
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse(in_: &/* Java */ java::io::InputStream /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		Preconditions::check_not_null(in_, "Parameter in can't be null.")?;
+		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse(in_)?;
 	}
 
-	pub fn parse(&self, file: &/* Java */ java::io::File /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.FileNotFoundException | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a {@link File} and returns a
+	/// {@link CompilationUnit} that represents it.
+	/// @param file {@link File} containing Java source code. It will be closed after parsing.
+	/// @param encoding encoding of the source code
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @throws FileNotFoundException the file was not found
+	/// @deprecated set the encoding in the {@link ParserConfiguration}
+	pub fn parse(file: &/* Java */ java::io::File /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(file, "Parameter file can't be null.")?;
 		Preconditions::check_not_null(encoding, "Parameter encoding can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::handle_result(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser().parse(file, encoding)?)?;
 	}
 
-	pub fn parse(&self, file: &/* Java */ java::io::File /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.FileNotFoundException | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a {@link File} and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param file {@link File} containing Java source code. It will be closed after parsing.
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @throws FileNotFoundException the file was not found
+	pub fn parse(file: &/* Java */ java::io::File /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(file, "Parameter file can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse(file)?;
 	}
 
-	pub fn parse(&self, path: &/* Java */ java::nio::file::Path /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.IOException | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a file and returns a
+	/// {@link CompilationUnit} that represents it.
+	/// @param path path to a file containing Java source code
+	/// @param encoding encoding of the source code
+	/// @return CompilationUnit representing the Java source code
+	/// @throws IOException the path could not be accessed
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @deprecated set the encoding in the {@link ParserConfiguration}
+	pub fn parse(path: &/* Java */ java::nio::file::Path /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(path, "Parameter path can't be null.")?;
 		Preconditions::check_not_null(encoding, "Parameter encoding can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::handle_result(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser().parse(path, encoding)?)?;
 	}
 
-	pub fn parse(&self, path: &/* Java */ java::nio::file::Path /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.IOException | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a file and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param path path to a file containing Java source code
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @throws IOException the path could not be accessed
+	pub fn parse(path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(path, "Parameter path can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse(path)?;
 	}
 
-	pub fn parse_resource(&self, path: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.IOException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a resource and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param path path to a resource containing Java source code. As resource is accessed through a class loader, a
+	/// leading "/" is not allowed in pathToResource
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @throws IOException the path could not be accessed
+	pub fn parse_resource(path: String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(path, "Parameter path can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_resource(path)?;
 	}
 
-	pub fn parse_resource(&self, path: &/* Java */ java::lang::String /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.IOException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a resource and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param path path to a resource containing Java source code. As resource is accessed through a class loader, a
+	/// leading "/" is not allowed in pathToResource
+	/// @param encoding encoding of the source code
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @throws IOException the path could not be accessed
+	/// @deprecated set the encoding in the {@link ParserConfiguration}
+	pub fn parse_resource(path: String, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(path, "Parameter path can't be null.")?;
 		Preconditions::check_not_null(encoding, "Parameter encoding can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::handle_result(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser().parse_resource(path, encoding)?)?;
 	}
 
-	pub fn parse_resource(&self, class_loader: &/* Java */ java::lang::ClassLoader /**/, path: &/* Java */ java::lang::String /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) /* thrown(com.github.javaparser.ParseProblemException | java.io.IOException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in a resource and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param classLoader the classLoader that is asked to load the resource
+	/// @param path path to a resource containing Java source code. As resource is accessed through a class loader, a
+	/// leading "/" is not allowed in pathToResource
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @throws IOException the path could not be accessed
+	/// @deprecated set the encoding in the {@link ParserConfiguration}
+	pub fn parse_resource(class_loader: &/* Java */ java::lang::ClassLoader /**/, path: String, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(class_loader, "Parameter classLoader can't be null.")?;
 		Preconditions::check_not_null(path, "Parameter path can't be null.")?;
 		Preconditions::check_not_null(encoding, "Parameter encoding can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::handle_result(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser().parse_resource(class_loader, path, encoding)?)?;
 	}
 
-	pub fn parse(&self, reader: &/* Java */ java::io::Reader /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses Java code from a Reader and returns a
+	/// {@link CompilationUnit} that represents it.<br>
+	/// @param reader the reader containing Java source code. It will be closed after parsing.
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse(reader: &/* Java */ java::io::Reader /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(reader, "Parameter reader can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse(reader)?;
 	}
 
-	pub fn parse(&self, code: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Parses the Java code contained in code and returns a
+	/// {@link CompilationUnit} that represents it.
+	/// @param code Java source code
+	/// @return CompilationUnit representing the Java source code
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse(code: String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		Preconditions::check_not_null(code, "Parameter code can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse(code)?;
 	}
 
-	pub fn parse_block(&self, block_statement: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	/// Parses the Java block contained in a {@link String} and returns a
+	/// {@link BlockStmt} that represents it.
+	/// @param blockStatement {@link String} containing Java block code
+	/// @return BlockStmt representing the Java block
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_block(block_statement: String) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		Preconditions::check_not_null(block_statement, "Parameter blockStatement can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_block(block_statement)?;
 	}
 
-	pub fn parse_statement(&self, statement: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::stmt::statement::Statement {
+	/// Parses the Java statement contained in a {@link String} and returns a
+	/// {@link Statement} that represents it.
+	/// @param statement {@link String} containing Java statement code
+	/// @return Statement representing the Java statement
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_statement(statement: String) -> com::github::javaparser::ast::stmt::statement::Statement {
 		Preconditions::check_not_null(statement, "Parameter statement can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_statement(statement)?;
 	}
 
-	pub fn parse_import(&self, import_declaration: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	/// Parses the Java import contained in a {@link String} and returns a
+	/// {@link ImportDeclaration} that represents it.
+	/// @param importDeclaration {@link String} containing Java import code
+	/// @return ImportDeclaration representing the Java import declaration
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_import(import_declaration: String) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		Preconditions::check_not_null(import_declaration, "Parameter importDeclaration can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_import(import_declaration)?;
 	}
 
-	pub fn parse_expression<T: com::github::javaparser::ast::expr::expression::Expression>(&self, expression: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> T {
+	/// Parses the Java expression contained in a {@link String} and returns a
+	/// {@link Expression} that represents it.
+	/// @param expression {@link String} containing Java expression
+	/// @return Expression representing the Java expression
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_expression<T>(expression: String) -> T {
 		Preconditions::check_not_null(expression, "Parameter expression can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_expression(expression)?;
 	}
 
-	pub fn parse_annotation(&self, annotation: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	/// Parses the Java annotation contained in a {@link String} and returns a
+	/// {@link AnnotationExpr} that represents it.
+	/// @param annotation {@link String} containing Java annotation
+	/// @return AnnotationExpr representing the Java annotation
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_annotation(annotation: String) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		Preconditions::check_not_null(annotation, "Parameter annotation can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_annotation(annotation)?;
 	}
 
-	pub fn parse_annotation_body_declaration(&self, body: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	/// Parses the Java annotation body declaration(e.g fields or methods) contained in a
+	/// {@link String} and returns a {@link BodyDeclaration} that represents it.
+	/// @param body {@link String} containing Java body declaration
+	/// @return BodyDeclaration representing the Java annotation
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_annotation_body_declaration(body: String) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		Preconditions::check_not_null(body, "Parameter body can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_annotation_body_declaration(body)?;
 	}
 
-	pub fn parse_body_declaration(&self, body: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	/// Parses a Java class or interface body declaration(e.g fields or methods) and returns a
+	/// {@link BodyDeclaration} that represents it.
+	/// @param body the body of a class or interface
+	/// @return BodyDeclaration representing the Java interface body
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_body_declaration(body: String) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		Preconditions::check_not_null(body, "Parameter body can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_body_declaration(body)?;
 	}
 
-	pub fn parse_class_or_interface_type(&self, type: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
-		Preconditions::check_not_null(type, "Parameter type can't be null.")?;
-		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_class_or_interface_type(type)?;
+	/// Parses a Java class or interface type name and returns a {@link ClassOrInterfaceType} that represents it.
+	/// @param type the type name like a.b.c.X or Y
+	/// @return ClassOrInterfaceType representing the type
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_class_or_interface_type(type_: String) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+		Preconditions::check_not_null(type_, "Parameter type can't be null.")?;
+		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_class_or_interface_type(type_)?;
 	}
 
-	pub fn parse_type(&self, type: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::type::type::Type {
-		Preconditions::check_not_null(type, "Parameter type can't be null.")?;
-		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_type(type)?;
+	/// Parses a Java type name and returns a {@link Type} that represents it.
+	/// @param type the type name like a.b.c.X, Y, or int
+	/// @return ClassOrInterfaceType representing the type
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_type(type_: String) -> com::github::javaparser::ast::type::type::Type {
+		Preconditions::check_not_null(type_, "Parameter type can't be null.")?;
+		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_type(type_)?;
 	}
 
-	pub fn parse_variable_declaration_expr(&self, declaration: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	/// Parses a variable declaration expression and returns a {@link VariableDeclarationExpr}
+	/// that represents it.
+	/// @param declaration a variable declaration like {@code int x=2;}
+	/// @return VariableDeclarationExpr representing the type
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_variable_declaration_expr(declaration: String) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		Preconditions::check_not_null(declaration, "Parameter declaration can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_variable_declaration_expr(declaration)?;
 	}
 
-	pub fn parse_javadoc(&self, content: &/* Java */ java::lang::String /**/, is_markdown_comment: bool) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	/// Parses the content of a JavadocComment and returns a {@link Javadoc} that
+	/// represents it.
+	/// @param content a variable declaration like {@code content of my javadoc\n * second line\n * third line}
+	/// @return Javadoc representing the content of the comment
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_javadoc(content: String, is_markdown_comment: bool) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		Preconditions::check_not_null(content, "Parameter content can't be null.")?;
-		return JavadocParser::parse(content, is_markdown_comment);
+		return JavadocParser::parse(content, is_markdown_comment)?;
 	}
 
-	pub fn parse_explicit_constructor_invocation_stmt(&self, statement: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+	/// Parses the this(...) and super(...) statements that may occur at the start of a constructor.
+	/// @param statement a statement like super("hello");
+	/// @return the AST for the statement.
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_explicit_constructor_invocation_stmt(statement: String) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
 		Preconditions::check_not_null(statement, "Parameter statement can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_explicit_constructor_invocation_stmt(statement)?;
 	}
 
-	pub fn parse_name(&self, qualified_name: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::expr::name::Name {
+	/// Parses a qualified name (one that can have "."s in it) and returns it as a Name.
+	/// @param qualifiedName a name like "com.laamella.parameter_source"
+	/// @return the AST for the name
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_name(qualified_name: String) -> com::github::javaparser::ast::expr::name::Name {
 		Preconditions::check_not_null(qualified_name, "Parameter qualifiedName can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_name(qualified_name)?;
 	}
 
-	pub fn parse_simple_name(&self, name: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	/// Parses a simple name (one that can NOT have "."s in it) and returns it as a SimpleName.
+	/// @param name a name like "parameter_source"
+	/// @return the AST for the name
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_simple_name(name: String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
 		Preconditions::check_not_null(name, "Parameter name can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_simple_name(name)?;
 	}
 
-	pub fn parse_parameter(&self, parameter: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::body::parameter::Parameter {
+	/// Parses a single parameter (a type and a name) and returns it as a Parameter.
+	/// @param parameter a parameter like "int[] x"
+	/// @return the AST for the parameter
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_parameter(parameter: String) -> com::github::javaparser::ast::body::parameter::Parameter {
 		Preconditions::check_not_null(parameter, "Parameter parameter can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_parameter(parameter)?;
 	}
 
-	pub fn parse_package_declaration(&self, package_declaration: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
+	/// Parses a package declaration and returns it as a PackageDeclaration.
+	/// @param packageDeclaration a declaration like "package com.microsoft.java;"
+	/// @return the AST for the parameter
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_package_declaration(package_declaration: String) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
 		Preconditions::check_not_null(package_declaration, "Parameter packageDeclaration can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_package_declaration(package_declaration)?;
 	}
 
-	pub fn parse_type_declaration(&self, type_declaration: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	/// Parses a type declaration and returns it as a TypeDeclaration.
+	/// @param typeDeclaration a declaration like "class X {}"
+	/// @return the AST for the type declaration
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_type_declaration(type_declaration: String) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		Preconditions::check_not_null(type_declaration, "Parameter typeDeclaration can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_type_declaration(type_declaration)?;
 	}
 
-	pub fn parse_module_declaration(&self, module_declaration: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	/// Parses a module declaration and returns it as a ModuleDeclaration.
+	/// @param moduleDeclaration a declaration like "module X {}"
+	/// @return the AST for the module declaration
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @see ModuleDeclaration
+	pub fn parse_module_declaration(module_declaration: String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		Preconditions::check_not_null(module_declaration, "Parameter moduleDeclaration can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_module_declaration(module_declaration)?;
 	}
 
-	pub fn parse_module_directive(&self, module_directive: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+	/// Parses a module directive and returns it as a ModuleDirective.
+	/// @param moduleDirective a directive like "opens C;"
+	/// @return the AST for the module directive
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @see ModuleDirective
+	pub fn parse_module_directive(module_directive: String) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
 		Preconditions::check_not_null(module_directive, "Parameter moduleDirective can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_module_directive(module_directive)?;
 	}
 
-	pub fn parse_type_parameter(&self, type_parameter: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	/// Parses a type parameter and returns it as a TypeParameter
+	/// @param typeParameter a parameter like "T extends Serializable"
+	/// @return the AST for the type parameter
+	/// @throws ParseProblemException if the source code has parser errors
+	pub fn parse_type_parameter(type_parameter: String) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
 		Preconditions::check_not_null(type_parameter, "Parameter typeParameter can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_type_parameter(type_parameter)?;
 	}
 
-	pub fn parse_method_declaration(&self, method_declaration: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	/// Parses a method declaration and returns it as a MethodDeclaration.
+	/// @param methodDeclaration a method declaration like "void foo() {}"
+	/// @return the AST for the method declaration
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @see MethodDeclaration
+	pub fn parse_method_declaration(method_declaration: String) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		Preconditions::check_not_null(method_declaration, "Parameter methodDeclaration can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_method_declaration(method_declaration)?;
 	}
 
-	pub fn parse_array_initializer_expr(&self, array_initializer_expr: &/* Java */ java::lang::String /**/) /* thrown(com.github.javaparser.ParseProblemException | java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+	/// Parses an array initializer expression and returns it as ArrayInitializerExpr.
+	/// @param arrayInitializerExpr an array initializer like "{1,2,3}"
+	/// @return the AST for the array initializer expression
+	/// @throws ParseProblemException if the source code has parser errors
+	/// @see ArrayInitializerExpr
+	pub fn parse_array_initializer_expr(array_initializer_expr: String) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
 		Preconditions::check_not_null(array_initializer_expr, "Parameter arrayInitializerExpr can't be null.")?;
 		return com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_array_initializer_expr(array_initializer_expr)?;
 	}
 
-	fn new_parser(&self) -> com::github::javaparser::java_parser::JavaParser {
+	// Private methods
+	fn new_parser() -> com::github::javaparser::java_parser::JavaParser {
 		return JavaParser::new(&com::github::javaparser::static_java_parser::StaticJavaParser::get_parser_configuration());
 	}
 
-	fn new_parser_adapted(&self) -> com::github::javaparser::java_parser_adapter::JavaParserAdapter {
+	fn new_parser_adapted() -> com::github::javaparser::java_parser_adapter::JavaParserAdapter {
 		return JavaParserAdapter::new(&com::github::javaparser::static_java_parser::StaticJavaParser::new_parser());
 	}
 
-	fn handle_result<T: com::github::javaparser::ast::node::Node>(&self, result: &com::github::javaparser::parse_result::ParseResult) /* thrown(com.github.javaparser.ParseProblemException) */ -> T {
+	fn handle_result<T>(result: &com::github::javaparser::parse_result::ParseResult) -> T {
 		if result.is_successful() {
 			return result.get_result().get();
 		}
 		return Err(ParseProblemException::new(&result.get_problems()));
 	}
 
-	fn new() -> com::github::javaparser::static_java_parser::StaticJavaParser {
-	}
+	fn new() -> com::github::javaparser::static_java_parser::StaticJavaParser {}
 }

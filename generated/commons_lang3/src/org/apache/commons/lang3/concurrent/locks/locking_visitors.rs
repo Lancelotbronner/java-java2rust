@@ -11,34 +11,150 @@ use crate::org::apache::commons::lang3::function::FailableConsumer;
 use crate::org::apache::commons::lang3::function::FailableFunction;
 use crate::org::apache::commons::lang3::function::Suppliers;
 
+/// Combines the monitor and visitor pattern to work with {@link Lock}s as an alternative to synchronization.
+/// <p>
+/// Locking may be preferable to synchronization or when an application needs a distinction between read access (multiple threads may have read access
+/// concurrently) and write access (only one thread may have write access at any given time).
+/// </p>
+/// <p>
+/// For example, to use this class with a {@link ReentrantLock}:
+/// </p>
+/// <ol>
+/// <li>In single threaded mode, call {@link #reentrantLockVisitor(Object)}, passing the object to protect. This creates a
+/// {@link LockingVisitors.ReentrantLockVisitor}
+/// </li>
+/// <li>To access the protected object, create a {@link FailableConsumer} lambda. The consumer will receive the object as a parameter while the visitor holds the
+/// lock. Then call
+/// {@link LockingVisitors.LockVisitor#acceptReadLocked(FailableConsumer)}, or
+/// {@link LockingVisitors.LockVisitor#acceptWriteLocked(FailableConsumer)}, passing the consumer.
+/// </li>
+/// <li>Alternatively, to receive a result object, use a {@link FailableFunction} lambda. To have the function executed, call
+/// {@link LockingVisitors.LockVisitor#applyReadLocked(FailableFunction)}, or
+/// {@link LockingVisitors.LockVisitor#applyWriteLocked(FailableFunction)}.
+/// </li>
+/// </ol>
+/// <p>
+/// Example 1: A thread safe logger class using a {@link ReentrantLockVisitor}.
+/// </p>
+/// <pre>{@code
+/// public class SimpleLogger1 {
+/// private final ReentrantLockVisitor<PrintStream> lock;
+/// private final PrintStream ps;
+/// public SimpleLogger(OutputStream out) {
+/// ps = new PrintStream(out);
+/// lock = LockingVisitors.reentrantLockVisitor(ps);
+/// }
+/// public void log(String message) {
+/// lock.acceptWriteLocked(ps -> ps.println(message));
+/// }
+/// public void log(byte[] buffer) {
+/// lock.acceptWriteLocked(ps -> { ps.write(buffer); ps.println(); });
+/// }
+/// }
+/// }
+/// </pre>
+/// <p>
+/// Example 2: A thread safe logger class using a {@link ReadWriteLockVisitor}.
+/// </p>
+/// <pre>{@code
+/// public class SimpleLogger2 {
+/// private final ReadWriteLockVisitor<PrintStream> lock;
+/// private final PrintStream ps;
+/// public SimpleLogger(OutputStream out) {
+/// ps = new PrintStream(out);
+/// lock = LockingVisitors.readWriteLockVisitor(ps);
+/// }
+/// public void log(String message) {
+/// lock.acceptWriteLocked(ps -> ps.println(message));
+/// }
+/// public void log(byte[] buffer) {
+/// lock.acceptWriteLocked(ps -> { ps.write(buffer); ps.println(); });
+/// }
+/// }
+/// }
+/// </pre>
+/// <p>
+/// Example 3: A thread safe logger class using a {@link StampedLock}.
+/// </p>
+/// <pre>{@code
+/// public class SimpleLogger3 {
+/// private final StampedLockVisitor<PrintStream> lock;
+/// private final PrintStream ps;
+/// public SimpleLogger(OutputStream out) {
+/// ps = new PrintStream(out);
+/// lock = LockingVisitors.stampedLockVisitor(ps);
+/// }
+/// public void log(String message) {
+/// lock.acceptWriteLocked(ps -> ps.println(message));
+/// }
+/// public void log(byte[] buffer) {
+/// lock.acceptWriteLocked(ps -> { ps.write(buffer); ps.println(); });
+/// }
+/// }
+/// }
+/// </pre>
+/// @since 3.11
 pub struct LockingVisitors;
 
 impl LockingVisitors {
-	pub fn create<O>(&self, object: &O, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
-		return LockingVisitors.ReadWriteLockVisitor<>::new(object, read_write_lock);
+	/// Creates a new instance of {@link ReadWriteLockVisitor} with the given object and lock.
+	/// @param <O> The type of the object to protect.
+	/// @param object The object to protect.
+	/// @param readWriteLock The lock to use.
+	/// @return A new {@link ReadWriteLockVisitor}.
+	/// @see LockingVisitors
+	/// @since 3.13.0
+	pub fn create<O>(object: O, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
+		return ReadWriteLockVisitor::new(object, read_write_lock);
 	}
 
-	pub fn create<O>(&self, object: &O, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		return LockingVisitors.ReentrantLockVisitor<>::new(object, reentrant_lock);
+	/// Creates a new instance of {@link ReentrantLockVisitor} with the given object and lock.
+	/// @param <O> The type of the object to protect.
+	/// @param object The object to protect.
+	/// @param reentrantLock The lock to use.
+	/// @return A new {@link ReentrantLockVisitor}.
+	/// @see LockingVisitors
+	/// @since 3.18.0
+	pub fn create<O>(object: O, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
+		return ReentrantLockVisitor::new(object, reentrant_lock);
 	}
 
-	pub fn reentrant_lock_visitor<O>(&self, object: &O) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
+	/// Creates a new instance of {@link ReentrantLockVisitor} with the given object.
+	/// @param <O> The type of the object to protect.
+	/// @param object The object to protect.
+	/// @return A new {@link ReentrantLockVisitor}.
+	/// @see LockingVisitors
+	/// @since 3.18.0
+	pub fn reentrant_lock_visitor<O>(object: O) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
 		return org::apache::commons::lang3::concurrent::locks::locking_visitors::LockingVisitors::create(object, ReentrantLock::new());
 	}
 
-	pub fn reentrant_read_write_lock_visitor<O>(&self, object: &O) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
+	/// Creates a new instance of {@link ReadWriteLockVisitor} with the given object.
+	/// @param <O> The type of the object to protect.
+	/// @param object The object to protect.
+	/// @return A new {@link ReadWriteLockVisitor}.
+	/// @see LockingVisitors
+	pub fn reentrant_read_write_lock_visitor<O>(object: O) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
 		return org::apache::commons::lang3::concurrent::locks::locking_visitors::LockingVisitors::create(object, ReentrantReadWriteLock::new());
 	}
 
-	pub fn stamped_lock_visitor<O>(&self, object: &O) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
-		return LockingVisitors.StampedLockVisitor<>::new(object, StampedLock::new());
+	/// Creates a new instance of {@link StampedLockVisitor} with the given object.
+	/// @param <O> The type of the object to protect.
+	/// @param object The object to protect.
+	/// @return A new {@link StampedLockVisitor}.
+	/// @see LockingVisitors
+	pub fn stamped_lock_visitor<O>(object: O) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
+		return StampedLockVisitor::new(object, StampedLock::new());
 	}
 
-	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockingVisitors {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockingVisitors {// empty
 	}
 }
 
+/// Wraps a domain object and a lock for access by lambdas.
+/// @param <O> the wrapped object type.
+/// @param <L> the wrapped lock type.
+/// @see LockingVisitors
 pub struct LockVisitor<O, L> {
 	lock: L,
 	object: O,
@@ -54,37 +170,125 @@ impl<O, L> LockVisitor {
 		self.writeLockSupplier = Objects::requireNonNull(builder.writeLockSupplier, "writeLockSupplier");
 	}
 
-	fn new(object: &O, lock: &L, read_lock_supplier: &/* Java */ java::util::function::Supplier /**/, write_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor {
+	fn new(object: O, lock: L, read_lock_supplier: &/* Java */ java::util::function::Supplier /**/, write_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor {
 		self.object = Objects::requireNonNull(object, "object");
 		self.lock = Objects::requireNonNull(lock, "lock");
 		self.readLockSupplier = Objects::requireNonNull(read_lock_supplier, "readLockSupplier");
 		self.writeLockSupplier = Objects::requireNonNull(write_lock_supplier, "writeLockSupplier");
 	}
 
+	/// Provides read (shared, non-exclusive) access to The object to protect. More precisely, what the method
+	/// will do (in the given order):
+	/// <ol>
+	/// <li>Obtain a read (shared) lock on The object to protect. The current thread may block, until such a
+	/// lock is granted.</li>
+	/// <li>Invokes the given {@link FailableConsumer consumer}, passing the locked object as the parameter.</li>
+	/// <li>Release the lock, as soon as the consumers invocation is done. If the invocation results in an error, the
+	/// lock will be released anyways.</li>
+	/// </ol>
+	/// @param consumer The consumer, which is being invoked to use the hidden object, which will be passed as the
+	/// consumers parameter.
+	/// @see #acceptWriteLocked(FailableConsumer)
+	/// @see #applyReadLocked(FailableFunction)
 	pub fn accept_read_locked(&self, consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) {
 		self.lock_accept_unlock(self.read_lock_supplier, consumer);
 	}
 
+	/// Provides write (exclusive) access to The object to protect. More precisely, what the method will do (in
+	/// the given order):
+	/// <ol>
+	/// <li>Obtain a write (shared) lock on The object to protect. The current thread may block, until such a
+	/// lock is granted.</li>
+	/// <li>Invokes the given {@link FailableConsumer consumer}, passing the locked object as the parameter.</li>
+	/// <li>Release the lock, as soon as the consumers invocation is done. If the invocation results in an error, the
+	/// lock will be released anyways.</li>
+	/// </ol>
+	/// @param consumer The consumer, which is being invoked to use the hidden object, which will be passed as the
+	/// consumers parameter.
+	/// @see #acceptReadLocked(FailableConsumer)
+	/// @see #applyWriteLocked(FailableFunction)
 	pub fn accept_write_locked(&self, consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) {
 		self.lock_accept_unlock(self.write_lock_supplier, consumer);
 	}
 
+	/// Provides read (shared, non-exclusive) access to The object to protect for the purpose of computing a
+	/// result object. More precisely, what the method will do (in the given order):
+	/// <ol>
+	/// <li>Obtain a read (shared) lock on The object to protect. The current thread may block, until such a
+	/// lock is granted.</li>
+	/// <li>Invokes the given {@link FailableFunction function}, passing the locked object as the parameter,
+	/// receiving the functions result.</li>
+	/// <li>Release the lock, as soon as the consumers invocation is done. If the invocation results in an error, the
+	/// lock will be released anyways.</li>
+	/// <li>Return the result object, that has been received from the functions invocation.</li>
+	/// </ol>
+	/// <p>
+	/// <em>Example:</em> Consider that the hidden object is a list, and we wish to know the current size of the
+	/// list. This might be achieved with the following:
+	/// </p>
+	/// <pre>{@code
+	/// private Lock<List<Object>> listLock;
+	/// public int getCurrentListSize() {
+	/// final Integer sizeInteger = listLock.applyReadLocked(list -> Integer.valueOf(list.size));
+	/// return sizeInteger.intValue();
+	/// }
+	/// }
+	/// </pre>
+	/// @param <T> The result type (both the functions, and this method's.)
+	/// @param function The function, which is being invoked to compute the result. The function will receive the
+	/// hidden object.
+	/// @return The result object, which has been returned by the functions invocation.
+	/// @throws IllegalStateException The result object would be, in fact, the hidden object. This would extend
+	/// access to the hidden object beyond this methods lifetime and will therefore be prevented.
+	/// @see #acceptReadLocked(FailableConsumer)
+	/// @see #applyWriteLocked(FailableFunction)
 	pub fn apply_read_locked<T>(&self, function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> T {
 		return self.lock_apply_unlock(self.read_lock_supplier, function);
 	}
 
+	/// Provides write (exclusive) access to The object to protect for the purpose of computing a result object.
+	/// More precisely, what the method will do (in the given order):
+	/// <ol>
+	/// <li>Obtain a read (shared) lock on The object to protect. The current thread may block, until such a
+	/// lock is granted.</li>
+	/// <li>Invokes the given {@link FailableFunction function}, passing the locked object as the parameter,
+	/// receiving the functions result.</li>
+	/// <li>Release the lock, as soon as the consumers invocation is done. If the invocation results in an error, the
+	/// lock will be released anyways.</li>
+	/// <li>Return the result object, that has been received from the functions invocation.</li>
+	/// </ol>
+	/// @param <T> The result type (both the functions, and this method's.)
+	/// @param function The function, which is being invoked to compute the result. The function will receive the
+	/// hidden object.
+	/// @return The result object, which has been returned by the functions invocation.
+	/// @throws IllegalStateException The result object would be, in fact, the hidden object. This would extend
+	/// access to the hidden object beyond this methods lifetime and will therefore be prevented.
+	/// @see #acceptReadLocked(FailableConsumer)
+	/// @see #applyWriteLocked(FailableFunction)
 	pub fn apply_write_locked<T>(&self, function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> T {
 		return self.lock_apply_unlock(self.write_lock_supplier, function);
 	}
 
+	/// Gets the lock.
+	/// @return the lock.
 	pub fn get_lock(&self) -> L {
 		return self.lock;
 	}
 
+	/// Gets the guarded object.
+	/// @return the object.
 	pub fn get_object(&self) -> O {
 		return self.object;
 	}
 
+	/// This method provides the default implementation for {@link #acceptReadLocked(FailableConsumer)}, and
+	/// {@link #acceptWriteLocked(FailableConsumer)}.
+	/// @param lockSupplier A supplier for the lock. (This provides, in fact, a long, because a {@link StampedLock} is used
+	/// internally.)
+	/// @param consumer The consumer, which is to be given access to The object to protect, which will be passed
+	/// as a parameter.
+	/// @see #acceptReadLocked(FailableConsumer)
+	/// @see #acceptWriteLocked(FailableConsumer)
 	fn lock_accept_unlock(&self, lock_supplier: &/* Java */ java::util::function::Supplier /**/, consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) {
 		/* final */ let lock: Lock = Objects::requireNonNull(&Suppliers::get(lock_supplier), "lock");
 		lock.lock();
@@ -93,13 +297,25 @@ impl<O, L> LockVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		lock.unlock();
-	
+
 	}
 
+	/// This method provides the actual implementation for {@link #applyReadLocked(FailableFunction)}, and
+	/// {@link #applyWriteLocked(FailableFunction)}.
+	/// @param <T> The result type (both the functions, and this method's.)
+	/// @param lockSupplier A supplier for the lock. (This provides, in fact, a long, because a {@link StampedLock} is used
+	/// internally.)
+	/// @param function The function, which is being invoked to compute the result object. This function will receive
+	/// The object to protect as a parameter.
+	/// @return The result object, which has been returned by the functions invocation.
+	/// @throws IllegalStateException The result object would be, in fact, the hidden object. This would extend
+	/// access to the hidden object beyond this methods lifetime and will therefore be prevented.
+	/// @see #applyReadLocked(FailableFunction)
+	/// @see #applyWriteLocked(FailableFunction)
 	fn lock_apply_unlock<T>(&self, lock_supplier: &/* Java */ java::util::function::Supplier /**/, function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> T {
 		/* final */ let lock: Lock = Objects::requireNonNull(&Suppliers::get(lock_supplier), "lock");
 		lock.lock();
@@ -108,28 +324,34 @@ impl<O, L> LockVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return Failable::apply(function, self.object);
+			}
 		}
 		lock.unlock();
-	
+
 	}
 }
 
-pub struct LVBuilder<O, L, B: org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder> {
+/// Builds {@link LockVisitor} instances.
+/// @param <O> the wrapped object type.
+/// @param <L> the wrapped lock type.
+/// @param <B> the builder type.
+/// @since 3.18.0
+pub struct LVBuilder<O, L, B> {
 	lock: L,
 	object: O,
 	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
 	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
 }
 
-impl<O, L, B: org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder> LVBuilder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder {
-	// empty
+impl<O, L, B> LVBuilder {
+	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder {// empty
 	}
 
 	pub fn get(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor {
-		return LockVisitor<>::new(self);
+		return LockVisitor::new(self);
 	}
 
 	fn get_read_lock_supplier(&self) -> /* Java */ java::util::function::Supplier /**/ {
@@ -140,54 +362,87 @@ impl<O, L, B: org::apache::commons::lang3::concurrent::locks::locking_visitors::
 		return self.write_lock_supplier;
 	}
 
-	pub fn set_lock(&mut self, lock: &L) -> B {
+	/// Set the lock used from accept methods.
+	/// @param lock the lock.
+	/// @return {@code this} instance.
+	pub fn set_lock(&mut self, lock: L) -> B {
 		self.lock = lock;
 		return self.as_this();
 	}
 
-	pub fn set_object(&mut self, object: &O) -> B {
+	/// Set the resource.
+	/// @param object the resource.
+	/// @return {@code this} instance.
+	pub fn set_object(&mut self, object: O) -> B {
 		self.object = object;
 		return self.as_this();
 	}
 
+	/// Supplies the read lock.
+	/// @param readLockSupplier Supplies the read lock.
+	/// @return {@code this} instance.
 	pub fn set_read_lock_supplier(&mut self, read_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> B {
 		self.readLockSupplier = read_lock_supplier;
 		return self.as_this();
 	}
 
+	/// Supplies the write lock.
+	/// @param writeLockSupplier Supplies the write lock.
+	/// @return {@code this} instance.
 	pub fn set_write_lock_supplier(&mut self, write_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> B {
 		self.writeLockSupplier = write_lock_supplier;
 		return self.as_this();
 	}
 }
 
-impl<O, L, B: org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for LVBuilder<O, L, B> {}
+impl<O, L, B> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for LVBuilder<O, L, B> {}
 
-pub struct ReadWriteLockVisitor<O>;
+/// Wraps a {@link ReadWriteLock} and object to protect. To access the object, use the methods {@link #acceptReadLocked(FailableConsumer)},
+/// {@link #acceptWriteLocked(FailableConsumer)}, {@link #applyReadLocked(FailableFunction)}, and {@link #applyWriteLocked(FailableFunction)}. The visitor
+/// holds the lock while the consumer or function is called.
+/// @param <O> The type of the object to protect.
+/// @see LockingVisitors#create(Object, ReadWriteLock)
+pub struct ReadWriteLockVisitor<O> {
+	lock: L,
+	object: O,
+	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+}
 
 impl<O> ReadWriteLockVisitor {
-	pub fn builder<O>(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		return Builder<>::new();
+	/// Creates a new builder.
+	/// @param <O> the wrapped object type.
+	/// @return a new builder.
+	/// @since 3.18.0
+	pub fn builder<O>() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
+		return Builder::new();
 	}
 
 	fn new(builder: &org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
 		super(builder);
 	}
 
-	fn new(object: &O, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
+	fn new(object: O, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
 		super(object, read_write_lock, readWriteLock::readLock, readWriteLock::writeLock);
 	}
 }
 
-pub struct Builder<O>;
+/// Builds {@link LockVisitor} instances.
+/// @param <O> the wrapped object type.
+/// @since 3.18.0
+pub struct Builder<O> {
+	lock: L,
+	object: O,
+	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+}
 
 impl<O> Builder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {// empty
 	}
 
 	pub fn get(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
-		return ReadWriteLockVisitor<>::new(self);
+		return ReadWriteLockVisitor::new(self);
 	}
 
 	pub fn set_lock(&self, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
@@ -199,67 +454,110 @@ impl<O> Builder {
 
 impl<O> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<O> {}
 
-pub struct ReentrantLockVisitor<O>;
+/// Wraps a {@link ReentrantLock} and object to protect. To access the object, use the methods {@link #acceptReadLocked(FailableConsumer)},
+/// {@link #acceptWriteLocked(FailableConsumer)}, {@link #applyReadLocked(FailableFunction)}, and {@link #applyWriteLocked(FailableFunction)}. The visitor
+/// holds the lock while the consumer or function is called.
+/// @param <O> The type of the object to protect.
+/// @see LockingVisitors#reentrantLockVisitor(Object)
+/// @since 3.18.0
+pub struct ReentrantLockVisitor<O> {
+	lock: L,
+	object: O,
+	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+}
 
 impl<O> ReentrantLockVisitor {
-	pub fn builder<O>(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		return Builder<>::new();
+	/// Creates a new builder.
+	/// @param <O> the wrapped object type.
+	/// @return a new builder.
+	/// @since 3.18.0
+	pub fn builder<O>() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
+		return Builder::new();
 	}
 
 	fn new(builder: &org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
 		super(builder);
 	}
 
-	fn new(object: &O, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		super(object, reentrant_lock, |()|reentrant_lock, |()|reentrant_lock);
+	fn new(object: O, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
+		super(object, reentrant_lock, || reentrant_lock, || reentrant_lock);
 	}
 }
 
-pub struct Builder<O>;
+/// Builds {@link LockVisitor} instances.
+/// @param <O> the wrapped object type.
+/// @since 3.18.0
+pub struct Builder<O> {
+	lock: L,
+	object: O,
+	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+}
 
 impl<O> Builder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {// empty
 	}
 
 	pub fn get(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		return ReentrantLockVisitor<>::new(self);
+		return ReentrantLockVisitor::new(self);
 	}
 
 	pub fn set_lock(&self, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		self.set_read_lock_supplier(|()|reentrant_lock);
-		self.set_write_lock_supplier(|()|reentrant_lock);
+		self.set_read_lock_supplier(|| reentrant_lock);
+		self.set_write_lock_supplier(|| reentrant_lock);
 		return super.set_lock(reentrant_lock);
 	}
 }
 
 impl<O> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<O> {}
 
-pub struct StampedLockVisitor<O>;
+/// Wraps a {@link StampedLock} and object to protect. To access the object, use the methods {@link #acceptReadLocked(FailableConsumer)},
+/// {@link #acceptWriteLocked(FailableConsumer)}, {@link #applyReadLocked(FailableFunction)}, and {@link #applyWriteLocked(FailableFunction)}. The visitor
+/// holds the lock while the consumer or function is called.
+/// @param <O> The type of the object to protect.
+/// @see LockingVisitors#stampedLockVisitor(Object)
+pub struct StampedLockVisitor<O> {
+	lock: L,
+	object: O,
+	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+}
 
 impl<O> StampedLockVisitor {
-	pub fn builder<O>(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		return Builder<>::new();
+	/// Creates a new builder.
+	/// @param <O> the wrapped object type.
+	/// @return a new builder.
+	/// @since 3.18.0
+	pub fn builder<O>() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
+		return Builder::new();
 	}
 
 	fn new(builder: &org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
 		super(builder);
 	}
 
-	fn new(object: &O, stamped_lock: &/* Java */ java::util::concurrent::locks::StampedLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
+	fn new(object: O, stamped_lock: &/* Java */ java::util::concurrent::locks::StampedLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
 		super(object, stamped_lock, stampedLock::asReadLock, stampedLock::asWriteLock);
 	}
 }
 
-pub struct Builder<O>;
+/// Builds {@link LockVisitor} instances.
+/// @param <O> the wrapped object type.
+/// @since 3.18.0
+pub struct Builder<O> {
+	lock: L,
+	object: O,
+	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+}
 
 impl<O> Builder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {// empty
 	}
 
 	pub fn get(&self) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
-		return StampedLockVisitor<>::new(self);
+		return StampedLockVisitor::new(self);
 	}
 
 	pub fn set_lock(&self, stamped_lock: &/* Java */ java::util::concurrent::locks::StampedLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {

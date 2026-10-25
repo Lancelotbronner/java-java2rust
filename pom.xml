@@ -72,11 +72,12 @@
                 <configuration>
                     <mainClass>cli.Main</mainClass>
                     <arguments>
+                        <argument>transpile</argument>
                         <argument>generated</argument>
                         <argument>--sources</argument>
                         <argument>.</argument>
                         <argument>--maven</argument>
-                        <argument>com.github.javaparser:javaparser-core:3.28.0</argument>
+                        <argument>com.github.javaparser:javaparser-core:3.28.2</argument>
                         <argument>--maven</argument>
                         <argument>org.apache.commons:commons-lang3:3.20.0</argument>
                     </arguments>

@@ -12,9 +12,9 @@ pub struct DefaultImportOrderingStrategy {
 }
 
 impl DefaultImportOrderingStrategy {
-	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> /* Java */ java::util::List /**/ {
+	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> Vec<com::github::javaparser::ast::node_list::NodeList> {
 		if self.sort_imports_alphabetically {
-			let sort_logic: Comparator<ImportDeclaration> = /* Java */ java::util::Comparator /**/::comparingInt(|(i: &ImportDeclaration)| if i.is_static() { 0 } else { 1 }).thenComparing(NodeWithName::getNameAsString);
+			let sort_logic: Comparator<ImportDeclaration> = /* Java */ java::util::Comparator /**/::comparingInt(|i: &ImportDeclaration| if i.is_static() { 0 } else { 1 }).thenComparing(NodeWithName::getNameAsString);
 			nodes.sort(sort_logic);
 		}
 		return Collections::singletonList(nodes);

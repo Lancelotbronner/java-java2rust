@@ -1,12 +1,13 @@
+/// The special type void.
+/// @author Federico Tomassetti
 pub struct ResolvedVoidType;
 
 impl ResolvedVoidType {
 	pub static INSTANCE: com::github::javaparser::resolution::types::resolved_type::ResolvedType = ResolvedVoidType::new();
 
-	fn new() -> com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType {
-	}
+	fn new() -> com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType {}
 
-	pub fn describe(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn describe(&self) -> String {
 		return "void";
 	}
 
@@ -19,7 +20,7 @@ impl ResolvedVoidType {
 		return true;
 	}
 
-	pub fn to_descriptor(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_descriptor(&self) -> String {
 		return "V";
 	}
 }

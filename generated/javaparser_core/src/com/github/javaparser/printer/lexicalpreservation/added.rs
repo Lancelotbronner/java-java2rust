@@ -12,19 +12,17 @@ impl Added {
 		self.element = element;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "Added{" + self.element + '}';
+	pub fn to_string(&self) -> String {
+		return format!("Added{{a0 = self.element}{a1 = '}'}");
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let added: Added = o as Added;
 		return self.element.equals(added.element);
 	}
@@ -61,20 +59,27 @@ impl Added {
 		return self.element instanceof CsmToken;
 	}
 
-	pub fn to_text_element(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
-		if self.element instanceof LexicalDifferenceCalculator.CsmChild {
-			return ChildTextElement::new(&(self.element as LexicalDifferenceCalculator.CsmChild).get_child());
+	pub fn to_text_element(&self) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+		if self.element instanceof CsmChild {
+			return ChildTextElement::new(&(self.element as CsmChild).get_child());
 		}
 		if self.element instanceof CsmToken {
 			return TokenTextElement::new(&(self.element as CsmToken).get_token_type(), &(self.element as CsmToken).get_content());
 		}
-		return Err(UnsupportedOperationException::new("Unsupported element type: " + self.element.getClass().getSimpleName()));
+		return Err(UnsupportedOperationException::new(format!("Unsupported element type: {a0 = self.element.getClass().getSimpleName()}")));
 	}
 
+	/*
+	     * If the {@code DifferenceElement} wraps an EOL token then this method returns a new wrapped {@code CsmElement}
+	     * with the specified line separator. The line separator parameter must be a CsmToken with a valid line separator.
+	     */
 	pub fn replace_eol_tokens(&self, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
-		return  if self.is_new_line() { Added::new(line_separator) } else { self };
+		return if self.is_new_line() { Added::new(line_separator) } else { self };
 	}
 
+	/*
+	     * Return true if the wrapped {@code CsmElement} is a new line token
+	     */
 	pub fn is_new_line(&self) -> bool {
 		return self.is_token() && (self.element as CsmToken).is_new_line();
 	}

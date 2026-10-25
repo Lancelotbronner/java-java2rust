@@ -21,38 +21,41 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmMix;
 use java::util;
 use java::util::stream::Collectors;
 
+/// The Concrete Syntax Model for a single node type. It knows the syntax used to represent a certain element in Java
+/// code.
 pub struct ConcreteSyntaxModel;
 
 impl ConcreteSyntaxModel {
-	static concreteSyntaxModelByClass: /* Java */ java::util::Map /**/ = HashMap<>::new();
+	static concreteSyntaxModelByClass: HashMap</* Java */ java::lang::Class /**/, com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement> = HashMap::new();
 
 	static initializationError: /* Java */ java::util::Optional /**/;
 
-	fn modifiers(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn modifiers() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::MODIFIERS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::none(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space());
 	}
 
-	fn mix(&self, elements: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	/// Build a mix collecting all the elements specified.
+	fn mix(elements: &[com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement]) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return CsmMix::new(&Arrays::asList(elements));
 	}
 
-	fn member_annotations(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn member_annotations() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::ANNOTATIONS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::newline(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::none(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::newline());
 	}
 
-	fn annotations(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn annotations() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::ANNOTATIONS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::none(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::newline());
 	}
 
-	fn online_annotations(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn online_annotations() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::ANNOTATIONS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::none(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space());
 	}
 
-	fn type_parameters(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn type_parameters() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::TYPE_PARAMETERS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::sequence(&com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::comma(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space()), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::token(GeneratedJavaParserConstants.LT), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::sequence(&com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::token(GeneratedJavaParserConstants.GT), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space()));
 	}
 
-	fn type_arguments(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn type_arguments() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::TYPE_ARGUMENTS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::sequence(&com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::comma(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space()), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::token(GeneratedJavaParserConstants.LT), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::sequence(&com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::token(GeneratedJavaParserConstants.GT)));
 	}
 
@@ -183,25 +186,24 @@ impl ConcreteSyntaxModel {
 	    }
 	}
 
-	fn new() -> com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel {
-	}
+	fn new() -> com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel {}
 
-	pub fn generic_pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn generic_pretty_print(node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.UnsupportedOperationException) */ {
 		com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel::for_class(&node.getClass())?.pretty_print(node, printer);
 	}
 
-	pub fn generic_pretty_print(&self, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.UnsupportedOperationException) */ -> /* Java */ java::lang::String /**/ {
+	pub fn generic_pretty_print(node: &com::github::javaparser::ast::node::Node) -> String {
 		let source_printer: SourcePrinter = SourcePrinter::new();
 		com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel::for_class(&node.getClass())?.pretty_print(node, source_printer);
 		return source_printer.to_string();
 	}
 
-	pub fn for_class(&self, node_clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
-		self.initialization_error.ifPresent(|s|{
+	pub fn for_class(node_clazz: &/* Java */ java::lang::Class /**/) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+		self.initialization_error.ifPresent(|s| {
 			return Err(IllegalStateException::new(s));
 		});
 		if !self.concrete_syntax_model_by_class.containsKey(node_clazz) {
-			return Err(UnsupportedOperationException::new("Class " + node_clazz.getSimpleName() + " not found!"));
+			return Err(UnsupportedOperationException::new(format!("Class {a0 = node_clazz.getSimpleName()} not found!")));
 		}
 		return self.concrete_syntax_model_by_class.get(node_clazz);
 	}

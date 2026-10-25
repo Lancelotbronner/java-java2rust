@@ -5,128 +5,116 @@ use crate::org::apache::commons::lang3::builder::ToStringBuilder;
 use crate::org::apache::commons::lang3::builder::ToStringStyle;
 use crate::org::apache::commons::lang3::exception::UncheckedException;
 
+/// Helper methods for working with {@link Annotation} instances.
+/// <p>This class contains various utility methods that make working with
+/// annotations simpler.</p>
+/// <p>{@link Annotation} instances are always proxy objects; unfortunately
+/// dynamic proxies cannot be depended upon to know how to implement certain
+/// methods in the same manner as would be done by "natural" {@link Annotation}s.
+/// The methods presented in this class can be used to avoid that possibility. It
+/// is of course also possible for dynamic proxies to actually delegate their
+/// e.g. {@link Annotation#equals(Object)}/{@link Annotation#hashCode()}/
+/// {@link Annotation#toString()} implementations to {@link AnnotationUtils}.</p>
+/// <p>#ThreadSafe#</p>
+/// @since 3.0
 pub struct AnnotationUtils;
 
 impl AnnotationUtils {
-	static TO_STRING_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = ToStringStyle::new() {
-		/* TraditionalJavadocComment/**
-	 * Serialization version
-	 */
-	
-		*/ /* static final */ let serial_version_u_i_d: i64 = 1,
-		{
-			self.set_default_full_detail(true);
-			self.set_array_content_detail(true);
-			self.set_use_class_name(true);
-			self.set_use_short_class_name(true);
-			self.set_use_identity_hash_code(false);
-			self.set_content_start("(");
-			self.set_content_end(")");
-			self.set_field_separator(", ");
-			self.set_array_start("[");
-			self.set_array_end("]");
-		}/* TraditionalJavadocComment/**
-	 * {@inheritDoc}
-	 */
-	
-		*/ /* protected */ fn append_detail(&self, /* final */ buffer: &StringBuffer, /* final */ field_name: &String, value: &Object) {
-			if value instanceof Annotation {
-				value = AnnotationUtils::to_string(value as Annotation)?;
-			}
-			super.append_detail(buffer, field_name, value);
-		}
-	
-		/* TraditionalJavadocComment/**
-	 * {@inheritDoc}
-	 */
-	
-		*/ /* protected */ fn get_short_class_name(&self, /* final */ cls: &Class<?>) -> String {
-			// formatter:off
-			return ClassUtils::get_all_interfaces(cls).stream().filter(Annotation.class::isAssignableFrom).findFirst().map(|iface|"@" + iface.getName()).orElse(StringUtils::EMPTY);
-		// formatter:on
-		}
-	
-	};
+	static TO_STRING_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = Anon::new();
 
-	fn annotation_array_member_equals(&self, a1: &&[/* Java */ java::lang::annotation::Annotation /**/], a2: &&[/* Java */ java::lang::annotation::Annotation /**/]) -> bool {
+	/// Helper method for comparing two arrays of annotations.
+	/// @param a1 the first array
+	/// @param a2 the second array
+	/// @return a flag whether these arrays are equal
+	fn annotation_array_member_equals(a1: &[/* Java */ java::lang::annotation::Annotation /**/], a2: &[/* Java */ java::lang::annotation::Annotation /**/]) -> bool {
 		if a1.length != a2.length {
 			return false;
 		}
-		 {
-			let i: i32 = 0;
-			while i < a1.length {
-				{
-					if !org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(a1[i], a2[i]) {
-						return false;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..a1.length {
+			if !org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(a1[i], a2[i]) {
+				return false;
+			}
+		}
 		return true;
 	}
 
-	fn array_member_equals(&self, component_type: &/* Java */ java::lang::Class /**/, o1: &/* Java */ java::lang::Object /**/, o2: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Helper method for comparing two objects of an array type.
+	/// @param componentType the component type of the array
+	/// @param o1 the first object
+	/// @param o2 the second object
+	/// @return a flag whether these objects are equal
+	fn array_member_equals(component_type: &/* Java */ java::lang::Class /**/, o1: (), o2: ()) -> bool {
 		if component_type.isAnnotation() {
-			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::annotation_array_member_equals(o1 as Vec<Annotation>, o2 as Vec<Annotation>);
+			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::annotation_array_member_equals(o1 as [Annotation; _], o2 as [Annotation; _]);
 		}
 		if component_type.equals(Byte::TYPE) {
-			return Arrays::equals(o1 as Vec<i8>, o2 as Vec<i8>);
+			return Arrays::equals(o1 as [i8; _], o2 as [i8; _]);
 		}
 		if component_type.equals(Short::TYPE) {
-			return Arrays::equals(o1 as Vec<i16>, o2 as Vec<i16>);
+			return Arrays::equals(o1 as [i16; _], o2 as [i16; _]);
 		}
 		if component_type.equals(Integer::TYPE) {
-			return Arrays.equals(o1 as Vec<i32>, o2 as Vec<i32>);
+			return Arrays.equals(o1 as [i32; _], o2 as [i32; _]);
 		}
 		if component_type.equals(Character::TYPE) {
-			return Arrays::equals(o1 as Vec<char>, o2 as Vec<char>);
+			return Arrays::equals(o1 as [char; _], o2 as [char; _]);
 		}
 		if component_type.equals(Long::TYPE) {
-			return Arrays::equals(o1 as Vec<i64>, o2 as Vec<i64>);
+			return Arrays::equals(o1 as [i64; _], o2 as [i64; _]);
 		}
 		if component_type.equals(Float::TYPE) {
-			return Arrays.equals(o1 as Vec<f32>, o2 as Vec<f32>);
+			return Arrays.equals(o1 as [f32; _], o2 as [f32; _]);
 		}
 		if component_type.equals(Double::TYPE) {
-			return Arrays::equals(o1 as Vec<f64>, o2 as Vec<f64>);
+			return Arrays::equals(o1 as [f64; _], o2 as [f64; _]);
 		}
 		if component_type.equals(Boolean::TYPE) {
-			return Arrays::equals(o1 as Vec<bool>, o2 as Vec<bool>);
+			return Arrays::equals(o1 as [bool; _], o2 as [bool; _]);
 		}
-		return Arrays::equals(o1 as Vec<Object>, o2 as Vec<Object>);
+		return Arrays::equals(o1 as [(); _], o2 as [(); _]);
 	}
 
-	fn array_member_hash(&self, component_type: &/* Java */ java::lang::Class /**/, o: &/* Java */ java::lang::Object /**/) -> i32 {
+	/// Helper method for generating a hash code for an array.
+	/// @param componentType the component type of the array
+	/// @param o the array
+	/// @return a hash code for the specified array
+	fn array_member_hash(component_type: &/* Java */ java::lang::Class /**/, o: ()) -> i32 {
 		if component_type.equals(Byte::TYPE) {
-			return Arrays::hashCode(o as Vec<i8>);
+			return Arrays::hashCode(o as [i8; _]);
 		}
 		if component_type.equals(Short::TYPE) {
-			return Arrays::hashCode(o as Vec<i16>);
+			return Arrays::hashCode(o as [i16; _]);
 		}
 		if component_type.equals(Integer::TYPE) {
-			return Arrays.hashCode(o as Vec<i32>);
+			return Arrays.hash_code(o as [i32; _]);
 		}
 		if component_type.equals(Character::TYPE) {
-			return Arrays::hashCode(o as Vec<char>);
+			return Arrays::hashCode(o as [char; _]);
 		}
 		if component_type.equals(Long::TYPE) {
-			return Arrays::hashCode(o as Vec<i64>);
+			return Arrays::hashCode(o as [i64; _]);
 		}
 		if component_type.equals(Float::TYPE) {
-			return Arrays.hashCode(o as Vec<f32>);
+			return Arrays.hash_code(o as [f32; _]);
 		}
 		if component_type.equals(Double::TYPE) {
-			return Arrays::hashCode(o as Vec<f64>);
+			return Arrays::hashCode(o as [f64; _]);
 		}
 		if component_type.equals(Boolean::TYPE) {
-			return Arrays::hashCode(o as Vec<bool>);
+			return Arrays::hashCode(o as [bool; _]);
 		}
-		return Arrays::hashCode(o as Vec<Object>);
+		return Arrays::hashCode(o as [(); _]);
 	}
 
-	pub fn equals(&self, a1: &/* Java */ java::lang::annotation::Annotation /**/, a2: &/* Java */ java::lang::annotation::Annotation /**/) -> bool {
+	/// Checks if two annotations are equal using the criteria for equality
+	/// presented in the {@link Annotation#equals(Object)} API docs.
+	/// @param a1 the first Annotation to compare, {@code null} returns
+	/// {@code false} unless both are {@code null}
+	/// @param a2 the second Annotation to compare, {@code null} returns
+	/// {@code false} unless both are {@code null}
+	/// @return {@code true} if the two annotations are {@code equal} or both
+	/// {@code null}
+	pub fn equals(a1: &/* Java */ java::lang::annotation::Annotation /**/, a2: &/* Java */ java::lang::annotation::Annotation /**/) -> bool {
 		if a1 == a2 {
 			return true;
 		}
@@ -143,8 +131,8 @@ impl AnnotationUtils {
 		let r0 = 'try0: {
 			for /* final */ m in type1.getDeclaredMethods() {
 				if m.getParameterTypes().length == 0 && org::apache::commons::lang3::annotation_utils::AnnotationUtils::is_valid_annotation_member_type(&m.getReturnType()) {
-					/* final */ let v1: Object = m.invoke(a1);
-					/* final */ let v2: Object = m.invoke(a2);
+					/* final */ let v1: () = m.invoke(a1);
+					/* final */ let v2: () = m.invoke(a2);
 					if !org::apache::commons::lang3::annotation_utils::AnnotationUtils::member_equals(&m.getReturnType(), v1, v2) {
 						return false;
 					}
@@ -156,18 +144,29 @@ impl AnnotationUtils {
 			Err(e @ ReflectiveOperationException) => {
 				return false;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return false;
+			},
+			Ok(_) => (),
 		}
 		return true;
 	}
 
-	pub fn hash_code(&self, a: &/* Java */ java::lang::annotation::Annotation /**/) /* thrown(java.lang.IllegalStateException | org.apache.commons.lang3.exception.UncheckedException) */ -> i32 {
-		let result: i32 = 0;
-		/* final */ let type: Class<? extends Annotation> = a.annotationType();
-		for /* final */ m in type.getDeclaredMethods() {
+	/// Generate a hash code for the given annotation using the algorithm
+	/// presented in the {@link Annotation#hashCode()} API docs.
+	/// @param a the Annotation for a hash code calculation is desired, not
+	/// {@code null}
+	/// @return the calculated hash code
+	/// @throws RuntimeException if an {@link Exception} is encountered during
+	/// annotation member access
+	/// @throws IllegalStateException if an annotation method invocation returns
+	/// {@code null}
+	pub fn hash_code(a: &/* Java */ java::lang::annotation::Annotation /**/) -> i32 {
+		let mut result: i32 = 0;
+		/* final */ let type_: Class<? extends Annotation> = a.annotationType();
+		for /* final */ m in type_.getDeclaredMethods() {
 			let r0 = 'try0: {
-				/* final */ let value: Object = m.invoke(a);
+				/* final */ let value: () = m.invoke(a);
 				if value == null {
 					break 'try0 Err(IllegalStateException::new(&String::format("Annotation method %s returned null", m)));
 				}
@@ -178,14 +177,19 @@ impl AnnotationUtils {
 				Err(e @ ReflectiveOperationException) => {
 					return Err(UncheckedException::new(ex));
 				},
-				Err(e) => Err(e)?,
-				Ok => (),
+				Err(_) => (),
+				Ok(_) => (),
 			}
 		}
 		return result;
 	}
 
-	fn hash_member(&self, name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalStateException | org.apache.commons.lang3.exception.UncheckedException) */ -> i32 {
+	//besides modularity, this has the advantage of autoboxing primitives:
+	/// Helper method for generating a hash code for a member of an annotation.
+	/// @param name the name of the member
+	/// @param value the value of the member
+	/// @return a hash code for this member
+	fn hash_member(name: String, value: ()) -> i32 {
 		/* final */ let part1: i32 = name.hashCode() * 127;
 		if ObjectUtils::is_array(value) {
 			return part1 ^ org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_hash(&value.getClass().getComponentType(), value);
@@ -196,33 +200,52 @@ impl AnnotationUtils {
 		return part1 ^ value.hashCode();
 	}
 
-	pub fn is_valid_annotation_member_type(&self, mut type: &/* Java */ java::lang::Class /**/) -> bool {
-		if type == null {
+	/// Checks if the specified type is permitted as an annotation member.
+	/// <p>The Java language specification only permits certain types to be used
+	/// in annotations. These include {@link String}, {@link Class}, primitive
+	/// types, {@link Annotation}, {@link Enum}, and single-dimensional arrays of
+	/// these types.</p>
+	/// @param type the type to check, {@code null}
+	/// @return {@code true} if the type is a valid type to use in an annotation
+	pub fn is_valid_annotation_member_type(type_: &mut /* Java */ java::lang::Class /**/) -> bool {
+		if type_ == null {
 			return false;
 		}
-		if type.isArray() {
-			type = type.getComponentType();
+		if type_.isArray() {
+			type_ = type_.getComponentType();
 		}
-		return type.isPrimitive() || type.isEnum() || type.isAnnotation() || String.class.equals(type) || Class.class.equals(type);
+		return type_.isPrimitive() || type_.isEnum() || type_.isAnnotation() || String.class.equals(type_) || Class.class.equals(type_);
 	}
 
-	fn member_equals(&self, type: &/* Java */ java::lang::Class /**/, o1: &/* Java */ java::lang::Object /**/, o2: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Helper method for checking whether two objects of the given type are
+	/// equal. This method is used to compare the parameters of two annotation
+	/// instances.
+	/// @param type the type of the objects to be compared
+	/// @param o1 the first object
+	/// @param o2 the second object
+	/// @return a flag whether these objects are equal
+	fn member_equals(type_: &/* Java */ java::lang::Class /**/, o1: (), o2: ()) -> bool {
 		if o1 == o2 {
 			return true;
 		}
 		if o1 == null || o2 == null {
 			return false;
 		}
-		if type.isArray() {
-			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_equals(&type.getComponentType(), o1, o2);
+		if type_.isArray() {
+			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_equals(&type_.getComponentType(), o1, o2);
 		}
-		if type.isAnnotation() {
+		if type_.isAnnotation() {
 			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(o1 as Annotation, o2 as Annotation);
 		}
 		return o1.equals(o2);
 	}
 
-	pub fn to_string(&self, a: &/* Java */ java::lang::annotation::Annotation /**/) /* thrown(org.apache.commons.lang3.exception.UncheckedException) */ -> /* Java */ java::lang::String /**/ {
+	/// Generate a string representation of an Annotation, as suggested by
+	/// {@link Annotation#toString()}.
+	/// @param a the annotation of which a string representation is desired
+	/// @return the standard string representation of an annotation, not
+	/// {@code null}
+	pub fn to_string(a: &/* Java */ java::lang::annotation::Annotation /**/) -> String {
 		/* final */ let builder: ToStringBuilder = ToStringBuilder::new(a, self.TO_STRING_STYLE);
 		for /* final */ m in a.annotationType().getDeclaredMethods() {
 			if m.getParameterTypes().length > 0 {
@@ -237,14 +260,13 @@ impl AnnotationUtils {
 				Err(e @ ReflectiveOperationException) => {
 					break 'try0 Err(UncheckedException::new(ex));
 				},
-				Err(e) => Err(e)?,
-				Ok => (),
+				Err(_) => (),
+				Ok(_) => (),
 			}
 		}
 		return builder.build();
 	}
 
-	pub fn new() -> org::apache::commons::lang3::annotation_utils::AnnotationUtils {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::annotation_utils::AnnotationUtils {// empty
 	}
 }

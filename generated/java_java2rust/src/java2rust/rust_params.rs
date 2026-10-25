@@ -6,16 +6,16 @@ use java::util::Objects;
 use java::util::StringJoiner;
 
 pub struct RustParams {
-	params: /* Java */ java::util::List /**/,
-	self: /* Java */ java2rust::RustSelf /**/,
-	cache: /* Java */ java::lang::String /**/,
+	params: Vec<java2rust::rust_param::RustParam>,
+	self_: /* Java */ java2rust::RustSelf /**/,
+	cache: String,
 }
 
 impl RustParams {
 	pub static EMPTY: java2rust::rust_params::RustParams = RustParams::new(null, &Collections::emptyList());
 
-	pub fn new(self: &/* Java */ java2rust::RustSelf /**/, java: &/* Java */ java::util::List /**/) -> java2rust::rust_params::RustParams {
-		self.self = self;
+	pub fn new(self_: &/* Java */ java2rust::RustSelf /**/, java: Vec<com::github::javaparser::ast::body::parameter::Parameter>) -> java2rust::rust_params::RustParams {
+		self.self = self_;
 		self.params = java.stream().map(RustParam::new).toList();
 	}
 
@@ -26,12 +26,11 @@ impl RustParams {
 		self.cache = self.to_rust();
 	}
 
-	fn to_rust(&self) -> /* Java */ java::lang::String /**/ {
+	fn to_rust(&self) -> String {
 		let params: StringJoiner = StringJoiner::new(", ", "(", ")");
-		if self.self != null {
-			params.add(&self.self.template());
+		if self.self_ != null {
+			params.add(&self.self_.template());
 		}
-	
 		for param in self.params {
 			params.add(&param.to_string());
 		}
@@ -39,34 +38,31 @@ impl RustParams {
 	}
 
 	pub fn is_mut_self(&self) -> bool {
-		if self.self == null {
+		if self.self_ == null {
 			return false;
 		}
-	
-		return self.self.isMut();
+		return self.self_.isMut();
 	}
 
 	pub fn mutate_self(&mut self) {
-		if self.self == null {
+		if self.self_ == null {
 			return;
 		}
-	
-		self.self = self.self.mut().get();
+		self.self_ = self.self_.mut().get();
 	}
 
-	pub fn java(&self, name: &/* Java */ java::lang::String /**/) -> java2rust::rust_param::RustParam {
-		return self.params.stream().filter(|p|Objects::equals(&p.java.get_name_as_string(), name)).findFirst().orElse(null);
+	pub fn java(&self, name: String) -> java2rust::rust_param::RustParam {
+		return self.params.stream().filter(|p| Objects::equals(&p.java.get_name_as_string(), name)).findFirst().orElse(null);
 	}
 
 	pub fn java(&self, parameter: &com::github::javaparser::ast::body::parameter::Parameter) -> java2rust::rust_param::RustParam {
-		return self.params.stream().filter(|p|p.java == parameter).findFirst().orElse(null);
+		return self.params.stream().filter(|p| p.java == parameter).findFirst().orElse(null);
 	}
 
-	pub fn to_string(&mut self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&mut self) -> String {
 		if self.cache == null {
 			self.cache = self.to_rust();
 		}
-	
 		return self.cache;
 	}
 }

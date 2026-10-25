@@ -6,9 +6,9 @@ use java::util::Objects;
 use java::util::Optional;
 
 pub struct RustPrinter {
-	indentation: /* Java */ java::lang::String /**/,
-	buf: /* Java */ java::lang::StringBuilder /**/ = StringBuilder::new(),
-	marks: /* Java */ java::util::List /**/ = ArrayList<>::new(),
+	indentation: String,
+	buf: /* Java */ java::lang::StringBuilder /**/,
+	marks: Vec<i32>,
 	level: i32 = 0,
 	indented: bool = false,
 	is_within_comment: bool = false,
@@ -17,24 +17,24 @@ pub struct RustPrinter {
 impl RustPrinter {
 	static PRINTER_KEY: com::github::javaparser::ast::data_key::DataKey = Key::new();
 
-	pub fn new(indentation: &/* Java */ java::lang::String /**/) -> java2rust::rust_printer::RustPrinter {
+	pub fn new(indentation: String) -> java2rust::rust_printer::RustPrinter {
 		self.indentation = indentation;
 	}
 
-	pub fn indent(&self) {
+	pub fn indent(&mut self) {
 		self.level += 1;
 	}
 
-	pub fn unindent(&self) {
+	pub fn unindent(&mut self) {
 		self.level -= 1;
 	}
 
-	pub fn println(&self, arg: &/* Java */ java::lang::String /**/) {
+	pub fn println(&self, arg: String) {
 		self.print(arg);
 		self.println();
 	}
 
-	pub fn print(&mut self, arg: &/* Java */ java::lang::String /**/) {
+	pub fn print(&mut self, arg: String) {
 		if !self.indented {
 			self.make_indent();
 			self.indented = true;
@@ -47,7 +47,7 @@ impl RustPrinter {
 		self.indented = false;
 	}
 
-	pub fn print(&self, n: &com::github::javaparser::ast::node::Node) {
+	pub fn print(&self, n: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalStateException) */ {
 		let code: Optional<IRustCode> = n.find_data(self.PRINTER_KEY)?;
 		if code.isPresent() {
 			code.get().print(self);
@@ -72,12 +72,11 @@ impl RustPrinter {
 		if self.is_within_comment {
 			return;
 		}
-	
 		self.is_within_comment = true;
 		self.print("/* ");
 	}
 
-	pub fn comment(&self, arg: &/* Java */ java::lang::String /**/) {
+	pub fn comment(&self, arg: String) {
 		self.start_comment();
 		self.print(arg);
 	}
@@ -86,7 +85,6 @@ impl RustPrinter {
 		if !self.is_within_comment {
 			return;
 		}
-	
 		self.is_within_comment = false;
 		self.print("*/ ");
 	}
@@ -96,7 +94,11 @@ impl RustPrinter {
 		return self.marks.size();
 	}
 
-	pub fn get_mark(&self, mark: i32) -> /* Java */ java::lang::String /**/ {
+	pub fn update(&self, mark: i32) {
+		self.marks.set(mark - 1, &self.buf.length());
+	}
+
+	pub fn get_mark(&self, mark: i32) -> String {
 		return self.buf.substring(&self.marks.get(mark - 1));
 	}
 
@@ -109,11 +111,11 @@ impl RustPrinter {
 		self.marks.removeLast();
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return self.get_source();
 	}
 
-	pub fn get_source(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn get_source(&self) -> String {
 		return self.buf.toString();
 	}
 }

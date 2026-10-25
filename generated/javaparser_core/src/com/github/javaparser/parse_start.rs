@@ -15,4 +15,12 @@ use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
 use crate::com::github::javaparser::ast::type::Type;
 use crate::com::github::javaparser::ast::type::TypeParameter;
 
-pub trait ParseStart<R>;
+/// The start production for JavaParser.
+/// Tells JavaParser what piece of Java code it can expect.
+/// For example,
+/// COMPILATION_UNIT indicates a complete Java file,
+/// and CLASS_BODY would indicate the part of a class that is within { and }.
+/// @see JavaParser#parse(ParseStart, Provider)
+pub trait ParseStart<R> {
+	fn parse(&self, parser: &com::github::javaparser::generated_java_parser::GeneratedJavaParser) -> R;
+}

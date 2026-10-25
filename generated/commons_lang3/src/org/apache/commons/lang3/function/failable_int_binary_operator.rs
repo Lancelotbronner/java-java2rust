@@ -1,3 +1,13 @@
 use java::util::function::IntBinaryOperator;
 
-pub trait FailableIntBinaryOperator<E: /* Java */ java::lang::Throwable /**/>;
+/// A functional interface like {@link IntBinaryOperator} that declares a {@link Throwable}.
+/// @param <E> The kind of thrown exception or error.
+/// @since 3.11
+pub trait FailableIntBinaryOperator<E: /* Java */ java::lang::Throwable /**/> {
+	/// Applies this operator to the given operands.
+	/// @param left the first operand
+	/// @param right the second operand
+	/// @return the operator result
+	/// @throws E if the operation fails
+	fn apply_as_int(&self, left: i32, right: i32) -> i32;
+}

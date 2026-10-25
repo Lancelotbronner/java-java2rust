@@ -4,6 +4,9 @@ use java::util::concurrent::Future;
 use java::util::concurrent::TimeUnit;
 use java::util::concurrent::TimeoutException;
 
+/// Proxies to a {@link Future} for subclassing.
+/// @param <V> The result type returned by this Future's {@link #get()} and {@link #get(long, TimeUnit)} methods.
+/// @since 3.13.0
 pub struct AbstractFutureProxy<V> {
 	future: /* Java */ java::util::concurrent::Future /**/,
 }
@@ -17,14 +20,16 @@ impl<V> AbstractFutureProxy {
 		return self.future.cancel(may_interrupt_if_running);
 	}
 
-	pub fn get(&self) /* thrown(java.lang.InterruptedException | java.util.concurrent.ExecutionException) */ -> V {
+	pub fn get(&self) -> V {
 		return self.future.get();
 	}
 
-	pub fn get(&self, timeout: i64, unit: &/* Java */ java::util::concurrent::TimeUnit /**/) /* thrown(java.lang.InterruptedException | java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException) */ -> V {
+	pub fn get(&self, timeout: i64, unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> V {
 		return self.future.get(timeout, unit);
 	}
 
+	/// Gets the delegate.
+	/// @return the delegate.
 	pub fn get_future(&self) -> /* Java */ java::util::concurrent::Future /**/ {
 		return self.future;
 	}

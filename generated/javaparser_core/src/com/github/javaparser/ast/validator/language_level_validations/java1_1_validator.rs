@@ -4,20 +4,47 @@ use crate::com::github::javaparser::ast::stmt::LocalClassDeclarationStmt;
 use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
 use crate::com::github::javaparser::ast::validator::Validator;
 
+/// This validator validates according to Java 1.1 syntax rules.
 pub struct Java1_1Validator {
-	inner_classes: com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator<>::new(ClassOrInterfaceDeclaration.class, |(n, reporter)|n.getParentNode().ifPresent(|p|{
-	if p instanceof LocalClassDeclarationStmt && n.isInterface() {
-		reporter.report(n, UpgradeJavaMessage::new("There is no such thing as a local interface.", ParserConfiguration::com::github::javaparser::parser_configuration::LanguageLevel::JAVA_16));
-	}
-
-})),
+	modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods: com::github::javaparser::ast::validator::validator::Validator,
+	no_assert_keyword: com::github::javaparser::ast::validator::validator::Validator,
+	no_assert_identifer: com::github::javaparser::ast::validator::validator::Validator,
+	no_inner_classes: com::github::javaparser::ast::validator::validator::Validator,
+	no_reflection: com::github::javaparser::ast::validator::validator::Validator,
+	no_generics: com::github::javaparser::ast::validator::validator::Validator,
+	try_without_resources: com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator,
+	no_annotations: com::github::javaparser::ast::validator::validator::Validator,
+	no_enums: com::github::javaparser::ast::validator::validator::Validator,
+	no_varargs: com::github::javaparser::ast::validator::validator::Validator,
+	no_for_each: com::github::javaparser::ast::validator::validator::Validator,
+	no_static_imports: com::github::javaparser::ast::validator::validator::Validator,
+	only_one_label_in_switch_case: com::github::javaparser::ast::validator::validator::Validator,
+	no_yield: com::github::javaparser::ast::validator::validator::Validator,
+	no_binary_integer_literals: com::github::javaparser::ast::validator::validator::Validator,
+	no_underscores_in_integer_literals: com::github::javaparser::ast::validator::validator::Validator,
+	no_multi_catch: com::github::javaparser::ast::validator::validator::Validator,
+	no_lambdas: com::github::javaparser::ast::validator::validator::Validator,
+	no_modules: com::github::javaparser::ast::validator::validator::Validator,
+	no_switch_expressions: com::github::javaparser::ast::validator::validator::Validator,
+	no_pattern_matching_instance_of: com::github::javaparser::ast::validator::validator::Validator,
+	no_text_block_literal: com::github::javaparser::ast::validator::validator::Validator,
+	no_record_declaration: com::github::javaparser::ast::validator::validator::Validator,
+	no_sealed_classes: com::github::javaparser::ast::validator::validator::Validator,
+	no_permits_list_in_classes: com::github::javaparser::ast::validator::validator::Validator,
+	no_switch_null_default: com::github::javaparser::ast::validator::validator::Validator,
+	no_switch_patterns: com::github::javaparser::ast::validator::validator::Validator,
+	no_multi_pattern_case_labels: com::github::javaparser::ast::validator::validator::Validator,
+	no_record_patterns: com::github::javaparser::ast::validator::validator::Validator,
+	no_module_imports: com::github::javaparser::ast::validator::validator::Validator,
+	explicit_constructor_invocation_must_be_first_statement: com::github::javaparser::ast::validator::validator::Validator,
+	inner_classes: com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl Java1_1Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::validator::language_level_validations::java1_1_validator::Java1_1Validator {
 		super();
-		self.replace(, self.inner_classes);
-		self.remove()?;
+		self.replace(no_inner_classes, self.inner_classes);
+		self.remove(no_reflection)?;
 	}
 }
 

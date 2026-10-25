@@ -10,8 +10,8 @@ use java::util::StringJoiner;
 pub struct RustImpls {
 	item: java2rust::rust_item::RustItem,
 	params: java2rust::rust_ty_params::RustTyParams,
-	traits: /* Java */ java::util::List /**/ = ArrayList<>::new(),
-	problems: /* Java */ java::util::List /**/ = ArrayList<>::new(),
+	traits: Vec<String>,
+	problems: Vec<String>,
 }
 
 impl RustImpls {
@@ -33,19 +33,22 @@ impl RustImpls {
 			Err(e @ Throwable) => {
 				System::err.printf("In RustImpl analysis: %s\n", &e.getLocalizedMessage());
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 	}
 
-	fn analyze(&self, implemented: &/* Java */ java::util::List /**/, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze(&self, implemented: Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType>, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		Objects::requireNonNull(implemented);
 		for i in implemented {
 			let r0 = 'try0: {
-				self.traits.add(&match transpiler.describe(i) {
+				// Registered traits print their implPath (`pub` → crate path,
+				// otherwise bare); unregistered ones fall back to describe.
+				let item: RustItem = transpiler.item(&i.get_id());
+				self.traits.add(if item != null { item.impl_path() } else { match transpiler.describe(i) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
-				});
+				} });
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -53,8 +56,8 @@ impl RustImpls {
 					System::err.printf("In RustImpl analysis: %s\n", &e.getLocalizedMessage());
 					self.problems.add(&"%s".formatted(&e.getMessage()));
 				},
-				Err(e) => Err(e)?,
-				Ok => (),
+				Err(_) => (),
+				Ok(_) => (),
 			}
 		}
 	}
@@ -64,14 +67,13 @@ impl RustImpls {
 		if decl.get_all_interfaces() != null {
 			self.analyze(&decl.get_all_interfaces(), transpiler)?;
 		}
-	
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		let traits: StringJoiner = StringJoiner::new("\n\n");
-		for trait in self.traits {
-			traits.add(&"impl%s %s for %s%s {}".formatted(&self.params.to_bounds(), trait, self.item.name, &self.params.to_impl()));
+		for trait_ in self.traits {
+			traits.add(&"impl%s %s for %s%s {}".formatted(&self.params.to_bounds(), trait_, self.item.name, &self.params.to_impl()));
 		}
 		sb.append(traits);
 		let problems: StringJoiner = StringJoiner::new("\n", "/* ", " */");

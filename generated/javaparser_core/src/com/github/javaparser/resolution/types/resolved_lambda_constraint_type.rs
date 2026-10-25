@@ -7,8 +7,8 @@ impl ResolvedLambdaConstraintType {
 		self.bound = bound;
 	}
 
-	pub fn describe(&self) -> /* Java */ java::lang::String /**/ {
-		return "? super " + self.bound.describe();
+	pub fn describe(&self) -> String {
+		return format!("? super {a0 = self.bound.describe()}");
 	}
 
 	pub fn get_bound(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
@@ -23,7 +23,7 @@ impl ResolvedLambdaConstraintType {
 		return self;
 	}
 
-	pub fn bound(&self, bound: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
+	pub fn bound(bound: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
 		return ResolvedLambdaConstraintType::new(bound);
 	}
 
@@ -31,8 +31,8 @@ impl ResolvedLambdaConstraintType {
 		return self.bound.is_assignable_by(other);
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "LambdaConstraintType{" + "bound=" + self.bound + '}';
+	pub fn to_string(&self) -> String {
+		return format!("LambdaConstraintType{bound={a0 = self.bound}{a1 = '}'}");
 	}
 }
 

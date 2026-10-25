@@ -1,18 +1,22 @@
+/// Builds a string containing a list of items with a prefix, a postfix, and a separator.
+/// <br>Example: (1,2,3) which has prefix "(", separator ",", postfix ")" and the items 1 through 3.
+/// <p>Java 8 offers the very nice Collectors.joining(String, String, String) which does the same thing.
 pub struct SeparatedItemStringBuilder {
-	separator: /* Java */ java::lang::String /**/,
-	postfix: /* Java */ java::lang::String /**/,
+	separator: String,
+	postfix: String,
 	has_items: bool = false,
 	builder: /* Java */ java::lang::StringBuilder /**/,
 }
 
 impl SeparatedItemStringBuilder {
-	pub fn new(prefix: &/* Java */ java::lang::String /**/, separator: &/* Java */ java::lang::String /**/, postfix: &/* Java */ java::lang::String /**/) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
+	pub fn new(prefix: String, separator: String, postfix: String) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
 		self.builder = StringBuilder::new(prefix);
 		self.separator = separator;
 		self.postfix = postfix;
 	}
 
-	pub fn append(&mut self, format: &/* Java */ java::lang::CharSequence /**/, args: &/* Java */ java::lang::Object /**/) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
+	/// Add one item. Either pass a string, or a format for String.format and corresponding arguments.
+	pub fn append(&mut self, format: &/* Java */ java::lang::CharSequence /**/, args: &[()]) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
 		if self.has_items {
 			self.builder.append(self.separator);
 		}
@@ -25,7 +29,8 @@ impl SeparatedItemStringBuilder {
 		return self.has_items;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	/// Convert the builder into its final string representation.
+	pub fn to_string(&self) -> String {
 		// This order of toStringing avoids debuggers from making a mess.
 		return self.builder.toString() + self.postfix;
 	}

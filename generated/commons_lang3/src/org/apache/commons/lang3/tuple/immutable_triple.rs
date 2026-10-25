@@ -1,50 +1,116 @@
 use java::util::Objects;
 
+/// An immutable triple consisting of three {@link Object} elements.
+/// <p>Although the implementation is immutable, there is no restriction on the objects
+/// that may be stored. If mutable objects are stored in the triple, then the triple
+/// itself effectively becomes mutable.</p>
+/// <p>#ThreadSafe# if all three objects are thread-safe.</p>
+/// @param <L> the left element type.
+/// @param <M> the middle element type.
+/// @param <R> the right element type.
+/// @since 3.2
+pub trait ImmutableTriple: org::apache::commons::lang3::tuple::triple::Triple {}
+
 pub struct ImmutableTriple<L, M, R> {
 	left: L,
 	middle: M,
 	right: R,
 }
 
+impl org::apache::commons::lang3::tuple::triple::Triple for ImmutableTriple {
+	/// Compares the triple based on the left element, followed by the middle element,
+	/// finally the right element.
+	/// The types must be {@link Comparable}.
+	/// @param other  the other triple, not null.
+	/// @return negative if this is less, zero if equal, positive if greater.
+	fn compare_to(&self, other: null)nullnull
+	/// Compares this triple to another based on the three elements.
+	/// @param obj  the object to compare to, null returns false.
+	/// @return true if the elements of the triple are equal.
+	fn equals(&self, obj: null)nullnull
+	/// Left object.
+	/// {@inheritDoc}
+	fn get_left(&self) -> L { self.left }
+	/// {@inheritDoc}
+	fn get_middle(&self) -> M { self.middle }
+	/// {@inheritDoc}
+	fn get_right(&self) -> R { self.right }
+	/// Returns a suitable hash code.
+	/// <p>
+	/// The hash code is adapted from the definition in {@code Map.Entry}.
+	/// </p>
+	/// @return the hash code.
+	fn hash_code(&self)nullnull
+	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
+	/// @return a string describing this object, not null.
+	fn to_string(&self)nullnull
+	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
+	/// @return a string describing this object, not null.
+	fn to_string(&self)nullnull
+}
+
+impl org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple for ImmutableTriple {
+
+}
+
 impl<L, M, R> ImmutableTriple {
 	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] = ;
 
-	static NULL: org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple = ImmutableTriple<>::new(null, null, null);
+	static NULL: org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple = ImmutableTriple::new(null, null, null);
 
 	static serialVersionUID: i64 = 1;
 
-	pub fn empty_array<L, M, R>(&self) -> &[org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] {
-		return self.EMPTY_ARRAY as Vec<ImmutableTriple<L, M, R>>;
+	/// An immutable triple of nulls.
+	/// Gets the empty array singleton that can be assigned without compiler warning.
+	/// @param <L> the left element type.
+	/// @param <M> the middle element type.
+	/// @param <R> the right element type.
+	/// @return the empty array singleton that can be assigned without compiler warning.
+	/// @since 3.10
+	pub fn empty_array<L, M, R>() -> &[org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] {
+		return self.EMPTY_ARRAY as [ImmutableTriple<L, M, R>; _];
 	}
 
-	pub fn null_triple<L, M, R>(&self) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
+	/// Gets the immutable triple of nulls singleton.
+	/// @param <L> the left element of this triple. Value is {@code null}.
+	/// @param <M> the middle element of this triple. Value is {@code null}.
+	/// @param <R> the right element of this triple. Value is {@code null}.
+	/// @return an immutable triple of nulls.
+	/// @since 3.6
+	pub fn null_triple<L, M, R>() -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
 		return self.NULL;
 	}
 
-	pub fn of<L, M, R>(&self, left: &L, middle: &M, right: &R) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
-		return  if left != null | middle != null || right != null { ImmutableTriple<>::new(left, middle, right) } else { org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple::null_triple() };
+	/// Creates an immutable triple of three objects inferring the generic types.
+	/// @param <L> the left element type.
+	/// @param <M> the middle element type.
+	/// @param <R> the right element type.
+	/// @param left  the left element, may be null.
+	/// @param middle  the middle element, may be null.
+	/// @param right  the right element, may be null.
+	/// @return an immutable triple formed from the three parameters, not null.
+	pub fn of<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
+		return if left != null | middle != null || right != null { ImmutableTriple::new(left, middle, right) } else { org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple::null_triple() };
 	}
 
-	pub fn of_non_null<L, M, R>(&self, left: &L, middle: &M, right: &R) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
+	/// Creates an immutable triple of three non-null objects inferring the generic types.
+	/// @param <L> the left element type.
+	/// @param <M> the middle element type.
+	/// @param <R> the right element type.
+	/// @param left  the left element, may not be null.
+	/// @param middle  the middle element, may not be null.
+	/// @param right  the right element, may not be null.
+	/// @return an immutable triple formed from the three parameters, not null.
+	/// @throws NullPointerException if any input is null.
+	/// @since 3.13.0
+	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
 		return org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(middle, "middle"), &Objects::requireNonNull(right, "right"));
 	}
 
-	pub fn new(left: &L, middle: &M, right: &R) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
+	pub fn new(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
 		self.left = left;
 		self.middle = middle;
 		self.right = right;
-	}
-
-	pub fn get_left(&self) -> L {
-		return self.left;
-	}
-
-	pub fn get_middle(&self) -> M {
-		return self.middle;
-	}
-
-	pub fn get_right(&self) -> R {
-		return self.right;
 	}
 }
 

@@ -1,15 +1,37 @@
+/*
+ * Copyright (C) 2007-2010 Júlio Vilmar Gesser.
+ * Copyright (C) 2011, 2013-2026 The JavaParser Team.
+ *
+ * This file is part of JavaParser.
+ *
+ * JavaParser can be used either under the terms of
+ * a) the GNU Lesser General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ * b) the terms of the Apache License
+ *
+ * You should have received a copy of both licenses in LICENCE.LGPL and
+ * LICENCE.APACHE. Please refer to those files for details.
+ *
+ * JavaParser is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ */
+
 use java::io::BufferedReader;
 use java::io::IOException;
 use java::io::InputStream;
 use java::io::InputStreamReader;
 use java::io::Reader;
 
+/// NOTE : This generated class can be safely deleted if installing in a GWT installation (use StringProvider instead)
 pub struct StreamProvider {
 	m_a_reader: /* Java */ java::io::Reader /**/,
 }
 
 impl StreamProvider {
-	pub fn new(stream: &/* Java */ java::io::InputStream /**/, charset_name: &/* Java */ java::lang::String /**/) /* thrown(java.io.IOException) */ -> com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(stream: &/* Java */ java::io::InputStream /**/, charset_name: String) /* thrown(java.io.IOException) */ -> com::github::javaparser::stream_provider::StreamProvider {
 		this(BufferedReader::new(InputStreamReader::new(stream, charset_name)));
 	}
 
@@ -21,8 +43,8 @@ impl StreamProvider {
 		self.m_a_reader = reader;
 	}
 
-	pub fn read(&self, a_dest: &&[u16], n_ofs: i32, n_len: i32) /* thrown(java.io.IOException) */ -> i32 {
-		let result: i32 = self.m_a_reader.read(a_dest, n_ofs, n_len);
+	pub fn read(&self, a_dest: &[u16], n_ofs: i32, n_len: i32) -> i32 {
+		let mut result: i32 = self.m_a_reader.read(a_dest, n_ofs, n_len);
 		/*  CBA -- Added 2014/03/29 -- 
 	       This logic allows the generated Java code to be easily translated to C# (via sharpen) -
 	       as in C# 0 represents end of file, and in Java, -1 represents end of file
@@ -33,9 +55,7 @@ impl StreamProvider {
 			if n_ofs < a_dest.length && n_len > 0 {
 				result = -1;
 			}
-	
 		}
-	
 		return result;
 	}
 
@@ -43,7 +63,6 @@ impl StreamProvider {
 		if self.m_a_reader != null {
 			self.m_a_reader.close();
 		}
-	
 	}
 }
 

@@ -8,22 +8,22 @@ use java::util::Set;
 
 pub struct RustInitializer {
 	java: com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration,
-	id: /* Java */ java::lang::String /**/,
-	thrown: /* Java */ java::util::Set /**/ = HashSet<>::new(),
-	calls: java2rust::rust_calls::RustCalls = RustCalls::new(),
+	id: String,
+	thrown: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	calls: java2rust::rust_calls::RustCalls,
 	item: java2rust::rust_item::RustItem,
-	body: /* Java */ java::lang::String /**/,
+	body: String,
 }
 
 impl RustInitializer {
-	pub fn new(item: &java2rust::rust_item::RustItem, java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> java2rust::rust_initializer::RustInitializer {
+	pub fn new(item: &java2rust::rust_item::RustItem, java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) /* thrown(java.lang.IllegalStateException) */ -> java2rust::rust_initializer::RustInitializer {
 		self.item = item;
 		self.java = java;
 		let ty: TypeDeclaration<?> = ((java.get_parent_node().get()) as BodyDeclaration<?>).as_type_declaration()?;
 		self.id = ty.get_fully_qualified_name().orElse(&ty.get_name_as_string());
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return "init %s".formatted(&self.java.get_body());
 	}
 
@@ -39,7 +39,7 @@ impl RustInitializer {
 		return self.calls;
 	}
 
-	pub fn thrown(&self) -> /* Java */ java::util::Set /**/ {
+	pub fn thrown(&self) -> HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
 		return self.thrown;
 	}
 

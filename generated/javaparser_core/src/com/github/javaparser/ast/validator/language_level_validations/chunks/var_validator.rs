@@ -27,11 +27,11 @@ impl VarValidator {
 		}
 		// All allowed locations are within a VariableDeclaration inside a VariableDeclarationExpr inside something
 		// else.
-		let variable_declarator: Optional<VariableDeclarator> = node.findAncestor(VariableDeclarator.class);
+		let variable_declarator: Optional<VariableDeclarator> = node.find_ancestor(VariableDeclarator.class);
 		if !variable_declarator.isPresent() {
 			// Java 11's var in lambda's
 			if self.var_allowed_in_lambda_parameters {
-				let valid: bool = node.findAncestor(Parameter.class).flatMap(Node::getParentNode).map(|(p: &Node)|p instanceof LambdaExpr).orElse(false);
+				let valid: bool = node.find_ancestor(Parameter.class).flat_map(Node::getParentNode).map(|p: &Node| p instanceof LambdaExpr).or_else(false);
 				if valid {
 					return;
 				}
@@ -39,7 +39,7 @@ impl VarValidator {
 			self.report_illegal_position(node, reporter);
 			return;
 		}
-		variable_declarator.ifPresent(|vd|{
+		variable_declarator.ifPresent(|vd| {
 			if vd.get_type().is_array_type() {
 				reporter.report(vd, "\"var\" cannot have extra array brackets.");
 			}
@@ -48,7 +48,7 @@ impl VarValidator {
 				self.report_illegal_position(node, reporter);
 				return;
 			}
-			variable_declaration_expr.ifPresent(|vde_node|{
+			variable_declaration_expr.ifPresent(|vde_node| {
 				if !(vde_node instanceof VariableDeclarationExpr) {
 					self.report_illegal_position(node, reporter);
 					return;
@@ -62,7 +62,7 @@ impl VarValidator {
 					self.report_illegal_position(node, reporter);
 					return;
 				}
-				container.ifPresent(|c|{
+				container.ifPresent(|c| {
 					let position_is_fine: bool = c instanceof ForStmt || c instanceof ForEachStmt || c instanceof ExpressionStmt || c instanceof TryStmt;
 					if !position_is_fine {
 						self.report_illegal_position(node, reporter);
@@ -72,7 +72,7 @@ impl VarValidator {
 						if !vd.get_initializer().isPresent() {
 							reporter.report(node, "\"var\" needs an initializer.");
 						}
-						vd.get_initializer().ifPresent(|initializer|{
+						vd.get_initializer().ifPresent(|initializer| {
 							if initializer instanceof NullLiteralExpr {
 								reporter.report(node, "\"var\" cannot infer type from just null.");
 							}

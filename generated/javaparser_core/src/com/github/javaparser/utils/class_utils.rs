@@ -4,9 +4,9 @@ use java::util::Map;
 pub struct ClassUtils;
 
 impl ClassUtils {
-	static primitiveWrapperMap: /* Java */ java::util::Map /**/ = HashMap<>::new();
+	static primitiveWrapperMap: HashMap</* Java */ java::lang::Class /**/, /* Java */ java::lang::Class /**/> = HashMap::new();
 
-	static wrapperPrimitiveMap: /* Java */ java::util::Map /**/ = HashMap<>::new();
+	static wrapperPrimitiveMap: HashMap</* Java */ java::lang::Class /**/, /* Java */ java::lang::Class /**/> = HashMap::new();
 
 	init {
 	    primitiveWrapperMap.put(Boolean.TYPE, Boolean.class);
@@ -29,14 +29,27 @@ impl ClassUtils {
 	    }
 	}
 
-	pub fn is_primitive_or_wrapper(&self, type: &/* Java */ java::lang::Class /**/) -> bool {
-		if type == null {
+	/// Returns whether the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
+	/// {@link Character},
+	/// {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
+	/// @param type The class to query or null.
+	/// @return true if the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte}, {@link
+	/// Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
+	pub fn is_primitive_or_wrapper(type_: &/* Java */ java::lang::Class /**/) -> bool {
+		if type_ == null {
 			return false;
 		}
-		return type.isPrimitive() || com::github::javaparser::utils::class_utils::ClassUtils::is_primitive_wrapper(type);
+		return type_.isPrimitive() || com::github::javaparser::utils::class_utils::ClassUtils::is_primitive_wrapper(type_);
 	}
 
-	pub fn is_primitive_wrapper(&self, type: &/* Java */ java::lang::Class /**/) -> bool {
-		return self.wrapper_primitive_map.containsKey(type);
+	/// Returns whether the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},
+	/// {@link Short},
+	/// {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
+	/// @param type The class to query or null.
+	/// @return true if the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},
+	/// {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
+	/// @since 3.1
+	pub fn is_primitive_wrapper(type_: &/* Java */ java::lang::Class /**/) -> bool {
+		return self.wrapper_primitive_map.containsKey(type_);
 	}
 }

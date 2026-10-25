@@ -1,17 +1,23 @@
 use java::io::IOException;
 use java::io::Writer;
 
+/// Translates escaped Unicode values of the form \\u+\d\d\d\d back to
+/// Unicode. It supports multiple 'u' characters and will work with or
+/// without the +.
+/// @since 3.0
+/// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
+/// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/UnicodeUnescaper.html">
+/// UnicodeUnescaper</a>.
+pub trait UnicodeUnescaper: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
+
 pub struct UnicodeUnescaper;
 
-impl UnicodeUnescaper {
-	pub fn new() -> org::apache::commons::lang3::text::translate::unicode_unescaper::UnicodeUnescaper {
-	// empty
-	}
-
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> i32 {
+impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for UnicodeUnescaper {
+	/// {@inheritDoc}
+	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
 		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
 			// consume optional additional 'u' chars
-			let i: i32 = 2;
+			let mut i: i32 = 2;
 			while index + i < input.length() && input.charAt(index + i) == 'u' {
 				i += 1;
 			}
@@ -28,15 +34,97 @@ impl UnicodeUnescaper {
 				};
 				match r0 {
 					Err(e @ NumberFormatException) => {
-						break 'try0 Err(IllegalArgumentException::new("Unable to parse unicode value: " + unicode, nfe));
+						break 'try0 Err(IllegalArgumentException::new(format!("Unable to parse unicode value: {unicode}"), nfe));
 					},
-					Err(e) => Err(e)?,
-					Ok => (),
+					Err(_) => (),
+					Ok(_) => (),
 				}
 				return i + 4;
 			}
-			return Err(IllegalArgumentException::new("Less than 4 hex digits in unicode value: '" + input.subSequence(index, &input.length()) + "' due to end of CharSequence"));
+			return Err(IllegalArgumentException::new(format!("Less than 4 hex digits in unicode value: '{a0 = input.subSequence(index, &input.length())}' due to end of CharSequence")));
 		}
 		return 0;
+	}
+	/// {@inheritDoc}
+	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
+			// consume optional additional 'u' chars
+			let mut i: i32 = 2;
+			while index + i < input.length() && input.charAt(index + i) == 'u' {
+				i += 1;
+			}
+			if index + i < input.length() && input.charAt(index + i) == '+' {
+				i += 1;
+			}
+			if index + i + 4 <= input.length() {
+				// Get 4 hex digits
+				/* final */ let unicode: CharSequence = input.subSequence(index + i, index + i + 4);
+				let r0 = 'try0: {
+					/* final */ let value: i32 = Integer::parseInt(&unicode.toString(), 16);
+					out.write(value as char);
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e @ NumberFormatException) => {
+						break 'try0 Err(IllegalArgumentException::new(format!("Unable to parse unicode value: {unicode}"), nfe));
+					},
+					Err(_) => (),
+					Ok(_) => (),
+				}
+				return i + 4;
+			}
+			return Err(IllegalArgumentException::new(format!("Less than 4 hex digits in unicode value: '{a0 = input.subSequence(index, &input.length())}' due to end of CharSequence")));
+		}
+		return 0;
+	}
+	/// {@inheritDoc}
+	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
+			// consume optional additional 'u' chars
+			let mut i: i32 = 2;
+			while index + i < input.length() && input.charAt(index + i) == 'u' {
+				i += 1;
+			}
+			if index + i < input.length() && input.charAt(index + i) == '+' {
+				i += 1;
+			}
+			if index + i + 4 <= input.length() {
+				// Get 4 hex digits
+				/* final */ let unicode: CharSequence = input.subSequence(index + i, index + i + 4);
+				let r0 = 'try0: {
+					/* final */ let value: i32 = Integer::parseInt(&unicode.toString(), 16);
+					out.write(value as char);
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e @ NumberFormatException) => {
+						break 'try0 Err(IllegalArgumentException::new(format!("Unable to parse unicode value: {unicode}"), nfe));
+					},
+					Err(_) => (),
+					Ok(_) => (),
+				}
+				return i + 4;
+			}
+			return Err(IllegalArgumentException::new(format!("Less than 4 hex digits in unicode value: '{a0 = input.subSequence(index, &input.length())}' due to end of CharSequence")));
+		}
+		return 0;
+	}
+	/// Helper method to create a merger of this translator with another set of
+	/// translators. Useful in customizing the standard functionality.
+	/// @param translators CharSequenceTranslator array of translators to merge with this one.
+	/// @return CharSequenceTranslator merging this translator with the others.
+	fn with(&self, translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
+		new_array[0] = self;
+		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
+	}
+}
+
+impl org::apache::commons::lang3::text::translate::unicode_unescaper::UnicodeUnescaper for UnicodeUnescaper {
+
+}
+
+impl UnicodeUnescaper {
+	pub fn new() -> org::apache::commons::lang3::text::translate::unicode_unescaper::UnicodeUnescaper {// empty
 	}
 }

@@ -1,10 +1,16 @@
 use java::lang::reflect::Field;
 use java::util::Objects;
 
+/// Package-private reflection code.
 struct Reflection;
 
 impl Reflection {
-	fn get_unchecked(&self, field: &/* Java */ java::lang::reflect::Field /**/, obj: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Delegates to {@link Field#get(Object)} and rethrows {@link IllegalAccessException} as {@link IllegalArgumentException}.
+	/// @param field The receiver of the get call.
+	/// @param obj   The argument of the get call.
+	/// @return The result of the get call.
+	/// @throws IllegalArgumentException Thrown after catching {@link IllegalAccessException}.
+	fn get_unchecked(field: &/* Java */ java::lang::reflect::Field /**/, obj: ()) -> () {
 		let r0 = 'try0: {
 			return Objects::requireNonNull(field, "field").get(obj);
 			break 'try0 Ok(());
@@ -13,8 +19,10 @@ impl Reflection {
 			Err(e @ IllegalAccessException) => {
 				break 'try0 Err(IllegalArgumentException::new(e));
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return Objects::requireNonNull(field, "field").get(obj);
+			}
 		}
 	}
 }

@@ -2,9 +2,58 @@ use java::lang::reflect::Type;
 use java::lang::reflect::TypeVariable;
 use crate::org::apache::commons::lang3::Validate;
 
+/// Type literal comparable to {@code javax.enterprise.util.TypeLiteral},
+/// made generally available outside the JEE context. Allows the passing around of
+/// a "token" that represents a type in a typesafe manner, as opposed to
+/// passing the (non-parameterized) {@link Type} object itself. Consider:
+/// <p>
+/// You might see such a typesafe API as:
+/// <pre>{@code
+/// class Typesafe {
+/// <T> T obtain(Class<T> type, ...);
+/// }
+/// }
+/// </pre>
+/// Consumed in the manner of:
+/// <pre>
+/// Foo foo = typesafe.obtain(Foo.class, ...);
+/// </pre>
+/// Yet, you run into problems when you want to do this with a parameterized type:
+/// <pre>{@code
+/// List<String> listOfString = typesafe.obtain(List.class, ...); // could only give us a raw List
+/// }</pre>
+/// {@link java.lang.reflect.Type} might provide some value:
+/// <pre>{@code
+/// Type listOfStringType = ...; // firstly, how to obtain this? Doable, but not straightforward.
+/// List<String> listOfString = (List<String>) typesafe.obtain(listOfStringType, ...); // nongeneric Type would necessitate a cast
+/// }</pre>
+/// The "type literal" concept was introduced to provide an alternative, i.e.:
+/// <pre>{@code
+/// class Typesafe {
+/// <T> T obtain(TypeLiteral<T> type, ...);
+/// }
+/// }</pre>
+/// Consuming code looks like:
+/// <pre>{@code
+/// List<String> listOfString = typesafe.obtain(new TypeLiteral<List<String>>() {}, ...);
+/// }</pre>
+/// <p>
+/// This has the effect of "jumping up" a level to tie a {@link java.lang.reflect.Type}
+/// to a type variable while simultaneously making it short work to obtain a
+/// {@link Type} instance for any given type, inline.
+/// </p>
+/// <p>Additionally {@link TypeLiteral} implements the {@link Typed} interface which
+/// is a generalization of this concept, and which may be implemented in custom classes.
+/// It is suggested that APIs be defined in terms of the interface, in the following manner:
+/// </p>
+/// <pre>{@code
+/// <T> T obtain(Typed<T> typed, ...);
+/// }</pre>
+/// @param <T> the type
+/// @since 3.2
 pub struct TypeLiteral<T> {
 	value: /* Java */ java::lang::reflect::Type /**/,
-	to_string: /* Java */ java::lang::String /**/,
+	to_string: String,
 }
 
 impl<T> TypeLiteral {
@@ -15,7 +64,7 @@ impl<T> TypeLiteral {
 		self.toString = String::format("%s<%s>", &TypeLiteral.class.getSimpleName(), &TypeUtils::to_string(self.value)?);
 	}
 
-	pub fn equals(&self, obj: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, obj: ()) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -34,7 +83,7 @@ impl<T> TypeLiteral {
 		return 37 << 4 | self.value.hashCode();
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return self.to_string;
 	}
 }

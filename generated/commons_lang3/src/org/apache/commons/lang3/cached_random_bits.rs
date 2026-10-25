@@ -1,6 +1,17 @@
 use java::util::Objects;
 use java::util::Random;
 
+/// Generates random integers of specific bit length.
+/// <p>
+/// It is more efficient than calling Random.nextInt(1 << nbBits). It uses a cache of cacheSize random bytes that it replenishes when it gets empty. This is
+/// especially beneficial for SecureRandom Drbg implementations, which incur a constant cost at each randomness generation.
+/// </p>
+/// <p>
+/// Used internally by RandomStringUtils.
+/// </p>
+/// <p>
+/// #NotThreadSafe#
+/// </p>
 struct CachedRandomBits {
 	random: /* Java */ java::util::Random /**/,
 	cache: &[i8],
@@ -20,24 +31,36 @@ impl CachedRandomBits {
 		if cache_size <= 0 {
 			return Err(IllegalArgumentException::new("cacheSize must be positive"));
 		}
-		self.cache =  if cache_size <= self.MAX_CACHE_SIZE { : [i8; cache_size] = [0; cache_size] } else { : [i8; self.MAX_CACHE_SIZE] = [0; self.MAX_CACHE_SIZE] };
+		self.cache = if cache_size <= self.MAX_CACHE_SIZE { : [i8; cache_size] = [0; cache_size] } else { : [i8; self.MAX_CACHE_SIZE] = [0; self.MAX_CACHE_SIZE] };
 		self.random = Objects::requireNonNull(random, "random");
 		self.random.nextBytes(self.cache);
 		self.bitIndex = 0;
 	}
 
-	pub fn next_bits(&mut self, bits: i32) /* thrown(java.lang.IllegalArgumentException) */ -> i32 {
+	/// Generates a random integer with the specified number of bits.
+	/// <p>This method efficiently generates random bits by using a byte cache and bit manipulation:
+	/// <ul>
+	/// <li>Uses a byte array cache to avoid frequent calls to the underlying random number generator</li>
+	/// <li>Extracts bits from each byte using bit shifting and masking</li>
+	/// <li>Handles partial bytes to avoid wasting random bits</li>
+	/// <li>Accumulates bits until the requested number is reached</li>
+	/// </ul>
+	/// </p>
+	/// @param bits number of bits to generate, MUST be between 1 and 32 (inclusive)
+	/// @return random integer containing exactly the requested number of random bits
+	/// @throws IllegalArgumentException if bits is not between 1 and 32
+	pub fn next_bits(&mut self, bits: i32) -> i32 {
 		if bits > self.MAX_BITS || bits <= 0 {
-			return Err(IllegalArgumentException::new("number of bits must be between 1 and " + self.MAX_BITS));
+			return Err(IllegalArgumentException::new(format!("number of bits must be between 1 and {a0 = self.MAX_BITS}")));
 		}
-		let result: i32 = 0;
+		let mut result: i32 = 0;
 		// number of generated bits up to now
-		let generated_bits: i32 = 0;
+		let mut generated_bits: i32 = 0;
 		while generated_bits < bits {
 			// Convert bitIndex to byte index by dividing by 8 (right shift by 3)
 			if self.bit_index /* signed */ >> 3 >= self.cache.length {
 				// This should only happen if the bitIndex is exactly matching the cache length
-				assert!( self.bit_index == self.cache.length * self.BITS_PER_BYTE);
+				assert!(self.bit_index == self.cache.length * self.BITS_PER_BYTE);
 				self.random.nextBytes(self.cache);
 				self.bit_index = 0;
 			}

@@ -5,9 +5,9 @@ use java::util::Objects;
 use java::util::Set;
 
 pub struct RustCalls {
-	callers: /* Java */ java::util::Set /**/ = HashSet<>::new(),
-	callees: /* Java */ java::util::Set /**/ = HashSet<>::new(),
-	unresolved_calls: /* Java */ java::util::Set /**/ = HashSet<>::new(),
+	callers: HashSet<java2rust::i_rust_function::IRustFunction>,
+	callees: HashSet<java2rust::i_rust_function::IRustFunction>,
+	unresolved_calls: HashSet<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration>,
 }
 
 impl RustCalls {

@@ -9,94 +9,243 @@ use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
 use crate::com::github::javaparser::metamodel::ModifierMetaModel;
 use java::util::Arrays;
 
-pub struct Modifier {
-	keyword: com::github::javaparser::ast::modifier::Keyword,
+/// A modifier, like private, public, or volatile.
+pub trait Modifier: com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_keyword(&self) -> Keyword;
+	fn set_keyword(&mut self, keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier;
 }
 
-impl Modifier {
-	pub fn public_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::PUBLIC);
-	}
+pub struct Modifier {
+	keyword: Keyword,
+}
 
-	pub fn protected_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::PROTECTED);
-	}
+impl com::github::javaparser::ast::node::Node for Modifier {
+	/// Called in every constructor for node specific code.
+	/// It can't be written in the constructor itself because it will
+	/// be overwritten during code generation.
+	fn custom_initialization(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	/*
+	     * returns a default printer configuration
+	     */
+	fn get_default_printer_configuration(&self)nullnull
+	/// This is a comment associated with this node.
+	/// @return comment property
+	fn get_comment(&self)nullnull
+	/// @return the range of characters in the source code that this node covers.
+	fn get_range(&self)nullnull
+	/// @return the range of tokens that this node covers.
+	fn get_token_range(&self)nullnull
+	fn set_token_range(&mut self, token_range: null)nullnull
+	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
+	/// no range information is known, or that it is not of interest.
+	fn set_range(&mut self, range: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_comment(&mut self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_line_comment(&self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_block_comment(&self, comment: null)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	fn hash_code(&self)nullnull
+	fn equals(&self, obj: null)nullnull
+	fn get_parent_node(&self)nullnull
+	/// Contains all nodes that have this node set as their parent.
+	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
+	/// @return all nodes that have this node as their parent.
+	fn get_child_nodes(&self)nullnull
+	fn add_orphan_comment(&self, comment: null)nullnull
+	fn remove_orphan_comment(&self, comment: null)nullnull
+	/// This is a list of Comment which are inside the node and are not associated
+	/// with any meaningful AST Node.
+	/// <p>
+	/// For example, comments at the end of methods (immediately before the parenthesis)
+	/// or at the end of CompilationUnit are orphan comments.
+	/// <p>
+	/// When more than one comment preceeds a statement, the one immediately preceding it
+	/// it is associated with the statements, while the others are orphans.
+	/// <p>
+	/// Changes to this list are not persisted.
+	/// @return all comments that cannot be attributed to a concept
+	fn get_orphan_comments(&self)nullnull
+	/// This is the list of Comment which are contained in the Node either because
+	/// they are properly associated to one of its children or because they are floating
+	/// around inside the Node
+	/// @return all Comments within the node as a list
+	fn get_all_contained_comments(&self)nullnull
+	/// Assign a new parent to this node, removing it
+	/// from the list of children of the previous parent, if any.
+	/// @param newParentNode node to be set as parent
+	fn set_parent_node(&mut self, new_parent_node: null)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)nullnull
+	/// Recursively finds all nodes of a certain type.
+	/// @param clazz the type of node to find.
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_child_nodes_by_type(&self, clazz: null)nullnull
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_nodes_by_type(&self, clazz: null)nullnull
+	/// Gets data for this node using the given key.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @throws IllegalStateException if the key was not set in this node.
+	/// @see Node#containsData(DataKey)
+	/// @see DataKey
+	fn get_data(&self, key: null)nullnull
+	/// Gets data for this node using the given key or returns an {@code Optional.empty()}.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @see DataKey
+	fn find_data(&self, key: null)nullnull
+	/// This method was added to support the clone method.
+	/// @return all known data keys.
+	fn get_data_keys(&self)nullnull
+	/// Sets data for this node using the given key.
+	/// For information on creating DataKey, see {@link DataKey}.
+	/// @param <M>    The type of data
+	/// @param key    The singleton key for the data
+	/// @param object The data object
+	/// @see DataKey
+	fn set_data(&mut self, key: null, object: null)nullnull
+	/// @return does this node have data for this key?
+	/// @see DataKey
+	fn contains_data(&self, key: null)nullnull
+	/// Remove data by key.
+	/// @see DataKey
+	fn remove_data(&self, key: null)nullnull
+	/// Try to remove this node from the parent
+	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
+	/// @throws RuntimeException if it fails in an unexpected way
+	fn remove(&self)nullnull
+	/// Try to replace this node in the parent with the supplied node.
+	/// @return true if removed, or if the parent isn't set.
+	/// @throws RuntimeException if it fails in an unexpected way
+	fn replace(&self, node: null)nullnull
+	/// Forcibly removes this node from the AST.
+	/// If it cannot be removed from the parent with remove(),
+	/// it will try to remove its parent instead,
+	/// until it finds a node that can be removed,
+	/// or no parent can be found.
+	/// <p>
+	/// Since everything at CompilationUnit level is removable,
+	/// this method will only (silently) fail when the node is in a detached AST fragment.
+	fn remove_forced(&self)nullnull
+	fn get_parent_node_for_children(&self)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
+	fn unregister(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	/// Register the observer for the current node and all the contained node and nodelists, recursively.
+	fn register_for_subtree(&self, observer: null)nullnull
+	fn is_registered(&self, observer: null)nullnull
+	/// Try to remove this node from the parent
+	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
+	/// @throws RuntimeException if it fails in an unexpected way
+	fn remove(&self)nullnull
+	fn remove_comment(&self)nullnull
+	fn clone(&self) -> com::github::javaparser::ast::modifier::Modifier { self.accept(CloneVisitor::new(), null) as Modifier }
+	fn get_meta_model(&self) -> com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel { JavaParserMetaModel::modifierMetaModel }
+	/// @return whether this node was successfully parsed or not.
+	/// If it was not, only the range and tokenRange fields will be valid.
+	fn get_parsed(&self)nullnull
+	/// Used by the parser to flag unparsable nodes.
+	fn set_parsed(&mut self, parsed: null)nullnull
+	/// Try to replace this node in the parent with the supplied node.
+	/// @return true if removed, or if the parent isn't set.
+	/// @throws RuntimeException if it fails in an unexpected way
+	fn replace(&self, node: null)nullnull
+	/// Finds the root node of this AST by finding the topmost parent.
+	fn find_root_node(&self)nullnull
+	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
+	fn find_compilation_unit(&self)nullnull
+	fn get_line_ending_style_or_default(&self, default_line_separator: null)nullnull
+	fn get_line_ending_style(&self)nullnull
+	fn get_symbol_resolver(&self)nullnull
+	fn tree_iterator(&self, traversal: null)nullnull
+	fn tree_iterable(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/*
+	     * Find a node by a range. The search is performed on the current node and its children.
+	     */
+	fn find_by_range(&self, range: null)nullnull
+	/// Determines whether this node is an ancestor of the given node. A node is <i>not</i> an ancestor of itself.
+	/// @param descendant the node for which to determine whether it has this node as an ancestor.
+	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
+	/// @see HasParentNode#isDescendantOf(Node)
+	fn is_ancestor_of(&self, descendant: null)nullnull
+	/*
+	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
+	     */
+	fn has_scope(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
+	fn in_phantom_node(&self, node: null, levels: null)nullnull
+}
 
-	pub fn private_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::PRIVATE);
-	}
-
-	pub fn abstract_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::ABSTRACT);
-	}
-
-	pub fn static_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::STATIC);
-	}
-
-	pub fn final_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::FINAL);
-	}
-
-	pub fn transient_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::TRANSIENT);
-	}
-
-	pub fn volatile_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::VOLATILE);
-	}
-
-	pub fn synchronized_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::SYNCHRONIZED);
-	}
-
-	pub fn native_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::NATIVE);
-	}
-
-	pub fn strictfp_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::STRICTFP);
-	}
-
-	pub fn transitive_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::TRANSITIVE);
-	}
-
-	pub fn sealed_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::SEALED);
-	}
-
-	pub fn non_sealed_modifier(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::NON_SEALED);
-	}
-
-	pub fn new() -> com::github::javaparser::ast::modifier::Modifier {
-		this(Keyword::PUBLIC);
-	}
-
-	pub fn new(keyword: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::modifier::Modifier {
-		this(null, keyword);
-	}
-
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, keyword: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::modifier::Modifier {
-		super(token_range);
-		self.set_keyword(keyword);
-		self.custom_initialization();
-	}
-
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: &A) -> R {
-		return v.visit(self, arg);
-	}
-
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: &A) {
-		v.visit(self, arg);
-	}
-
-	pub fn get_keyword(&self) -> com::github::javaparser::ast::modifier::Keyword {
-		return self.keyword;
-	}
-
-	pub fn set_keyword(&mut self, keyword: &com::github::javaparser::ast::modifier::Keyword) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::modifier::Modifier {
+impl com::github::javaparser::ast::modifier::Modifier for Modifier {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_keyword(&self) -> Keyword { self.keyword }
+	fn set_keyword(&mut self, keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(keyword)?;
 		if keyword == self.keyword {
 			return self;
@@ -105,17 +254,83 @@ impl Modifier {
 		self.keyword = keyword;
 		return self;
 	}
+}
 
-	pub fn create_modifier_list(&self, modifiers: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::node_list::NodeList {
+impl Modifier {
+	pub fn public_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::PUBLIC);
+	}
+
+	pub fn protected_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::PROTECTED);
+	}
+
+	pub fn private_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::PRIVATE);
+	}
+
+	pub fn abstract_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::ABSTRACT);
+	}
+
+	pub fn static_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::STATIC);
+	}
+
+	pub fn final_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::FINAL);
+	}
+
+	pub fn transient_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::TRANSIENT);
+	}
+
+	pub fn volatile_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::VOLATILE);
+	}
+
+	pub fn synchronized_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::SYNCHRONIZED);
+	}
+
+	pub fn native_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::NATIVE);
+	}
+
+	pub fn strictfp_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::STRICTFP);
+	}
+
+	pub fn transitive_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::TRANSITIVE);
+	}
+
+	pub fn sealed_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::SEALED);
+	}
+
+	pub fn non_sealed_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+		return Modifier::new(Keyword::NON_SEALED);
+	}
+
+	pub fn new() -> com::github::javaparser::ast::modifier::Modifier {
+		this(Keyword::PUBLIC);
+	}
+
+	pub fn new(keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier {
+		this(null, keyword);
+	}
+
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier {
+		super(token_range);
+		self.set_keyword(keyword);
+		self.custom_initialization();
+	}
+
+	/// Utility method that instantiaties "Modifier"s for the keywords,
+	/// and puts them in a NodeList.
+	pub fn create_modifier_list(modifiers: &[Keyword]) -> com::github::javaparser::ast::node_list::NodeList {
 		return Arrays::stream(modifiers).map(Modifier::new).collect(&com::github::javaparser::ast::node_list::NodeList::to_node_list());
-	}
-
-	pub fn clone(&self) -> com::github::javaparser::ast::modifier::Modifier {
-		return self.accept(CloneVisitor::new(), null) as Modifier;
-	}
-
-	pub fn get_meta_model(&self) -> com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel {
-		return JavaParserMetaModel::modifierMetaModel;
 	}
 }
 
@@ -131,6 +346,48 @@ impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange fo
 
 impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Modifier {}
 
+/// The Java modifier keywords.
 pub enum Keyword {
-	code_representation: /* Java */ java::lang::String /**/,
+	Default,
+	Public,
+	Protected,
+	Private,
+	Abstract,
+	Static,
+	Final,
+	Transient,
+	Volatile,
+	Synchronized,
+	Native,
+	Strictfp,
+	Transitive,
+	Sealed,
+	NonSealed
+}
+
+impl Keyword {
+	pub fn code_representation(self) -> String {
+		match self {
+			Keyword::Default => "default",
+			Keyword::Public => "public",
+			Keyword::Protected => "protected",
+			Keyword::Private => "private",
+			Keyword::Abstract => "abstract",
+			Keyword::Static => "static",
+			Keyword::Final => "final",
+			Keyword::Transient => "transient",
+			Keyword::Volatile => "volatile",
+			Keyword::Synchronized => "synchronized",
+			Keyword::Native => "native",
+			Keyword::Strictfp => "strictfp",
+			Keyword::Transitive => "transitive",
+			Keyword::Sealed => "sealed",
+			Keyword::NonSealed => "non-sealed",
+		}
+	}
+
+	/// @return the Java keyword represented by this enum constant.
+	pub fn as_string(&self) -> String {
+		return self.code_representation;
+	}
 }

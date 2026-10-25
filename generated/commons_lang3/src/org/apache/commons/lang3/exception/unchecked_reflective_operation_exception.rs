@@ -1,3 +1,5 @@
+/// Unchecked {@link ReflectiveOperationException}.
+/// @since 3.13.0
 pub struct UncheckedReflectiveOperationException;
 
 impl UncheckedReflectiveOperationException {

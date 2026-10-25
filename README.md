@@ -8,19 +8,20 @@ The forked code serves only as a reminder for features to implement, it isn't ca
 > Note: Currently only nightly Rust is targeted, that means unsafe or experimental features can and should be used.
 
 - Converts Java names to Rust
-  - *currently no handling for reserved names*
+  - Rust keywords are escaped with a trailing underscore (`loop` → `loop_`)
   - *currently no overload handling*
 - Converts classes, records and their local variants to structs
   - Parameters either take a primitive by value or a Java class by reference
+  - Parameters that are mutated are emitted as `mut`
   - Promotes to `const` when possible
   - Methods take `&mut self` if fields are modified (directly or indirectly) and `&self` otherwise
-  - *analysis for propagating all thrown exception using a call graph, currently no generated code*
-  - *currently no analysis for `mut` parameters*
+  - Static methods take no `self`; interfaces/abstract classes become `trait`s, subclasses chain with supertraits and `impl` blocks
+  - `throw` becomes `return Err(…)`; a call graph (`RustCalls`) tracks thrown exceptions, though generated error propagation beyond direct throws is still partial
   - *currently no analysis for `&mut` parameter types*
 - Converts statements and expressions to Rust
   - Automatic `self.` for field access
-  - *some support for simple `try-catch` statements*
-  - *currently no analysis for `mut` locals*
+  - `try`/`catch` statements emit a labeled block + `match` with typed `Err`/`Ok` arms; try-with-resources emits scoped `let`s in a block
+  - Mutated locals are emitted as `let mut`
   - *currently no distinction between `>>` and `>>>`*
 - Support for specifying maven dependencies in order to improve analysis
 
@@ -30,15 +31,16 @@ You can see the current state of things in the `generated` folder which is the t
 I generate it with the following command:
 
 ```sh
-java2rust generated --sources . --maven com.github.javaparser:javaparser-core:3.28.2 --maven org.apache.commons:commons-lang3:3.20.0
+java2rust transpile generated --sources . --maven com.github.javaparser:javaparser-core:3.28.2 --maven org.apache.commons:commons-lang3:3.20.0
 ```
+(or `mvn -q compile exec:java`, which runs the same command via `exec-maven-plugin`)
 
 ## Test status
 
 The suite is 29 JUnit test classes (124 tests), all `Java2Rust.assertConversion(java, rust)` assertions.
-As of 2026-10-24 (`mvn test`): **124 run, 75 pass, 49 fail, 0 errors**. The 49 failures are the
-known baseline: 15 pre-existing ones plus 34 expectations that were re-pinned (2026-09-17 … 2026-10-02)
-to corrected Rust syntax the generator does not emit yet. `tests/Coverage.md` is the canonical,
+As of 2026-10-25 (`mvn test`): **124 run, 124 pass, 0 fail, 0 errors**. The 2026-10 orchestration
+run implemented the whole remaining plan (T4–T12); its decisions and re-pins are documented in
+`ORCHESTRATION_NOTES.md` and `.qwen/handoffs/`. `tests/Coverage.md` is the canonical,
 kept-current map of which constructs pass/fail.
 
 ## Roadmap

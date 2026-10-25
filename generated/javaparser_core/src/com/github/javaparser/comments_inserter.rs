@@ -11,6 +11,9 @@ use java::util::LinkedList;
 use java::util::List;
 use java::util::TreeSet;
 
+/// Assigns comments to nodes of the AST.
+/// @author Sebastian Kuerten
+/// @author Júlio Vilmar Gesser
 struct CommentsInserter {
 	configuration: com::github::javaparser::parser_configuration::ParserConfiguration,
 }
@@ -20,17 +23,18 @@ impl CommentsInserter {
 		self.configuration = configuration;
 	}
 
+	/// Comments are attributed to the thing they comment and are removed from
+	/// the comments.
 	fn insert_comments(&self, cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, comments: &/* Java */ java::util::TreeSet /**/) /* thrown(java.lang.IllegalArgumentException) */ {
 		if comments.isEmpty() {
 			return;
 		}
-	
 		/*  I should sort all the direct children and the comments, if a comment
 	        is the first thing then it is a comment to the CompilationUnit */ 
 		// FIXME if there is no package it could be also a comment to the following class...
 		// so I could use some heuristics in these cases to distinguish the two
 		// cases
-		let children: List<Node> = cu.get_child_nodes();
+		let children: Vec<Node> = cu.get_child_nodes();
 		let first_comment: Comment = comments.iterator().next();
 		if cu.get_package_declaration().isPresent() && (children.isEmpty() || PositionUtils::are_in_order(first_comment, &cu.get_package_declaration().get())) {
 			cu.set_comment(first_comment)?;
@@ -38,11 +42,12 @@ impl CommentsInserter {
 		}
 	}
 
+	/// This method try to attributes the nodes received to child of the node. It
+	/// returns the node that were not attributed.
 	fn insert_comments(&self, node: &com::github::javaparser::ast::node::Node, comments_to_attribute: &/* Java */ java::util::TreeSet /**/) /* thrown(java.lang.IllegalArgumentException) */ {
 		if comments_to_attribute.isEmpty() {
 			return;
 		}
-	
 		if node instanceof CompilationUnit {
 			self.insert_comments(node as CompilationUnit, comments_to_attribute)?;
 		}
@@ -53,11 +58,15 @@ impl CommentsInserter {
 	        */ 
 		// Never attribute comments to modifiers.
 		// Never attribute comments to modifiers.
-	let 	children: List<Node> = node.get_child_nodes().stream().filter(|n|!(n instanceof Modifier)).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+		let children: Vec<Node> = node.get_child_nodes().stream().filter(|n| !(n instanceof Modifier)).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
 		let attribute_to_annotation: bool = !(self.configuration.is_ignore_annotations_when_attributing_comments());
 		for child in children {
-			let comments_inside_child: TreeSet<Comment> = TreeSet<>::new();
-			comments_inside_child.addAll(&comments_to_attribute.stream().filter(|comment|comment.has_range()).filter(|comment|PositionUtils::node_contains(child, comment, !attribute_to_annotation)?).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+			// in question does have a range.
+			if !child.has_range() {
+				continue;
+			}
+			let comments_inside_child: TreeSet<Comment> = TreeSet::new(NODE_BY_BEGIN_POSITION);
+			comments_inside_child.addAll(&comments_to_attribute.stream().filter(|comment| comment.has_range()).filter(|comment| PositionUtils::node_contains(child, comment, !attribute_to_annotation)?).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
 			comments_to_attribute.removeAll(comments_inside_child);
 			self.insert_comments(child, comments_inside_child)?;
 		}
@@ -72,9 +81,9 @@ impl CommentsInserter {
 		}
 		/*  at this point I create an ordered list of all remaining comments and
 	        children */ 
-		let previous_comment: Comment = null;
-		/* final */ let attributed_comments: List<Comment> = LinkedList<>::new();
-		let children_and_comments: List<Node> = LinkedList<>::new();
+		let mut previous_comment: Comment = null;
+		/* final */ let attributed_comments: Vec<Comment> = LinkedList::new();
+		let children_and_comments: Vec<Node> = LinkedList::new();
 		// Avoid attributing comments to a meaningless container.
 		children_and_comments.addAll(children);
 		comments_to_attribute.removeAll(attributed_comments);
@@ -105,11 +114,11 @@ impl CommentsInserter {
 		}
 	}
 
-	fn attribute_line_comments_on_same_line(&self, comments_to_attribute: &/* Java */ java::util::TreeSet /**/, children: &/* Java */ java::util::List /**/) {
+	fn attribute_line_comments_on_same_line(&self, comments_to_attribute: &/* Java */ java::util::TreeSet /**/, children: Vec<com::github::javaparser::ast::node::Node>) {
 		/*  I can attribute in line comments to elements preceeding them, if
 	        there is something contained in their line */ 
-		let attributed_comments: List<Comment> = LinkedList<>::new();
-		comments_to_attribute.stream().filter(|comment|comment.has_range()).filter(Comment::isLineComment).forEach(|comment|children.stream().filter(|child|child.has_range()).forEach(|child|{
+		let attributed_comments: Vec<Comment> = LinkedList::new();
+		comments_to_attribute.stream().filter(|comment| comment.has_range()).filter(Comment::isLineComment).forEach(|comment| children.stream().filter(|child| child.has_range()).forEach(|child| {
 			let comment_range: Range = comment.get_range().get();
 			let child_range: Range = child.get_range().get();
 			if child_range.end.line == comment_range.begin.line && self.attribute_line_comment_to_node_or_child(child, &comment.as_line_comment()?) {
@@ -119,7 +128,7 @@ impl CommentsInserter {
 		comments_to_attribute.removeAll(attributed_comments);
 	}
 
-	fn attribute_line_comment_to_node_or_child(&self, node: &com::github::javaparser::ast::node::Node, line_comment: &com::github::javaparser::ast::comments::line_comment::LineComment) /* thrown(java.lang.IllegalArgumentException) */ -> bool {
+	fn attribute_line_comment_to_node_or_child(&self, node: &com::github::javaparser::ast::node::Node, line_comment: &com::github::javaparser::ast::comments::line_comment::LineComment) -> bool {
 		if !node.has_range() || !line_comment.has_range() {
 			return false;
 		}
@@ -132,7 +141,7 @@ impl CommentsInserter {
 		}
 		// try with all the children, sorted by reverse position (so the
 		// first one is the nearest to the comment
-		let children: List<Node> = LinkedList<>::new();
+		let children: Vec<Node> = LinkedList::new();
 		children.addAll(&node.get_child_nodes());
 		PositionUtils::sort_by_begin_position(children);
 		Collections::reverse(children);
@@ -159,7 +168,6 @@ impl CommentsInserter {
 		if !c.has_range() || !a.has_range() {
 			return false;
 		}
-	
 		return c.get_range().get().end.line + 1 == a.get_range().get().begin.line;
 	}
 }

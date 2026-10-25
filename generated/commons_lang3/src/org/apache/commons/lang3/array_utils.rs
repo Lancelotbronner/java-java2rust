@@ -24,50 +24,62 @@ use crate::org::apache::commons::lang3::mutable::MutableInt;
 use crate::org::apache::commons::lang3::stream::IntStreams;
 use crate::org::apache::commons::lang3::stream::Streams;
 
+/// Operations on arrays, primitive arrays (like {@code int[]}) and
+/// primitive wrapper arrays (like {@code Integer[]}).
+/// <p>
+/// This class tries to handle {@code null} input gracefully.
+/// An exception will not be thrown for a {@code null}
+/// array input. However, an Object array that contains a {@code null}
+/// element may throw an exception. Each method documents its behavior.
+/// </p>
+/// <p>
+/// #ThreadSafe#
+/// </p>
+/// @since 2.0
 pub struct ArrayUtils;
 
 impl ArrayUtils {
 	pub static EMPTY_BOOLEAN_ARRAY: &[bool] = ;
 
-	pub static EMPTY_BOOLEAN_OBJECT_ARRAY: &[/* Java */ java::lang::Boolean /**/] = ;
+	pub static EMPTY_BOOLEAN_OBJECT_ARRAY: &[bool] = ;
 
 	pub static EMPTY_BYTE_ARRAY: &[i8] = ;
 
-	pub static EMPTY_BYTE_OBJECT_ARRAY: &[/* Java */ java::lang::Byte /**/] = ;
+	pub static EMPTY_BYTE_OBJECT_ARRAY: &[i8] = ;
 
 	pub static EMPTY_CHAR_ARRAY: &[u16] = ;
 
-	pub static EMPTY_CHARACTER_OBJECT_ARRAY: &[/* Java */ java::lang::Character /**/] = ;
+	pub static EMPTY_CHARACTER_OBJECT_ARRAY: &[u16] = ;
 
 	pub static EMPTY_CLASS_ARRAY: &[/* Java */ java::lang::Class /**/] = ;
 
 	pub static EMPTY_DOUBLE_ARRAY: &[f64] = ;
 
-	pub static EMPTY_DOUBLE_OBJECT_ARRAY: &[/* Java */ java::lang::Double /**/] = ;
+	pub static EMPTY_DOUBLE_OBJECT_ARRAY: &[f64] = ;
 
 	pub static EMPTY_FIELD_ARRAY: &[/* Java */ java::lang::reflect::Field /**/] = ;
 
 	pub static EMPTY_FLOAT_ARRAY: &[f32] = ;
 
-	pub static EMPTY_FLOAT_OBJECT_ARRAY: &[/* Java */ java::lang::Float /**/] = ;
+	pub static EMPTY_FLOAT_OBJECT_ARRAY: &[f32] = ;
 
 	pub static EMPTY_INT_ARRAY: &[i32] = ;
 
-	pub static EMPTY_INTEGER_OBJECT_ARRAY: &[/* Java */ java::lang::Integer /**/] = ;
+	pub static EMPTY_INTEGER_OBJECT_ARRAY: &[i32] = ;
 
 	pub static EMPTY_LONG_ARRAY: &[i64] = ;
 
-	pub static EMPTY_LONG_OBJECT_ARRAY: &[/* Java */ java::lang::Long /**/] = ;
+	pub static EMPTY_LONG_OBJECT_ARRAY: &[i64] = ;
 
 	pub static EMPTY_METHOD_ARRAY: &[/* Java */ java::lang::reflect::Method /**/] = ;
 
-	pub static EMPTY_OBJECT_ARRAY: &[/* Java */ java::lang::Object /**/] = ;
+	pub static EMPTY_OBJECT_ARRAY: &[()] = ;
 
 	pub static EMPTY_SHORT_ARRAY: &[i16] = ;
 
-	pub static EMPTY_SHORT_OBJECT_ARRAY: &[/* Java */ java::lang::Short /**/] = ;
+	pub static EMPTY_SHORT_OBJECT_ARRAY: &[i16] = ;
 
-	pub static EMPTY_STRING_ARRAY: &[/* Java */ java::lang::String /**/] = ;
+	pub static EMPTY_STRING_ARRAY: &[String] = ;
 
 	pub static EMPTY_THROWABLE_ARRAY: &[/* Java */ java::lang::Throwable /**/] = ;
 
@@ -77,90 +89,427 @@ impl ArrayUtils {
 
 	pub static SOFT_MAX_ARRAY_LENGTH: i32 = Integer::MAX_VALUE - 8;
 
-	pub fn add(&self, array: &&[bool], element: bool) -> &[bool] {
-		/* final */ let new_array: Vec<bool> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Boolean::TYPE) as Vec<bool>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, true)          = [true]
+	/// ArrayUtils.add([true], false)       = [true, false]
+	/// ArrayUtils.add([true, false], true) = [true, false, true]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[bool], element: bool) -> &[bool] {
+		/* final */ let new_array: [bool; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Boolean::TYPE) as [bool; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add(&self, array: &&[bool], index: i32, element: bool) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Boolean::valueOf(element), Boolean::TYPE)? as Vec<bool>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0, true)          = [true]
+	/// ArrayUtils.add([true], 0, false)       = [false, true]
+	/// ArrayUtils.add([false], 1, true)       = [false, true]
+	/// ArrayUtils.add([true, false], 1, true) = [true, true, false]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, boolean[], boolean...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[bool], index: i32, element: bool) -> &[bool] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Boolean::valueOf(element), Boolean::TYPE)? as [bool; _];
 	}
 
-	pub fn add(&self, array: &&[i8], element: i8) -> &[i8] {
-		/* final */ let new_array: Vec<i8> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Byte::TYPE) as Vec<i8>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0)   = [0]
+	/// ArrayUtils.add([1], 0)    = [1, 0]
+	/// ArrayUtils.add([1, 0], 1) = [1, 0, 1]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[i8], element: i8) -> &[i8] {
+		/* final */ let new_array: [i8; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Byte::TYPE) as [i8; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add(&self, array: &&[i8], index: i32, element: i8) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Byte::valueOf(element), Byte::TYPE)? as Vec<i8>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add([1], 0, 2)         = [2, 1]
+	/// ArrayUtils.add([2, 6], 2, 3)      = [2, 6, 3]
+	/// ArrayUtils.add([2, 6], 0, 1)      = [1, 2, 6]
+	/// ArrayUtils.add([2, 6, 3], 2, 1)   = [2, 6, 1, 3]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, byte[], byte...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[i8], index: i32, element: i8) -> &[i8] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Byte::valueOf(element), Byte::TYPE)? as [i8; _];
 	}
 
-	pub fn add(&self, array: &&[u16], element: u16) -> &[u16] {
-		/* final */ let new_array: Vec<char> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Character::TYPE) as Vec<char>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, '0')       = ['0']
+	/// ArrayUtils.add(['1'], '0')      = ['1', '0']
+	/// ArrayUtils.add(['1', '0'], '1') = ['1', '0', '1']
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[u16], element: u16) -> &[u16] {
+		/* final */ let new_array: [char; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Character::TYPE) as [char; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add(&self, array: &&[u16], index: i32, element: u16) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Character::valueOf(element), Character::TYPE)? as Vec<char>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0, 'a')            = ['a']
+	/// ArrayUtils.add(['a'], 0, 'b')           = ['b', 'a']
+	/// ArrayUtils.add(['a', 'b'], 0, 'c')      = ['c', 'a', 'b']
+	/// ArrayUtils.add(['a', 'b'], 1, 'k')      = ['a', 'k', 'b']
+	/// ArrayUtils.add(['a', 'b', 'c'], 1, 't') = ['a', 't', 'b', 'c']
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, char[], char...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[u16], index: i32, element: u16) -> &[u16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Character::valueOf(element), Character::TYPE)? as [char; _];
 	}
 
-	pub fn add(&self, array: &&[f64], element: f64) -> &[f64] {
-		/* final */ let new_array: Vec<f64> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Double::TYPE) as Vec<f64>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0)   = [0]
+	/// ArrayUtils.add([1], 0)    = [1, 0]
+	/// ArrayUtils.add([1, 0], 1) = [1, 0, 1]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[f64], element: f64) -> &[f64] {
+		/* final */ let new_array: [f64; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Double::TYPE) as [f64; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add(&self, array: &&[f64], index: i32, element: f64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Double::valueOf(element), Double::TYPE)? as Vec<f64>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add([1.1], 0, 2.2)              = [2.2, 1.1]
+	/// ArrayUtils.add([2.3, 6.4], 2, 10.5)        = [2.3, 6.4, 10.5]
+	/// ArrayUtils.add([2.6, 6.7], 0, -4.8)        = [-4.8, 2.6, 6.7]
+	/// ArrayUtils.add([2.9, 6.0, 0.3], 2, 1.0)    = [2.9, 6.0, 1.0, 0.3]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, double[], double...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[f64], index: i32, element: f64) -> &[f64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Double::valueOf(element), Double::TYPE)? as [f64; _];
 	}
 
-	pub fn add(&self, array: &&[f32], element: f32) -> &[f32] {
-		/* final */ let new_array: Vec<f32> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Float::TYPE) as Vec<f32>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0)   = [0]
+	/// ArrayUtils.add([1], 0)    = [1, 0]
+	/// ArrayUtils.add([1, 0], 1) = [1, 0, 1]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[f32], element: f32) -> &[f32] {
+		/* final */ let new_array: [f32; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Float::TYPE) as [f32; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add(&self, array: &&[f32], index: i32, element: f32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Float::valueOf(element), Float::TYPE)? as Vec<f32>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add([1.1f], 0, 2.2f)               = [2.2f, 1.1f]
+	/// ArrayUtils.add([2.3f, 6.4f], 2, 10.5f)        = [2.3f, 6.4f, 10.5f]
+	/// ArrayUtils.add([2.6f, 6.7f], 0, -4.8f)        = [-4.8f, 2.6f, 6.7f]
+	/// ArrayUtils.add([2.9f, 6.0f, 0.3f], 2, 1.0f)   = [2.9f, 6.0f, 1.0f, 0.3f]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, float[], float...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[f32], index: i32, element: f32) -> &[f32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Float::valueOf(element), Float::TYPE)? as [f32; _];
 	}
 
-	pub fn add(&self, array: &&[i32], element: i32) -> &[i32] {
-		/* final */ let new_array: Vec<i32> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Integer::TYPE) as Vec<i32>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0)   = [0]
+	/// ArrayUtils.add([1], 0)    = [1, 0]
+	/// ArrayUtils.add([1, 0], 1) = [1, 0, 1]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[i32], element: i32) -> &[i32] {
+		/* final */ let new_array: [i32; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Integer::TYPE) as [i32; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add(&self, array: &&[i32], index: i32, element: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Integer::valueOf(element), Integer::TYPE)? as Vec<i32>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add([1], 0, 2)         = [2, 1]
+	/// ArrayUtils.add([2, 6], 2, 10)     = [2, 6, 10]
+	/// ArrayUtils.add([2, 6], 0, -4)     = [-4, 2, 6]
+	/// ArrayUtils.add([2, 6, 3], 2, 1)   = [2, 6, 1, 3]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, int[], int...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[i32], index: i32, element: i32) -> &[i32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Integer::valueOf(element), Integer::TYPE)? as [i32; _];
 	}
 
-	pub fn add(&self, array: &&[i64], index: i32, element: i64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Long::valueOf(element), Long::TYPE)? as Vec<i64>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add([1L], 0, 2L)           = [2L, 1L]
+	/// ArrayUtils.add([2L, 6L], 2, 10L)      = [2L, 6L, 10L]
+	/// ArrayUtils.add([2L, 6L], 0, -4L)      = [-4L, 2L, 6L]
+	/// ArrayUtils.add([2L, 6L, 3L], 2, 1L)   = [2L, 6L, 1L, 3L]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, long[], long...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[i64], index: i32, element: i64) -> &[i64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Long::valueOf(element), Long::TYPE)? as [i64; _];
 	}
 
-	pub fn add(&self, array: &&[i64], element: i64) -> &[i64] {
-		/* final */ let new_array: Vec<i64> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Long::TYPE) as Vec<i64>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0)   = [0]
+	/// ArrayUtils.add([1], 0)    = [1, 0]
+	/// ArrayUtils.add([1, 0], 1) = [1, 0, 1]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[i64], element: i64) -> &[i64] {
+		/* final */ let new_array: [i64; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Long::TYPE) as [i64; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	fn add(&self, array: &/* Java */ java::lang::Object /**/, index: i32, element: &/* Java */ java::lang::Object /**/, clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IndexOutOfBoundsException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Underlying implementation of add(array, index, element) methods.
+	/// The last parameter is the class, which may not equal element.getClass
+	/// for primitives.
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @param clazz the type of the element being added
+	/// @return A new array containing the existing elements and the new element
+	fn add(array: (), index: i32, element: (), clazz: &/* Java */ java::lang::Class /**/) -> () {
 		if array == null {
 			if index != 0 {
-				return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: 0"));
+				return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: 0")));
 			}
-			/* final */ let joined_array: Object = Array::newInstance(clazz, 1);
+			/* final */ let joined_array: () = Array::newInstance(clazz, 1);
 			Array::set(joined_array, 0, element);
 			return joined_array;
 		}
 		/* final */ let length: i32 = Array::getLength(array);
 		if index > length || index < 0 {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {length}")));
 		}
-		/* final */ let result: Object = org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, 0, 0, index, |()|Array::newInstance(clazz, length + 1));
+		/* final */ let result: () = org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, 0, 0, index, || Array::newInstance(clazz, length + 1));
 		Array::set(result, index, element);
 		if index < length {
 			System::arraycopy(array, index, result, index + 1, length - index);
@@ -168,18 +517,95 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn add(&self, array: &&[i16], index: i32, element: i16) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Short::valueOf(element), Short::TYPE)? as Vec<i16>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add([1], 0, 2)         = [2, 1]
+	/// ArrayUtils.add([2, 6], 2, 10)     = [2, 6, 10]
+	/// ArrayUtils.add([2, 6], 0, -4)     = [-4, 2, 6]
+	/// ArrayUtils.add([2, 6, 3], 2, 1)   = [2, 6, 1, 3]
+	/// </pre>
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt; array.length).
+	/// @deprecated this method has been superseded by {@link #insert(int, short[], short...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add(array: &[i16], index: i32, element: i16) -> &[i16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Short::valueOf(element), Short::TYPE)? as [i16; _];
 	}
 
-	pub fn add(&self, array: &&[i16], element: i16) -> &[i16] {
-		/* final */ let new_array: Vec<i16> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Short::TYPE) as Vec<i16>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0)   = [0]
+	/// ArrayUtils.add([1], 0)    = [1, 0]
+	/// ArrayUtils.add([1, 0], 1) = [1, 0, 1]
+	/// </pre>
+	/// @param array  the array to copy and add the element to, may be {@code null}
+	/// @param element  the object to add at the last index of the new array
+	/// @return A new array containing the existing elements plus the new element
+	/// @since 2.1
+	pub fn add(array: &[i16], element: i16) -> &[i16] {
+		/* final */ let new_array: [i16; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Short::TYPE) as [i16; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add<T>(&self, array: &&[T], index: i32, element: &T) /* thrown(java.lang.IllegalArgumentException | java.lang.IndexOutOfBoundsException) */ -> &[T] {
-		/* final */ let clazz: Class<T>;
+	/// Inserts the specified element at the specified position in the array.
+	/// Shifts the element currently at that position (if any) and any subsequent
+	/// elements to the right (adds one to their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array plus the given element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, 0, null)      = IllegalArgumentException
+	/// ArrayUtils.add(null, 0, "a")       = ["a"]
+	/// ArrayUtils.add(["a"], 1, null)     = ["a", null]
+	/// ArrayUtils.add(["a"], 1, "b")      = ["a", "b"]
+	/// ArrayUtils.add(["a", "b"], 3, "c") = ["a", "b", "c"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array  the array to add the element to, may be {@code null}
+	/// @param index  the position of the new object
+	/// @param element  the object to add
+	/// @return A new array containing the existing elements and the new element
+	/// @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; array.length).
+	/// @throws IllegalArgumentException if both array and element are null
+	/// @deprecated this method has been superseded by {@link #insert(int, Object[], Object...) insert(int, T[], T...)} and
+	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
+	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
+	pub fn add<T>(array: &[T], index: i32, element: T) -> &[T] {
+		/* final */ let mut clazz: Class<T>;
 		if array != null {
 			clazz = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		} else if element != null {
@@ -187,24 +613,67 @@ impl ArrayUtils {
 		} else {
 			return Err(IllegalArgumentException::new("Array and element cannot both be null"));
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, element, clazz)? as Vec<T>;
+		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, element, clazz)? as [T; _];
 	}
 
-	pub fn add<T>(&self, array: &&[T], element: &T) /* thrown(java.lang.IllegalArgumentException) */ -> &[T] {
-		/* final */ let type: Class<?>;
+	/// Copies the given array and adds the given element at the end of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input
+	/// array plus the given element in the last position. The component type of
+	/// the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned
+	/// whose component type is the same as the element, unless the element itself is null,
+	/// in which case the return type is Object[]
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.add(null, null)      = IllegalArgumentException
+	/// ArrayUtils.add(null, "a")       = ["a"]
+	/// ArrayUtils.add(["a"], null)     = ["a", null]
+	/// ArrayUtils.add(["a"], "b")      = ["a", "b"]
+	/// ArrayUtils.add(["a", "b"], "c") = ["a", "b", "c"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array  the array to "add" the element to, may be {@code null}
+	/// @param element  the object to add, may be {@code null}
+	/// @return A new array containing the existing elements plus the new element
+	/// The returned array type will be that of the input array (unless null),
+	/// in which case it will have the same type as the element.
+	/// If both are null, an IllegalArgumentException is thrown
+	/// @throws IllegalArgumentException if both arguments are null
+	/// @since 2.1
+	pub fn add<T>(array: &[T], element: T) -> &[T] {
+		/* final */ let mut type_: Class<?>;
 		if array != null {
-			type = array.getClass().getComponentType();
+			type_ = array.getClass().getComponentType();
 		} else if element != null {
-			type = element.getClass();
+			type_ = element.getClass();
 		} else {
 			return Err(IllegalArgumentException::new("Arguments cannot both be null"));
 		}
-		/* final */ let new_array: Vec<T> = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, type) as Vec<T>;
+		/* final */ let new_array: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, type_) as [T; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
 
-	pub fn add_all(&self, array1: &&[bool], array2: bool) -> &[bool] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new boolean[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[bool], array2: &[bool]) -> &[bool] {
 		if array1 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
@@ -217,12 +686,28 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[i8], array2: i8) -> &[i8] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new byte[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[i8], array2: &[i8]) -> &[i8] {
 		if array1 == null {
-			return .clone(array2);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return .clone(array1);
 		}
 		/* final */ let joined_array: [i8; array1.length + array2.length] = [0; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -230,9 +715,25 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[u16], array2: u16) -> &[u16] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new char[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[u16], array2: &[u16]) -> &[u16] {
 		if array1 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
+			return .clone(array2);
 		}
 		if array2 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
@@ -243,7 +744,23 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[f64], array2: f64) -> &[f64] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new double[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[f64], array2: &[f64]) -> &[f64] {
 		if array1 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
@@ -256,7 +773,23 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[f32], array2: f32) -> &[f32] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new float[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[f32], array2: &[f32]) -> &[f32] {
 		if array1 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
@@ -269,9 +802,25 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[i32], array2: i32) -> &[i32] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new int[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[i32], array2: &[i32]) -> &[i32] {
 		if array1 == null {
-			return .clone(array2);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
@@ -282,12 +831,28 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[i64], array2: i64) -> &[i64] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new long[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[i64], array2: &[i64]) -> &[i64] {
 		if array1 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return .clone(array1);
 		}
 		/* final */ let joined_array: [i64; array1.length + array2.length] = [0; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -295,9 +860,25 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all(&self, array1: &&[i16], array2: i16) -> &[i16] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// </pre>
+	/// @param array1  the first array whose elements are added to the new array.
+	/// @param array2  the second array whose elements are added to the new array.
+	/// @return The new short[] array or {@code null}.
+	/// @since 2.1
+	pub fn add_all(array1: &[i16], array2: &[i16]) -> &[i16] {
 		if array1 == null {
-			return .clone(array2);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
@@ -308,7 +889,30 @@ impl ArrayUtils {
 		return joined_array;
 	}
 
-	pub fn add_all<T>(&self, array1: &&[T], array2: &T) /* thrown(java.lang.ArrayStoreException | java.lang.IllegalArgumentException) */ -> &[T] {
+	/// Adds all the elements of the given arrays into a new array.
+	/// <p>
+	/// The new array contains all of the element of {@code array1} followed
+	/// by all of the elements {@code array2}. When an array is returned, it is always
+	/// a new array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addAll(null, null)     = null
+	/// ArrayUtils.addAll(array1, null)   = cloned copy of array1
+	/// ArrayUtils.addAll(null, array2)   = cloned copy of array2
+	/// ArrayUtils.addAll([], [])         = []
+	/// ArrayUtils.addAll(null, null)     = null
+	/// ArrayUtils.addAll([null], [null]) = [null, null]
+	/// ArrayUtils.addAll(["a", "b", "c"], ["1", "2", "3"]) = ["a", "b", "c", "1", "2", "3"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array1  the first array whose elements are added to the new array, may be {@code null}
+	/// @param array2  the second array whose elements are added to the new array, may be {@code null}
+	/// @return The new array, {@code null} if both arrays are {@code null}.
+	/// The type of the new array is the type of the first array,
+	/// unless the first array is null, in which case the type is the same as the second array.
+	/// @throws IllegalArgumentException if the array types are incompatible
+	/// @since 2.1
+	pub fn add_all<T>(array1: &[T], array2: &[T]) -> &[T] {
 		if array1 == null {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
@@ -316,7 +920,7 @@ impl ArrayUtils {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
 		/* final */ let type1: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array1);
-		/* final */ let joined_array: Vec<T> = org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array1, 0, 0, array1.length, |()|org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type1, array1.length + array2.length));
+		/* final */ let joined_array: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array1, 0, 0, array1.length, || org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type1, array1.length + array2.length));
 		let r0 = 'try0: {
 			System::arraycopy(array2, 0, joined_array, array1.length, array2.length);
 			break 'try0 Ok(());
@@ -330,189 +934,668 @@ impl ArrayUtils {
 	             */ 
 				/* final */ let type2: Class<?> = array2.getClass().getComponentType();
 				if !type1.isAssignableFrom(type2) {
-					break 'try0 Err(IllegalArgumentException::new("Cannot store " + type2.getName() + " in an array of " + type1.getName(), ase));
+					break 'try0 Err(IllegalArgumentException::new(format!("Cannot store {a0 = type2.getName()} in an array of {a1 = type1.getName()}"), ase));
 				}
 				// No, so rethrow original
 				return Err(ase);
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		return joined_array;
 	}
 
-	pub fn add_first(&self, array: &&[bool], element: bool) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[bool] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, true)          = [true]
+	/// ArrayUtils.addFirst([true], false)       = [false, true]
+	/// ArrayUtils.addFirst([true, false], true) = [true, true, false]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[bool], element: bool) -> &[bool] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
-	pub fn add_first(&self, array: &&[i8], element: i8) -> &[i8] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[i8], element: i8) -> &[i8] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
-	pub fn add_first(&self, array: &&[u16], element: u16) -> &[u16] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, '1')       = ['1']
+	/// ArrayUtils.addFirst(['1'], '0')      = ['0', '1']
+	/// ArrayUtils.addFirst(['1', '0'], '1') = ['1', '1', '0']
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[u16], element: u16) -> &[u16] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
-	pub fn add_first(&self, array: &&[f64], element: f64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f64] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[f64], element: f64) -> &[f64] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
-	pub fn add_first(&self, array: &&[f32], element: f32) -> &[f32] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[f32], element: f32) -> &[f32] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
-	pub fn add_first(&self, array: &&[i32], element: i32) -> &[i32] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[i32], element: i32) -> &[i32] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
-	pub fn add_first(&self, array: &&[i64], element: i64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i64] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[i64], element: i64) -> &[i64] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
-	pub fn add_first(&self, array: &&[i16], element: i16) -> &[i16] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[i16], element: i16) -> &[i16] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
-	pub fn add_first<T>(&self, array: &&[T], element: &T) /* thrown(java.lang.IllegalArgumentException | java.lang.IndexOutOfBoundsException) */ -> &[T] {
-		return  if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element)? } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element, unless the element itself is null, in which case the return type is Object[]
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, null)      = IllegalArgumentException
+	/// ArrayUtils.addFirst(null, "a")       = ["a"]
+	/// ArrayUtils.addFirst(["a"], null)     = [null, "a"]
+	/// ArrayUtils.addFirst(["a"], "b")      = ["b", "a"]
+	/// ArrayUtils.addFirst(["a", "b"], "c") = ["c", "a", "b"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array the array to "add" the element to, may be {@code null}
+	/// @param element the object to add, may be {@code null}
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element. If both are null,
+	/// an IllegalArgumentException is thrown
+	/// @throws IllegalArgumentException if both arguments are null
+	/// @since 3.10
+	pub fn add_first<T>(array: &[T], element: T) -> &[T] {
+		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element)? } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
-	pub fn arraycopy<T>(&self, source: &T, source_pos: i32, dest_pos: i32, length: i32, allocator: &/* Java */ java::util::function::Function /**/) -> T {
+	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
+	/// @param <T>       the type.
+	/// @param source    the source array.
+	/// @param sourcePos starting position in the source array.
+	/// @param destPos   starting position in the destination data.
+	/// @param length    the number of array elements to be copied.
+	/// @param allocator allocates the array to populate and return.
+	/// @return dest
+	/// @throws IndexOutOfBoundsException if copying would cause access of data outside array bounds.
+	/// @throws ArrayStoreException       if an element in the {@code src} array could not be stored into the {@code dest} array because of a type
+	/// mismatch.
+	/// @throws NullPointerException      if either {@code src} or {@code dest} is {@code null}.
+	/// @since 3.15.0
+	pub fn arraycopy<T>(source: T, source_pos: i32, dest_pos: i32, length: i32, allocator: &/* Java */ java::util::function::Function /**/) -> T {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(source, source_pos, &allocator.apply(length), dest_pos, length);
 	}
 
-	pub fn arraycopy<T>(&self, source: &T, source_pos: i32, dest_pos: i32, length: i32, allocator: &/* Java */ java::util::function::Supplier /**/) -> T {
+	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
+	/// @param <T>       the type.
+	/// @param source    the source array.
+	/// @param sourcePos starting position in the source array.
+	/// @param destPos   starting position in the destination data.
+	/// @param length    the number of array elements to be copied.
+	/// @param allocator allocates the array to populate and return.
+	/// @return dest
+	/// @throws IndexOutOfBoundsException if copying would cause access of data outside array bounds.
+	/// @throws ArrayStoreException       if an element in the {@code src} array could not be stored into the {@code dest} array because of a type
+	/// mismatch.
+	/// @throws NullPointerException      if either {@code src} or {@code dest} is {@code null}.
+	/// @since 3.15.0
+	pub fn arraycopy<T>(source: T, source_pos: i32, dest_pos: i32, length: i32, allocator: &/* Java */ java::util::function::Supplier /**/) -> T {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(source, source_pos, &allocator.get(), dest_pos, length);
 	}
 
-	pub fn arraycopy<T>(&self, source: &T, source_pos: i32, dest: &T, dest_pos: i32, length: i32) -> T {
+	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
+	/// @param <T>       the type
+	/// @param source    the source array.
+	/// @param sourcePos starting position in the source array.
+	/// @param dest      the destination array.
+	/// @param destPos   starting position in the destination data.
+	/// @param length    the number of array elements to be copied.
+	/// @return dest
+	/// @throws IndexOutOfBoundsException if copying would cause access of data outside array bounds.
+	/// @throws ArrayStoreException       if an element in the {@code src} array could not be stored into the {@code dest} array because of a type
+	/// mismatch.
+	/// @throws NullPointerException      if either {@code src} or {@code dest} is {@code null}.
+	/// @since 3.15.0
+	pub fn arraycopy<T>(source: T, source_pos: i32, dest: T, dest_pos: i32, length: i32) -> T {
 		System::arraycopy(source, source_pos, dest, dest_pos, length);
 		return dest;
 	}
 
-	pub fn clone(&self, array: &&[bool]) -> &[bool] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[bool]) -> &[bool] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[i8]) -> &[i8] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[i8]) -> &[i8] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[u16]) -> &[u16] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[u16]) -> &[u16] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[f64]) -> &[f64] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[f64]) -> &[f64] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[f32]) -> &[f32] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[f32]) -> &[f32] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[i32]) -> &[i32] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[i32]) -> &[i32] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[i64]) -> &[i64] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[i64]) -> &[i64] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone(&self, array: &&[i16]) -> &[i16] {
-		return  if array != null { array.clone() } else { null };
+	/// Clones an array or returns {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the array to clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone(array: &[i16]) -> &[i16] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn clone<T>(&self, array: &&[T]) -> &[T] {
-		return  if array != null { array.clone() } else { null };
+	/// Shallow clones an array or returns {@code null}.
+	/// <p>
+	/// The objects in the array are not cloned, thus there is no special handling for multi-dimensional arrays.
+	/// </p>
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param <T>   the component type of the array
+	/// @param array the array to shallow clone, may be {@code null}
+	/// @return the cloned array, {@code null} if {@code null} input
+	pub fn clone<T>(array: &[T]) -> &[T] {
+		return if array != null { array.clone() } else { null };
 	}
 
-	pub fn contains(&self, array: &&[bool], value_to_find: bool) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[bool], value_to_find: bool) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[i8], value_to_find: i8) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(byte[])} and {@link Arrays#binarySearch(byte[], byte)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[i8], value_to_find: i8) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[u16], value_to_find: u16) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(char[])} and {@link Arrays#binarySearch(char[], char)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	/// @since 2.1
+	pub fn contains(array: &[u16], value_to_find: u16) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[f64], value_to_find: f64) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(double[])} and {@link Arrays#binarySearch(double[], double)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[f64], value_to_find: f64) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[f64], value_to_find: f64, tolerance: f64) -> bool {
+	/// Checks if a value falling within the given tolerance is in the
+	/// given array.  If the array contains a value within the inclusive range
+	/// defined by (value - tolerance) to (value + tolerance).
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array
+	/// is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(double[])} and {@link Arrays#binarySearch(double[], double)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @param tolerance  the array contains the tolerance of the search
+	/// @return true if value falling within tolerance is in array
+	pub fn contains(array: &[f64], value_to_find: f64, tolerance: f64) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0, tolerance) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[f32], value_to_find: f32) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(float[])} and {@link Arrays#binarySearch(float[], float)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[f32], value_to_find: f32) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[i32], value_to_find: i32) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(int[])} and {@link Arrays#binarySearch(int[], int)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[i32], value_to_find: i32) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[i64], value_to_find: i64) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(long[])} and {@link Arrays#binarySearch(long[], long)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[i64], value_to_find: i64) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Checks if the object is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(Object[], Comparator)} and {@link Arrays#binarySearch(Object[], Object)}.
+	/// </p>
+	/// @param array  the array to search, may be {@code null}.
+	/// @param objectToFind  the object to find, may be {@code null}.
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[()], object_to_find: ()) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains(&self, array: &&[i16], value_to_find: i16) -> bool {
+	/// Checks if the value is in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(short[])} and {@link Arrays#binarySearch(short[], short)}.
+	/// </p>
+	/// @param array  the array to search
+	/// @param valueToFind  the value to find
+	/// @return {@code true} if the array contains the object
+	pub fn contains(array: &[i16], value_to_find: i16) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
-	pub fn contains_any(&self, array: &&[i32], objects_to_find: i32) -> bool {
-		return IntStreams::of(objects_to_find).anyMatch(|e|org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
+	/// Checks if any of the ints are in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(int[])} and {@link Arrays#binarySearch(int[], int)}.
+	/// </p>
+	/// @param array         the array to search
+	/// @param objectsToFind any of the ints to find
+	/// @return {@code true} if the array contains any of the ints
+	/// @since 3.18.0
+	pub fn contains_any(array: &[i32], objects_to_find: &[i32]) -> bool {
+		return IntStreams::of(objects_to_find).anyMatch(|e| org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
 	}
 
-	pub fn contains_any(&self, array: &&[/* Java */ java::lang::Object /**/], objects_to_find: &/* Java */ java::lang::Object /**/) -> bool {
-		return Streams::of(objects_to_find).anyMatch(|e|org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
+	/// Checks if any of the objects are in the given array.
+	/// <p>
+	/// The method returns {@code false} if a {@code null} array is passed in.
+	/// </p>
+	/// <p>
+	/// If the {@code array} elements you are searching implement {@link Comparator}, consider whether it is worth using
+	/// {@link Arrays#sort(Object[], Comparator)} and {@link Arrays#binarySearch(Object[], Object)}.
+	/// </p>
+	/// @param array         the array to search, may be {@code null}.
+	/// @param objectsToFind any of the objects to find, may be {@code null}.
+	/// @return {@code true} if the array contains any of the objects
+	/// @since 3.13.0
+	pub fn contains_any(array: &[()], objects_to_find: &[()]) -> bool {
+		return Streams::of(objects_to_find).anyMatch(|e| org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
 	}
 
-	fn copy_array_grow1(&self, array: &/* Java */ java::lang::Object /**/, new_array_component_type: &/* Java */ java::lang::Class /**/) -> /* Java */ java::lang::Object /**/ {
+	/// Returns a copy of the given array of size 1 greater than the argument.
+	/// The last value of the array is left to the default value.
+	/// @param array The array to copy, must not be {@code null}.
+	/// @param newArrayComponentType If {@code array} is {@code null}, create a
+	/// size 1 array of this type.
+	/// @return A new copy of the array of size 1 greater than the input.
+	fn copy_array_grow1(array: (), new_array_component_type: &/* Java */ java::lang::Class /**/) -> () {
 		if array != null {
 			/* final */ let array_length: i32 = Array::getLength(array);
-			/* final */ let new_array: Object = Array::newInstance(&array.getClass().getComponentType(), array_length + 1);
+			/* final */ let new_array: () = Array::newInstance(&array.getClass().getComponentType(), array_length + 1);
 			System::arraycopy(array, 0, new_array, 0, array_length);
 			return new_array;
 		}
 		return Array::newInstance(new_array_component_type, 1);
 	}
 
-	pub fn get<T>(&self, array: &&[T], index: i32) -> T {
+	/// Gets the nTh element of an array or null if the index is out of bounds or the array is null.
+	/// @param <T> The type of array elements.
+	/// @param array The array to index.
+	/// @param index The index
+	/// @return the nTh element of an array or null if the index is out of bounds or the array is null.
+	/// @since 3.11
+	pub fn get<T>(array: &[T], index: i32) -> T {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get(array, index, null);
 	}
 
-	pub fn get<T>(&self, array: &&[T], index: i32, default_value: &T) -> T {
-		return  if org::apache::commons::lang3::array_utils::ArrayUtils::is_array_index_valid(array, index) { array[index] } else { default_value };
+	/// Gets the nTh element of an array or a default value if the index is out of bounds.
+	/// @param <T> The type of array elements.
+	/// @param array The array to index.
+	/// @param index The index
+	/// @param defaultValue The return value of the given index is out of bounds.
+	/// @return the nTh element of an array or a default value if the index is out of bounds.
+	/// @since 3.11
+	pub fn get<T>(array: &[T], index: i32, default_value: T) -> T {
+		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_array_index_valid(array, index) { array[index] } else { default_value };
 	}
 
-	pub fn get_component_type<T>(&self, array: &&[T]) -> /* Java */ java::lang::Class /**/ {
+	/// Gets an array's component type.
+	/// @param <T> The array type.
+	/// @param array The array.
+	/// @return The component type.
+	/// @since 3.13.0
+	pub fn get_component_type<T>(array: &[T]) -> /* Java */ java::lang::Class /**/ {
 		return ClassUtils::get_component_type(&ObjectUtils::get_class(array));
 	}
 
-	pub fn get_length(&self, array: &/* Java */ java::lang::Object /**/) -> i32 {
-		return  if array != null { Array::getLength(array) } else { 0 };
+	/// Gets the length of the specified array.
+	/// This method can deal with {@link Object} arrays and with primitive arrays.
+	/// <p>
+	/// If the input array is {@code null}, {@code 0} is returned.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.getLength(null)            = 0
+	/// ArrayUtils.getLength([])              = 0
+	/// ArrayUtils.getLength([null])          = 1
+	/// ArrayUtils.getLength([true, false])   = 2
+	/// ArrayUtils.getLength([1, 2, 3])       = 3
+	/// ArrayUtils.getLength(["a", "b", "c"]) = 3
+	/// </pre>
+	/// @param array  the array to retrieve the length from, may be {@code null}.
+	/// @return The length of the array, or {@code 0} if the array is {@code null}
+	/// @throws IllegalArgumentException if the object argument is not an array.
+	/// @since 2.1
+	pub fn get_length(array: ()) -> i32 {
+		return if array != null { Array::getLength(array) } else { 0 };
 	}
 
-	pub fn hash_code(&self, array: &/* Java */ java::lang::Object /**/) -> i32 {
+	/// Gets a hash code for an array handling multidimensional arrays correctly.
+	/// <p>
+	/// Multi-dimensional primitive arrays are also handled correctly by this method.
+	/// </p>
+	/// @param array  the array to get a hash code for, {@code null} returns zero
+	/// @return a hash code for the array
+	pub fn hash_code(array: ()) -> i32 {
 		return HashCodeBuilder::new().append(array).to_hash_code();
 	}
 
-	fn increment<K>(&self, occurrences: &/* Java */ java::util::Map /**/, boxed: &K) {
-		occurrences.computeIfAbsent(boxed, |k|MutableInt::new()).increment();
+	fn increment<K>(occurrences: HashMap<K, org::apache::commons::lang3::mutable::mutable_int::MutableInt>, boxed: K) {
+		occurrences.computeIfAbsent(boxed, |k| MutableInt::new()).increment();
 	}
 
-	pub fn indexes_of(&self, array: &&[bool], value_to_find: bool) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>
+	/// This method returns an empty BitSet for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[bool], value_to_find: bool) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[bool], value_to_find: bool, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns an empty BitSet for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null}
+	/// array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[bool], value_to_find: bool, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -528,11 +1611,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[i8], value_to_find: i8) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i8], value_to_find: i8) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[i8], value_to_find: i8, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i8], value_to_find: i8, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -548,11 +1648,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[u16], value_to_find: u16) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[u16], value_to_find: u16) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[u16], value_to_find: u16, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[u16], value_to_find: u16, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -568,15 +1685,44 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[f64], value_to_find: f64) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[f64], value_to_find: f64) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[f64], value_to_find: f64, tolerance: f64) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value within a given tolerance in the array.
+	/// <p>
+	/// This method will return all the indices of the value which fall between the region
+	/// defined by valueToFind - tolerance and valueToFind + tolerance, each time between the nearest integers.
+	/// </p>
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param tolerance tolerance of the search
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[f64], value_to_find: f64, tolerance: f64) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0, tolerance);
 	}
 
-	pub fn indexes_of(&self, array: &&[f64], value_to_find: f64, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[f64], value_to_find: f64, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -592,7 +1738,22 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[f64], value_to_find: f64, mut start_index: i32, tolerance: f64) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>
+	/// This method will return the indices of the values which fall between the region
+	/// defined by valueToFind - tolerance and valueToFind + tolerance, between the nearest integers.
+	/// </p>
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @param tolerance tolerance of the search
+	/// @return a BitSet of the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[f64], value_to_find: f64, mut start_index: i32, tolerance: f64) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -608,11 +1769,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[f32], value_to_find: f32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[f32], value_to_find: f32) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[f32], value_to_find: f32, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[f32], value_to_find: f32, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -628,11 +1806,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[i32], value_to_find: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i32], value_to_find: i32) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[i32], value_to_find: i32, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i32], value_to_find: i32, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -648,11 +1843,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[i64], value_to_find: i64) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i64], value_to_find: i64) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[i64], value_to_find: i64, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i64], value_to_find: i64, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -668,11 +1880,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given object in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}.
+	/// @param objectToFind  the object to find, may be {@code null}.
+	/// @return a BitSet of all the indices of the object within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[()], object_to_find: ()) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, object_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given object in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}.
+	/// @param objectToFind  the object to find, may be {@code null}.
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the object within the array starting at the index,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[()], object_to_find: (), mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -688,11 +1917,28 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn indexes_of(&self, array: &&[i16], value_to_find: i16) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i16], value_to_find: i16) -> /* Java */ java::util::BitSet /**/ {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
-	pub fn indexes_of(&self, array: &&[i16], value_to_find: i16, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
+	/// Finds the indices of the given value in the array starting at the given index.
+	/// <p>This method returns an empty BitSet for a {@code null} input array.</p>
+	/// <p>A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return an empty BitSet.</p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return a BitSet of all the indices of the value within the array,
+	/// an empty BitSet if not found or {@code null} array input
+	/// @since 3.10
+	pub fn indexes_of(array: &[i16], value_to_find: i16, mut start_index: i32) -> /* Java */ java::util::BitSet /**/ {
 		/* final */ let bit_set: BitSet = BitSet::new();
 		if array == null {
 			return bit_set;
@@ -708,267 +1954,423 @@ impl ArrayUtils {
 		return bit_set;
 	}
 
-	pub fn index_of(&self, array: &&[bool], value_to_find: bool) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[bool], value_to_find: bool) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[bool], value_to_find: bool, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null}
+	/// array input
+	pub fn index_of(array: &[bool], value_to_find: bool, start_index: i32) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if value_to_find == array[i] {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[i8], value_to_find: i8) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i8], value_to_find: i8) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[i8], value_to_find: i8, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i8], value_to_find: i8, start_index: i32) -> i32 {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if value_to_find == array[i] {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[u16], value_to_find: u16) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	/// @since 2.1
+	pub fn index_of(array: &[u16], value_to_find: u16) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[u16], value_to_find: u16, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	/// @since 2.1
+	pub fn index_of(array: &[u16], value_to_find: u16, start_index: i32) -> i32 {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if value_to_find == array[i] {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[f64], value_to_find: f64) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[f64], value_to_find: f64) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[f64], value_to_find: f64, tolerance: f64) -> i32 {
+	/// Finds the index of the given value within a given tolerance in the array.
+	/// This method will return the index of the first value which falls between the region
+	/// defined by valueToFind - tolerance and valueToFind + tolerance.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param tolerance tolerance of the search
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[f64], value_to_find: f64, tolerance: f64) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0, tolerance);
 	}
 
-	pub fn index_of(&self, array: &&[f64], value_to_find: f64, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[f64], value_to_find: f64, start_index: i32) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let search_na_n: bool = Double::isNaN(value_to_find);
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					/* final */ let element: f64 = array[i];
-					if value_to_find == element || search_na_n && Double::isNaN(element) {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			/* final */ let element: f64 = array[i];
+			if value_to_find == element || search_na_n && Double::isNaN(element) {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[f64], value_to_find: f64, start_index: i32, tolerance: f64) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// This method will return the index of the first value which falls between the region
+	/// defined by valueToFind - tolerance and valueToFind + tolerance.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @param tolerance tolerance of the search
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[f64], value_to_find: f64, start_index: i32, tolerance: f64) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let min: f64 = value_to_find - tolerance;
 		/* final */ let max: f64 = value_to_find + tolerance;
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if array[i] >= min && array[i] <= max {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if array[i] >= min && array[i] <= max {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[f32], value_to_find: f32) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[f32], value_to_find: f32) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[f32], value_to_find: f32, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[f32], value_to_find: f32, start_index: i32) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let search_na_n: bool = Float::isNaN(value_to_find);
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					/* final */ let element: f32 = array[i];
-					if value_to_find == element || search_na_n && Float::isNaN(element) {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			/* final */ let element: f32 = array[i];
+			if value_to_find == element || search_na_n && Float::isNaN(element) {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[i32], value_to_find: i32) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i32], value_to_find: i32) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[i32], value_to_find: i32, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i32], value_to_find: i32, start_index: i32) -> i32 {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if value_to_find == array[i] {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[i64], value_to_find: i64) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array the array to search for the object, may be {@code null}
+	/// @param valueToFind the value to find
+	/// @return the index of the value within the array, {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null}
+	/// array input
+	pub fn index_of(array: &[i64], value_to_find: i64) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[i64], value_to_find: i64, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i64], value_to_find: i64, start_index: i32) -> i32 {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if value_to_find == array[i] {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/) -> i32 {
+	/// Finds the index of the given object in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}.
+	/// @param objectToFind  the object to find, may be {@code null}.
+	/// @return the index of the object within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[()], object_to_find: ()) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/, mut start_index: i32) -> i32 {
+	/// Finds the index of the given object in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}.
+	/// @param objectToFind  the object to find, may be {@code null}.
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the object within the array starting at the index,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[()], object_to_find: (), mut start_index: i32) -> i32 {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
 		start_index = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
 		if object_to_find == null {
-			 {
-				let i: i32 = start_index;
-				while i < array.length {
-					{
-						if array[i] == null {
-							return i;
-						}
-					}
-					i += 1;
-				 }
-			 }
-	
+			for i in start_index..array.length {
+				if array[i] == null {
+					return i;
+				}
+			}
 		} else {
-			 {
-				let i: i32 = start_index;
-				while i < array.length {
-					{
-						if object_to_find.equals(array[i]) {
-							return i;
-						}
-					}
-					i += 1;
-				 }
-			 }
-	
+			for i in start_index..array.length {
+				if object_to_find.equals(array[i]) {
+					return i;
+				}
+			}
 		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn index_of(&self, array: &&[i16], value_to_find: i16) -> i32 {
+	/// Finds the index of the given value in the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i16], value_to_find: i16) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
-	pub fn index_of(&self, array: &&[i16], value_to_find: i16, start_index: i32) -> i32 {
+	/// Finds the index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex is treated as zero. A startIndex larger than the array
+	/// length will return {@link #INDEX_NOT_FOUND} ({@code -1}).
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the index to start searching at
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn index_of(array: &[i16], value_to_find: i16, start_index: i32) -> i32 {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		 {
-			let i: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
-			while i < array.length {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+			if value_to_find == array[i] {
+				return i;
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[bool], values: bool) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[bool] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[bool], values: &[bool]) -> &[bool] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [bool; array.length + values.length] = [false; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -981,15 +2383,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[i8], values: i8) -> &[i8] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[i8], values: &[i8]) -> &[i8] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
-		if .isEmpty(values) {
+		if .is_empty(values) {
 			return .clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [i8; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1002,15 +2418,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[u16], values: u16) -> &[u16] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[u16], values: &[u16]) -> &[u16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
-		if .isEmpty(values) {
+		if .is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [Option<char>; array.length + values.length] = [None; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1023,15 +2453,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[f64], values: f64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f64] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[f64], values: &[f64]) -> &[f64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [f64; array.length + values.length] = [0.0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1044,15 +2488,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[f32], values: f32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f32] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[f32], values: &[f32]) -> &[f32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
-		if .isEmpty(values) {
+		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [f32; array.length + values.length] = [0.0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1065,15 +2523,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[i32], values: i32) -> &[i32] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[i32], values: &[i32]) -> &[i32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
-		if .isEmpty(values) {
+		if .is_empty(values) {
 			return .clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [i32; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1086,15 +2558,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[i64], values: i64) -> &[i64] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[i64], values: &[i64]) -> &[i64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [i64; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1107,15 +2593,29 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert(&self, index: i32, array: &&[i16], values: i16) -> &[i16] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert(index: i32, array: &[i16], values: &[i16]) -> &[i16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
-		if .isEmpty(values) {
-			return .clone(array);
+		if .is_empty(values) {
+			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
 		/* final */ let result: [i16; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -1128,7 +2628,22 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn insert<T>(&self, index: i32, array: &&[T], values: &T) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[T] {
+	/// Inserts elements into an array at the given index (starting from zero).
+	/// <p>When an array is returned, it is always a new array.</p>
+	/// <pre>
+	/// ArrayUtils.insert(index, null, null)      = null
+	/// ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+	/// ArrayUtils.insert(index, null, values)    = null
+	/// </pre>
+	/// @param <T> The type of elements in {@code array} and {@code values}
+	/// @param index the position within {@code array} to insert the new values
+	/// @param array the array to insert the values into, may be {@code null}
+	/// @param values the new values to insert, may be {@code null}
+	/// @return The new array or {@code null} if the given array is {@code null}.
+	/// @throws IndexOutOfBoundsException if {@code array} is provided
+	/// and either {@code index < 0} or {@code index > array.length}
+	/// @since 3.6
+	pub fn insert<T>(index: i32, array: &[T], values: &[T]) -> &[T] {
 		/* 
 	         * Note on use of @SafeVarargs:
 	         *
@@ -1137,17 +2652,17 @@ impl ArrayUtils {
 	         * array, by inspecting the component type of 'array'.
 	         */ 
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
 		}
-		/* final */ let type: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+		/* final */ let type_: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		/* final */ let length: i32 = array.length + values.length;
-		/* final */ let result: Vec<T> = org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type, length);
+		/* final */ let result: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type_, length);
 		System::arraycopy(values, 0, result, index, values.length);
 		if index > 0 {
 			System::arraycopy(array, 0, result, 0, index);
@@ -1158,458 +2673,713 @@ impl ArrayUtils {
 		return result;
 	}
 
-	fn is_array_empty(&self, array: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Checks if an array is empty or {@code null}.
+	/// @param array the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	fn is_array_empty(array: ()) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) == 0;
 	}
 
-	pub fn is_array_index_valid<T>(&self, array: &&[T], index: i32) -> bool {
+	/// Tests whether a given array can safely be accessed at the given index.
+	/// <pre>
+	/// ArrayUtils.isArrayIndexValid(null, 0)       = false
+	/// ArrayUtils.isArrayIndexValid([], 0)         = false
+	/// ArrayUtils.isArrayIndexValid(["a"], 0)      = true
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array the array to inspect, may be {@code null}.
+	/// @param index the index of the array to be inspected
+	/// @return Whether the given index is safely-accessible in the given array
+	/// @since 3.8
+	pub fn is_array_index_valid<T>(array: &[T], index: i32) -> bool {
 		return index >= 0 && org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) > index;
 	}
 
-	pub fn is_empty(&self, array: &&[bool]) -> bool {
+	/// Tests whether an array of primitive booleans is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[bool]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[i8]) -> bool {
+	/// Tests whether an array of primitive bytes is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[i8]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[u16]) -> bool {
+	/// Tests whether an array of primitive chars is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[u16]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[f64]) -> bool {
+	/// Tests whether an array of primitive doubles is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[f64]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[f32]) -> bool {
+	/// Tests whether an array of primitive floats is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[f32]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[i32]) -> bool {
+	/// Tests whether an array of primitive ints is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[i32]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[i64]) -> bool {
+	/// Tests whether an array of primitive longs is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[i64]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[/* Java */ java::lang::Object /**/]) -> bool {
+	/// Tests whether an array of Objects is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[()]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_empty(&self, array: &&[i16]) -> bool {
+	/// Tests whether an array of primitive shorts is empty or {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is empty or {@code null}
+	/// @since 2.1
+	pub fn is_empty(array: &[i16]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
-	pub fn is_equals(&self, array1: &/* Java */ java::lang::Object /**/, array2: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Tests whether two arrays have equal content, using equals(), handling multidimensional arrays
+	/// correctly.
+	/// <p>
+	/// Multi-dimensional primitive arrays are also handled correctly by this method.
+	/// </p>
+	/// @param array1  the left-hand side array to compare, may be {@code null}
+	/// @param array2  the right-hand side array to compare, may be {@code null}
+	/// @return {@code true} if the arrays are equal
+	/// @deprecated this method has been replaced by {@code java.util.Objects.deepEquals(Object, Object)} and will be
+	/// removed from future releases.
+	pub fn is_equals(array1: (), array2: ()) -> bool {
 		return EqualsBuilder::new().append(array1, array2).is_equals();
 	}
 
-	pub fn is_not_empty(&self, array: &&[bool]) -> bool {
+	/// Tests whether an array of primitive booleans is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[bool]) -> bool {
 		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
-	pub fn is_not_empty(&self, array: &&[i8]) -> bool {
+	/// Tests whether an array of primitive bytes is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[i8]) -> bool {
 		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
-	pub fn is_not_empty(&self, array: &&[u16]) -> bool {
-		return !.isEmpty(array);
+	/// Tests whether an array of primitive chars is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[u16]) -> bool {
+		return !.is_empty(array);
 	}
 
-	pub fn is_not_empty(&self, array: &&[f64]) -> bool {
+	/// Tests whether an array of primitive doubles is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[f64]) -> bool {
 		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
-	pub fn is_not_empty(&self, array: &&[f32]) -> bool {
-		return !.isEmpty(array);
+	/// Tests whether an array of primitive floats is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[f32]) -> bool {
+		return !.is_empty(array);
 	}
 
-	pub fn is_not_empty(&self, array: &&[i32]) -> bool {
-		return !.isEmpty(array);
+	/// Tests whether an array of primitive ints is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[i32]) -> bool {
+		return !.is_empty(array);
 	}
 
-	pub fn is_not_empty(&self, array: &&[i64]) -> bool {
-		return !.isEmpty(array);
-	}
-
-	pub fn is_not_empty(&self, array: &&[i16]) -> bool {
+	/// Tests whether an array of primitive longs is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[i64]) -> bool {
 		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
-	pub fn is_not_empty<T>(&self, array: &&[T]) -> bool {
+	/// Tests whether an array of primitive shorts is not empty and not {@code null}.
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty(array: &[i16]) -> bool {
+		return !.is_empty(array);
+	}
+
+	/// Tests whether an array of Objects is not empty and not {@code null}.
+	/// @param <T> the component type of the array
+	/// @param array  the array to test
+	/// @return {@code true} if the array is not empty and not {@code null}
+	/// @since 2.5
+	pub fn is_not_empty<T>(array: &[T]) -> bool {
 		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
-	pub fn is_same_length(&self, array1: &&[bool], array2: &&[bool]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[bool], array2: &[bool]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[i8], array2: &&[i8]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[i8], array2: &[i8]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[u16], array2: &&[u16]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[u16], array2: &[u16]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[f64], array2: &&[f64]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[f64], array2: &[f64]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[f32], array2: &&[f32]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[f32], array2: &[f32]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[i32], array2: &&[i32]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[i32], array2: &[i32]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[i64], array2: &&[i64]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[i64], array2: &[i64]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &/* Java */ java::lang::Object /**/, array2: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// <p>
+	/// Any multi-dimensional aspects of the arrays are ignored.
+	/// </p>
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	/// @since 3.11
+	pub fn is_same_length(array1: (), array2: ()) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[/* Java */ java::lang::Object /**/], array2: &&[/* Java */ java::lang::Object /**/]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// <p>
+	/// Any multi-dimensional aspects of the arrays are ignored.
+	/// </p>
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[()], array2: &[()]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_length(&self, array1: &&[i16], array2: &&[i16]) -> bool {
+	/// Tests whether two arrays are the same length, treating
+	/// {@code null} arrays as length {@code 0}.
+	/// @param array1 the first array, may be {@code null}
+	/// @param array2 the second array, may be {@code null}
+	/// @return {@code true} if length of arrays matches, treating
+	/// {@code null} as an empty array
+	pub fn is_same_length(array1: &[i16], array2: &[i16]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
-	pub fn is_same_type(&self, array1: &/* Java */ java::lang::Object /**/, array2: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalArgumentException) */ -> bool {
+	/// Tests whether two arrays are the same type taking into account
+	/// multidimensional arrays.
+	/// @param array1 the first array, must not be {@code null}
+	/// @param array2 the second array, must not be {@code null}
+	/// @return {@code true} if type of arrays matches
+	/// @throws IllegalArgumentException if either array is {@code null}
+	pub fn is_same_type(array1: (), array2: ()) -> bool {
 		if array1 == null || array2 == null {
 			return Err(IllegalArgumentException::new("The Array must not be null"));
 		}
 		return array1.getClass().getName().equals(&array2.getClass().getName());
 	}
 
-	pub fn is_sorted(&self, array: &&[bool]) -> bool {
+	/// Tests whether whether the provided array is sorted according to natural ordering
+	/// ({@code false} before {@code true}).
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[bool]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: bool = array[0];
+		let mut previous: bool = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: bool = array[i];
-					if BooleanUtils::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: bool = array[i];
+			if BooleanUtils::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[i8]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[i8]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: i8 = array[0];
+		let mut previous: i8 = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: i8 = array[i];
-					if Byte::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: i8 = array[i];
+			if Byte::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[u16]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[u16]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: char = array[0];
+		let mut previous: char = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: char = array[i];
-					if CharUtils::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: char = array[i];
+			if CharUtils::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[f64]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[f64]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: f64 = array[0];
+		let mut previous: f64 = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: f64 = array[i];
-					if Double::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: f64 = array[i];
+			if Double::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[f32]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[f32]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: f32 = array[0];
+		let mut previous: f32 = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: f32 = array[i];
-					if Float::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: f32 = array[i];
+			if Float::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[i32]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[i32]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: i32 = array[0];
+		let mut previous: i32 = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: i32 = array[i];
-					if Integer::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: i32 = array[i];
+			if Integer::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[i64]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[i64]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: i64 = array[0];
+		let mut previous: i64 = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: i64 = array[i];
-					if Long::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: i64 = array[i];
+			if Long::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted(&self, array: &&[i16]) -> bool {
+	/// Tests whether the provided array is sorted according to natural ordering.
+	/// @param array the array to check
+	/// @return whether the array is sorted according to natural ordering
+	/// @since 3.4
+	pub fn is_sorted(array: &[i16]) -> bool {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: i16 = array[0];
+		let mut previous: i16 = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: i16 = array[i];
-					if Short::compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: i16 = array[i];
+			if Short::compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn is_sorted<T: /* Java */ java::lang::Comparable /**/>(&self, array: &&[T]) -> bool {
+	/// Tests whether the provided array is sorted according to the class's
+	/// {@code compareTo} method.
+	/// @param array the array to check
+	/// @param <T> the datatype of the array to check, it must implement {@link Comparable}
+	/// @return whether the array is sorted
+	/// @since 3.4
+	pub fn is_sorted<T: /* Java */ java::lang::Comparable /**/>(array: &[T]) -> bool {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::is_sorted(array, Comparable::compareTo);
 	}
 
-	pub fn is_sorted<T>(&self, array: &&[T], comparator: &/* Java */ java::util::Comparator /**/) -> bool {
+	/// Tests whether the provided array is sorted according to the provided {@link Comparator}.
+	/// @param array the array to check
+	/// @param comparator the {@link Comparator} to compare over
+	/// @param <T> the datatype of the array
+	/// @return whether the array is sorted
+	/// @throws NullPointerException if {@code comparator} is {@code null}
+	/// @since 3.4
+	pub fn is_sorted<T>(array: &[T], comparator: &/* Java */ java::util::Comparator /**/) -> bool {
 		Objects::requireNonNull(comparator, "comparator");
 		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
-		let previous: T = array[0];
+		let mut previous: T = array[0];
 		/* final */ let n: i32 = array.length;
-		 {
-			let i: i32 = 1;
-			while i < n {
-				{
-					/* final */ let current: T = array[i];
-					if comparator.compare(previous, current) > 0 {
-						return false;
-					}
-					previous = current;
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 1..n {
+			/* final */ let current: T = array[i];
+			if comparator.compare(previous, current) > 0 {
+				return false;
+			}
+			previous = current;
+		}
 		return true;
 	}
 
-	pub fn last_index_of(&self, array: &&[bool], value_to_find: bool) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) if
+	/// {@code null} array input.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[bool], value_to_find: bool) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[bool], value_to_find: bool, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than
+	/// the array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[bool], value_to_find: bool, mut start_index: i32) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[i8], value_to_find: i8) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i8], value_to_find: i8) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[i8], value_to_find: i8, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i8], value_to_find: i8, mut start_index: i32) -> i32 {
 		if array == null || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[u16], value_to_find: u16) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	/// @since 2.1
+	pub fn last_index_of(array: &[u16], value_to_find: u16) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[u16], value_to_find: u16, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	/// @since 2.1
+	pub fn last_index_of(array: &[u16], value_to_find: u16, mut start_index: i32) -> i32 {
 		if array == null || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[f64], value_to_find: f64) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[f64], value_to_find: f64) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[f64], value_to_find: f64, tolerance: f64) -> i32 {
+	/// Finds the last index of the given value within a given tolerance in the array.
+	/// This method will return the index of the last value which falls between the region
+	/// defined by valueToFind - tolerance and valueToFind + tolerance.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to search for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param tolerance tolerance of the search
+	/// @return the index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[f64], value_to_find: f64, tolerance: f64) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE, tolerance);
 	}
 
-	pub fn last_index_of(&self, array: &&[f64], value_to_find: f64, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[f64], value_to_find: f64, mut start_index: i32) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[f64], value_to_find: f64, mut start_index: i32, tolerance: f64) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// This method will return the index of the last value which falls between the region
+	/// defined by valueToFind - tolerance and valueToFind + tolerance.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @param tolerance  search for value within plus/minus this amount
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[f64], value_to_find: f64, mut start_index: i32, tolerance: f64) -> i32 {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
@@ -1618,104 +3388,176 @@ impl ArrayUtils {
 		}
 		/* final */ let min: f64 = value_to_find - tolerance;
 		/* final */ let max: f64 = value_to_find + tolerance;
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if array[i] >= min && array[i] <= max {
-						return i;
-					}
+				if array[i] >= min && array[i] <= max {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[f32], value_to_find: f32) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[f32], value_to_find: f32) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[f32], value_to_find: f32, mut start_index: i32) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[f32], value_to_find: f32, mut start_index: i32) -> i32 {
+		if .is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[i32], value_to_find: i32) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i32], value_to_find: i32) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[i32], value_to_find: i32, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i32], value_to_find: i32, mut start_index: i32) -> i32 {
 		if array == null || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[i64], value_to_find: i64) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i64], value_to_find: i64) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[i64], value_to_find: i64, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i64], value_to_find: i64, mut start_index: i32) -> i32 {
 		if array == null || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/) -> i32 {
+	/// Finds the last index of the given object within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param objectToFind  the object to find, may be {@code null}
+	/// @return the last index of the object within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[()], object_to_find: ()) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, object_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[/* Java */ java::lang::Object /**/], object_to_find: &/* Java */ java::lang::Object /**/, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given object in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than
+	/// the array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param objectToFind  the object to find, may be {@code null}
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the object within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[()], object_to_find: (), mut start_index: i32) -> i32 {
 		if array == null || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
@@ -1723,201 +3565,686 @@ impl ArrayUtils {
 			start_index = array.length - 1;
 		}
 		if object_to_find == null {
-			 {
-				let i: i32 = start_index;
+			{
+				let mut i: i32 = start_index;
 				while i >= 0 {
-					{
-						if array[i] == null {
-							return i;
-						}
+					if array[i] == null {
+						return i;
 					}
 					i -= 1;
-				 }
-			 }
-	
+				}
+			}
 		} else if array.getClass().getComponentType().isInstance(object_to_find) {
-			 {
-				let i: i32 = start_index;
+			{
+				let mut i: i32 = start_index;
 				while i >= 0 {
-					{
-						if object_to_find.equals(array[i]) {
-							return i;
-						}
+					if object_to_find.equals(array[i]) {
+						return i;
 					}
 					i -= 1;
-				 }
-			 }
-	
+				}
+			}
 		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, array: &&[i16], value_to_find: i16) -> i32 {
+	/// Finds the last index of the given value within the array.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to traverse backwards looking for the object, may be {@code null}
+	/// @param valueToFind  the object to find
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i16], value_to_find: i16) -> i32 {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
-	pub fn last_index_of(&self, array: &&[i16], value_to_find: i16, mut start_index: i32) -> i32 {
+	/// Finds the last index of the given value in the array starting at the given index.
+	/// <p>
+	/// This method returns {@link #INDEX_NOT_FOUND} ({@code -1}) for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// A negative startIndex will return {@link #INDEX_NOT_FOUND} ({@code -1}). A startIndex larger than the
+	/// array length will search from the end of the array.
+	/// </p>
+	/// @param array  the array to traverse for looking for the object, may be {@code null}
+	/// @param valueToFind  the value to find
+	/// @param startIndex  the start index to traverse backwards from
+	/// @return the last index of the value within the array,
+	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
+	pub fn last_index_of(array: &[i16], value_to_find: i16, mut start_index: i32) -> i32 {
 		if array == null || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
 			start_index = array.length - 1;
 		}
-		 {
-			let i: i32 = start_index;
+		{
+			let mut i: i32 = start_index;
 			while i >= 0 {
-				{
-					if value_to_find == array[i] {
-						return i;
-					}
+				if value_to_find == array[i] {
+					return i;
 				}
 				i -= 1;
-			 }
-		 }
-	
+			}
+		}
 		return self.INDEX_NOT_FOUND;
 	}
 
-	fn map<T, R, E: /* Java */ java::lang::Throwable /**/>(&self, array: &&[T], component_type: &/* Java */ java::lang::Class /**/, mapper: &org::apache::commons::lang3::function::failable_function::FailableFunction) /* thrown(E) */ -> &[R] {
-		return ArrayFill::fill(&org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(component_type, array.length), |i|mapper.apply(array[i]))?;
+	/// Maps elements from an array into elements of a new array of a given type, while mapping old elements to new elements.
+	/// @param <T>           The input array type.
+	/// @param <R>           The output array type.
+	/// @param <E>           The type of exceptions thrown when the mapper function fails.
+	/// @param array         The input array.
+	/// @param componentType the component type of the result array.
+	/// @param mapper        a non-interfering, stateless function to apply to each element
+	/// @return a new array
+	/// @throws E Thrown when the mapper function fails.
+	fn map<T, R, E: /* Java */ java::lang::Throwable /**/>(array: &[T], component_type: &/* Java */ java::lang::Class /**/, mapper: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> &[R] {
+		return ArrayFill::fill(&org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(component_type, array.length), |i| mapper.apply(array[i]))?;
 	}
 
-	fn max0(&self, other: i32) -> i32 {
+	fn max0(other: i32) -> i32 {
 		return Math::max(0, other);
 	}
 
-	pub fn new_instance<T>(&self, component_type: &/* Java */ java::lang::Class /**/, length: i32) -> &[T] {
-		return Array::newInstance(component_type, length) as Vec<T>;
+	/// Delegates to {@link Array#newInstance(Class,int)} using generics.
+	/// @param <T> The array type.
+	/// @param componentType The array class.
+	/// @param length the array length
+	/// @return The new array.
+	/// @throws NullPointerException if the specified {@code componentType} parameter is null.
+	/// @since 3.13.0
+	pub fn new_instance<T>(component_type: &/* Java */ java::lang::Class /**/, length: i32) -> &[T] {
+		return Array::newInstance(component_type, length) as [T; _];
 	}
 
-	pub fn null_to<T>(&self, array: &&[T], default_array: &&[T]) -> &[T] {
-		return  if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { default_array } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns a default array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param <T> The array type.
+	/// @param array  the array to check for {@code null} or empty
+	/// @param defaultArray A default array, usually empty.
+	/// @return the same array, or defaultArray if {@code null} or empty input.
+	/// @since 3.15.0
+	pub fn null_to<T>(array: &[T], default_array: &[T]) -> &[T] {
+		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { default_array } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[bool]) -> &[bool] {
-		return  if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_BOOLEAN_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[bool]) -> &[bool] {
+		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_BOOLEAN_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Boolean /**/]) -> &[/* Java */ java::lang::Boolean /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[bool]) -> &[bool] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_BOOLEAN_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[i8]) -> &[i8] {
-		return  if .isEmpty(array) { self.EMPTY_BYTE_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i8]) -> &[i8] {
+		return if .is_empty(array) { self.EMPTY_BYTE_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Byte /**/]) -> &[/* Java */ java::lang::Byte /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i8]) -> &[i8] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_BYTE_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[u16]) -> &[u16] {
-		return  if .isEmpty(array) { self.EMPTY_CHAR_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[u16]) -> &[u16] {
+		return if .is_empty(array) { self.EMPTY_CHAR_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Character /**/]) -> &[/* Java */ java::lang::Character /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[u16]) -> &[u16] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_CHARACTER_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Class /**/]) -> &[/* Java */ java::lang::Class /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 3.2
+	pub fn null_to_empty(array: &[/* Java */ java::lang::Class /**/]) -> &[/* Java */ java::lang::Class /**/] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_CLASS_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[f64]) -> &[f64] {
-		return  if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_DOUBLE_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[f64]) -> &[f64] {
+		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_DOUBLE_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Double /**/]) -> &[/* Java */ java::lang::Double /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[f64]) -> &[f64] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_DOUBLE_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[f32]) -> &[f32] {
-		return  if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_FLOAT_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[f32]) -> &[f32] {
+		return if .is_empty(array) { self.EMPTY_FLOAT_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Float /**/]) -> &[/* Java */ java::lang::Float /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[f32]) -> &[f32] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_FLOAT_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[i32]) -> &[i32] {
-		return  if .isEmpty(array) { self.EMPTY_INT_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i32]) -> &[i32] {
+		return if .is_empty(array) { self.EMPTY_INT_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Integer /**/]) -> &[/* Java */ java::lang::Integer /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i32]) -> &[i32] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_INTEGER_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[i64]) -> &[i64] {
-		return  if .isEmpty(array) { self.EMPTY_LONG_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i64]) -> &[i64] {
+		return if .is_empty(array) { self.EMPTY_LONG_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Long /**/]) -> &[/* Java */ java::lang::Long /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i64]) -> &[i64] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_LONG_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Object /**/]) -> &[/* Java */ java::lang::Object /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[()]) -> &[()] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[i16]) -> &[i16] {
-		return  if .isEmpty(array) { self.EMPTY_SHORT_ARRAY } else { array };
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i16]) -> &[i16] {
+		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_SHORT_ARRAY } else { array };
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::Short /**/]) -> &[/* Java */ java::lang::Short /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[i16]) -> &[i16] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_SHORT_OBJECT_ARRAY);
 	}
 
-	pub fn null_to_empty(&self, array: &&[/* Java */ java::lang::String /**/]) -> &[/* Java */ java::lang::String /**/] {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// As a memory optimizing technique an empty array passed in will be overridden with
+	/// the empty {@code public static} references in this class.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @return the same array, {@code public static} empty array if {@code null} or empty input
+	/// @since 2.5
+	pub fn null_to_empty(array: &[String]) -> &[String] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_STRING_ARRAY);
 	}
 
-	pub fn null_to_empty<T>(&self, array: &&[T], type: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ -> &[T] {
-		if type == null {
+	/// Defensive programming technique to change a {@code null}
+	/// reference to an empty one.
+	/// <p>
+	/// This method returns an empty array for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to check for {@code null} or empty
+	/// @param type   the class representation of the desired array
+	/// @param <T>  the class type
+	/// @return the same array, {@code public static} empty array if {@code null}
+	/// @throws IllegalArgumentException if the type argument is null
+	/// @since 3.5
+	pub fn null_to_empty<T>(array: &[T], type_: &/* Java */ java::lang::Class /**/) -> &[T] {
+		if type_ == null {
 			return Err(IllegalArgumentException::new("The type must not be null"));
 		}
 		if array == null {
-			return type.cast(&Array::newInstance(&type.getComponentType(), 0));
+			return type_.cast(&Array::newInstance(&type_.getComponentType(), 0));
 		}
 		return array;
 	}
 
-	fn random(&self) -> /* Java */ java::util::concurrent::ThreadLocalRandom /**/ {
+	/// Gets the {@link ThreadLocalRandom} for {@code shuffle} methods that don't take a {@link Random} argument.
+	/// @return the current ThreadLocalRandom.
+	fn random() -> /* Java */ java::util::concurrent::ThreadLocalRandom /**/ {
 		return ThreadLocalRandom::current();
 	}
 
-	pub fn remove(&self, array: &&[bool], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<bool>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([true], 0)              = []
+	/// ArrayUtils.remove([true, false], 0)       = [false]
+	/// ArrayUtils.remove([true, false], 1)       = [true]
+	/// ArrayUtils.remove([true, true, false], 1) = [true, false]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[bool], index: i32) -> &[bool] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [bool; _];
 	}
 
-	pub fn remove(&self, array: &&[i8], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<i8>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([1], 0)          = []
+	/// ArrayUtils.remove([1, 0], 0)       = [0]
+	/// ArrayUtils.remove([1, 0], 1)       = [1]
+	/// ArrayUtils.remove([1, 0, 1], 1)    = [1, 1]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[i8], index: i32) -> &[i8] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [i8; _];
 	}
 
-	pub fn remove(&self, array: &&[u16], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<char>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove(['a'], 0)           = []
+	/// ArrayUtils.remove(['a', 'b'], 0)      = ['b']
+	/// ArrayUtils.remove(['a', 'b'], 1)      = ['a']
+	/// ArrayUtils.remove(['a', 'b', 'c'], 1) = ['a', 'c']
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[u16], index: i32) -> &[u16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [char; _];
 	}
 
-	pub fn remove(&self, array: &&[f64], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<f64>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([1.1], 0)           = []
+	/// ArrayUtils.remove([2.5, 6.0], 0)      = [6.0]
+	/// ArrayUtils.remove([2.5, 6.0], 1)      = [2.5]
+	/// ArrayUtils.remove([2.5, 6.0, 3.8], 1) = [2.5, 3.8]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[f64], index: i32) -> &[f64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [f64; _];
 	}
 
-	pub fn remove(&self, array: &&[f32], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<f32>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([1.1], 0)           = []
+	/// ArrayUtils.remove([2.5, 6.0], 0)      = [6.0]
+	/// ArrayUtils.remove([2.5, 6.0], 1)      = [2.5]
+	/// ArrayUtils.remove([2.5, 6.0, 3.8], 1) = [2.5, 3.8]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[f32], index: i32) -> &[f32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [f32; _];
 	}
 
-	pub fn remove(&self, array: &&[i32], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<i32>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([1], 0)         = []
+	/// ArrayUtils.remove([2, 6], 0)      = [6]
+	/// ArrayUtils.remove([2, 6], 1)      = [2]
+	/// ArrayUtils.remove([2, 6, 3], 1)   = [2, 3]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[i32], index: i32) -> &[i32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [i32; _];
 	}
 
-	pub fn remove(&self, array: &&[i64], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<i64>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([1], 0)         = []
+	/// ArrayUtils.remove([2, 6], 0)      = [6]
+	/// ArrayUtils.remove([2, 6], 1)      = [2]
+	/// ArrayUtils.remove([2, 6, 3], 1)   = [2, 3]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[i64], index: i32) -> &[i64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [i64; _];
 	}
 
-	fn remove(&self, array: &/* Java */ java::lang::Object /**/, index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	fn remove(array: (), index: i32) -> () {
 		/* final */ let length: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
 		if index < 0 || index >= length {
-			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + length));
+			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {length}")));
 		}
-		/* final */ let result: Object = Array::newInstance(&array.getClass().getComponentType(), length - 1);
+		/* final */ let result: () = Array::newInstance(&array.getClass().getComponentType(), length - 1);
 		System::arraycopy(array, 0, result, 0, index);
 		if index < length - 1 {
 			System::arraycopy(array, index + 1, result, index, length - index - 1);
@@ -1925,58 +4252,301 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn remove(&self, array: &&[i16], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<i16>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove([1], 0)         = []
+	/// ArrayUtils.remove([2, 6], 0)      = [6]
+	/// ArrayUtils.remove([2, 6], 1)      = [2]
+	/// ArrayUtils.remove([2, 6, 3], 1)   = [2, 3]
+	/// </pre>
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove(array: &[i16], index: i32) -> &[i16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [i16; _];
 	}
 
-	pub fn remove<T>(&self, array: &&[T], index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as Vec<T>;
+	/// Removes the element at the specified position from the specified array.
+	/// All subsequent elements are shifted to the left (subtracts one from
+	/// their indices).
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the element on the specified position. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.remove(["a"], 0)           = []
+	/// ArrayUtils.remove(["a", "b"], 0)      = ["b"]
+	/// ArrayUtils.remove(["a", "b"], 1)      = ["a"]
+	/// ArrayUtils.remove(["a", "b", "c"], 1) = ["a", "c"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array  the array to remove the element from, may not be {@code null}
+	/// @param index  the position of the element to be removed
+	/// @return A new array containing the existing elements except the element
+	/// at the specified position.
+	/// @throws IndexOutOfBoundsException if the index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 2.1
+	pub fn remove<T>(array: &[T], index: i32) -> &[T] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as (), index)? as [T; _];
 	}
 
-	pub fn remove_all(&self, array: &&[bool], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<bool>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([true, false, true], 0, 2) = [false]
+	/// ArrayUtils.removeAll([true, false, true], 1, 2) = [true]
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[bool], indices: &[i32]) -> &[bool] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [bool; _];
 	}
 
-	pub fn remove_all(&self, array: &&[i8], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<i8>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[i8], indices: &[i32]) -> &[i8] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [i8; _];
 	}
 
-	pub fn remove_all(&self, array: &&[u16], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<char>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[u16], indices: &[i32]) -> &[u16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [char; _];
 	}
 
-	pub fn remove_all(&self, array: &&[f64], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<f64>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[f64], indices: &[i32]) -> &[f64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [f64; _];
 	}
 
-	pub fn remove_all(&self, array: &&[f32], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<f32>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[f32], indices: &[i32]) -> &[f32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [f32; _];
 	}
 
-	pub fn remove_all(&self, array: &&[i32], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<i32>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[i32], indices: &[i32]) -> &[i32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [i32; _];
 	}
 
-	pub fn remove_all(&self, array: &&[i64], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<i64>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[i64], indices: &[i32]) -> &[i64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [i64; _];
 	}
 
-	fn remove_all(&self, array: &/* Java */ java::lang::Object /**/, indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Removes multiple array elements specified by index.
+	/// @param array source
+	/// @param indices to remove
+	/// @return new array of same type minus elements specified by unique values of {@code indices}
+	// package protected for access by unit tests
+	fn remove_all(array: (), indices: &[i32]) -> () {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		/* final */ let length: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
 		// number of distinct indexes, i.e. number of entries that will be removed
-		let diff: i32 = 0;
-		/* final */ let cloned_indices: Vec<i32> = ArraySorter.sort(&org::apache::commons::lang3::array_utils::ArrayUtils::clone(indices));
+		let mut diff: i32 = 0;
+		/* final */ let cloned_indices: [i32; _] = ArraySorter::sort(&org::apache::commons::lang3::array_utils::ArrayUtils::clone(indices));
 		// identify length of result array
-		if .isNotEmpty(cloned_indices) {
-			let i: i32 = cloned_indices.length;
-			let prev_index: i32 = length;
-			while i -= 1 >= 0 {
+		if org::apache::commons::lang3::array_utils::ArrayUtils::is_not_empty(cloned_indices) {
+			let mut i: i32 = cloned_indices.length;
+			let mut prev_index: i32 = length;
+			while i -= 1/* check: UnaryExpr */ >= 0 {
 				/* final */ let index: i32 = cloned_indices[i];
 				if index < 0 || index >= length {
-					return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + length));
+					return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {length}")));
 				}
 				if index >= prev_index {
 					continue;
@@ -1986,30 +4556,27 @@ impl ArrayUtils {
 			}
 		}
 		// create result array
-		/* final */ let result: Object = Array::newInstance(&array.getClass().getComponentType(), length - diff);
+		/* final */ let result: () = Array::newInstance(&array.getClass().getComponentType(), length - diff);
 		if diff < length && cloned_indices != null {
 			// index just after last copy
-			let end: i32 = length;
+			let mut end: i32 = length;
 			// number of entries so far not copied
-			let dest: i32 = length - diff;
-			 {
-				let i: i32 = cloned_indices.length - 1;
+			let mut dest: i32 = length - diff;
+			{
+				let mut i: i32 = cloned_indices.length - 1;
 				while i >= 0 {
-					{
-						/* final */ let index: i32 = cloned_indices[i];
-						if end - index > 1 {
-							// same as (cp > 0)
-							/* final */ let cp: i32 = end - index - 1;
-							dest -= cp;
-							System::arraycopy(array, index + 1, result, dest, cp);
-						// After this copy, we still have room for dest items.
-						}
-						end = index;
+					/* final */ let index: i32 = cloned_indices[i];
+					if end - index > 1 {
+						// same as (cp > 0)
+						/* final */ let cp: i32 = end - index - 1;
+						dest -= cp;
+						System::arraycopy(array, index + 1, result, dest, cp);
+					// After this copy, we still have room for dest items.
 					}
+					end = index;
 					i -= 1;
-				 }
-			 }
-	
+				}
+			}
 			if end > 0 {
 				System::arraycopy(array, 0, result, 0, end);
 			}
@@ -2017,89 +4584,336 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn remove_all(&self, array: &&[i16], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<i16>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll([1], 0)             = []
+	/// ArrayUtils.removeAll([2, 6], 0)          = [6]
+	/// ArrayUtils.removeAll([2, 6], 0, 1)       = []
+	/// ArrayUtils.removeAll([2, 6, 3], 1, 2)    = [2]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 2)    = [6]
+	/// ArrayUtils.removeAll([2, 6, 3], 0, 1, 2) = []
+	/// </pre>
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all(array: &[i16], indices: &[i32]) -> &[i16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [i16; _];
 	}
 
-	pub fn remove_all<T>(&self, array: &&[T], indices: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as Vec<T>;
+	/// Removes the elements at the specified positions from the specified array.
+	/// All remaining elements are shifted to the left.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except those at the specified positions. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, an IndexOutOfBoundsException
+	/// will be thrown, because in that case no valid index can be specified.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeAll(["a", "b", "c"], 0, 2) = ["b"]
+	/// ArrayUtils.removeAll(["a", "b", "c"], 1, 2) = ["a"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array   the array to remove the element from, may not be {@code null}
+	/// @param indices the positions of the elements to be removed
+	/// @return A new array containing the existing elements except those
+	/// at the specified positions.
+	/// @throws IndexOutOfBoundsException if any index is out of range
+	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
+	/// @since 3.0.1
+	pub fn remove_all<T>(array: &[T], indices: &[i32]) -> &[T] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as (), indices) as [T; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[bool], element: bool) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<bool>;
+	/// Removes the occurrences of the specified element from the specified boolean array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(boolean[], boolean)}.
+	pub fn remove_all_occurences(array: &[bool], element: bool) -> &[bool] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [bool; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[i8], element: i8) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i8>;
+	/// Removes the occurrences of the specified element from the specified byte array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(byte[], byte)}.
+	pub fn remove_all_occurences(array: &[i8], element: i8) -> &[i8] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i8; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[u16], element: u16) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<char>;
+	/// Removes the occurrences of the specified element from the specified char array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(char[], char)}.
+	pub fn remove_all_occurences(array: &[u16], element: u16) -> &[u16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [char; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[f64], element: f64) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<f64>;
+	/// Removes the occurrences of the specified element from the specified double array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(double[], double)}.
+	pub fn remove_all_occurences(array: &[f64], element: f64) -> &[f64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f64; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[f32], element: f32) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<f32>;
+	/// Removes the occurrences of the specified element from the specified float array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(float[], float)}.
+	pub fn remove_all_occurences(array: &[f32], element: f32) -> &[f32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f32; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[i32], element: i32) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i32>;
+	/// Removes the occurrences of the specified element from the specified int array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(int[], int)}.
+	pub fn remove_all_occurences(array: &[i32], element: i32) -> &[i32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i32; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[i64], element: i64) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i64>;
+	/// Removes the occurrences of the specified element from the specified long array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(long[], long)}.
+	pub fn remove_all_occurences(array: &[i64], element: i64) -> &[i64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i64; _];
 	}
 
-	pub fn remove_all_occurences(&self, array: &&[i16], element: i16) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i16>;
+	/// Removes the occurrences of the specified element from the specified short array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(short[], short)}.
+	pub fn remove_all_occurences(array: &[i16], element: i16) -> &[i16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i16; _];
 	}
 
-	pub fn remove_all_occurences<T>(&self, array: &&[T], element: &T) -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<T>;
+	/// Removes the occurrences of the specified element from the specified array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param <T> the type of object in the array, may be {@code null}.
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove, may be {@code null}.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.5
+	/// @deprecated Use {@link #removeAllOccurrences(Object[], Object)}.
+	pub fn remove_all_occurences<T>(array: &[T], element: T) -> &[T] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [T; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[bool], element: bool) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<bool>;
+	/// Removes the occurrences of the specified element from the specified boolean array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[bool], element: bool) -> &[bool] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [bool; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[i8], element: i8) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i8>;
+	/// Removes the occurrences of the specified element from the specified byte array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[i8], element: i8) -> &[i8] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i8; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[u16], element: u16) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<char>;
+	/// Removes the occurrences of the specified element from the specified char array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[u16], element: u16) -> &[u16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [char; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[f64], element: f64) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<f64>;
+	/// Removes the occurrences of the specified element from the specified double array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[f64], element: f64) -> &[f64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f64; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[f32], element: f32) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<f32>;
+	/// Removes the occurrences of the specified element from the specified float array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[f32], element: f32) -> &[f32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f32; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[i32], element: i32) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i32>;
+	/// Removes the occurrences of the specified element from the specified int array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[i32], element: i32) -> &[i32] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i32; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[i64], element: i64) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i64>;
+	/// Removes the occurrences of the specified element from the specified long array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[i64], element: i64) -> &[i64] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i64; _];
 	}
 
-	pub fn remove_all_occurrences(&self, array: &&[i16], element: i16) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<i16>;
+	/// Removes the occurrences of the specified element from the specified short array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences(array: &[i16], element: i16) -> &[i16] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i16; _];
 	}
 
-	pub fn remove_all_occurrences<T>(&self, array: &&[T], element: &T) -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as Vec<T>;
+	/// Removes the occurrences of the specified element from the specified array.
+	/// <p>
+	/// All subsequent elements are shifted to the left (subtracts one from their indices).
+	/// If the array doesn't contain such an element, no elements are removed from the array.
+	/// {@code null} will be returned if the input array is {@code null}.
+	/// </p>
+	/// @param <T> the type of object in the array, may be {@code null}.
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param element the element to remove, may be {@code null}.
+	/// @return A new array containing the existing elements except the occurrences of the specified element.
+	/// @since 3.10
+	pub fn remove_all_occurrences<T>(array: &[T], element: T) -> &[T] {
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [T; _];
 	}
 
-	fn remove_at(&self, array: &/* Java */ java::lang::Object /**/, indices: &/* Java */ java::util::BitSet /**/) -> /* Java */ java::lang::Object /**/ {
+	/// Removes multiple array elements specified by indices.
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param indices to remove.
+	/// @return new array of same type minus elements specified by the set bits in {@code indices}.
+	// package protected for access by unit tests
+	fn remove_at(array: (), indices: &/* Java */ java::util::BitSet /**/) -> () {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		/* final */ let src_length: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
 		// No need to check maxIndex here, because method only currently called from removeElements()
@@ -2110,11 +4924,11 @@ impl ArrayUtils {
 		//        }
 		// true bits are items to remove
 		/* final */ let removals: i32 = indices.cardinality();
-		/* final */ let result: Object = Array::newInstance(&array.getClass().getComponentType(), src_length - removals);
-		let src_index: i32 = 0;
-		let dest_index: i32 = 0;
-		let count: i32;
-		let set: i32;
+		/* final */ let result: () = Array::newInstance(&array.getClass().getComponentType(), src_length - removals);
+		let mut src_index: i32 = 0;
+		let mut dest_index: i32 = 0;
+		let mut count: i32;
+		let mut set: i32;
 		while (set = indices.nextSetBit(src_index)) != -1 {
 			count = set - src_index;
 			if count > 0 {
@@ -2130,328 +4944,699 @@ impl ArrayUtils {
 		return result;
 	}
 
-	pub fn remove_element(&self, array: &&[bool], element: bool) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[bool] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, true)                = null
+	/// ArrayUtils.removeElement([], true)                  = []
+	/// ArrayUtils.removeElement([true], false)             = [true]
+	/// ArrayUtils.removeElement([true, false], false)      = [true]
+	/// ArrayUtils.removeElement([true, false, true], true) = [false, true]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[bool], element: bool) -> &[bool] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element(&self, array: &&[i8], element: i8) -> &[i8] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 1)        = null
+	/// ArrayUtils.removeElement([], 1)          = []
+	/// ArrayUtils.removeElement([1], 0)         = [1]
+	/// ArrayUtils.removeElement([1, 0], 0)      = [1]
+	/// ArrayUtils.removeElement([1, 0, 1], 1)   = [0, 1]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { .remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element(&self, array: &&[u16], element: u16) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[u16] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 'a')            = null
+	/// ArrayUtils.removeElement([], 'a')              = []
+	/// ArrayUtils.removeElement(['a'], 'b')           = ['a']
+	/// ArrayUtils.removeElement(['a', 'b'], 'a')      = ['b']
+	/// ArrayUtils.removeElement(['a', 'b', 'a'], 'a') = ['b', 'a']
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[u16], element: u16) -> &[u16] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { .clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element(&self, array: &&[f64], element: f64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f64] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 1.1)            = null
+	/// ArrayUtils.removeElement([], 1.1)              = []
+	/// ArrayUtils.removeElement([1.1], 1.2)           = [1.1]
+	/// ArrayUtils.removeElement([1.1, 2.3], 1.1)      = [2.3]
+	/// ArrayUtils.removeElement([1.1, 2.3, 1.1], 1.1) = [2.3, 1.1]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[f64], element: f64) -> &[f64] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element(&self, array: &&[f32], element: f32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[f32] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 1.1)            = null
+	/// ArrayUtils.removeElement([], 1.1)              = []
+	/// ArrayUtils.removeElement([1.1], 1.2)           = [1.1]
+	/// ArrayUtils.removeElement([1.1, 2.3], 1.1)      = [2.3]
+	/// ArrayUtils.removeElement([1.1, 2.3, 1.1], 1.1) = [2.3, 1.1]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[f32], element: f32) -> &[f32] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element(&self, array: &&[i32], element: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i32] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 1)      = null
+	/// ArrayUtils.removeElement([], 1)        = []
+	/// ArrayUtils.removeElement([1], 2)       = [1]
+	/// ArrayUtils.removeElement([1, 3], 1)    = [3]
+	/// ArrayUtils.removeElement([1, 3, 1], 1) = [3, 1]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[i32], element: i32) -> &[i32] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { .clone(array) } else { .remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { .remove(array, index) };
 	}
 
-	pub fn remove_element(&self, array: &&[i64], element: i64) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[i64] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 1)      = null
+	/// ArrayUtils.removeElement([], 1)        = []
+	/// ArrayUtils.removeElement([1], 2)       = [1]
+	/// ArrayUtils.removeElement([1, 3], 1)    = [3]
+	/// ArrayUtils.removeElement([1, 3, 1], 1) = [3, 1]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[i64], element: i64) -> &[i64] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { .clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element(&self, array: &&[i16], element: i16) -> &[i16] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, 1)      = null
+	/// ArrayUtils.removeElement([], 1)        = []
+	/// ArrayUtils.removeElement([1], 2)       = [1]
+	/// ArrayUtils.removeElement([1, 3], 1)    = [3]
+	/// ArrayUtils.removeElement([1, 3, 1], 1) = [3, 1]
+	/// </pre>
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element(array: &[i16], element: i16) -> &[i16] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { .clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_element<T>(&self, array: &&[T], element: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IndexOutOfBoundsException) */ -> &[T] {
+	/// Removes the first occurrence of the specified element from the
+	/// specified array. All subsequent elements are shifted to the left
+	/// (subtracts one from their indices). If the array doesn't contain
+	/// such an element, no elements are removed from the array.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except the first occurrence of the specified element. The component
+	/// type of the returned array is always the same as that of the input
+	/// array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElement(null, "a")            = null
+	/// ArrayUtils.removeElement([], "a")              = []
+	/// ArrayUtils.removeElement(["a"], "b")           = ["a"]
+	/// ArrayUtils.removeElement(["a", "b"], "a")      = ["b"]
+	/// ArrayUtils.removeElement(["a", "b", "a"], "a") = ["b", "a"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array the input array, may be {@code null}.
+	/// @param element  the element to be removed, may be {@code null}.
+	/// @return A new array containing the existing elements except the first
+	/// occurrence of the specified element.
+	/// @since 2.1
+	pub fn remove_element<T>(array: &[T], element: ()) -> &[T] {
 		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return  if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
-	pub fn remove_elements(&self, array: &&[bool], values: bool) -> &[bool] {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, true, false)               = null
+	/// ArrayUtils.removeElements([], true, false)                 = []
+	/// ArrayUtils.removeElements([true], false, false)            = [true]
+	/// ArrayUtils.removeElements([true, false], true, true)       = [false]
+	/// ArrayUtils.removeElements([true, false, true], true)       = [false, true]
+	/// ArrayUtils.removeElements([true, false, true], true, true) = [false]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[bool], values: &[bool]) -> &[bool] {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		// only two possible values here
-		/* final */ let occurrences: HashMap<Boolean, MutableInt> = HashMap<>::new(2);
+		/* final */ let occurrences: HashMap<bool, MutableInt> = HashMap::new(2);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Boolean::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: bool = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: bool = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<bool>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [bool; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[i8], values: i8) -> &[i8] {
-		if .isEmpty(array) || .isEmpty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[i8], values: &[i8]) -> &[i8] {
+		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return .clone(array);
 		}
-		/* final */ let occurrences: HashMap<Byte, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<i8, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Byte::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: i8 = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: i8 = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<i8>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i8; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[u16], values: u16) -> &[u16] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || .isEmpty(values) {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[u16], values: &[u16]) -> &[u16] {
+		if .is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return .clone(array);
 		}
-		/* final */ let occurrences: HashMap<Character, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<u16, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Character::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: char = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: char = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<char>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [char; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[f64], values: f64) -> &[f64] {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[f64], values: &[f64]) -> &[f64] {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Double, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<f64, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Double::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: f64 = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: f64 = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<f64>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [f64; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[f32], values: f32) -> &[f32] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[f32], values: &[f32]) -> &[f32] {
+		if .is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Float, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<f32, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Float::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: f32 = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: f32 = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<f32>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [f32; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[i32], values: i32) -> &[i32] {
-		if .isEmpty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[i32], values: &[i32]) -> &[i32] {
+		if .is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return .clone(array);
 		}
-		/* final */ let occurrences: HashMap<Integer, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<i32, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Integer::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: i32 = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: i32 = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<i32>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i32; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[i64], values: i64) -> &[i64] {
-		if .isEmpty(array) || .isEmpty(values) {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[i64], values: &[i64]) -> &[i64] {
+		if .is_empty(array) || .is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Long, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<i64, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Long::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: i64 = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: i64 = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<i64>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i64; _];
 	}
 
-	pub fn remove_elements(&self, array: &&[i16], values: i16) -> &[i16] {
-		if .isEmpty(array) || .isEmpty(values) {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, 1, 2)      = null
+	/// ArrayUtils.removeElements([], 1, 2)        = []
+	/// ArrayUtils.removeElements([1], 2, 3)       = [1]
+	/// ArrayUtils.removeElements([1, 3], 1, 2)    = [3]
+	/// ArrayUtils.removeElements([1, 3, 1], 1)    = [3, 1]
+	/// ArrayUtils.removeElements([1, 3, 1], 1, 1) = [3]
+	/// </pre>
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements(array: &[i16], values: &[i16]) -> &[i16] {
+		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Short, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<i16, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Short::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: i16 = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: i16 = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<i16>;
+				to_remove.set(i);
+			}
+		}
+		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i16; _];
 	}
 
-	pub fn remove_elements<T>(&self, array: &&[T], values: &T) -> &[T] {
+	/// Removes occurrences of specified elements, in specified quantities,
+	/// from the specified array. All subsequent elements are shifted left.
+	/// For any element-to-be-removed specified in greater quantities than
+	/// contained in the original array, no change occurs beyond the
+	/// removal of the existing matching items.
+	/// <p>
+	/// This method returns a new array with the same elements of the input
+	/// array except for the earliest-encountered occurrences of the specified
+	/// elements. The component type of the returned array is always the same
+	/// as that of the input array.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.removeElements(null, "a", "b")            = null
+	/// ArrayUtils.removeElements([], "a", "b")              = []
+	/// ArrayUtils.removeElements(["a"], "b", "c")           = ["a"]
+	/// ArrayUtils.removeElements(["a", "b"], "a", "c")      = ["b"]
+	/// ArrayUtils.removeElements(["a", "b", "a"], "a")      = ["b", "a"]
+	/// ArrayUtils.removeElements(["a", "b", "a"], "a", "a") = ["b"]
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array the input array, will not be modified, and may be {@code null}.
+	/// @param values  the values to be removed.
+	/// @return A new array containing the existing elements except the
+	/// earliest-encountered occurrences of the specified elements.
+	/// @since 3.0.1
+	pub fn remove_elements<T>(array: &[T], values: &[T]) -> &[T] {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<T, MutableInt> = HashMap<>::new(values.length);
+		/* final */ let occurrences: HashMap<T, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
 			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, v);
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let key: T = array[i];
-					/* final */ let count: MutableInt = occurrences.get(key);
-					if count != null {
-						if count.decrement_and_get() == 0 {
-							occurrences.remove(key);
-						}
-						to_remove.set(i);
-					}
+		for i in 0..array.length {
+			/* final */ let key: T = array[i];
+			/* final */ let count: MutableInt = occurrences.get(key);
+			if count != null {
+				if count.decrement_and_get() == 0 {
+					occurrences.remove(key);
 				}
-				i += 1;
-			 }
-		 }
-	
-		/* final */ let result: Vec<T> = org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as Vec<T>;
+				to_remove.set(i);
+			}
+		}
+		/* final */ let result: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [T; _];
 		return result;
 	}
 
-	pub fn reverse(&self, array: &&[bool]) {
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}.
+	pub fn reverse(array: &[bool]) {
 		if array == null {
 			return;
 		}
 		org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 	}
 
-	pub fn reverse(&self, mut array: &&[bool], start_index_inclusive: i32, end_index_exclusive: i32) {
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [bool], start_index_inclusive: i32, end_index_exclusive: i32) {
 		if array == null {
 			return;
 		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: bool;
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: bool;
 		while j > i {
 			tmp = array[j];
 			array[j] = array[i];
@@ -2461,41 +5646,37 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn reverse(&self, array: &&[i8]) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
-		}
-	}
-
-	pub fn reverse(&self, mut array: &&[i8], start_index_inclusive: i32, end_index_exclusive: i32) {
-		if array == null {
-			return;
-		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: i8;
-		while j > i {
-			tmp = array[j];
-			array[j] = array[i];
-			array[i] = tmp;
-			j -= 1;
-			i += 1;
-		}
-	}
-
-	pub fn reverse(&self, array: &&[u16]) {
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}
+	pub fn reverse(array: &[i8]) {
 		if array != null {
 			.reverse(array, 0, array.length);
 		}
 	}
 
-	pub fn reverse(&self, mut array: &&[u16], start_index_inclusive: i32, end_index_exclusive: i32) {
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [i8], start_index_inclusive: i32, end_index_exclusive: i32) {
 		if array == null {
 			return;
 		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: char;
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: i8;
 		while j > i {
 			tmp = array[j];
 			array[j] = array[i];
@@ -2505,85 +5686,37 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn reverse(&self, array: &&[f64]) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
-		}
-	}
-
-	pub fn reverse(&self, mut array: &&[f64], start_index_inclusive: i32, end_index_exclusive: i32) {
-		if array == null {
-			return;
-		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: f64;
-		while j > i {
-			tmp = array[j];
-			array[j] = array[i];
-			array[i] = tmp;
-			j -= 1;
-			i += 1;
-		}
-	}
-
-	pub fn reverse(&self, array: &&[f32]) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
-		}
-	}
-
-	pub fn reverse(&self, mut array: &&[f32], start_index_inclusive: i32, end_index_exclusive: i32) {
-		if array == null {
-			return;
-		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: f32;
-		while j > i {
-			tmp = array[j];
-			array[j] = array[i];
-			array[i] = tmp;
-			j -= 1;
-			i += 1;
-		}
-	}
-
-	pub fn reverse(&self, array: &&[i32]) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
-		}
-	}
-
-	pub fn reverse(&self, mut array: &&[i32], start_index_inclusive: i32, end_index_exclusive: i32) {
-		if array == null {
-			return;
-		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: i32;
-		while j > i {
-			tmp = array[j];
-			array[j] = array[i];
-			array[i] = tmp;
-			j -= 1;
-			i += 1;
-		}
-	}
-
-	pub fn reverse(&self, array: &&[i64]) {
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}
+	pub fn reverse(array: &[u16]) {
 		if array != null {
 			.reverse(array, 0, array.length);
 		}
 	}
 
-	pub fn reverse(&self, mut array: &&[i64], start_index_inclusive: i32, end_index_exclusive: i32) {
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [u16], start_index_inclusive: i32, end_index_exclusive: i32) {
 		if array == null {
 			return;
 		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: i64;
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: char;
 		while j > i {
 			tmp = array[j];
 			array[j] = array[i];
@@ -2593,19 +5726,37 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn reverse(&self, array: &&[/* Java */ java::lang::Object /**/]) {
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}
+	pub fn reverse(array: &[f64]) {
 		if array != null {
 			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 		}
 	}
 
-	pub fn reverse(&self, mut array: &&[/* Java */ java::lang::Object /**/], start_index_inclusive: i32, end_index_exclusive: i32) {
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [f64], start_index_inclusive: i32, end_index_exclusive: i32) {
 		if array == null {
 			return;
 		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: Object;
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: f64;
 		while j > i {
 			tmp = array[j];
 			array[j] = array[i];
@@ -2615,19 +5766,37 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn reverse(&self, array: &&[i16]) {
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}.
+	pub fn reverse(array: &[f32]) {
 		if array != null {
 			.reverse(array, 0, array.length);
 		}
 	}
 
-	pub fn reverse(&self, mut array: &&[i16], start_index_inclusive: i32, end_index_exclusive: i32) {
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [f32], start_index_inclusive: i32, end_index_exclusive: i32) {
 		if array == null {
 			return;
 		}
-		let i: i32 = Math::max(start_index_inclusive, 0);
-		let j: i32 = Math::min(array.length, end_index_exclusive) - 1;
-		let tmp: i16;
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: f32;
 		while j > i {
 			tmp = array[j];
 			array[j] = array[i];
@@ -2637,42 +5806,241 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn set_all<T>(&self, array: &&[T], generator: &/* Java */ java::util::function::IntFunction /**/) -> &[T] {
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}.
+	pub fn reverse(array: &[i32]) {
+		if array != null {
+			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+		}
+	}
+
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [i32], start_index_inclusive: i32, end_index_exclusive: i32) {
+		if array == null {
+			return;
+		}
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: i32;
+		while j > i {
+			tmp = array[j];
+			array[j] = array[i];
+			array[i] = tmp;
+			j -= 1;
+			i += 1;
+		}
+	}
+
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}.
+	pub fn reverse(array: &[i64]) {
+		if array != null {
+			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+		}
+	}
+
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [i64], start_index_inclusive: i32, end_index_exclusive: i32) {
+		if array == null {
+			return;
+		}
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: i64;
+		while j > i {
+			tmp = array[j];
+			array[j] = array[i];
+			array[i] = tmp;
+			j -= 1;
+			i += 1;
+		}
+	}
+
+	/// Reverses the order of the given array.
+	/// <p>
+	/// There is no special handling for multi-dimensional arrays.
+	/// </p>
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}.
+	pub fn reverse(array: &[()]) {
+		if array != null {
+			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+		}
+	}
+
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Under value (&lt;0) is promoted to 0, over value (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Under value (&lt; start index) results in no
+	/// change. Over value (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [()], start_index_inclusive: i32, end_index_exclusive: i32) {
+		if array == null {
+			return;
+		}
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: ();
+		while j > i {
+			tmp = array[j];
+			array[j] = array[i];
+			array[i] = tmp;
+			j -= 1;
+			i += 1;
+		}
+	}
+
+	/// Reverses the order of the given array.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array  the array to reverse, may be {@code null}.
+	pub fn reverse(array: &[i16]) {
+		if array != null {
+			.reverse(array, 0, array.length);
+		}
+	}
+
+	/// Reverses the order of the given array in the given range.
+	/// <p>
+	/// This method does nothing for a {@code null} input array.
+	/// </p>
+	/// @param array
+	/// the array to reverse, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are reversed in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @since 3.2
+	pub fn reverse(array: &mut [i16], start_index_inclusive: i32, end_index_exclusive: i32) {
+		if array == null {
+			return;
+		}
+		let mut i: i32 = Math::max(start_index_inclusive, 0);
+		let mut j: i32 = Math::min(array.length, end_index_exclusive) - 1;
+		let mut tmp: i16;
+		while j > i {
+			tmp = array[j];
+			array[j] = array[i];
+			array[i] = tmp;
+			j -= 1;
+			i += 1;
+		}
+	}
+
+	/// Sets all elements of the specified array, using the provided generator supplier to compute each element.
+	/// <p>
+	/// If the generator supplier throws an exception, it is relayed to the caller and the array is left in an indeterminate
+	/// state.
+	/// </p>
+	/// @param <T> type of elements of the array, may be {@code null}.
+	/// @param array array to be initialized, may be {@code null}.
+	/// @param generator a function accepting an index and producing the desired value for that position.
+	/// @return the input array
+	/// @since 3.13.0
+	pub fn set_all<T>(array: &[T], generator: &/* Java */ java::util::function::IntFunction /**/) -> &[T] {
 		if array != null && generator != null {
 			Arrays::setAll(array, generator);
 		}
 		return array;
 	}
 
-	pub fn set_all<T>(&self, mut array: &&[T], generator: &/* Java */ java::util::function::Supplier /**/) -> &[T] {
+	/// Sets all elements of the specified array, using the provided generator supplier to compute each element.
+	/// <p>
+	/// If the generator supplier throws an exception, it is relayed to the caller and the array is left in an indeterminate
+	/// state.
+	/// </p>
+	/// @param <T> type of elements of the array, may be {@code null}.
+	/// @param array array to be initialized, may be {@code null}.
+	/// @param generator a function accepting an index and producing the desired value for that position.
+	/// @return the input array
+	/// @since 3.13.0
+	pub fn set_all<T>(array: &mut [T], generator: &/* Java */ java::util::function::Supplier /**/) -> &[T] {
 		if array != null && generator != null {
-			 {
-				let i: i32 = 0;
-				while i < array.length {
-					{
-						array[i] = generator.get();
-					}
-					i += 1;
-				 }
-			 }
-	
+			for i in 0..array.length {
+				array[i] = generator.get();
+			}
 		}
 		return array;
 	}
 
-	pub fn shift(&self, array: &&[bool], offset: i32) {
+	/// Shifts the order of the given boolean array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[bool], offset: i32) {
 		if array != null {
 			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
-	pub fn shift(&self, array: &&[bool], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+	/// Shifts the order of a series of elements in the given boolean array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[bool], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
 			return;
 		}
@@ -2698,19 +6066,42 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn shift(&self, array: &&[i8], offset: i32) {
+	/// Shifts the order of the given byte array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i8], offset: i32) {
 		if array != null {
-			.shift(array, 0, array.length, offset);
+			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
-	pub fn shift(&self, array: &&[i8], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+	/// Shifts the order of a series of elements in the given byte array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i8], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
 			return;
 		}
@@ -2736,19 +6127,408 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn shift(&self, array: &&[u16], offset: i32) {
+	/// Shifts the order of the given char array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[u16], offset: i32) {
 		if array != null {
 			.shift(array, 0, array.length, offset);
 		}
 	}
 
-	pub fn shift(&self, array: &&[u16], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+	/// Shifts the order of a series of elements in the given char array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[u16], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
+		if n <= 1 {
+			return;
+		}
+		offset %= n;
+		if offset < 0 {
+			offset += n;
+		}
+		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
+		while n > 1 && offset > 0 {
+			/* final */ let n_offset: i32 = n - offset;
+			if offset > n_offset {
+				.swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				n = offset;
+				offset -= n_offset;
+			} else if offset < n_offset {
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				start_index_inclusive += offset;
+				n = n_offset;
+			} else {
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				break;
+			}
+		}
+	}
+
+	/// Shifts the order of the given double array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[f64], offset: i32) {
+		if array != null {
+			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+		}
+	}
+
+	/// Shifts the order of a series of elements in the given double array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[f64], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
+			return;
+		}
+		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		end_index_exclusive = Math::min(end_index_exclusive, array.length);
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
+		if n <= 1 {
+			return;
+		}
+		offset %= n;
+		if offset < 0 {
+			offset += n;
+		}
+		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
+		while n > 1 && offset > 0 {
+			/* final */ let n_offset: i32 = n - offset;
+			if offset > n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				n = offset;
+				offset -= n_offset;
+			} else if offset < n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				start_index_inclusive += offset;
+				n = n_offset;
+			} else {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				break;
+			}
+		}
+	}
+
+	/// Shifts the order of the given float array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[f32], offset: i32) {
+		if array != null {
+			.shift(array, 0, array.length, offset);
+		}
+	}
+
+	/// Shifts the order of a series of elements in the given float array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[f32], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
+			return;
+		}
+		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		end_index_exclusive = Math::min(end_index_exclusive, array.length);
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
+		if n <= 1 {
+			return;
+		}
+		offset %= n;
+		if offset < 0 {
+			offset += n;
+		}
+		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
+		while n > 1 && offset > 0 {
+			/* final */ let n_offset: i32 = n - offset;
+			if offset > n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				n = offset;
+				offset -= n_offset;
+			} else if offset < n_offset {
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				start_index_inclusive += offset;
+				n = n_offset;
+			} else {
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				break;
+			}
+		}
+	}
+
+	/// Shifts the order of the given int array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i32], offset: i32) {
+		if array != null {
+			.shift(array, 0, array.length, offset);
+		}
+	}
+
+	/// Shifts the order of a series of elements in the given int array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i32], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
+			return;
+		}
+		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		end_index_exclusive = Math::min(end_index_exclusive, array.length);
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
+		if n <= 1 {
+			return;
+		}
+		offset %= n;
+		if offset < 0 {
+			offset += n;
+		}
+		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
+		while n > 1 && offset > 0 {
+			/* final */ let n_offset: i32 = n - offset;
+			if offset > n_offset {
+				.swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				n = offset;
+				offset -= n_offset;
+			} else if offset < n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				start_index_inclusive += offset;
+				n = n_offset;
+			} else {
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				break;
+			}
+		}
+	}
+
+	/// Shifts the order of the given long array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i64], offset: i32) {
+		if array != null {
+			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+		}
+	}
+
+	/// Shifts the order of a series of elements in the given long array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i64], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
+			return;
+		}
+		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		end_index_exclusive = Math::min(end_index_exclusive, array.length);
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
+		if n <= 1 {
+			return;
+		}
+		offset %= n;
+		if offset < 0 {
+			offset += n;
+		}
+		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
+		while n > 1 && offset > 0 {
+			/* final */ let n_offset: i32 = n - offset;
+			if offset > n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				n = offset;
+				offset -= n_offset;
+			} else if offset < n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				start_index_inclusive += offset;
+				n = n_offset;
+			} else {
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				break;
+			}
+		}
+	}
+
+	/// Shifts the order of the given array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[()], offset: i32) {
+		if array != null {
+			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+		}
+	}
+
+	/// Shifts the order of a series of elements in the given array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[()], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
+			return;
+		}
+		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		end_index_exclusive = Math::min(end_index_exclusive, array.length);
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
+		if n <= 1 {
+			return;
+		}
+		offset %= n;
+		if offset < 0 {
+			offset += n;
+		}
+		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
+		while n > 1 && offset > 0 {
+			/* final */ let n_offset: i32 = n - offset;
+			if offset > n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				n = offset;
+				offset -= n_offset;
+			} else if offset < n_offset {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				start_index_inclusive += offset;
+				n = n_offset;
+			} else {
+				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				break;
+			}
+		}
+	}
+
+	/// Shifts the order of the given short array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array  the array to shift, may be {@code null}.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i16], offset: i32) {
+		if array != null {
+			.shift(array, 0, array.length, offset);
+		}
+	}
+
+	/// Shifts the order of a series of elements in the given short array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for {@code null} or empty input arrays.</p>
+	/// @param array
+	/// the array to shift, may be {@code null}.
+	/// @param startIndexInclusive
+	/// the starting index. Undervalue (&lt;0) is promoted to 0, overvalue (&gt;array.length) results in no
+	/// change.
+	/// @param endIndexExclusive
+	/// elements up to endIndex-1 are shifted in the array. Undervalue (&lt; start index) results in no
+	/// change. Overvalue (&gt;array.length) is demoted to array length.
+	/// @param offset
+	/// The number of positions to rotate the elements.  If the offset is larger than the number of elements to
+	/// rotate, than the effective offset is modulo the number of elements to rotate.
+	/// @since 3.5
+	pub fn shift(array: &[i16], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
+		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
+			return;
+		}
+		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		end_index_exclusive = Math::min(end_index_exclusive, array.length);
+		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
 			return;
 		}
@@ -2774,388 +6554,267 @@ impl ArrayUtils {
 		}
 	}
 
-	pub fn shift(&self, array: &&[f64], offset: i32) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
-		}
-	}
-
-	pub fn shift(&self, array: &&[f64], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
-		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
-			return;
-		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
-		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
-		if n <= 1 {
-			return;
-		}
-		offset %= n;
-		if offset < 0 {
-			offset += n;
-		}
-		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
-		while n > 1 && offset > 0 {
-			/* final */ let n_offset: i32 = n - offset;
-			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
-				n = offset;
-				offset -= n_offset;
-			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				start_index_inclusive += offset;
-				n = n_offset;
-			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				break;
-			}
-		}
-	}
-
-	pub fn shift(&self, array: &&[f32], offset: i32) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
-		}
-	}
-
-	pub fn shift(&self, array: &&[f32], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
-		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
-			return;
-		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
-		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
-		if n <= 1 {
-			return;
-		}
-		offset %= n;
-		if offset < 0 {
-			offset += n;
-		}
-		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
-		while n > 1 && offset > 0 {
-			/* final */ let n_offset: i32 = n - offset;
-			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
-				n = offset;
-				offset -= n_offset;
-			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				start_index_inclusive += offset;
-				n = n_offset;
-			} else {
-				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				break;
-			}
-		}
-	}
-
-	pub fn shift(&self, array: &&[i32], offset: i32) {
-		if array != null {
-			.shift(array, 0, array.length, offset);
-		}
-	}
-
-	pub fn shift(&self, array: &&[i32], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
-		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
-			return;
-		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
-		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
-		if n <= 1 {
-			return;
-		}
-		offset %= n;
-		if offset < 0 {
-			offset += n;
-		}
-		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
-		while n > 1 && offset > 0 {
-			/* final */ let n_offset: i32 = n - offset;
-			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
-				n = offset;
-				offset -= n_offset;
-			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				start_index_inclusive += offset;
-				n = n_offset;
-			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				break;
-			}
-		}
-	}
-
-	pub fn shift(&self, array: &&[i64], offset: i32) {
-		if array != null {
-			.shift(array, 0, array.length, offset);
-		}
-	}
-
-	pub fn shift(&self, array: &&[i64], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
-		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
-			return;
-		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
-		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
-		if n <= 1 {
-			return;
-		}
-		offset %= n;
-		if offset < 0 {
-			offset += n;
-		}
-		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
-		while n > 1 && offset > 0 {
-			/* final */ let n_offset: i32 = n - offset;
-			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
-				n = offset;
-				offset -= n_offset;
-			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				start_index_inclusive += offset;
-				n = n_offset;
-			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				break;
-			}
-		}
-	}
-
-	pub fn shift(&self, array: &&[/* Java */ java::lang::Object /**/], offset: i32) {
-		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
-		}
-	}
-
-	pub fn shift(&self, array: &&[/* Java */ java::lang::Object /**/], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
-		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
-			return;
-		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
-		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
-		if n <= 1 {
-			return;
-		}
-		offset %= n;
-		if offset < 0 {
-			offset += n;
-		}
-		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
-		while n > 1 && offset > 0 {
-			/* final */ let n_offset: i32 = n - offset;
-			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
-				n = offset;
-				offset -= n_offset;
-			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				start_index_inclusive += offset;
-				n = n_offset;
-			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				break;
-			}
-		}
-	}
-
-	pub fn shift(&self, array: &&[i16], offset: i32) {
-		if array != null {
-			.shift(array, 0, array.length, offset);
-		}
-	}
-
-	pub fn shift(&self, array: &&[i16], mut start_index_inclusive: i32, mut end_index_exclusive: i32, mut offset: i32) {
-		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
-			return;
-		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
-		end_index_exclusive = Math::min(end_index_exclusive, array.length);
-		let n: i32 = end_index_exclusive - start_index_inclusive;
-		if n <= 1 {
-			return;
-		}
-		offset %= n;
-		if offset < 0 {
-			offset += n;
-		}
-		// see https://beradrian.wordpress.com/2015/04/07/shift-an-array-in-on-in-place/
-		while n > 1 && offset > 0 {
-			/* final */ let n_offset: i32 = n - offset;
-			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
-				n = offset;
-				offset -= n_offset;
-			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				start_index_inclusive += offset;
-				n = n_offset;
-			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
-				break;
-			}
-		}
-	}
-
-	pub fn shuffle(&self, array: &&[bool]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[bool]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[bool], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[bool], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[i8]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i8]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[i8], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					.swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i8], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			.swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[u16]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[u16]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[u16], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					.swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[u16], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			.swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[f64]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[f64]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[f64], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[f64], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[f32]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[f32]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[f32], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[f32], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[i32]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i32]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[i32], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					.swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i32], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			.swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[i64]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i64]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[i64], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i64], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			.swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[/* Java */ java::lang::Object /**/]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[()]) {
 		org::apache::commons::lang3::array_utils::ArrayUtils::shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[/* Java */ java::lang::Object /**/], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[()], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn shuffle(&self, array: &&[i16]) {
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// <p>
+	/// This method uses the current {@link ThreadLocalRandom} as its random number generator.
+	/// </p>
+	/// <p>
+	/// Instances of {@link ThreadLocalRandom} are not cryptographically secure. For security-sensitive applications, consider using a {@code shuffle} method
+	/// with a {@link SecureRandom} argument.
+	/// </p>
+	/// @param array the array to shuffle.
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i16]) {
 		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
-	pub fn shuffle(&self, array: &&[i16], random: &/* Java */ java::util::Random /**/) {
-		 {
-			let i: i32 = array.length;
-			while i > 1 {
-				{
-					.swap(array, i - 1, &random.nextInt(i), 1);
-				}
-				i -= 1;
-			 }
-		 }
-	
+	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
+	/// algorithm</a>.
+	/// @param array  the array to shuffle
+	/// @param random the source of randomness used to permute the elements
+	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
+	/// @since 3.6
+	pub fn shuffle(array: &[i16], random: &/* Java */ java::util::Random /**/) {
+		for i in ((1 + 1)..(array.length + 1)).rev() {
+			.swap(array, i - 1, &random.nextInt(i), 1);
+		}
 	}
 
-	pub fn starts_with(&self, data: &&[i8], expected: &&[i8]) -> bool {
+	/// Tests whether the given data array starts with an expected array, for example, signature bytes.
+	/// <p>
+	/// If both arrays are null, the method returns true. The method return false when one array is null and the other not.
+	/// </p>
+	/// @param data     The data to search, maybe larger than the expected data.
+	/// @param expected The expected data to find.
+	/// @return whether a match was found.
+	/// @since 3.18.0
+	pub fn starts_with(data: &[i8], expected: &[i8]) -> bool {
 		if data == expected {
 			return true;
 		}
@@ -3171,24 +6830,35 @@ impl ArrayUtils {
 			return Arrays::equals(data, expected);
 		}
 		// Once we are on Java 9+ we can delegate to Arrays here as well (or not).
-		 {
-			let i: i32 = 0;
-			while i < expected.length {
-				{
-					if data[i] != expected[i] {
-						return false;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..expected.length {
+			if data[i] != expected[i] {
+				return false;
+			}
+		}
 		return true;
 	}
 
-	pub fn subarray(&self, array: &&[bool], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[bool] {
+	/// Produces a new {@code boolean} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(boolean[], int, int)
+	pub fn subarray(array: &[bool], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[bool] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3196,12 +6866,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_BOOLEAN_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<bool>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [bool; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[i8], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i8] {
+	/// Produces a new {@code byte} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(byte[], int, int)
+	pub fn subarray(array: &[i8], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i8] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3209,12 +6897,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_BYTE_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<i8>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [i8; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[u16], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[u16] {
+	/// Produces a new {@code char} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(char[], int, int)
+	pub fn subarray(array: &[u16], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[u16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3222,12 +6928,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_CHAR_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<char>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [char; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[f64], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[f64] {
+	/// Produces a new {@code double} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(double[], int, int)
+	pub fn subarray(array: &[f64], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[f64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3235,12 +6959,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_DOUBLE_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<f64>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [f64; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[f32], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[f32] {
+	/// Produces a new {@code float} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(float[], int, int)
+	pub fn subarray(array: &[f32], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[f32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3248,12 +6990,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_FLOAT_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<f32>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [f32; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[i32], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i32] {
+	/// Produces a new {@code int} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(int[], int, int)
+	pub fn subarray(array: &[i32], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3261,12 +7021,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_INT_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<i32>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [i32; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[i64], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i64] {
+	/// Produces a new {@code long} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(long[], int, int)
+	pub fn subarray(array: &[i64], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3274,12 +7052,30 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_LONG_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<i64>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [i64; _]::new);
 	}
 
-	pub fn subarray(&self, array: &&[i16], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i16] {
+	/// Produces a new {@code short} array containing the elements
+	/// between the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(short[], int, int)
+	pub fn subarray(array: &[i16], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[i16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
@@ -3287,245 +7083,563 @@ impl ArrayUtils {
 		if new_size <= 0 {
 			return self.EMPTY_SHORT_ARRAY;
 		}
-		return .arraycopy(array, start_index_inclusive, 0, new_size, Vec<i16>::new);
+		return .arraycopy(array, start_index_inclusive, 0, new_size, [i16; _]::new);
 	}
 
-	pub fn subarray<T>(&self, array: &&[T], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[T] {
+	/// Produces a new array containing the elements between
+	/// the start and end indices.
+	/// <p>
+	/// The start index is inclusive, the end index exclusive.
+	/// Null array input produces null output.
+	/// </p>
+	/// <p>
+	/// The component type of the subarray is always the same as
+	/// that of the input array. Thus, if the input is an array of type
+	/// {@link Date}, the following usage is envisaged:
+	/// </p>
+	/// <pre>
+	/// Date[] someDates = (Date[]) ArrayUtils.subarray(allDates, 2, 5);
+	/// </pre>
+	/// @param <T> the component type of the array
+	/// @param array  the array
+	/// @param startIndexInclusive  the starting index. Undervalue (&lt;0)
+	/// is promoted to 0, overvalue (&gt;array.length) results
+	/// in an empty array.
+	/// @param endIndexExclusive  elements up to endIndex-1 are present in the
+	/// returned subarray. Undervalue (&lt; startIndex) produces
+	/// empty array, overvalue (&gt;array.length) is demoted to
+	/// array length.
+	/// @return a new array containing the elements between
+	/// the start and end indices.
+	/// @since 2.1
+	/// @see Arrays#copyOfRange(Object[], int, int)
+	pub fn subarray<T>(array: &[T], mut start_index_inclusive: i32, mut end_index_exclusive: i32) -> &[T] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
-		/* final */ let type: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+		/* final */ let type_: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		if new_size <= 0 {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type, 0);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type_, 0);
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, start_index_inclusive, 0, new_size, |()|org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type, new_size));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, start_index_inclusive, 0, new_size, || org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type_, new_size));
 	}
 
-	pub fn swap(&self, array: &&[bool], offset1: i32, offset2: i32) {
+	/// Swaps two elements in the given boolean array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[bool], offset1: i32, offset2: i32) {
 		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
-	pub fn swap(&self, mut array: &&[bool], mut offset1: i32, mut offset2: i32, mut len: i32) {
+	/// Swaps a series of elements in the given boolean array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([true, false, true, false], 0, 2, 1) -&gt; [true, false, true, false]</li>
+	/// <li>ArrayUtils.swap([true, false, true, false], 0, 0, 1) -&gt; [true, false, true, false]</li>
+	/// <li>ArrayUtils.swap([true, false, true, false], 0, 2, 2) -&gt; [true, false, true, false]</li>
+	/// <li>ArrayUtils.swap([true, false, true, false], -3, 2, 2) -&gt; [true, false, true, false]</li>
+	/// <li>ArrayUtils.swap([true, false, true, false], 0, 3, 3) -&gt; [false, false, true, true]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &mut [bool], mut offset1: i32, mut offset2: i32, mut len: i32) {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
 		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
 		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < len {
-				{
-					/* final */ let aux: bool = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
+				/* final */ let aux: bool = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
 				i += 1;
 				offset1 += 1;
 				offset2 += 1;
-			 }
-		 }
-	
+			}
+		}
 	}
 
-	pub fn swap(&self, array: &&[i8], offset1: i32, offset2: i32) {
+	/// Swaps two elements in the given byte array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[i8], offset1: i32, offset2: i32) {
+		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+	}
+
+	/// Swaps a series of elements in the given byte array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &[i8], offset1: i32, offset2: i32, len: i32) {
+		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+			return;
+		}
+		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
+		{
+			let mut i: i32 = 0;
+			while i < len {
+				/* final */ let aux: i8 = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
+				i += 1;
+				offset1 += 1;
+				offset2 += 1;
+			}
+		}
+	}
+
+	/// Swaps two elements in the given char array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[u16], offset1: i32, offset2: i32) {
 		.swap(array, offset1, offset2, 1);
 	}
 
-	pub fn swap(&self, array: &&[i8], offset1: i32, offset2: i32, len: i32) {
-		if .isEmpty(array) || offset1 >= array.length || offset2 >= array.length {
-			return;
-		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
-		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
-			while i < len {
-				{
-					/* final */ let aux: i8 = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
-				i += 1;
-				offset1 += 1;
-				offset2 += 1;
-			 }
-		 }
-	
-	}
-
-	pub fn swap(&self, array: &&[u16], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
-	}
-
-	pub fn swap(&self, array: &&[u16], offset1: i32, offset2: i32, len: i32) {
+	/// Swaps a series of elements in the given char array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &mut [u16], mut offset1: i32, mut offset2: i32, mut len: i32) {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
 		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
 		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < len {
-				{
-					/* final */ let aux: char = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
+				/* final */ let aux: char = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
 				i += 1;
 				offset1 += 1;
 				offset2 += 1;
-			 }
-		 }
-	
+			}
+		}
 	}
 
-	pub fn swap(&self, array: &&[f64], offset1: i32, offset2: i32) {
+	/// Swaps two elements in the given double array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[f64], offset1: i32, offset2: i32) {
 		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
-	pub fn swap(&self, mut array: &&[f64], mut offset1: i32, mut offset2: i32, mut len: i32) {
+	/// Swaps a series of elements in the given double array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &mut [f64], mut offset1: i32, mut offset2: i32, mut len: i32) {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
 		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
 		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < len {
-				{
-					/* final */ let aux: f64 = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
+				/* final */ let aux: f64 = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
 				i += 1;
 				offset1 += 1;
 				offset2 += 1;
-			 }
-		 }
-	
+			}
+		}
 	}
 
-	pub fn swap(&self, array: &&[f32], offset1: i32, offset2: i32) {
+	/// Swaps two elements in the given float array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[f32], offset1: i32, offset2: i32) {
+		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+	}
+
+	/// Swaps a series of elements in the given float array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}.
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &mut [f32], mut offset1: i32, mut offset2: i32, mut len: i32) {
+		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+			return;
+		}
+		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
+		{
+			let mut i: i32 = 0;
+			while i < len {
+				/* final */ let aux: f32 = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
+				i += 1;
+				offset1 += 1;
+				offset2 += 1;
+			}
+		}
+	}
+
+	/// Swaps two elements in the given int array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[i32], offset1: i32, offset2: i32) {
 		.swap(array, offset1, offset2, 1);
 	}
 
-	pub fn swap(&self, mut array: &&[f32], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+	/// Swaps a series of elements in the given int array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &[i32], offset1: i32, offset2: i32, len: i32) {
+		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
 		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
 		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < len {
-				{
-					/* final */ let aux: f32 = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
+				/* final */ let aux: i32 = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
 				i += 1;
 				offset1 += 1;
 				offset2 += 1;
-			 }
-		 }
-	
-	}
-
-	pub fn swap(&self, array: &&[i32], offset1: i32, offset2: i32) {
-		.swap(array, offset1, offset2, 1);
-	}
-
-	pub fn swap(&self, array: &&[i32], offset1: i32, offset2: i32, len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
-			return;
+			}
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
-		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
-			while i < len {
-				{
-					/* final */ let aux: i32 = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
-				i += 1;
-				offset1 += 1;
-				offset2 += 1;
-			 }
-		 }
-	
 	}
 
-	pub fn swap(&self, array: &&[i64], offset1: i32, offset2: i32) {
-		.swap(array, offset1, offset2, 1);
-	}
-
-	pub fn swap(&self, mut array: &&[i64], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
-			return;
-		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
-		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
-			while i < len {
-				{
-					/* final */ let aux: i64 = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
-				i += 1;
-				offset1 += 1;
-				offset2 += 1;
-			 }
-		 }
-	
-	}
-
-	pub fn swap(&self, array: &&[/* Java */ java::lang::Object /**/], offset1: i32, offset2: i32) {
+	/// Swaps two elements in the given long array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([true, false, true], 0, 2) -&gt; [true, false, true]</li>
+	/// <li>ArrayUtils.swap([true, false, true], 0, 0) -&gt; [true, false, true]</li>
+	/// <li>ArrayUtils.swap([true, false, true], 1, 0) -&gt; [false, true, true]</li>
+	/// <li>ArrayUtils.swap([true, false, true], 0, 5) -&gt; [true, false, true]</li>
+	/// <li>ArrayUtils.swap([true, false, true], -1, 1) -&gt; [false, true, true]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[i64], offset1: i32, offset2: i32) {
 		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
-	pub fn swap(&self, mut array: &&[/* Java */ java::lang::Object /**/], mut offset1: i32, mut offset2: i32, mut len: i32) {
+	/// Swaps a series of elements in the given long array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &[i64], offset1: i32, offset2: i32, len: i32) {
+		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+			return;
+		}
+		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
+		{
+			let mut i: i32 = 0;
+			while i < len {
+				/* final */ let aux: i64 = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
+				i += 1;
+				offset1 += 1;
+				offset2 += 1;
+			}
+		}
+	}
+
+	/// Swaps two elements in the given array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap(["1", "2", "3"], 0, 2) -&gt; ["3", "2", "1"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3"], 0, 0) -&gt; ["1", "2", "3"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3"], 1, 0) -&gt; ["2", "1", "3"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3"], 0, 5) -&gt; ["1", "2", "3"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3"], -1, 1) -&gt; ["2", "1", "3"]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[()], offset1: i32, offset2: i32) {
+		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+	}
+
+	/// Swaps a series of elements in the given array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap(["1", "2", "3", "4"], 0, 2, 1) -&gt; ["3", "2", "1", "4"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3", "4"], 0, 0, 1) -&gt; ["1", "2", "3", "4"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3", "4"], 2, 0, 2) -&gt; ["3", "4", "1", "2"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3", "4"], -3, 2, 2) -&gt; ["3", "4", "1", "2"]</li>
+	/// <li>ArrayUtils.swap(["1", "2", "3", "4"], 0, 3, 3) -&gt; ["4", "2", "3", "1"]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &mut [()], mut offset1: i32, mut offset2: i32, mut len: i32) {
 		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
 		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
 		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < len {
-				{
-					/* final */ let aux: Object = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
+				/* final */ let aux: () = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
 				i += 1;
 				offset1 += 1;
 				offset2 += 1;
-			 }
-		 }
-	
+			}
+		}
 	}
 
-	pub fn swap(&self, array: &&[i16], offset1: i32, offset2: i32) {
+	/// Swaps two elements in the given short array.
+	/// <p>There is no special handling for multi-dimensional arrays. This method
+	/// does nothing for a {@code null} or empty input array or for overflow indices.
+	/// Negative indices are promoted to 0(zero).</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 2) -&gt; [3, 2, 1]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 0) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 1, 0) -&gt; [2, 1, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], 0, 5) -&gt; [1, 2, 3]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3], -1, 1) -&gt; [2, 1, 3]</li>
+	/// </ul>
+	/// @param array  the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element to swap
+	/// @param offset2 the index of the second element to swap
+	/// @since 3.5
+	pub fn swap(array: &[i16], offset1: i32, offset2: i32) {
 		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
-	pub fn swap(&self, array: &&[i16], offset1: i32, offset2: i32, len: i32) {
-		if .isEmpty(array) || offset1 >= array.length || offset2 >= array.length {
+	/// Swaps a series of elements in the given short array.
+	/// <p>This method does nothing for a {@code null} or empty input array or
+	/// for overflow indices. Negative indices are promoted to 0(zero). If any
+	/// of the sub-arrays to swap falls outside of the given array, then the
+	/// swap is stopped at the end of the array and as many as possible elements
+	/// are swapped.</p>
+	/// Examples:
+	/// <ul>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 2, 1) -&gt; [3, 2, 1, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 0, 1) -&gt; [1, 2, 3, 4]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 2, 0, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], -3, 2, 2) -&gt; [3, 4, 1, 2]</li>
+	/// <li>ArrayUtils.swap([1, 2, 3, 4], 0, 3, 3) -&gt; [4, 2, 3, 1]</li>
+	/// </ul>
+	/// @param array the array to swap, may be {@code null}
+	/// @param offset1 the index of the first element in the series to swap
+	/// @param offset2 the index of the second element in the series to swap
+	/// @param len the number of elements to swap starting with the given indices
+	/// @since 3.5
+	pub fn swap(array: &[i16], offset1: i32, offset2: i32, len: i32) {
+		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
 		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
@@ -3534,522 +7648,657 @@ impl ArrayUtils {
 			return;
 		}
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < len {
-				{
-					/* final */ let aux: i16 = array[offset1];
-					array[offset1] = array[offset2];
-					array[offset2] = aux;
-				}
+				/* final */ let aux: i16 = array[offset1];
+				array[offset1] = array[offset2];
+				array[offset2] = aux;
 				i += 1;
 				offset1 += 1;
 				offset2 += 1;
-			 }
-		 }
-	
+			}
+		}
 	}
 
-	pub fn to_array<T>(&self, items: &T) -> &[T] {
+	/// Create a type-safe generic array.
+	/// <p>
+	/// The Java language does not allow an array to be created from a generic type:
+	/// </p>
+	/// <pre>
+	/// public static &lt;T&gt; T[] createAnArray(int size) {
+	/// return new T[size]; // compiler error here
+	/// }
+	/// public static &lt;T&gt; T[] createAnArray(int size) {
+	/// return (T[]) new Object[size]; // ClassCastException at runtime
+	/// }
+	/// </pre>
+	/// <p>
+	/// Therefore new arrays of generic types can be created with this method.
+	/// For example, an array of Strings can be created:
+	/// </p>
+	/// <pre>{@code
+	/// String[] array = ArrayUtils.toArray("1", "2");
+	/// String[] emptyArray = ArrayUtils.<String>toArray();
+	/// }</pre>
+	/// <p>
+	/// The method is typically used in scenarios, where the caller itself uses generic types
+	/// that have to be combined into an array.
+	/// </p>
+	/// <p>
+	/// Note, this method makes only sense to provide arguments of the same type so that the
+	/// compiler can deduce the type of the array itself. While it is possible to select the
+	/// type explicitly like in
+	/// {@code Number[] array = ArrayUtils.<Number>toArray(Integer.valueOf(42), Double.valueOf(Math.PI))},
+	/// there is no real advantage when compared to
+	/// {@code new Number[] {Integer.valueOf(42), Double.valueOf(Math.PI)}}.
+	/// </p>
+	/// @param  <T>   the array's element type
+	/// @param  items  the varargs array items, null allowed
+	/// @return the array, not null unless a null array is passed in
+	/// @since 3.0
+	pub fn to_array<T>(items: &[T]) -> &[T] {
 		return items;
 	}
 
-	pub fn to_map(&self, array: &&[/* Java */ java::lang::Object /**/]) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::util::Map /**/ {
+	/// Converts the given array into a {@link java.util.Map}. Each element of the array
+	/// must be either a {@link java.util.Map.Entry} or an Array, containing at least two
+	/// elements, where the first element is used as key and the second as
+	/// value.
+	/// <p>
+	/// This method can be used to initialize:
+	/// </p>
+	/// <pre>
+	/// // Create a Map mapping colors.
+	/// Map colorMap = ArrayUtils.toMap(new String[][] {
+	/// {"RED", "#FF0000"},
+	/// {"GREEN", "#00FF00"},
+	/// {"BLUE", "#0000FF"}});
+	/// </pre>
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  an array whose elements are either a {@link java.util.Map.Entry} or
+	/// an Array containing at least two elements, may be {@code null}
+	/// @return a {@link Map} that was created from the array
+	/// @throws IllegalArgumentException  if one element of this Array is
+	/// itself an Array containing less than two elements
+	/// @throws IllegalArgumentException  if the array contains elements other
+	/// than {@link java.util.Map.Entry} and an Array
+	pub fn to_map(array: &[()]) -> HashMap<(), ()> {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
-		/* final */ let map: Map<Object, Object> = HashMap<>::new((array.length * 1.5) as i32);
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let object: Object = array[i];
-					if object instanceof Map.Entry<?, ?> {
-						/* final */ let entry: Map.Entry<?, ?> = object as Map.Entry<?, ?>;
-						map.put(&entry.getKey(), &entry.getValue());
-					} else if object instanceof Vec<Object> {
-						/* final */ let entry: Vec<Object> = object as Vec<Object>;
-						if entry.length < 2 {
-							return Err(IllegalArgumentException::new("Array element " + i + ", '" + object + "', has a length less than 2"));
-						}
-						map.put(entry[0], entry[1]);
-					} else {
-						return Err(IllegalArgumentException::new("Array element " + i + ", '" + object + "', is neither of type Map.Entry nor an Array"));
-					}
+		/* final */ let map: HashMap<(), ()> = HashMap::new((array.length * 1.5) as i32);
+		for i in 0..array.length {
+			/* final */ let object: () = array[i];
+			if object instanceof Entry<?, ?> {
+				/* final */ let entry: Entry<?, ?> = object as Entry<?, ?>;
+				map.put(&entry.getKey(), &entry.getValue());
+			} else if object instanceof [(); _] {
+				/* final */ let entry: [(); _] = object as [(); _];
+				if entry.length < 2 {
+					return Err(IllegalArgumentException::new(format!("Array element {i}, '{object}', has a length less than 2")));
 				}
-				i += 1;
-			 }
-		 }
-	
+				map.put(entry[0], entry[1]);
+			} else {
+				return Err(IllegalArgumentException::new(format!("Array element {i}, '{object}', is neither of type Map.Entry nor an Array")));
+			}
+		}
 		return map;
 	}
 
-	pub fn to_object(&self, array: &&[bool]) -> &[/* Java */ java::lang::Boolean /**/] {
+	/// Converts an array of primitive booleans to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  a {@code boolean} array
+	/// @return a {@link Boolean} array, {@code null} if null array input
+	pub fn to_object(array: &[bool]) -> &[bool] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_BOOLEAN_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Boolean>; array.length] = [None; array.length], |i| if array[i] { Boolean::TRUE } else { Boolean::FALSE });
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [bool; array.length] = [false; array.length], |i| if array[i] { Boolean::TRUE } else { Boolean::FALSE });
 	}
 
-	pub fn to_object(&self, array: &&[i8]) -> &[/* Java */ java::lang::Byte /**/] {
+	/// Converts an array of primitive bytes to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  a {@code byte} array
+	/// @return a {@link Byte} array, {@code null} if null array input
+	pub fn to_object(array: &[i8]) -> &[i8] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_BYTE_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Byte>; array.length] = [None; array.length], |i|Byte::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [i8; array.length] = [0; array.length], |i| Byte::valueOf(array[i]));
 	}
 
-	pub fn to_object(&self, array: &&[u16]) -> &[/* Java */ java::lang::Character /**/] {
+	/// Converts an array of primitive chars to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array a {@code char} array
+	/// @return a {@link Character} array, {@code null} if null array input
+	pub fn to_object(array: &[u16]) -> &[u16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_CHARACTER_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Character>; array.length] = [None; array.length], |i|Character::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [u16; array.length] = [0; array.length], |i| Character::valueOf(array[i]));
 	}
 
-	pub fn to_object(&self, array: &&[f64]) -> &[/* Java */ java::lang::Double /**/] {
+	/// Converts an array of primitive doubles to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  a {@code double} array
+	/// @return a {@link Double} array, {@code null} if null array input
+	pub fn to_object(array: &[f64]) -> &[f64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_DOUBLE_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Double>; array.length] = [None; array.length], |i|Double::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [f64; array.length] = [0.0; array.length], |i| Double::valueOf(array[i]));
 	}
 
-	pub fn to_object(&self, array: &&[f32]) -> &[/* Java */ java::lang::Float /**/] {
+	/// Converts an array of primitive floats to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  a {@code float} array
+	/// @return a {@link Float} array, {@code null} if null array input
+	pub fn to_object(array: &[f32]) -> &[f32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_FLOAT_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Float>; array.length] = [None; array.length], |i|Float::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [f32; array.length] = [0.0; array.length], |i| Float::valueOf(array[i]));
 	}
 
-	pub fn to_object(&self, array: &&[i32]) -> &[/* Java */ java::lang::Integer /**/] {
+	/// Converts an array of primitive ints to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  an {@code int} array
+	/// @return an {@link Integer} array, {@code null} if null array input
+	pub fn to_object(array: &[i32]) -> &[i32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_INTEGER_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Integer>; array.length] = [None; array.length], |i|Integer::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [i32; array.length] = [0; array.length], |i| Integer::valueOf(array[i]));
 	}
 
-	pub fn to_object(&self, array: &&[i64]) -> &[/* Java */ java::lang::Long /**/] {
+	/// Converts an array of primitive longs to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  a {@code long} array
+	/// @return a {@link Long} array, {@code null} if null array input
+	pub fn to_object(array: &[i64]) -> &[i64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_LONG_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Long>; array.length] = [None; array.length], |i|Long::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [i64; array.length] = [0; array.length], |i| Long::valueOf(array[i]));
 	}
 
-	pub fn to_object(&self, array: &&[i16]) -> &[/* Java */ java::lang::Short /**/] {
+	/// Converts an array of primitive shorts to objects.
+	/// <p>This method returns {@code null} for a {@code null} input array.</p>
+	/// @param array  a {@code short} array
+	/// @return a {@link Short} array, {@code null} if null array input
+	pub fn to_object(array: &[i16]) -> &[i16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_SHORT_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Short>; array.length] = [None; array.length], |i|Short::valueOf(array[i]));
+		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [i16; array.length] = [0; array.length], |i| Short::valueOf(array[i]));
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Boolean /**/]) -> &[bool] {
+	/// Converts an array of object Booleans to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// <p>
+	/// Null array elements map to false, like {@code Boolean.parseBoolean(null)} and its callers return false.
+	/// </p>
+	/// @param array a {@link Boolean} array, may be {@code null}
+	/// @return a {@code boolean} array, {@code null} if null array input
+	pub fn to_primitive(array: &[bool]) -> &[bool] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array, false);
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Boolean /**/], value_for_null: bool) -> &[bool] {
+	/// Converts an array of object Booleans to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Boolean} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code boolean} array, {@code null} if null array input
+	pub fn to_primitive(array: &[bool], value_for_null: bool) -> &[bool] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_BOOLEAN_ARRAY;
 		}
 		/* final */ let result: [bool; array.length] = [false; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Boolean = array[i];
-					result[i] =  if b == null { value_for_null } else { b.booleanValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: bool = array[i];
+			result[i] = if b == null { value_for_null } else { b.booleanValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Byte /**/]) -> &[i8] {
+	/// Converts an array of object Bytes to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Byte} array, may be {@code null}
+	/// @return a {@code byte} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[i8]) -> &[i8] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_BYTE_ARRAY;
 		}
 		/* final */ let result: [i8; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].byteValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].byteValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Byte /**/], value_for_null: i8) -> &[i8] {
+	/// Converts an array of object Bytes to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Byte} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code byte} array, {@code null} if null array input
+	pub fn to_primitive(array: &[i8], value_for_null: i8) -> &[i8] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_BYTE_ARRAY;
 		}
 		/* final */ let result: [i8; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Byte = array[i];
-					result[i] =  if b == null { value_for_null } else { b.byteValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: i8 = array[i];
+			result[i] = if b == null { value_for_null } else { b.byteValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Character /**/]) -> &[u16] {
+	/// Converts an array of object Characters to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Character} array, may be {@code null}
+	/// @return a {@code char} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[u16]) -> &[u16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_CHAR_ARRAY;
 		}
 		/* final */ let result: [Option<char>; array.length] = [None; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].charValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].charValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Character /**/], value_for_null: u16) -> &[u16] {
+	/// Converts an array of object Character to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Character} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code char} array, {@code null} if null array input
+	pub fn to_primitive(array: &[u16], value_for_null: u16) -> &[u16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_CHAR_ARRAY;
 		}
 		/* final */ let result: [Option<char>; array.length] = [None; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Character = array[i];
-					result[i] =  if b == null { value_for_null } else { b.charValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: u16 = array[i];
+			result[i] = if b == null { value_for_null } else { b.charValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Double /**/]) -> &[f64] {
+	/// Converts an array of object Doubles to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Double} array, may be {@code null}
+	/// @return a {@code double} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[f64]) -> &[f64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_DOUBLE_ARRAY;
 		}
 		/* final */ let result: [f64; array.length] = [0.0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].doubleValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].doubleValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Double /**/], value_for_null: f64) -> &[f64] {
+	/// Converts an array of object Doubles to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Double} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code double} array, {@code null} if null array input
+	pub fn to_primitive(array: &[f64], value_for_null: f64) -> &[f64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_DOUBLE_ARRAY;
 		}
 		/* final */ let result: [f64; array.length] = [0.0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Double = array[i];
-					result[i] =  if b == null { value_for_null } else { b.doubleValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: f64 = array[i];
+			result[i] = if b == null { value_for_null } else { b.doubleValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Float /**/]) -> &[f32] {
+	/// Converts an array of object Floats to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Float} array, may be {@code null}
+	/// @return a {@code float} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[f32]) -> &[f32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_FLOAT_ARRAY;
 		}
 		/* final */ let result: [f32; array.length] = [0.0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].floatValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].floatValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Float /**/], value_for_null: f32) -> &[f32] {
+	/// Converts an array of object Floats to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Float} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code float} array, {@code null} if null array input
+	pub fn to_primitive(array: &[f32], value_for_null: f32) -> &[f32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_FLOAT_ARRAY;
 		}
 		/* final */ let result: [f32; array.length] = [0.0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Float = array[i];
-					result[i] =  if b == null { value_for_null } else { b.floatValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: f32 = array[i];
+			result[i] = if b == null { value_for_null } else { b.floatValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Integer /**/]) -> &[i32] {
+	/// Converts an array of object Integers to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Integer} array, may be {@code null}
+	/// @return an {@code int} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[i32]) -> &[i32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_INT_ARRAY;
 		}
 		/* final */ let result: [i32; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].intValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].intValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Integer /**/], value_for_null: i32) -> &[i32] {
+	/// Converts an array of object Integer to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Integer} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return an {@code int} array, {@code null} if null array input
+	pub fn to_primitive(array: &[i32], value_for_null: i32) -> &[i32] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_INT_ARRAY;
 		}
 		/* final */ let result: [i32; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Integer = array[i];
-					result[i] =  if b == null { value_for_null } else { b.intValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: i32 = array[i];
+			result[i] = if b == null { value_for_null } else { b.intValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Long /**/]) -> &[i64] {
+	/// Converts an array of object Longs to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Long} array, may be {@code null}
+	/// @return a {@code long} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[i64]) -> &[i64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_LONG_ARRAY;
 		}
 		/* final */ let result: [i64; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].longValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].longValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Long /**/], value_for_null: i64) -> &[i64] {
+	/// Converts an array of object Long to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Long} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code long} array, {@code null} if null array input
+	pub fn to_primitive(array: &[i64], value_for_null: i64) -> &[i64] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_LONG_ARRAY;
 		}
 		/* final */ let result: [i64; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Long = array[i];
-					result[i] =  if b == null { value_for_null } else { b.longValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: i64 = array[i];
+			result[i] = if b == null { value_for_null } else { b.longValue() };
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &/* Java */ java::lang::Object /**/) -> /* Java */ java::lang::Object /**/ {
+	/// Create an array of primitive type from an array of wrapper types.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  an array of wrapper object
+	/// @return an array of the corresponding primitive type, or the original array
+	/// @since 3.5
+	pub fn to_primitive(array: ()) -> () {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		/* final */ let ct: Class<?> = array.getClass().getComponentType();
 		/* final */ let pt: Class<?> = ClassUtils::wrapper_to_primitive(ct);
 		if Boolean::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Boolean>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [bool; _]);
 		}
 		if Character::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Character>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [u16; _]);
 		}
 		if Byte::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Byte>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [i8; _]);
 		}
 		if Integer::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Integer>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [i32; _]);
 		}
 		if Long::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Long>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [i64; _]);
 		}
 		if Short::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Short>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [i16; _]);
 		}
 		if Double::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Double>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [f64; _]);
 		}
 		if Float::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as Vec<Float>);
+			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [f32; _]);
 		}
 		return array;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Short /**/]) -> &[i16] {
+	/// Converts an array of object Shorts to primitives.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Short} array, may be {@code null}
+	/// @return a {@code byte} array, {@code null} if null array input
+	/// @throws NullPointerException if an array element is {@code null}
+	pub fn to_primitive(array: &[i16]) -> &[i16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_SHORT_ARRAY;
 		}
 		/* final */ let result: [i16; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					result[i] = array[i].shortValue();
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			result[i] = array[i].shortValue();
+		}
 		return result;
 	}
 
-	pub fn to_primitive(&self, array: &&[/* Java */ java::lang::Short /**/], value_for_null: i16) -> &[i16] {
+	/// Converts an array of object Short to primitives handling {@code null}.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array  a {@link Short} array, may be {@code null}
+	/// @param valueForNull  the value to insert if {@code null} found
+	/// @return a {@code byte} array, {@code null} if null array input
+	pub fn to_primitive(array: &[i16], value_for_null: i16) -> &[i16] {
 		if array == null {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_SHORT_ARRAY;
 		}
 		/* final */ let result: [i16; array.length] = [0; array.length];
-		 {
-			let i: i32 = 0;
-			while i < array.length {
-				{
-					/* final */ let b: Short = array[i];
-					result[i] =  if b == null { value_for_null } else { b.shortValue() };
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..array.length {
+			/* final */ let b: i16 = array[i];
+			result[i] = if b == null { value_for_null } else { b.shortValue() };
+		}
 		return result;
 	}
 
-	pub fn to_string(&self, array: &/* Java */ java::lang::Object /**/) -> /* Java */ java::lang::String /**/ {
+	/// Outputs an array as a String, treating {@code null} as an empty array.
+	/// <p>
+	/// Multi-dimensional arrays are handled correctly, including
+	/// multi-dimensional primitive arrays.
+	/// </p>
+	/// <p>
+	/// The format is that of Java source code, for example {@code {a,b}}.
+	/// </p>
+	/// @param array  the array to get a toString for, may be {@code null}
+	/// @return a String representation of the array, '{}' if null array input
+	pub fn to_string(array: ()) -> String {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::to_string(array, "{}");
 	}
 
-	pub fn to_string(&self, array: &/* Java */ java::lang::Object /**/, string_if_null: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Outputs an array as a String handling {@code null}s.
+	/// <p>
+	/// Multi-dimensional arrays are handled correctly, including
+	/// multi-dimensional primitive arrays.
+	/// </p>
+	/// <p>
+	/// The format is that of Java source code, for example {@code {a,b}}.
+	/// </p>
+	/// @param array  the array to get a toString for, may be {@code null}
+	/// @param stringIfNull  the String to return if the array is {@code null}
+	/// @return a String representation of the array
+	pub fn to_string(array: (), string_if_null: String) -> String {
 		if array == null {
 			return string_if_null;
 		}
 		return ToStringBuilder::new(array, ToStringStyle::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::SIMPLE_STYLE).append(array).to_string();
 	}
 
-	pub fn to_string_array(&self, array: &&[/* Java */ java::lang::Object /**/]) -> &[/* Java */ java::lang::String /**/] {
+	/// Returns an array containing the string representation of each element in the argument array.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the {@code Object[]} to be processed, may be {@code null}.
+	/// @return {@code String[]} of the same size as the source with its element's string representation,
+	/// {@code null} if null array input
+	/// @since 3.6
+	pub fn to_string_array(array: &[()]) -> &[String] {
 		return org::apache::commons::lang3::array_utils::ArrayUtils::to_string_array(array, "null");
 	}
 
-	pub fn to_string_array(&self, array: &&[/* Java */ java::lang::Object /**/], value_for_null_elements: &/* Java */ java::lang::String /**/) /* thrown(E) */ -> &[/* Java */ java::lang::String /**/] {
+	/// Returns an array containing the string representation of each element in the argument
+	/// array handling {@code null} elements.
+	/// <p>
+	/// This method returns {@code null} for a {@code null} input array.
+	/// </p>
+	/// @param array the Object[] to be processed, may be {@code null}.
+	/// @param valueForNullElements the value to insert if {@code null} is found
+	/// @return a {@link String} array, {@code null} if null array input
+	/// @since 3.6
+	pub fn to_string_array(array: &[()], value_for_null_elements: String) -> &[String] {
 		if null == array {
-			return null;
+			unimplemented!();
 		}
 		if array.length == 0 {
 			return self.EMPTY_STRING_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::map(array, String.class, |e|Objects::toString(e, value_for_null_elements))?;
+		return org::apache::commons::lang3::array_utils::ArrayUtils::map(array, String.class, |e| Objects::toString(e, value_for_null_elements))?;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::array_utils::ArrayUtils {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::array_utils::ArrayUtils {// empty
 	}
 }

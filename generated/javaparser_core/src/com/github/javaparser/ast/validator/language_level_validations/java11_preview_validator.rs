@@ -1,4 +1,8 @@
-pub struct Java11PreviewValidator;
+/// This validator validates according to Java 11 syntax rules -- including incubator/preview/second preview features.
+/// @see <a href="https://openjdk.java.net/projects/jdk/11/">https://openjdk.java.net/projects/jdk/11/</a>
+pub struct Java11PreviewValidator {
+	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
+}
 
 impl Java11PreviewValidator {
 	pub fn new() -> com::github::javaparser::ast::validator::language_level_validations::java11_preview_validator::Java11PreviewValidator {

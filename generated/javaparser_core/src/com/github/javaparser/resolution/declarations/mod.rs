@@ -1,4 +1,4 @@
-pub mod associable_toast;
+pub mod associable_to_a_s_t;
 pub mod has_access_specifier;
 pub mod resolved_annotation_declaration;
 pub mod resolved_annotation_member_declaration;

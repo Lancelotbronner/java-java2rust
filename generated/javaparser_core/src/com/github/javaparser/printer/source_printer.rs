@@ -6,14 +6,15 @@ use crate::com::github::javaparser::utils::Utils;
 use java::util::Deque;
 use java::util::LinkedList;
 
+/// A support class for code that outputs formatted source code.
 pub struct SourcePrinter {
-	end_of_line_character: /* Java */ java::lang::String /**/,
+	end_of_line_character: String,
 	indentation: com::github::javaparser::printer::configuration::indentation::Indentation,
-	indents: /* Java */ java::util::Deque /**/ = LinkedList<>::new(),
-	reindented_indents: /* Java */ java::util::Deque /**/ = LinkedList<>::new(),
-	last_printed_indent: /* Java */ java::lang::String /**/ = "",
-	buf: /* Java */ java::lang::StringBuilder /**/ = StringBuilder::new(),
-	cursor: com::github::javaparser::position::Position = Position::new(Position::FIRST_LINE, Position::FIRST_COLUMN - 1),
+	indents: /* Java */ java::util::Deque /**/,
+	reindented_indents: /* Java */ java::util::Deque /**/,
+	last_printed_indent: String = "",
+	buf: /* Java */ java::lang::StringBuilder /**/,
+	cursor: com::github::javaparser::position::Position,
 	indented: bool = false,
 }
 
@@ -30,54 +31,55 @@ impl SourcePrinter {
 		this(&configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENTATION)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_string());
 	}
 
-	fn new(indentation: &com::github::javaparser::printer::configuration::indentation::Indentation, eol: &/* Java */ java::lang::String /**/) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(indentation: &com::github::javaparser::printer::configuration::indentation::Indentation, eol: String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.indentation = indentation;
 		self.endOfLineCharacter = eol;
 		self.indents.push("");
 	}
 
-	pub fn indent(&self) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	/// Add the default indentation to the current indentation and push it on the indentation stack.
+	/// Does not actually output anything.
+	pub fn indent(&self) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		let current_indent: String = self.indents.peek();
 		match self.indentation.get_type() {
-			SPACES =>  {
-			}
-			TABS_WITH_SPACE_ALIGN =>  {
+			IndentType::Spaces => {
+			},
+			IndentType::TabsWithSpaceAlign => {
 				self.indents.push(current_indent + self.indentation.get_indent());
-				break;
-			}
-			TABS =>  {
+			},
+			IndentType::Tabs => {
 				self.indents.push(self.indentation.get_indent() + current_indent);
-				break;
-			}
-			_ =>  {
+			},
+			_ => {
 				return Err(AssertionError::new("Unhandled indent type"));
 			}
 		}
 		return self;
 	}
 
-	pub fn indent_with_align_to(&self, column: i32) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	/// Add to the current indentation until it is reaches "column" and push it on the indentation stack.
+	/// Does not actually output anything.
+	pub fn indent_with_align_to(&self, column: i32) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.indents.push(&self.calculate_indent_with_align_to(column)?);
 		return self;
 	}
 
-	fn calculate_indent_with_align_to(&self, column: i32) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException) */ -> /* Java */ java::lang::String /**/ {
+	fn calculate_indent_with_align_to(&self, column: i32) -> String {
 		if column < self.last_printed_indent.length() {
 			return Err(IllegalStateException::new("Attempt to indent less than the previous indent."));
 		}
 		let new_indent: StringBuilder = StringBuilder::new(self.last_printed_indent);
 		match self.indentation.get_type() {
-			SPACES =>  {
-			}
-			TABS_WITH_SPACE_ALIGN =>  {
+			IndentType::Spaces => {
+			},
+			IndentType::TabsWithSpaceAlign => {
 				while new_indent.length() < column {
 					new_indent.append(&IndentType::SPACES.get_car());
 				}
-				break;
-			}
-			TABS =>  {
+			},
+			IndentType::Tabs => {
 				let current_indent_type: IndentType = self.indentation.get_type();
-				let logical_indent_length: i32 = new_indent.length();
+				let mut logical_indent_length: i32 = new_indent.length();
 				while (logical_indent_length + current_indent_type.get_width()) <= column {
 					new_indent.insert(0, &current_indent_type.get_car());
 					logical_indent_length += current_indent_type.get_width();
@@ -87,31 +89,25 @@ impl SourcePrinter {
 					logical_indent_length += 1;
 				}
 				let full_tab: StringBuilder = StringBuilder::new();
-				 {
-					let i: i32 = 0;
-					while i < current_indent_type.get_width() {
-						{
-							full_tab.append(&IndentType::SPACES.get_car());
-						}
-						i += 1;
-					 }
-				 }
-	
+				for i in 0..current_indent_type.get_width() {
+					full_tab.append(&IndentType::SPACES.get_car());
+				}
 				let full_tab_string: String = full_tab.toString();
 				if (new_indent.length() >= current_indent_type.get_width()) && new_indent.substring(new_indent.length() - current_indent_type.get_width()).equals(full_tab_string) {
 					let i: i32 = new_indent.indexOf(full_tab_string);
 					new_indent.replace(i, i + current_indent_type.get_width(), &current_indent_type.get_car().toString());
 				}
-				break;
-			}
-			_ =>  {
+			},
+			_ => {
 				return Err(AssertionError::new("Unhandled indent type"));
 			}
 		}
 		return new_indent.toString();
 	}
 
-	pub fn unindent(&self) /* thrown(java.lang.IllegalStateException) */ -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	/// Pop the last indentation of the indentation stack.
+	/// Does not actually output anything.
+	pub fn unindent(&self) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		if self.indents.isEmpty() {
 			// the second time we over-unindent.
 			return Err(IllegalStateException::new("Indent/unindent calls are not well-balanced."));
@@ -120,12 +116,22 @@ impl SourcePrinter {
 		return self;
 	}
 
-	fn append(&mut self, arg: &/* Java */ java::lang::String /**/) {
+	fn append(&mut self, arg: String) {
 		self.buf.append(arg);
 		self.cursor = self.cursor.with_column(self.cursor.column + arg.length());
 	}
 
-	pub fn print(&mut self, arg: &/* Java */ java::lang::String /**/) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	/// Append the source string passed as argument to the buffer.
+	/// If this is being appended at the beginning of a line, performs indentation first.
+	/// <p>
+	/// The source line to be printed should not contain newline/carriage-return characters;
+	/// use {@link #println(String)} to automatically append a newline at the end of the source string.
+	/// If the source line passed as argument contains newline/carriage-return characters would
+	/// impredictably affect a correct computation of the current {@link #getCursor()} position.
+	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
+	/// @return this instance, for nesting calls to method as fluent interface
+	/// @see SourcePrinter#println(String)
+	pub fn print(&mut self, arg: String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		if !self.indented {
 			self.last_printed_indent = self.indents.peek();
 			self.append(self.last_printed_indent);
@@ -135,12 +141,22 @@ impl SourcePrinter {
 		return self;
 	}
 
-	pub fn println(&self, arg: &/* Java */ java::lang::String /**/) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	/// Append the source string passed as argument to the buffer, then append a newline.
+	/// If this is being appended at the beginning of a line, performs indentation first.
+	/// <p>
+	/// The source line to be printed should not contain newline/carriage-return characters.
+	/// If the source line passed as argument contains newline/carriage-return characters would
+	/// impredictably affect a correct computation of the current {@link #getCursor()} position.
+	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
+	/// @return this instance, for nesting calls to method as fluent interface
+	pub fn println(&self, arg: String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.print(arg);
 		self.println();
 		return self;
 	}
 
+	/// Append a newline to the buffer.
+	/// @return this instance, for nesting calls to method as fluent interface
 	pub fn println(&mut self) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.buf.append(self.end_of_line_character);
 		// Start before the first column
@@ -149,28 +165,43 @@ impl SourcePrinter {
 		return self;
 	}
 
+	/// Return the current cursor position (line, column) in the source printer buffer.
+	/// <p>
+	/// Please notice in order to guarantee a correct computation of the cursor position,
+	/// this printer expect the contracts of the methods {@link #print(String)} and {@link #println(String)}
+	/// has been respected through all method calls, meaning the source string passed as argument to those method
+	/// calls did not contain newline/carriage-return characters.
+	/// @return the current cursor position (line, column).
 	pub fn get_cursor(&self) -> com::github::javaparser::position::Position {
 		return self.cursor;
 	}
 
-	pub fn get_source(&self) -> /* Java */ java::lang::String /**/ {
+	/// @return the currently printed source code.
+	/// @deprecated use toString()
+	pub fn get_source(&self) -> String {
 		return self.to_string();
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	/// @return the currently printed source code.
+	pub fn to_string(&self) -> String {
 		return self.buf.toString();
 	}
 
-	pub fn normalize_eol_in_text_block(&self, content: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Changes all EOL characters in "content" to the EOL character this SourcePrinter is using.
+	pub fn normalize_eol_in_text_block(&self, content: String) -> String {
 		return Utils::normalize_eol_in_text_block(content, self.end_of_line_character);
 	}
 
-	pub fn reindent_with_align_to_cursor(&self) {
+	/// Set the top-most indent to the column the cursor is currently in, can be undone with
+	/// {@link #reindentToPreviousLevel()}. Does not actually output anything.
+	pub fn reindent_with_align_to_cursor(&self) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException) */ {
 		let new_indent: String = self.calculate_indent_with_align_to(self.cursor.column)?;
 		self.reindented_indents.push(&self.indents.pop());
 		self.indents.push(new_indent);
 	}
 
+	/// Set the top-most indent to the column the cursor was before the last {@link #reindentWithAlignToCursor()} call.
+	/// Does not actually output anything.
 	pub fn reindent_to_previous_level(&self) /* thrown(java.lang.IllegalStateException) */ {
 		if self.reindented_indents.isEmpty() {
 			return Err(IllegalStateException::new("Reindent calls are not well-balanced."));
@@ -179,6 +210,10 @@ impl SourcePrinter {
 		self.indents.push(&self.reindented_indents.pop());
 	}
 
+	/// Adds an indent to the top of the stack that is a copy of the current top indent.
+	/// With this you announce "I'm going to indent the next line(s)" but not how far yet.
+	/// Once you do know, you can pop this indent ("unindent") and indent to the right column.
+	/// (Does not actually output anything.)
 	pub fn duplicate_indent(&self) {
 		self.indents.push(&self.indents.peek());
 	}

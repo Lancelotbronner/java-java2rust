@@ -3,12 +3,13 @@ use java::util::Collections::singletonList;
 use crate::com::github::javaparser::utils::LineSeparator;
 use java::util::List;
 
+/// Thrown when parsing problems occur during parsing with the static methods on JavaParser.
 pub struct ParseProblemException {
-	problems: /* Java */ java::util::List /**/,
+	problems: Vec<com::github::javaparser::problem::Problem>,
 }
 
 impl ParseProblemException {
-	pub fn new(problems: &/* Java */ java::util::List /**/) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::parse_problem_exception::ParseProblemException {
+	pub fn new(problems: Vec<com::github::javaparser::problem::Problem>) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::parse_problem_exception::ParseProblemException {
 		super(&com::github::javaparser::parse_problem_exception::ParseProblemException::create_message(&com::github::javaparser::utils::utils::Utils::assert_not_null(problems)?));
 		self.problems = problems;
 	}
@@ -17,7 +18,7 @@ impl ParseProblemException {
 		this(&/* Java */ java::util::Collections /**/::singletonList(Problem::new(&throwable.getMessage(), null, throwable)));
 	}
 
-	fn create_message(&self, problems: &/* Java */ java::util::List /**/) -> /* Java */ java::lang::String /**/ {
+	fn create_message(problems: Vec<com::github::javaparser::problem::Problem>) -> String {
 		let message: StringBuilder = StringBuilder::new();
 		for problem in problems {
 			message.append(&problem.to_string()).append(LineSeparator::SYSTEM);
@@ -25,7 +26,7 @@ impl ParseProblemException {
 		return message.toString();
 	}
 
-	pub fn get_problems(&self) -> /* Java */ java::util::List /**/ {
+	pub fn get_problems(&self) -> Vec<com::github::javaparser::problem::Problem> {
 		return self.problems;
 	}
 }

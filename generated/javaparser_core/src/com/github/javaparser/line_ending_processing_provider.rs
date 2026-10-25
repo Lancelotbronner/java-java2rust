@@ -4,12 +4,13 @@ use java::util::HashMap;
 use java::util::Map;
 use java::util::Optional;
 
+/// {@link Provider} un-escaping unicode escape sequences in the input sequence.
 pub struct LineEndingProcessingProvider {
 	_input: com::github::javaparser::provider::Provider,
 	_data: &[u16],
 	_len: i32 = 0,
 	_pos: i32 = 0,
-	eol_counts: /* Java */ java::util::Map /**/ = HashMap<>::new(),
+	eol_counts: HashMap<LineSeparator, i32>,
 }
 
 impl LineEndingProcessingProvider {
@@ -30,7 +31,7 @@ impl LineEndingProcessingProvider {
 		self._input.close();
 	}
 
-	fn fill_buffer(&mut self) /* thrown(java.io.IOException) */ -> i32 {
+	fn fill_buffer(&mut self) -> i32 {
 		self._pos = 0;
 		let direct: i32 = self._input.read(self._data, 0, self._data.length);
 		if direct != 0 {
@@ -39,7 +40,7 @@ impl LineEndingProcessingProvider {
 		return direct;
 	}
 
-	pub fn get_detected_line_ending(&self) -> com::github::javaparser::utils::line_separator::LineSeparator {
+	pub fn get_detected_line_ending(&self) -> LineSeparator {
 		return LineSeparator::get_line_ending(&self.eol_counts.getOrDefault(LineSeparator::CR, 0), &self.eol_counts.getOrDefault(LineSeparator::LF, 0), &self.eol_counts.getOrDefault(LineSeparator::CRLF, 0));
 	}
 
@@ -47,20 +48,22 @@ impl LineEndingProcessingProvider {
 		return self._pos >= self._len;
 	}
 
-	fn next_buffered_char(&self) /* thrown(java.io.IOException) */ -> i32 {
+	/// Retrieves the next un-escaped character from the buffered {@link #_input}.
+	/// @return The next character or {@code -1} if no more input is available.
+	fn next_buffered_char(&mut self) -> i32 {
 		while self.is_buffer_empty() {
 			let direct: i32 = self.fill_buffer()?;
 			if direct < 0 {
 				return self.EOF;
 			}
 		}
-		return self._data[self._pos += 1 !!!check!!! post increment];
+		return self._data[self._pos += 1 /* check: UnaryExpr */];
 	}
 
-	pub fn read(&self, mut buffer: &&[u16], offset: i32, len: i32) /* thrown(java.io.IOException) */ -> i32 {
-		let pos: i32 = offset;
+	pub fn read(&self, buffer: &[u16], offset: i32, len: i32) -> i32 {
+		let mut pos: i32 = offset;
 		let stop: i32 = offset + len;
-		let previous_line_separator: LineSeparator = null;
+		let mut previous_line_separator: LineSeparator = null;
 		while pos < stop {
 			let ch: i32 = self.next_buffered_char()?;
 			if ch < 0 {
@@ -91,7 +94,7 @@ impl LineEndingProcessingProvider {
 				// null
 				previous_line_separator = null;
 			}
-			buffer[pos += 1 !!!check!!! post increment] = ch as char;
+			buffer[pos += 1 /* check: UnaryExpr */] = ch as char;
 		}
 		return pos - offset;
 	}

@@ -6,90 +6,90 @@ use java::io::Reader;
 use java::util;
 use java::util::function::Function;
 
+/// Any kind of utility.
+/// @author Federico Tomassetti
 pub struct Utils;
 
 impl Utils {
-	pub fn is_null_or_empty<E>(&self, collection: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn is_null_or_empty<E>(collection: &/* Java */ java::util::Collection /**/) -> bool {
 		return collection == null || collection.isEmpty();
 	}
 
-	pub fn assert_not_null<T>(&self, o: &T) /* thrown(java.lang.AssertionError) */ -> T {
+	pub fn assert_not_null<T>(o: T) -> T {
 		if o == null {
 			return Err(AssertionError::new("A reference was unexpectedly null."));
 		}
 		return o;
 	}
 
-	pub fn assert_non_empty(&self, string: &/* Java */ java::lang::String /**/) /* thrown(java.lang.AssertionError) */ -> /* Java */ java::lang::String /**/ {
+	pub fn assert_non_empty(string: String) -> String {
 		if string == null || string.isEmpty() {
 			return Err(AssertionError::new("A string was unexpectedly empty."));
 		}
 		return string;
 	}
 
-	pub fn assert_non_negative<T: /* Java */ java::lang::Number /**/>(&self, number: &T) /* thrown(java.lang.AssertionError) */ -> T {
+	pub fn assert_non_negative<T: /* Java */ java::lang::Number /**/>(number: T) -> T {
 		if number.longValue() < 0 {
 			return Err(AssertionError::new("A number was unexpectedly negative."));
 		}
 		return number;
 	}
 
-	pub fn assert_positive<T: /* Java */ java::lang::Number /**/>(&self, number: &T) /* thrown(java.lang.AssertionError) */ -> T {
+	pub fn assert_positive<T: /* Java */ java::lang::Number /**/>(number: T) -> T {
 		if number.longValue() <= 0 {
 			return Err(AssertionError::new("A number was unexpectedly non-positive."));
 		}
 		return number;
 	}
 
-	pub fn escape_end_of_lines(&self, string: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// @return string with ASCII characters 10 and 13 replaced by the text "\n" and "\r".
+	pub fn escape_end_of_lines(string: String) -> String {
 		let escaped_string: StringBuilder = StringBuilder::new();
 		for c in string.toCharArray() {
 			match c {
-				'\n' =>  {
+				'\n' => {
 					escaped_string.append("\\n");
-					break;
-				}
-				'\r' =>  {
+				},
+				'\r' => {
 					escaped_string.append("\\r");
-					break;
-				}
+				},
 				_ => escaped_string.append(c),
 			}
 		}
 		return escaped_string.toString();
 	}
 
-	pub fn reader_to_string(&self, reader: &/* Java */ java::io::Reader /**/) /* thrown(java.io.IOException) */ -> /* Java */ java::lang::String /**/ {
+	pub fn reader_to_string(reader: &/* Java */ java::io::Reader /**/) -> String {
 		/* final */ let result: StringBuilder = StringBuilder::new();
 		/* final */ let buffer: [Option<char>; 8 * 1024] = [None; 8 * 1024];
-		let num_chars: i32;
+		let mut num_chars: i32;
 		while (num_chars = reader.read(buffer, 0, buffer.length)) > 0 {
 			result.append(buffer, 0, num_chars);
 		}
 		return result.toString();
 	}
 
-	pub fn to_camel_case(&self, original: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// @deprecated use screamingToCamelCase
+	pub fn to_camel_case(original: String) -> String {
 		return com::github::javaparser::utils::utils::Utils::screaming_to_camel_case(original);
 	}
 
-	pub fn screaming_to_camel_case(&self, original: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Transform a string to the camel case conversion.
+	/// <p>
+	/// For example "ABC_DEF" becomes "abcDef"
+	pub fn screaming_to_camel_case(original: String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
-		let parts: Vec<String> = original.toLowerCase().split("_");
-		 {
-			let i: i32 = 0;
-			while i < parts.length {
-				{
-					sb.append( if i == 0 { parts[i] } else { com::github::javaparser::utils::utils::Utils::capitalize(parts[i]) });
-				}
-				i += 1;
-			 }
-		 }
-	
+		let parts: [String; _] = original.toLowerCase().split("_");
+		for i in 0..parts.length {
+			sb.append(if i == 0 { parts[i] } else { com::github::javaparser::utils::utils::Utils::capitalize(parts[i]) });
+		}
 		return sb.toString();
 	}
 
-	pub fn camel_case_to_screaming(&self, input: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// @param input "aCamelCaseString"
+	/// @return "A_CAMEL_CASE_STRING"
+	pub fn camel_case_to_screaming(input: String) -> String {
 		if input.isEmpty() {
 			return "";
 		}
@@ -103,44 +103,42 @@ impl Utils {
 		return scream.toString();
 	}
 
-	pub fn next_word(&self, string: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
-		let index: i32 = 0;
+	/// Return the next word of the string, in other words it stops when a space is encountered.
+	pub fn next_word(string: String) -> String {
+		let mut index: i32 = 0;
 		while index < string.length() && !Character::isWhitespace(&string.charAt(index)) {
 			index += 1;
 		}
 		return string.substring(0, index);
 	}
 
-	pub fn indent(&self, builder: &/* Java */ java::lang::StringBuilder /**/, indent_level: i32) -> /* Java */ java::lang::StringBuilder /**/ {
-		 {
-			let i: i32 = 0;
-			while i < indent_level {
-				{
-					builder.append("\t");
-				}
-				i += 1;
-			 }
-		 }
-	
+	/// Make an indent by appending indentLevel tab characters to the builder.
+	pub fn indent(builder: &/* Java */ java::lang::StringBuilder /**/, indent_level: i32) -> /* Java */ java::lang::StringBuilder /**/ {
+		for i in 0..indent_level {
+			builder.append("\t");
+		}
 		return builder;
 	}
 
-	pub fn capitalize(&self, s: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::String /**/ {
+	/// Capitalizes the first character in the string.
+	pub fn capitalize(s: String) -> String {
 		return com::github::javaparser::utils::utils::Utils::string_transformer(s, "capitalize", String::toUpperCase)?;
 	}
 
-	pub fn decapitalize(&self, s: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::String /**/ {
+	/// Lower-cases the first character in the string.
+	pub fn decapitalize(s: String) -> String {
 		return com::github::javaparser::utils::utils::Utils::string_transformer(s, "decapitalize", String::toLowerCase)?;
 	}
 
-	fn string_transformer(&self, s: &/* Java */ java::lang::String /**/, operation_description: &/* Java */ java::lang::String /**/, transformation: &/* Java */ java::util::function::Function /**/) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::String /**/ {
+	fn string_transformer(s: String, operation_description: String, transformation: &/* Java */ java::util::function::Function /**/) -> String {
 		if s.isEmpty() {
 			return Err(IllegalArgumentException::new(&String::format("You cannot %s an empty string", operation_description)));
 		}
 		return transformation.apply(&s.substring(0, 1)) + s.substring(1);
 	}
 
-	pub fn value_is_null_or_empty(&self, mut value: &/* Java */ java::lang::Object /**/) -> bool {
+	/// @return true if the value is null, an empty Optional, or an empty String.
+	pub fn value_is_null_or_empty(mut value: ()) -> bool {
 		if value == null {
 			return true;
 		}
@@ -159,16 +157,17 @@ impl Utils {
 		return false;
 	}
 
-	pub fn value_is_null_or_empty_string_or_optional(&self, value: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn value_is_null_or_empty_string_or_optional(value: ()) -> bool {
 		// is null?
 		if value == null {
 			return true;
 		}
 		//        return false;
-		return  if value instanceof Optional { !(value as Optional).isPresent() } else { false };
+		return if value instanceof Optional { !(value as Optional).isPresent() } else { false };
 	}
 
-	pub fn replace_element_by_object_identity<E>(&self, list: &/* Java */ java::util::List /**/, old_object: &E, new_object: &E) {
+	/// Like {@link List#set(int, Object)} at {@link List#indexOf(Object)}, but using ==, not equals.
+	pub fn replace_element_by_object_identity<E>(list: Vec<E>, old_object: E, new_object: E) {
 		let index: i32 = com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, old_object);
 		if index == -1 {
 			return;
@@ -176,7 +175,8 @@ impl Utils {
 		list.set(index, new_object);
 	}
 
-	pub fn remove_element_by_object_identity<E>(&self, list: &/* Java */ java::util::List /**/, o: &E) {
+	/// Like {@link List#remove(Object)}, but using ==, not equals.
+	pub fn remove_element_by_object_identity<E>(list: Vec<E>, o: E) {
 		let index: i32 = com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, o);
 		if index == -1 {
 			return;
@@ -184,52 +184,51 @@ impl Utils {
 		list.remove(index);
 	}
 
-	pub fn index_of_element_by_object_identity<E>(&self, list: &/* Java */ java::util::List /**/, o: &E) -> i32 {
-		 {
-			let i: i32 = 0;
-			while i < list.size() {
-				{
-					let list_o: Object = list.get(i);
-					if o == list_o {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+	/// Like {@link List#indexOf(Object)}, but using ==, not equals.
+	pub fn index_of_element_by_object_identity<E>(list: Vec<E>, o: E) -> i32 {
+		for i in 0..list.size() {
+			let list_o: () = list.get(i);
+			if o == list_o {
+				return i;
+			}
+		}
 		return -1;
 	}
 
-	pub fn set<T>(&self, items: &T) -> /* Java */ java::util::Set /**/ {
-		return HashSet<>::new(&/* Java */ java::util::Arrays /**/::asList(items));
+	/// @return a set of the items.
+	pub fn set<T>(items: &[T]) -> HashSet<T> {
+		return HashSet::new(&/* Java */ java::util::Arrays /**/::asList(items));
 	}
 
-	pub fn normalize_eol_in_text_block(&self, content: &/* Java */ java::lang::String /**/, desired_end_of_line_character: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
+	pub fn normalize_eol_in_text_block(content: String, desired_end_of_line_character: String) -> String {
 		return content.replaceAll("\\R", desired_end_of_line_character);
 	}
 
-	pub fn normalize_eol_in_text_block(&self, content: &/* Java */ java::lang::String /**/, desired_end_of_line_character: &com::github::javaparser::utils::line_separator::LineSeparator) -> /* Java */ java::lang::String /**/ {
+	/// @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
+	pub fn normalize_eol_in_text_block(content: String, desired_end_of_line_character: &LineSeparator) -> String {
 		return com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(content, &desired_end_of_line_character.as_raw_string());
 	}
 
-	pub fn remove_file_extension(&self, filename: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// @return the filename with the last "." and everything following it removed.
+	pub fn remove_file_extension(filename: String) -> String {
 		let extension_index: i32 = filename.lastIndexOf(".");
 		if extension_index == -1 {
 			return filename;
 		}
-	
 		return filename.substring(0, extension_index);
 	}
 
-	pub fn trim_trailing_spaces(&self, mut line: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Like {@link String#trim()}, but only the trailing spaces.
+	pub fn trim_trailing_spaces(mut line: String) -> String {
 		while line.length() > 0 && line.charAt(line.length() - 1) <= 0x20 {
 			line = line.substring(0, line.length() - 1);
 		}
 		return line;
 	}
 
-	pub fn has_unary_minus_as_parent(&self, n: &com::github::javaparser::ast::node::Node) -> bool {
-		return n.get_parent_node().filter(|parent|parent instanceof UnaryExpr).map(|parent|parent as UnaryExpr).map(|unary_expr|unary_expr.get_operator() == UnaryExpr::com::github::javaparser::ast::expr::unary_expr::Operator::MINUS).orElse(false);
+	/// Checks, if the parent is a unary expression with a minus operator. Used to check for negative literals.
+	pub fn has_unary_minus_as_parent(n: &com::github::javaparser::ast::node::Node) -> bool {
+		return n.get_parent_node().filter(|parent| parent instanceof UnaryExpr).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == UnaryExpr::Operator::MINUS).orElse(false);
 	}
 }

@@ -1,28 +1,30 @@
+/// A piece of text inside a Javadoc description.
+/// <p>
+/// For example in <code>A class totally unrelated to {@link String}, I swear!</code> we would have two snippets: one
+/// before and one after the inline tag (<code>{@link String}</code>).
 pub struct JavadocSnippet {
-	text: /* Java */ java::lang::String /**/,
+	text: String,
 }
 
 impl JavadocSnippet {
-	pub fn new(text: &/* Java */ java::lang::String /**/) /* thrown(java.lang.NullPointerException) */ -> com::github::javaparser::javadoc::description::javadoc_snippet::JavadocSnippet {
+	pub fn new(text: String) /* thrown(java.lang.NullPointerException) */ -> com::github::javaparser::javadoc::description::javadoc_snippet::JavadocSnippet {
 		if text == null {
 			return Err(NullPointerException::new());
 		}
 		self.text = text;
 	}
 
-	pub fn to_text(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_text(&self) -> String {
 		return self.text;
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let that: JavadocSnippet = o as JavadocSnippet;
 		return self.text.equals(that.text);
 	}
@@ -31,8 +33,8 @@ impl JavadocSnippet {
 		return self.text.hashCode();
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "JavadocSnippet{" + "text='" + self.text + '\'' + '}';
+	pub fn to_string(&self) -> String {
+		return format!("JavadocSnippet{text='{a0 = self.text}{a1 = '\''}{a2 = '}'}");
 	}
 }
 

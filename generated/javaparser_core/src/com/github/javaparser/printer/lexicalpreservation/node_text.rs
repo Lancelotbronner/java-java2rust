@@ -3,27 +3,40 @@ use java::util::Collection;
 use java::util::LinkedList;
 use java::util::List;
 
+/// This contains the lexical information for a single node.
+/// It is basically a list of tokens and children.
+/// <p>This class has been refactored to use {@link TextElementList} internally
+/// for better code reuse and maintainability, while preserving the exact same
+/// external API and behavior.
 struct NodeText {
-	elements: /* Java */ java::util::List /**/,
+	elements: com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList,
 }
 
 impl NodeText {
 	pub static NOT_FOUND: i32 = -1;
 
-	fn new(elements: &/* Java */ java::util::List /**/) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		self.elements = elements;
+	fn new(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
+		self.elements = TextElementList::new(elements);
 	}
 
 	fn new() -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		this(LinkedList<>::new());
+		this(LinkedList::new());
 	}
 
+	//
+	// Constructors
+	//
+	//
+	// Adding elements
+	//
+	/// Add an element at the end.
 	fn add_element(&self, node_text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
-		self.elements.add(node_text_element);
+		self.elements.insert(&self.elements.size(), node_text_element);
 	}
 
+	/// Add an element at the given position.
 	fn add_element(&self, index: i32, node_text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
-		self.elements.add(index, node_text_element);
+		self.elements.insert(index, node_text_element);
 	}
 
 	fn add_child(&self, child: &com::github::javaparser::ast::node::Node) {
@@ -34,114 +47,179 @@ impl NodeText {
 		self.add_element(index, ChildTextElement::new(child));
 	}
 
-	fn add_token(&self, token_kind: i32, text: &/* Java */ java::lang::String /**/) {
-		self.elements.add(TokenTextElement::new(token_kind, text));
+	fn add_token(&self, token_kind: i32, text: String) {
+		self.add_element(TokenTextElement::new(token_kind, text));
 	}
 
-	fn add_token(&self, index: i32, token_kind: i32, text: &/* Java */ java::lang::String /**/) {
-		self.elements.add(index, TokenTextElement::new(token_kind, text));
+	fn add_token(&self, index: i32, token_kind: i32, text: String) {
+		self.add_element(index, TokenTextElement::new(token_kind, text));
 	}
 
-	fn find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher) /* thrown(java.lang.IllegalArgumentException) */ -> i32 {
+	//
+	// Finding elements
+	//
+	/// Finds the first element matching the given matcher.
+	/// @param matcher the matcher to use
+	/// @return the index of the first matching element
+	/// @throws IllegalArgumentException if no matching element is found
+	fn find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher) -> i32 {
 		return self.find_element(matcher, 0)?;
 	}
 
-	fn find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) /* thrown(java.lang.IllegalArgumentException) */ -> i32 {
+	/// Finds the first element matching the given matcher, starting from the given index.
+	/// @param matcher the matcher to use
+	/// @param from the starting index (inclusive)
+	/// @return the index of the first matching element
+	/// @throws IllegalArgumentException if no matching element is found
+	fn find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
 		let res: i32 = self.try_to_find_element(matcher, from);
 		if res == self.NOT_FOUND {
-			return Err(IllegalArgumentException::new(&String::format("I could not find child '%s' from position %d. Elements: %s", matcher, from, self.elements)));
+			return Err(IllegalArgumentException::new(&String::format("I could not find child '%s' from position %d. Elements: %s", matcher, from, &self.elements.to_list())));
 		}
 		return res;
 	}
 
+	/// Tries to find an element matching the given matcher, starting from the given index.
+	/// Returns NOT_FOUND if no matching element is found.
+	/// @param matcher the matcher to use
+	/// @param from the starting index (inclusive)
+	/// @return the index of the first matching element, or NOT_FOUND
 	fn try_to_find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
-		 {
-			let i: i32 = from;
-			while i < self.elements.size() {
-				{
-					let element: TextElement = self.elements.get(i);
-					if matcher.match(element) {
-						return i;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return self.NOT_FOUND;
+		return self.elements.find_next(from, matcher::match);
 	}
 
+	/// Finds the first occurrence of the given child node.
+	/// @param child the child to find
+	/// @return the index of the child
+	/// @throws IllegalArgumentException if child is not found
 	fn find_child(&self, child: &com::github::javaparser::ast::node::Node) -> i32 {
 		return self.find_child(child, 0);
 	}
 
-	fn find_child(&self, child: &com::github::javaparser::ast::node::Node, from: i32) /* thrown(java.lang.IllegalArgumentException) */ -> i32 {
+	/// Finds the first occurrence of the given child node, starting from the given index.
+	/// @param child the child to find
+	/// @param from the starting index (inclusive)
+	/// @return the index of the child
+	/// @throws IllegalArgumentException if child is not found
+	fn find_child(&self, child: &com::github::javaparser::ast::node::Node, from: i32) -> i32 {
 		return self.find_element(&TextElementMatchers::by_node(child), from)?;
 	}
 
+	/// Tries to find the first occurrence of the given child node.
+	/// @param child the child to find
+	/// @return the index of the child, or NOT_FOUND
 	fn try_to_find_child(&self, child: &com::github::javaparser::ast::node::Node) -> i32 {
 		return self.try_to_find_child(child, 0);
 	}
 
+	/// Tries to find the first occurrence of the given child node, starting from the given index.
+	/// @param child the child to find
+	/// @param from the starting index (inclusive)
+	/// @return the index of the child, or NOT_FOUND
 	fn try_to_find_child(&self, child: &com::github::javaparser::ast::node::Node, from: i32) -> i32 {
 		return self.try_to_find_element(&TextElementMatchers::by_node(child), from);
 	}
 
+	//
+	// Removing single elements
+	//
+	/// Removes the first element matching the given matcher.
+	/// Optionally removes following whitespace.
+	/// @param matcher the matcher to use
+	/// @param potentiallyFollowingWhitespace if true, removes following whitespace element
+	/// @throws IllegalArgumentException if no matching element is found
+	/// @throws UnsupportedOperationException if whitespace removal is requested but no element follows
 	pub fn remove(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, potentially_following_whitespace: bool) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
-		let i: i32 = 0;
-		for e in self.elements {
-			if matcher.match(e) {
-				self.elements.remove(e);
-				if potentially_following_whitespace {
-					if i < self.elements.size() {
-						if self.elements.get(i).is_white_space() {
-							self.elements.remove(i);
-						}
-					} else {
-						return Err(UnsupportedOperationException::new("There is no element to remove!"));
-					}
+		// Find the matching element using our optimized search
+		let index: i32 = self.try_to_find_element(matcher, 0);
+		if index == self.NOT_FOUND {
+			return Err(IllegalArgumentException::new("No matching element found"));
+		}
+		// Remove the element
+		self.elements.remove(index);
+		// Optionally remove following whitespace
+		if potentially_following_whitespace {
+			if index < self.elements.size() {
+				if self.elements.get(index).is_white_space() {
+					self.elements.remove(index);
 				}
-				return;
+			} else {
+				return Err(UnsupportedOperationException::new("There is no element to remove!"));
 			}
 		}
-		return Err(IllegalArgumentException::new());
 	}
 
+	//
+	// Removing sequences
+	//
+	/// Removes the element at the given index.
+	/// @param index the index of the element to remove
 	fn remove_element(&self, index: i32) {
 		self.elements.remove(index);
 	}
 
-	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	//
+	// Replacing elements
+	//
+	/// Replaces the element at the position matched by the given matcher
+	/// with the given new element.
+	/// @param position the matcher to find the element to replace
+	/// @param newElement the new element
+	/// @throws IllegalArgumentException if no matching element is found
+	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = self.find_element(position, 0)?;
 		self.elements.remove(index);
-		self.elements.add(index, new_element);
+		self.elements.insert(index, new_element);
 	}
 
-	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &/* Java */ java::util::Collection /**/) {
+	/// Replaces the element at the position matched by the given matcher
+	/// with the given collection of new elements.
+	/// @param position the matcher to find the element to replace
+	/// @param newElements the new elements
+	/// @throws IllegalArgumentException if no matching element is found
+	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &/* Java */ java::util::Collection /**/) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = self.find_element(position, 0)?;
 		self.elements.remove(index);
-		self.elements.addAll(index, new_elements);
+		self.elements.insert_all(index, new_elements as Vec<TextElement>);
 	}
 
-	fn expand(&self) -> /* Java */ java::lang::String /**/ {
-		let sb: StringBuffer = StringBuffer::new();
-		self.elements.forEach(|e|sb.append(&e.expand()));
+	//
+	// Other methods
+	//
+	/// Generate the corresponding string by expanding all elements.
+	/// @return the expanded string representation
+	fn expand(&self) -> String {
+		let sb: StringBuilder = StringBuilder::new();
+		// Use the underlying list's forEach for efficiency
+		self.elements.to_list().forEach(|e| sb.append(&e.expand()));
 		return sb.toString();
 	}
 
+	/// Returns the number of elements.
+	/// Visible for testing.
+	/// @return the number of elements
 	fn number_of_elements(&self) -> i32 {
 		return self.elements.size();
 	}
 
+	/// Returns the element at the given index.
+	/// Visible for testing.
+	/// @param index the index
+	/// @return the element at that index
 	fn get_text_element(&self, index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 		return self.elements.get(index);
 	}
 
-	fn get_elements(&self) -> /* Java */ java::util::List /**/ {
-		return self.elements;
+	/// Returns the underlying list of elements.
+	/// Visible for testing.
+	/// <p><b>IMPORTANT:</b> This returns the internal mutable list.
+	/// External modifications will affect this NodeText.
+	/// @return the list of elements (mutable)
+	fn get_elements(&self) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+		return self.elements.to_mutable_list();
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "NodeText{" + self.elements + '}';
+	pub fn to_string(&self) -> String {
+		return format!("NodeText{{a0 = self.elements.to_list()}{a1 = '}'}");
 	}
 }

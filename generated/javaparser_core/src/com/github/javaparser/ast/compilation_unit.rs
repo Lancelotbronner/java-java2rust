@@ -38,6 +38,185 @@ use java::util::Optional;
 use java::util::function::Function;
 use java::util::stream::Collectors;
 
+/// <p>
+/// This class represents the entire compilation unit. Each java file denotes a
+/// compilation unit.
+/// </p>
+/// A compilation unit start with an optional package declaration,
+/// followed by zero or more import declarations,
+/// followed by zero or more type declarations.
+/// @author Julio Vilmar Gesser
+/// @see PackageDeclaration
+/// @see ImportDeclaration
+/// @see TypeDeclaration
+/// @see Storage
+pub trait CompilationUnit: com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	/// Declare a specific printer
+	fn printer(&self, printer: &com::github::javaparser::printer::printer::Printer) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// @deprecated getComments was a too generic name and it could be confused with getComment
+	/// or getAllContainedComments
+	/// Use {@link #getAllComments()} instead
+	fn get_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment>;
+	/// Return a list containing all comments declared in this compilation unit.
+	/// Including javadocs, line comments and block comments of all types,
+	/// inner-classes and other members.<br>
+	/// If there is no comment, an empty list is returned.
+	/// @return list with all comments of this compilation unit.
+	/// @see TraditionalJavadocComment
+	/// @see com.github.javaparser.ast.comments.LineComment
+	/// @see com.github.javaparser.ast.comments.BlockComment
+	fn get_all_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment>;
+	/// Retrieves the list of imports declared in this compilation unit or
+	/// {@code null} if there is no import.
+	/// @return the list of imports or {@code none} if there is no import
+	fn get_imports(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_import(&self, i: i32) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	/// Retrieves the package declaration of this compilation unit.<br>
+	/// If this compilation unit has no package declaration (default package),
+	/// {@code Optional.none()} is returned.
+	/// @return the package declaration or {@code none}
+	fn get_package_declaration(&self) -> /* Java */ java::util::Optional /**/;
+	/// Return the list of top level types declared in this compilation unit.<br>
+	/// If there are no types declared, {@code none} is returned.
+	/// @return the list of types or {@code none} null if there is no type
+	/// @see AnnotationDeclaration
+	/// @see ClassOrInterfaceDeclaration
+	/// @see EnumDeclaration
+	fn get_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// Convenience method that wraps {@code getTypes()}.<br>
+	/// If {@code i} is out of bounds, throws <code>IndexOutOfBoundsException.</code>
+	/// @param i the index of the type declaration to retrieve
+	fn get_type(&self, i: i32) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+	/// Sets the list of imports of this compilation unit. The list is initially
+	/// {@code null}.
+	/// @param imports the list of imports
+	fn set_imports(&mut self, imports: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_import(&self, i: i32, imports: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// adds an import if not implicitly imported by java (i.e. java.lang) or
+	/// added before. Asterisk imports overrule the other imports within the same package.
+	/// @param importDeclaration
+	/// @return {@code this}
+	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// @param importDeclaration
+	/// @return {@code true}, if the import is implicit
+	fn is_implicit_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool;
+	/// Sets or clear the package declarations of this compilation unit.
+	/// @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
+	fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Sets the list of types declared in this compilation unit.
+	fn set_types(&mut self, types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_type(&self, i: i32, type_: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_type(&self, type_: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// sets the package declaration of this compilation unit
+	/// @param name the name of the package
+	/// @return this, the {@link CompilationUnit}
+	fn set_package_declaration(&self, name: String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
+	/// shorthand for {@link #addImport(String, boolean, boolean, boolean)} with name,false,false,false
+	/// @param name the import name
+	/// @return this, the {@link CompilationUnit}
+	fn add_import(&self, name: String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
+	/// shorthand for {@link #addImport(String)} with clazz.getName()
+	/// @param clazz the class to import
+	/// @return this, the {@link CompilationUnit}
+	/// @throws IllegalArgumentException if clazz is an anonymous or local class
+	fn add_import(&self, clazz: &/* Java */ java::lang::Class /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Add a non-module import to the list of {@link ImportDeclaration} of this compilation unit<br>
+	/// <b>This method check if no import with the same name is already in the list</b>
+	/// @param name the import name
+	/// @param isStatic is it an "import static"
+	/// @param isAsterisk does the import end with ".*"
+	/// @return this, the {@link CompilationUnit}
+	fn add_import(&self, name: String, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
+	/// <b>This method check if no import with the same name is already in the list</b>
+	/// @param name the import name
+	/// @param isStatic is it an "import static"
+	/// @param isAsterisk does the import end with ".*"
+	/// @param isModule is it an "import module"
+	/// @return this, the {@link CompilationUnit}
+	fn add_import(&self, name: String, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Add a public class to the types of this compilation unit
+	/// @param name the class name
+	/// @return the newly created class
+	fn add_class(&self, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	/// Add a class to the types of this compilation unit
+	/// @param name the class name
+	/// @param modifiers the modifiers (like Modifier.PUBLIC)
+	/// @return the newly created class
+	fn add_class(&self, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	/// Add a public interface class to the types of this compilation unit
+	/// @param name the interface name
+	/// @return the newly created class
+	fn add_interface(&self, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	/// Add an interface to the types of this compilation unit
+	/// @param name the interface name
+	/// @param modifiers the modifiers (like Modifier.PUBLIC)
+	/// @return the newly created class
+	fn add_interface(&self, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	/// Add a public enum to the types of this compilation unit
+	/// @param name the enum name
+	/// @return the newly created class
+	fn add_enum(&self, name: String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	/// Add an enum to the types of this compilation unit
+	/// @param name the enum name
+	/// @param modifiers the modifiers (like Modifier.PUBLIC)
+	/// @return the newly created class
+	fn add_enum(&self, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	/// Add a public annotation declaration to the types of this compilation unit
+	/// @param name the annotation name
+	/// @return the newly created class
+	fn add_annotation_declaration(&self, name: String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	/// Add an annotation declaration to the types of this compilation unit
+	/// @param name the annotation name
+	/// @param modifiers the modifiers (like Modifier.PUBLIC)
+	/// @return the newly created class
+	fn add_annotation_declaration(&self, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	/// Try to get a top level class declaration by its name
+	/// @param className the class name (case-sensitive)
+	fn get_class_by_name(&self, class_name: String) -> /* Java */ java::util::Optional /**/;
+	/// Try to get all local class declarations ending by its name (top level or inner class)
+	/// @param className the class name (case-sensitive)
+	fn get_local_declaration_from_classname(&self, class_name: String) -> Vec<com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration>;
+	/// Try to get a top level interface declaration by its name
+	/// @param interfaceName the interface name (case-sensitive)
+	fn get_interface_by_name(&self, interface_name: String) -> /* Java */ java::util::Optional /**/;
+	/// Try to get a top level enum declaration by its name
+	/// @param enumName the enum name (case-sensitive)
+	fn get_enum_by_name(&self, enum_name: String) -> /* Java */ java::util::Optional /**/;
+	/// @return the name that the primary type in this file should have, according to the filename in {@link Storage#getFileName()}.
+	/// Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
+	fn get_primary_type_name(&self) -> /* Java */ java::util::Optional /**/;
+	/// @return the type whose name corresponds to the file name.
+	/// Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
+	/// If for some strange reason there are multiple types of this name, the first one is returned.
+	fn get_primary_type(&self) -> /* Java */ java::util::Optional /**/;
+	/// Try to get a top level annotation type declaration by its name
+	/// @param annotationName the annotation name (case-sensitive)
+	fn get_annotation_declaration_by_name(&self, annotation_name: String) -> /* Java */ java::util::Optional /**/;
+	/// Try to get a top level record declaration by its name
+	/// @param recordName the enum name (case-sensitive)
+	fn get_record_by_name(&self, record_name: String) -> /* Java */ java::util::Optional /**/;
+	fn remove_package_declaration(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// @return the module declared in this compilation unit.
+	fn get_module(&self) -> /* Java */ java::util::Optional /**/;
+	fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn remove_module(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// @return information about where this compilation unit was loaded from, or empty if it wasn't loaded from a file.
+	fn get_storage(&self) -> /* Java */ java::util::Optional /**/;
+	fn set_storage(&mut self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_storage(&mut self, path: &/* Java */ java::nio::file::Path /**/, charset: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Create (or overwrite) a module declaration in this compilation unit with name "name".
+	/// @return the module
+	fn set_module(&self, name: String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	/// Recalculates the ranges of all nodes by looking at the sizes of the tokens.
+	/// This is useful when you have manually inserted or deleted tokens and still want to use the ranges.
+	fn recalculate_positions(&self) /* thrown(java.lang.IllegalStateException) */;
+}
+
 pub struct CompilationUnit {
 	package_declaration: com::github::javaparser::ast::package_declaration::PackageDeclaration,
 	imports: com::github::javaparser::ast::node_list::NodeList,
@@ -46,94 +225,396 @@ pub struct CompilationUnit {
 	storage: com::github::javaparser::ast::compilation_unit::Storage,
 }
 
-impl CompilationUnit {
-	static JAVA_LANG: /* Java */ java::lang::String /**/ = "java.lang";
-
-	pub fn new() -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		this(null, null, NodeList<>::new(), NodeList<>::new(), null);
-	}
-
-	pub fn new(package_declaration: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		this(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList<>::new(), NodeList<>::new(), null);
-	}
-
-	pub fn new(package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &com::github::javaparser::ast::node_list::NodeList, types: &com::github::javaparser::ast::node_list::NodeList, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		this(null, package_declaration, imports, types, module);
-	}
-
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &com::github::javaparser::ast::node_list::NodeList, types: &com::github::javaparser::ast::node_list::NodeList, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		super(token_range);
-		self.set_package_declaration(package_declaration);
-		self.set_imports(imports);
-		self.set_types(types);
-		self.set_module(module);
-		self.custom_initialization();
-	}
-
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: &A) -> R {
-		return v.visit(self, arg);
-	}
-
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: &A) {
-		v.visit(self, arg);
-	}
-
-	pub fn printer(&self, printer: &com::github::javaparser::printer::printer::Printer) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		self.set_data(, printer);
-		return self;
-	}
-
-	fn get_printer(&self) /* thrown(java.lang.IllegalStateException) */ -> com::github::javaparser::printer::printer::Printer {
-		if !self.contains_data() {
+impl com::github::javaparser::ast::node::Node for CompilationUnit {
+	/// Called in every constructor for node specific code.
+	/// It can't be written in the constructor itself because it will
+	/// be overwritten during code generation.
+	fn custom_initialization(&self)nullnull
+	/*
+	     * If there is no declared printer, returns a new default printer else returns a new printer with the current configuration
+	     */
+	fn get_printer(&self) -> com::github::javaparser::printer::printer::Printer {
+		if !self.contains_data(PRINTER_KEY) {
 			// create a default printer
 			let printer: Printer = self.create_default_printer();
 			self.printer(printer);
 		}
-		return self.get_data()?;
+		return self.get_data(PRINTER_KEY)?;
 	}
-
-	fn get_printer(&self, config: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::printer::Printer {
-		let printer: Printer = self.get_printer()?;
-		if printer instanceof ConfigurablePrinter {
-			(printer as ConfigurablePrinter).set_configuration(config);
+	/*
+	     * If there is no declared printer, returns a new default printer else returns a new printer with the current configuration
+	     */
+	fn get_printer(&self) -> com::github::javaparser::printer::printer::Printer {
+		if !self.contains_data(PRINTER_KEY) {
+			// create a default printer
+			let printer: Printer = self.create_default_printer();
+			self.printer(printer);
 		}
-		self.printer(printer);
-		return printer;
+		return self.get_data(PRINTER_KEY)?;
 	}
+	fn create_default_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	/*
+	     * returns a default printer configuration
+	     */
+	fn get_default_printer_configuration(&self)nullnull
+	/// This is a comment associated with this node.
+	/// @return comment property
+	fn get_comment(&self)nullnull
+	/// @return the range of characters in the source code that this node covers.
+	fn get_range(&self)nullnull
+	/// @return the range of tokens that this node covers.
+	fn get_token_range(&self)nullnull
+	fn set_token_range(&mut self, token_range: null)nullnull
+	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
+	/// no range information is known, or that it is not of interest.
+	fn set_range(&mut self, range: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_comment(&mut self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_line_comment(&self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_block_comment(&self, comment: null)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	fn hash_code(&self)nullnull
+	fn equals(&self, obj: null)nullnull
+	fn get_parent_node(&self)nullnull
+	/// Contains all nodes that have this node set as their parent.
+	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
+	/// @return all nodes that have this node as their parent.
+	fn get_child_nodes(&self)nullnull
+	fn add_orphan_comment(&self, comment: null)nullnull
+	fn remove_orphan_comment(&self, comment: null)nullnull
+	/// This is a list of Comment which are inside the node and are not associated
+	/// with any meaningful AST Node.
+	/// <p>
+	/// For example, comments at the end of methods (immediately before the parenthesis)
+	/// or at the end of CompilationUnit are orphan comments.
+	/// <p>
+	/// When more than one comment preceeds a statement, the one immediately preceding it
+	/// it is associated with the statements, while the others are orphans.
+	/// <p>
+	/// Changes to this list are not persisted.
+	/// @return all comments that cannot be attributed to a concept
+	fn get_orphan_comments(&self)nullnull
+	/// This is the list of Comment which are contained in the Node either because
+	/// they are properly associated to one of its children or because they are floating
+	/// around inside the Node
+	/// @return all Comments within the node as a list
+	fn get_all_contained_comments(&self)nullnull
+	/// Assign a new parent to this node, removing it
+	/// from the list of children of the previous parent, if any.
+	/// @param newParentNode node to be set as parent
+	fn set_parent_node(&mut self, new_parent_node: null)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)nullnull
+	/// Recursively finds all nodes of a certain type.
+	/// @param clazz the type of node to find.
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_child_nodes_by_type(&self, clazz: null)nullnull
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_nodes_by_type(&self, clazz: null)nullnull
+	/// Gets data for this node using the given key.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @throws IllegalStateException if the key was not set in this node.
+	/// @see Node#containsData(DataKey)
+	/// @see DataKey
+	fn get_data(&self, key: null)nullnull
+	/// Gets data for this node using the given key or returns an {@code Optional.empty()}.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @see DataKey
+	fn find_data(&self, key: null)nullnull
+	/// This method was added to support the clone method.
+	/// @return all known data keys.
+	fn get_data_keys(&self)nullnull
+	/// Sets data for this node using the given key.
+	/// For information on creating DataKey, see {@link DataKey}.
+	/// @param <M>    The type of data
+	/// @param key    The singleton key for the data
+	/// @param object The data object
+	/// @see DataKey
+	fn set_data(&mut self, key: null, object: null)nullnull
+	/// @return does this node have data for this key?
+	/// @see DataKey
+	fn contains_data(&self, key: null)nullnull
+	/// Remove data by key.
+	/// @see DataKey
+	fn remove_data(&self, key: null)nullnull
+	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.imports.size() {
+			if self.imports.get(i) == node {
+				self.imports.remove(i);
+				return true;
+			}
+		}
+		if self.module != null {
+			if node == self.module {
+				self.remove_module();
+				return true;
+			}
+		}
+		if self.package_declaration != null {
+			if node == self.package_declaration {
+				self.remove_package_declaration();
+				return true;
+			}
+		}
+		for i in 0..self.types.size() {
+			if self.types.get(i) == node {
+				self.types.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.imports.size() {
+			if self.imports.get(i) == node {
+				self.imports.set(i, replacement_node as ImportDeclaration)?;
+				return true;
+			}
+		}
+		if self.module != null {
+			if node == self.module {
+				self.set_module(replacement_node as ModuleDeclaration);
+				return true;
+			}
+		}
+		if self.package_declaration != null {
+			if node == self.package_declaration {
+				self.set_package_declaration(replacement_node as PackageDeclaration);
+				return true;
+			}
+		}
+		for i in 0..self.types.size() {
+			if self.types.get(i) == node {
+				self.types.set(i, replacement_node as TypeDeclaration)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node);
+	}
+	/// Forcibly removes this node from the AST.
+	/// If it cannot be removed from the parent with remove(),
+	/// it will try to remove its parent instead,
+	/// until it finds a node that can be removed,
+	/// or no parent can be found.
+	/// <p>
+	/// Since everything at CompilationUnit level is removable,
+	/// this method will only (silently) fail when the node is in a detached AST fragment.
+	fn remove_forced(&self)nullnull
+	fn get_parent_node_for_children(&self)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
+	fn unregister(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	/// Register the observer for the current node and all the contained node and nodelists, recursively.
+	fn register_for_subtree(&self, observer: null)nullnull
+	fn is_registered(&self, observer: null)nullnull
+	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.imports.size() {
+			if self.imports.get(i) == node {
+				self.imports.remove(i);
+				return true;
+			}
+		}
+		if self.module != null {
+			if node == self.module {
+				self.remove_module();
+				return true;
+			}
+		}
+		if self.package_declaration != null {
+			if node == self.package_declaration {
+				self.remove_package_declaration();
+				return true;
+			}
+		}
+		for i in 0..self.types.size() {
+			if self.types.get(i) == node {
+				self.types.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn remove_comment(&self)nullnull
+	fn clone(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit { self.accept(CloneVisitor::new(), null) as CompilationUnit }
+	fn get_meta_model(&self) -> com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel { JavaParserMetaModel::compilationUnitMetaModel }
+	/// @return whether this node was successfully parsed or not.
+	/// If it was not, only the range and tokenRange fields will be valid.
+	fn get_parsed(&self)nullnull
+	/// Used by the parser to flag unparsable nodes.
+	fn set_parsed(&mut self, parsed: null)nullnull
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.imports.size() {
+			if self.imports.get(i) == node {
+				self.imports.set(i, replacement_node as ImportDeclaration)?;
+				return true;
+			}
+		}
+		if self.module != null {
+			if node == self.module {
+				self.set_module(replacement_node as ModuleDeclaration);
+				return true;
+			}
+		}
+		if self.package_declaration != null {
+			if node == self.package_declaration {
+				self.set_package_declaration(replacement_node as PackageDeclaration);
+				return true;
+			}
+		}
+		for i in 0..self.types.size() {
+			if self.types.get(i) == node {
+				self.types.set(i, replacement_node as TypeDeclaration)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node);
+	}
+	/// Finds the root node of this AST by finding the topmost parent.
+	fn find_root_node(&self)nullnull
+	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
+	fn find_compilation_unit(&self)nullnull
+	fn get_line_ending_style_or_default(&self, default_line_separator: null)nullnull
+	fn get_line_ending_style(&self)nullnull
+	fn get_symbol_resolver(&self)nullnull
+	fn tree_iterator(&self, traversal: null)nullnull
+	fn tree_iterable(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/*
+	     * Find a node by a range. The search is performed on the current node and its children.
+	     */
+	fn find_by_range(&self, range: null)nullnull
+	/// Determines whether this node is an ancestor of the given node. A node is <i>not</i> an ancestor of itself.
+	/// @param descendant the node for which to determine whether it has this node as an ancestor.
+	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
+	/// @see HasParentNode#isDescendantOf(Node)
+	fn is_ancestor_of(&self, descendant: null)nullnull
+	/*
+	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
+	     */
+	fn has_scope(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
+	fn in_phantom_node(&self, node: null, levels: null)nullnull
+}
 
-	pub fn get_comments(&self) -> /* Java */ java::util::List /**/ {
-		let comments: List<Comment> = self.get_all_contained_comments();
+impl com::github::javaparser::ast::compilation_unit::CompilationUnit for CompilationUnit {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	/// Declare a specific printer
+	fn printer(&self, printer: &com::github::javaparser::printer::printer::Printer) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		self.set_data(PRINTER_KEY, printer);
+		return self;
+	}
+	/// @deprecated getComments was a too generic name and it could be confused with getComment
+	/// or getAllContainedComments
+	/// Use {@link #getAllComments()} instead
+	fn get_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
+		let comments: Vec<Comment> = self.get_all_contained_comments();
 		self.get_comment().ifPresent(comments::add);
 		return comments;
 	}
-
-	pub fn get_all_comments(&self) -> /* Java */ java::util::List /**/ {
-		let comments: List<Comment> = self.get_all_contained_comments();
+	/// Return a list containing all comments declared in this compilation unit.
+	/// Including javadocs, line comments and block comments of all types,
+	/// inner-classes and other members.<br>
+	/// If there is no comment, an empty list is returned.
+	/// @return list with all comments of this compilation unit.
+	/// @see TraditionalJavadocComment
+	/// @see com.github.javaparser.ast.comments.LineComment
+	/// @see com.github.javaparser.ast.comments.BlockComment
+	fn get_all_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
+		let comments: Vec<Comment> = self.get_all_contained_comments();
 		self.get_comment().ifPresent(comments::add);
 		return comments;
 	}
-
-	pub fn get_imports(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.imports;
-	}
-
-	pub fn get_import(&self, i: i32) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		return self.get_imports().get(i);
-	}
-
-	pub fn get_package_declaration(&self) -> /* Java */ java::util::Optional /**/ {
-		return Optional::ofNullable(self.package_declaration);
-	}
-
-	pub fn get_types(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.types;
-	}
-
-	pub fn get_type(&self, i: i32) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		return self.get_types().get(i);
-	}
-
-	pub fn set_imports(&mut self, imports: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Retrieves the list of imports declared in this compilation unit or
+	/// {@code null} if there is no import.
+	/// @return the list of imports or {@code none} if there is no import
+	fn get_imports(&self) -> com::github::javaparser::ast::node_list::NodeList { self.imports }
+	fn get_import(&self, i: i32) -> com::github::javaparser::ast::import_declaration::ImportDeclaration { self.get_imports().get(i) }
+	/// Retrieves the package declaration of this compilation unit.<br>
+	/// If this compilation unit has no package declaration (default package),
+	/// {@code Optional.none()} is returned.
+	/// @return the package declaration or {@code none}
+	fn get_package_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.package_declaration) }
+	/// Return the list of top level types declared in this compilation unit.<br>
+	/// If there are no types declared, {@code none} is returned.
+	/// @return the list of types or {@code none} null if there is no type
+	/// @see AnnotationDeclaration
+	/// @see ClassOrInterfaceDeclaration
+	/// @see EnumDeclaration
+	fn get_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.types }
+	/// Convenience method that wraps {@code getTypes()}.<br>
+	/// If {@code i} is out of bounds, throws <code>IndexOutOfBoundsException.</code>
+	/// @param i the index of the type declaration to retrieve
+	fn get_type(&self, i: i32) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration { self.get_types().get(i) }
+	/// Sets the list of imports of this compilation unit. The list is initially
+	/// {@code null}.
+	/// @param imports the list of imports
+	fn set_imports(&mut self, imports: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(imports)?;
 		if imports == self.imports {
 			return self;
@@ -142,27 +623,29 @@ impl CompilationUnit {
 		if self.imports != null {
 			self.imports.set_parent_node(null);
 		}
-	
 		self.imports = imports;
 		self.set_as_parent_node_of(imports);
 		return self;
 	}
-
-	pub fn set_import(&self, i: i32, imports: &com::github::javaparser::ast::import_declaration::ImportDeclaration) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_import(&self, i: i32, imports: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		self.get_imports().set(i, imports)?;
 		return self;
 	}
-
-	pub fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// adds an import if not implicitly imported by java (i.e. java.lang) or
+	/// added before. Asterisk imports overrule the other imports within the same package.
+	/// @param importDeclaration
+	/// @return {@code this}
+	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if import_declaration.is_asterisk() {
-			self.get_imports().removeIf(|im|Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
+			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im|im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
 			self.get_imports().add(import_declaration);
 		}
 		return self;
 	}
-
+	/// @param importDeclaration
+	/// @return {@code true}, if the import is implicit
 	fn is_implicit_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool {
 		let import_package_name: Optional<Name> = com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration);
 		if import_package_name.isPresent() {
@@ -179,12 +662,9 @@ impl CompilationUnit {
 		}
 		return true;
 	}
-
-	fn get_import_package_name(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> /* Java */ java::util::Optional /**/ {
-		return ( if import_declaration.is_asterisk() { Name::new(&import_declaration.get_name(), "*") } else { import_declaration.get_name() }).get_qualifier();
-	}
-
-	pub fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Sets or clear the package declarations of this compilation unit.
+	/// @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
+	fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if package_declaration == self.packageDeclaration {
 			return self;
 		}
@@ -192,13 +672,12 @@ impl CompilationUnit {
 		if self.packageDeclaration != null {
 			self.packageDeclaration.set_parent_node(null);
 		}
-	
 		self.packageDeclaration = package_declaration;
 		self.set_as_parent_node_of(package_declaration);
 		return self;
 	}
-
-	pub fn set_types(&mut self, types: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Sets the list of types declared in this compilation unit.
+	fn set_types(&mut self, types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(types)?;
 		if types == self.types {
 			return self;
@@ -207,192 +686,151 @@ impl CompilationUnit {
 		if self.types != null {
 			self.types.set_parent_node(null);
 		}
-	
 		self.types = types;
 		self.set_as_parent_node_of(types);
 		return self;
 	}
-
-	pub fn set_type(&self, i: i32, type: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		let copy: NodeList<TypeDeclaration<?>> = NodeList<>::new();
+	fn set_type(&self, i: i32, type_: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		let copy: NodeList<TypeDeclaration<?>> = NodeList::new();
 		copy.add_all(&self.get_types());
-		self.get_types().set(i, type)?;
+		self.get_types().set(i, type_)?;
 		self.notify_property_change(ObservableProperty::TYPES, copy, self.types);
 		return self;
 	}
-
-	pub fn add_type(&self, type: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		let copy: NodeList<TypeDeclaration<?>> = NodeList<>::new();
+	fn add_type(&self, type_: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		let copy: NodeList<TypeDeclaration<?>> = NodeList::new();
 		copy.add_all(&self.get_types());
-		self.get_types().add(type);
+		self.get_types().add(type_);
 		self.notify_property_change(ObservableProperty::TYPES, copy, self.types);
 		return self;
 	}
-
-	pub fn set_package_declaration(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		self.set_package_declaration(PackageDeclaration::new(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(name)));
+	/// Sets or clear the package declarations of this compilation unit.
+	/// @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
+	fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		if package_declaration == self.packageDeclaration {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::PACKAGE_DECLARATION, self.packageDeclaration, package_declaration);
+		if self.packageDeclaration != null {
+			self.packageDeclaration.set_parent_node(null);
+		}
+		self.packageDeclaration = package_declaration;
+		self.set_as_parent_node_of(package_declaration);
 		return self;
 	}
-
-	pub fn add_import(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		return self.add_import(name, false, false, false);
-	}
-
-	pub fn add_import(&self, clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		if clazz.isArray() {
-			return self.add_import(&clazz.getComponentType())?;
+	/// adds an import if not implicitly imported by java (i.e. java.lang) or
+	/// added before. Asterisk imports overrule the other imports within the same package.
+	/// @param importDeclaration
+	/// @return {@code this}
+	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		if import_declaration.is_asterisk() {
+			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if ClassUtils::is_primitive_or_wrapper(clazz) || self.JAVA_LANG.equals(&clazz.getPackage().getName()) {
-			return self;
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+			self.get_imports().add(import_declaration);
 		}
-	
-		if clazz.isAnonymousClass() || clazz.isLocalClass() {
-			return Err(IllegalArgumentException::new(clazz.getName() + " is an anonymous or local class therefore it can't be added with addImport"));
+		return self;
+	}
+	/// adds an import if not implicitly imported by java (i.e. java.lang) or
+	/// added before. Asterisk imports overrule the other imports within the same package.
+	/// @param importDeclaration
+	/// @return {@code this}
+	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		if import_declaration.is_asterisk() {
+			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-	
-		return self.add_import(&clazz.getCanonicalName());
-	}
-
-	pub fn add_import(&self, name: &/* Java */ java::lang::String /**/, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		if name == null {
-			return self;
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+			self.get_imports().add(import_declaration);
 		}
-		return self.add_import(ImportDeclaration::new(name, is_static, is_asterisk, false));
+		return self;
 	}
-
-	pub fn add_import(&self, name: &/* Java */ java::lang::String /**/, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		if name == null {
-			return self;
+	/// adds an import if not implicitly imported by java (i.e. java.lang) or
+	/// added before. Asterisk imports overrule the other imports within the same package.
+	/// @param importDeclaration
+	/// @return {@code this}
+	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		if import_declaration.is_asterisk() {
+			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		return self.add_import(ImportDeclaration::new(name, is_static, is_asterisk, is_module));
-	}
-
-	pub fn add_class(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return self.add_class(name, Modifier::com::github::javaparser::ast::modifier::Keyword::PUBLIC);
-	}
-
-	pub fn add_class(&self, name: &/* Java */ java::lang::String /**/, modifiers: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		let class_or_interface_declaration: ClassOrInterfaceDeclaration = ClassOrInterfaceDeclaration::new(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers), false, name);
-		self.get_types().add(class_or_interface_declaration);
-		return class_or_interface_declaration;
-	}
-
-	pub fn add_interface(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return self.add_interface(name, Modifier::com::github::javaparser::ast::modifier::Keyword::PUBLIC);
-	}
-
-	pub fn add_interface(&self, name: &/* Java */ java::lang::String /**/, modifiers: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		let class_or_interface_declaration: ClassOrInterfaceDeclaration = ClassOrInterfaceDeclaration::new(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers), true, name);
-		self.get_types().add(class_or_interface_declaration);
-		return class_or_interface_declaration;
-	}
-
-	pub fn add_enum(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		return self.add_enum(name, Modifier::com::github::javaparser::ast::modifier::Keyword::PUBLIC);
-	}
-
-	pub fn add_enum(&self, name: &/* Java */ java::lang::String /**/, modifiers: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		let enum_declaration: EnumDeclaration = EnumDeclaration::new(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers), name);
-		self.get_types().add(enum_declaration);
-		return enum_declaration;
-	}
-
-	pub fn add_annotation_declaration(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		return self.add_annotation_declaration(name, Modifier::com::github::javaparser::ast::modifier::Keyword::PUBLIC);
-	}
-
-	pub fn add_annotation_declaration(&self, name: &/* Java */ java::lang::String /**/, modifiers: &com::github::javaparser::ast::modifier::Keyword) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		let annotation_declaration: AnnotationDeclaration = AnnotationDeclaration::new(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers), name);
-		self.get_types().add(annotation_declaration);
-		return annotation_declaration;
-	}
-
-	pub fn get_class_by_name(&self, class_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.get_types().stream().filter(|type|type.get_name_as_string().equals(class_name) && type instanceof ClassOrInterfaceDeclaration && !(type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t|t as ClassOrInterfaceDeclaration);
-	}
-
-	pub fn get_local_declaration_from_classname(&self, class_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::util::List /**/ {
-		return self.find_all(ClassOrInterfaceDeclaration.class).stream().filter(|cid|cid.get_fully_qualified_name().get().endsWith(class_name)).collect(&Collectors::toList());
-	}
-
-	pub fn get_interface_by_name(&self, interface_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.get_types().stream().filter(|type|type.get_name_as_string().equals(interface_name) && type instanceof ClassOrInterfaceDeclaration && (type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t|t as ClassOrInterfaceDeclaration);
-	}
-
-	pub fn get_enum_by_name(&self, enum_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.get_types().stream().filter(|type|type.get_name_as_string().equals(enum_name) && type instanceof EnumDeclaration).findFirst().map(|t|t as EnumDeclaration);
-	}
-
-	pub fn get_primary_type_name(&self) -> /* Java */ java::util::Optional /**/ {
-		return self.get_storage().map(Storage::getFileName).map(Utils::removeFileExtension);
-	}
-
-	pub fn get_primary_type(&self) -> /* Java */ java::util::Optional /**/ {
-		return self.get_primary_type_name().flatMap(|name|self.get_types().stream().filter(|t|t.get_name_as_string().equals(name)).findFirst());
-	}
-
-	pub fn get_annotation_declaration_by_name(&self, annotation_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.get_types().stream().filter(|type|type.get_name_as_string().equals(annotation_name) && type instanceof AnnotationDeclaration).findFirst().map(|t|t as AnnotationDeclaration);
-	}
-
-	pub fn get_record_by_name(&self, record_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.get_types().stream().filter(|type|type.get_name_as_string().equals(record_name) && type instanceof RecordDeclaration).findFirst().map(|t|t as RecordDeclaration);
-	}
-
-	pub fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
-		if node == null {
-			return false;
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+			self.get_imports().add(import_declaration);
 		}
-		 {
-			let i: i32 = 0;
-			while i < self.imports.size() {
-				{
-					if self.imports.get(i) == node {
-						self.imports.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		if self.module != null {
-			if node == self.module {
-				self.remove_module();
-				return true;
-			}
+		return self;
+	}
+	/// adds an import if not implicitly imported by java (i.e. java.lang) or
+	/// added before. Asterisk imports overrule the other imports within the same package.
+	/// @param importDeclaration
+	/// @return {@code this}
+	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		if import_declaration.is_asterisk() {
+			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if self.package_declaration != null {
-			if node == self.package_declaration {
-				self.remove_package_declaration();
-				return true;
-			}
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+			self.get_imports().add(import_declaration);
 		}
-		 {
-			let i: i32 = 0;
-			while i < self.types.size() {
-				{
-					if self.types.get(i) == node {
-						self.types.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return super.remove(node);
+		return self;
 	}
-
-	pub fn remove_package_declaration(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		return self.set_package_declaration(null as PackageDeclaration);
-	}
-
-	pub fn get_module(&self) -> /* Java */ java::util::Optional /**/ {
-		return Optional::ofNullable(self.module);
-	}
-
-	pub fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	/// Add a public class to the types of this compilation unit
+	/// @param name the class name
+	/// @return the newly created class
+	fn add_class(&self, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public class to the types of this compilation unit
+	/// @param name the class name
+	/// @return the newly created class
+	fn add_class(&self, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public interface class to the types of this compilation unit
+	/// @param name the interface name
+	/// @return the newly created class
+	fn add_interface(&self, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public interface class to the types of this compilation unit
+	/// @param name the interface name
+	/// @return the newly created class
+	fn add_interface(&self, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public enum to the types of this compilation unit
+	/// @param name the enum name
+	/// @return the newly created class
+	fn add_enum(&self, name: String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public enum to the types of this compilation unit
+	/// @param name the enum name
+	/// @return the newly created class
+	fn add_enum(&self, name: String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public annotation declaration to the types of this compilation unit
+	/// @param name the annotation name
+	/// @return the newly created class
+	fn add_annotation_declaration(&self, name: String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
+	/// Add a public annotation declaration to the types of this compilation unit
+	/// @param name the annotation name
+	/// @return the newly created class
+	fn add_annotation_declaration(&self, name: String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
+	/// Try to get a top level class declaration by its name
+	/// @param className the class name (case-sensitive)
+	fn get_class_by_name(&self, class_name: String) -> /* Java */ java::util::Optional /**/ { self.get_types().stream().filter(|type_| type_.get_name_as_string().equals(class_name) && type_ instanceof ClassOrInterfaceDeclaration && !(type_ as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
+	/// Try to get all local class declarations ending by its name (top level or inner class)
+	/// @param className the class name (case-sensitive)
+	fn get_local_declaration_from_classname(&self, class_name: String) -> Vec<com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration> { self.find_all(ClassOrInterfaceDeclaration.class).stream().filter(|cid| cid.get_fully_qualified_name().get().endsWith(class_name)).collect(&Collectors::toList()) }
+	/// Try to get a top level interface declaration by its name
+	/// @param interfaceName the interface name (case-sensitive)
+	fn get_interface_by_name(&self, interface_name: String) -> /* Java */ java::util::Optional /**/ { self.get_types().stream().filter(|type_| type_.get_name_as_string().equals(interface_name) && type_ instanceof ClassOrInterfaceDeclaration && (type_ as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
+	/// Try to get a top level enum declaration by its name
+	/// @param enumName the enum name (case-sensitive)
+	fn get_enum_by_name(&self, enum_name: String) -> /* Java */ java::util::Optional /**/ { self.get_types().stream().filter(|type_| type_.get_name_as_string().equals(enum_name) && type_ instanceof EnumDeclaration).findFirst().map(|t| t as EnumDeclaration) }
+	/// @return the name that the primary type in this file should have, according to the filename in {@link Storage#getFileName()}.
+	/// Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
+	fn get_primary_type_name(&self) -> /* Java */ java::util::Optional /**/ { self.get_storage().map(Storage::getFileName).map(Utils::removeFileExtension) }
+	/// @return the type whose name corresponds to the file name.
+	/// Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
+	/// If for some strange reason there are multiple types of this name, the first one is returned.
+	fn get_primary_type(&self) -> /* Java */ java::util::Optional /**/ { self.get_primary_type_name().flatMap(|name| self.get_types().stream().filter(|t| t.get_name_as_string().equals(name)).findFirst()) }
+	/// Try to get a top level annotation type declaration by its name
+	/// @param annotationName the annotation name (case-sensitive)
+	fn get_annotation_declaration_by_name(&self, annotation_name: String) -> /* Java */ java::util::Optional /**/ { self.get_types().stream().filter(|type_| type_.get_name_as_string().equals(annotation_name) && type_ instanceof AnnotationDeclaration).findFirst().map(|t| t as AnnotationDeclaration) }
+	/// Try to get a top level record declaration by its name
+	/// @param recordName the enum name (case-sensitive)
+	fn get_record_by_name(&self, record_name: String) -> /* Java */ java::util::Optional /**/ { self.get_types().stream().filter(|type_| type_.get_name_as_string().equals(record_name) && type_ instanceof RecordDeclaration).findFirst().map(|t| t as RecordDeclaration) }
+	fn remove_package_declaration(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_package_declaration(null as PackageDeclaration) }
+	/// @return the module declared in this compilation unit.
+	fn get_module(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.module) }
+	fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if module == self.module {
 			return self;
 		}
@@ -400,43 +838,42 @@ impl CompilationUnit {
 		if self.module != null {
 			self.module.set_parent_node(null);
 		}
-	
 		self.module = module;
 		self.set_as_parent_node_of(module);
 		return self;
 	}
-
-	pub fn remove_module(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		return self.set_module(null as ModuleDeclaration);
-	}
-
-	pub fn get_storage(&self) -> /* Java */ java::util::Optional /**/ {
-		return Optional::ofNullable(self.storage);
-	}
-
-	pub fn set_storage(&mut self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn remove_module(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_module(null as ModuleDeclaration) }
+	/// @return information about where this compilation unit was loaded from, or empty if it wasn't loaded from a file.
+	fn get_storage(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.storage) }
+	fn set_storage(&mut self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		self.storage = Storage::new(self, path);
 		return self;
 	}
-
-	pub fn set_storage(&mut self, path: &/* Java */ java::nio::file::Path /**/, charset: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		self.storage = Storage::new(self, path, charset);
+	fn set_storage(&mut self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		self.storage = Storage::new(self, path);
 		return self;
 	}
-
-	pub fn set_module(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		/* final */ let module: ModuleDeclaration = ModuleDeclaration::new(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(name), false);
-		self.set_module(module);
-		return module;
+	fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		if module == self.module {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::MODULE, self.module, module);
+		if self.module != null {
+			self.module.set_parent_node(null);
+		}
+		self.module = module;
+		self.set_as_parent_node_of(module);
+		return self;
 	}
-
-	pub fn recalculate_positions(&self) /* thrown(java.lang.IllegalStateException) */ {
+	/// Recalculates the ranges of all nodes by looking at the sizes of the tokens.
+	/// This is useful when you have manually inserted or deleted tokens and still want to use the ranges.
+	fn recalculate_positions(&self) /* thrown(java.lang.IllegalStateException) */ {
 		if !self.get_token_range().isPresent() {
 			return Err(IllegalStateException::new("Can't recalculate positions without tokens."));
 		}
-		let cursor: Position = Position::com::github::javaparser::position::Position::HOME;
+		let mut cursor: Position = Position::com::github::javaparser::position::Position::HOME;
 		for t in self.get_token_range().get() {
-			let token_length: i32 =  if t.get_kind() == EOF.get_kind() { 0 } else { t.get_text().length() - 1 };
+			let token_length: i32 = if t.get_kind() == Kind::Eof.get_kind() { 0 } else { t.get_text().length() - 1 };
 			t.set_range(&com::github::javaparser::range::Range::range(cursor, &cursor.right(token_length)));
 			if t.get_category().is_end_of_line() {
 				cursor = cursor.next_line();
@@ -445,58 +882,34 @@ impl CompilationUnit {
 			}
 		}
 	}
+}
 
-	pub fn clone(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		return self.accept(CloneVisitor::new(), null) as CompilationUnit;
+impl CompilationUnit {
+	static JAVA_LANG: String = "java.lang";
+
+	pub fn new() -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		this(null, null, NodeList::new(), NodeList::new(), null);
 	}
 
-	pub fn get_meta_model(&self) -> com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel {
-		return JavaParserMetaModel::compilationUnitMetaModel;
+	pub fn new(package_declaration: String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		this(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList::new(), NodeList::new(), null);
 	}
 
-	pub fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException) */ -> bool {
-		if node == null {
-			return false;
-		}
-		 {
-			let i: i32 = 0;
-			while i < self.imports.size() {
-				{
-					if self.imports.get(i) == node {
-						self.imports.set(i, replacement_node as ImportDeclaration)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		if self.module != null {
-			if node == self.module {
-				self.set_module(replacement_node as ModuleDeclaration);
-				return true;
-			}
-		}
-		if self.package_declaration != null {
-			if node == self.package_declaration {
-				self.set_package_declaration(replacement_node as PackageDeclaration);
-				return true;
-			}
-		}
-		 {
-			let i: i32 = 0;
-			while i < self.types.size() {
-				{
-					if self.types.get(i) == node {
-						self.types.set(i, replacement_node as TypeDeclaration)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return super.replace(node, replacement_node);
+	pub fn new(package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &com::github::javaparser::ast::node_list::NodeList, types: &com::github::javaparser::ast::node_list::NodeList, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		this(null, package_declaration, imports, types, module);
+	}
+
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &com::github::javaparser::ast::node_list::NodeList, types: &com::github::javaparser::ast::node_list::NodeList, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		super(token_range);
+		self.set_package_declaration(package_declaration);
+		self.set_imports(imports);
+		self.set_types(types);
+		self.set_module(module);
+		self.custom_initialization();
+	}
+
+	fn get_import_package_name(import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> /* Java */ java::util::Optional /**/ {
+		return (if import_declaration.is_asterisk() { Name::new(&import_declaration.get_name(), "*") } else { import_declaration.get_name() }).get_qualifier();
 	}
 }
 
@@ -512,6 +925,9 @@ impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange fo
 
 impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CompilationUnit {}
 
+/// Information about where this compilation unit was loaded from.
+/// This class only stores the absolute location.
+/// For more flexibility use SourceRoot.
 pub struct Storage {
 	compilation_unit: com::github::javaparser::ast::compilation_unit::CompilationUnit,
 	path: /* Java */ java::nio::file::Path /**/,
@@ -520,7 +936,7 @@ pub struct Storage {
 
 impl Storage {
 	fn new(compilation_unit: &com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::ast::compilation_unit::Storage {
-		this(compilation_unit, path, );
+		this(compilation_unit, path, UTF8);
 	}
 
 	fn new(compilation_unit: &com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &/* Java */ java::nio::file::Path /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::ast::compilation_unit::Storage {
@@ -529,24 +945,30 @@ impl Storage {
 		self.encoding = encoding;
 	}
 
+	/// @return the path to the source for this CompilationUnit
 	pub fn get_path(&self) -> /* Java */ java::nio::file::Path /**/ {
 		return self.path;
 	}
 
+	/// @return the CompilationUnit this Storage is about.
 	pub fn get_compilation_unit(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		return self.compilation_unit;
 	}
 
+	/// @return the encoding used to read the file.
 	pub fn get_encoding(&self) -> /* Java */ java::nio::charset::Charset /**/ {
 		return self.encoding;
 	}
 
+	/// @return the source root directory, calculated from the path of this compiation unit, and the package
+	/// declaration of this compilation unit. If the package declaration is invalid (when it does not match the end
+	/// of the path) a RuntimeException is thrown.
 	pub fn get_source_root(&self) -> /* Java */ java::nio::file::Path /**/ {
 		/* final */ let pkg_as_string: Optional<String> = self.compilation_unit.get_package_declaration().map(NodeWithName::getNameAsString);
-		return pkg_as_string.map(|p|Paths::get(&CodeGenerationUtils::package_to_path(p))).map(|pkg|com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::subtract_paths(&self.get_directory(), pkg)?).orElseGet(|()|self.get_directory());
+		return pkg_as_string.map(|p| Paths::get(&CodeGenerationUtils::package_to_path(p))).map(|pkg| com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::subtract_paths(&self.get_directory(), pkg)?).orElseGet(|| self.get_directory());
 	}
 
-	pub fn get_file_name(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn get_file_name(&self) -> String {
 		return self.path.getFileName().toString();
 	}
 
@@ -554,14 +976,22 @@ impl Storage {
 		return self.path.getParent();
 	}
 
+	/// Saves the compilation unit to its original location
 	pub fn save(&self) {
-		self.save(|cu|self.compilation_unit.get_printer()?.print(cu));
+		self.save(|cu| self.compilation_unit.get_printer()?.print(cu));
 	}
 
+	/// Saves a compilation unit to its original location with formatting according to the function passed as a
+	/// parameter.
+	/// @param makeOutput a function that formats the compilation unit
 	pub fn save(&self, make_output: &/* Java */ java::util::function::Function /**/) /* thrown(java.lang.RuntimeException) */ {
 		self.save(make_output, self.encoding)?;
 	}
 
+	/// Saves a compilation unit to its original location with formatting and encoding according to the function and
+	/// encoding passed as a parameter.
+	/// @param makeOutput a function that formats the compilation unit
+	/// @param encoding the encoding to use for the saved file
 	pub fn save(&self, make_output: &/* Java */ java::util::function::Function /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) /* thrown(java.lang.RuntimeException) */ {
 		let r0 = 'try0: {
 			Files::createDirectories(&self.path.getParent());
@@ -573,12 +1003,12 @@ impl Storage {
 			Err(e @ IOException) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 	}
 
-	pub fn reparse(&self, java_parser: &com::github::javaparser::java_parser::JavaParser) /* thrown(java.lang.RuntimeException) */ -> com::github::javaparser::parse_result::ParseResult {
+	pub fn reparse(&self, java_parser: &com::github::javaparser::java_parser::JavaParser) -> com::github::javaparser::parse_result::ParseResult {
 		let r0 = 'try0: {
 			return java_parser.parse(ParseStart.com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(&self.get_path()));
 			break 'try0 Ok(());
@@ -587,8 +1017,10 @@ impl Storage {
 			Err(e @ IOException) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return java_parser.parse(ParseStart.com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(&self.get_path()));
+			}
 		}
 	}
 }

@@ -10,31 +10,31 @@ use java::util::stream::Collectors;
 pub struct RustConstructor {
 	java: com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration,
 	resolved: com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration,
-	id: /* Java */ java::lang::String /**/,
+	id: String,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
-	name: /* Java */ java::lang::String /**/,
-	typarams: java2rust::rust_ty_params::RustTyParams = RustTyParams::new(),
+	name: String,
+	typarams: java2rust::rust_ty_params::RustTyParams,
 	params: java2rust::rust_params::RustParams,
-	thrown: /* Java */ java::util::Set /**/ = HashSet<>::new(),
-	calls: java2rust::rust_calls::RustCalls = RustCalls::new(),
+	thrown: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	calls: java2rust::rust_calls::RustCalls,
 	item: java2rust::rust_item::RustItem,
-	return_type: /* Java */ java::lang::String /**/,
-	body: /* Java */ java::lang::String /**/,
+	return_type: String,
+	body: String,
 }
 
 impl RustConstructor {
 	pub fn new(item: &java2rust::rust_item::RustItem, java: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, resolved: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration) -> java2rust::rust_constructor::RustConstructor {
 		self.item = item;
 		self.java = java;
-		self.resolved =  if resolved == null { java.resolve() } else { resolved };
+		self.resolved = if resolved == null { java.resolve() } else { resolved };
 		self.id = self.resolved.get_qualified_signature();
-		self.visibility = RustVisibility::pub(&java.is_public());
+		self.visibility = RustVisibility::pub_(&java.is_public());
 		self.name = "new";
 		self.params = RustParams::new(null, &java.get_parameters());
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return self.visibility + "fn " + self.name + self.typarams + self.params + self.return_type + self.body;
+	pub fn to_string(&self) -> String {
+		return format!("{a0 = self.visibility}fn {a1 = self.name}{a2 = self.typarams}{a3 = self.params}{a4 = self.return_type}{a5 = self.body}");
 	}
 
 	pub fn item(&self) -> java2rust::rust_item::RustItem {
@@ -49,7 +49,7 @@ impl RustConstructor {
 		return self.calls;
 	}
 
-	pub fn thrown(&self) -> /* Java */ java::util::Set /**/ {
+	pub fn thrown(&self) -> HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
 		return self.thrown;
 	}
 

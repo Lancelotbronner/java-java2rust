@@ -11,10 +11,10 @@ pub struct IntelliJImportOrderingStrategy {
 }
 
 impl IntelliJImportOrderingStrategy {
-	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> /* Java */ java::util::List /**/ {
-		let other_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let java_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let static_imports: NodeList<ImportDeclaration> = NodeList<>::new();
+	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> Vec<com::github::javaparser::ast::node_list::NodeList> {
+		let other_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let java_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let static_imports: NodeList<ImportDeclaration> = NodeList::new();
 		for import_declaration in nodes {
 			// Check if is a static import
 			if import_declaration.is_static() {

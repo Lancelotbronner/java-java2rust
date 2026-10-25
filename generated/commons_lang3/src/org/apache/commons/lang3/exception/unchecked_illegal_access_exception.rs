@@ -1,3 +1,5 @@
+/// Unchecked {@link IllegalAccessException}.
+/// @since 3.13.0
 pub struct UncheckedIllegalAccessException;
 
 impl UncheckedIllegalAccessException {

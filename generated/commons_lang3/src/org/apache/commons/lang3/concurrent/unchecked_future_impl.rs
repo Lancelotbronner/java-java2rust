@@ -4,14 +4,19 @@ use java::util::concurrent::TimeUnit;
 use java::util::concurrent::TimeoutException;
 use crate::org::apache::commons::lang3::exception::UncheckedInterruptedException;
 
-struct UncheckedFutureImpl<V>;
+/// An {@link Future} implementation that throws unchecked instead of checked exceptions.
+/// @param <V> The result type returned by this UncheckedFuture's {@link #get()} and {@link #get(long, TimeUnit)} methods.
+/// @see Future
+/// @since 3.13.0
+trait UncheckedFutureImpl: org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy {}
 
-impl<V> UncheckedFutureImpl {
-	fn new(future: &/* Java */ java::util::concurrent::Future /**/) -> org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
-		super(future);
-	}
+struct UncheckedFutureImpl<V> {
+	future: /* Java */ java::util::concurrent::Future /**/,
+}
 
-	pub fn get(&self) /* thrown(java.lang.InterruptedException | java.util.concurrent.ExecutionException | org.apache.commons.lang3.concurrent.UncheckedExecutionException | org.apache.commons.lang3.exception.UncheckedInterruptedException) */ -> V {
+impl org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy for UncheckedFutureImpl {
+	fn cancel(&self, may_interrupt_if_running: bool) -> bool { self.future.cancel(may_interrupt_if_running) }
+	fn get(&self) -> V {
 		let r0 = 'try0: {
 			return match super.get() {
 				Err(e) => break 'try0 Err(e),
@@ -26,14 +31,15 @@ impl<V> UncheckedFutureImpl {
 			Err(e @ ExecutionException) => {
 				return Err(UncheckedExecutionException::new(e));
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return super.get()?;
+			}
 		}
 	}
-
-	pub fn get(&self, timeout: i64, unit: &/* Java */ java::util::concurrent::TimeUnit /**/) /* thrown(java.lang.InterruptedException | java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException | org.apache.commons.lang3.concurrent.UncheckedExecutionException | org.apache.commons.lang3.concurrent.UncheckedTimeoutException | org.apache.commons.lang3.exception.UncheckedInterruptedException) */ -> V {
+	fn get(&self) -> V {
 		let r0 = 'try0: {
-			return match super.get(timeout, unit) {
+			return match super.get() {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -46,12 +52,26 @@ impl<V> UncheckedFutureImpl {
 			Err(e @ ExecutionException) => {
 				return Err(UncheckedExecutionException::new(e));
 			},
-			Err(e @ TimeoutException) => {
-				return Err(UncheckedTimeoutException::new(e));
-			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return super.get()?;
+			}
 		}
+	}
+	/// Gets the delegate.
+	/// @return the delegate.
+	fn get_future(&self) -> /* Java */ java::util::concurrent::Future /**/ { self.future }
+	fn is_cancelled(&self) -> bool { self.future.isCancelled() }
+	fn is_done(&self) -> bool { self.future.isDone() }
+}
+
+impl UncheckedFutureImpl for UncheckedFutureImpl {
+
+}
+
+impl<V> UncheckedFutureImpl {
+	fn new(future: &/* Java */ java::util::concurrent::Future /**/) -> org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
+		super(future);
 	}
 }
 

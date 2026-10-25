@@ -3,11 +3,12 @@ use java::util::Iterator;
 use java::util::NoSuchElementException;
 use java::util::Objects;
 
+// to depend on Range.
 struct CharRange {
 	start: u16,
 	end: u16,
 	negated: bool,
-	i_to_string: /* Java */ java::lang::String /**/,
+	i_to_string: String,
 }
 
 impl CharRange {
@@ -15,19 +16,45 @@ impl CharRange {
 
 	static EMPTY_ARRAY: &[org::apache::commons::lang3::char_range::CharRange] = ;
 
-	pub fn is(&self, ch: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	/// Constructs a {@link CharRange} over a single character.
+	/// @param ch  only character in this range
+	/// @return the new CharRange object
+	/// @since 2.5
+	pub fn is(ch: u16) -> org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(ch, ch, false);
 	}
 
-	pub fn is_in(&self, start: u16, end: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	/// Constructs a {@link CharRange} over a set of characters.
+	/// <p>If start and end are in the wrong order, they are reversed.
+	/// Thus {@code a-e} is the same as {@code e-a}.</p>
+	/// @param start  first character, inclusive, in this range
+	/// @param end  last character, inclusive, in this range
+	/// @return the new CharRange object
+	/// @since 2.5
+	pub fn is_in(start: u16, end: u16) -> org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(start, end, false);
 	}
 
-	pub fn is_not(&self, ch: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	/// Constructs a negated {@link CharRange} over a single character.
+	/// <p>A negated range includes everything except that defined by the
+	/// single character.</p>
+	/// @param ch  only character in this range
+	/// @return the new CharRange object
+	/// @since 2.5
+	pub fn is_not(ch: u16) -> org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(ch, ch, true);
 	}
 
-	pub fn is_not_in(&self, start: u16, end: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	/// Constructs a negated {@link CharRange} over a set of characters.
+	/// <p>A negated range includes everything except that defined by the
+	/// start and end characters.</p>
+	/// <p>If start and end are in the wrong order, they are reversed.
+	/// Thus {@code a-e} is the same as {@code e-a}.</p>
+	/// @param start  first character, inclusive, in this range
+	/// @param end  last character, inclusive, in this range
+	/// @return the new CharRange object
+	/// @since 2.5
+	pub fn is_not_in(start: u16, end: u16) -> org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(start, end, true);
 	}
 
@@ -42,10 +69,19 @@ impl CharRange {
 		self.negated = negated;
 	}
 
+	// Contains
+	/// Is the character specified contained in this range.
+	/// @param ch  the character to check
+	/// @return {@code true} if this range contains the input character
 	pub fn contains(&self, ch: u16) -> bool {
 		return (ch >= self.start && ch <= self.end) != self.negated;
 	}
 
+	/// Are all the characters of the passed in range contained in
+	/// this range.
+	/// @param range  the range to check against
+	/// @return {@code true} if this range entirely contains the input range
+	/// @throws NullPointerException if {@code null} input
 	pub fn contains(&self, range: &org::apache::commons::lang3::char_range::CharRange) -> bool {
 		Objects::requireNonNull(range, "range");
 		if self.negated {
@@ -60,7 +96,12 @@ impl CharRange {
 		return self.start <= range.start && self.end >= range.end;
 	}
 
-	pub fn equals(&self, obj: &/* Java */ java::lang::Object /**/) -> bool {
+	// Basics
+	/// Compares two CharRange objects, returning true if they represent
+	/// exactly the same range of characters defined in the same way.
+	/// @param obj  the object to compare to
+	/// @return true if equal
+	pub fn equals(&self, obj: ()) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -71,27 +112,44 @@ impl CharRange {
 		return self.start == other.start && self.end == other.end && self.negated == other.negated;
 	}
 
+	/// Gets the end character for this character range.
+	/// @return the end char (inclusive)
 	pub fn get_end(&self) -> u16 {
 		return self.end;
 	}
 
+	// Accessors
+	/// Gets the start character for this character range.
+	/// @return the start char (inclusive)
 	pub fn get_start(&self) -> u16 {
 		return self.start;
 	}
 
+	/// Gets a hashCode compatible with the equals method.
+	/// @return a suitable hashCode
 	pub fn hash_code(&self) -> i32 {
-		return 83 + self.start + 7 * self.end + ( if self.negated { 1 } else { 0 });
+		return 83 + self.start + 7 * self.end + (if self.negated { 1 } else { 0 });
 	}
 
+	/// Is this {@link CharRange} negated.
+	/// <p>A negated range includes everything except that defined by the
+	/// start and end characters.</p>
+	/// @return {@code true} if negated
 	pub fn is_negated(&self) -> bool {
 		return self.negated;
 	}
 
+	/// Returns an iterator which can be used to walk through the characters described by this range.
+	/// <p>#NotThreadSafe# the iterator is not thread-safe</p>
+	/// @return an iterator to the chars represented by this range
+	/// @since 2.5
 	pub fn iterator(&self) -> /* Java */ java::util::Iterator /**/ {
 		return CharacterIterator::new(self);
 	}
 
-	pub fn to_string(&mut self) -> /* Java */ java::lang::String /**/ {
+	/// Gets a string representation of the character range.
+	/// @return string representation of this range
+	pub fn to_string(&mut self) -> String {
 		if self.i_to_string == null {
 			/* final */ let buf: StringBuilder = StringBuilder::new(4);
 			if self.is_negated() {
@@ -112,6 +170,8 @@ impl /* Java */ java::lang::Iterable /**/ for CharRange {}
 
 impl /* Java */ java::io::Serializable /**/ for CharRange {}
 
+/// Character {@link Iterator}.
+/// <p>#NotThreadSafe#</p>
 struct CharacterIterator {
 	current: u16,
 	range: org::apache::commons::lang3::char_range::CharRange,
@@ -138,11 +198,15 @@ impl CharacterIterator {
 		}
 	}
 
+	/// Has the iterator not reached the end character yet?
+	/// @return {@code true} if the iterator has yet to reach the character date
 	pub fn has_next(&self) -> bool {
 		return self.has_next;
 	}
 
-	pub fn next(&self) /* thrown(java.util.NoSuchElementException) */ -> /* Java */ java::lang::Character /**/ {
+	/// Returns the next character in the iteration
+	/// @return {@link Character} for the next character
+	pub fn next(&self) -> u16 {
 		if !self.has_next {
 			return Err(NoSuchElementException::new());
 		}
@@ -151,6 +215,7 @@ impl CharacterIterator {
 		return Character::valueOf(cur);
 	}
 
+	/// Prepares the next character in the range.
 	fn prepare_next(&mut self) {
 		if self.range.negated {
 			if self.current == Character::MAX_VALUE {
@@ -171,6 +236,9 @@ impl CharacterIterator {
 		}
 	}
 
+	/// Always throws UnsupportedOperationException.
+	/// @throws UnsupportedOperationException Always thrown.
+	/// @see java.util.Iterator#remove()
 	pub fn remove(&self) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new());
 	}

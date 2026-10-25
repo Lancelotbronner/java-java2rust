@@ -1,5 +1,6 @@
 use crate::com::github::javaparser::resolution::types::ResolvedType;
 
+/// @author Federico Tomassetti
 pub struct ConflictingGenericTypesException;
 
 impl ConflictingGenericTypesException {

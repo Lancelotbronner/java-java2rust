@@ -1,14 +1,17 @@
 use crate::com::github::javaparser::utils::Utils::nextWord;
 use crate::com::github::javaparser::utils::Utils::screamingToCamelCase;
 
+/// An inline tag contained in a Javadoc description.
+/// <p>
+/// For example <code>{@link String}</code>
 pub struct JavadocInlineTag {
-	tag_name: /* Java */ java::lang::String /**/,
-	type: com::github::javaparser::javadoc::description::javadoc_inline_tag::Type,
-	content: /* Java */ java::lang::String /**/,
+	tag_name: String,
+	type_: Type,
+	content: String,
 }
 
 impl JavadocInlineTag {
-	pub fn from_text(&self, mut text: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement {
+	pub fn from_text(mut text: String) -> com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement {
 		if !text.startsWith("{@") {
 			return Err(IllegalArgumentException::new(&String::format("Expected to start with '{@'. Text '%s'", text)));
 		}
@@ -17,68 +20,74 @@ impl JavadocInlineTag {
 		}
 		text = text.substring(2, text.length() - 1);
 		let tag_name: String = com::github::javaparser::utils::utils::Utils::next_word(text);
-		let type: Type = Type::from_name(tag_name);
+		let type_: Type = Type::from_name(tag_name);
 		let content: String = text.substring(&tag_name.length());
-		return JavadocInlineTag::new(tag_name, type, content);
+		return JavadocInlineTag::new(tag_name, type_, content);
 	}
 
-	pub fn new(tag_name: &/* Java */ java::lang::String /**/, type: &com::github::javaparser::javadoc::description::javadoc_inline_tag::Type, content: &/* Java */ java::lang::String /**/) -> com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
+	pub fn new(tag_name: String, type_: &Type, content: String) -> com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
 		self.tagName = tag_name;
-		self.type = type;
+		self.type = type_;
 		self.content = content;
 	}
 
-	pub fn get_type(&self) -> com::github::javaparser::javadoc::description::javadoc_inline_tag::Type {
-		return self.type;
+	pub fn get_type(&self) -> Type {
+		return self.type_;
 	}
 
-	pub fn get_content(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn get_content(&self) -> String {
 		return self.content;
 	}
 
-	pub fn get_name(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn get_name(&self) -> String {
 		return self.tag_name;
 	}
 
-	pub fn to_text(&self) -> /* Java */ java::lang::String /**/ {
-		return "{@" + self.tag_name + self.content + "}";
+	pub fn to_text(&self) -> String {
+		return format!("{@{a0 = self.tag_name}{a1 = self.content}}");
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let that: JavadocInlineTag = o as JavadocInlineTag;
-		if  if self.tag_name != null { !self.tag_name.equals(that.tagName) } else { that.tagName != null } {
+		if if self.tag_name != null { !self.tag_name.equals(that.tagName) } else { that.tagName != null } {
 			return false;
 		}
-	
-		if self.type != that.type {
+		if self.type_ != that.type {
 			return false;
 		}
-	
-		return  if self.content != null { self.content.equals(that.content) } else { that.content == null };
+		return if self.content != null { self.content.equals(that.content) } else { that.content == null };
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		let result: i32 =  if self.tag_name != null { self.tag_name.hashCode() } else { 0 };
-		result = 31 * result + ( if self.type != null { self.type.hashCode() } else { 0 });
-		result = 31 * result + ( if self.content != null { self.content.hashCode() } else { 0 });
+		let mut result: i32 = if self.tag_name != null { self.tag_name.hashCode() } else { 0 };
+		result = 31 * result + (if self.type_ != null { self.type_.hashCode() } else { 0 });
+		result = 31 * result + (if self.content != null { self.content.hashCode() } else { 0 });
 		return result;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "JavadocInlineTag{" + "tagName='" + self.tag_name + '\'' + ", type=" + self.type + ", content='" + self.content + '\'' + '}';
+	pub fn to_string(&self) -> String {
+		return format!("JavadocInlineTag{tagName='{a0 = self.tag_name}{a1 = '\''}, type={a2 = self.type_}, content='{a3 = self.content}{a4 = '\''}{a5 = '}'}");
 	}
 }
 
 impl com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocInlineTag {}
 
+/// The type of tag: it could either correspond to a known tag (code, docRoot, etc.) or represent
+/// an unknown tag.
 pub enum Type {
-	keyword: /* Java */ java::lang::String /**/,
+	Code,
+	DocRoot,
+	InheritDoc,
+	Link,
+	Linkplain,
+	Literal,
+	Value,
+	SystemProperty,
+	Unknown
 }

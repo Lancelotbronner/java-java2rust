@@ -7,4 +7,77 @@ use crate::com::github::javaparser::ast::expr::NameExpr;
 use crate::com::github::javaparser::ast::stmt::ExpressionStmt;
 use crate::com::github::javaparser::ast::stmt::Statement;
 
-pub trait NodeWithStatements<N: com::github::javaparser::ast::node::Node>;
+/// A node that contains a list of statements.
+pub trait NodeWithStatements<N: com::github::javaparser::ast::node::Node> {
+	fn get_statements(&self) -> com::github::javaparser::ast::node_list::NodeList;
+
+	fn get_statement(&self, i: i32) -> com::github::javaparser::ast::stmt::statement::Statement {
+		return self.get_statements().get(i);
+	}
+
+	fn set_statement(&self, i: i32, statement: &com::github::javaparser::ast::stmt::statement::Statement) -> N {
+		self.get_statements().set(i, statement)?;
+		return self as N;
+	}
+
+	fn set_statements(&self, statements: &com::github::javaparser::ast::node_list::NodeList) -> N;
+
+	fn add_statement(&self, statement: &com::github::javaparser::ast::stmt::statement::Statement) -> N {
+		self.get_statements().add(statement);
+		return self as N;
+	}
+
+	fn add_statement(&self, index: i32, statement: &com::github::javaparser::ast::stmt::statement::Statement) -> N {
+		self.get_statements().add(index, statement);
+		return self as N;
+	}
+
+	fn add_statement(&self, expr: &com::github::javaparser::ast::expr::expression::Expression) -> N {
+		return self.add_statement(ExpressionStmt::new(expr));
+	}
+
+	/// It will use {@link JavaParser#parseStatement(String)} inside, so it should end with a semicolon
+	fn add_statement(&self, statement: String) -> N {
+		return self.add_statement(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_statement(statement));
+	}
+
+	fn add_statement(&self, index: i32, expr: &com::github::javaparser::ast::expr::expression::Expression) -> N {
+		let stmt: Statement = ExpressionStmt::new(expr);
+		return self.add_statement(index, stmt);
+	}
+
+	fn add_and_get_statement<A>(&self, statement: A) -> A {
+		self.get_statements().add(statement);
+		return statement;
+	}
+
+	fn add_and_get_statement(&self, index: i32, statement: &com::github::javaparser::ast::stmt::statement::Statement) -> com::github::javaparser::ast::stmt::statement::Statement {
+		self.get_statements().add(index, statement);
+		return statement;
+	}
+
+	fn add_and_get_statement(&self, expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+		let statement: ExpressionStmt = ExpressionStmt::new(expr);
+		return self.add_and_get_statement(statement);
+	}
+
+	fn add_and_get_statement(&self, statement: String) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+		return self.add_and_get_statement(NameExpr::new(statement));
+	}
+
+	/// @return true if there are no statements contained in this node.
+	fn is_empty(&self) -> bool {
+		return self.get_statements().is_empty();
+	}
+
+	fn copy_statements(&self, node_list: &com::github::javaparser::ast::node_list::NodeList) -> N {
+		for n in node_list {
+			self.add_statement(&n.clone());
+		}
+		return self as N;
+	}
+
+	fn copy_statements(&self, other: &com::github::javaparser::ast::node_types::node_with_statements::NodeWithStatements) -> N {
+		return self.copy_statements(&other.get_statements());
+	}
+}

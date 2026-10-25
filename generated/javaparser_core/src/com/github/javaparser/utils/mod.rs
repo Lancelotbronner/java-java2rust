@@ -3,6 +3,7 @@ pub mod code_generation_utils;
 pub mod collection_strategy;
 pub mod line_separator;
 pub mod log;
+pub mod optionals;
 pub mod pair;
 pub mod parser_collection_strategy;
 pub mod position_utils;

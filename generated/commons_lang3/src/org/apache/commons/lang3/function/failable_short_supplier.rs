@@ -1,3 +1,11 @@
 use java::util::function::IntSupplier;
 
-pub trait FailableShortSupplier<E: /* Java */ java::lang::Throwable /**/>;
+/// A functional interface like {@link IntSupplier} but for {@code short} that declares a {@link Throwable}.
+/// @param <E> The kind of thrown exception or error.
+/// @since 3.12.0
+pub trait FailableShortSupplier<E: /* Java */ java::lang::Throwable /**/> {
+	/// Supplies an int.
+	/// @return a result
+	/// @throws E if the supplier fails
+	fn get_as_short(&self) -> i16;
+}

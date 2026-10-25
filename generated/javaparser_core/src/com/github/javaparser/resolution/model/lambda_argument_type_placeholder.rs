@@ -2,6 +2,9 @@ use crate::com::github::javaparser::resolution::declarations::ResolvedMethodLike
 use crate::com::github::javaparser::resolution::types::ResolvedType;
 use java::util::Optional;
 
+/// Placeholder used to represent a lambda argument type while it is being
+/// calculated.
+/// @author Federico Tomassetti
 pub struct LambdaArgumentTypePlaceholder {
 	pos: i32,
 	parameter_count: /* Java */ java::util::Optional /**/,
@@ -38,7 +41,7 @@ impl LambdaArgumentTypePlaceholder {
 		return false;
 	}
 
-	pub fn describe(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> /* Java */ java::lang::String /**/ {
+	pub fn describe(&self) -> String {
 		return Err(UnsupportedOperationException::new());
 	}
 
@@ -50,7 +53,7 @@ impl LambdaArgumentTypePlaceholder {
 		self.method = method;
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.UnsupportedOperationException) */ -> bool {
+	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 }

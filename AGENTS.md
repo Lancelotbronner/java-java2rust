@@ -63,7 +63,7 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 mvn -q test
 ```
 
-> **Current state (2026-09-16, `mvn test`): 125 run, 109 pass, 16 fail, 0 errors.** The 16 failures are a small set of *known baseline failures* (generators emit output that differs from the pinned expectation); they are documented and expected, not regressions. Only regressions against that baseline matter. `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-10-25, `mvn test`): 124 run, 124 pass, 0 fail, 0 errors.** The full suite is green (the former "known baseline failures" were all implemented across the 2026-10 orchestration run — see `ORCHESTRATION_NOTES.md` and `.qwen/handoffs/`). `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -73,7 +73,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 - **`src/java2rust/JavaTranspiler.java`** — the driver. Owns: the `crates` list, a `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), the name registry (type id → Rust name; unregistered ids print as `/* Java */`), and the method registry (qualified signature → `RustMethod`, used to share a single `RustMethod` per Java method across units).
 - **`src/java2rust/DeclVisitor.java`** — `VoidVisitorAdapter` that walks each `CompilationUnit` and builds the Rust IR tree (`RustJar` → `RustPackage` modules → `RustUnit` → items), registering every item's name with the transpiler.
 - **`src/java2rust/RustVisitor.java`** (~2300 lines) — the heart of the transpiler: converts AST statements/expressions into printed Rust. Most of the outstanding transpiler TODOs live here.
-- **IR classes**: `RustJar` (crate, emits `Cargo.toml`), `RustPackage` (module), `RustUnit` (file), `RustClass`/`RustEnum`/`RustInterface`/`RustRecord` (type items), `RustMethod`/`RustConstructor`/`RustField`/`RustParam`/`RustParams`, `RustImpls`, `RustVisibility`, `RustSelf`, `RustStatic`, `RustInitializer`. `IRustFunction` is the common interface (method/lambda context). `RustPrinter` is the indentation-aware output builder.
+- **IR classes**: `RustJar` (crate, emits `Cargo.toml`), `RustPackage` (module), `RustUnit` (file), `RustClass`/`RustEnum`/`RustInterface`/`RustRecord`/`RustAnonClass` (type items), `RustMethod`/`RustConstructor`/`RustField`/`RustParam`/`RustParams`, `RustImpls`, `RustVisibility`, `RustSelf`, `RustStatic`, `RustInitializer`. `IRustFunction` is the common interface (method/lambda context). `RustPrinter` is the indentation-aware output builder.
 - **`src/java2rust/TranspilerTypeSolver.java`** — feedback loop: resolves already-transpiled types back into the symbol solver so later analysis sees the Rust names.
 - **`src/javaparser/SourceZipTypeSolver.java`** — type solver over a Maven `-sources.jar`.
 - **`src/java2rust/IdTracker.java` / `IdTrackerVisitor.java`** — tracks Java element ids for import/name resolution.

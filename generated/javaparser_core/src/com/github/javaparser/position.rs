@@ -1,6 +1,7 @@
 use crate::com::github::javaparser::utils::Utils::assertNotNull;
 use java::util::Objects;
 
+/// A position in a source file. Lines and columns start counting at 1.
 pub struct Position {
 	line: i32,
 	column: i32,
@@ -19,53 +20,70 @@ impl Position {
 
 	pub fn new(line: i32, column: i32) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::position::Position {
 		if line < Position::ABSOLUTE_END_LINE {
-			return Err(IllegalArgumentException::new("Can't position at line " + line));
+			return Err(IllegalArgumentException::new(format!("Can't position at line {line}")));
 		}
 		if column < -1 {
 			// TODO: Maybe we need an "ABSOLUTE_BEGIN_LINE" and "ABSOLUTE_END_LINE"?
-			return Err(IllegalArgumentException::new("Can't position at column " + column));
+			return Err(IllegalArgumentException::new(format!("Can't position at column {column}")));
 		}
 		self.line = line;
 		self.column = column;
 	}
 
-	pub fn pos(&self, line: i32, column: i32) -> com::github::javaparser::position::Position {
+	/// Convenient factory method.
+	/// @deprecated Use the constructor (e.g. {@code new Position(line, column)})
+	pub fn pos(line: i32, column: i32) -> com::github::javaparser::position::Position {
 		return Position::new(line, column);
 	}
 
+	/// @return Jump to the given column number, while retaining the current line number.
 	pub fn with_column(&self, column: i32) -> com::github::javaparser::position::Position {
 		return Position::new(self.line, column);
 	}
 
+	/// @return Jump to the given line number, while retaining the current column number.
 	pub fn with_line(&self, line: i32) -> com::github::javaparser::position::Position {
 		return Position::new(line, self.column);
 	}
 
+	/// @return a position that is "characters" characters more to the right than this position.
 	pub fn right(&self, characters: i32) -> com::github::javaparser::position::Position {
 		return Position::new(self.line, self.column + characters);
 	}
 
+	/// @return a position that is on the start of the next line from this position.
 	pub fn next_line(&self) -> com::github::javaparser::position::Position {
 		return Position::new(self.line + 1, self.FIRST_COLUMN);
 	}
 
+	/// Check if the position is usable,
+	/// also checks for special positions (ABSOLUTE_BEGIN_LINE and ABSOLUTE_END_LINE).
+	/// Does not know what it is pointing at, so it can't check if the position is after the end of the source.
+	/// @return true if the position is usable or a special position.
 	pub fn valid(&self) -> bool {
 		return self.ABSOLUTE_END_LINE == self.line || self.ABSOLUTE_BEGIN_LINE == self.line || self.line >= self.FIRST_LINE && self.column >= self.FIRST_COLUMN;
 	}
 
+	/// @see #valid()
+	/// @return The inverse of {@link #valid()}
 	pub fn invalid(&self) -> bool {
 		return !self.valid();
 	}
 
-	pub fn or_if_invalid(&self, alternative_position: &com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::position::Position {
+	/// @return If this position is valid, this.
+	/// Otherwise, if the alternativePosition is valid, return that.
+	/// Otherwise, just return this.
+	pub fn or_if_invalid(&self, alternative_position: &com::github::javaparser::position::Position) -> com::github::javaparser::position::Position {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(alternative_position)?;
 		if self.valid() {
 			return self;
 		}
-		return  if alternative_position.valid() { alternative_position } else { self };
+		return if alternative_position.valid() { alternative_position } else { self };
 	}
 
-	pub fn is_after(&self, other_position: &com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError) */ -> bool {
+	/// @param otherPosition the other position to compare to
+	/// @return true if this position is after the given position
+	pub fn is_after(&self, other_position: &com::github::javaparser::position::Position) -> bool {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(other_position)?;
 		if self.line == other_position.line {
 			return self.column > other_position.column;
@@ -73,11 +91,13 @@ impl Position {
 		return self.line > other_position.line || other_position.line == Position::ABSOLUTE_BEGIN_LINE;
 	}
 
-	pub fn is_after_or_equal(&self, other_position: &com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_after_or_equal(&self, other_position: &com::github::javaparser::position::Position) -> bool {
 		return self.is_after(other_position)? || self.equals(other_position);
 	}
 
-	pub fn is_before(&self, other_position: &com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError) */ -> bool {
+	/// @param otherPosition the other position to compare to
+	/// @return true if this position is before the given position
+	pub fn is_before(&self, other_position: &com::github::javaparser::position::Position) -> bool {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(other_position)?;
 		if self.line == other_position.line {
 			return self.column < other_position.column;
@@ -85,11 +105,11 @@ impl Position {
 		return self.line < other_position.line || other_position.line == Position::ABSOLUTE_END_LINE;
 	}
 
-	pub fn is_before_or_equal(&self, other_position: &com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_before_or_equal(&self, other_position: &com::github::javaparser::position::Position) -> bool {
 		return self.is_before(other_position)? || self.equals(other_position);
 	}
 
-	pub fn compare_to(&self, other_position: &com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError) */ -> i32 {
+	pub fn compare_to(&self, other_position: &com::github::javaparser::position::Position) -> i32 {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(other_position)?;
 		if self.is_before(other_position)? {
 			return -1;
@@ -100,15 +120,13 @@ impl Position {
 		return 0;
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let other_position: Position = o as Position;
 		return Objects::equals(self.line, other_position.line) && Objects::equals(self.column, other_position.column);
 	}
@@ -117,8 +135,8 @@ impl Position {
 		return Objects::hash(self.line, self.column);
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "(line " + self.line + ",col " + self.column + ")";
+	pub fn to_string(&self) -> String {
+		return format!("(line {a0 = self.line},col {a1 = self.column})");
 	}
 }
 

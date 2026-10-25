@@ -3,6 +3,15 @@ use java::util::Date;
 use java::util::Locale;
 use java::util::TimeZone;
 
+/// Date and time formatting utilities and constants.
+/// <p>Formatting is performed using the thread-safe
+/// {@link org.apache.commons.lang3.time.FastDateFormat} class.</p>
+/// <p>Note that the JDK has a bug wherein calling Calendar.get(int) will
+/// override any previously called Calendar.clear() calls. See LANG-755.</p>
+/// <p>Note that when using capital YYYY instead of lowercase yyyy, the formatter
+/// will assume current year as week year is not supported. See {@link java.util.GregorianCalendar}
+/// Week Year section for an explanation on the difference between calendar and week years.</p>
+/// @since 2.0
 pub struct DateFormatUtils;
 
 impl DateFormatUtils {
@@ -36,77 +45,164 @@ impl DateFormatUtils {
 
 	pub static SMTP_DATETIME_FORMAT: org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("EEE, dd MMM yyyy HH:mm:ss Z", Locale::US);
 
-	pub fn format(&self, calendar: &/* Java */ java::util::Calendar /**/, pattern: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a calendar into a specific pattern. The TimeZone from the calendar
+	/// will be used for formatting.
+	/// @param calendar  the calendar to format, not null.
+	/// @param pattern  the pattern to use to format the calendar, not null.
+	/// @return the formatted calendar.
+	/// @see FastDateFormat#format(Calendar)
+	/// @since 2.4
+	pub fn format(calendar: &/* Java */ java::util::Calendar /**/, pattern: String) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(calendar, pattern, &org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::get_time_zone(calendar), null);
 	}
 
-	pub fn format(&self, calendar: &/* Java */ java::util::Calendar /**/, pattern: &/* Java */ java::lang::String /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a calendar into a specific pattern in a locale. The TimeZone from the calendar
+	/// will be used for formatting.
+	/// @param calendar  the calendar to format, not null.
+	/// @param pattern  the pattern to use to format the calendar, not null.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted calendar.
+	/// @see FastDateFormat#format(Calendar)
+	/// @since 2.4
+	pub fn format(calendar: &/* Java */ java::util::Calendar /**/, pattern: String, locale: &/* Java */ java::util::Locale /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(calendar, pattern, &org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::get_time_zone(calendar), locale);
 	}
 
-	pub fn format(&self, calendar: &/* Java */ java::util::Calendar /**/, pattern: &/* Java */ java::lang::String /**/, time_zone: &/* Java */ java::util::TimeZone /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a calendar into a specific pattern in a time zone.
+	/// @param calendar  the calendar to format, not null.
+	/// @param pattern  the pattern to use to format the calendar, not null.
+	/// @param timeZone  the time zone  to use, may be {@code null}.
+	/// @return the formatted calendar.
+	/// @see FastDateFormat#format(Calendar)
+	/// @since 2.4
+	pub fn format(calendar: &/* Java */ java::util::Calendar /**/, pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(calendar, pattern, time_zone, null);
 	}
 
-	pub fn format(&self, calendar: &/* Java */ java::util::Calendar /**/, pattern: &/* Java */ java::lang::String /**/, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a calendar into a specific pattern in a time zone and locale.
+	/// @param calendar  the calendar to format, not null.
+	/// @param pattern  the pattern to use to format the calendar, not null.
+	/// @param timeZone  the time zone  to use, may be {@code null}.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted calendar.
+	/// @see FastDateFormat#format(Calendar)
+	/// @since 2.4
+	pub fn format(calendar: &/* Java */ java::util::Calendar /**/, pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> String {
 		/* final */ let df: FastDateFormat = FastDateFormat::get_instance(pattern, time_zone, locale);
 		return df.format(calendar);
 	}
 
-	pub fn format(&self, date: &/* Java */ java::util::Date /**/, pattern: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern.
+	/// @param date  the date to format, not null.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @return the formatted date.
+	pub fn format(date: &/* Java */ java::util::Date /**/, pattern: String) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, null, null);
 	}
 
-	pub fn format(&self, date: &/* Java */ java::util::Date /**/, pattern: &/* Java */ java::lang::String /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern in a locale.
+	/// @param date  the date to format, not null.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format(date: &/* Java */ java::util::Date /**/, pattern: String, locale: &/* Java */ java::util::Locale /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, null, locale);
 	}
 
-	pub fn format(&self, date: &/* Java */ java::util::Date /**/, pattern: &/* Java */ java::lang::String /**/, time_zone: &/* Java */ java::util::TimeZone /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern in a time zone.
+	/// @param date  the date to format, not null.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param timeZone  the time zone  to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format(date: &/* Java */ java::util::Date /**/, pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, time_zone, null);
 	}
 
-	pub fn format(&self, date: &/* Java */ java::util::Date /**/, pattern: &/* Java */ java::lang::String /**/, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern in a time zone and locale.
+	/// @param date  the date to format, not null.
+	/// @param pattern  the pattern to use to format the date, not null, not null.
+	/// @param timeZone  the time zone  to use, may be {@code null}.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format(date: &/* Java */ java::util::Date /**/, pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> String {
 		/* final */ let df: FastDateFormat = FastDateFormat::get_instance(pattern, time_zone, locale);
 		return df.format(date);
 	}
 
-	pub fn format(&self, millis: i64, pattern: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern.
+	/// @param millis  the date to format expressed in milliseconds.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @return the formatted date.
+	pub fn format(millis: i64, pattern: String) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, null, null);
 	}
 
-	pub fn format(&self, millis: i64, pattern: &/* Java */ java::lang::String /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern in a locale.
+	/// @param millis  the date to format expressed in milliseconds.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format(millis: i64, pattern: String, locale: &/* Java */ java::util::Locale /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, null, locale);
 	}
 
-	pub fn format(&self, millis: i64, pattern: &/* Java */ java::lang::String /**/, time_zone: &/* Java */ java::util::TimeZone /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern in a time zone.
+	/// @param millis  the time expressed in milliseconds.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param timeZone  the time zone  to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format(millis: i64, pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, time_zone, null);
 	}
 
-	pub fn format(&self, millis: i64, pattern: &/* Java */ java::lang::String /**/, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern in a time zone and locale.
+	/// @param millis  the date to format expressed in milliseconds.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param timeZone  the time zone  to use, may be {@code null}.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format(millis: i64, pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, time_zone, locale);
 	}
 
-	pub fn formatutc(&self, date: &/* Java */ java::util::Date /**/, pattern: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern using the UTC time zone.
+	/// @param date  the date to format, not null.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @return the formatted date.
+	pub fn format_u_t_c(date: &/* Java */ java::util::Date /**/, pattern: String) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, self.UTC_TIME_ZONE, null);
 	}
 
-	pub fn formatutc(&self, date: &/* Java */ java::util::Date /**/, pattern: &/* Java */ java::lang::String /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern using the UTC time zone.
+	/// @param date  the date to format, not null.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format_u_t_c(date: &/* Java */ java::util::Date /**/, pattern: String, locale: &/* Java */ java::util::Locale /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, self.UTC_TIME_ZONE, locale);
 	}
 
-	pub fn formatutc(&self, millis: i64, pattern: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern using the UTC time zone.
+	/// @param millis  the date to format expressed in milliseconds.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @return the formatted date.
+	pub fn format_u_t_c(millis: i64, pattern: String) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, self.UTC_TIME_ZONE, null);
 	}
 
-	pub fn formatutc(&self, millis: i64, pattern: &/* Java */ java::lang::String /**/, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats a date/time into a specific pattern using the UTC time zone.
+	/// @param millis  the date to format expressed in milliseconds.
+	/// @param pattern  the pattern to use to format the date, not null.
+	/// @param locale  the locale to use, may be {@code null}.
+	/// @return the formatted date.
+	pub fn format_u_t_c(millis: i64, pattern: String, locale: &/* Java */ java::util::Locale /**/) -> String {
 		return org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, self.UTC_TIME_ZONE, locale);
 	}
 
-	fn get_time_zone(&self, calendar: &/* Java */ java::util::Calendar /**/) -> /* Java */ java::util::TimeZone /**/ {
-		return  if calendar == null { null } else { calendar.getTimeZone() };
+	fn get_time_zone(calendar: &/* Java */ java::util::Calendar /**/) -> /* Java */ java::util::TimeZone /**/ {
+		return if calendar == null { null } else { calendar.getTimeZone() };
 	}
 
-	pub fn new() -> org::apache::commons::lang3::time::date_format_utils::DateFormatUtils {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::time::date_format_utils::DateFormatUtils {// empty
 	}
 }

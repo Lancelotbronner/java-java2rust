@@ -3,27 +3,28 @@ use java::util::ArrayList;
 use java::util::Arrays;
 use java::util::List;
 
+/// A validator that will call a collection of validators.
 pub struct Validators {
-	validators: /* Java */ java::util::List /**/ = ArrayList<>::new(),
+	validators: Vec<com::github::javaparser::ast::validator::validator::Validator>,
 }
 
 impl Validators {
-	pub fn new(validators: &com::github::javaparser::ast::validator::validator::Validator) -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn new(validators: &[com::github::javaparser::ast::validator::validator::Validator]) -> com::github::javaparser::ast::validator::validators::Validators {
 		self.validators.addAll(&Arrays::asList(validators));
 	}
 
-	pub fn get_validators(&self) -> /* Java */ java::util::List /**/ {
+	pub fn get_validators(&self) -> Vec<com::github::javaparser::ast::validator::validator::Validator> {
 		return self.validators;
 	}
 
-	pub fn remove(&self, validator: &com::github::javaparser::ast::validator::validator::Validator) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn remove(&self, validator: &com::github::javaparser::ast::validator::validator::Validator) -> com::github::javaparser::ast::validator::validators::Validators {
 		if !self.validators.remove(validator) {
 			return Err(AssertionError::new("Trying to remove a validator that isn't there."));
 		}
 		return self;
 	}
 
-	pub fn replace(&self, old_validator: &com::github::javaparser::ast::validator::validator::Validator, new_validator: &com::github::javaparser::ast::validator::validator::Validator) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn replace(&self, old_validator: &com::github::javaparser::ast::validator::validator::Validator, new_validator: &com::github::javaparser::ast::validator::validator::Validator) -> com::github::javaparser::ast::validator::validators::Validators {
 		self.remove(old_validator)?;
 		self.add(new_validator);
 		return self;
@@ -35,7 +36,7 @@ impl Validators {
 	}
 
 	pub fn accept(&self, node: &com::github::javaparser::ast::node::Node, problem_reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		self.validators.forEach(|v|v.accept(node, problem_reporter));
+		self.validators.forEach(|v| v.accept(node, problem_reporter));
 	}
 }
 

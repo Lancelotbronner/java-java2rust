@@ -1,373 +1,369 @@
 use crate::com::github::javaparser::GeneratedJavaParserConstants;
 use crate::com::github::javaparser::utils::LineSeparator;
 
+/// Complements GeneratedJavaParserConstants
 pub struct TokenTypes;
 
 impl TokenTypes {
-	pub fn is_whitespace(&self, kind: i32) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_whitespace(kind: i32) -> bool {
 		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace();
 	}
 
-	pub fn is_end_of_line_token(&self, kind: i32) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_end_of_line_token(kind: i32) -> bool {
 		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_end_of_line();
 	}
 
-	pub fn is_whitespace_or_comment(&self, kind: i32) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_whitespace_or_comment(kind: i32) -> bool {
 		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_or_comment();
 	}
 
-	pub fn is_space_or_tab(&self, kind: i32) -> bool {
+	/// @deprecated Use {@link #isWhitespaceButNotEndOfLine(int)} which more explicitly reflects that this also includes
+	/// other whitespace e.g. {@code EOF} and {@code CTRL_Z} and a large number of other characters.
+	/// See the grammar for details of exactly which characters are included as a "space" (.
+	/// <pre>{@code
+	/// <SPACE: [" ", "\t", "\f", "\u0085", "\u00A0", "\u1680", "\u180e", "\u2000", "\u2001", "\u2002", "\u2003", "\u2004", "\u2005",
+	/// "\u2006", "\u2007", "\u2008", "\u2009", "\u200a", "\u200b", "\u200c", "\u200d", "\u2028", "\u2029", "\u202f", "\u205f", "\u2060", "\u3000", "\ufeff"]>
+	/// }</pre>
+	pub fn is_space_or_tab(kind: i32) -> bool {
 		return com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(kind);
 	}
 
-	pub fn is_whitespace_but_not_end_of_line(&self, kind: i32) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_whitespace_but_not_end_of_line(kind: i32) -> bool {
 		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_but_not_end_of_line();
 	}
 
-	pub fn is_comment(&self, kind: i32) /* thrown(java.lang.AssertionError) */ -> bool {
+	pub fn is_comment(kind: i32) -> bool {
 		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_comment();
 	}
 
-	pub fn eol_token_kind(&self, line_separator: &com::github::javaparser::utils::line_separator::LineSeparator) /* thrown(java.lang.AssertionError) */ -> i32 {
+	/// @return the kind of EOL token to use on the platform you're running on.
+	pub fn eol_token_kind(line_separator: &LineSeparator) -> i32 {
 		if line_separator.equals_string(LineSeparator::LF) {
-			return ;
+			return UNIX_EOL;
 		}
 		if line_separator.equals_string(LineSeparator::CRLF) {
-			return ;
+			return WINDOWS_EOL;
 		}
 		if line_separator.equals_string(LineSeparator::CR) {
-			return ;
+			return OLD_MAC_EOL;
 		}
 		return Err(AssertionError::new("Unknown EOL character sequence"));
 	}
 
-	pub fn eol_token_kind(&self) /* thrown(java.lang.AssertionError) */ -> i32 {
+	pub fn eol_token_kind() -> i32 {
 		return com::github::javaparser::token_types::TokenTypes::eol_token_kind(LineSeparator::SYSTEM)?;
 	}
 
-	pub fn space_token_kind(&self) -> i32 {
-		return ;
+	/// @return the token kind for a single space.
+	pub fn space_token_kind() -> i32 {
+		return SPACE;
 	}
 
-	pub fn get_category(&self, kind: i32) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::java_token::Category {
+	/// Category of a token, a little more detailed than
+	/// <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-3.5">The JLS</a>.
+	pub fn get_category(kind: i32) -> Category {
 		match kind {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::EOL;
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::WHITESPACE_NO_EOL;
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::COMMENT;
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::KEYWORD;
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::LITERAL;
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::IDENTIFIER;
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::SEPARATOR;
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				return JavaToken::com::github::javaparser::java_token::Category::OPERATOR;
-			}
+			WINDOWS_EOL => {
+			},
+			UNIX_EOL => {
+			},
+			OLD_MAC_EOL => JavaToken::Category::EOL,
+			EOF => {
+			},
+			SPACE => {
+			},
+			CTRL_Z => JavaToken::Category::WHITESPACE_NO_EOL,
+			SINGLE_LINE_COMMENT => {
+			},
+			JAVADOC_COMMENT => {
+			},
+			MULTI_LINE_COMMENT => JavaToken::Category::COMMENT,
+			ABSTRACT => {
+			},
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BREAK => {
+			},
+			BYTE => {
+			},
+			CASE => {
+			},
+			CATCH => {
+			},
+			CHAR => {
+			},
+			CLASS => {
+			},
+			CONST => {
+			},
+			CONTINUE => {
+			},
+			_DEFAULT => {
+			},
+			DO => {
+			},
+			DOUBLE => {
+			},
+			ELSE => {
+			},
+			ENUM => {
+			},
+			EXTENDS => {
+			},
+			FINAL => {
+			},
+			FINALLY => {
+			},
+			FLOAT => {
+			},
+			FOR => {
+			},
+			GOTO => {
+			},
+			IF => {
+			},
+			IMPLEMENTS => {
+			},
+			IMPORT => {
+			},
+			INSTANCEOF => {
+			},
+			INT => {
+			},
+			INTERFACE => {
+			},
+			LONG => {
+			},
+			NATIVE => {
+			},
+			NEW => {
+			},
+			PACKAGE => {
+			},
+			PRIVATE => {
+			},
+			PROTECTED => {
+			},
+			PUBLIC => {
+			},
+			RECORD => {
+			},
+			RETURN => {
+			},
+			SHORT => {
+			},
+			STATIC => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			SYNCHRONIZED => {
+			},
+			THIS => {
+			},
+			THROW => {
+			},
+			THROWS => {
+			},
+			TRANSIENT => {
+			},
+			TRY => {
+			},
+			VOID => {
+			},
+			VOLATILE => {
+			},
+			WHILE => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			PERMITS => {
+			},
+			SEALED => {
+			},
+			NON_SEALED => {
+			},
+			WHEN => JavaToken::Category::KEYWORD,
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			DECIMAL_LITERAL => {
+			},
+			HEX_LITERAL => {
+			},
+			OCTAL_LITERAL => {
+			},
+			BINARY_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			DECIMAL_FLOATING_POINT_LITERAL => {
+			},
+			DECIMAL_EXPONENT => {
+			},
+			HEXADECIMAL_FLOATING_POINT_LITERAL => {
+			},
+			HEXADECIMAL_EXPONENT => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			TRUE => {
+			},
+			FALSE => {
+			},
+			NULL => {
+			},
+			UNNAMED_PLACEHOLDER => JavaToken::Category::LITERAL,
+			IDENTIFIER => JavaToken::Category::IDENTIFIER,
+			LPAREN => {
+			},
+			RPAREN => {
+			},
+			LBRACE => {
+			},
+			RBRACE => {
+			},
+			LBRACKET => {
+			},
+			RBRACKET => {
+			},
+			SEMICOLON => {
+			},
+			COMMA => {
+			},
+			DOT => {
+			},
+			ELLIPSIS => {
+			},
+			AT => {
+			},
+			DOUBLECOLON => JavaToken::Category::SEPARATOR,
+			ASSIGN => {
+			},
+			LT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			HOOK => {
+			},
+			COLON => {
+			},
+			EQ => {
+			},
+			LE => {
+			},
+			GE => {
+			},
+			NE => {
+			},
+			SC_OR => {
+			},
+			SC_AND => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			STAR => {
+			},
+			SLASH => {
+			},
+			BIT_AND => {
+			},
+			BIT_OR => {
+			},
+			XOR => {
+			},
+			REM => {
+			},
+			LSHIFT => {
+			},
+			PLUSASSIGN => {
+			},
+			MINUSASSIGN => {
+			},
+			STARASSIGN => {
+			},
+			SLASHASSIGN => {
+			},
+			ANDASSIGN => {
+			},
+			ORASSIGN => {
+			},
+			XORASSIGN => {
+			},
+			REMASSIGN => {
+			},
+			LSHIFTASSIGN => {
+			},
+			RSIGNEDSHIFTASSIGN => {
+			},
+			RUNSIGNEDSHIFTASSIGN => {
+			},
+			ARROW => {
+			},
+			RUNSIGNEDSHIFT => {
+			},
+			RSIGNEDSHIFT => {
+			},
+			GT => JavaToken::Category::OPERATOR,
 			// The following are tokens that are only used internally by the lexer
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			_ =>  {
-				return Err(AssertionError::new("Unable to categorise token kind " + kind + " -- has it recently been added to the grammar but not classified within TokenTypes.java, perhaps?"));
+			ENTER_JAVADOC_COMMENT => {
+			},
+			ENTER_MULTILINE_COMMENT => {
+			},
+			COMMENT_CONTENT => {
+			},
+			HEX_DIGITS => {
+			},
+			NON_UNDERSCORE_LETTER => {
+			},
+			UNICODE_ESCAPE => {
+			},
+			PART_LETTER => {
+			},
+			TEXT_BLOCK_CONTENT => {
+			},
+			ENTER_TEXT_BLOCK => {
+			},
+			_ => {
+				return Err(AssertionError::new(format!("Unable to categorise token kind {kind} -- has it recently been added to the grammar but not classified within TokenTypes.java, perhaps?")));
 			}
 		}
 	}

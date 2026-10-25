@@ -10,6 +10,9 @@ impl CsmIndent {
 		printer.indent()?;
 	}
 
+	/*
+	     * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
+	     */
 	pub fn is_corresponding_element(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
 		return (text_element instanceof TokenTextElement) && (text_element as TokenTextElement).is_space_or_tab();
 	}
@@ -18,7 +21,7 @@ impl CsmIndent {
 		return 1;
 	}
 
-	pub fn equals(&self, obj: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, obj: ()) -> bool {
 		return obj instanceof CsmIndent;
 	}
 }

@@ -270,3 +270,42 @@ T5 → T11 → T8 → T9 → T10 → T12**.
   The "corrected" expected outputs may themselves contain Rust that the generator
   is expected to produce but has not yet; correctness of the target Rust itself
   has not been compiler-verified.
+
+## Final pass (orchestrator, 2026-10-25)
+
+Run complete. All 12 plan tasks are implemented and committed; the suite is
+fully green: **124 run, 124 pass, 0 fail, 0 errors** (orchestrator-verified
+with a full `mvn -q test` after the last task commit).
+
+Commit chain (all `git commit --no-gpg-sign`): `cbae512` → `b514934` →
+`79b9121` (PLAN) → `2cc506b` (T1) → `d7d30e1` (T4) → `b185330` (T2) →
+`ba85a1d` (T6) → `426fa35` (T7) → `bc050f3` (T3) → `ee24566` (T5+D21) →
+`7775dd7` (T11+D22) → `834a0b6` (T8) → `f212c7c` (T9+D23/D24) →
+`468f982` (T10) → `7e3d61c` (T12) → final pass. Per-agent handoffs:
+`.qwen/handoffs/t1.md` … `t12.md`.
+
+Fixes made during the final pass (none of these touch test expectations):
+
+- **`src/cli/Main.java`**: `main` was package-private; `exec-maven-plugin`
+  invokes it reflectively, which requires `public` (the plain `java` launcher
+  tolerates non-public, which is why it was missed). Made it `public` with a
+  comment.
+- **`pom.xml`** (`exec-maven-plugin`): the configured arguments were missing
+  the `transpile` subcommand word (picocli has no implicit default
+  subcommand, so `exec:java` failed with "Unmatched arguments") and pinned
+  `javaparser-core` to `3.28.0` (only `3.28.2` exists in `~/.m2`). Both
+  corrected; `mvn -q compile exec:java` now works and matches the README.
+- **`README.md`**: Features caveats corrected to match handoff-verified
+  behavior (keyword escaping, `mut` params, `const` promotion, `&self`/
+  `&mut self` rules, statics/traits/supertraits, `throw` → `return Err(…)`,
+  try/catch labeled-`match` model, `let mut` locals); Progress command updated
+  to the working `java2rust transpile …` form; Test status updated to
+  124/124/0 (2026-10-25) pointing at this file and `.qwen/handoffs/`.
+- **`AGENTS.md`**: current-state block updated (124/124/0; "known baseline
+  failures" no longer exist); `RustAnonClass` added to the IR list.
+- **`generated/`** regenerated via `mvn -q compile exec:java` (exit 0):
+  3 crates — `java_java2rust/`, `commons_lang3/`, `javaparser_core/` —
+  948 `.rs` files + 3 `Cargo.toml`.
+
+No pushes were made (user did not request any). Nothing further remains on
+the plan.

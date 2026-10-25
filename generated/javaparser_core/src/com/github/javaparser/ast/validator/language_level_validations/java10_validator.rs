@@ -3,8 +3,10 @@ use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
 use crate::com::github::javaparser::ast::validator::Validator;
 use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::VarValidator;
 
+/// This validator validates according to Java 10 syntax rules.
+/// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>
 pub struct Java10Validator {
-	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator<>::new(VarType.class, VarValidator::new(false)),
+	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl Java10Validator {

@@ -1,12 +1,13 @@
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 
-struct RangedList<T: com::github::javaparser::ast::node::Node> {
-	range: com::github::javaparser::token_range::TokenRange = TokenRange::new(JavaToken::com::github::javaparser::java_token::JavaToken::INVALID, JavaToken::com::github::javaparser::java_token::JavaToken::INVALID),
+/// Helper class for {@link GeneratedJavaParser}
+struct RangedList<T> {
+	range: com::github::javaparser::token_range::TokenRange,
 	list: com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl<T: com::github::javaparser::ast::node::Node> RangedList {
+impl<T> RangedList {
 	fn new(list: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ranged_list::RangedList {
 		self.list = list;
 	}
@@ -19,9 +20,9 @@ impl<T: com::github::javaparser::ast::node::Node> RangedList {
 		self.range = self.range.with_end(end)?;
 	}
 
-	fn add(&mut self, t: &T) {
+	fn add(&mut self, t: T) {
 		if self.list == null {
-			self.list = NodeList<>::new();
+			self.list = NodeList::new();
 		}
 		self.list.add(t);
 	}

@@ -8,7 +8,7 @@ use java::util::HashMap;
 
 pub struct TranspilerTypeSolver {
 	transpiler: java2rust::java_transpiler::JavaTranspiler,
-	types: /* Java */ java::util::HashMap /**/ = HashMap<>::new(),
+	types: /* Java */ java::util::HashMap /**/,
 	parent: com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -27,28 +27,26 @@ impl TranspilerTypeSolver {
 		self.parent = parent;
 	}
 
-	pub fn try_to_solve_type(&self, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let result: SymbolReference<ResolvedReferenceTypeDeclaration> = self.types.get(name);
 		if result == null {
 			return self.UNSOLVED;
 		}
-	
 		return result;
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &/* Java */ java::lang::String /**/, simple_type_name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: String, simple_type_name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let id: String = "%s.%s".formatted(qualified_module_name, simple_type_name);
 		return self.try_to_solve_type(id);
 	}
 
 	pub fn reload(&self) {
 		self.types.clear();
-		for crate in self.transpiler.crates {
-			for unit in crate.units {
+		for crate_ in self.transpiler.crates {
+			for unit in crate_.units {
 				if unit.java.get_result().isEmpty() {
 					continue;
 				}
-	
 				let compiled: CompilationUnit = unit.java.get_result().get();
 				self.visit(compiled);
 			}

@@ -1,39 +1,31 @@
 use javaparser_core::com::github::javaparser::ParserConfiguration;
 use javaparser_core::com::github::javaparser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::ast::comments::BlockComment;
+use javaparser_core::com::github::javaparser::ast::comments::Comment;
+use javaparser_core::com::github::javaparser::ast::comments::JavadocComment;
+use javaparser_core::com::github::javaparser::ast::comments::LineComment;
 use commons_lang3::org::apache::commons::lang3::ArrayUtils;
-use commons_lang3::org::junit::jupiter::api::Assertions::assertEquals;
+use java::util::Set;
 
 pub struct Java2Rust;
 
 impl Java2Rust {
-	pub fn assert_conversion(&self, java: &/* Java */ java::lang::String /**/, rust: &/* Java */ java::lang::String /**/) {
-		.assertEquals(&rust.trim(), &java2rust::java2_rust::Java2Rust::test(java).trim());
-	}
+	static RUST_KEYWORDS: HashSet<String> = Set::of("as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where", "while", "abstract", "become", "box", "do", "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try");
 
-	pub fn test(&self, java: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
-		let transpiler: JavaTranspiler = JavaTranspiler::new();
-		let config: ParserConfiguration = ParserConfiguration::new();
-		config.set_language_level(ParserConfiguration::com::github::javaparser::parser_configuration::LanguageLevel::JAVA_25);
-		config.setSymbolResolver(transpiler::solver);
-		StaticJavaParser::set_configuration(config)?;
-		transpiler.add_source_code("test.java", java);
-		transpiler.preanalyze();
-		transpiler.analyze();
-		let sb: StringBuilder = StringBuilder::new();
-		let crate: RustJar = transpiler.crates.getFirst();
-		for unit in crate.units {
-			if crate.units.size() > 1 {
-				sb.append("// ");
-				sb.append(unit.path);
-			}
-			sb.append("\n");
-			sb.append(unit);
-			sb.append("\n");
+	/*
+		public static String convert(CompilationUnit unit, RustModule mod) {
+			IdTrackerVisitor idTrackerVisitor = new IdTrackerVisitor();
+			IdTracker idTracker = new IdTracker();
+			idTrackerVisitor.visit(unit, idTracker);
+			TypeTrackerVisitor typeTrackerVisitor = new TypeTrackerVisitor(idTracker);
+			typeTrackerVisitor.visit(unit, null);
+
+			RustVisitor dumper = new RustVisitor();
+			dumper.visit(unit, null);
+			return dumper.getSource();
 		}
-		return sb.toString().trim();
-	}
-
-	pub fn identifier(&self, java: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+		 */
+	pub fn identifier(java: String) -> String {
 		if Character::isLowerCase(&java.charAt(0)) {
 			let sb: StringBuilder = StringBuilder::new();
 			for c in java.toCharArray() {
@@ -48,16 +40,15 @@ impl Java2Rust {
 		return java;
 	}
 
-	pub fn pascal_case_to_snake_case(&self, java: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	pub fn pascal_case_to_snake_case(java: String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
-		let chars: Vec<Character> = ArrayUtils.toObject(&java.toCharArray());
-		let i: i32 = 0;
+		let chars: [u16; _] = ArrayUtils.to_object(&java.toCharArray());
+		let mut i: i32 = 0;
 		for c in chars {
 			if Character::isUpperCase(c) {
 				if !sb.isEmpty() && !Character::isUpperCase(&ArrayUtils::get(chars, i + 1, '\0')) {
 					sb.append('_');
 				}
-	
 				sb.append(&Character::toLowerCase(c));
 			} else {
 				sb.append(c);
@@ -67,16 +58,16 @@ impl Java2Rust {
 		return sb.toString();
 	}
 
-	pub fn camel_case_to_snake_case(&self, java: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	pub fn camel_case_to_snake_case(java: String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
-		let chars: Vec<Character> = ArrayUtils::to_object(&java.toCharArray());
-		let i: i32 = 0;
+		let chars: [u16; _] = ArrayUtils.to_object(&java.toCharArray());
+		let mut i: i32 = 0;
 		for c in chars {
 			if Character::isUpperCase(c) {
-				if !sb.isEmpty() && !Character::isUpperCase(&ArrayUtils::get(chars, i + 1, 'A')) {
+				// trailing capital: getX -> getx).
+				if i > 0 {
 					sb.append('_');
 				}
-	
 				sb.append(&Character::toLowerCase(c));
 			} else {
 				sb.append(c);
@@ -84,5 +75,88 @@ impl Java2Rust {
 			i += 1;
 		}
 		return sb.toString();
+	}
+
+	/// /// Escapes a name that collides with a Rust keyword by appending a trailing
+	/// /// underscore (`loop` -> `loop_`); other names are returned unchanged.
+	pub fn escape_keyword(name: String) -> String {
+		if self.RUST_KEYWORDS.contains(name) {
+			return format!("{name}_");
+		}
+		return name;
+	}
+
+	pub fn to_pascal_case(java: String) -> String {
+		let sb: StringBuilder = StringBuilder::new();
+		let mut capitalize_next: bool = true;
+		for c in java.toCharArray() {
+			if c == '_' {
+				capitalize_next = true;
+			} else if capitalize_next {
+				sb.append(&Character::toUpperCase(c));
+				capitalize_next = false;
+			} else {
+				sb.append(&Character::toLowerCase(c));
+			}
+		}
+		return sb.toString();
+	}
+
+	/// /// Renders a JavaParser comment as a Rust comment string.
+	pub fn render_comment(c: &com::github::javaparser::ast::comments::comment::Comment) -> String {
+		if c == null {
+			return "";
+		}
+		if c.is_javadoc_comment() {
+			let jc: JavadocComment = c.as_javadoc_comment()?;
+			let content: String = jc.get_content();
+			let sb: StringBuilder = StringBuilder::new();
+			for line in content.split("\n") {
+				let mut trimmed: String = line.trim();
+				if trimmed.startsWith("*") {
+					trimmed = trimmed.substring(1).trim();
+				}
+				if trimmed.isEmpty() {
+					continue;
+				}
+				if !sb.isEmpty() {
+					sb.append("\n");
+				}
+				sb.append("/// ").append(trimmed);
+			}
+			return sb.toString();
+		} else if c.is_line_comment() {
+			return format!("//{a0 = c.as_line_comment()?.get_content()}");
+		} else if c.is_block_comment() {
+			return format!("/*{a0 = c.as_block_comment()?.get_content()}*/");
+		}
+		return "";
+	}
+
+	/// /// Renders a package-level javadoc as a Rust inner doc comment (`///!`).
+	pub fn render_inner_comment(c: &com::github::javaparser::ast::comments::comment::Comment) -> String {
+		if c == null {
+			return "";
+		}
+		if c.is_javadoc_comment() {
+			let jc: JavadocComment = c.as_javadoc_comment()?;
+			let content: String = jc.get_content();
+			let sb: StringBuilder = StringBuilder::new();
+			for line in content.split("\n") {
+				let mut trimmed: String = line.trim();
+				if trimmed.startsWith("*") {
+					trimmed = trimmed.substring(1).trim();
+				}
+				if trimmed.isEmpty() {
+					continue;
+				}
+				if !sb.isEmpty() {
+					sb.append("\n");
+				}
+				sb.append("///! ").append(trimmed);
+			}
+			return sb.toString();
+		}
+		return java2rust::java2_rust::Java2Rust::render_comment(c)?;
 	}
 }

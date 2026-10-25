@@ -9,14 +9,14 @@ pub struct CsmOrphanCommentsEnding;
 
 impl CsmOrphanCommentsEnding {
 	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
-		let everything: List<Node> = LinkedList<>::new();
+		let everything: Vec<Node> = LinkedList::new();
 		everything.addAll(&node.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;
 		}
-		let comments_at_end: i32 = 0;
-		let finding_comments: bool = true;
+		let mut comments_at_end: i32 = 0;
+		let mut finding_comments: bool = true;
 		while finding_comments && comments_at_end < everything.size() {
 			let last: Node = everything.get(everything.size() - 1 - comments_at_end);
 			finding_comments = (last instanceof Comment);
@@ -24,17 +24,10 @@ impl CsmOrphanCommentsEnding {
 				comments_at_end += 1;
 			}
 		}
-		 {
-			let i: i32 = 0;
-			while i < comments_at_end {
-				{
-					let c: Comment = everything.get(everything.size() - comments_at_end + i) as Comment;
-					CsmComment::process(c, printer);
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..comments_at_end {
+			let c: Comment = everything.get(everything.size() - comments_at_end + i) as Comment;
+			CsmComment::process(c, printer);
+		}
 	}
 }
 

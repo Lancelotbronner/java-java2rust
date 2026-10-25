@@ -9,34 +9,35 @@ use crate::com::github::javaparser::ast::validator::Validators;
 use crate::com::github::javaparser::metamodel::NodeMetaModel;
 use crate::com::github::javaparser::metamodel::PropertyMetaModel;
 
+/// Contains validations that are valid for every Java version.
 pub struct CommonValidators;
 
 impl CommonValidators {
 	pub fn new() -> com::github::javaparser::ast::validator::language_level_validations::chunks::common_validators::CommonValidators {
-		super(SimpleValidator<>::new(ClassOrInterfaceDeclaration.class, |n|!n.isInterface() && n.getExtendedTypes().size() > 1, |(n, reporter)|reporter.report(&n.getExtendedTypes(1), "A class cannot extend more than one other class.")), SimpleValidator<>::new(ClassOrInterfaceDeclaration.class, |n|n.isInterface() && !n.getImplementedTypes().isEmpty(), |(n, reporter)|reporter.report(&n.getImplementedTypes(0), "An interface cannot implement other interfaces.")), SingleNodeTypeValidator<>::new(ClassOrInterfaceDeclaration.class, |(n, reporter)|{
-			if n.isInterface() {
-				n.getMembers().forEach(|mem|{
+		super(SimpleValidator::new(ClassOrInterfaceDeclaration.class, |n| !n.is_interface() && n.get_extended_types().size() > 1, |n, reporter| reporter.report(&n.get_extended_types(1), "A class cannot extend more than one other class.")), SimpleValidator::new(ClassOrInterfaceDeclaration.class, |n| n.is_interface() && !n.get_implemented_types().is_empty(), |n, reporter| reporter.report(&n.get_implemented_types(0), "An interface cannot implement other interfaces.")), SingleNodeTypeValidator::new(ClassOrInterfaceDeclaration.class, |n, reporter| {
+			if n.is_interface() {
+				n.get_members().for_each(|mem| {
 					if mem instanceof InitializerDeclaration {
 						reporter.report(mem, "An interface cannot have initializers.");
 					}
 				});
 			}
-		}), SingleNodeTypeValidator<>::new(AssignExpr.class, |(n, reporter)|{
+		}), SingleNodeTypeValidator::new(AssignExpr.class, |n, reporter| {
 			// https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.26
-			let target: Expression = n.getTarget();
+			let mut target: Expression = n.get_target();
 			while target instanceof EnclosedExpr {
 				target = (target as EnclosedExpr).get_inner();
 			}
 			if target instanceof NameExpr || target instanceof ArrayAccessExpr || target instanceof FieldAccessExpr {
 				return;
 			}
-			reporter.report(&n.getTarget(), "Illegal left hand side of an assignment.");
-		}), TreeVisitorValidator::new(|(node, problem_reporter)|{
-			let mm: NodeMetaModel = node.getMetaModel();
+			reporter.report(&n.get_target(), "Illegal left hand side of an assignment.");
+		}), TreeVisitorValidator::new(|node, problem_reporter| {
+			let mm: NodeMetaModel = node.get_meta_model();
 			for ppm in mm.get_all_property_meta_models() {
 				if ppm.is_non_empty() {
 					if ppm.is_node_list() {
-						let value: NodeList<?> = ppm.getValue(node) as NodeList<?>;
+						let value: NodeList<?> = ppm.get_value(node) as NodeList<?>;
 						if value.is_empty() {
 							problem_reporter.report(node, "%s.%s can not be empty.", &mm.get_type_name(), &ppm.get_name());
 						}

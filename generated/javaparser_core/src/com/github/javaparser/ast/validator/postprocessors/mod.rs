@@ -14,4 +14,5 @@ pub mod java22_post_processor;
 pub mod java23_post_processor;
 pub mod java24_post_processor;
 pub mod java25_post_processor;
+pub mod java26_post_processor;
 pub mod post_processors;

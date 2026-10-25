@@ -13,98 +13,148 @@ use crate::com::github::javaparser::printer::Stringable;
 use java::util::Optional;
 use java::util::function::Consumer;
 
+/// An assignment expression. It supports the operators that are found the AssignExpr.Operator enum.
+/// <br>{@code a=5}
+/// <br>{@code time+=500}
+/// <br>{@code watch.time+=500}
+/// <br>{@code (((time)))=100*60}
+/// <br>{@code peanut[a]=true}
+/// @author Julio Vilmar Gesser
+pub trait AssignExpr: com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_operator(&self) -> Operator;
+	fn get_target(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn set_operator(&mut self, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr;
+	fn set_target(&mut self, target: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr;
+	fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr;
+}
+
 pub struct AssignExpr {
 	target: com::github::javaparser::ast::expr::expression::Expression,
 	value: com::github::javaparser::ast::expr::expression::Expression,
-	operator: com::github::javaparser::ast::expr::assign_expr::Operator,
+	operator: Operator,
 }
 
-impl AssignExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		this(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
-	}
-
-	pub fn new(target: &com::github::javaparser::ast::expr::expression::Expression, value: &com::github::javaparser::ast::expr::expression::Expression, operator: &com::github::javaparser::ast::expr::assign_expr::Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		this(null, target, value, operator);
-	}
-
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, target: &com::github::javaparser::ast::expr::expression::Expression, value: &com::github::javaparser::ast::expr::expression::Expression, operator: &com::github::javaparser::ast::expr::assign_expr::Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		super(token_range);
-		self.set_target(target);
-		self.set_value(value);
-		self.set_operator(operator);
-		self.custom_initialization();
-	}
-
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: &A) -> R {
-		return v.visit(self, arg);
-	}
-
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: &A) {
-		v.visit(self, arg);
-	}
-
-	pub fn get_operator(&self) -> com::github::javaparser::ast::expr::assign_expr::Operator {
-		return self.operator;
-	}
-
-	pub fn get_target(&self) -> com::github::javaparser::ast::expr::expression::Expression {
-		return self.target;
-	}
-
-	pub fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression {
-		return self.value;
-	}
-
-	pub fn set_operator(&mut self, operator: &com::github::javaparser::ast::expr::assign_expr::Operator) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(operator)?;
-		if operator == self.operator {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::OPERATOR, self.operator, operator);
-		self.operator = operator;
-		return self;
-	}
-
-	pub fn set_target(&mut self, target: &com::github::javaparser::ast::expr::expression::Expression) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(target)?;
-		if target == self.target {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::TARGET, self.target, target);
-		if self.target != null {
-			self.target.set_parent_node(null);
-		}
-	
-		self.target = target;
-		self.set_as_parent_node_of(target);
-		return self;
-	}
-
-	pub fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
-		if value == self.value {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::VALUE, self.value, value);
-		if self.value != null {
-			self.value.set_parent_node(null);
-		}
-	
-		self.value = value;
-		self.set_as_parent_node_of(value);
-		return self;
-	}
-
-	pub fn clone(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		return self.accept(CloneVisitor::new(), null) as AssignExpr;
-	}
-
-	pub fn get_meta_model(&self) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel {
-		return JavaParserMetaModel::assignExprMetaModel;
-	}
-
-	pub fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.AssertionError) */ -> bool {
+impl com::github::javaparser::ast::node::Node for AssignExpr {
+	/// Called in every constructor for node specific code.
+	/// It can't be written in the constructor itself because it will
+	/// be overwritten during code generation.
+	fn custom_initialization(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	/*
+	     * returns a default printer configuration
+	     */
+	fn get_default_printer_configuration(&self)nullnull
+	/// This is a comment associated with this node.
+	/// @return comment property
+	fn get_comment(&self)nullnull
+	/// @return the range of characters in the source code that this node covers.
+	fn get_range(&self)nullnull
+	/// @return the range of tokens that this node covers.
+	fn get_token_range(&self)nullnull
+	fn set_token_range(&mut self, token_range: null)nullnull
+	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
+	/// no range information is known, or that it is not of interest.
+	fn set_range(&mut self, range: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_comment(&mut self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_line_comment(&self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_block_comment(&self, comment: null)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	fn hash_code(&self)nullnull
+	fn equals(&self, obj: null)nullnull
+	fn get_parent_node(&self)nullnull
+	/// Contains all nodes that have this node set as their parent.
+	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
+	/// @return all nodes that have this node as their parent.
+	fn get_child_nodes(&self)nullnull
+	fn add_orphan_comment(&self, comment: null)nullnull
+	fn remove_orphan_comment(&self, comment: null)nullnull
+	/// This is a list of Comment which are inside the node and are not associated
+	/// with any meaningful AST Node.
+	/// <p>
+	/// For example, comments at the end of methods (immediately before the parenthesis)
+	/// or at the end of CompilationUnit are orphan comments.
+	/// <p>
+	/// When more than one comment preceeds a statement, the one immediately preceding it
+	/// it is associated with the statements, while the others are orphans.
+	/// <p>
+	/// Changes to this list are not persisted.
+	/// @return all comments that cannot be attributed to a concept
+	fn get_orphan_comments(&self)nullnull
+	/// This is the list of Comment which are contained in the Node either because
+	/// they are properly associated to one of its children or because they are floating
+	/// around inside the Node
+	/// @return all Comments within the node as a list
+	fn get_all_contained_comments(&self)nullnull
+	/// Assign a new parent to this node, removing it
+	/// from the list of children of the previous parent, if any.
+	/// @param newParentNode node to be set as parent
+	fn set_parent_node(&mut self, new_parent_node: null)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)nullnull
+	/// Recursively finds all nodes of a certain type.
+	/// @param clazz the type of node to find.
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_child_nodes_by_type(&self, clazz: null)nullnull
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_nodes_by_type(&self, clazz: null)nullnull
+	/// Gets data for this node using the given key.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @throws IllegalStateException if the key was not set in this node.
+	/// @see Node#containsData(DataKey)
+	/// @see DataKey
+	fn get_data(&self, key: null)nullnull
+	/// Gets data for this node using the given key or returns an {@code Optional.empty()}.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @see DataKey
+	fn find_data(&self, key: null)nullnull
+	/// This method was added to support the clone method.
+	/// @return all known data keys.
+	fn get_data_keys(&self)nullnull
+	/// Sets data for this node using the given key.
+	/// For information on creating DataKey, see {@link DataKey}.
+	/// @param <M>    The type of data
+	/// @param key    The singleton key for the data
+	/// @param object The data object
+	/// @see DataKey
+	fn set_data(&mut self, key: null, object: null)nullnull
+	/// @return does this node have data for this key?
+	/// @see DataKey
+	fn contains_data(&self, key: null)nullnull
+	/// Remove data by key.
+	/// @see DataKey
+	fn remove_data(&self, key: null)nullnull
+	/// Try to remove this node from the parent
+	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
+	/// @throws RuntimeException if it fails in an unexpected way
+	fn remove(&self)nullnull
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -118,25 +168,383 @@ impl AssignExpr {
 		}
 		return super.replace(node, replacement_node);
 	}
-
-	pub fn is_assign_expr(&self) -> bool {
-		return true;
+	/// Forcibly removes this node from the AST.
+	/// If it cannot be removed from the parent with remove(),
+	/// it will try to remove its parent instead,
+	/// until it finds a node that can be removed,
+	/// or no parent can be found.
+	/// <p>
+	/// Since everything at CompilationUnit level is removable,
+	/// this method will only (silently) fail when the node is in a detached AST fragment.
+	fn remove_forced(&self)nullnull
+	fn get_parent_node_for_children(&self)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
+	fn unregister(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	/// Register the observer for the current node and all the contained node and nodelists, recursively.
+	fn register_for_subtree(&self, observer: null)nullnull
+	fn is_registered(&self, observer: null)nullnull
+	/// Try to remove this node from the parent
+	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
+	/// @throws RuntimeException if it fails in an unexpected way
+	fn remove(&self)nullnull
+	fn remove_comment(&self)nullnull
+	fn clone(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr { self.accept(CloneVisitor::new(), null) as AssignExpr }
+	fn get_meta_model(&self) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel { JavaParserMetaModel::assignExprMetaModel }
+	/// @return whether this node was successfully parsed or not.
+	/// If it was not, only the range and tokenRange fields will be valid.
+	fn get_parsed(&self)nullnull
+	/// Used by the parser to flag unparsable nodes.
+	fn set_parsed(&mut self, parsed: null)nullnull
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		if node == self.target {
+			self.set_target(replacement_node as Expression)?;
+			return true;
+		}
+		if node == self.value {
+			self.set_value(replacement_node as Expression)?;
+			return true;
+		}
+		return super.replace(node, replacement_node);
 	}
+	/// Finds the root node of this AST by finding the topmost parent.
+	fn find_root_node(&self)nullnull
+	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
+	fn find_compilation_unit(&self)nullnull
+	fn get_line_ending_style_or_default(&self, default_line_separator: null)nullnull
+	fn get_line_ending_style(&self)nullnull
+	fn get_symbol_resolver(&self)nullnull
+	fn tree_iterator(&self, traversal: null)nullnull
+	fn tree_iterable(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/*
+	     * Find a node by a range. The search is performed on the current node and its children.
+	     */
+	fn find_by_range(&self, range: null)nullnull
+	/// Determines whether this node is an ancestor of the given node. A node is <i>not</i> an ancestor of itself.
+	/// @param descendant the node for which to determine whether it has this node as an ancestor.
+	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
+	/// @see HasParentNode#isDescendantOf(Node)
+	fn is_ancestor_of(&self, descendant: null)nullnull
+	/*
+	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
+	     */
+	fn has_scope(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
+	fn in_phantom_node(&self, node: null, levels: null)nullnull
+}
 
-	pub fn as_assign_expr(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+impl com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
+	fn is_annotation_expr(&self)nullnull
+	fn as_annotation_expr(&self)nullnull
+	fn is_array_access_expr(&self)nullnull
+	fn as_array_access_expr(&self)nullnull
+	fn is_array_creation_expr(&self)nullnull
+	fn as_array_creation_expr(&self)nullnull
+	fn is_array_initializer_expr(&self)nullnull
+	fn as_array_initializer_expr(&self)nullnull
+	fn is_assign_expr(&self) -> bool { true }
+	fn as_assign_expr(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr { self }
+	fn is_binary_expr(&self)nullnull
+	fn as_binary_expr(&self)nullnull
+	fn is_boolean_literal_expr(&self)nullnull
+	fn as_boolean_literal_expr(&self)nullnull
+	fn is_cast_expr(&self)nullnull
+	fn as_cast_expr(&self)nullnull
+	fn is_char_literal_expr(&self)nullnull
+	fn as_char_literal_expr(&self)nullnull
+	fn is_class_expr(&self)nullnull
+	fn as_class_expr(&self)nullnull
+	fn is_conditional_expr(&self)nullnull
+	fn as_conditional_expr(&self)nullnull
+	fn is_double_literal_expr(&self)nullnull
+	fn as_double_literal_expr(&self)nullnull
+	fn is_enclosed_expr(&self)nullnull
+	fn as_enclosed_expr(&self)nullnull
+	fn is_field_access_expr(&self)nullnull
+	fn as_field_access_expr(&self)nullnull
+	fn is_instance_of_expr(&self)nullnull
+	fn as_instance_of_expr(&self)nullnull
+	fn is_integer_literal_expr(&self)nullnull
+	fn as_integer_literal_expr(&self)nullnull
+	fn is_lambda_expr(&self)nullnull
+	fn as_lambda_expr(&self)nullnull
+	fn is_literal_expr(&self)nullnull
+	fn as_literal_expr(&self)nullnull
+	fn is_literal_string_value_expr(&self)nullnull
+	fn as_literal_string_value_expr(&self)nullnull
+	fn is_long_literal_expr(&self)nullnull
+	fn as_long_literal_expr(&self)nullnull
+	fn is_marker_annotation_expr(&self)nullnull
+	fn as_marker_annotation_expr(&self)nullnull
+	fn is_method_call_expr(&self)nullnull
+	fn as_method_call_expr(&self)nullnull
+	fn is_method_reference_expr(&self)nullnull
+	fn as_method_reference_expr(&self)nullnull
+	fn is_name_expr(&self)nullnull
+	fn as_name_expr(&self)nullnull
+	fn is_normal_annotation_expr(&self)nullnull
+	fn as_normal_annotation_expr(&self)nullnull
+	fn is_null_literal_expr(&self)nullnull
+	fn as_null_literal_expr(&self)nullnull
+	fn is_object_creation_expr(&self)nullnull
+	fn as_object_creation_expr(&self)nullnull
+	fn is_single_member_annotation_expr(&self)nullnull
+	fn as_single_member_annotation_expr(&self)nullnull
+	fn is_string_literal_expr(&self)nullnull
+	fn as_string_literal_expr(&self)nullnull
+	fn is_super_expr(&self)nullnull
+	fn as_super_expr(&self)nullnull
+	fn is_this_expr(&self)nullnull
+	fn as_this_expr(&self)nullnull
+	fn is_type_expr(&self)nullnull
+	fn as_type_expr(&self)nullnull
+	fn is_unary_expr(&self)nullnull
+	fn as_unary_expr(&self)nullnull
+	fn is_variable_declaration_expr(&self)nullnull
+	fn as_variable_declaration_expr(&self)nullnull
+	fn if_annotation_expr(&self, action: null)nullnull
+	fn if_array_access_expr(&self, action: null)nullnull
+	fn if_array_creation_expr(&self, action: null)nullnull
+	fn if_array_initializer_expr(&self, action: null)nullnull
+	fn if_assign_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_binary_expr(&self, action: null)nullnull
+	fn if_boolean_literal_expr(&self, action: null)nullnull
+	fn if_cast_expr(&self, action: null)nullnull
+	fn if_char_literal_expr(&self, action: null)nullnull
+	fn if_class_expr(&self, action: null)nullnull
+	fn if_conditional_expr(&self, action: null)nullnull
+	fn if_double_literal_expr(&self, action: null)nullnull
+	fn if_enclosed_expr(&self, action: null)nullnull
+	fn if_field_access_expr(&self, action: null)nullnull
+	fn if_instance_of_expr(&self, action: null)nullnull
+	fn if_integer_literal_expr(&self, action: null)nullnull
+	fn if_lambda_expr(&self, action: null)nullnull
+	fn if_literal_expr(&self, action: null)nullnull
+	fn if_literal_string_value_expr(&self, action: null)nullnull
+	fn if_long_literal_expr(&self, action: null)nullnull
+	fn if_marker_annotation_expr(&self, action: null)nullnull
+	fn if_method_call_expr(&self, action: null)nullnull
+	fn if_method_reference_expr(&self, action: null)nullnull
+	fn if_name_expr(&self, action: null)nullnull
+	fn if_normal_annotation_expr(&self, action: null)nullnull
+	fn if_null_literal_expr(&self, action: null)nullnull
+	fn if_object_creation_expr(&self, action: null)nullnull
+	fn if_single_member_annotation_expr(&self, action: null)nullnull
+	fn if_string_literal_expr(&self, action: null)nullnull
+	fn if_super_expr(&self, action: null)nullnull
+	fn if_this_expr(&self, action: null)nullnull
+	fn if_type_expr(&self, action: null)nullnull
+	fn if_unary_expr(&self, action: null)nullnull
+	fn if_variable_declaration_expr(&self, action: null)nullnull
+	/// returns the type associated with the node.
+	fn calculate_resolved_type(&self)nullnull
+	fn to_annotation_expr(&self)nullnull
+	fn to_array_access_expr(&self)nullnull
+	fn to_array_creation_expr(&self)nullnull
+	fn to_array_initializer_expr(&self)nullnull
+	fn to_assign_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_binary_expr(&self)nullnull
+	fn to_boolean_literal_expr(&self)nullnull
+	fn to_cast_expr(&self)nullnull
+	fn to_char_literal_expr(&self)nullnull
+	fn to_class_expr(&self)nullnull
+	fn to_conditional_expr(&self)nullnull
+	fn to_double_literal_expr(&self)nullnull
+	fn to_enclosed_expr(&self)nullnull
+	fn to_field_access_expr(&self)nullnull
+	fn to_instance_of_expr(&self)nullnull
+	fn to_integer_literal_expr(&self)nullnull
+	fn to_lambda_expr(&self)nullnull
+	fn to_literal_expr(&self)nullnull
+	fn to_literal_string_value_expr(&self)nullnull
+	fn to_long_literal_expr(&self)nullnull
+	fn to_marker_annotation_expr(&self)nullnull
+	fn to_method_call_expr(&self)nullnull
+	fn to_method_reference_expr(&self)nullnull
+	fn to_name_expr(&self)nullnull
+	fn to_normal_annotation_expr(&self)nullnull
+	fn to_null_literal_expr(&self)nullnull
+	fn to_object_creation_expr(&self)nullnull
+	fn to_single_member_annotation_expr(&self)nullnull
+	fn to_string_literal_expr(&self)nullnull
+	fn to_super_expr(&self)nullnull
+	fn to_this_expr(&self)nullnull
+	fn to_type_expr(&self)nullnull
+	fn to_unary_expr(&self)nullnull
+	fn to_variable_declaration_expr(&self)nullnull
+	fn is_switch_expr(&self)nullnull
+	fn as_switch_expr(&self)nullnull
+	fn to_switch_expr(&self)nullnull
+	fn if_switch_expr(&self, action: null)nullnull
+	fn is_text_block_literal_expr(&self)nullnull
+	fn as_text_block_literal_expr(&self)nullnull
+	fn to_text_block_literal_expr(&self)nullnull
+	fn if_text_block_literal_expr(&self, action: null)nullnull
+	/// See https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.2
+	/// @return true if the expression is a standalone expression
+	fn is_standalone_expression(&self)nullnull
+	/// See https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.2
+	/// @return true if the expression is a poly expression
+	fn is_poly_expression(&self)nullnull
+	/*
+	     * 6.5.6.2. Qualified Expression Names
+	     * https://docs.oracle.com/javase/specs/jls/se7/html/jls-6.html#jls-6.5.6.2
+	     */
+	fn is_qualified(&self)nullnull
+	/*
+	     * Verify if the parent node is an assignment context.
+	     */
+	fn appears_in_assignment_context(&self)nullnull
+	/*
+	     * Returns true if the expression is an assignment context
+	     * https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.2
+	     * 5.2. Assignment Contexts: Assignment contexts allow the value of an expression to be assigned (§15.26) to a variable;...
+	     */
+	fn is_assignment_context(&self) -> bool { true }
+	/*
+	     * Verify if the parent node is an invocation context.
+	     */
+	fn appears_in_invocation_context(&self)nullnull
+	/*
+	     * Returns true if the expression is an invocation context. Default is false.
+	     * https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.3
+	     * 5.3. Invocation Contexts
+	     */
+	fn is_invocation_context(&self)nullnull
+	/*
+	     * returns true if the scope of this expression does not define an type argument or if the expression has not a scope (the expression is not qualified)
+	     * or if there is a scope it uses <> to elide class type arguments
+	     * For exemple :
+	     * m()      ==> true because there is no scope
+	     * a.m()    ==> true because the scope has no type arguments
+	     * a<>.m()  ==> true because the type argument is elided
+	     * a<T>.m() ==> false because the type argument is not elided
+	     */
+	fn elides_type_arguments(&self)nullnull
+	fn is_type_pattern_expr(&self)nullnull
+	fn as_type_pattern_expr(&self)nullnull
+	fn to_type_pattern_expr(&self)nullnull
+	fn if_type_pattern_expr(&self, action: null)nullnull
+	fn is_component_pattern_expr(&self)nullnull
+	fn as_component_pattern_expr(&self)nullnull
+	fn to_component_pattern_expr(&self)nullnull
+	fn if_component_pattern_expr(&self, action: null)nullnull
+	fn is_record_pattern_expr(&self)nullnull
+	fn as_record_pattern_expr(&self)nullnull
+	fn to_record_pattern_expr(&self)nullnull
+	fn if_record_pattern_expr(&self, action: null)nullnull
+	fn is_match_all_pattern_expr(&self)nullnull
+	fn as_match_all_pattern_expr(&self)nullnull
+	fn to_match_all_pattern_expr(&self)nullnull
+	fn if_match_all_pattern_expr(&self, action: null)nullnull
+	fn is_pattern_expr(&self)nullnull
+	fn as_pattern_expr(&self)nullnull
+	fn to_pattern_expr(&self)nullnull
+	fn if_pattern_expr(&self, action: null)nullnull
+}
+
+impl com::github::javaparser::ast::expr::assign_expr::AssignExpr for AssignExpr {
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_operator(&self) -> Operator { self.operator }
+	fn get_target(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.target }
+	fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.value }
+	fn set_operator(&mut self, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(operator)?;
+		if operator == self.operator {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::OPERATOR, self.operator, operator);
+		self.operator = operator;
 		return self;
 	}
+	fn set_target(&mut self, target: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(target)?;
+		if target == self.target {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::TARGET, self.target, target);
+		if self.target != null {
+			self.target.set_parent_node(null);
+		}
+		self.target = target;
+		self.set_as_parent_node_of(target);
+		return self;
+	}
+	fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
+		if value == self.value {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::VALUE, self.value, value);
+		if self.value != null {
+			self.value.set_parent_node(null);
+		}
+		self.value = value;
+		self.set_as_parent_node_of(value);
+		return self;
+	}
+}
 
-	pub fn if_assign_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {
-		action.accept(self);
+impl AssignExpr {
+	pub fn new() -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		this(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
 	}
 
-	pub fn to_assign_expr(&self) -> /* Java */ java::util::Optional /**/ {
-		return Optional::of(self);
+	pub fn new(target: &com::github::javaparser::ast::expr::expression::Expression, value: &com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		this(null, target, value, operator);
 	}
 
-	fn is_assignment_context(&self) -> bool {
-		return true;
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, target: &com::github::javaparser::ast::expr::expression::Expression, value: &com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		super(token_range);
+		self.set_target(target);
+		self.set_value(value);
+		self.set_operator(operator);
+		self.custom_initialization();
 	}
 }
 
@@ -153,5 +561,56 @@ impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange fo
 impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AssignExpr {}
 
 pub enum Operator {
-	code_representation: /* Java */ java::lang::String /**/,
+	Assign,
+	Plus,
+	Minus,
+	Multiply,
+	Divide,
+	BinaryAnd,
+	BinaryOr,
+	Xor,
+	Remainder,
+	LeftShift,
+	SignedRightShift,
+	UnsignedRightShift
+}
+
+impl Operator {
+	pub fn code_representation(self) -> String {
+		match self {
+			Operator::Assign => "=",
+			Operator::Plus => "+=",
+			Operator::Minus => "-=",
+			Operator::Multiply => "*=",
+			Operator::Divide => "/=",
+			Operator::BinaryAnd => "&=",
+			Operator::BinaryOr => "|=",
+			Operator::Xor => "^=",
+			Operator::Remainder => "%=",
+			Operator::LeftShift => "<<=",
+			Operator::SignedRightShift => ">>=",
+			Operator::UnsignedRightShift => ">>>=",
+		}
+	}
+
+	pub fn as_string(&self) -> String {
+		return self.code_representation;
+	}
+
+	pub fn to_binary_operator(&self) -> /* Java */ java::util::Optional /**/ {
+		match self {
+			Operator::Plus => Optional::of(BinaryExpr::Operator::PLUS),
+			Operator::Minus => Optional::of(BinaryExpr::Operator::MINUS),
+			Operator::Multiply => Optional::of(BinaryExpr::Operator::MULTIPLY),
+			Operator::Divide => Optional::of(BinaryExpr::Operator::DIVIDE),
+			Operator::BinaryAnd => Optional::of(BinaryExpr::Operator::BINARY_AND),
+			Operator::BinaryOr => Optional::of(BinaryExpr::Operator::BINARY_OR),
+			Operator::Xor => Optional::of(BinaryExpr::Operator::XOR),
+			Operator::Remainder => Optional::of(BinaryExpr::Operator::REMAINDER),
+			Operator::LeftShift => Optional::of(BinaryExpr::Operator::LEFT_SHIFT),
+			Operator::SignedRightShift => Optional::of(BinaryExpr::Operator::SIGNED_RIGHT_SHIFT),
+			Operator::UnsignedRightShift => Optional::of(BinaryExpr::Operator::UNSIGNED_RIGHT_SHIFT),
+			_ => Optional::empty(),
+		}
+	}
 }

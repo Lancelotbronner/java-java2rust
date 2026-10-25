@@ -6,79 +6,60 @@ use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::printer::SourcePrinter;
 
 pub struct CsmAttribute {
-	property: com::github::javaparser::ast::observer::observable_property::ObservableProperty,
+	property: ObservableProperty,
 }
 
 impl CsmAttribute {
-	pub fn get_property(&self) -> com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		return self.property;
 	}
 
-	pub fn new(property: &com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
+	pub fn new(property: &ObservableProperty) -> com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
 		self.property = property;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
-		let value: Object = self.property.get_raw_value(node)?;
+	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+		let value: () = self.property.get_raw_value(node)?;
 		printer.print(&PrintingHelper::print_to_string(value));
 	}
 
-	pub fn get_token_type(&self, node: &com::github::javaparser::ast::node::Node, text: &/* Java */ java::lang::String /**/, token_text: &/* Java */ java::lang::String /**/) /* thrown(java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ -> i32 {
+	/// Obtain the token type corresponding to the specific value of the attribute.
+	/// For example, to the attribute "Operator" different token could correspond like PLUS or MINUS.
+	/// @param tokenText Operator's token text
+	pub fn get_token_type(&self, node: &com::github::javaparser::ast::node::Node, text: String, token_text: String) -> i32 {
 		match self.property {
-			IDENTIFIER =>  {
-				return GeneratedJavaParserConstants.IDENTIFIER;
-			}
-			TYPE =>  {
-				{
-					let expected_image: String = "\"" + text.toLowerCase() + "\"";
-					 {
-						let i: i32 = 0;
-						while i < GeneratedJavaParserConstants.tokenImage.length {
-							{
-								if GeneratedJavaParserConstants.tokenImage[i].equals(expected_image) {
-									return i;
-								}
-							}
-							i += 1;
-						 }
-					 }
-	
-					return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), text)));
+			ObservableProperty::Identifier => GeneratedJavaParserConstants.IDENTIFIER,
+			ObservableProperty::Type => {
+				let expected_image: String = format!("\"{a0 = text.toLowerCase()}\"");
+				for i in 0..GeneratedJavaParserConstants.tokenImage.length {
+					if GeneratedJavaParserConstants.tokenImage[i].equals(expected_image) {
+						return i;
+					}
 				}
-			}
-			KEYWORD =>  {
-			}
-			OPERATOR =>  {
-				{
-					let expected_image: String = "\"" + token_text.toLowerCase() + "\"";
-					 {
-						let i: i32 = 0;
-						while i < GeneratedJavaParserConstants.tokenImage.length {
-							{
-								if GeneratedJavaParserConstants.tokenImage[i].equals(expected_image) {
-									return i;
-								}
-							}
-							i += 1;
-						 }
-					 }
-	
-					return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), token_text)));
+				return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), text)));
+			},
+			ObservableProperty::Keyword => {
+			},
+			ObservableProperty::Operator => {
+				let expected_image: String = format!("\"{a0 = token_text.toLowerCase()}\"");
+				for i in 0..GeneratedJavaParserConstants.tokenImage.length {
+					if GeneratedJavaParserConstants.tokenImage[i].equals(expected_image) {
+						return i;
+					}
 				}
-			}
-			VALUE =>  {
+				return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), token_text)));
+			},
+			ObservableProperty::Value => {
 				if node instanceof IntegerLiteralExpr {
 					return GeneratedJavaParserConstants.INTEGER_LITERAL;
 				}
-			}
-			NAME =>  {
-				return GeneratedJavaParserConstants.IDENTIFIER;
-			}
+			},
+			ObservableProperty::Name => GeneratedJavaParserConstants.IDENTIFIER,
 		}
-		return Err(UnsupportedOperationException::new("getTokenType does not know how to handle property " + self.property + " with text: " + text));
+		return Err(UnsupportedOperationException::new(format!("getTokenType does not know how to handle property {a0 = self.property} with text: {text}")));
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), &self.get_property());
 	}
 }

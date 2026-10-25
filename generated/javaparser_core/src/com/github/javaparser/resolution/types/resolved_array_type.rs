@@ -1,6 +1,8 @@
 use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
 use java::util::Map;
 
+/// Array Type.
+/// @author Federico Tomassetti
 pub struct ResolvedArrayType {
 	base_type: com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }
@@ -10,20 +12,20 @@ impl ResolvedArrayType {
 		self.baseType = base_type;
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	// /
+	// / Object methods
+	// /
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let that: ResolvedArrayType = o as ResolvedArrayType;
 		if !self.base_type.equals(that.baseType) {
 			return false;
 		}
-	
 		return true;
 	}
 
@@ -31,10 +33,13 @@ impl ResolvedArrayType {
 		return self.base_type.hashCode();
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "ResolvedArrayType{" + self.base_type + "}";
+	pub fn to_string(&self) -> String {
+		return format!("ResolvedArrayType{{a0 = self.base_type}}");
 	}
 
+	// /
+	// / Type methods
+	// /
 	pub fn as_array_type(&self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
 		return self;
 	}
@@ -43,15 +48,15 @@ impl ResolvedArrayType {
 		return true;
 	}
 
-	pub fn describe(&self) -> /* Java */ java::lang::String /**/ {
-		return self.base_type.describe() + "[]";
+	pub fn describe(&self) -> String {
+		return format!("{a0 = self.base_type.describe()}[]");
 	}
 
 	pub fn get_component_type(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.base_type;
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.UnsupportedOperationException) */ -> bool {
+	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if other.is_null() {
 			return true;
 		}
@@ -69,7 +74,7 @@ impl ResolvedArrayType {
 		return false;
 	}
 
-	pub fn replace_type_variables(&self, tp_to_replace: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &/* Java */ java::util::Map /**/) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_replace: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let base_type_replaced: ResolvedType = self.base_type.replace_type_variables(tp_to_replace, replaced, inferred_types);
 		if base_type_replaced == self.base_type {
 			return self;
@@ -77,11 +82,15 @@ impl ResolvedArrayType {
 		return ResolvedArrayType::new(base_type_replaced);
 	}
 
+	// /
+	// / Erasure
+	// /
+	// The erasure of an array type T[] is |T|[].
 	pub fn erasure(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return ResolvedArrayType::new(&self.base_type.erasure());
 	}
 
-	pub fn to_descriptor(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_descriptor(&self) -> String {
 		let sb: StringBuffer = StringBuffer::new();
 		sb.append("[");
 		sb.append(&self.base_type.to_descriptor());

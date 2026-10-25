@@ -4,4 +4,21 @@ use crate::com::github::javaparser::Processor;
 use crate::com::github::javaparser::ast::Node;
 use java::util::function::BiConsumer;
 
-pub trait TypedValidator<N: com::github::javaparser::ast::node::Node>;
+/// A validator that validates a known node type.
+pub trait TypedValidator: BiConsumer<N: com::github::javaparser::ast::node::Node> {
+	/// @param node            the node that wants to be validated
+	/// @param problemReporter when found, validation errors can be reported here
+	fn accept(&self, node: N, problem_reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter);
+
+	fn processor(&self) -> com::github::javaparser::processor::Processor {
+		return Anon::new();
+	}
+}
+
+struct Anon;
+
+impl Anon {
+	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+		result.get_result().ifPresent(|node| self.accept(node as N, ProblemReporter::new(|problem| result.get_problems().add(problem))));
+	}
+}

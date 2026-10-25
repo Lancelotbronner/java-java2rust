@@ -6,15 +6,15 @@ use java::util::ArrayList;
 use java::util::List;
 
 pub struct RustItem {
-	name: /* Java */ java::lang::String /**/,
+	name: String,
 	module: java2rust::rust_package::RustPackage,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
-	methods: /* Java */ java::util::List /**/ = ArrayList<>::new(),
-	statics: /* Java */ java::util::List /**/ = ArrayList<>::new(),
+	methods: Vec<java2rust::i_rust_function::IRustFunction>,
+	statics: Vec<java2rust::rust_static::RustStatic>,
 }
 
 impl RustItem {
-	fn new(name: &/* Java */ java::lang::String /**/, module: &java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem {
+	fn new(name: String, module: &java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem {
 		self.name = name;
 		self.module = module;
 		self.visibility = visibility;
@@ -29,16 +29,22 @@ impl RustItem {
 		}
 	}
 
-	pub fn id(&self) -> /* Java */ java::lang::String /**/ ;
+	pub fn id(&self) -> String {}
 
-	pub fn path(&self) -> /* Java */ java::lang::String /**/ ;
+	pub fn path(&self) -> String {}
 
-	pub fn name(&self) -> /* Java */ java::lang::String /**/ {
+	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
+	/// /// print their crate path, other items print bare.
+	pub fn impl_path(&self) -> String {
+		return if self.visibility == RustVisibility::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name };
+	}
+
+	pub fn name(&self) -> String {
 		return self.name;
 	}
 
-	pub fn field(&self, name: &/* Java */ java::lang::String /**/, type: &com::github::javaparser::ast::type::type::Type, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> java2rust::rust_field::RustField {
-		return null;
+	pub fn field(&self, name: String, type_: &com::github::javaparser::ast::type::type::Type, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> java2rust::rust_field::RustField {
+		unimplemented!();
 	}
 
 	pub fn static_field(&self, field: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java2rust::rust_static::RustStatic {
@@ -63,5 +69,19 @@ impl RustItem {
 		let rust: RustInitializer = RustInitializer::new(self, java);
 		self.methods.add(rust);
 		return rust;
+	}
+
+	/// /// Indents every line of a body one level, keeping blank lines bare
+	/// /// (a blanket `\n` → `\n\t` replace left a stray tab on them).
+	pub fn reindent(s: String) -> String {
+		/* final */ let lines: [String; _] = s.split("\n", -1);
+		/* final */ let sb: StringBuilder = StringBuilder::new();
+		for i in 0..lines.length {
+			if i > 0 {
+				sb.append(if lines[i].isEmpty() { "\n" } else { "\n\t" });
+			}
+			sb.append(lines[i]);
+		}
+		return sb.toString();
 	}
 }

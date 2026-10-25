@@ -2,29 +2,648 @@ use crate::com::github::javaparser::utils::CodeGenerationUtils::f;
 use crate::com::github::javaparser::ast::expr::Name;
 use crate::com::github::javaparser::ast::expr::SimpleName;
 
+/// Validates that identifiers are not keywords - this for the few keywords that the parser
+/// accepts because they were added after Java 1.0.
+pub trait ReservedKeywordValidator: com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
+
 pub struct ReservedKeywordValidator {
-	keyword: /* Java */ java::lang::String /**/,
-	error: /* Java */ java::lang::String /**/,
+	keyword: String,
+	error: String,
+}
+
+impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for ReservedKeywordValidator {
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+		if n.get_identifier().equals(self.keyword) {
+			arg.report(n, self.error);
+		}
+		super.visit(n, arg);
+	}
+}
+
+impl com::github::javaparser::ast::validator::visitor_validator::VisitorValidator for ReservedKeywordValidator {
+	fn accept(&self, node: null, problem_reporter: null)nullnull
+}
+
+impl com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator for ReservedKeywordValidator {
+
 }
 
 impl ReservedKeywordValidator {
-	pub fn new(keyword: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator {
+	pub fn new(keyword: String) -> com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator {
 		self.keyword = keyword;
 		self.error = com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("'%s' cannot be used as an identifier as it is a keyword.", keyword);
-	}
-
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		if n.get_identifier().equals(self.keyword) {
-			arg.report(n, self.error);
-		}
-		super.visit(n, arg);
-	}
-
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::simple_name::SimpleName, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		if n.get_identifier().equals(self.keyword) {
-			arg.report(n, self.error);
-		}
-		super.visit(n, arg);
 	}
 }
 

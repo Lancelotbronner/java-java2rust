@@ -6,16 +6,22 @@ use crate::com::github::javaparser::utils::LineSeparator;
 use java::util::LinkedList;
 use java::util::List;
 
+/// The structured content of a single Javadoc comment.
+/// <p>
+/// It is composed by a description and a list of block tags.
+/// <p>
+/// An example would be the text contained in this very Javadoc comment. At the moment
+/// of this writing this comment does not contain any block tags (such as {@code @see AnotherClass})
 pub struct Javadoc {
 	description: com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
-	block_tags: /* Java */ java::util::List /**/,
+	block_tags: Vec<com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag>,
 	is_markdown_comment: bool,
 }
 
 impl Javadoc {
 	pub fn new(description: &com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		self.description = description;
-		self.blockTags = LinkedList<>::new();
+		self.blockTags = LinkedList::new();
 	}
 
 	pub fn new(description: &com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription, is_markdown_comment: bool) -> com::github::javaparser::javadoc::javadoc::Javadoc {
@@ -28,19 +34,28 @@ impl Javadoc {
 		return self;
 	}
 
-	pub fn add_block_tag(&self, tag_name: &/* Java */ java::lang::String /**/, content: &/* Java */ java::lang::String /**/) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	/// For tags like "@return good things" where
+	/// tagName is "return",
+	/// and the rest is content.
+	pub fn add_block_tag(&self, tag_name: String, content: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return self.add_block_tag(JavadocBlockTag::new(tag_name, content));
 	}
 
-	pub fn add_block_tag(&self, tag_name: &/* Java */ java::lang::String /**/, parameter: &/* Java */ java::lang::String /**/, content: &/* Java */ java::lang::String /**/) -> com::github::javaparser::javadoc::javadoc::Javadoc {
-		return self.add_block_tag(tag_name, parameter + " " + content);
+	/// For tags like "@param abc this is a parameter" where
+	/// tagName is "param",
+	/// parameter is "abc"
+	/// and the rest is content.
+	pub fn add_block_tag(&self, tag_name: String, parameter: String, content: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+		return self.add_block_tag(tag_name, format!("{parameter} {content}"));
 	}
 
-	pub fn add_block_tag(&self, tag_name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	pub fn add_block_tag(&self, tag_name: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return self.add_block_tag(tag_name, "");
 	}
 
-	pub fn to_text(&self) -> /* Java */ java::lang::String /**/ {
+	/// Return the text content of the document. It does not containing trailing spaces and asterisks
+	/// at the start of the line.
+	pub fn to_text(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		if !self.description.is_empty() {
 			sb.append(&self.description.to_text());
@@ -49,18 +64,20 @@ impl Javadoc {
 		if !self.block_tags.isEmpty() {
 			sb.append(LineSeparator::SYSTEM);
 		}
-		self.block_tags.forEach(|bt|{
+		self.block_tags.forEach(|bt| {
 			sb.append(&bt.to_text());
 			sb.append(LineSeparator::SYSTEM);
 		});
 		return sb.toString();
 	}
 
-	pub fn to_comment(&self) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
+	/// Create a JavadocComment, by formatting the text of the Javadoc using no indentation (expecting the pretty printer to do the formatting.)
+	pub fn to_comment(&self) -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
 		return self.to_comment("")?;
 	}
 
-	pub fn to_comment(&self, indentation: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
+	/// Create a JavadocComment, by formatting the text of the Javadoc using the given indentation.
+	pub fn to_comment(&self, indentation: String) -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
 		for c in indentation.toCharArray() {
 			if !Character::isWhitespace(c) {
 				return Err(IllegalArgumentException::new("The indentation string should be composed only by whitespace characters"));
@@ -69,7 +86,7 @@ impl Javadoc {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(LineSeparator::SYSTEM);
 		/* final */ let text: String = self.to_text();
-		let comment_prefix: String =  if self.is_markdown_comment { "/// " } else { " * " };
+		let comment_prefix: String = if self.is_markdown_comment { "/// " } else { " * " };
 		if !text.isEmpty() {
 			for line in text.split(&LineSeparator::SYSTEM.as_raw_string()) {
 				sb.append(indentation);
@@ -91,30 +108,29 @@ impl Javadoc {
 		return self.description;
 	}
 
-	pub fn get_block_tags(&self) -> /* Java */ java::util::List /**/ {
+	/// @return the current List of associated JavadocBlockTags
+	pub fn get_block_tags(&self) -> Vec<com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag> {
 		return self.blockTags;
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let document: Javadoc = o as Javadoc;
 		return self.description.equals(document.description) && self.block_tags.equals(document.blockTags);
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		let result: i32 = self.description.hash_code();
+		let mut result: i32 = self.description.hash_code();
 		result = 31 * result + self.block_tags.hashCode();
 		return result;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "Javadoc{" + "description=" + self.description + ", blockTags=" + self.block_tags + '}';
+	pub fn to_string(&self) -> String {
+		return format!("Javadoc{description={a0 = self.description}, blockTags={a1 = self.block_tags}{a2 = '}'}");
 	}
 }

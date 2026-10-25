@@ -4,6 +4,8 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
 use java::util::List;
 use java::util::stream::Collectors;
 
+/// Elements in a CsmMix have been reshuffled. It could also mean that
+/// some new elements have been added or removed to the mix.
 pub struct Reshuffled {
 	previous_order: com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix,
 	next_order: com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix,
@@ -15,29 +17,26 @@ impl Reshuffled {
 		self.nextOrder = next_order;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "Reshuffled{" + self.next_order + ", previous=" + self.previous_order + '}';
+	pub fn to_string(&self) -> String {
+		return format!("Reshuffled{{a0 = self.next_order}, previous={a1 = self.previous_order}{a2 = '}'}");
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let that: Reshuffled = o as Reshuffled;
 		if !self.previous_order.equals(that.previousOrder) {
 			return false;
 		}
-	
 		return self.next_order.equals(that.nextOrder);
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		let result: i32 = self.previous_order.hash_code();
+		let mut result: i32 = self.previous_order.hash_code();
 		result = 31 * result + self.next_order.hash_code();
 		return result;
 	}
@@ -66,16 +65,26 @@ impl Reshuffled {
 		return false;
 	}
 
+	/*
+	     * If the {@code DifferenceElement} wraps an EOL token then this method returns a new {@code DifferenceElement}
+	     * with all eof token replaced by the specified line separator. The line separator parameter must be a CsmToken with a valid line separator.
+	     */
 	pub fn replace_eol_tokens(&self, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		let modified_next_order: CsmMix = CsmMix::new(&self.replace_tokens(&self.next_order.get_elements(), line_separator));
 		let modified_previous_order: CsmMix = CsmMix::new(&self.replace_tokens(&self.previous_order.get_elements(), line_separator));
 		return Reshuffled::new(modified_previous_order, modified_next_order);
 	}
 
-	fn replace_tokens(&self, elements: &/* Java */ java::util::List /**/, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> /* Java */ java::util::List /**/ {
+	/*
+	     * Replaces all eol tokens in the list by the specified line separator token
+	     */
+	fn replace_tokens(&self, elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement> {
 		return elements.stream().map(|element| if self.is_new_line_token(element) { line_separator } else { element }).collect(&Collectors::toList());
 	}
 
+	/*
+	     * Return true if the wrapped {@code CsmElement} is a new line token
+	     */
 	fn is_new_line_token(&self, element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
 		return self.is_token(element) && (element as CsmToken).is_new_line();
 	}

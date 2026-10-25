@@ -1,5 +1,6 @@
 use crate::com::github::javaparser::ast::Node;
 
+/// A validator that walks the whole tree, visiting every node.
 pub struct TreeVisitorValidator {
 	validator: com::github::javaparser::ast::validator::validator::Validator,
 }

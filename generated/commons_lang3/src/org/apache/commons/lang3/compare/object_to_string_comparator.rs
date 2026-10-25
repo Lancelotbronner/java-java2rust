@@ -1,6 +1,9 @@
 use java::io::Serializable;
 use java::util::Comparator;
 
+/// Compares Object's {@link Object#toString()} values.
+/// This class is stateless.
+/// @since 3.10
 pub struct ObjectToStringComparator;
 
 impl ObjectToStringComparator {
@@ -8,11 +11,10 @@ impl ObjectToStringComparator {
 
 	static serialVersionUID: i64 = 1;
 
-	pub fn new() -> org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {// empty
 	}
 
-	pub fn compare(&self, o1: &/* Java */ java::lang::Object /**/, o2: &/* Java */ java::lang::Object /**/) -> i32 {
+	pub fn compare(&self, o1: (), o2: ()) -> i32 {
 		if o1 == o2 {
 			return 0;
 		}

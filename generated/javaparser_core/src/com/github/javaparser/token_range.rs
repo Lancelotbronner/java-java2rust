@@ -2,11 +2,10 @@ use crate::com::github::javaparser::utils::Utils::assertNotNull;
 use java::util::Iterator;
 use java::util::Optional;
 
+/// The range of tokens covered by this node.
 pub struct TokenRange {
 	begin: com::github::javaparser::java_token::JavaToken,
 	end: com::github::javaparser::java_token::JavaToken,
-	has_next: bool = true,
-	current: com::github::javaparser::java_token::JavaToken = begin,
 }
 
 impl TokenRange {
@@ -32,15 +31,15 @@ impl TokenRange {
 		return Optional::empty();
 	}
 
-	pub fn with_begin(&self, begin: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::token_range::TokenRange {
+	pub fn with_begin(&self, begin: &com::github::javaparser::java_token::JavaToken) -> com::github::javaparser::token_range::TokenRange {
 		return TokenRange::new(&com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?, self.end);
 	}
 
-	pub fn with_end(&self, end: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::token_range::TokenRange {
+	pub fn with_end(&self, end: &com::github::javaparser::java_token::JavaToken) -> com::github::javaparser::token_range::TokenRange {
 		return TokenRange::new(self.begin, &com::github::javaparser::utils::utils::Utils::assert_not_null(end)?);
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		let result: StringBuilder = StringBuilder::new();
 		for t in self {
 			result.append(&t.get_text());
@@ -49,49 +48,31 @@ impl TokenRange {
 	}
 
 	pub fn iterator(&self) -> /* Java */ java::util::Iterator /**/ {
-		return Iterator<JavaToken>::new() {
-			let has_next: bool = true,
-			let current: JavaToken = self.begin,
-			pub fn has_next(&self) -> bool {
-				return self.has_next;
-			}
-	
-			pub fn next(&self) -> JavaToken {
-				let retval: JavaToken = self.current;
-				if self.current == null {
-					return Err(IllegalStateException::new("Attempting to move past end of range."));
-				}
-				if self.current == self.end {
-					self.has_next = false;
-				}
-				self.current = self.current.get_next_token().orElse(null);
-				if self.current == null && self.has_next {
-					return Err(IllegalStateException::new("End token is not linked to begin token."));
-				}
-				return retval;
-			}
-	
-		};
+		return Anon::new();
 	}
+}
 
+impl /* Java */ java::lang::Iterable /**/ for TokenRange {}
+
+struct Anon;
+
+impl Anon {
 	pub fn has_next(&self) -> bool {
-		return self.has_next;
+		return has_next;
 	}
 
-	pub fn next(&mut self) /* thrown(java.lang.IllegalStateException) */ -> com::github::javaparser::java_token::JavaToken {
-		let retval: JavaToken = self.current;
-		if self.current == null {
+	pub fn next(&self) -> com::github::javaparser::java_token::JavaToken {
+		let retval: JavaToken = current;
+		if current == null {
 			return Err(IllegalStateException::new("Attempting to move past end of range."));
 		}
-		if self.current == self.end {
-			self.has_next = false;
+		if current == end {
+			has_next = false;
 		}
-		self.current = self.current.get_next_token().orElse(null);
-		if self.current == null && self.has_next {
+		current = current.get_next_token().orElse(null);
+		if current == null && has_next {
 			return Err(IllegalStateException::new("End token is not linked to begin token."));
 		}
 		return retval;
 	}
 }
-
-impl /* Java */ java::lang::Iterable /**/ for TokenRange {}

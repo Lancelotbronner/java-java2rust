@@ -1,3 +1,24 @@
+/*
+ * Copyright (C) 2007-2010 Júlio Vilmar Gesser.
+ * Copyright (C) 2011, 2013-2026 The JavaParser Team.
+ *
+ * This file is part of JavaParser.
+ *
+ * JavaParser can be used either under the terms of
+ * a) the GNU Lesser General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ * b) the terms of the Apache License
+ *
+ * You should have received a copy of both licenses in LICENCE.LGPL and
+ * LICENCE.APACHE. Please refer to those files for details.
+ *
+ * JavaParser is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ */
+
 pub struct AbstractCharStream {
 	m_n_tab_size: i32 = 1,
 	buffer: &[u16],
@@ -11,78 +32,46 @@ pub struct AbstractCharStream {
 	m_a_buf_column: &[i32],
 	m_n_line_no: i32,
 	m_n_column_no: i32,
-	m_b_prev_char_iscr: bool,
-	m_b_prev_char_islf: bool,
+	m_b_prev_char_is_c_r: bool,
+	m_b_prev_char_is_l_f: bool,
 	m_b_track_line_column: bool = true,
 }
 
 impl AbstractCharStream {
 	pub static DEFAULT_BUF_SIZE: i32 = 4096;
 
-	fn hexval(&self, c: u16) /* thrown(java.io.IOException) */ -> i32 {
+	fn hexval(c: u16) -> i32 {
 		match c {
-			'0' =>  {
-				return 0;
-			}
-			'1' =>  {
-				return 1;
-			}
-			'2' =>  {
-				return 2;
-			}
-			'3' =>  {
-				return 3;
-			}
-			'4' =>  {
-				return 4;
-			}
-			'5' =>  {
-				return 5;
-			}
-			'6' =>  {
-				return 6;
-			}
-			'7' =>  {
-				return 7;
-			}
-			'8' =>  {
-				return 8;
-			}
-			'9' =>  {
-				return 9;
-			}
-			'a' =>  {
-			}
-			'A' =>  {
-				return 10;
-			}
-			'b' =>  {
-			}
-			'B' =>  {
-				return 11;
-			}
-			'c' =>  {
-			}
-			'C' =>  {
-				return 12;
-			}
-			'd' =>  {
-			}
-			'D' =>  {
-				return 13;
-			}
-			'e' =>  {
-			}
-			'E' =>  {
-				return 14;
-			}
-			'f' =>  {
-			}
-			'F' =>  {
-				return 15;
-			}
-			_ =>  {
-				return Err(java.io.IOException::new("Invalid hex char '" + c + "' (=" + c as i32 + ") provided!"));
+			'0' => 0,
+			'1' => 1,
+			'2' => 2,
+			'3' => 3,
+			'4' => 4,
+			'5' => 5,
+			'6' => 6,
+			'7' => 7,
+			'8' => 8,
+			'9' => 9,
+			'a' => {
+			},
+			'A' => 10,
+			'b' => {
+			},
+			'B' => 11,
+			'c' => {
+			},
+			'C' => 12,
+			'd' => {
+			},
+			'D' => 13,
+			'e' => {
+			},
+			'E' => 14,
+			'f' => {
+			},
+			'F' => 15,
+			_ => {
+				return Err(IOException::new(format!("Invalid hex char '{c}' (={a0 = c as i32}) provided!")));
 			}
 		}
 	}
@@ -91,6 +80,7 @@ impl AbstractCharStream {
 		self.re_init(n_start_line, n_start_column, n_buffer_size);
 	}
 
+	/// Reinitialise.
 	pub fn re_init(&mut self, n_start_line: i32, n_start_column: i32, n_buffer_size: i32) {
 		self.m_n_line_no = n_start_line;
 		self.m_n_column_no = n_start_column - 1;
@@ -109,10 +99,18 @@ impl AbstractCharStream {
 		self.bufpos = -1;
 	}
 
-	fn stream_read(&self, a_buf: &&[u16], n_ofs: i32, n_len: i32) /* thrown(java.io.IOException) */ -> i32 ;
+	/// Read from the underlying stream.
+	/// @param aBuf the buffer to be filled
+	/// @param nOfs The offset into the buffer. 0-based
+	/// @param nLen Number of chars to read.
+	/// @return Number of effective chars read, or -1 on error.
+	fn stream_read(&self, a_buf: &[u16], n_ofs: i32, n_len: i32) -> i32 {}
 
-	fn stream_close(&self) /* thrown(java.io.IOException) */ ;
+	/// Close the underlying stream.
+	/// @throws java.io.IOException If closing fails.
+	fn stream_close(&self) /* thrown(java.io.IOException) */ {}
 
+	// Override this method if you need more aggressive buffer size expansion
 	fn get_buf_size_after_expansion(&self) -> i32 {
 		// Double the size by default
 		return self.bufsize * 2;
@@ -195,7 +193,6 @@ impl AbstractCharStream {
 		if self.max_next_char_ind == self.available {
 			self.internal_adjust_buff_size();
 		}
-	
 		let r0 = 'try0: {
 			// Read from underlying stream
 			/* final */ let n_chars_read: i32 = match self.stream_read(self.buffer, self.max_next_char_ind, self.available - self.max_next_char_ind) {
@@ -208,13 +205,13 @@ impl AbstractCharStream {
 					return Err(e);
 				};
 				// Caught down below and re-thrown
-				break 'try0 Err(java.io.IOException::new("PGCC end of stream"));
+				break 'try0 Err(IOException::new("PGCC end of stream"));
 			}
 			self.max_next_char_ind += n_chars_read;
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ java.io.IOException) => {
+			Err(e @ IOException) => {
 				self.bufpos -= 1;
 				// ?What is the reason of this? Backup of 0 does nothing
 				self.backup(0)?;
@@ -224,8 +221,8 @@ impl AbstractCharStream {
 				}
 				return Err(ex);
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 	}
 
@@ -254,24 +251,21 @@ impl AbstractCharStream {
 			}
 		}
 		match c {
-			'\r' =>  {
+			'\r' => {
 				self.m_b_prev_char_is_c_r = true;
-				break;
-			}
-			'\n' =>  {
+			},
+			'\n' => {
 				self.m_b_prev_char_is_l_f = true;
-				break;
-			}
-			'\t' =>  {
+			},
+			'\t' => {
 				self.m_n_column_no -= 1;
 				self.m_n_column_no += (self.m_n_tab_size - (self.m_n_column_no % self.m_n_tab_size));
-				break;
 			}
 		}
 		self.internal_set_buf_line_column(self.m_n_line_no, self.m_n_column_no);
 	}
 
-	pub fn read_char(&mut self) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ -> u16 {
+	pub fn read_char(&mut self) -> u16 {
 		if self.in_buf > 0 {
 			// Something is left from last backup
 			self.in_buf -= 1;
@@ -286,16 +280,14 @@ impl AbstractCharStream {
 		if self.bufpos >= self.max_next_char_ind {
 			self.fill_buff()?;
 		}
-	
 		/* final */ let c: char = self.buffer[self.bufpos];
 		if self.m_b_track_line_column {
 			self.internal_update_line_column(c);
 		}
-	
 		return c;
 	}
 
-	pub fn begin_token(&mut self) /* thrown(java.io.IOException) */ -> u16 {
+	pub fn begin_token(&mut self) -> u16 {
 		self.token_begin = -1;
 		/* final */ let c: char = self.read_char()?;
 		self.token_begin = self.bufpos;
@@ -320,9 +312,8 @@ impl AbstractCharStream {
 
 	pub fn backup(&mut self, n_amount: i32) /* thrown(java.lang.IllegalStateException) */ {
 		if n_amount > self.bufsize {
-			return Err(IllegalStateException::new("Cannot back " + n_amount + " chars which is larger than the internal buffer size (" + self.bufsize + ")"));
+			return Err(IllegalStateException::new(format!("Cannot back {n_amount} chars which is larger than the internal buffer size ({a0 = self.bufsize})")));
 		}
-	
 		self.in_buf += n_amount;
 		self.bufpos -= n_amount;
 		if self.bufpos < 0 {
@@ -331,7 +322,7 @@ impl AbstractCharStream {
 		}
 	}
 
-	pub fn get_image(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn get_image(&self) -> String {
 		if self.bufpos >= self.token_begin {
 			// from tokenBegin to bufpos
 			return String::new(self.buffer, self.token_begin, self.bufpos - self.token_begin + 1);
@@ -368,22 +359,24 @@ impl AbstractCharStream {
 		self.m_n_tab_size = n_tab_size;
 	}
 
+	/// Method to adjust line and column numbers for the start of a token.
+	/// This is used internally to
 	pub fn adjust_begin_line_column(&mut self, n_new_line: i32, new_col: i32) {
-		let start: i32 = self.token_begin;
-		let new_line: i32 = n_new_line;
-		let len: i32;
+		let mut start: i32 = self.token_begin;
+		let mut new_line: i32 = n_new_line;
+		let mut len: i32;
 		if self.bufpos >= self.token_begin {
 			len = self.bufpos - self.token_begin + self.in_buf + 1;
 		} else {
 			len = self.bufsize - self.token_begin + self.bufpos + 1 + self.in_buf;
 		}
-		let i: i32 = 0;
-		let j: i32 = 0;
-		let k: i32 = 0;
-		let next_col_diff: i32 = 0;
-		let column_diff: i32 = 0;
+		let mut i: i32 = 0;
+		let mut j: i32 = 0;
+		let mut k: i32 = 0;
+		let mut next_col_diff: i32 = 0;
+		let mut column_diff: i32 = 0;
 		// TODO disassemble meaning and split up
-		while i < len && self.m_a_buf_line[j = start % self.bufsize] == self.m_a_buf_line[k = start += 1 % self.bufsize] {
+		while i < len && self.m_a_buf_line[j = start % self.bufsize] == self.m_a_buf_line[k = start += 1 /* check: UnaryExpr */ % self.bufsize] {
 			self.m_a_buf_line[j] = new_line;
 			next_col_diff = column_diff + self.m_a_buf_column[k] - self.m_a_buf_column[j];
 			self.m_a_buf_column[j] = new_col + column_diff;
@@ -391,26 +384,26 @@ impl AbstractCharStream {
 			i += 1;
 		}
 		if i < len {
-			self.m_a_buf_line[j] = new_line += 1 !!!check!!! post increment;
+			self.m_a_buf_line[j] = new_line += 1 /* check: UnaryExpr */;
 			self.m_a_buf_column[j] = new_col + column_diff;
-			while i += 1 !!!check!!! post increment < len {
+			while i += 1 /* check: UnaryExpr */ < len {
 				// TODO disassemble meaning and split up
-				if self.m_a_buf_line[j = start % self.bufsize] != self.m_a_buf_line[start += 1 % self.bufsize] {
-					self.m_a_buf_line[j] = new_line += 1 !!!check!!! post increment;
+				if self.m_a_buf_line[j = start % self.bufsize] != self.m_a_buf_line[start += 1 /* check: UnaryExpr */ % self.bufsize] {
+					self.m_a_buf_line[j] = new_line += 1 /* check: UnaryExpr */;
+				}else {self.m_a_buf_line[j] = new_line;
 				}
-				else {self.m_a_buf_line[j] = new_line;
-				}
-	
 			}
 		}
 		self.m_n_line_no = self.m_a_buf_line[j];
 		self.m_n_column_no = self.m_a_buf_column[j];
 	}
 
+	/// @return the current line number. 0-based.
 	fn get_line(&self) -> i32 {
 		return self.m_n_line_no;
 	}
 
+	/// @return the current column number. 0-based.
 	fn get_column(&self) -> i32 {
 		return self.m_n_column_no;
 	}

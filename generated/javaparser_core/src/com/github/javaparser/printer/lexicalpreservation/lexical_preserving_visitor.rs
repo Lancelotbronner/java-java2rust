@@ -21,7 +21,7 @@ impl LexicalPreservingVisitor {
 		self.writer.append(&token.get_text());
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return self.writer.toString();
 	}
 }

@@ -1,3 +1,24 @@
+/*
+ * Copyright (C) 2007-2010 Júlio Vilmar Gesser.
+ * Copyright (C) 2011, 2013-2026 The JavaParser Team.
+ *
+ * This file is part of JavaParser.
+ *
+ * JavaParser can be used either under the terms of
+ * a) the GNU Lesser General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ * b) the terms of the Apache License
+ *
+ * You should have received a copy of both licenses in LICENCE.LGPL and
+ * LICENCE.APACHE. Please refer to those files for details.
+ *
+ * JavaParser is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ */
+
 use java::io;
 use java::util;
 use crate::com::github::javaparser::ast;
@@ -19,6 +40,2528 @@ use crate::com::github::javaparser::ast::type::ArrayType;
 use crate::com::github::javaparser::GeneratedJavaParserTokenManagerBase;
 use crate::com::github::javaparser::ast::stmt::SwitchEntry::Type;
 
+trait GeneratedJavaParser: GeneratedJavaParserBase {
+	/* Returns the last matched token */
+	fn get_current_token(&self) -> com::github::javaparser::token::Token;
+	/* Changes the amount by which the horizontal position is increased when a tab character is encountered.
+	        One by default.*/
+	fn set_tab_size(&self, size: i32);
+	fn compilation_unit(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	/// Parses a compact class member (JEP 512) - either a method or field at the top level.
+	/// This is used when parsing compact source files with implicit classes.
+	fn compact_class_member(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.4.1
+	/// <pre>{@code
+	/// PackageDeclaration:
+	/// {PackageModifier} package Identifier {. Identifier} ;
+	/// PackageModifier:
+	/// Annotation
+	/// }</pre>
+	fn package_declaration(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration;
+	/// Import declaration types are not differentiated in the class hierarchy.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.5
+	/// <pre>{@code
+	/// ImportDeclaration:
+	/// SingleTypeImportDeclaration
+	/// TypeImportOnDemandDeclaration
+	/// SingleStaticImportDeclaration
+	/// StaticImportOnDemandDeclaration
+	/// }</pre>
+	/// Note that the JLS terminology "On Demand" and JavaParser terminology "Asterisk" are equivalent
+	/// <pre>{@code
+	/// SingleTypeImportDeclaration:
+	/// import TypeName ;
+	/// TypeImportOnDemandDeclaration:
+	/// import PackageOrTypeName . * ;
+	/// SingleStaticImportDeclaration:
+	/// import static TypeName . Identifier ;
+	/// StaticImportOnDemandDeclaration:
+	/// import static TypeName . * ;
+	/// }</pre>
+	fn import_declaration(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	/*
+	 * Modifiers. We match all modifiers in a single rule to reduce the chances of
+	 * syntax errors for simple modifier mistakes. It will also enable us to give
+	 * better error messages.
+	 * Class Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.1
+	 * <pre>{@code
+	 *     ClassModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 *         abstract static final strictfp
+	 * }</pre>
+	 * Field Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3.1
+	 * <pre>{@code
+	 *     FieldModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 *         static final transient volatile
+	 * }</pre>
+	 * Method Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.3
+	 * <pre>{@code
+	 *     MethodModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 *         abstract static final synchronized native strictfp
+	 * }</pre>
+	 * Constructor Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.3
+	 * <pre>{@code
+	 *     ConstructorModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 * }</pre>
+	 */
+	fn modifiers(&mut self) -> com::github::javaparser::modifier_holder::ModifierHolder;
+	/*
+	 * Declaration syntax follows.
+	 */
+	/// <strong>
+	/// Note that this grammar is deliberately permissive. As a result, this grammar allows any combinations of
+	/// class/interface and extends/implements (e.g. an interface implementing an interface).
+	/// </strong>
+	/// Validations of these combinations are handled at the same time as validating language features used.
+	/// Also note that JavaParser handles the hierarchy/specialisations of classes, interfaces, and enums differently to the JLS.
+	/// <ul>
+	/// <li>This {@code ClassOrInterfaceDeclaration} refers to the {@code NormalClassDeclaration} and {@code NormalInterfaceDeclaration},</li>
+	/// <li>while {@code AnnotationTypeDeclaration}, {@code EnumDeclaration}, and {@code RecordDeclaration} are handled separately within this grammar.</li>
+	/// </ul>
+	/// https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.1
+	/// <pre>{@code
+	/// ClassDeclaration:
+	/// NormalClassDeclaration
+	/// EnumDeclaration
+	/// RecordDeclaration
+	/// NormalClassDeclaration:
+	/// {ClassModifier} class TypeIdentifier [TypeParameters] [Superclass] [Superinterfaces] ClassBody
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.1
+	/// <pre>{@code
+	/// InterfaceDeclaration:
+	/// NormalInterfaceDeclaration
+	/// AnnotationTypeDeclaration
+	/// NormalInterfaceDeclaration:
+	/// {InterfaceModifier} interface TypeIdentifier [TypeParameters] [ExtendsInterfaces] InterfaceBody
+	/// }</pre>
+	fn class_or_interface_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10
+	/// <pre>{@code
+	/// RecordDeclaration:
+	/// {ClassModifier} `record` TypeIdentifier [TypeParameters]
+	/// RecordHeader [ClassImplements] RecordBody
+	/// RecordHeader:
+	/// `(` [RecordComponentList] `)`
+	/// RecordComponentList:
+	/// RecordComponent { `,` RecordComponent}
+	/// RecordComponent:
+	/// {RecordComponentModifier} UnannType Identifier
+	/// VariableArityRecordComponent
+	/// VariableArityRecordComponent:
+	/// {RecordComponentModifier} UnannType {Annotation} `...` Identifier
+	/// RecordComponentModifier:
+	/// Annotation
+	/// RecordBody:
+	/// `{` {RecordBodyDeclaration} `}`
+	/// RecordBodyDeclaration:
+	/// ClassBodyDeclaration
+	/// CompactConstructorDeclaration
+	/// CompactConstructorDeclaration:
+	/// {ConstructorModifier} SimpleTypeName ConstructorBody
+	/// }</pre>
+	fn record_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.4
+	/// <pre>{@code
+	/// Superclass:
+	/// extends ClassType
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// }</pre>
+	fn extends_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.5
+	/// <pre>{@code
+	/// Superinterfaces:
+	/// implements InterfaceTypeList
+	/// InterfaceTypeList:
+	/// InterfaceType {, InterfaceType}
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// }</pre>
+	fn implements_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.5
+	/// <pre>{@code
+	/// ClassPermits:
+	/// permits TypeName {, TypeName}
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// }</pre>
+	fn permits_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9
+	/// <pre>{@code
+	/// EnumDeclaration:
+	/// {ClassModifier} enum TypeIdentifier [Superinterfaces] EnumBody
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.1
+	/// <pre>{@code
+	/// EnumBody:
+	/// { [EnumConstantList] [,] [EnumBodyDeclarations] }
+	/// EnumConstantList:
+	/// EnumConstant {, EnumConstant}
+	/// EnumConstant:
+	/// {EnumConstantModifier} Identifier [( [ArgumentList] )] [ClassBody]
+	/// EnumConstantModifier:
+	/// Annotation
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.2
+	/// <pre>{@code
+	/// EnumBodyDeclarations:
+	/// ; {ClassBodyDeclaration}
+	/// }</pre>
+	fn enum_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	/// Note that the {@code EnumConstantModifier} is defined as an {@code Annotation}.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.1
+	/// <pre>{@code
+	/// EnumConstant:
+	/// {EnumConstantModifier} Identifier [( [ArgumentList] )] [ClassBody]
+	/// EnumConstantModifier:
+	/// Annotation
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.2
+	/// <pre>{@code
+	/// EnumBodyDeclarations:
+	/// ; {ClassBodyDeclaration}
+	/// }</pre>
+	fn enum_constant_declaration(&mut self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+	/// If the list inside the returned RangedList is null, there are no brackets.
+	/// If it is empty, there are brackets, but nothing is in them <>.
+	/// The normal case is that it contains TypeParameters, like <A, B, C>.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.2
+	/// <pre>{@code
+	/// TypeParameters:
+	/// < TypeParameterList >
+	/// TypeParameterList:
+	/// TypeParameter {, TypeParameter}
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
+	/// <pre>{@code
+	/// TypeParameter:
+	/// {TypeParameterModifier} TypeIdentifier [TypeBound]
+	/// TypeParameterModifier:
+	/// Annotation
+	/// TypeBound:
+	/// extends TypeVariable
+	/// extends ClassOrInterfaceType {AdditionalBound}
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }</pre>
+	fn type_parameters(&mut self) -> com::github::javaparser::ranged_list::RangedList;
+	/// Note that the {@code TypeParameterModifier} is defined as an {@code Annotation}.
+	/// Note that the annotations are passed as a parameter to this grammar entry.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
+	/// <pre>{@code
+	/// TypeParameter:
+	/// {TypeParameterModifier} TypeIdentifier [TypeBound]
+	/// TypeParameterModifier:
+	/// Annotation
+	/// TypeBound:
+	/// extends TypeVariable
+	/// extends ClassOrInterfaceType {AdditionalBound}
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }</pre>
+	fn type_parameter(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
+	/// <pre>{@code
+	/// TypeBound:
+	/// extends TypeVariable
+	/// extends ClassOrInterfaceType {AdditionalBound}
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// TypeVariable:
+	/// {Annotation} TypeIdentifier
+	/// }</pre>
+	fn type_bound(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.6
+	/// <pre>{@code
+	/// ClassBody:
+	/// { {ClassBodyDeclaration} }
+	/// ClassBodyDeclaration:
+	/// ClassMemberDeclaration
+	/// InstanceInitializer
+	/// StaticInitializer
+	/// ConstructorDeclaration
+	/// ClassMemberDeclaration:
+	/// FieldDeclaration
+	/// MethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.1.4
+	/// <pre>{@code
+	/// InterfaceBody:
+	/// { {InterfaceMemberDeclaration} }
+	/// InterfaceMemberDeclaration:
+	/// ConstantDeclaration
+	/// InterfaceMethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	fn class_or_interface_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// Everything that can go into a "regular" class or interface declaration,
+	/// can also (usually) be included within a record.
+	/// Exceptions to this are handled within the validators.
+	/// Note: This is HEAVILY based on ClassOrInterfaceBody() and ClassOrInterfaceBodyDeclaration(),
+	/// and there may be some scope/potential to optimise this and merge some parts together.
+	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
+	fn record_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// Almost identical to ClassOrInterfaceBodyDeclaration, but:
+	/// - with a CompactConstructorDeclaration
+	/// As a result, there may be some scope/potential to optimize this and merge some parts together.
+	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
+	/// <pre>{@code
+	/// RecordBody:
+	/// { {RecordBodyDeclaration} }
+	/// RecordBodyDeclaration:
+	/// ClassBodyDeclaration
+	/// CompactConstructorDeclaration
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
+	/// <pre>{@code
+	/// ClassBodyDeclaration:
+	/// ClassMemberDeclaration
+	/// InstanceInitializer
+	/// StaticInitializer
+	/// ConstructorDeclaration
+	/// ClassMemberDeclaration:
+	/// FieldDeclaration
+	/// MethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	fn record_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	/// https://openjdk.java.net/jeps/359#Grammar
+	/// <pre>{@code
+	/// CompactConstructorDeclaration:
+	/// {Annotation} {ConstructorModifier} [TypeParameters] SimpleTypeName
+	/// [Throws] ConstructorBody
+	/// }</pre>
+	fn compact_constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
+	/// Note that {@code ClassDeclaration} and {@code InterfaceDeclaration} (in the JLS) include enum and annotation declarations.
+	/// Note that {@code InstanceInitializer} and {@code StaticInitializer} are treated as an {@code Initializer} with an
+	/// optional {@code static} modifier in JavaParser.
+	/// TODO: Investigate the {@code ClassBodyDeclaration} parts existing within an interface - is permitting this a potential problem?
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.6
+	/// <pre>{@code
+	/// ClassBody:
+	/// { {ClassBodyDeclaration} }
+	/// ClassBodyDeclaration:
+	/// ClassMemberDeclaration
+	/// InstanceInitializer
+	/// StaticInitializer
+	/// ConstructorDeclaration
+	/// ClassMemberDeclaration:
+	/// FieldDeclaration
+	/// MethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.1.4
+	/// <pre>{@code
+	/// InterfaceBody:
+	/// { {InterfaceMemberDeclaration} }
+	/// InterfaceMemberDeclaration:
+	/// ConstantDeclaration
+	/// InterfaceMethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	fn class_or_interface_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// FieldDeclaration:
+	/// {FieldModifier} UnannType VariableDeclaratorList ;
+	/// VariableDeclaratorList:
+	/// VariableDeclarator {, VariableDeclarator}
+	/// VariableDeclarator:
+	/// VariableDeclaratorId [= VariableInitializer]
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn field_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// VariableDeclarator:
+	/// VariableDeclaratorId [= VariableInitializer]
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn variable_declarator(&mut self, partial_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-Identifier
+	/// <pre>{@code
+	/// Identifier:
+	/// IdentifierChars but not a Keyword or BooleanLiteral or NullLiteral
+	/// IdentifierChars:
+	/// JavaLetter {JavaLetterOrDigit}
+	/// JavaLetter:
+	/// any Unicode character that is a "Java letter"
+	/// JavaLetterOrDigit:
+	/// any Unicode character that is a "Java letter-or-digit"
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-Dims
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn variable_declarator_id(&mut self) -> com::github::javaparser::utils::pair::Pair;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn variable_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// An array initializer is written as a comma-separated list of expressions, enclosed by braces { and }.
+	/// A trailing comma may appear after the last expression in an array initializer and is ignored.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-10.html#jls-10.6
+	/// <pre>{@code
+	/// ArrayInitializer:
+	/// { [VariableInitializerList] [,] }
+	/// VariableInitializerList:
+	/// VariableInitializer {, VariableInitializer}
+	/// }</pre>
+	/// <pre>{@code
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn array_initializer(&mut self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// <pre>{@code
+	/// MethodDeclaration:
+	/// {MethodModifier} MethodHeader MethodBody
+	/// MethodHeader:
+	/// Result MethodDeclarator [Throws]
+	/// TypeParameters {Annotation} Result MethodDeclarator [Throws]
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn annotated_reference_type(&self) -> com::github::javaparser::ast::type::reference_type::ReferenceType;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn annotated_type(&self) -> com::github::javaparser::ast::type::type::Type;
+	/// The JLS refers to parameters as {@code FormalParameter}.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
+	/// <pre>{@code
+	/// FormalParameterList:
+	/// FormalParameter {, FormalParameter}
+	/// FormalParameter:
+	/// {VariableModifier} UnannType VariableDeclaratorId
+	/// VariableArityParameter
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
+	/// <pre>{@code
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn parameters(&mut self) -> com::github::javaparser::utils::pair::Pair;
+	/// Note: Similar, but not identical to, {@code FormalParameter}.
+	/// Note: Distinction between {@code LambdaParameters} and {@code InferredLambdaParameters} is presence of types.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.1
+	/// <pre>{@code
+	/// LambdaParameters:
+	/// ( [LambdaParameterList] )
+	/// Identifier
+	/// LambdaParameterList:
+	/// LambdaParameter {, LambdaParameter}
+	/// Identifier {, Identifier}
+	/// LambdaParameter:
+	/// {VariableModifier} LambdaParameterType VariableDeclaratorId
+	/// VariableArityParameter
+	/// LambdaParameterType:
+	/// UnannType
+	/// var
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// Note: Similar, but not identical to, {@code FormalParameter}.
+	/// Note: Distinction between {@code LambdaParameters} and {@code InferredLambdaParameters} is presence of types.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.1
+	/// <pre>{@code
+	/// LambdaParameters:
+	/// ( [LambdaParameterList] )
+	/// Identifier
+	/// LambdaParameterList:
+	/// LambdaParameter {, LambdaParameter}
+	/// Identifier {, Identifier}
+	/// LambdaParameter:
+	/// {VariableModifier} LambdaParameterType VariableDeclaratorId
+	/// VariableArityParameter
+	/// LambdaParameterType:
+	/// UnannType
+	/// var
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn inferred_lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
+	/// <pre>{@code
+	/// FormalParameter:
+	/// {VariableModifier} UnannType VariableDeclaratorId
+	/// VariableArityParameter
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// }</pre>
+	fn parameter(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
+	/// <pre>{@code
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn receiver_parameter(&self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
+	/// <pre>{@code
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn receiver_parameter_id(&self) -> com::github::javaparser::ast::expr::name::Name;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8
+	/// <pre>{@code
+	/// ConstructorDeclaration:
+	/// {ConstructorModifier} ConstructorDeclarator [Throws] ConstructorBody
+	/// ConstructorDeclarator:
+	/// [TypeParameters] SimpleTypeName ( [ReceiverParameter ,] [FormalParameterList] )
+	/// SimpleTypeName:
+	/// TypeIdentifier
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-ConstructorBody
+	/// <pre>{@code
+	/// ConstructorBody:
+	/// { [BlockStatements] ConstructorInvocation [BlockStatements] }
+	/// { [BlockStatements] }
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7.1
+	/// <pre>{@code
+	/// ExplicitConstructorInvocation:
+	/// [TypeArguments] this ( [ArgumentList] ) ;
+	/// [TypeArguments] super ( [ArgumentList] ) ;
+	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
+	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
+	/// }</pre>
+	fn constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7.1
+	/// <pre>{@code
+	/// ExplicitConstructorInvocation:
+	/// [TypeArguments] this ( [ArgumentList] ) ;
+	/// [TypeArguments] super ( [ArgumentList] ) ;
+	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
+	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
+	/// }</pre>
+	/// The same, but aligned on {@code super}, to emphasise how this grammar relates:
+	/// <pre>{@code
+	/// ExplicitConstructorInvocation:
+	/// [TypeArguments] this ( [ArgumentList] ) ;
+	/// [TypeArguments] super ( [ArgumentList] ) ;
+	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
+	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
+	/// }</pre>
+	fn explicit_constructor_invocation(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.5
+	/// <pre>{@code
+	/// Statement:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatement
+	/// IfThenStatement
+	/// IfThenElseStatement
+	/// WhileStatement
+	/// ForStatement
+	/// StatementNoShortIf:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatementNoShortIf
+	/// IfThenElseStatementNoShortIf
+	/// WhileStatementNoShortIf
+	/// ForStatementNoShortIf
+	/// StatementWithoutTrailingSubstatement:
+	/// Block
+	/// EmptyStatement
+	/// ExpressionStatement
+	/// AssertStatement
+	/// SwitchStatement
+	/// DoStatement
+	/// BreakStatement
+	/// ContinueStatement
+	/// ReturnStatement
+	/// SynchronizedStatement
+	/// ThrowStatement
+	/// TryStatement
+	/// YieldStatement
+	/// }</pre>
+	fn statements(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.6
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.
+	/// <pre>{@code
+	/// InstanceInitializer:
+	/// Block
+	/// }</pre>
+	/// <pre>{@code
+	/// StaticInitializer:
+	/// static Block
+	/// }</pre>
+	fn initializer_declaration(&mut self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
+	/*
+	 * Type, name and expression syntax follows.
+	 */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
+	/// <pre>{@code
+	/// Type:
+	/// PrimitiveType
+	/// ReferenceType
+	/// }<pre>
+	fn type_(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type;
+	/// // TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	/// Note that an array of primitives is considered a reference type.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
+	/// <pre>{@code
+	/// ReferenceType:
+	/// ClassOrInterfaceType
+	/// TypeVariable
+	/// ArrayType
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// TypeVariable:
+	/// {Annotation} TypeIdentifier
+	/// ArrayType:
+	/// PrimitiveType Dims
+	/// ClassOrInterfaceType Dims
+	/// TypeVariable Dims
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn reference_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::reference_type::ReferenceType;
+	/// Array bracket pairs is referred to as {@code Dims} within the JLS.
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn array_bracket_pair(&self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.9
+	/// <blockquote>
+	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
+	/// </blockquote>
+	fn intersection_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::intersection_type::IntersectionType;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn annotated_class_or_interface_type(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn class_or_interface_type(&self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
+	/// <pre>{@code
+	/// TypeArguments:
+	/// < TypeArgumentList >
+	/// TypeArgumentList:
+	/// TypeArgument {, TypeArgument}
+	/// TypeArgument:
+	/// ReferenceType
+	/// Wildcard
+	/// }<pre>
+	fn type_arguments(&mut self) -> com::github::javaparser::ranged_list::RangedList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
+	/// <pre>{@code
+	/// TypeArguments:
+	/// < TypeArgumentList >
+	/// TypeArgumentList:
+	/// TypeArgument {, TypeArgument}
+	/// TypeArgument:
+	/// ReferenceType
+	/// Wildcard
+	/// }<pre>
+	fn type_argument(&mut self) -> com::github::javaparser::ast::type::type::Type;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
+	/// <pre>{@code
+	/// Wildcard:
+	/// {Annotation} ? [WildcardBounds]
+	/// WildcardBounds:
+	/// extends ReferenceType
+	/// super ReferenceType
+	/// }<pre>
+	fn wildcard(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
+	/// Note that {@code char} and {@code byte} are treated as an {@code IntegralType}, which is a subtype of {@code NumericType}.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.2
+	/// <pre>{@code
+	/// PrimitiveType:
+	/// {Annotation} NumericType
+	/// {Annotation} boolean
+	/// NumericType:
+	/// IntegralType
+	/// FloatingPointType
+	/// IntegralType:
+	/// (one of)
+	/// byte short int long char
+	/// FloatingPointType:
+	/// (one of)
+	/// float double
+	/// }<pre>
+	fn primitive_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.5
+	/// <pre>{@code
+	/// Result:
+	/// UnannType
+	/// void
+	/// }<pre>
+	fn result_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type;
+	/// A {@code SimpleName} is just an identifier.
+	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
+	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
+	fn name(&self) -> com::github::javaparser::ast::expr::name::Name;
+	/// A {@code SimpleName} is just an identifier.
+	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
+	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
+	fn simple_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.8
+	/// <pre>{@code
+	/// Identifier:
+	/// IdentifierChars but not a Keyword or BooleanLiteral or NullLiteral
+	/// IdentifierChars:
+	/// JavaLetter {JavaLetterOrDigit}
+	/// JavaLetter:
+	/// any Unicode character that is a "Java letter"
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.9
+	/// <blockquote>
+	/// 51 character sequences, formed from ASCII letters, are reserved for use as keywords and cannot be used as identifiers (§3.8).
+	/// </blockquote>
+	/// <pre>{@code
+	/// Keyword:
+	/// (one of)
+	/// abstract   continue   for          new         switch
+	/// assert     default    if           package     synchronized
+	/// boolean    do         goto         private     this
+	/// break      double     implements   protected   throw
+	/// byte       else       import       public      throws
+	/// case       enum       instanceof   return      transient
+	/// catch      extends    int          short       try
+	/// char       final      interface    static      void
+	/// class      finally    long         strictfp    volatile
+	/// const      float      native       super       while
+	/// _ (underscore)
+	/// }</pre>
+	fn identifier(&mut self) -> String;
+	/*
+	 * Expression syntax follows.
+	 */
+	fn expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.26
+	/// <pre>{@code
+	/// AssignmentExpression:
+	/// ConditionalExpression
+	/// Assignment
+	/// Assignment:
+	/// LeftHandSide AssignmentOperator Expression
+	/// LeftHandSide:
+	/// ExpressionName
+	/// FieldAccess
+	/// ArrayAccess
+	/// AssignmentOperator:
+	/// (one of)
+	/// =  *=  /=  %=  +=  -=  <<=  >>=  >>>=  &=  ^=  |=
+	/// }<pre>
+	fn assignment_operator(&mut self) -> Operator;
+	/// // TODO: Examine further re: missing(?) {@code LambdaExpression} or whether it is permissive enough to include it.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.25
+	/// <pre>{@code
+	/// ConditionalExpression:
+	/// ConditionalOrExpression
+	/// ConditionalOrExpression ? Expression : ConditionalExpression
+	/// ConditionalOrExpression ? Expression : LambdaExpression
+	/// }<pre>
+	fn conditional_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.24
+	/// <pre>{@code
+	/// ConditionalOrExpression:
+	/// ConditionalAndExpression
+	/// ConditionalOrExpression || ConditionalAndExpression
+	/// }<pre>
+	fn conditional_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.23
+	/// <pre>{@code
+	/// ConditionalAndExpression:
+	/// InclusiveOrExpression
+	/// ConditionalAndExpression && InclusiveOrExpression
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn conditional_and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.22
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-InclusiveOrExpression
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn inclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.22
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-ExclusiveOrExpression
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn exclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.22
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-AndExpression
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.21
+	/// <pre>{@code
+	/// EqualityExpression:
+	/// RelationalExpression
+	/// EqualityExpression == RelationalExpression
+	/// EqualityExpression != RelationalExpression
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ShiftExpression
+	/// RelationalExpression < ShiftExpression
+	/// RelationalExpression > ShiftExpression
+	/// RelationalExpression <= ShiftExpression
+	/// RelationalExpression >= ShiftExpression
+	/// RelationalExpression instanceof ReferenceType
+	/// }<pre>
+	fn equality_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
+	/// <pre>{@code
+	/// Pattern:
+	/// TypePattern
+	/// RecordPattern
+	/// }<pre>
+	fn pattern_expression(&mut self) -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
+	/// https://openjdk.org/jeps/456
+	/// <pre>{@code
+	/// ComponentPattern:
+	/// Pattern
+	/// MatchAllPattern
+	/// }<pre>
+	fn component_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr;
+	/// https://openjdk.java.net/jeps/375
+	/// The instanceof grammar is extended accordingly:
+	/// <pre>{@code
+	/// TypePattern:
+	/// LocalVariableDeclaration
+	/// }<pre>
+	fn type_pattern_expression(&self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+	/// https://openjdk.org/jeps/440
+	/// https://openjdk.org/jeps/456
+	/// <pre><code>
+	/// RecordPattern:
+	/// ReferenceType ( [ComponentPatternList] )
+	/// ComponentPatternList:
+	/// ComponentPattern {, ComponentPattern }
+	/// </code></pre>
+	fn record_pattern_expression(&self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
+	/// https://openjdk.org/jeps/456
+	/// <pre>{@code
+	/// MatchAllPattern:
+	/// _
+	/// }<pre>
+	fn match_all_pattern_expression(&self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
+	/// https://openjdk.org/jeps/440
+	/// <pre><code>
+	/// PatternList:
+	/// Pattern {, Pattern }
+	/// </code></pre>
+	fn pattern_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ShiftExpression
+	/// RelationalExpression < ShiftExpression
+	/// RelationalExpression > ShiftExpression
+	/// RelationalExpression <= ShiftExpression
+	/// RelationalExpression >= ShiftExpression
+	/// RelationalExpression instanceof ReferenceType
+	/// }<pre>
+	fn instance_of_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ShiftExpression
+	/// RelationalExpression < ShiftExpression
+	/// RelationalExpression > ShiftExpression
+	/// RelationalExpression <= ShiftExpression
+	/// RelationalExpression >= ShiftExpression
+	/// RelationalExpression instanceof ReferenceType
+	/// }<pre>
+	/// // Note that JDK 13/14 introduce pattern Matching for instanceof
+	/// https://openjdk.java.net/jeps/375
+	/// The instanceof grammar is extended accordingly:
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ...
+	/// RelationalExpression instanceof ReferenceType
+	/// RelationalExpression instanceof Pattern
+	/// Pattern:
+	/// ReferenceType Identifier
+	/// }<pre>
+	fn relational_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.19
+	/// <pre>{@code
+	/// ShiftExpression:
+	/// AdditiveExpression
+	/// ShiftExpression << AdditiveExpression
+	/// ShiftExpression >> AdditiveExpression
+	/// ShiftExpression >>> AdditiveExpression
+	/// }<pre>
+	fn shift_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.18
+	/// <pre>{@code
+	/// AdditiveExpression:
+	/// MultiplicativeExpression
+	/// AdditiveExpression + MultiplicativeExpression
+	/// AdditiveExpression - MultiplicativeExpression
+	/// }<pre>
+	fn additive_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.17
+	/// <pre>{@code
+	/// MultiplicativeExpression:
+	/// UnaryExpression
+	/// MultiplicativeExpression * UnaryExpression
+	/// MultiplicativeExpression / UnaryExpression
+	/// MultiplicativeExpression % UnaryExpression
+	/// }<pre>
+	fn multiplicative_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// UnaryExpression:
+	/// PreIncrementExpression
+	/// PreDecrementExpression
+	/// + UnaryExpression
+	/// - UnaryExpression
+	/// UnaryExpressionNotPlusMinus
+	/// PreIncrementExpression:
+	/// ++ UnaryExpression
+	/// PreDecrementExpression:
+	/// -- UnaryExpression
+	/// UnaryExpressionNotPlusMinus:
+	/// PostfixExpression
+	/// ~ UnaryExpression
+	/// ! UnaryExpression
+	/// CastExpression
+	/// SwitchExpression
+	/// }<pre>
+	fn unary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// PreIncrementExpression:
+	/// ++ UnaryExpression
+	/// }<pre>
+	fn pre_increment_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// PreDecrementExpression:
+	/// -- UnaryExpression
+	/// }<pre>
+	fn pre_decrement_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// UnaryExpressionNotPlusMinus:
+	/// PostfixExpression
+	/// ~ UnaryExpression
+	/// ! UnaryExpression
+	/// CastExpression
+	/// SwitchExpression
+	/// }<pre>
+	fn unary_expression_not_plus_minus(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// PostfixExpression:
+	/// Primary
+	/// ExpressionName
+	/// PostIncrementExpression
+	/// PostDecrementExpression
+	/// }<pre>
+	fn postfix_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.16
+	/// <pre>{@code
+	/// CastExpression:
+	/// ( PrimitiveType ) UnaryExpression
+	/// ( ReferenceType {AdditionalBound} ) UnaryExpressionNotPlusMinus
+	/// ( ReferenceType {AdditionalBound} ) LambdaExpression
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }<pre>
+	fn cast_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.8
+	/// <pre>{@code
+	/// Primary:
+	/// PrimaryNoNewArray
+	/// ArrayCreationExpression
+	/// PrimaryNoNewArray:
+	/// Literal
+	/// ClassLiteral
+	/// this
+	/// TypeName . this
+	/// ( Expression )
+	/// ClassInstanceCreationExpression
+	/// FieldAccess
+	/// ArrayAccess
+	/// MethodInvocation
+	/// MethodReference
+	/// }<pre>
+	fn primary_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_expression_without_super_suffix(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_prefix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_suffix(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_suffix_without_super(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// Note that a Long Literal is defined as an {@code IntegerLiteral}, suffixed by "L"
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.1
+	/// <pre>{@code
+	/// Literal:
+	/// IntegerLiteral
+	/// FloatingPointLiteral
+	/// BooleanLiteral
+	/// CharacterLiteral
+	/// StringLiteral
+	/// TextBlock
+	/// NullLiteral
+	/// }</pre>
+	fn literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.3
+	/// <pre>{@code
+	/// BooleanLiteral:
+	/// (one of)
+	/// true false
+	/// }</pre>
+	fn boolean_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.8
+	/// <pre>{@code
+	/// NullLiteral:
+	/// null
+	/// }</pre>
+	fn null_literal(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
+	/// <pre>{@code
+	/// MethodInvocation:
+	/// MethodName ( [ArgumentList] )
+	/// TypeName . [TypeArguments] Identifier ( [ArgumentList] )
+	/// ExpressionName . [TypeArguments] Identifier ( [ArgumentList] )
+	/// Primary . [TypeArguments] Identifier ( [ArgumentList] )
+	/// super . [TypeArguments] Identifier ( [ArgumentList] )
+	/// TypeName . super . [TypeArguments] Identifier ( [ArgumentList] )
+	/// ArgumentList:
+	/// Expression {, Expression}
+	/// }</pre>
+	fn arguments(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
+	/// <pre>{@code
+	/// ArgumentList:
+	/// Expression {, Expression}
+	/// }</pre>
+	fn argument_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.9
+	/// <pre>{@code
+	/// ClassInstanceCreationExpression:
+	/// UnqualifiedClassInstanceCreationExpression
+	/// ExpressionName . UnqualifiedClassInstanceCreationExpression
+	/// Primary . UnqualifiedClassInstanceCreationExpression
+	/// UnqualifiedClassInstanceCreationExpression:
+	/// new [TypeArguments] ClassOrInterfaceTypeToInstantiate ( [ArgumentList] ) [ClassBody]
+	/// ClassOrInterfaceTypeToInstantiate:
+	/// {Annotation} Identifier {. {Annotation} Identifier} [TypeArgumentsOrDiamond]
+	/// TypeArgumentsOrDiamond:
+	/// TypeArguments
+	/// <>
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// ArgumentList:
+	/// Expression {, Expression}
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.10
+	/// <pre>{@code
+	/// ArrayCreationExpression:
+	/// new PrimitiveType DimExprs [Dims]
+	/// new ClassOrInterfaceType DimExprs [Dims]
+	/// new PrimitiveType Dims ArrayInitializer
+	/// new ClassOrInterfaceType Dims ArrayInitializer
+	/// DimExprs:
+	/// DimExpr {DimExpr}
+	/// DimExpr:
+	/// {Annotation} [ Expression ]
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn allocation_expression(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.10
+	/// <pre>{@code
+	/// ArrayCreationExpression:
+	/// new PrimitiveType DimExprs [Dims]
+	/// new ClassOrInterfaceType DimExprs [Dims]
+	/// new PrimitiveType Dims ArrayInitializer
+	/// new ClassOrInterfaceType Dims ArrayInitializer
+	/// DimExprs:
+	/// DimExpr {DimExpr}
+	/// DimExpr:
+	/// {Annotation} [ Expression ]
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	/*
+	 * Statement syntax follows.
+	 */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.5
+	/// <pre>{@code
+	/// Statement:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatement
+	/// IfThenStatement
+	/// IfThenElseStatement
+	/// WhileStatement
+	/// ForStatement
+	/// StatementNoShortIf:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatementNoShortIf
+	/// IfThenElseStatementNoShortIf
+	/// WhileStatementNoShortIf
+	/// ForStatementNoShortIf
+	/// StatementWithoutTrailingSubstatement:
+	/// Block
+	/// EmptyStatement
+	/// ExpressionStatement
+	/// AssertStatement
+	/// SwitchStatement
+	/// DoStatement
+	/// BreakStatement
+	/// ContinueStatement
+	/// ReturnStatement
+	/// SynchronizedStatement
+	/// ThrowStatement
+	/// TryStatement
+	/// YieldStatement
+	/// }</pre>
+	fn statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.10
+	/// <pre>{@code
+	/// AssertStatement:
+	/// assert Expression ;
+	/// assert Expression : Expression ;
+	/// }</pre>
+	fn assert_statement(&mut self) -> com::github::javaparser::ast::stmt::assert_stmt::AssertStmt;
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.7
+	/// <pre>{@code
+	/// LabeledStatement:
+	/// Identifier : Statement
+	/// LabeledStatementNoShortIf:
+	/// Identifier : StatementNoShortIf
+	/// }</pre>
+	fn labeled_statement(&self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.2
+	/// <pre>{@code
+	/// Block:
+	/// { [BlockStatements] }
+	/// BlockStatements:
+	/// BlockStatement {BlockStatement}
+	/// BlockStatement:
+	/// LocalVariableDeclarationStatement
+	/// ClassDeclaration
+	/// Statement
+	/// }</pre>
+	fn block(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+	/// Classes inside body statements can only be abstract or final. The semantic checks must check it.
+	/// TODO/FIXME: Note that the JLS specifies {@code ClassDeclaration} (thus {@code NormalClassDeclaration} and {@code EnumDeclaration}, but not interface.
+	/// TODO/FIXME: Is this a bug in the grammar?
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-Statement
+	/// <pre>{@code
+	/// Block:
+	/// { [BlockStatements] }
+	/// BlockStatements:
+	/// BlockStatement {BlockStatement}
+	/// BlockStatement:
+	/// LocalVariableDeclarationStatement
+	/// ClassDeclaration
+	/// Statement
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1
+	/// <pre>{@code
+	/// ClassDeclaration:
+	/// NormalClassDeclaration
+	/// EnumDeclaration
+	/// NormalClassDeclaration:
+	/// {ClassModifier} class TypeIdentifier [TypeParameters] [Superclass] [Superinterfaces] ClassBody
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9
+	/// <pre>{@code
+	/// EnumDeclaration:
+	/// {ClassModifier} enum TypeIdentifier [Superinterfaces] EnumBody
+	/// }</pre>
+	fn block_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	fn variable_declaration_expression(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.6
+	/// <pre>{@code
+	/// EmptyStatement:
+	/// ;
+	/// }</pre>
+	fn empty_statement(&self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.2
+	/// <pre>{@code
+	/// LambdaBody:
+	/// Expression
+	/// Block
+	/// }</pre>
+	fn lambda_body(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	fn statement_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+	/// Note that the {@code SwitchExpression} and {@code SwitchStatemnt} are similar but different. // TODO: Why/How?
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.11
+	/// <pre>{@code
+	/// SwitchStatement:
+	/// switch ( Expression ) SwitchBlock
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// SwitchBlock:
+	/// { SwitchRule {SwitchRule} }
+	/// { {SwitchBlockStatementGroup} {SwitchLabel :} }
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// SwitchLabel -> Block
+	/// SwitchLabel -> ThrowStatement
+	/// SwitchBlockStatementGroup:
+	/// SwitchLabel : {SwitchLabel :} BlockStatements
+	/// SwitchLabel:
+	/// case CaseConstant {, CaseConstant}
+	/// default
+	/// CaseConstant:
+	/// ConditionalExpression
+	/// }</pre>
+	fn switch_statement(&mut self) -> com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt;
+	/// Note that the {@code SwitchExpression} and {@code SwitchStatemnt} are similar but different. // TODO: Why/How?
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.28
+	/// <pre>{@code
+	/// SwitchExpression:
+	/// switch ( Expression ) SwitchBlock
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// SwitchBlock:
+	/// { SwitchRule {SwitchRule} }
+	/// { {SwitchBlockStatementGroup} {SwitchLabel :} }
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// SwitchLabel -> Block
+	/// SwitchLabel -> ThrowStatement
+	/// SwitchBlockStatementGroup:
+	/// SwitchLabel : {SwitchLabel :} BlockStatements
+	/// SwitchLabel:
+	/// case CaseConstant {, CaseConstant}
+	/// default
+	/// CaseConstant:
+	/// ConditionalExpression
+	/// }</pre>
+	fn switch_expression(&mut self) -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr;
+	/// Note that the {@code SwitchBlock} (JLS) and {@code SwitchEntry} (JavaParser) are equivlent.
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.11.1
+	/// <pre>{@code
+	/// SwitchBlock:
+	/// { SwitchRule {SwitchRule} }
+	/// { {SwitchBlockStatementGroup} {SwitchLabel :} }
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// SwitchLabel -> Block
+	/// SwitchLabel -> ThrowStatement
+	/// SwitchBlockStatementGroup:
+	/// SwitchLabel : {SwitchLabel :} BlockStatements
+	/// SwitchLabel:
+	/// case CaseConstant {, CaseConstant}
+	/// case null [, default]
+	/// case CasePattern [Guard]
+	/// default
+	/// CaseConstant:
+	/// ConditionalExpression
+	/// CasePattern:
+	/// Pattern
+	/// Guard:
+	/// when Expression
+	/// }</pre>
+	fn switch_entry(&mut self) -> com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
+	/// This method provides special handling for the case
+	/// <pre>{@code
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// }</pre}
+	/// for switch entries in the JLS. The expression in the entry body is
+	/// represented as an ExpressionStmt in JavaParser, but the regular
+	/// StatementExpression() production cannot be used since that only
+	/// supports a subset of expressions while any expression is supported
+	/// in the entry body.
+	fn switch_entry_expression(&self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.9
+	/// <pre>{@code
+	/// IfThenStatement:
+	/// if ( Expression ) Statement
+	/// IfThenElseStatement:
+	/// if ( Expression ) StatementNoShortIf else Statement
+	/// IfThenElseStatementNoShortIf:
+	/// if ( Expression ) StatementNoShortIf else StatementNoShortIf
+	/// }</pre>
+	fn if_statement(&mut self) -> com::github::javaparser::ast::stmt::if_stmt::IfStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
+	/// <pre>{@code
+	/// WhileStatement:
+	/// while ( Expression ) Statement
+	/// WhileStatementNoShortIf:
+	/// while ( Expression ) StatementNoShortIf
+	/// }</pre>
+	fn while_statement(&self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
+	/// <pre>{@code
+	/// DoStatement:
+	/// do Statement while ( Expression ) ;
+	/// }</pre>
+	fn do_statement(&self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// ForStatement:
+	/// BasicForStatement
+	/// EnhancedForStatement
+	/// ForStatementNoShortIf:
+	/// BasicForStatementNoShortIf
+	/// EnhancedForStatementNoShortIf
+	/// }</pre>
+	fn for_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// BasicForStatement:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) Statement
+	/// BasicForStatementNoShortIf:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) StatementNoShortIf
+	/// ForInit:
+	/// StatementExpressionList
+	/// LocalVariableDeclaration
+	/// ForUpdate:
+	/// StatementExpressionList
+	/// StatementExpressionList:
+	/// StatementExpression {, StatementExpression}
+	/// }</pre>
+	fn for_init(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// BasicForStatement:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) Statement
+	/// BasicForStatementNoShortIf:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) StatementNoShortIf
+	/// ForInit:
+	/// StatementExpressionList
+	/// LocalVariableDeclaration
+	/// ForUpdate:
+	/// StatementExpressionList
+	/// StatementExpressionList:
+	/// StatementExpression {, StatementExpression}
+	/// }</pre>
+	fn expression_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// BasicForStatement:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) Statement
+	/// BasicForStatementNoShortIf:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) StatementNoShortIf
+	/// ForInit:
+	/// StatementExpressionList
+	/// LocalVariableDeclaration
+	/// ForUpdate:
+	/// StatementExpressionList
+	/// StatementExpressionList:
+	/// StatementExpression {, StatementExpression}
+	/// }</pre>
+	fn for_update(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.15
+	/// <pre>{@code
+	/// BreakStatement:
+	/// break [Identifier] ;
+	/// }</pre>
+	fn break_statement(&mut self) -> com::github::javaparser::ast::stmt::break_stmt::BreakStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.21
+	/// <pre>{@code
+	/// YieldStatement:
+	/// yield Expression ;
+	/// }</pre>
+	fn yield_statement(&self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.16
+	/// <pre>{@code
+	/// ContinueStatement:
+	/// continue [Identifier] ;
+	/// }</pre>
+	fn continue_statement(&mut self) -> com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.17
+	/// <pre>{@code
+	/// ReturnStatement:
+	/// return [Expression] ;
+	/// }</pre>
+	fn return_statement(&mut self) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.18
+	/// <pre>{@code
+	/// ThrowStatement:
+	/// throw Expression ;
+	/// }</pre>
+	fn throw_statement(&self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.19
+	/// <pre>{@code
+	/// SynchronizedStatement:
+	/// synchronized ( Expression ) Block
+	/// }</pre>
+	fn synchronized_statement(&self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt;
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20
+	/// <pre>{@code
+	/// TryStatement:
+	/// try Block Catches
+	/// try Block [Catches] Finally
+	/// TryWithResourcesStatement
+	/// Catches:
+	/// CatchClause {CatchClause}
+	/// CatchClause:
+	/// catch ( CatchFormalParameter ) Block
+	/// CatchFormalParameter:
+	/// {VariableModifier} CatchType VariableDeclaratorId
+	/// CatchType:
+	/// UnannClassType {| ClassType}
+	/// Finally:
+	/// finally Block
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn try_statement(&mut self) -> com::github::javaparser::ast::stmt::try_stmt::TryStmt;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
+	/// <pre>{@code
+	/// TryWithResourcesStatement:
+	/// try ResourceSpecification Block [Catches] [Finally]
+	/// ResourceSpecification:
+	/// ( ResourceList [;] )
+	/// ResourceList:
+	/// Resource {; Resource}
+	/// Resource:
+	/// {VariableModifier} LocalVariableType Identifier = Expression
+	/// VariableAccess
+	/// VariableAccess:
+	/// ExpressionName
+	/// FieldAccess
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// LocalVariableType:
+	/// UnannType
+	/// var
+	/// }<pre>
+	fn resource_specification(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
+	/// <pre>{@code
+	/// ResourceList:
+	/// Resource {; Resource}
+	/// Resource:
+	/// {VariableModifier} LocalVariableType Identifier = Expression
+	/// VariableAccess
+	/// VariableAccess:
+	/// ExpressionName
+	/// FieldAccess
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// LocalVariableType:
+	/// UnannType
+	/// var
+	/// }<pre>
+	fn resources(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
+	/// <pre>{@code
+	/// Resource:
+	/// {VariableModifier} LocalVariableType Identifier = Expression
+	/// VariableAccess
+	/// VariableAccess:
+	/// ExpressionName
+	/// FieldAccess
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// LocalVariableType:
+	/// UnannType
+	/// var
+	/// }<pre>
+	fn resource(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/* We use productions to match >>>, >> and > so that we can keep the
+	 * type declaration syntax with generics clean
+	 */
+	fn r_u_n_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */;
+	fn r_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */;
+	/*  ANNOTATION SYNTAX - Annotation syntax follows. */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
+	/// <pre>{@code
+	/// Annotation:
+	/// NormalAnnotation
+	/// MarkerAnnotation
+	/// SingleElementAnnotation
+	/// }<pre>
+	fn annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
+	/// <pre>{@code
+	/// Annotation:
+	/// NormalAnnotation
+	/// MarkerAnnotation
+	/// SingleElementAnnotation
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// NormalAnnotation:
+	/// @ TypeName ( [ElementValuePairList] )
+	/// ElementValuePairList:
+	/// ElementValuePair {, ElementValuePair}
+	/// ElementValuePair:
+	/// Identifier = ElementValue
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.2
+	/// <blockquote>
+	/// It [The marker annotation] is shorthand for the normal annotation:
+	/// {@code @TypeName()}
+	/// </blockquote>
+	/// <pre>{@code
+	/// MarkerAnnotation:
+	/// @ TypeName
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.3
+	/// <blockquote>
+	/// It [The single element annotation] is shorthand for the normal annotation:
+	/// {@code @TypeName(value = ElementValue)}
+	/// </blockquote>
+	/// <pre>{@code
+	/// SingleElementAnnotation:
+	/// @ TypeName ( ElementValue )
+	/// }<pre>
+	fn annotation(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+	/// Note that {@code MemberValuePairs} (JavaParser) is synonymous with {@code ElementValuePairList} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// NormalAnnotation:
+	/// @ TypeName ( [ElementValuePairList] )
+	/// ElementValuePairList:
+	/// ElementValuePair {, ElementValuePair}
+	/// ElementValuePair:
+	/// Identifier = ElementValue
+	/// }<pre>
+	fn member_value_pairs(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// Note that {@code MemberValuePair} (JavaParser) is synonymous with {@code ElementValuePair} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// ElementValuePair:
+	/// Identifier = ElementValue
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn member_value_pair(&self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
+	/// Note that {@code MemberValue} (JavaParser) is synonymous with {@code ElementValue} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-ElementValue
+	/// <pre>{@code
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn member_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/// Note that {@code MemberValueArrayInitializer} (JavaParser) is synonymous with {@code ElementValueArrayInitializer} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn member_value_array_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/* ANNOTATION TYPES */
+	/// <blockquote>
+	/// An annotation type declaration specifies a new annotation type, a special kind of interface type.
+	/// To distinguish an annotation type declaration from a normal interface declaration, the keyword interface is preceded by an at-sign (@).
+	/// </blockquote>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6
+	/// <pre>{@code
+	/// AnnotationTypeDeclaration:
+	/// {InterfaceModifier} @ interface TypeIdentifier AnnotationTypeBody
+	/// }<pre>
+	fn annotation_type_declaration(&self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
+	/// <pre>{@code
+	/// AnnotationTypeBody:
+	/// { {AnnotationTypeMemberDeclaration} }
+	/// AnnotationTypeMemberDeclaration:
+	/// AnnotationTypeElementDeclaration
+	/// ConstantDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }<pre>
+	fn annotation_type_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	/// Note that {@code AnnotationTypeMemberDeclaration} (JLS) and {@code AnnotationBodyDeclaration} (JavaParser) are synonymous.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
+	/// <pre>{@code
+	/// AnnotationTypeBody:
+	/// { {AnnotationTypeMemberDeclaration} }
+	/// AnnotationTypeMemberDeclaration:
+	/// AnnotationTypeElementDeclaration
+	/// ConstantDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// AnnotationTypeElementDeclaration:
+	/// {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
+	/// AnnotationTypeElementModifier:
+	/// (one of)
+	/// Annotation public
+	/// abstract
+	/// ClassDeclaration:
+	/// NormalClassDeclaration
+	/// EnumDeclaration
+	/// RecordDeclaration
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn annotation_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	/// Note that {@code AnnotationTypeElementDeclaration} (JLS) and {@code AnnotationTypeMemberDeclaration} (JavaParser) are synonymous.
+	/// // TODO/FIXME: Consider missing `[Dims] (present in the JLS, but not the JavaParser grammar)
+	/// // TODO/FIXME: {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
+	/// <pre>{@code
+	/// AnnotationTypeElementDeclaration:
+	/// {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
+	/// AnnotationTypeElementModifier:
+	/// (one of)
+	/// Annotation public
+	/// abstract
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn annotation_type_member_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.2
+	/// <pre>{@code
+	/// DefaultValue:
+	/// default ElementValue
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-ElementValue
+	/// <pre>{@code
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn default_value(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	/* MODULES - Module syntax follows */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-ModuleDirective
+	/// <pre>{@code
+	/// ModuleDirective:
+	/// requires {RequiresModifier} ModuleName ;
+	/// exports PackageName [to ModuleName {, ModuleName}] ;
+	/// opens PackageName [to ModuleName {, ModuleName}] ;
+	/// uses TypeName ;
+	/// provides TypeName with TypeName {, TypeName} ;
+	/// RequiresModifier:
+	/// (one of)
+	/// transitive static
+	/// }<pre>
+	fn module_directive(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.7
+	/// <pre>{@code
+	/// ModuleDeclaration:
+	/// {Annotation} [open] module Identifier {. Identifier} { {ModuleDirective} }
+	/// }<pre>
+	fn module_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	/* Rules for matching partial inputs.
+	 * These rules are needed to properly terminate them -
+	 * if we simply use the usual rules, they will ignore everything in the provider
+	 * after they matched their desired input, which will lead to unexpected behaviour
+	 */
+	fn block_parse_start(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+	fn block_statement_parse_start(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	fn import_declaration_parse_start(&self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn expression_parse_start(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn annotation_parse_start(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+	fn annotation_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_type_parse_start(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn result_type_parse_start(&self) -> com::github::javaparser::ast::type::type::Type;
+	fn variable_declaration_expression_parse_start(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn explicit_constructor_invocation_parse_start(&self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+	fn name_parse_start(&self) -> com::github::javaparser::ast::expr::name::Name;
+	fn simple_name_parse_start(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn parameter_parse_start(&self) -> com::github::javaparser::ast::body::parameter::Parameter;
+	fn package_declaration_parse_start(&self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration;
+	fn type_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+	fn module_declaration_parse_start(&self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn module_directive_parse_start(&self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective;
+	fn type_parameter_parse_start(&self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	fn method_declaration_parse_start(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn jj_2_1(&mut self, xla: i32) -> bool;
+	fn jj_2_2(&mut self, xla: i32) -> bool;
+	fn jj_2_3(&mut self, xla: i32) -> bool;
+	fn jj_2_4(&mut self, xla: i32) -> bool;
+	fn jj_2_5(&mut self, xla: i32) -> bool;
+	fn jj_2_6(&mut self, xla: i32) -> bool;
+	fn jj_2_7(&mut self, xla: i32) -> bool;
+	fn jj_2_8(&mut self, xla: i32) -> bool;
+	fn jj_2_9(&mut self, xla: i32) -> bool;
+	fn jj_2_10(&mut self, xla: i32) -> bool;
+	fn jj_2_11(&mut self, xla: i32) -> bool;
+	fn jj_2_12(&mut self, xla: i32) -> bool;
+	fn jj_2_13(&mut self, xla: i32) -> bool;
+	fn jj_2_14(&mut self, xla: i32) -> bool;
+	fn jj_2_15(&mut self, xla: i32) -> bool;
+	fn jj_2_16(&mut self, xla: i32) -> bool;
+	fn jj_2_17(&mut self, xla: i32) -> bool;
+	fn jj_2_18(&mut self, xla: i32) -> bool;
+	fn jj_2_19(&mut self, xla: i32) -> bool;
+	fn jj_2_20(&mut self, xla: i32) -> bool;
+	fn jj_2_21(&mut self, xla: i32) -> bool;
+	fn jj_2_22(&mut self, xla: i32) -> bool;
+	fn jj_2_23(&mut self, xla: i32) -> bool;
+	fn jj_2_24(&mut self, xla: i32) -> bool;
+	fn jj_2_25(&mut self, xla: i32) -> bool;
+	fn jj_2_26(&mut self, xla: i32) -> bool;
+	fn jj_2_27(&mut self, xla: i32) -> bool;
+	fn jj_2_28(&mut self, xla: i32) -> bool;
+	fn jj_2_29(&mut self, xla: i32) -> bool;
+	fn jj_2_30(&mut self, xla: i32) -> bool;
+	fn jj_2_31(&mut self, xla: i32) -> bool;
+	fn jj_2_32(&mut self, xla: i32) -> bool;
+	fn jj_2_33(&mut self, xla: i32) -> bool;
+	fn jj_2_34(&mut self, xla: i32) -> bool;
+	fn jj_2_35(&mut self, xla: i32) -> bool;
+	fn jj_2_36(&mut self, xla: i32) -> bool;
+	fn jj_2_37(&mut self, xla: i32) -> bool;
+	fn jj_2_38(&mut self, xla: i32) -> bool;
+	fn jj_2_39(&mut self, xla: i32) -> bool;
+	fn jj_2_40(&mut self, xla: i32) -> bool;
+	fn jj_2_41(&mut self, xla: i32) -> bool;
+	fn jj_2_42(&mut self, xla: i32) -> bool;
+	fn jj_2_43(&mut self, xla: i32) -> bool;
+	fn jj_2_44(&mut self, xla: i32) -> bool;
+	fn jj_2_45(&mut self, xla: i32) -> bool;
+	fn jj_2_46(&mut self, xla: i32) -> bool;
+	fn jj_2_47(&mut self, xla: i32) -> bool;
+	fn jj_2_48(&mut self, xla: i32) -> bool;
+	fn jj_2_49(&mut self, xla: i32) -> bool;
+	fn jj_2_50(&mut self, xla: i32) -> bool;
+	fn jj_2_51(&mut self, xla: i32) -> bool;
+	fn jj_2_52(&mut self, xla: i32) -> bool;
+	fn jj_2_53(&mut self, xla: i32) -> bool;
+	fn jj_2_54(&mut self, xla: i32) -> bool;
+	fn jj_2_55(&mut self, xla: i32) -> bool;
+	fn jj_2_56(&mut self, xla: i32) -> bool;
+	fn jj_2_57(&mut self, xla: i32) -> bool;
+	fn jj_2_58(&mut self, xla: i32) -> bool;
+	fn jj_2_59(&mut self, xla: i32) -> bool;
+	fn jj_2_60(&mut self, xla: i32) -> bool;
+	fn jj_2_61(&mut self, xla: i32) -> bool;
+	fn jj_2_62(&mut self, xla: i32) -> bool;
+	fn jj_2_63(&mut self, xla: i32) -> bool;
+	fn jj_2_64(&mut self, xla: i32) -> bool;
+	fn jj_2_65(&mut self, xla: i32) -> bool;
+	fn jj_2_66(&mut self, xla: i32) -> bool;
+	fn jj_2_67(&mut self, xla: i32) -> bool;
+	fn jj_2_68(&mut self, xla: i32) -> bool;
+	fn jj_2_69(&mut self, xla: i32) -> bool;
+	fn jj_2_70(&mut self, xla: i32) -> bool;
+	fn jj_2_71(&mut self, xla: i32) -> bool;
+	fn jj_2_72(&mut self, xla: i32) -> bool;
+	fn jj_2_73(&mut self, xla: i32) -> bool;
+	fn jj_2_74(&mut self, xla: i32) -> bool;
+	fn jj_2_75(&mut self, xla: i32) -> bool;
+	fn jj_2_76(&mut self, xla: i32) -> bool;
+	fn jj_2_77(&mut self, xla: i32) -> bool;
+	fn jj_2_78(&mut self, xla: i32) -> bool;
+	fn jj_2_79(&mut self, xla: i32) -> bool;
+	fn jj_2_80(&mut self, xla: i32) -> bool;
+	fn jj_3_r_459(&self) -> bool;
+	fn jj_3_r_117(&mut self) -> bool;
+	fn jj_3_49(&self) -> bool;
+	fn jj_3_r_300(&mut self) -> bool;
+	fn jj_3_67(&self) -> bool;
+	fn jj_3_r_192(&self) -> bool;
+	fn jj_3_19(&self) -> bool;
+	fn jj_3_r_356(&mut self) -> bool;
+	fn jj_3_r_86(&mut self) -> bool;
+	fn jj_3_r_383(&self) -> bool;
+	fn jj_3_r_471(&mut self) -> bool;
+	fn jj_3_r_118(&mut self) -> bool;
+	fn jj_3_r_384(&self) -> bool;
+	fn jj_3_r_385(&self) -> bool;
+	fn jj_3_r_193(&mut self) -> bool;
+	fn jj_3_r_518(&self) -> bool;
+	fn jj_3_r_386(&self) -> bool;
+	fn jj_3_r_387(&self) -> bool;
+	fn jj_3_14(&mut self) -> bool;
+	fn jj_3_r_238(&self) -> bool;
+	fn jj_3_r_388(&self) -> bool;
+	fn jj_3_15(&self) -> bool;
+	fn jj_3_r_239(&self) -> bool;
+	fn jj_3_r_240(&mut self) -> bool;
+	fn jj_3_r_389(&self) -> bool;
+	fn jj_3_16(&self) -> bool;
+	fn jj_3_r_298(&self) -> bool;
+	fn jj_3_17(&mut self) -> bool;
+	fn jj_3_r_299(&self) -> bool;
+	fn jj_3_r_94(&self) -> bool;
+	fn jj_3_18(&mut self) -> bool;
+	fn jj_3_r_194(&self) -> bool;
+	fn jj_3_50(&mut self) -> bool;
+	fn jj_3_r_123(&self) -> bool;
+	fn jj_3_r_516(&self) -> bool;
+	fn jj_3_r_106(&mut self) -> bool;
+	fn jj_3_r_92(&self) -> bool;
+	fn jj_3_r_242(&mut self) -> bool;
+	fn jj_3_r_66(&mut self) -> bool;
+	fn jj_3_33(&self) -> bool;
+	fn jj_3_r_141(&self) -> bool;
+	fn jj_3_r_95(&self) -> bool;
+	fn jj_3_r_302(&self) -> bool;
+	fn jj_3_r_343(&mut self) -> bool;
+	fn jj_3_r_261(&mut self) -> bool;
+	fn jj_3_r_375(&self) -> bool;
+	fn jj_3_r_303(&mut self) -> bool;
+	fn jj_3_r_319(&self) -> bool;
+	fn jj_3_r_359(&self) -> bool;
+	fn jj_3_r_320(&self) -> bool;
+	fn jj_3_r_360(&self) -> bool;
+	fn jj_3_r_321(&self) -> bool;
+	fn jj_3_r_322(&self) -> bool;
+	fn jj_3_r_323(&self) -> bool;
+	fn jj_3_r_324(&self) -> bool;
+	fn jj_3_r_325(&self) -> bool;
+	fn jj_3_r_128(&self) -> bool;
+	fn jj_3_r_326(&self) -> bool;
+	fn jj_3_r_136(&mut self) -> bool;
+	fn jj_3_r_207(&self) -> bool;
+	fn jj_3_r_105(&mut self) -> bool;
+	fn jj_3_r_166(&self) -> bool;
+	fn jj_3_r_167(&self) -> bool;
+	fn jj_3_r_367(&mut self) -> bool;
+	fn jj_3_r_168(&self) -> bool;
+	fn jj_3_r_169(&self) -> bool;
+	fn jj_3_r_170(&self) -> bool;
+	fn jj_3_r_171(&self) -> bool;
+	fn jj_3_r_344(&mut self) -> bool;
+	fn jj_3_r_172(&self) -> bool;
+	fn jj_3_r_400(&self) -> bool;
+	fn jj_3_r_173(&self) -> bool;
+	fn jj_3_r_174(&self) -> bool;
+	fn jj_3_r_376(&self) -> bool;
+	fn jj_3_r_401(&self) -> bool;
+	fn jj_3_r_175(&self) -> bool;
+	fn jj_3_r_176(&self) -> bool;
+	fn jj_3_r_177(&self) -> bool;
+	fn jj_3_r_134(&self) -> bool;
+	fn jj_3_r_345(&mut self) -> bool;
+	fn jj_3_r_377(&self) -> bool;
+	fn jj_3_r_120(&mut self) -> bool;
+	fn jj_3_r_178(&mut self) -> bool;
+	fn jj_3_r_196(&self) -> bool;
+	fn jj_3_r_301(&self) -> bool;
+	fn jj_3_r_244(&mut self) -> bool;
+	fn jj_3_r_346(&self) -> bool;
+	fn jj_3_r_304(&self) -> bool;
+	fn jj_3_r_96(&mut self) -> bool;
+	fn jj_3_r_151(&self) -> bool;
+	fn jj_3_r_152(&self) -> bool;
+	fn jj_3_r_234(&mut self) -> bool;
+	fn jj_3_r_361(&mut self) -> bool;
+	fn jj_3_r_347(&self) -> bool;
+	fn jj_3_r_357(&self) -> bool;
+	fn jj_3_r_393(&self) -> bool;
+	fn jj_3_1(&self) -> bool;
+	fn jj_3_r_221(&mut self) -> bool;
+	fn jj_3_r_394(&mut self) -> bool;
+	fn jj_3_20(&self) -> bool;
+	fn jj_3_2(&self) -> bool;
+	fn jj_3_r_291(&mut self) -> bool;
+	fn jj_3_r_390(&self) -> bool;
+	fn jj_3_r_268(&mut self) -> bool;
+	fn jj_3_r_348(&mut self) -> bool;
+	fn jj_3_r_378(&self) -> bool;
+	fn jj_3_r_333(&self) -> bool;
+	fn jj_3_r_505(&mut self) -> bool;
+	fn jj_3_r_413(&mut self) -> bool;
+	fn jj_3_r_334(&self) -> bool;
+	fn jj_3_r_436(&self) -> bool;
+	fn jj_3_r_335(&mut self) -> bool;
+	fn jj_3_r_513(&mut self) -> bool;
+	fn jj_3_r_350(&mut self) -> bool;
+	fn jj_3_r_455(&self) -> bool;
+	fn jj_3_r_456(&mut self) -> bool;
+	fn jj_3_r_371(&self) -> bool;
+	fn jj_3_r_414(&self) -> bool;
+	fn jj_3_r_470(&self) -> bool;
+	fn jj_3_r_517(&self) -> bool;
+	fn jj_3_r_372(&mut self) -> bool;
+	fn jj_3_r_457(&self) -> bool;
+	fn jj_3_3(&self) -> bool;
+	fn jj_3_51(&self) -> bool;
+	fn jj_3_r_65(&mut self) -> bool;
+	fn jj_3_r_140(&self) -> bool;
+	fn jj_3_r_506(&self) -> bool;
+	fn jj_3_r_514(&self) -> bool;
+	fn jj_3_r_293(&self) -> bool;
+	fn jj_3_r_379(&mut self) -> bool;
+	fn jj_3_r_122(&self) -> bool;
+	fn jj_3_r_437(&self) -> bool;
+	fn jj_3_r_370(&mut self) -> bool;
+	fn jj_3_52(&mut self) -> bool;
+	fn jj_3_r_402(&self) -> bool;
+	fn jj_3_r_125(&self) -> bool;
+	fn jj_3_r_405(&mut self) -> bool;
+	fn jj_3_68(&self) -> bool;
+	fn jj_3_4(&self) -> bool;
+	fn jj_3_r_406(&mut self) -> bool;
+	fn jj_3_r_93(&mut self) -> bool;
+	fn jj_3_r_447(&self) -> bool;
+	fn jj_3_r_150(&mut self) -> bool;
+	fn jj_3_r_218(&self) -> bool;
+	fn jj_3_r_219(&self) -> bool;
+	fn jj_3_r_220(&self) -> bool;
+	fn jj_3_r_440(&mut self) -> bool;
+	fn jj_3_21(&self) -> bool;
+	fn jj_3_69(&self) -> bool;
+	fn jj_3_r_232(&mut self) -> bool;
+	fn jj_3_r_430(&mut self) -> bool;
+	fn jj_3_53(&self) -> bool;
+	fn jj_3_54(&self) -> bool;
+	fn jj_3_r_129(&mut self) -> bool;
+	fn jj_3_r_465(&mut self) -> bool;
+	fn jj_3_55(&self) -> bool;
+	fn jj_3_r_275(&self) -> bool;
+	fn jj_3_r_276(&self) -> bool;
+	fn jj_3_r_277(&self) -> bool;
+	fn jj_3_5(&mut self) -> bool;
+	fn jj_3_r_278(&self) -> bool;
+	fn jj_3_r_474(&self) -> bool;
+	fn jj_3_r_279(&self) -> bool;
+	fn jj_3_r_280(&self) -> bool;
+	fn jj_3_r_475(&self) -> bool;
+	fn jj_3_r_281(&self) -> bool;
+	fn jj_3_r_282(&self) -> bool;
+	fn jj_3_r_283(&self) -> bool;
+	fn jj_3_r_68(&self) -> bool;
+	fn jj_3_r_284(&self) -> bool;
+	fn jj_3_r_285(&self) -> bool;
+	fn jj_3_r_331(&mut self) -> bool;
+	fn jj_3_r_69(&self) -> bool;
+	fn jj_3_r_286(&self) -> bool;
+	fn jj_3_r_135(&mut self) -> bool;
+	fn jj_3_r_287(&self) -> bool;
+	fn jj_3_r_70(&self) -> bool;
+	fn jj_3_r_288(&self) -> bool;
+	fn jj_3_r_368(&self) -> bool;
+	fn jj_3_r_71(&self) -> bool;
+	fn jj_3_r_109(&mut self) -> bool;
+	fn jj_3_r_72(&self) -> bool;
+	fn jj_3_r_205(&self) -> bool;
+	fn jj_3_r_179(&self) -> bool;
+	fn jj_3_r_73(&self) -> bool;
+	fn jj_3_r_74(&self) -> bool;
+	fn jj_3_70(&self) -> bool;
+	fn jj_3_r_75(&self) -> bool;
+	fn jj_3_r_180(&self) -> bool;
+	fn jj_3_r_76(&self) -> bool;
+	fn jj_3_r_206(&self) -> bool;
+	fn jj_3_r_77(&self) -> bool;
+	fn jj_3_r_127(&mut self) -> bool;
+	fn jj_3_34(&self) -> bool;
+	fn jj_3_r_78(&self) -> bool;
+	fn jj_3_r_79(&self) -> bool;
+	fn jj_3_r_200(&self) -> bool;
+	fn jj_3_r_80(&self) -> bool;
+	fn jj_3_r_112(&mut self) -> bool;
+	fn jj_3_r_81(&self) -> bool;
+	fn jj_3_r_82(&self) -> bool;
+	fn jj_3_r_380(&mut self) -> bool;
+	fn jj_3_r_83(&self) -> bool;
+	fn jj_3_r_111(&mut self) -> bool;
+	fn jj_3_r_182(&self) -> bool;
+	fn jj_3_r_407(&self) -> bool;
+	fn jj_3_r_408(&self) -> bool;
+	fn jj_3_r_126(&self) -> bool;
+	fn jj_3_r_181(&self) -> bool;
+	fn jj_3_r_332(&mut self) -> bool;
+	fn jj_3_35(&self) -> bool;
+	fn jj_3_r_369(&self) -> bool;
+	fn jj_3_r_103(&mut self) -> bool;
+	fn jj_3_r_107(&self) -> bool;
+	fn jj_3_r_164(&self) -> bool;
+	fn jj_3_r_149(&self) -> bool;
+	fn jj_3_71(&self) -> bool;
+	fn jj_3_r_119(&mut self) -> bool;
+	fn jj_3_r_231(&mut self) -> bool;
+	fn jj_3_r_235(&self) -> bool;
+	fn jj_3_r_195(&self) -> bool;
+	fn jj_3_r_273(&self) -> bool;
+	fn jj_3_r_274(&self) -> bool;
+	fn jj_3_r_311(&self) -> bool;
+	fn jj_3_r_312(&self) -> bool;
+	fn jj_3_r_313(&self) -> bool;
+	fn jj_3_r_314(&self) -> bool;
+	fn jj_3_r_108(&self) -> bool;
+	fn jj_3_r_97(&self) -> bool;
+	fn jj_3_r_292(&mut self) -> bool;
+	fn jj_3_r_142(&mut self) -> bool;
+	fn jj_3_r_100(&mut self) -> bool;
+	fn jj_3_r_351(&mut self) -> bool;
+	fn jj_3_r_153(&mut self) -> bool;
+	fn jj_3_r_255(&mut self) -> bool;
+	fn jj_3_r_222(&self) -> bool;
+	fn jj_3_r_381(&self) -> bool;
+	fn jj_3_r_156(&self) -> bool;
+	fn jj_3_r_315(&self) -> bool;
+	fn jj_3_r_256(&self) -> bool;
+	fn jj_3_r_157(&self) -> bool;
+	fn jj_3_72(&mut self) -> bool;
+	fn jj_3_22(&self) -> bool;
+	fn jj_3_r_139(&mut self) -> bool;
+	fn jj_3_r_257(&self) -> bool;
+	fn jj_3_56(&mut self) -> bool;
+	fn jj_3_r_158(&self) -> bool;
+	fn jj_3_r_137(&self) -> bool;
+	fn jj_3_r_211(&self) -> bool;
+	fn jj_3_73(&self) -> bool;
+	fn jj_3_r_212(&self) -> bool;
+	fn jj_3_r_159(&self) -> bool;
+	fn jj_3_57(&mut self) -> bool;
+	fn jj_3_r_160(&self) -> bool;
+	fn jj_3_r_441(&mut self) -> bool;
+	fn jj_3_58(&self) -> bool;
+	fn jj_3_59(&self) -> bool;
+	fn jj_3_r_473(&mut self) -> bool;
+	fn jj_3_r_365(&mut self) -> bool;
+	fn jj_3_60(&self) -> bool;
+	fn jj_3_r_161(&self) -> bool;
+	fn jj_3_r_162(&self) -> bool;
+	fn jj_3_r_484(&self) -> bool;
+	fn jj_3_r_399(&self) -> bool;
+	fn jj_3_r_412(&mut self) -> bool;
+	fn jj_3_r_485(&self) -> bool;
+	fn jj_3_61(&self) -> bool;
+	fn jj_3_r_435(&self) -> bool;
+	fn jj_3_r_131(&mut self) -> bool;
+	fn jj_3_36(&self) -> bool;
+	fn jj_3_r_363(&mut self) -> bool;
+	fn jj_3_r_454(&mut self) -> bool;
+	fn jj_3_r_476(&self) -> bool;
+	fn jj_3_r_201(&self) -> bool;
+	fn jj_3_r_469(&self) -> bool;
+	fn jj_3_r_130(&self) -> bool;
+	fn jj_3_r_398(&self) -> bool;
+	fn jj_3_r_336(&self) -> bool;
+	fn jj_3_r_460(&mut self) -> bool;
+	fn jj_3_r_483(&mut self) -> bool;
+	fn jj_3_r_253(&mut self) -> bool;
+	fn jj_3_r_309(&self) -> bool;
+	fn jj_3_r_488(&self) -> bool;
+	fn jj_3_r_132(&mut self) -> bool;
+	fn jj_3_r_358(&mut self) -> bool;
+	fn jj_3_r_489(&self) -> bool;
+	fn jj_3_r_138(&mut self) -> bool;
+	fn jj_3_r_490(&self) -> bool;
+	fn jj_3_r_491(&self) -> bool;
+	fn jj_3_r_202(&mut self) -> bool;
+	fn jj_3_r_391(&self) -> bool;
+	fn jj_3_r_208(&self) -> bool;
+	fn jj_3_r_392(&self) -> bool;
+	fn jj_3_r_243(&self) -> bool;
+	fn jj_3_r_209(&self) -> bool;
+	fn jj_3_r_203(&mut self) -> bool;
+	fn jj_3_r_210(&self) -> bool;
+	fn jj_3_24(&mut self) -> bool;
+	fn jj_3_74(&self) -> bool;
+	fn jj_3_r_245(&self) -> bool;
+	fn jj_3_r_99(&self) -> bool;
+	fn jj_3_r_246(&self) -> bool;
+	fn jj_3_r_337(&mut self) -> bool;
+	fn jj_3_r_472(&mut self) -> bool;
+	fn jj_3_r_364(&mut self) -> bool;
+	fn jj_3_23(&self) -> bool;
+	fn jj_3_62(&self) -> bool;
+	fn jj_3_37(&mut self) -> bool;
+	fn jj_3_r_252(&mut self) -> bool;
+	fn jj_3_r_477(&self) -> bool;
+	fn jj_3_r_373(&self) -> bool;
+	fn jj_3_r_374(&mut self) -> bool;
+	fn jj_3_r_110(&self) -> bool;
+	fn jj_3_38(&self) -> bool;
+	fn jj_3_r_424(&mut self) -> bool;
+	fn jj_3_39(&self) -> bool;
+	fn jj_3_r_404(&mut self) -> bool;
+	fn jj_3_r_427(&self) -> bool;
+	fn jj_3_r_428(&self) -> bool;
+	fn jj_3_75(&self) -> bool;
+	fn jj_3_r_429(&self) -> bool;
+	fn jj_3_r_482(&mut self) -> bool;
+	fn jj_3_r_217(&mut self) -> bool;
+	fn jj_3_r_498(&mut self) -> bool;
+	fn jj_3_25(&self) -> bool;
+	fn jj_3_r_411(&self) -> bool;
+	fn jj_3_r_501(&self) -> bool;
+	fn jj_3_r_410(&mut self) -> bool;
+	fn jj_3_r_502(&self) -> bool;
+	fn jj_3_r_448(&self) -> bool;
+	fn jj_3_r_449(&mut self) -> bool;
+	fn jj_3_6(&self) -> bool;
+	fn jj_3_r_338(&mut self) -> bool;
+	fn jj_3_r_450(&mut self) -> bool;
+	fn jj_3_r_90(&mut self) -> bool;
+	fn jj_3_r_487(&mut self) -> bool;
+	fn jj_3_r_148(&self) -> bool;
+	fn jj_3_r_466(&mut self) -> bool;
+	fn jj_3_r_480(&self) -> bool;
+	fn jj_3_r_503(&self) -> bool;
+	fn jj_3_r_500(&mut self) -> bool;
+	fn jj_3_r_451(&mut self) -> bool;
+	fn jj_3_r_508(&self) -> bool;
+	fn jj_3_r_467(&mut self) -> bool;
+	fn jj_3_r_481(&self) -> bool;
+	fn jj_3_r_509(&self) -> bool;
+	fn jj_3_r_510(&self) -> bool;
+	fn jj_3_r_88(&mut self) -> bool;
+	fn jj_3_r_145(&self) -> bool;
+	fn jj_3_r_84(&mut self) -> bool;
+	fn jj_3_r_146(&self) -> bool;
+	fn jj_3_r_143(&self) -> bool;
+	fn jj_3_r_478(&self) -> bool;
+	fn jj_3_r_479(&self) -> bool;
+	fn jj_3_26(&mut self) -> bool;
+	fn jj_3_r_101(&self) -> bool;
+	fn jj_3_r_355(&mut self) -> bool;
+	fn jj_3_r_204(&mut self) -> bool;
+	fn jj_3_r_247(&self) -> bool;
+	fn jj_3_r_248(&self) -> bool;
+	fn jj_3_r_382(&self) -> bool;
+	fn jj_3_r_249(&mut self) -> bool;
+	fn jj_3_r_486(&mut self) -> bool;
+	fn jj_3_r_306(&self) -> bool;
+	fn jj_3_r_307(&self) -> bool;
+	fn jj_3_r_492(&self) -> bool;
+	fn jj_3_r_250(&self) -> bool;
+	fn jj_3_r_493(&self) -> bool;
+	fn jj_3_r_494(&self) -> bool;
+	fn jj_3_r_216(&mut self) -> bool;
+	fn jj_3_r_495(&self) -> bool;
+	fn jj_3_76(&self) -> bool;
+	fn jj_3_r_496(&self) -> bool;
+	fn jj_3_77(&self) -> bool;
+	fn jj_3_r_144(&mut self) -> bool;
+	fn jj_3_r_497(&self) -> bool;
+	fn jj_3_r_259(&mut self) -> bool;
+	fn jj_3_r_133(&self) -> bool;
+	fn jj_3_78(&self) -> bool;
+	fn jj_3_r_260(&mut self) -> bool;
+	fn jj_3_r_317(&self) -> bool;
+	fn jj_3_r_215(&self) -> bool;
+	fn jj_3_r_102(&self) -> bool;
+	fn jj_3_r_318(&self) -> bool;
+	fn jj_3_27(&self) -> bool;
+	fn jj_3_r_305(&self) -> bool;
+	fn jj_3_r_409(&mut self) -> bool;
+	fn jj_3_28(&self) -> bool;
+	fn jj_3_r_147(&self) -> bool;
+	fn jj_3_r_431(&mut self) -> bool;
+	fn jj_3_r_499(&mut self) -> bool;
+	fn jj_3_r_507(&self) -> bool;
+	fn jj_3_r_214(&mut self) -> bool;
+	fn jj_3_r_258(&self) -> bool;
+	fn jj_3_r_237(&mut self) -> bool;
+	fn jj_3_64(&self) -> bool;
+	fn jj_3_r_294(&mut self) -> bool;
+	fn jj_3_r_352(&self) -> bool;
+	fn jj_3_r_442(&mut self) -> bool;
+	fn jj_3_r_295(&self) -> bool;
+	fn jj_3_r_353(&self) -> bool;
+	fn jj_3_r_296(&self) -> bool;
+	fn jj_3_r_308(&self) -> bool;
+	fn jj_3_r_297(&self) -> bool;
+	fn jj_3_r_461(&self) -> bool;
+	fn jj_3_65(&self) -> bool;
+	fn jj_3_r_462(&self) -> bool;
+	fn jj_3_r_443(&mut self) -> bool;
+	fn jj_3_40(&self) -> bool;
+	fn jj_3_r_515(&self) -> bool;
+	fn jj_3_r_432(&self) -> bool;
+	fn jj_3_63(&self) -> bool;
+	fn jj_3_r_433(&self) -> bool;
+	fn jj_3_r_463(&self) -> bool;
+	fn jj_3_r_316(&mut self) -> bool;
+	fn jj_3_r_163(&mut self) -> bool;
+	fn jj_3_r_434(&mut self) -> bool;
+	fn jj_3_29(&self) -> bool;
+	fn jj_3_r_354(&mut self) -> bool;
+	fn jj_3_r_366(&self) -> bool;
+	fn jj_3_r_444(&self) -> bool;
+	fn jj_3_41(&mut self) -> bool;
+	fn jj_3_30(&mut self) -> bool;
+	fn jj_3_31(&self) -> bool;
+	fn jj_3_r_445(&self) -> bool;
+	fn jj_3_r_114(&self) -> bool;
+	fn jj_3_r_115(&self) -> bool;
+	fn jj_3_r_446(&self) -> bool;
+	fn jj_3_r_104(&mut self) -> bool;
+	fn jj_3_r_113(&mut self) -> bool;
+	fn jj_3_r_165(&mut self) -> bool;
+	fn jj_3_r_124(&mut self) -> bool;
+	fn jj_3_79(&self) -> bool;
+	fn jj_3_r_272(&self) -> bool;
+	fn jj_3_r_464(&self) -> bool;
+	fn jj_3_r_199(&mut self) -> bool;
+	fn jj_3_r_241(&self) -> bool;
+	fn jj_3_42(&self) -> bool;
+	fn jj_3_r_183(&mut self) -> bool;
+	fn jj_3_r_233(&mut self) -> bool;
+	fn jj_3_r_236(&self) -> bool;
+	fn jj_3_r_213(&mut self) -> bool;
+	fn jj_3_r_289(&self) -> bool;
+	fn jj_3_r_290(&self) -> bool;
+	fn jj_3_r_254(&mut self) -> bool;
+	fn jj_3_r_310(&self) -> bool;
+	fn jj_3_r_339(&mut self) -> bool;
+	fn jj_3_r_349(&mut self) -> bool;
+	fn jj_3_r_504(&self) -> bool;
+	fn jj_3_r_403(&mut self) -> bool;
+	fn jj_3_r_425(&self) -> bool;
+	fn jj_3_r_251(&mut self) -> bool;
+	fn jj_3_r_426(&self) -> bool;
+	fn jj_3_43(&self) -> bool;
+	fn jj_3_r_98(&mut self) -> bool;
+	fn jj_3_r_340(&self) -> bool;
+	fn jj_3_r_362(&mut self) -> bool;
+	fn jj_3_r_155(&self) -> bool;
+	fn jj_3_13(&self) -> bool;
+	fn jj_3_r_116(&mut self) -> bool;
+	fn jj_3_r_395(&mut self) -> bool;
+	fn jj_3_44(&self) -> bool;
+	fn jj_3_80(&self) -> bool;
+	fn jj_3_r_184(&self) -> bool;
+	fn jj_3_r_415(&self) -> bool;
+	fn jj_3_r_185(&self) -> bool;
+	fn jj_3_r_341(&self) -> bool;
+	fn jj_3_r_416(&self) -> bool;
+	fn jj_3_r_186(&self) -> bool;
+	fn jj_3_r_154(&mut self) -> bool;
+	fn jj_3_r_187(&self) -> bool;
+	fn jj_3_r_417(&self) -> bool;
+	fn jj_3_r_188(&self) -> bool;
+	fn jj_3_r_418(&self) -> bool;
+	fn jj_3_r_189(&self) -> bool;
+	fn jj_3_r_223(&self) -> bool;
+	fn jj_3_r_190(&self) -> bool;
+	fn jj_3_7(&self) -> bool;
+	fn jj_3_r_224(&self) -> bool;
+	fn jj_3_r_419(&self) -> bool;
+	fn jj_3_r_191(&self) -> bool;
+	fn jj_3_r_225(&mut self) -> bool;
+	fn jj_3_8(&self) -> bool;
+	fn jj_3_r_420(&self) -> bool;
+	fn jj_3_9(&self) -> bool;
+	fn jj_3_r_421(&self) -> bool;
+	fn jj_3_r_262(&mut self) -> bool;
+	fn jj_3_r_422(&self) -> bool;
+	fn jj_3_10(&mut self) -> bool;
+	fn jj_3_r_327(&self) -> bool;
+	fn jj_3_r_85(&self) -> bool;
+	fn jj_3_r_328(&self) -> bool;
+	fn jj_3_11(&mut self) -> bool;
+	fn jj_3_r_121(&mut self) -> bool;
+	fn jj_3_r_87(&self) -> bool;
+	fn jj_3_12(&mut self) -> bool;
+	fn jj_3_r_197(&self) -> bool;
+	fn jj_3_r_263(&mut self) -> bool;
+	fn jj_3_r_342(&mut self) -> bool;
+	fn jj_3_r_198(&self) -> bool;
+	fn jj_3_r_329(&self) -> bool;
+	fn jj_3_r_330(&self) -> bool;
+	fn jj_3_r_226(&mut self) -> bool;
+	fn jj_3_r_396(&self) -> bool;
+	fn jj_3_r_438(&mut self) -> bool;
+	fn jj_3_r_264(&self) -> bool;
+	fn jj_3_r_452(&self) -> bool;
+	fn jj_3_r_265(&self) -> bool;
+	fn jj_3_r_397(&mut self) -> bool;
+	fn jj_3_r_67(&mut self) -> bool;
+	fn jj_3_r_423(&self) -> bool;
+	fn jj_3_r_266(&self) -> bool;
+	fn jj_3_r_453(&mut self) -> bool;
+	fn jj_3_66(&self) -> bool;
+	fn jj_3_r_511(&self) -> bool;
+	fn jj_3_r_89(&self) -> bool;
+	fn jj_3_r_468(&self) -> bool;
+	fn jj_3_r_512(&self) -> bool;
+	fn jj_3_32(&self) -> bool;
+	fn jj_3_45(&self) -> bool;
+	fn jj_3_r_267(&self) -> bool;
+	fn jj_3_r_227(&self) -> bool;
+	fn jj_3_r_228(&self) -> bool;
+	fn jj_3_46(&self) -> bool;
+	fn jj_3_r_229(&mut self) -> bool;
+	fn jj_3_r_91(&self) -> bool;
+	fn jj_3_r_269(&self) -> bool;
+	fn jj_3_47(&self) -> bool;
+	fn jj_3_r_270(&self) -> bool;
+	fn jj_3_r_230(&mut self) -> bool;
+	fn jj_3_48(&self) -> bool;
+	fn jj_3_r_271(&self) -> bool;
+	fn jj_3_r_439(&mut self) -> bool;
+	fn jj_3_r_458(&self) -> bool;
+	fn jj_consume_token(&mut self, kind: i32) -> com::github::javaparser::token::Token;
+	fn jj_scan_token(&mut self, kind: i32) -> bool;
+	fn jj_ntk_f(&mut self) -> i32;
+	fn jj_add_error_token(&mut self, kind: i32, pos: i32);
+	/// Generate ParseException.
+	/// @return new Exception object. Never <code>null</code>
+	fn generate_parse_exception(&mut self) -> com::github::javaparser::parse_exception::ParseException;
+	/// @return Always <code>false</code>.
+	fn trace_enabled(&self) -> bool;
+	/// Enable tracing.
+	fn enable_tracing(&self);
+	/// Disable tracing.
+	fn disable_tracing(&self);
+	fn jj_rescan_token(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */;
+	fn jj_save(&self, index: i32, xla: i32);
+}
+
 struct GeneratedJavaParser {
 	token_source: com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager,
 	jj_input_stream: com::github::javaparser::simple_char_stream::SimpleCharStream,
@@ -29,62 +2572,135 @@ struct GeneratedJavaParser {
 	jj_lastpos: com::github::javaparser::token::Token,
 	jj_la: i32,
 	jj_looking_ahead: bool = false,
-	jj_semla: bool,
+	jj_sem_l_a: bool,
 	jj_gen: i32,
-	jj_la1: &[i32] = : [i32; 190] = [0; 190],
-	jj_2_rtns: &[com::github::javaparser::generated_java_parser::JJCalls] = : [Option<JJCalls>; 79] = [None; 79],
+	jj_la1: &[i32] = : [i32; 191] = [0; 191],
+	jj_2_rtns: &[com::github::javaparser::generated_java_parser::JJCalls] = : [Option<JJCalls>; 80] = [None; 80],
 	jj_rescan: bool = false,
 	jj_gc: i32 = 0,
-	jj_ls: com::github::javaparser::generated_java_parser::LookaheadSuccess = LookaheadSuccess::new(),
-	jj_expentries: /* Java */ java::util::List /**/ = java.util.ArrayList<>::new(),
+	jj_ls: com::github::javaparser::generated_java_parser::LookaheadSuccess,
+	jj_expentries: Vec<&[i32]>,
 	jj_expentry: &[i32],
 	jj_kind: i32 = -1,
 	jj_lasttokens: &[i32] = : [i32; 100] = [0; 100],
 	jj_endpos: i32,
 }
 
-impl GeneratedJavaParser {
-	static jj_la1_0: &[i32];
-
-	static jj_la1_1: &[i32];
-
-	static jj_la1_2: &[i32];
-
-	static jj_la1_3: &[i32];
-
-	static jj_la1_4: &[i32];
-
-	fn token(&self) -> com::github::javaparser::java_token::JavaToken {
-		return self.token.javaToken;
-	}
-
-	fn get_current_token(&self) -> com::github::javaparser::token::Token {
+impl GeneratedJavaParserBase for GeneratedJavaParser {
+	fn get_token_source(&self) -> com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager { self.token_source }
+	/// Reinitialise.
+	/// @param sDSL String representation to be parsed
+	fn re_init(&self, s_d_s_l: String) { self.re_init(StringProvider::new(s_d_s_l)) }
+	/* Returns the JavaParser specific token type of the last matched token */
+	fn token(&self) -> com::github::javaparser::java_token::JavaToken { self.token.javaToken }
+	/// @return the next Token.
+	fn get_next_token(&mut self) -> com::github::javaparser::token::Token {
+		if self.token.next != null {
+			self.token = self.token.next;
+		}else {self.token = self.token.next = self.token_source.get_next_token()?;
+		}
+		self.jj_ntk = -1;
+		self.jj_gen += 1;
 		return self.token;
 	}
-
-	fn set_tab_size(&self, size: i32) {
-		self.jj_input_stream.set_tab_size(size);
+	/// @param index index to be retrieved
+	/// @return the specific Token.
+	fn get_token(&self, index: i32) -> com::github::javaparser::token::Token {
+		let mut t: Token = if self.jj_looking_ahead { self.jj_scanpos } else { self.token };
+		for i in 0..index {
+			if t.next == null {
+				t.next = self.token_source.get_next_token()?;
+			}
+			t = t.next;
+		}
+		return t;
 	}
+	/// ////
+	/* Resets the parser for reuse, gaining a little performance */
+	fn reset(&mut self, provider: null)nullnull
+	/// Return the list of JavaParser specific tokens that have been encountered while parsing code using this parser.
+	/// @return a list of tokens
+	fn get_tokens(&self)nullnull
+	/* The collection of comments encountered */
+	fn get_comments_collection(&self)nullnull
+	/* Reports a problem to the user */
+	fn add_problem(&self, message: null)nullnull
+	/* Returns a tokenRange that spans the last matched token */
+	fn token_range(&self)nullnull
+	/// Return a TokenRange spanning from begin to end
+	fn range(&self, begin: null, end: null)nullnull
+	/// Return a TokenRange spanning from begin to end
+	fn range(&self, begin: null, end: null)nullnull
+	/// Return a TokenRange spanning from begin to end
+	fn range(&self, begin: null, end: null)nullnull
+	/// Return a TokenRange spanning from begin to end
+	fn range(&self, begin: null, end: null)nullnull
+	/// @return secondChoice if firstChoice is JavaToken.UNKNOWN, otherwise firstChoice
+	fn or_if_invalid(&self, first_choice: null, second_choice: null)nullnull
+	/// @return secondChoice if firstChoice is JavaToken.UNKNOWN, otherwise firstChoice
+	fn or_if_invalid(&self, first_choice: null, second_choice: null)nullnull
+	/// Get the token that starts the NodeList l
+	fn node_list_begin(&self, l: null)nullnull
+	/* Sets the kind of the last matched token to newKind */
+	fn set_token_kind(&self, new_kind: null)nullnull
+	/* Makes the parser keep a list of tokens */
+	fn set_store_tokens(&mut self, store_tokens: null)nullnull
+	/* Called from within a catch block to skip forward to a known token,
+	        and report the occurred exception as a problem. */
+	fn recover(&self, recovery_token_type: null, p: null)nullnull
+	/* Called from within a catch block to skip forward to a known token,
+	        and report the occurred exception as a problem. */
+	fn recover_statement(&self, recovery_token_type: null, l_brace_type: null, r_brace_type: null, p: null)nullnull
+	/// Quickly create a new, empty, NodeList
+	fn empty_node_list(&self)nullnull
+	/// Add obj to list and return it. Create a new list if list is null
+	fn add(&self, mut list: null, obj: null)nullnull
+	/// Add obj to list only when list is not null
+	fn add_when_not_null(&self, list: null, obj: null)nullnull
+	/// Add obj to list at position pos
+	fn prepend(&self, mut list: null, obj: null)nullnull
+	/// Add obj to list and return it. Create a new list if list is null
+	fn add(&self, mut list: null, obj: null)nullnull
+	/// Propagate expansion of the range on the right to the parent. This is necessary when the right border of the child
+	/// is determining the right border of the parent (i.e., the child is the last element of the parent). In this case
+	/// when we "enlarge" the child we should enlarge also the parent.
+	fn propagate_range_growth_on_right(&self, node: null, end_node: null)nullnull
+	/// Workaround for rather complex ambiguity that lambda's create
+	fn generate_lambda(&self, mut ret: null, lambda_body: null)nullnull
+	/// Throws together an ArrayCreationExpr from a lot of pieces
+	fn juggle_array_creation(&self, range: null, level_ranges: null, type_: null, dimensions: null, array_annotations: null, array_initializer_expr: null)nullnull
+	/// Throws together a Type, taking care of all the array brackets
+	fn juggle_array_type(&self, partial_type: null, additional_brackets: null)nullnull
+	/// This is the code from ParseException.initialise, modified to be more horizontal.
+	fn make_message_for_parse_exception(&self, exception: null)nullnull
+	/// Converts a NameExpr or a FieldAccessExpr scope to a Name.
+	fn scope_to_name(&self, scope: null)nullnull
+	fn unquote(&self, s: null)nullnull
+	fn un_triple_quote(&self, s: null)nullnull
+	fn set_yield_supported(&self)nullnull
+	fn type_declarations_for_cu(&self, body_declarations: null)nullnull
+}
 
-	fn get_token_source(&self) -> com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
-		return self.token_source;
-	}
-
-	pub fn compilation_unit(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		let package_declaration: PackageDeclaration = null;
-		let imports: NodeList<ImportDeclaration> = self.empty_node_list();
-		let in: ImportDeclaration = null;
-		let body_declarations: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let modifier: ModifierHolder;
-		let body_declaration: BodyDeclaration<?> = null;
-		let module: ModuleDeclaration = null;
+impl GeneratedJavaParser for GeneratedJavaParser {
+	/* Returns the last matched token */
+	fn get_current_token(&self) -> com::github::javaparser::token::Token { self.token }
+	/* Changes the amount by which the horizontal position is increased when a tab character is encountered.
+	        One by default.*/
+	fn set_tab_size(&self, size: i32) { self.jj_input_stream.set_tab_size(size) }
+	fn compilation_unit(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		let mut package_declaration: PackageDeclaration = null;
+		let mut imports: NodeList<ImportDeclaration> = self.empty_node_list();
+		let mut in_: ImportDeclaration = null;
+		let mut body_declarations: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut modifier: ModifierHolder;
+		let mut body_declaration: BodyDeclaration<?> = null;
+		let mut module: ModuleDeclaration = null;
 		let r0 = 'try0: {
 			'label_1: while true {
-				if self.jj_2_1(2) {
-				} else {
+				if self.jj_2_1(2) {} else {
 					break 'label_1;
 				}
-				match self.jj_consume_token() {
+				match self.jj_consume_token(SEMICOLON) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				};
@@ -98,372 +2714,336 @@ impl GeneratedJavaParser {
 				;
 			}
 			'label_2: while true {
-				match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-						{
-							break;
-						}
-					}
-					_ =>  {
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					ABSTRACT => {
+					},
+					ASSERT => {
+					},
+					BOOLEAN => {
+					},
+					BYTE => {
+					},
+					CHAR => {
+					},
+					CLASS => {
+					},
+					_DEFAULT => {
+					},
+					DOUBLE => {
+					},
+					ENUM => {
+					},
+					FINAL => {
+					},
+					FLOAT => {
+					},
+					IMPORT => {
+					},
+					INT => {
+					},
+					INTERFACE => {
+					},
+					LONG => {
+					},
+					NATIVE => {
+					},
+					NON_SEALED => {
+					},
+					PERMITS => {
+					},
+					PRIVATE => {
+					},
+					PROTECTED => {
+					},
+					PUBLIC => {
+					},
+					RECORD => {
+					},
+					SEALED => {
+					},
+					SHORT => {
+					},
+					STATIC => {
+					},
+					STRICTFP => {
+					},
+					SYNCHRONIZED => {
+					},
+					TRANSIENT => {
+					},
+					VOID => {
+					},
+					VOLATILE => {
+					},
+					YIELD => {
+					},
+					REQUIRES => {
+					},
+					TO => {
+					},
+					WITH => {
+					},
+					OPEN => {
+					},
+					OPENS => {
+					},
+					USES => {
+					},
+					MODULE => {
+					},
+					EXPORTS => {
+					},
+					PROVIDES => {
+					},
+					TRANSITIVE => {
+					},
+					WHEN => {
+					},
+					IDENTIFIER => {
+					},
+					SEMICOLON => {
+					},
+					AT => {
+					},
+					LT => {
+					},
+					UNNAMED_PLACEHOLDER => {
+					},
+					_ => {
 						self.jj_la1[0] = self.jj_gen;
 						break 'label_2;
 					}
 				}
-				match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-					 =>  {
-						{
-							in = match self.import_declaration() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							imports = self.add(imports, in);
-							break;
-						}
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-						{
-							modifier = match self.modifiers() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-								 =>  {
-								}
-								 =>  {
-									{
-										body_declaration = match self.class_or_interface_declaration(modifier) {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										body_declarations = self.add(body_declarations, body_declaration);
-										break;
-									}
-								}
-								 =>  {
-									{
-										body_declaration = match self.record_declaration(modifier) {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										body_declarations = self.add(body_declarations, body_declaration);
-										break;
-									}
-								}
-								 =>  {
-									{
-										body_declaration = match self.enum_declaration(modifier) {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										body_declarations = self.add(body_declarations, body_declaration);
-										break;
-									}
-								}
-								 =>  {
-									{
-										body_declaration = match self.annotation_type_declaration(modifier) {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										body_declarations = self.add(body_declarations, body_declaration);
-										break;
-									}
-								}
-								 =>  {
-								}
-								 =>  {
-									{
-										module = match self.module_declaration(modifier) {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-								}
-								 =>  {
-									{
-										body_declaration = match self.compact_class_member(modifier) {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										body_declarations = self.add(body_declarations, body_declaration);
-										break;
-									}
-								}
-								 =>  {
-									{
-										match self.jj_consume_token() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-								}
-								_ =>  {
-									self.jj_la1[1] = self.jj_gen;
-									match self.jj_consume_token(-1) {
-										Err(e) => break 'try0 Err(e),
-										Ok(s) => s,
-									};
-									break 'try0 Err(ParseException::new());
-								}
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					IMPORT => {
+						in_ = match self.import_declaration() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+						imports = self.add(imports, in_);
+					},
+					ABSTRACT => {
+					},
+					ASSERT => {
+					},
+					BOOLEAN => {
+					},
+					BYTE => {
+					},
+					CHAR => {
+					},
+					CLASS => {
+					},
+					_DEFAULT => {
+					},
+					DOUBLE => {
+					},
+					ENUM => {
+					},
+					FINAL => {
+					},
+					FLOAT => {
+					},
+					INT => {
+					},
+					INTERFACE => {
+					},
+					LONG => {
+					},
+					NATIVE => {
+					},
+					NON_SEALED => {
+					},
+					PERMITS => {
+					},
+					PRIVATE => {
+					},
+					PROTECTED => {
+					},
+					PUBLIC => {
+					},
+					RECORD => {
+					},
+					SEALED => {
+					},
+					SHORT => {
+					},
+					STATIC => {
+					},
+					STRICTFP => {
+					},
+					SYNCHRONIZED => {
+					},
+					TRANSIENT => {
+					},
+					VOID => {
+					},
+					VOLATILE => {
+					},
+					YIELD => {
+					},
+					REQUIRES => {
+					},
+					TO => {
+					},
+					WITH => {
+					},
+					OPEN => {
+					},
+					OPENS => {
+					},
+					USES => {
+					},
+					MODULE => {
+					},
+					EXPORTS => {
+					},
+					PROVIDES => {
+					},
+					TRANSITIVE => {
+					},
+					WHEN => {
+					},
+					IDENTIFIER => {
+					},
+					SEMICOLON => {
+					},
+					AT => {
+					},
+					LT => {
+					},
+					UNNAMED_PLACEHOLDER => {
+						modifier = match self.modifiers() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							CLASS => {
+							},
+							INTERFACE => {
+								body_declaration = match self.class_or_interface_declaration(modifier) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+								body_declarations = self.add(body_declarations, body_declaration);
+							},
+							RECORD => {
+								body_declaration = match self.record_declaration(modifier) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+								body_declarations = self.add(body_declarations, body_declaration);
+							},
+							ENUM => {
+								body_declaration = match self.enum_declaration(modifier) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+								body_declarations = self.add(body_declarations, body_declaration);
+							},
+							AT => {
+								body_declaration = match self.annotation_type_declaration(modifier) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+								body_declarations = self.add(body_declarations, body_declaration);
+							},
+							OPEN => {
+							},
+							MODULE => {
+								module = match self.module_declaration(modifier) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							ASSERT => {
+							},
+							BOOLEAN => {
+							},
+							BYTE => {
+							},
+							CHAR => {
+							},
+							DOUBLE => {
+							},
+							FLOAT => {
+							},
+							INT => {
+							},
+							LONG => {
+							},
+							PERMITS => {
+							},
+							SEALED => {
+							},
+							SHORT => {
+							},
+							STRICTFP => {
+							},
+							VOID => {
+							},
+							YIELD => {
+							},
+							REQUIRES => {
+							},
+							TO => {
+							},
+							WITH => {
+							},
+							OPENS => {
+							},
+							USES => {
+							},
+							EXPORTS => {
+							},
+							PROVIDES => {
+							},
+							TRANSITIVE => {
+							},
+							WHEN => {
+							},
+							IDENTIFIER => {
+							},
+							LT => {
+							},
+							UNNAMED_PLACEHOLDER => {
+								body_declaration = match self.compact_class_member(modifier) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+								body_declarations = self.add(body_declarations, body_declaration);
+							},
+							SEMICOLON => {
+								match self.jj_consume_token(SEMICOLON) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							_ => {
+								self.jj_la1[1] = self.jj_gen;
+								match self.jj_consume_token(-1) {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+								break 'try0 Err(ParseException::new());
 							}
-							break;
 						}
-					}
-					_ =>  {
+					},
+					_ => {
 						self.jj_la1[2] = self.jj_gen;
 						self.jj_consume_token(-1)?;
 						return Err(ParseException::new());
 					}
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				0 =>  {
-					{
-						self.jj_consume_token(0)?;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				0 => {
+					self.jj_consume_token(0)?;
+				},
+				CTRL_Z => {
+					self.jj_consume_token(CTRL_Z)?;
+				},
+				_ => {
 					self.jj_la1[3] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -474,101 +3054,97 @@ impl GeneratedJavaParser {
 				if "" != null {
 					return CompilationUnit::new(&self.range(&self.token_source.get_home_token(), &self.token()), package_declaration, imports, types, module);
 				}
-	
 			}
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(e @ ParseException) => {
-				self.recover(, e);
+				self.recover(EOF, e);
 				/* final */ let compilation_unit: CompilationUnit = CompilationUnit::new(&self.range(&self.token_source.get_home_token(), &self.token()), null, NodeList<ImportDeclaration>::new(), NodeList<TypeDeclaration<?>>::new(), null);
-				compilation_unit.set_parsed(UNPARSABLE);
+				compilation_unit.set_parsed(Parsedness::Unparsable);
 				{
 					if "" != null {
 						return compilation_unit;
 					}
-	
 				}
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn compact_class_member(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		let member: BodyDeclaration<?>;
+	/// Parses a compact class member (JEP 512) - either a method or field at the top level.
+	/// This is used when parsing compact source files with implicit classes.
+	fn compact_class_member(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+		let mut member: BodyDeclaration<?>;
 		if self.jj_2_3(2147483647) {
 			member = self.field_declaration(modifier)?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						member = self.method_declaration(modifier)?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					member = self.method_declaration(modifier)?;
+				},
+				_ => {
 					self.jj_la1[4] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -579,24 +3155,26 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return member;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn package_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		let name: Name;
-		let begin: JavaToken = ;
-		let ann: AnnotationExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.4.1
+	/// <pre>{@code
+	/// PackageDeclaration:
+	/// {PackageModifier} package Identifier {. Identifier} ;
+	/// PackageModifier:
+	/// Annotation
+	/// }</pre>
+	fn package_declaration(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		let mut name: Name;
+		let mut begin: JavaToken = INVALID;
+		let mut ann: AnnotationExpr;
 		'label_3: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				AT => {
+				},
+				_ => {
 					self.jj_la1[5] = self.jj_gen;
 					break 'label_3;
 				}
@@ -605,261 +3183,251 @@ impl GeneratedJavaParser {
 			annotations = self.add(annotations, ann);
 			begin = self.or_if_invalid(begin, ann);
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(PACKAGE)?;
 		begin = self.or_if_invalid(begin, &self.token());
 		name = self.name()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return PackageDeclaration::new(&self.range(begin, &self.token()), annotations, name);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn import_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		let name: Name;
-		let is_static: bool = false;
-		let is_asterisk: bool = false;
-		let is_module: bool = false;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// Import declaration types are not differentiated in the class hierarchy.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.5
+	/// <pre>{@code
+	/// ImportDeclaration:
+	/// SingleTypeImportDeclaration
+	/// TypeImportOnDemandDeclaration
+	/// SingleStaticImportDeclaration
+	/// StaticImportOnDemandDeclaration
+	/// }</pre>
+	/// Note that the JLS terminology "On Demand" and JavaParser terminology "Asterisk" are equivalent
+	/// <pre>{@code
+	/// SingleTypeImportDeclaration:
+	/// import TypeName ;
+	/// TypeImportOnDemandDeclaration:
+	/// import PackageOrTypeName . * ;
+	/// SingleStaticImportDeclaration:
+	/// import static TypeName . Identifier ;
+	/// StaticImportOnDemandDeclaration:
+	/// import static TypeName . * ;
+	/// }</pre>
+	fn import_declaration(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+		let mut name: Name;
+		let mut is_static: bool = false;
+		let mut is_asterisk: bool = false;
+		let mut is_module: bool = false;
+		let mut begin: JavaToken;
+		self.jj_consume_token(IMPORT)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					is_static = true;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			STATIC => {
+				self.jj_consume_token(STATIC)?;
+				is_static = true;
+			},
+			_ => {
 				self.jj_la1[6] = self.jj_gen;
 				;
 			}
 		}
 		if self.jj_2_4(3) {
-			self.jj_consume_token()?;
+			self.jj_consume_token(MODULE)?;
 			is_module = true;
 			name = self.name()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						name = self.name()?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				ENUM => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				STRICTFP => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					name = self.name()?;
+				},
+				_ => {
 					self.jj_la1[7] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					self.jj_consume_token()?;
-					is_asterisk = true;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			DOT => {
+				self.jj_consume_token(DOT)?;
+				self.jj_consume_token(STAR)?;
+				is_asterisk = true;
+			},
+			_ => {
 				self.jj_la1[8] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return ImportDeclaration::new(&self.range(begin, &self.token()), name, is_static, is_asterisk, is_module);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn modifiers(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::modifier_holder::ModifierHolder {
-		let begin: JavaToken = ;
+	/*
+	 * Modifiers. We match all modifiers in a single rule to reduce the chances of
+	 * syntax errors for simple modifier mistakes. It will also enable us to give
+	 * better error messages.
+	 * Class Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.1
+	 * <pre>{@code
+	 *     ClassModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 *         abstract static final strictfp
+	 * }</pre>
+	 * Field Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3.1
+	 * <pre>{@code
+	 *     FieldModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 *         static final transient volatile
+	 * }</pre>
+	 * Method Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.3
+	 * <pre>{@code
+	 *     MethodModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 *         abstract static final synchronized native strictfp
+	 * }</pre>
+	 * Constructor Modifiers: https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.3
+	 * <pre>{@code
+	 *     ConstructorModifier:
+	 *         (one of)
+	 *         Annotation public protected private
+	 * }</pre>
+	 */
+	fn modifiers(&mut self) -> com::github::javaparser::modifier_holder::ModifierHolder {
+		let mut begin: JavaToken = INVALID;
 		let modifiers: NodeList<Modifier> = NodeList<Modifier>::new();
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		let ann: AnnotationExpr;
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		let mut ann: AnnotationExpr;
 		'label_4: while true {
-			if self.jj_2_5(2) {
-			} else {
+			if self.jj_2_5(2) {} else {
 				break 'label_4;
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PUBLIC));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::STATIC));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PROTECTED));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PRIVATE));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::FINAL));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::ABSTRACT));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::SYNCHRONIZED));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::NATIVE));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::TRANSIENT));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::VOLATILE));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::STRICTFP));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::TRANSITIVE));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::DEFAULT));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::SEALED));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::NON_SEALED));
-						begin = self.or_if_invalid(begin, &self.token());
-						break;
-					}
-				}
-				 =>  {
-					{
-						ann = self.annotation()?;
-						annotations = self.add(annotations, ann);
-						begin = self.or_if_invalid(begin, ann);
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				PUBLIC => {
+					self.jj_consume_token(PUBLIC)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PUBLIC));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				STATIC => {
+					self.jj_consume_token(STATIC)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::STATIC));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				PROTECTED => {
+					self.jj_consume_token(PROTECTED)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PROTECTED));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				PRIVATE => {
+					self.jj_consume_token(PRIVATE)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PRIVATE));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				FINAL => {
+					self.jj_consume_token(FINAL)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::FINAL));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				ABSTRACT => {
+					self.jj_consume_token(ABSTRACT)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::ABSTRACT));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				SYNCHRONIZED => {
+					self.jj_consume_token(SYNCHRONIZED)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::SYNCHRONIZED));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				NATIVE => {
+					self.jj_consume_token(NATIVE)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::NATIVE));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				TRANSIENT => {
+					self.jj_consume_token(TRANSIENT)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::TRANSIENT));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				VOLATILE => {
+					self.jj_consume_token(VOLATILE)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::VOLATILE));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				STRICTFP => {
+					self.jj_consume_token(STRICTFP)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::STRICTFP));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				TRANSITIVE => {
+					self.jj_consume_token(TRANSITIVE)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::TRANSITIVE));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				_DEFAULT => {
+					self.jj_consume_token(_DEFAULT)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::DEFAULT));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				SEALED => {
+					self.jj_consume_token(SEALED)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::SEALED));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				NON_SEALED => {
+					self.jj_consume_token(NON_SEALED)?;
+					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::NON_SEALED));
+					begin = self.or_if_invalid(begin, &self.token());
+				},
+				AT => {
+					ann = self.annotation()?;
+					annotations = self.add(annotations, ann);
+					begin = self.or_if_invalid(begin, ann);
+				},
+				_ => {
 					self.jj_la1[9] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -870,36 +3438,58 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ModifierHolder::new(begin, modifiers, annotations);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn class_or_interface_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		let is_interface: bool;
-		let name: SimpleName;
-		let type_par: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
-		let ext_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let permits_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let begin: JavaToken = modifier.begin;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					is_interface = false;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					is_interface = true;
-					break;
-				}
-			}
-			_ =>  {
+	/*
+	 * Declaration syntax follows.
+	 */
+	/// <strong>
+	/// Note that this grammar is deliberately permissive. As a result, this grammar allows any combinations of
+	/// class/interface and extends/implements (e.g. an interface implementing an interface).
+	/// </strong>
+	/// Validations of these combinations are handled at the same time as validating language features used.
+	/// Also note that JavaParser handles the hierarchy/specialisations of classes, interfaces, and enums differently to the JLS.
+	/// <ul>
+	/// <li>This {@code ClassOrInterfaceDeclaration} refers to the {@code NormalClassDeclaration} and {@code NormalInterfaceDeclaration},</li>
+	/// <li>while {@code AnnotationTypeDeclaration}, {@code EnumDeclaration}, and {@code RecordDeclaration} are handled separately within this grammar.</li>
+	/// </ul>
+	/// https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.1
+	/// <pre>{@code
+	/// ClassDeclaration:
+	/// NormalClassDeclaration
+	/// EnumDeclaration
+	/// RecordDeclaration
+	/// NormalClassDeclaration:
+	/// {ClassModifier} class TypeIdentifier [TypeParameters] [Superclass] [Superinterfaces] ClassBody
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.1
+	/// <pre>{@code
+	/// InterfaceDeclaration:
+	/// NormalInterfaceDeclaration
+	/// AnnotationTypeDeclaration
+	/// NormalInterfaceDeclaration:
+	/// {InterfaceModifier} interface TypeIdentifier [TypeParameters] [ExtendsInterfaces] InterfaceBody
+	/// }</pre>
+	fn class_or_interface_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		let mut is_interface: bool;
+		let mut name: SimpleName;
+		let mut type_par: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
+		let mut ext_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
+		let mut imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
+		let mut permits_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
+		let mut members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut begin: JavaToken = modifier.begin;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			CLASS => {
+				self.jj_consume_token(CLASS)?;
+				is_interface = false;
+			},
+			INTERFACE => {
+				self.jj_consume_token(INTERFACE)?;
+				is_interface = true;
+			},
+			_ => {
 				self.jj_la1[10] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -907,50 +3497,38 @@ impl GeneratedJavaParser {
 		}
 		begin = self.or_if_invalid(begin, &self.token());
 		name = self.simple_name()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_par = self.type_parameters()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LT => {
+				type_par = self.type_parameters()?;
+			},
+			_ => {
 				self.jj_la1[11] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					ext_list = self.extends_list()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			EXTENDS => {
+				ext_list = self.extends_list()?;
+			},
+			_ => {
 				self.jj_la1[12] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					imp_list = self.implements_list()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			IMPLEMENTS => {
+				imp_list = self.implements_list()?;
+			},
+			_ => {
 				self.jj_la1[13] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					permits_list = self.permits_list()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			PERMITS => {
+				permits_list = self.permits_list()?;
+			},
+			_ => {
 				self.jj_la1[14] = self.jj_gen;
 				;
 			}
@@ -960,42 +3538,58 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ClassOrInterfaceDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, is_interface, name, type_par.list, ext_list, imp_list, permits_list, members);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn record_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		let name: SimpleName;
-		let parameters: Pair<NodeList<Parameter>, ReceiverParameter>;
-		let type_par: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
-		let imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let begin: JavaToken = modifier.begin;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10
+	/// <pre>{@code
+	/// RecordDeclaration:
+	/// {ClassModifier} `record` TypeIdentifier [TypeParameters]
+	/// RecordHeader [ClassImplements] RecordBody
+	/// RecordHeader:
+	/// `(` [RecordComponentList] `)`
+	/// RecordComponentList:
+	/// RecordComponent { `,` RecordComponent}
+	/// RecordComponent:
+	/// {RecordComponentModifier} UnannType Identifier
+	/// VariableArityRecordComponent
+	/// VariableArityRecordComponent:
+	/// {RecordComponentModifier} UnannType {Annotation} `...` Identifier
+	/// RecordComponentModifier:
+	/// Annotation
+	/// RecordBody:
+	/// `{` {RecordBodyDeclaration} `}`
+	/// RecordBodyDeclaration:
+	/// ClassBodyDeclaration
+	/// CompactConstructorDeclaration
+	/// CompactConstructorDeclaration:
+	/// {ConstructorModifier} SimpleTypeName ConstructorBody
+	/// }</pre>
+	fn record_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		let mut name: SimpleName;
+		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter>;
+		let mut type_par: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
+		let mut imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
+		let mut members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut begin: JavaToken = modifier.begin;
+		self.jj_consume_token(RECORD)?;
 		begin = self.or_if_invalid(begin, &self.token());
 		name = self.simple_name()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_par = self.type_parameters()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LT => {
+				type_par = self.type_parameters()?;
+			},
+			_ => {
 				self.jj_la1[15] = self.jj_gen;
 				;
 			}
 		}
 		parameters = self.parameters()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					imp_list = self.implements_list()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			IMPLEMENTS => {
+				imp_list = self.implements_list()?;
+			},
+			_ => {
 				self.jj_la1[16] = self.jj_gen;
 				;
 			}
@@ -1005,31 +3599,44 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return RecordDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, name, parameters.a, type_par.list, imp_list, members, parameters.b);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn extends_list(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let extends_more_than_one: bool = false;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.4
+	/// <pre>{@code
+	/// Superclass:
+	/// extends ClassType
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// }</pre>
+	fn extends_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut extends_more_than_one: bool = false;
 		let ret: NodeList<ClassOrInterfaceType> = NodeList<ClassOrInterfaceType>::new();
-		let cit: ClassOrInterfaceType;
-		self.jj_consume_token()?;
+		let mut cit: ClassOrInterfaceType;
+		self.jj_consume_token(EXTENDS)?;
 		cit = self.annotated_class_or_interface_type()?;
 		ret.add(cit);
 		'label_5: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[17] = self.jj_gen;
 					break 'label_5;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			cit = self.annotated_class_or_interface_type()?;
 			ret.add(cit);
 			extends_more_than_one = true;
@@ -1038,30 +3645,45 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn implements_list(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.5
+	/// <pre>{@code
+	/// Superinterfaces:
+	/// implements InterfaceTypeList
+	/// InterfaceTypeList:
+	/// InterfaceType {, InterfaceType}
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// }</pre>
+	fn implements_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<ClassOrInterfaceType> = NodeList<ClassOrInterfaceType>::new();
-		let cit: ClassOrInterfaceType;
-		self.jj_consume_token()?;
+		let mut cit: ClassOrInterfaceType;
+		self.jj_consume_token(IMPLEMENTS)?;
 		cit = self.annotated_class_or_interface_type()?;
 		ret.add(cit);
 		'label_6: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[18] = self.jj_gen;
 					break 'label_6;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			cit = self.annotated_class_or_interface_type()?;
 			ret.add(cit);
 		}
@@ -1069,30 +3691,43 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn permits_list(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.5
+	/// <pre>{@code
+	/// ClassPermits:
+	/// permits TypeName {, TypeName}
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// }</pre>
+	fn permits_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<ClassOrInterfaceType> = NodeList<ClassOrInterfaceType>::new();
-		let cit: ClassOrInterfaceType;
-		self.jj_consume_token()?;
+		let mut cit: ClassOrInterfaceType;
+		self.jj_consume_token(PERMITS)?;
 		cit = self.annotated_class_or_interface_type()?;
 		ret.add(cit);
 		'label_7: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[19] = self.jj_gen;
 					break 'label_7;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			cit = self.annotated_class_or_interface_type()?;
 			ret.add(cit);
 		}
@@ -1100,361 +3735,366 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn enum_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		let name: SimpleName;
-		let imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let entry: EnumConstantDeclaration;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9
+	/// <pre>{@code
+	/// EnumDeclaration:
+	/// {ClassModifier} enum TypeIdentifier [Superinterfaces] EnumBody
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.1
+	/// <pre>{@code
+	/// EnumBody:
+	/// { [EnumConstantList] [,] [EnumBodyDeclarations] }
+	/// EnumConstantList:
+	/// EnumConstant {, EnumConstant}
+	/// EnumConstant:
+	/// {EnumConstantModifier} Identifier [( [ArgumentList] )] [ClassBody]
+	/// EnumConstantModifier:
+	/// Annotation
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.2
+	/// <pre>{@code
+	/// EnumBodyDeclarations:
+	/// ; {ClassBodyDeclaration}
+	/// }</pre>
+	fn enum_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		let mut name: SimpleName;
+		let mut imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
+		let mut entry: EnumConstantDeclaration;
 		let entries: NodeList<EnumConstantDeclaration> = self.empty_node_list();
-		let member: BodyDeclaration<?>;
-		let members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let begin: JavaToken = modifier.begin;
-		self.jj_consume_token()?;
+		let mut member: BodyDeclaration<?>;
+		let mut members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut begin: JavaToken = modifier.begin;
+		self.jj_consume_token(ENUM)?;
 		begin = self.or_if_invalid(begin, &self.token());
 		name = self.simple_name()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					imp_list = self.implements_list()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			IMPLEMENTS => {
+				imp_list = self.implements_list()?;
+			},
+			_ => {
 				self.jj_la1[20] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
+		self.jj_consume_token(LBRACE)?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			ENUM => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			AT => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				entry = self.enum_constant_declaration()?;
+				entries.add(entry);
+				'label_8: while true {
+					if self.jj_2_6(2) {} else {
+						break 'label_8;
+					}
+					self.jj_consume_token(COMMA)?;
 					entry = self.enum_constant_declaration()?;
 					entries.add(entry);
-					'label_8: while true {
-						if self.jj_2_6(2) {
-						} else {
-							break 'label_8;
-						}
-						self.jj_consume_token()?;
-						entry = self.enum_constant_declaration()?;
-						entries.add(entry);
-					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[21] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			COMMA => {
+				self.jj_consume_token(COMMA)?;
+			},
+			_ => {
 				self.jj_la1[22] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					'label_9: while true {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[23] = self.jj_gen;
-								break 'label_9;
-							}
-						}
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									member = self.class_or_interface_body_declaration()?;
-									members = self.add(members, member);
-									break;
-								}
-							}
-							 =>  {
-								{
-									self.jj_consume_token()?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[24] = self.jj_gen;
-								self.jj_consume_token(-1)?;
-								return Err(ParseException::new());
-							}
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			SEMICOLON => {
+				self.jj_consume_token(SEMICOLON)?;
+				'label_9: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ABSTRACT => {
+						},
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						CLASS => {
+						},
+						_DEFAULT => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FINAL => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						INTERFACE => {
+						},
+						LONG => {
+						},
+						NATIVE => {
+						},
+						NON_SEALED => {
+						},
+						PERMITS => {
+						},
+						PRIVATE => {
+						},
+						PROTECTED => {
+						},
+						PUBLIC => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STATIC => {
+						},
+						STRICTFP => {
+						},
+						SYNCHRONIZED => {
+						},
+						TRANSIENT => {
+						},
+						VOID => {
+						},
+						VOLATILE => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						IDENTIFIER => {
+						},
+						LBRACE => {
+						},
+						SEMICOLON => {
+						},
+						AT => {
+						},
+						LT => {
+						},
+						UNNAMED_PLACEHOLDER => {
+						},
+						_ => {
+							self.jj_la1[23] = self.jj_gen;
+							break 'label_9;
 						}
 					}
-					break;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ABSTRACT => {
+						},
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						CLASS => {
+						},
+						_DEFAULT => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FINAL => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						INTERFACE => {
+						},
+						LONG => {
+						},
+						NATIVE => {
+						},
+						NON_SEALED => {
+						},
+						PERMITS => {
+						},
+						PRIVATE => {
+						},
+						PROTECTED => {
+						},
+						PUBLIC => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STATIC => {
+						},
+						STRICTFP => {
+						},
+						SYNCHRONIZED => {
+						},
+						TRANSIENT => {
+						},
+						VOID => {
+						},
+						VOLATILE => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						IDENTIFIER => {
+						},
+						LBRACE => {
+						},
+						AT => {
+						},
+						LT => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							member = self.class_or_interface_body_declaration()?;
+							members = self.add(members, member);
+						},
+						SEMICOLON => {
+							self.jj_consume_token(SEMICOLON)?;
+						},
+						_ => {
+							self.jj_la1[24] = self.jj_gen;
+							self.jj_consume_token(-1)?;
+							return Err(ParseException::new());
+						}
+					}
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[25] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return EnumDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, name, imp_list, entries, members);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn enum_constant_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		let ann: AnnotationExpr;
-		let name: SimpleName;
-		let args: NodeList<Expression> = self.empty_node_list();
-		let class_body: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let begin: JavaToken = ;
+	/// Note that the {@code EnumConstantModifier} is defined as an {@code Annotation}.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.1
+	/// <pre>{@code
+	/// EnumConstant:
+	/// {EnumConstantModifier} Identifier [( [ArgumentList] )] [ClassBody]
+	/// EnumConstantModifier:
+	/// Annotation
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.2
+	/// <pre>{@code
+	/// EnumBodyDeclarations:
+	/// ; {ClassBodyDeclaration}
+	/// }</pre>
+	fn enum_constant_declaration(&mut self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		let mut ann: AnnotationExpr;
+		let mut name: SimpleName;
+		let mut args: NodeList<Expression> = self.empty_node_list();
+		let mut class_body: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut begin: JavaToken = INVALID;
 		'label_10: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				AT => {
+				},
+				_ => {
 					self.jj_la1[26] = self.jj_gen;
 					break 'label_10;
 				}
@@ -1465,26 +4105,20 @@ impl GeneratedJavaParser {
 		}
 		name = self.simple_name()?;
 		begin = self.or_if_invalid(begin, &self.token());
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					args = self.arguments()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LPAREN => {
+				args = self.arguments()?;
+			},
+			_ => {
 				self.jj_la1[27] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					class_body = self.class_or_interface_body()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LBRACE => {
+				class_body = self.class_or_interface_body()?;
+			},
+			_ => {
 				self.jj_la1[28] = self.jj_gen;
 				;
 			}
@@ -1493,65 +4127,92 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return EnumConstantDeclaration::new(&self.range(begin, &self.token()), annotations, name, args, class_body);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_parameters(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ranged_list::RangedList {
+	/// If the list inside the returned RangedList is null, there are no brackets.
+	/// If it is empty, there are brackets, but nothing is in them <>.
+	/// The normal case is that it contains TypeParameters, like <A, B, C>.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.2
+	/// <pre>{@code
+	/// TypeParameters:
+	/// < TypeParameterList >
+	/// TypeParameterList:
+	/// TypeParameter {, TypeParameter}
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
+	/// <pre>{@code
+	/// TypeParameter:
+	/// {TypeParameterModifier} TypeIdentifier [TypeBound]
+	/// TypeParameterModifier:
+	/// Annotation
+	/// TypeBound:
+	/// extends TypeVariable
+	/// extends ClassOrInterfaceType {AdditionalBound}
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }</pre>
+	fn type_parameters(&mut self) -> com::github::javaparser::ranged_list::RangedList {
 		let ret: RangedList<TypeParameter> = RangedList<TypeParameter>::new(NodeList<TypeParameter>::new());
-		let tp: TypeParameter;
-		let annotations: NodeList<AnnotationExpr>;
-		self.jj_consume_token()?;
+		let mut tp: TypeParameter;
+		let mut annotations: NodeList<AnnotationExpr>;
+		self.jj_consume_token(LT)?;
 		ret.begin_at(&self.token());
 		annotations = self.annotations()?;
 		tp = self.type_parameter(annotations)?;
 		ret.add(tp);
 		annotations = null;
 		'label_11: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[29] = self.jj_gen;
 					break 'label_11;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			annotations = self.annotations()?;
 			tp = self.type_parameter(annotations)?;
 			ret.add(tp);
 			annotations = null;
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(GT)?;
 		ret.end_at(&self.token());
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_parameter(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
-		let name: SimpleName;
-		let type_bound: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let begin: JavaToken;
+	/// Note that the {@code TypeParameterModifier} is defined as an {@code Annotation}.
+	/// Note that the annotations are passed as a parameter to this grammar entry.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
+	/// <pre>{@code
+	/// TypeParameter:
+	/// {TypeParameterModifier} TypeIdentifier [TypeBound]
+	/// TypeParameterModifier:
+	/// Annotation
+	/// TypeBound:
+	/// extends TypeVariable
+	/// extends ClassOrInterfaceType {AdditionalBound}
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }</pre>
+	fn type_parameter(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
+		let mut name: SimpleName;
+		let mut type_bound: NodeList<ClassOrInterfaceType> = self.empty_node_list();
+		let mut begin: JavaToken;
 		// Annotations are passed as a parameter to this grammar entry.
 		name = self.simple_name()?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_bound = self.type_bound()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			EXTENDS => {
+				type_bound = self.type_bound()?;
+			},
+			_ => {
 				self.jj_la1[30] = self.jj_gen;
 				;
 			}
@@ -1560,30 +4221,48 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return TypeParameter::new(&self.range(begin, &self.token()), name, type_bound, annotations);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_bound(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
+	/// <pre>{@code
+	/// TypeBound:
+	/// extends TypeVariable
+	/// extends ClassOrInterfaceType {AdditionalBound}
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.3
+	/// <pre>{@code
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// TypeVariable:
+	/// {Annotation} TypeIdentifier
+	/// }</pre>
+	fn type_bound(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<ClassOrInterfaceType> = self.empty_node_list();
-		let cit: ClassOrInterfaceType;
-		self.jj_consume_token()?;
+		let mut cit: ClassOrInterfaceType;
+		self.jj_consume_token(EXTENDS)?;
 		cit = self.annotated_class_or_interface_type()?;
 		ret.add(cit);
 		'label_12: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				BIT_AND => {
+				},
+				_ => {
 					self.jj_la1[31] = self.jj_gen;
 					break 'label_12;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(BIT_AND)?;
 			cit = self.annotated_class_or_interface_type()?;
 			ret.add(cit);
 		}
@@ -1591,673 +4270,699 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn class_or_interface_body(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.6
+	/// <pre>{@code
+	/// ClassBody:
+	/// { {ClassBodyDeclaration} }
+	/// ClassBodyDeclaration:
+	/// ClassMemberDeclaration
+	/// InstanceInitializer
+	/// StaticInitializer
+	/// ConstructorDeclaration
+	/// ClassMemberDeclaration:
+	/// FieldDeclaration
+	/// MethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.1.4
+	/// <pre>{@code
+	/// InterfaceBody:
+	/// { {InterfaceMemberDeclaration} }
+	/// InterfaceMemberDeclaration:
+	/// ConstantDeclaration
+	/// InterfaceMethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	fn class_or_interface_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let member: BodyDeclaration;
-		self.jj_consume_token()?;
+		let mut member: BodyDeclaration;
+		self.jj_consume_token(LBRACE)?;
 		'label_13: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				LBRACE => {
+				},
+				SEMICOLON => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+				},
+				_ => {
 					self.jj_la1[32] = self.jj_gen;
 					break 'label_13;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						member = self.class_or_interface_body_declaration()?;
-						ret.add(member);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				LBRACE => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					member = self.class_or_interface_body_declaration()?;
+					ret.add(member);
+				},
+				SEMICOLON => {
+					self.jj_consume_token(SEMICOLON)?;
+				},
+				_ => {
 					self.jj_la1[33] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn record_body(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// Everything that can go into a "regular" class or interface declaration,
+	/// can also (usually) be included within a record.
+	/// Exceptions to this are handled within the validators.
+	/// Note: This is HEAVILY based on ClassOrInterfaceBody() and ClassOrInterfaceBodyDeclaration(),
+	/// and there may be some scope/potential to optimise this and merge some parts together.
+	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
+	fn record_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let member: BodyDeclaration;
-		self.jj_consume_token()?;
+		let mut member: BodyDeclaration;
+		self.jj_consume_token(LBRACE)?;
 		'label_14: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				LBRACE => {
+				},
+				SEMICOLON => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+				},
+				_ => {
 					self.jj_la1[34] = self.jj_gen;
 					break 'label_14;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						member = self.record_body_declaration()?;
-						ret.add(member);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				LBRACE => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					member = self.record_body_declaration()?;
+					ret.add(member);
+				},
+				SEMICOLON => {
+					self.jj_consume_token(SEMICOLON)?;
+				},
+				_ => {
 					self.jj_la1[35] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn record_body_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		let modifiers: ModifierHolder;
-		let ret: BodyDeclaration<?>;
+	/// Almost identical to ClassOrInterfaceBodyDeclaration, but:
+	/// - with a CompactConstructorDeclaration
+	/// As a result, there may be some scope/potential to optimize this and merge some parts together.
+	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
+	/// <pre>{@code
+	/// RecordBody:
+	/// { {RecordBodyDeclaration} }
+	/// RecordBodyDeclaration:
+	/// ClassBodyDeclaration
+	/// CompactConstructorDeclaration
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
+	/// <pre>{@code
+	/// ClassBodyDeclaration:
+	/// ClassMemberDeclaration
+	/// InstanceInitializer
+	/// StaticInitializer
+	/// ConstructorDeclaration
+	/// ClassMemberDeclaration:
+	/// FieldDeclaration
+	/// MethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	fn record_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+		let mut modifiers: ModifierHolder;
+		let mut ret: BodyDeclaration<?>;
 		if self.jj_2_13(2) {
 			ret = self.initializer_declaration()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						// Just get all the modifiers out of the way. If you want to do
-						// more checks, pass the modifiers down to the member
-						modifiers = self.modifiers()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-								{
-									ret = self.class_or_interface_declaration(modifiers)?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[36] = self.jj_gen;
-								if self.jj_2_7(2147483647) {
-									ret = self.enum_declaration(modifiers)?;
-								} else if self.jj_2_8(2147483647) {
-									ret = self.record_declaration(modifiers)?;
-								} else if self.jj_2_9(2147483647) {
-									ret = self.annotation_type_declaration(modifiers)?;
-								} else if self.jj_2_10(2147483647) {
-									ret = self.compact_constructor_declaration(modifiers)?;
-								} else if self.jj_2_11(2147483647) {
-									ret = self.constructor_declaration(modifiers)?;
-								} else if self.jj_2_12(2147483647) {
-									ret = self.field_declaration(modifiers)?;
-								} else {
-									match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-											{
-												ret = self.method_declaration(modifiers)?;
-												break;
-											}
-										}
-										_ =>  {
-											self.jj_la1[37] = self.jj_gen;
-											self.jj_consume_token(-1)?;
-											return Err(ParseException::new());
-										}
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					// Just get all the modifiers out of the way. If you want to do
+					// more checks, pass the modifiers down to the member
+					modifiers = self.modifiers()?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						CLASS => {
+						},
+						INTERFACE => {
+							ret = self.class_or_interface_declaration(modifiers)?;
+						},
+						_ => {
+							self.jj_la1[36] = self.jj_gen;
+							if self.jj_2_7(2147483647) {
+								ret = self.enum_declaration(modifiers)?;
+							} else if self.jj_2_8(2147483647) {
+								ret = self.record_declaration(modifiers)?;
+							} else if self.jj_2_9(2147483647) {
+								ret = self.annotation_type_declaration(modifiers)?;
+							} else if self.jj_2_10(2147483647) {
+								ret = self.compact_constructor_declaration(modifiers)?;
+							} else if self.jj_2_11(2147483647) {
+								ret = self.constructor_declaration(modifiers)?;
+							} else if self.jj_2_12(2147483647) {
+								ret = self.field_declaration(modifiers)?;
+							} else {
+								match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+									ASSERT => {
+									},
+									BOOLEAN => {
+									},
+									BYTE => {
+									},
+									CHAR => {
+									},
+									DOUBLE => {
+									},
+									ENUM => {
+									},
+									FLOAT => {
+									},
+									INT => {
+									},
+									LONG => {
+									},
+									PERMITS => {
+									},
+									RECORD => {
+									},
+									SEALED => {
+									},
+									SHORT => {
+									},
+									STRICTFP => {
+									},
+									VOID => {
+									},
+									YIELD => {
+									},
+									REQUIRES => {
+									},
+									TO => {
+									},
+									WITH => {
+									},
+									OPEN => {
+									},
+									OPENS => {
+									},
+									USES => {
+									},
+									MODULE => {
+									},
+									EXPORTS => {
+									},
+									PROVIDES => {
+									},
+									TRANSITIVE => {
+									},
+									WHEN => {
+									},
+									IDENTIFIER => {
+									},
+									AT => {
+									},
+									LT => {
+									},
+									UNNAMED_PLACEHOLDER => {
+										ret = self.method_declaration(modifiers)?;
+									},
+									_ => {
+										self.jj_la1[37] = self.jj_gen;
+										self.jj_consume_token(-1)?;
+										return Err(ParseException::new());
 									}
 								}
 							}
 						}
-						break;
 					}
-				}
-				_ =>  {
+				},
+				_ => {
 					self.jj_la1[38] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -2268,29 +4973,30 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn compact_constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		let type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
-		let name: SimpleName;
+	/// https://openjdk.java.net/jeps/359#Grammar
+	/// <pre>{@code
+	/// CompactConstructorDeclaration:
+	/// {Annotation} {ConstructorModifier} [TypeParameters] SimpleTypeName
+	/// [Throws] ConstructorBody
+	/// }</pre>
+	fn compact_constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
+		let mut name: SimpleName;
 		let parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
-		let throws_: NodeList<ReferenceType> = self.empty_node_list();
-		let stmts: NodeList<Statement> = self.empty_node_list();
-		let begin: JavaToken = modifier.begin;
-		let block_begin: JavaToken = ;
-		let throw_type: ReferenceType;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_parameters = self.type_parameters()?;
-					begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
-					break;
-				}
-			}
-			_ =>  {
+		let mut throws_: NodeList<ReferenceType> = self.empty_node_list();
+		let mut stmts: NodeList<Statement> = self.empty_node_list();
+		let mut begin: JavaToken = modifier.begin;
+		let mut block_begin: JavaToken = INVALID;
+		let mut throw_type: ReferenceType;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LT => {
+				type_parameters = self.type_parameters()?;
+				begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
+			},
+			_ => {
 				self.jj_la1[39] = self.jj_gen;
 				;
 			}
@@ -2299,251 +5005,265 @@ impl GeneratedJavaParser {
 		name = self.simple_name()?;
 		begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
 		begin = self.or_if_invalid(begin, &self.token());
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			THROWS => {
+				self.jj_consume_token(THROWS)?;
+				throw_type = self.annotated_reference_type()?;
+				throws_ = self.add(throws_, throw_type);
+				'label_15: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						COMMA => {
+						},
+						_ => {
+							self.jj_la1[40] = self.jj_gen;
+							break 'label_15;
+						}
+					}
+					self.jj_consume_token(COMMA)?;
 					throw_type = self.annotated_reference_type()?;
 					throws_ = self.add(throws_, throw_type);
-					'label_15: while true {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[40] = self.jj_gen;
-								break 'label_15;
-							}
-						}
-						self.jj_consume_token()?;
-						throw_type = self.annotated_reference_type()?;
-						throws_ = self.add(throws_, throw_type);
-					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[41] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(LBRACE)?;
 		block_begin = self.token();
 		stmts = self.statements()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return CompactConstructorDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_parameters.list, name, throws_, BlockStmt::new(&self.range(block_begin, &self.token()), stmts));
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn class_or_interface_body_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		let modifiers: ModifierHolder;
-		let ret: BodyDeclaration<?>;
+	/// Note that {@code ClassDeclaration} and {@code InterfaceDeclaration} (in the JLS) include enum and annotation declarations.
+	/// Note that {@code InstanceInitializer} and {@code StaticInitializer} are treated as an {@code Initializer} with an
+	/// optional {@code static} modifier in JavaParser.
+	/// TODO: Investigate the {@code ClassBodyDeclaration} parts existing within an interface - is permitting this a potential problem?
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.6
+	/// <pre>{@code
+	/// ClassBody:
+	/// { {ClassBodyDeclaration} }
+	/// ClassBodyDeclaration:
+	/// ClassMemberDeclaration
+	/// InstanceInitializer
+	/// StaticInitializer
+	/// ConstructorDeclaration
+	/// ClassMemberDeclaration:
+	/// FieldDeclaration
+	/// MethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.1.4
+	/// <pre>{@code
+	/// InterfaceBody:
+	/// { {InterfaceMemberDeclaration} }
+	/// InterfaceMemberDeclaration:
+	/// ConstantDeclaration
+	/// InterfaceMethodDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }</pre>
+	fn class_or_interface_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+		let mut modifiers: ModifierHolder;
+		let mut ret: BodyDeclaration<?>;
 		if self.jj_2_19(2) {
 			ret = self.initializer_declaration()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						// Just get all the modifiers out of the way. If you want to do
-						// more checks, pass the modifiers down to the member
-						modifiers = self.modifiers()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-								{
-									ret = self.class_or_interface_declaration(modifiers)?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[42] = self.jj_gen;
-								if self.jj_2_14(2147483647) {
-									ret = self.record_declaration(modifiers)?;
-								} else if self.jj_2_15(2147483647) {
-									ret = self.enum_declaration(modifiers)?;
-								} else if self.jj_2_16(2147483647) {
-									ret = self.annotation_type_declaration(modifiers)?;
-								} else if self.jj_2_17(2147483647) {
-									ret = self.constructor_declaration(modifiers)?;
-								} else if self.jj_2_18(2147483647) {
-									ret = self.field_declaration(modifiers)?;
-								} else {
-									match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-											{
-												ret = self.method_declaration(modifiers)?;
-												break;
-											}
-										}
-										_ =>  {
-											self.jj_la1[43] = self.jj_gen;
-											self.jj_consume_token(-1)?;
-											return Err(ParseException::new());
-										}
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					// Just get all the modifiers out of the way. If you want to do
+					// more checks, pass the modifiers down to the member
+					modifiers = self.modifiers()?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						CLASS => {
+						},
+						INTERFACE => {
+							ret = self.class_or_interface_declaration(modifiers)?;
+						},
+						_ => {
+							self.jj_la1[42] = self.jj_gen;
+							if self.jj_2_14(2147483647) {
+								ret = self.record_declaration(modifiers)?;
+							} else if self.jj_2_15(2147483647) {
+								ret = self.enum_declaration(modifiers)?;
+							} else if self.jj_2_16(2147483647) {
+								ret = self.annotation_type_declaration(modifiers)?;
+							} else if self.jj_2_17(2147483647) {
+								ret = self.constructor_declaration(modifiers)?;
+							} else if self.jj_2_18(2147483647) {
+								ret = self.field_declaration(modifiers)?;
+							} else {
+								match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+									ASSERT => {
+									},
+									BOOLEAN => {
+									},
+									BYTE => {
+									},
+									CHAR => {
+									},
+									DOUBLE => {
+									},
+									ENUM => {
+									},
+									FLOAT => {
+									},
+									INT => {
+									},
+									LONG => {
+									},
+									PERMITS => {
+									},
+									RECORD => {
+									},
+									SEALED => {
+									},
+									SHORT => {
+									},
+									STRICTFP => {
+									},
+									VOID => {
+									},
+									YIELD => {
+									},
+									REQUIRES => {
+									},
+									TO => {
+									},
+									WITH => {
+									},
+									OPEN => {
+									},
+									OPENS => {
+									},
+									USES => {
+									},
+									MODULE => {
+									},
+									EXPORTS => {
+									},
+									PROVIDES => {
+									},
+									TRANSITIVE => {
+									},
+									WHEN => {
+									},
+									IDENTIFIER => {
+									},
+									AT => {
+									},
+									LT => {
+									},
+									UNNAMED_PLACEHOLDER => {
+										ret = self.method_declaration(modifiers)?;
+									},
+									_ => {
+										self.jj_la1[43] = self.jj_gen;
+										self.jj_consume_token(-1)?;
+										return Err(ParseException::new());
 									}
 								}
 							}
 						}
-						break;
 					}
-				}
-				_ =>  {
+				},
+				_ => {
 					self.jj_la1[44] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -2554,59 +5274,73 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn field_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		let partial_type: Type;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// FieldDeclaration:
+	/// {FieldModifier} UnannType VariableDeclaratorList ;
+	/// VariableDeclaratorList:
+	/// VariableDeclarator {, VariableDeclarator}
+	/// VariableDeclarator:
+	/// VariableDeclaratorId [= VariableInitializer]
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn field_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		let mut partial_type: Type;
 		let variables: NodeList<VariableDeclarator> = NodeList<VariableDeclarator>::new();
-		let val: VariableDeclarator;
+		let mut val: VariableDeclarator;
 		// Modifiers are already matched in the caller
-		partial_type = self.type(&self.empty_node_list())?;
+		partial_type = self.type_(&self.empty_node_list())?;
 		val = self.variable_declarator(partial_type)?;
 		variables.add(val);
 		'label_16: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[45] = self.jj_gen;
 					break 'label_16;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			val = self.variable_declarator(partial_type)?;
 			variables.add(val);
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		let begin: JavaToken = self.or_if_invalid(modifier.begin, partial_type);
 		{
 			if "" != null {
 				return FieldDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, variables);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn variable_declarator(&mut self, partial_type: &com::github::javaparser::ast::type::type::Type) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let id: Pair<SimpleName, List<ArrayBracketPair>>;
-		let init: Expression = null;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// VariableDeclarator:
+	/// VariableDeclaratorId [= VariableInitializer]
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn variable_declarator(&mut self, partial_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+		let mut id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut init: Expression = null;
 		id = self.variable_declarator_id()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					init = self.variable_initializer()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSIGN => {
+				self.jj_consume_token(ASSIGN)?;
+				init = self.variable_initializer()?;
+			},
+			_ => {
 				self.jj_la1[46] = self.jj_gen;
 				;
 			}
@@ -2615,28 +5349,46 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return VariableDeclarator::new(&self.range(id.a, &self.token()), &self.juggle_array_type(partial_type, id.b), id.a, init);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn variable_declarator_id(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::utils::pair::Pair {
-		let name: SimpleName;
-		let begin: JavaToken;
-		let array_bracket_pair: ArrayBracketPair;
-		let array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-Identifier
+	/// <pre>{@code
+	/// Identifier:
+	/// IdentifierChars but not a Keyword or BooleanLiteral or NullLiteral
+	/// IdentifierChars:
+	/// JavaLetter {JavaLetterOrDigit}
+	/// JavaLetter:
+	/// any Unicode character that is a "Java letter"
+	/// JavaLetterOrDigit:
+	/// any Unicode character that is a "Java letter-or-digit"
+	/// }</pre>
+	/// For convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-Dims
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn variable_declarator_id(&mut self) -> com::github::javaparser::utils::pair::Pair {
+		let mut name: SimpleName;
+		let mut begin: JavaToken;
+		let mut array_bracket_pair: ArrayBracketPair;
+		let mut array_bracket_pairs: Vec<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
 		name = self.simple_name()?;
 		begin = self.token();
 		'label_17: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LBRACKET => {
+				},
+				AT => {
+				},
+				_ => {
 					self.jj_la1[47] = self.jj_gen;
 					break 'label_17;
 				}
@@ -2644,132 +5396,130 @@ impl GeneratedJavaParser {
 			array_bracket_pair = self.array_bracket_pair(Origin.NAME)?;
 			array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
 		}
-		if  {
+		if store_tokens {
 			name.set_token_range(&name.get_token_range().get().with_end(&self.token())?);
 		}
 		{
 			if "" != null {
 				return Pair::new(name, array_bracket_pairs);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn variable_initializer(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					ret = self.array_initializer()?;
-					break;
-				}
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.expression()?;
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
+	/// <pre>{@code
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn variable_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LBRACE => {
+				ret = self.array_initializer()?;
+			},
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				ret = self.expression()?;
+			},
+			_ => {
 				self.jj_la1[48] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -2779,182 +5529,194 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn array_initializer(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		let values: NodeList<Expression> = self.empty_node_list();
-		let val: Expression;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// An array initializer is written as a comma-separated list of expressions, enclosed by braces { and }.
+	/// A trailing comma may appear after the last expression in an array initializer and is ignored.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-10.html#jls-10.6
+	/// <pre>{@code
+	/// ArrayInitializer:
+	/// { [VariableInitializerList] [,] }
+	/// VariableInitializerList:
+	/// VariableInitializer {, VariableInitializer}
+	/// }</pre>
+	/// <pre>{@code
+	/// VariableInitializer:
+	/// Expression
+	/// ArrayInitializer
+	/// }</pre>
+	fn array_initializer(&mut self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+		let mut values: NodeList<Expression> = self.empty_node_list();
+		let mut val: Expression;
+		let mut begin: JavaToken;
+		self.jj_consume_token(LBRACE)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			LBRACE => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				val = self.variable_initializer()?;
+				values = self.add(values, val);
+				'label_18: while true {
+					if self.jj_2_20(2) {} else {
+						break 'label_18;
+					}
+					self.jj_consume_token(COMMA)?;
 					val = self.variable_initializer()?;
 					values = self.add(values, val);
-					'label_18: while true {
-						if self.jj_2_20(2) {
-						} else {
-							break 'label_18;
-						}
-						self.jj_consume_token()?;
-						val = self.variable_initializer()?;
-						values = self.add(values, val);
-					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[49] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			COMMA => {
+				self.jj_consume_token(COMMA)?;
+			},
+			_ => {
 				self.jj_la1[50] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ArrayInitializerExpr::new(&self.range(begin, &self.token()), values);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		let type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
-		let type: Type;
-		let name: SimpleName;
-		let parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
-		let array_bracket_pair: ArrayBracketPair;
-		let array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
-		let throws_: NodeList<ReferenceType> = self.empty_node_list();
-		let body: BlockStmt = null;
-		let annotations: NodeList<AnnotationExpr>;
-		let begin: JavaToken = modifier.begin;
-		let throw_type: ReferenceType;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_parameters = self.type_parameters()?;
-					begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// <pre>{@code
+	/// MethodDeclaration:
+	/// {MethodModifier} MethodHeader MethodBody
+	/// MethodHeader:
+	/// Result MethodDeclarator [Throws]
+	/// TypeParameters {Annotation} Result MethodDeclarator [Throws]
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
+		let mut type_: Type;
+		let mut name: SimpleName;
+		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
+		let mut array_bracket_pair: ArrayBracketPair;
+		let mut array_bracket_pairs: Vec<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut throws_: NodeList<ReferenceType> = self.empty_node_list();
+		let mut body: BlockStmt = null;
+		let mut annotations: NodeList<AnnotationExpr>;
+		let mut begin: JavaToken = modifier.begin;
+		let mut throw_type: ReferenceType;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LT => {
+				type_parameters = self.type_parameters()?;
+				begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
+			},
+			_ => {
 				self.jj_la1[51] = self.jj_gen;
 				;
 			}
@@ -2962,20 +5724,17 @@ impl GeneratedJavaParser {
 		annotations = self.annotations()?;
 		modifier.annotations.add_all(annotations);
 		begin = self.or_if_invalid(begin, &self.node_list_begin(annotations));
-		type = self.result_type(&self.empty_node_list())?;
-		begin = self.or_if_invalid(begin, type);
+		type_ = self.result_type(&self.empty_node_list())?;
+		begin = self.or_if_invalid(begin, type_);
 		name = self.simple_name()?;
 		parameters = self.parameters()?;
 		'label_19: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LBRACKET => {
+				},
+				AT => {
+				},
+				_ => {
 					self.jj_la1[52] = self.jj_gen;
 					break 'label_19;
 				}
@@ -2983,331 +5742,352 @@ impl GeneratedJavaParser {
 			array_bracket_pair = self.array_bracket_pair(Origin.NAME)?;
 			array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			THROWS => {
+				self.jj_consume_token(THROWS)?;
+				throw_type = self.annotated_reference_type()?;
+				throws_ = self.add(throws_, throw_type);
+				'label_20: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						COMMA => {
+						},
+						_ => {
+							self.jj_la1[53] = self.jj_gen;
+							break 'label_20;
+						}
+					}
+					self.jj_consume_token(COMMA)?;
 					throw_type = self.annotated_reference_type()?;
 					throws_ = self.add(throws_, throw_type);
-					'label_20: while true {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[53] = self.jj_gen;
-								break 'label_20;
-							}
-						}
-						self.jj_consume_token()?;
-						throw_type = self.annotated_reference_type()?;
-						throws_ = self.add(throws_, throw_type);
-					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[54] = self.jj_gen;
 				;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					body = self.block()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LBRACE => {
+				body = self.block()?;
+			},
+			SEMICOLON => {
+				self.jj_consume_token(SEMICOLON)?;
+			},
+			_ => {
 				self.jj_la1[55] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
 		}
-		type = self.juggle_array_type(type, array_bracket_pairs);
+		type_ = self.juggle_array_type(type_, array_bracket_pairs);
 		{
 			if "" != null {
-				return MethodDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_parameters.list, type, name, parameters.a, throws_, body, parameters.b);
+				return MethodDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_parameters.list, type_, name, parameters.a, throws_, body, parameters.b);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotated_reference_type(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::reference_type::ReferenceType {
-		let annotations: NodeList<AnnotationExpr>;
-		let type: ReferenceType;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn annotated_reference_type(&self) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
+		let mut annotations: NodeList<AnnotationExpr>;
+		let mut type_: ReferenceType;
 		annotations = self.annotations()?;
-		type = self.reference_type(annotations)?;
+		type_ = self.reference_type(annotations)?;
 		{
 			if "" != null {
-				return type;
+				return type_;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotated_type(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type::Type {
-		let annotations: NodeList<AnnotationExpr>;
-		let type: Type;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn annotated_type(&self) -> com::github::javaparser::ast::type::type::Type {
+		let mut annotations: NodeList<AnnotationExpr>;
+		let mut type_: Type;
 		annotations = self.annotations()?;
-		type = self.type(annotations)?;
+		type_ = self.type_(annotations)?;
 		{
 			if "" != null {
-				return type;
+				return type_;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn parameters(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::utils::pair::Pair {
-		let ret: NodeList<Parameter> = self.empty_node_list();
-		let par: Parameter;
-		let rp: ReceiverParameter = null;
-		self.jj_consume_token()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					if self.jj_2_21(2147483647) {
-						rp = self.receiver_parameter()?;
-					} else {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									par = self.parameter()?;
-									ret = self.add(ret, par);
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[56] = self.jj_gen;
-								self.jj_consume_token(-1)?;
-								return Err(ParseException::new());
-							}
+	/// The JLS refers to parameters as {@code FormalParameter}.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
+	/// <pre>{@code
+	/// FormalParameterList:
+	/// FormalParameter {, FormalParameter}
+	/// FormalParameter:
+	/// {VariableModifier} UnannType VariableDeclaratorId
+	/// VariableArityParameter
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
+	/// <pre>{@code
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn parameters(&mut self) -> com::github::javaparser::utils::pair::Pair {
+		let mut ret: NodeList<Parameter> = self.empty_node_list();
+		let mut par: Parameter;
+		let mut rp: ReceiverParameter = null;
+		self.jj_consume_token(LPAREN)?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ABSTRACT => {
+			},
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			_DEFAULT => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FINAL => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NATIVE => {
+			},
+			NON_SEALED => {
+			},
+			PERMITS => {
+			},
+			PRIVATE => {
+			},
+			PROTECTED => {
+			},
+			PUBLIC => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STATIC => {
+			},
+			STRICTFP => {
+			},
+			SYNCHRONIZED => {
+			},
+			TRANSIENT => {
+			},
+			VOLATILE => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			AT => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				if self.jj_2_21(2147483647) {
+					rp = self.receiver_parameter()?;
+				} else {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ABSTRACT => {
+						},
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						_DEFAULT => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FINAL => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						NATIVE => {
+						},
+						NON_SEALED => {
+						},
+						PERMITS => {
+						},
+						PRIVATE => {
+						},
+						PROTECTED => {
+						},
+						PUBLIC => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STATIC => {
+						},
+						STRICTFP => {
+						},
+						SYNCHRONIZED => {
+						},
+						TRANSIENT => {
+						},
+						VOLATILE => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						IDENTIFIER => {
+						},
+						AT => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							par = self.parameter()?;
+							ret = self.add(ret, par);
+						},
+						_ => {
+							self.jj_la1[56] = self.jj_gen;
+							self.jj_consume_token(-1)?;
+							return Err(ParseException::new());
 						}
 					}
-					'label_21: while true {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[57] = self.jj_gen;
-								break 'label_21;
-							}
-						}
-						self.jj_consume_token()?;
-						par = self.parameter()?;
-						ret = self.add(ret, par);
-					}
-					break;
 				}
-			}
-			_ =>  {
+				'label_21: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						COMMA => {
+						},
+						_ => {
+							self.jj_la1[57] = self.jj_gen;
+							break 'label_21;
+						}
+					}
+					self.jj_consume_token(COMMA)?;
+					par = self.parameter()?;
+					ret = self.add(ret, par);
+				}
+			},
+			_ => {
 				self.jj_la1[58] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
 		{
 			if "" != null {
 				return Pair::new(ret, rp);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn lambda_parameters(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Parameter> = null;
-		let par: Parameter;
+	/// Note: Similar, but not identical to, {@code FormalParameter}.
+	/// Note: Distinction between {@code LambdaParameters} and {@code InferredLambdaParameters} is presence of types.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.1
+	/// <pre>{@code
+	/// LambdaParameters:
+	/// ( [LambdaParameterList] )
+	/// Identifier
+	/// LambdaParameterList:
+	/// LambdaParameter {, LambdaParameter}
+	/// Identifier {, Identifier}
+	/// LambdaParameter:
+	/// {VariableModifier} LambdaParameterType VariableDeclaratorId
+	/// VariableArityParameter
+	/// LambdaParameterType:
+	/// UnannType
+	/// var
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<Parameter> = null;
+		let mut par: Parameter;
 		par = self.parameter()?;
 		ret = self.add(ret, par);
 		'label_22: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[59] = self.jj_gen;
 					break 'label_22;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			par = self.parameter()?;
 			ret = self.add(ret, par);
 		}
@@ -3315,29 +6095,53 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn inferred_lambda_parameters(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Parameter> = null;
-		let id: Pair<SimpleName, List<ArrayBracketPair>>;
+	/// Note: Similar, but not identical to, {@code FormalParameter}.
+	/// Note: Distinction between {@code LambdaParameters} and {@code InferredLambdaParameters} is presence of types.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.1
+	/// <pre>{@code
+	/// LambdaParameters:
+	/// ( [LambdaParameterList] )
+	/// Identifier
+	/// LambdaParameterList:
+	/// LambdaParameter {, LambdaParameter}
+	/// Identifier {, Identifier}
+	/// LambdaParameter:
+	/// {VariableModifier} LambdaParameterType VariableDeclaratorId
+	/// VariableArityParameter
+	/// LambdaParameterType:
+	/// UnannType
+	/// var
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn inferred_lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<Parameter> = null;
+		let mut id: Pair<SimpleName, Vec<ArrayBracketPair>>;
 		id = self.variable_declarator_id()?;
 		ret = self.add(ret, Parameter::new(&self.range(id.a, id.a), NodeList<Modifier>::new(), &self.empty_node_list(), UnknownType::new(), false, &self.empty_node_list(), id.a));
 		'label_23: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
 					self.jj_la1[60] = self.jj_gen;
 					break 'label_23;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			id = self.variable_declarator_id()?;
 			ret = self.add(ret, Parameter::new(&self.range(id.a, id.a), NodeList<Modifier>::new(), &self.empty_node_list(), UnknownType::new(), false, &self.empty_node_list(), id.a));
 		}
@@ -3345,31 +6149,37 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn parameter(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::parameter::Parameter {
-		let modifier: ModifierHolder;
-		let partial_type: Type;
-		let is_var_arg: bool = false;
-		let id: Pair<SimpleName, List<ArrayBracketPair>>;
-		let var_arg_annotations: NodeList<AnnotationExpr> = self.empty_node_list();
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
+	/// <pre>{@code
+	/// FormalParameter:
+	/// {VariableModifier} UnannType VariableDeclaratorId
+	/// VariableArityParameter
+	/// VariableArityParameter:
+	/// {VariableModifier} UnannType {Annotation} ... Identifier
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// }</pre>
+	fn parameter(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter {
+		let mut modifier: ModifierHolder;
+		let mut partial_type: Type;
+		let mut is_var_arg: bool = false;
+		let mut id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut var_arg_annotations: NodeList<AnnotationExpr> = self.empty_node_list();
 		modifier = self.modifiers()?;
-		partial_type = self.type(&self.empty_node_list())?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-				{
-					var_arg_annotations = self.annotations()?;
-					self.jj_consume_token()?;
-					is_var_arg = true;
-					break;
-				}
-			}
-			_ =>  {
+		partial_type = self.type_(&self.empty_node_list())?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ELLIPSIS => {
+			},
+			AT => {
+				var_arg_annotations = self.annotations()?;
+				self.jj_consume_token(ELLIPSIS)?;
+				is_var_arg = true;
+			},
+			_ => {
 				self.jj_la1[61] = self.jj_gen;
 				;
 			}
@@ -3380,63 +6190,94 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return Parameter::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, &self.juggle_array_type(partial_type, id.b), is_var_arg, var_arg_annotations, id.a);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn receiver_parameter(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		let partial_type: Type;
-		let id: Name;
-		let annotations: NodeList<AnnotationExpr> = self.empty_node_list();
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
+	/// <pre>{@code
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn receiver_parameter(&self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+		let mut partial_type: Type;
+		let mut id: Name;
+		let mut annotations: NodeList<AnnotationExpr> = self.empty_node_list();
 		annotations = self.annotations()?;
-		partial_type = self.type(&self.empty_node_list())?;
+		partial_type = self.type_(&self.empty_node_list())?;
 		id = self.receiver_parameter_id()?;
 		{
 			if "" != null {
 				return ReceiverParameter::new(&self.range(partial_type, &self.token()), annotations, partial_type, id);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn receiver_parameter_id(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::name::Name {
-		let ret: Name = null;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
+	/// <pre>{@code
+	/// MethodDeclarator:
+	/// Identifier ( [ReceiverParameter ,] [FormalParameterList] ) [Dims]
+	/// ReceiverParameter:
+	/// {Annotation} UnannType [Identifier .] this
+	/// }</pre>
+	fn receiver_parameter_id(&self) -> com::github::javaparser::ast::expr::name::Name {
+		let mut ret: Name = null;
 		if self.jj_2_22(2147483647) {
 			ret = self.name()?;
-			self.jj_consume_token()?;
+			self.jj_consume_token(DOT)?;
 		} else {
 			;
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(THIS)?;
 		{
 			if "" != null {
 				return Name::new(&self.token_range(), ret, self.token.image);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		let type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
-		let name: SimpleName;
-		let parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
-		let throws_: NodeList<ReferenceType> = self.empty_node_list();
-		let stmts: NodeList<Statement> = self.empty_node_list();
-		let begin: JavaToken = modifier.begin;
-		let block_begin: JavaToken = ;
-		let throw_type: ReferenceType;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_parameters = self.type_parameters()?;
-					begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8
+	/// <pre>{@code
+	/// ConstructorDeclaration:
+	/// {ConstructorModifier} ConstructorDeclarator [Throws] ConstructorBody
+	/// ConstructorDeclarator:
+	/// [TypeParameters] SimpleTypeName ( [ReceiverParameter ,] [FormalParameterList] )
+	/// SimpleTypeName:
+	/// TypeIdentifier
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-ConstructorBody
+	/// <pre>{@code
+	/// ConstructorBody:
+	/// { [BlockStatements] ConstructorInvocation [BlockStatements] }
+	/// { [BlockStatements] }
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7.1
+	/// <pre>{@code
+	/// ExplicitConstructorInvocation:
+	/// [TypeArguments] this ( [ArgumentList] ) ;
+	/// [TypeArguments] super ( [ArgumentList] ) ;
+	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
+	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
+	/// }</pre>
+	fn constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
+		let mut name: SimpleName;
+		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
+		let mut throws_: NodeList<ReferenceType> = self.empty_node_list();
+		let mut stmts: NodeList<Statement> = self.empty_node_list();
+		let mut begin: JavaToken = modifier.begin;
+		let mut block_begin: JavaToken = INVALID;
+		let mut throw_type: ReferenceType;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LT => {
+				type_parameters = self.type_parameters()?;
+				begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
+			},
+			_ => {
 				self.jj_la1[62] = self.jj_gen;
 				;
 			}
@@ -3446,192 +6287,191 @@ impl GeneratedJavaParser {
 		begin = self.or_if_invalid(begin, &type_parameters.range.get_begin());
 		begin = self.or_if_invalid(begin, &self.token());
 		parameters = self.parameters()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			THROWS => {
+				self.jj_consume_token(THROWS)?;
+				throw_type = self.annotated_reference_type()?;
+				throws_ = self.add(throws_, throw_type);
+				'label_24: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						COMMA => {
+						},
+						_ => {
+							self.jj_la1[63] = self.jj_gen;
+							break 'label_24;
+						}
+					}
+					self.jj_consume_token(COMMA)?;
 					throw_type = self.annotated_reference_type()?;
 					throws_ = self.add(throws_, throw_type);
-					'label_24: while true {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[63] = self.jj_gen;
-								break 'label_24;
-							}
-						}
-						self.jj_consume_token()?;
-						throw_type = self.annotated_reference_type()?;
-						throws_ = self.add(throws_, throw_type);
-					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[64] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(LBRACE)?;
 		block_begin = self.token();
 		stmts = self.statements()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ConstructorDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_parameters.list, name, parameters.a, throws_, BlockStmt::new(&self.range(block_begin, &self.token()), stmts), parameters.b);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn explicit_constructor_invocation(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		let is_this: bool = false;
-		let args: NodeList<Expression>;
-		let expr: Expression = null;
-		let type_args: RangedList<Type> = RangedList<Type>::new(null);
-		let begin: JavaToken = ;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7.1
+	/// <pre>{@code
+	/// ExplicitConstructorInvocation:
+	/// [TypeArguments] this ( [ArgumentList] ) ;
+	/// [TypeArguments] super ( [ArgumentList] ) ;
+	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
+	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
+	/// }</pre>
+	/// The same, but aligned on {@code super}, to emphasise how this grammar relates:
+	/// <pre>{@code
+	/// ExplicitConstructorInvocation:
+	/// [TypeArguments] this ( [ArgumentList] ) ;
+	/// [TypeArguments] super ( [ArgumentList] ) ;
+	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
+	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
+	/// }</pre>
+	fn explicit_constructor_invocation(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+		let mut is_this: bool = false;
+		let mut args: NodeList<Expression>;
+		let mut expr: Expression = null;
+		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
+		let mut begin: JavaToken = INVALID;
 		if self.jj_2_24(2147483647) {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						type_args = self.type_arguments()?;
-						begin = type_args.range.get_begin();
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LT => {
+					type_args = self.type_arguments()?;
+					begin = type_args.range.get_begin();
+				},
+				_ => {
 					self.jj_la1[65] = self.jj_gen;
 					;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(THIS)?;
 			begin = self.or_if_invalid(begin, &self.token());
 			is_this = true;
 			args = self.arguments()?;
-			self.jj_consume_token()?;
+			self.jj_consume_token(SEMICOLON)?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						if self.jj_2_23(2147483647) {
-							expr = self.primary_expression_without_super_suffix()?;
-							self.jj_consume_token()?;
-							begin = self.or_if_invalid(begin, expr);
-						} else {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					if self.jj_2_23(2147483647) {
+						expr = self.primary_expression_without_super_suffix()?;
+						self.jj_consume_token(DOT)?;
+						begin = self.or_if_invalid(begin, expr);
+					} else {
+						;
+					}
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						LT => {
+							type_args = self.type_arguments()?;
+							begin = self.or_if_invalid(begin, &type_args.range.get_begin());
+						},
+						_ => {
+							self.jj_la1[66] = self.jj_gen;
 							;
 						}
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									type_args = self.type_arguments()?;
-									begin = self.or_if_invalid(begin, &type_args.range.get_begin());
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[66] = self.jj_gen;
-								;
-							}
-						}
-						self.jj_consume_token()?;
-						begin = self.or_if_invalid(begin, &self.token());
-						args = self.arguments()?;
-						self.jj_consume_token()?;
-						break;
 					}
-				}
-				_ =>  {
+					self.jj_consume_token(SUPER)?;
+					begin = self.or_if_invalid(begin, &self.token());
+					args = self.arguments()?;
+					self.jj_consume_token(SEMICOLON)?;
+				},
+				_ => {
 					self.jj_la1[67] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -3642,17 +6482,44 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ExplicitConstructorInvocationStmt::new(&self.range(begin, &self.token()), type_args.list, is_this, expr, args);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn statements(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Statement> = self.empty_node_list();
-		let stmt: Statement;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.5
+	/// <pre>{@code
+	/// Statement:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatement
+	/// IfThenStatement
+	/// IfThenElseStatement
+	/// WhileStatement
+	/// ForStatement
+	/// StatementNoShortIf:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatementNoShortIf
+	/// IfThenElseStatementNoShortIf
+	/// WhileStatementNoShortIf
+	/// ForStatementNoShortIf
+	/// StatementWithoutTrailingSubstatement:
+	/// Block
+	/// EmptyStatement
+	/// ExpressionStatement
+	/// AssertStatement
+	/// SwitchStatement
+	/// DoStatement
+	/// BreakStatement
+	/// ContinueStatement
+	/// ReturnStatement
+	/// SynchronizedStatement
+	/// ThrowStatement
+	/// TryStatement
+	/// YieldStatement
+	/// }</pre>
+	fn statements(&self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<Statement> = self.empty_node_list();
+		let mut stmt: Statement;
 		'label_25: while true {
-			if self.jj_2_25(2) {
-			} else {
+			if self.jj_2_25(2) {} else {
 				break 'label_25;
 			}
 			stmt = self.block_statement()?;
@@ -3662,25 +6529,30 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn initializer_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		let body: BlockStmt;
-		let begin: JavaToken = ;
-		let is_static: bool = false;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					is_static = true;
-					begin = self.token();
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.6
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.
+	/// <pre>{@code
+	/// InstanceInitializer:
+	/// Block
+	/// }</pre>
+	/// <pre>{@code
+	/// StaticInitializer:
+	/// static Block
+	/// }</pre>
+	fn initializer_declaration(&mut self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		let mut body: BlockStmt;
+		let mut begin: JavaToken = INVALID;
+		let mut is_static: bool = false;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			STATIC => {
+				self.jj_consume_token(STATIC)?;
+				is_static = true;
+				begin = self.token();
+			},
+			_ => {
 				self.jj_la1[68] = self.jj_gen;
 				;
 			}
@@ -3691,38 +6563,42 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return InitializerDeclaration::new(&self.range(begin, &self.token()), is_static, body);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type::Type {
-		let ret: Type;
+	/*
+	 * Type, name and expression syntax follows.
+	 */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
+	/// <pre>{@code
+	/// Type:
+	/// PrimitiveType
+	/// ReferenceType
+	/// }<pre>
+	fn type_(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type {
+		let mut ret: Type;
 		if self.jj_2_26(2147483647) {
 			ret = self.reference_type(annotations)?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.primitive_type(annotations)?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				SHORT => {
+					ret = self.primitive_type(annotations)?;
+				},
+				_ => {
 					self.jj_la1[69] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -3733,98 +6609,114 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn reference_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::reference_type::ReferenceType {
-		let type: Type;
-		let array_bracket_pair: ArrayBracketPair;
-		let array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					// Note that an array of primitives is considered a reference type.
-					type = self.primitive_type(annotations)?;
-					'label_26: while true {
-						array_bracket_pair = self.array_bracket_pair(Origin.TYPE)?;
-						array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
-						if self.jj_2_27(2147483647) {
-						} else {
-							break 'label_26;
-						}
+	/// // TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	/// Note that an array of primitives is considered a reference type.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
+	/// <pre>{@code
+	/// ReferenceType:
+	/// ClassOrInterfaceType
+	/// TypeVariable
+	/// ArrayType
+	/// ClassOrInterfaceType:
+	/// ClassType
+	/// InterfaceType
+	/// ClassType:
+	/// {Annotation} TypeIdentifier [TypeArguments]
+	/// PackageName . {Annotation} TypeIdentifier [TypeArguments]
+	/// ClassOrInterfaceType . {Annotation} TypeIdentifier [TypeArguments]
+	/// InterfaceType:
+	/// ClassType
+	/// TypeVariable:
+	/// {Annotation} TypeIdentifier
+	/// ArrayType:
+	/// PrimitiveType Dims
+	/// ClassOrInterfaceType Dims
+	/// TypeVariable Dims
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn reference_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
+		let mut type_: Type;
+		let mut array_bracket_pair: ArrayBracketPair;
+		let mut array_bracket_pairs: Vec<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			SHORT => {
+				// Note that an array of primitives is considered a reference type.
+				type_ = self.primitive_type(annotations)?;
+				'label_26: while true {
+					array_bracket_pair = self.array_bracket_pair(Origin.TYPE)?;
+					array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
+					if self.jj_2_27(2147483647) {} else {
+						break 'label_26;
 					}
-					break;
 				}
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					type = self.class_or_interface_type(annotations)?;
-					'label_27: while true {
-						if self.jj_2_28(2147483647) {
-						} else {
-							break 'label_27;
-						}
-						array_bracket_pair = self.array_bracket_pair(Origin.TYPE)?;
-						array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
+			},
+			ASSERT => {
+			},
+			ENUM => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				type_ = self.class_or_interface_type(annotations)?;
+				'label_27: while true {
+					if self.jj_2_28(2147483647) {} else {
+						break 'label_27;
 					}
-					break;
+					array_bracket_pair = self.array_bracket_pair(Origin.TYPE)?;
+					array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[70] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -3832,103 +6724,105 @@ impl GeneratedJavaParser {
 		}
 		{
 			if "" != null {
-				return com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(type, array_bracket_pairs) as ReferenceType;
+				return com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(type_, array_bracket_pairs) as ReferenceType;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn array_bracket_pair(&self, origin: &com::github::javaparser::ast::type::array_type::Origin) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
-		let annotations: NodeList<AnnotationExpr>;
-		let begin: JavaToken = ;
+	/// Array bracket pairs is referred to as {@code Dims} within the JLS.
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn array_bracket_pair(&self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+		let mut annotations: NodeList<AnnotationExpr>;
+		let mut begin: JavaToken = INVALID;
 		annotations = self.annotations()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(LBRACKET)?;
 		begin = self.or_if_invalid(begin, &self.token());
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACKET)?;
 		{
 			if "" != null {
 				return ArrayBracketPair::new(&self.range(begin, &self.token()), origin, annotations);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn intersection_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::intersection_type::IntersectionType {
-		let begin: JavaToken = ;
-		let element_type: ReferenceType;
-		let elements: NodeList<ReferenceType> = self.empty_node_list();
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.9
+	/// <blockquote>
+	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
+	/// </blockquote>
+	fn intersection_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::intersection_type::IntersectionType {
+		let mut begin: JavaToken = INVALID;
+		let mut element_type: ReferenceType;
+		let mut elements: NodeList<ReferenceType> = self.empty_node_list();
 		element_type = self.reference_type(annotations)?;
 		begin = self.or_if_invalid(begin, element_type);
 		elements = self.add(elements, element_type);
-		self.jj_consume_token()?;
+		self.jj_consume_token(BIT_AND)?;
 		'label_28: while true {
 			element_type = self.annotated_reference_type()?;
 			elements = self.add(elements, element_type);
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+				},
+				_ => {
 					self.jj_la1[71] = self.jj_gen;
 					break 'label_28;
 				}
@@ -3938,31 +6832,29 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return IntersectionType::new(&self.range(begin, &self.token()), elements);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotated_class_or_interface_type(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		let cit: ClassOrInterfaceType;
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn annotated_class_or_interface_type(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		let mut cit: ClassOrInterfaceType;
 		annotations = self.annotations()?;
 		cit = self.class_or_interface_type(annotations)?;
 		{
 			if "" != null {
 				return cit;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn class_or_interface_type(&self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
-		let ret: ClassOrInterfaceType;
-		let name: SimpleName;
-		let type_args: RangedList<Type> = RangedList<Type>::new(null);
-		let begin: JavaToken;
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
+	fn class_or_interface_type(&self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+		let mut ret: ClassOrInterfaceType;
+		let mut name: SimpleName;
+		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
+		let mut begin: JavaToken;
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		name = self.simple_name()?;
 		begin = self.token();
 		if self.jj_2_29(2) {
@@ -3973,11 +6865,10 @@ impl GeneratedJavaParser {
 		ret = ClassOrInterfaceType::new(&self.range(begin, &self.token()), null, name, type_args.list, first_annotations);
 		type_args = RangedList<Type>::new(null);
 		'label_29: while true {
-			if self.jj_2_30(2) {
-			} else {
+			if self.jj_2_30(2) {} else {
 				break 'label_29;
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(DOT)?;
 			annotations = self.annotations()?;
 			name = self.simple_name()?;
 			if self.jj_2_31(2) {
@@ -3992,186 +6883,190 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_arguments(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ranged_list::RangedList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
+	/// <pre>{@code
+	/// TypeArguments:
+	/// < TypeArgumentList >
+	/// TypeArgumentList:
+	/// TypeArgument {, TypeArgument}
+	/// TypeArgument:
+	/// ReferenceType
+	/// Wildcard
+	/// }<pre>
+	fn type_arguments(&mut self) -> com::github::javaparser::ranged_list::RangedList {
 		let ret: RangedList<Type> = RangedList<Type>::new(NodeList<Type>::new());
-		let type: Type;
-		self.jj_consume_token()?;
+		let mut type_: Type;
+		self.jj_consume_token(LT)?;
 		ret.begin_at(&self.token());
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					type = self.type_argument()?;
-					ret.add(type);
-					'label_30: while true {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[72] = self.jj_gen;
-								break 'label_30;
-							}
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			AT => {
+			},
+			HOOK => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				type_ = self.type_argument()?;
+				ret.add(type_);
+				'label_30: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						COMMA => {
+						},
+						_ => {
+							self.jj_la1[72] = self.jj_gen;
+							break 'label_30;
 						}
-						self.jj_consume_token()?;
-						type = self.type_argument()?;
-						ret.add(type);
 					}
-					break;
+					self.jj_consume_token(COMMA)?;
+					type_ = self.type_argument()?;
+					ret.add(type_);
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[73] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(GT)?;
 		ret.end_at(&self.token());
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_argument(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type::Type {
-		let ret: Type;
-		let annotations: NodeList<AnnotationExpr>;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
+	/// <pre>{@code
+	/// TypeArguments:
+	/// < TypeArgumentList >
+	/// TypeArgumentList:
+	/// TypeArgument {, TypeArgument}
+	/// TypeArgument:
+	/// ReferenceType
+	/// Wildcard
+	/// }<pre>
+	fn type_argument(&mut self) -> com::github::javaparser::ast::type::type::Type {
+		let mut ret: Type;
+		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.type(annotations)?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					ret = self.wildcard(annotations)?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				ret = self.type_(annotations)?;
+			},
+			HOOK => {
+				ret = self.wildcard(annotations)?;
+			},
+			_ => {
 				self.jj_la1[74] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -4181,50 +7076,47 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn wildcard(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::wildcard_type::WildcardType {
-		let ext: ReferenceType = null;
-		let sup: ReferenceType = null;
-		let begin: JavaToken;
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
+	/// <pre>{@code
+	/// Wildcard:
+	/// {Annotation} ? [WildcardBounds]
+	/// WildcardBounds:
+	/// extends ReferenceType
+	/// super ReferenceType
+	/// }<pre>
+	fn wildcard(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::wildcard_type::WildcardType {
+		let mut ext: ReferenceType = null;
+		let mut sup: ReferenceType = null;
+		let mut begin: JavaToken;
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		self.jj_consume_token(HOOK)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-				{
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								annotations = self.annotations()?;
-								ext = self.reference_type(annotations)?;
-								break;
-							}
-						}
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								annotations = self.annotations()?;
-								sup = self.reference_type(annotations)?;
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[75] = self.jj_gen;
-							self.jj_consume_token(-1)?;
-							return Err(ParseException::new());
-						}
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			EXTENDS => {
+			},
+			SUPER => {
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					EXTENDS => {
+						self.jj_consume_token(EXTENDS)?;
+						annotations = self.annotations()?;
+						ext = self.reference_type(annotations)?;
+					},
+					SUPER => {
+						self.jj_consume_token(SUPER)?;
+						annotations = self.annotations()?;
+						sup = self.reference_type(annotations)?;
+					},
+					_ => {
+						self.jj_la1[75] = self.jj_gen;
+						self.jj_consume_token(-1)?;
+						return Err(ParseException::new());
 					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[76] = self.jj_gen;
 				;
 			}
@@ -4233,71 +7125,61 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return WildcardType::new(&self.range(begin, &self.token()), ext, sup, first_annotations);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn primitive_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::primitive_type::PrimitiveType {
-		let ret: PrimitiveType;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::BOOLEAN, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::CHAR, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::BYTE, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::SHORT, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::INT, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::LONG, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::FLOAT, annotations);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::DOUBLE, annotations);
-					break;
-				}
-			}
-			_ =>  {
+	/// Note that {@code char} and {@code byte} are treated as an {@code IntegralType}, which is a subtype of {@code NumericType}.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.2
+	/// <pre>{@code
+	/// PrimitiveType:
+	/// {Annotation} NumericType
+	/// {Annotation} boolean
+	/// NumericType:
+	/// IntegralType
+	/// FloatingPointType
+	/// IntegralType:
+	/// (one of)
+	/// byte short int long char
+	/// FloatingPointType:
+	/// (one of)
+	/// float double
+	/// }<pre>
+	fn primitive_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType {
+		let mut ret: PrimitiveType;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			BOOLEAN => {
+				self.jj_consume_token(BOOLEAN)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::BOOLEAN, annotations);
+			},
+			CHAR => {
+				self.jj_consume_token(CHAR)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::CHAR, annotations);
+			},
+			BYTE => {
+				self.jj_consume_token(BYTE)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::BYTE, annotations);
+			},
+			SHORT => {
+				self.jj_consume_token(SHORT)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::SHORT, annotations);
+			},
+			INT => {
+				self.jj_consume_token(INT)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::INT, annotations);
+			},
+			LONG => {
+				self.jj_consume_token(LONG)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::LONG, annotations);
+			},
+			FLOAT => {
+				self.jj_consume_token(FLOAT)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::FLOAT, annotations);
+			},
+			DOUBLE => {
+				self.jj_consume_token(DOUBLE)?;
+				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::DOUBLE, annotations);
+			},
+			_ => {
 				self.jj_la1[77] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -4307,82 +7189,80 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn result_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type::Type {
-		let ret: Type;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = VoidType::new(&self.token_range());
-					break;
-				}
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.type(annotations)?;
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.5
+	/// <pre>{@code
+	/// Result:
+	/// UnannType
+	/// void
+	/// }<pre>
+	fn result_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type {
+		let mut ret: Type;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			VOID => {
+				self.jj_consume_token(VOID)?;
+				ret = VoidType::new(&self.token_range());
+			},
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				ret = self.type_(annotations)?;
+			},
+			_ => {
 				self.jj_la1[78] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -4392,21 +7272,21 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn name(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::name::Name {
-		let ret: Name;
+	/// A {@code SimpleName} is just an identifier.
+	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
+	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
+	fn name(&self) -> com::github::javaparser::ast::expr::name::Name {
+		let mut ret: Name;
 		self.identifier()?;
 		ret = Name::new(&self.token_range(), null, self.token.image);
 		'label_31: while true {
-			if self.jj_2_32(2) {
-			} else {
+			if self.jj_2_32(2) {} else {
 				break 'label_31;
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(DOT)?;
 			self.identifier()?;
 			ret = Name::new(&self.range(ret, &self.token()), ret, self.token.image);
 		}
@@ -4414,301 +7294,252 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn simple_name(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::simple_name::SimpleName {
-		let ret: SimpleName;
+	/// A {@code SimpleName} is just an identifier.
+	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
+	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
+	fn simple_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+		let mut ret: SimpleName;
 		self.identifier()?;
 		ret = SimpleName::new(&self.token_range(), self.token.image);
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn identifier(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> /* Java */ java::lang::String /**/ {
-		let ret: String;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.8
+	/// <pre>{@code
+	/// Identifier:
+	/// IdentifierChars but not a Keyword or BooleanLiteral or NullLiteral
+	/// IdentifierChars:
+	/// JavaLetter {JavaLetterOrDigit}
+	/// JavaLetter:
+	/// any Unicode character that is a "Java letter"
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.9
+	/// <blockquote>
+	/// 51 character sequences, formed from ASCII letters, are reserved for use as keywords and cannot be used as identifiers (§3.8).
+	/// </blockquote>
+	/// <pre>{@code
+	/// Keyword:
+	/// (one of)
+	/// abstract   continue   for          new         switch
+	/// assert     default    if           package     synchronized
+	/// boolean    do         goto         private     this
+	/// break      double     implements   protected   throw
+	/// byte       else       import       public      throws
+	/// case       enum       instanceof   return      transient
+	/// catch      extends    int          short       try
+	/// char       final      interface    static      void
+	/// class      finally    long         strictfp    volatile
+	/// const      float      native       super       while
+	/// _ (underscore)
+	/// }</pre>
+	fn identifier(&mut self) -> String {
+		let mut ret: String;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			MODULE => {
+				self.jj_consume_token(MODULE)?;
+			},
+			REQUIRES => {
+				self.jj_consume_token(REQUIRES)?;
+			},
+			TO => {
+				self.jj_consume_token(TO)?;
+			},
+			WITH => {
+				self.jj_consume_token(WITH)?;
+			},
+			OPEN => {
+				self.jj_consume_token(OPEN)?;
+			},
+			OPENS => {
+				self.jj_consume_token(OPENS)?;
+			},
+			USES => {
+				self.jj_consume_token(USES)?;
+			},
+			EXPORTS => {
+				self.jj_consume_token(EXPORTS)?;
+			},
+			PROVIDES => {
+				self.jj_consume_token(PROVIDES)?;
+			},
+			TRANSITIVE => {
+				self.jj_consume_token(TRANSITIVE)?;
+			},
+			ENUM => {
+				self.jj_consume_token(ENUM)?;
+			},
+			STRICTFP => {
+				self.jj_consume_token(STRICTFP)?;
+			},
+			YIELD => {
+				self.jj_consume_token(YIELD)?;
+			},
+			RECORD => {
+				self.jj_consume_token(RECORD)?;
+			},
+			PERMITS => {
+				self.jj_consume_token(PERMITS)?;
+			},
+			SEALED => {
+				self.jj_consume_token(SEALED)?;
+			},
+			WHEN => {
+				self.jj_consume_token(WHEN)?;
+			},
+			UNNAMED_PLACEHOLDER => {
+				self.jj_consume_token(UNNAMED_PLACEHOLDER)?;
+			},
+			ASSERT => {
+				self.jj_consume_token(ASSERT)?;
+			},
+			IDENTIFIER => {
+				self.jj_consume_token(IDENTIFIER)?;
+			},
+			_ => {
 				self.jj_la1[79] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
 		}
 		ret = self.token.image;
-		self.set_token_kind();
+		self.set_token_kind(IDENTIFIER);
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let op: AssignExpr.Operator;
-		let value: Expression;
-		let lambda_body: Statement = null;
-		let type_args: RangedList<Type> = RangedList<Type>::new(null);
+	/*
+	 * Expression syntax follows.
+	 */
+	fn expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut op: Operator;
+		let mut value: Expression;
+		let mut lambda_body: Statement = null;
+		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
 		ret = self.conditional_expression()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					if self.jj_2_33(2) {
-						op = self.assignment_operator()?;
-						value = self.expression()?;
-						ret = AssignExpr::new(&self.range(ret, &self.token()), ret, value, op);
-					} else {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									self.jj_consume_token()?;
-									lambda_body = self.lambda_body()?;
-									ret = self.generate_lambda(ret, lambda_body);
-									break;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			DOUBLECOLON => {
+			},
+			ASSIGN => {
+			},
+			ARROW => {
+			},
+			PLUSASSIGN => {
+			},
+			MINUSASSIGN => {
+			},
+			STARASSIGN => {
+			},
+			SLASHASSIGN => {
+			},
+			ANDASSIGN => {
+			},
+			ORASSIGN => {
+			},
+			XORASSIGN => {
+			},
+			REMASSIGN => {
+			},
+			LSHIFTASSIGN => {
+			},
+			RSIGNEDSHIFTASSIGN => {
+			},
+			RUNSIGNEDSHIFTASSIGN => {
+				if self.jj_2_33(2) {
+					op = self.assignment_operator()?;
+					value = self.expression()?;
+					ret = AssignExpr::new(&self.range(ret, &self.token()), ret, value, op);
+				} else {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ARROW => {
+							self.jj_consume_token(ARROW)?;
+							lambda_body = self.lambda_body()?;
+							ret = self.generate_lambda(ret, lambda_body);
+						},
+						DOUBLECOLON => {
+							self.jj_consume_token(DOUBLECOLON)?;
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								LT => {
+									type_args = self.type_arguments()?;
+								},
+								_ => {
+									self.jj_la1[80] = self.jj_gen;
+									;
 								}
 							}
-							 =>  {
-								{
-									self.jj_consume_token()?;
-									match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-										 =>  {
-											{
-												type_args = self.type_arguments()?;
-												break;
-											}
-										}
-										_ =>  {
-											self.jj_la1[80] = self.jj_gen;
-											;
-										}
-									}
-									match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-											{
-												self.identifier()?;
-												break;
-											}
-										}
-										 =>  {
-											{
-												self.jj_consume_token()?;
-												break;
-											}
-										}
-										_ =>  {
-											self.jj_la1[81] = self.jj_gen;
-											self.jj_consume_token(-1)?;
-											return Err(ParseException::new());
-										}
-									}
-									ret = MethodReferenceExpr::new(&self.range(ret, &self.token()), ret, type_args.list, self.token.image);
-									break;
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								ASSERT => {
+								},
+								ENUM => {
+								},
+								PERMITS => {
+								},
+								RECORD => {
+								},
+								SEALED => {
+								},
+								STRICTFP => {
+								},
+								YIELD => {
+								},
+								REQUIRES => {
+								},
+								TO => {
+								},
+								WITH => {
+								},
+								OPEN => {
+								},
+								OPENS => {
+								},
+								USES => {
+								},
+								MODULE => {
+								},
+								EXPORTS => {
+								},
+								PROVIDES => {
+								},
+								TRANSITIVE => {
+								},
+								WHEN => {
+								},
+								IDENTIFIER => {
+								},
+								UNNAMED_PLACEHOLDER => {
+									self.identifier()?;
+								},
+								NEW => {
+									self.jj_consume_token(NEW)?;
+								},
+								_ => {
+									self.jj_la1[81] = self.jj_gen;
+									self.jj_consume_token(-1)?;
+									return Err(ParseException::new());
 								}
 							}
-							_ =>  {
-								self.jj_la1[82] = self.jj_gen;
-								self.jj_consume_token(-1)?;
-								return Err(ParseException::new());
-							}
+							ret = MethodReferenceExpr::new(&self.range(ret, &self.token()), ret, type_args.list, self.token.image);
+						},
+						_ => {
+							self.jj_la1[82] = self.jj_gen;
+							self.jj_consume_token(-1)?;
+							return Err(ParseException::new());
 						}
 					}
-					break;
 				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[83] = self.jj_gen;
 				;
 			}
@@ -4717,99 +7548,76 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn assignment_operator(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::assign_expr::Operator {
-		let ret: AssignExpr.Operator;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::ASSIGN;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::MULTIPLY;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::DIVIDE;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::REMAINDER;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::PLUS;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::MINUS;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::LEFT_SHIFT;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::SIGNED_RIGHT_SHIFT;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::UNSIGNED_RIGHT_SHIFT;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::BINARY_AND;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::XOR;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = AssignExpr.Operator::BINARY_OR;
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.26
+	/// <pre>{@code
+	/// AssignmentExpression:
+	/// ConditionalExpression
+	/// Assignment
+	/// Assignment:
+	/// LeftHandSide AssignmentOperator Expression
+	/// LeftHandSide:
+	/// ExpressionName
+	/// FieldAccess
+	/// ArrayAccess
+	/// AssignmentOperator:
+	/// (one of)
+	/// =  *=  /=  %=  +=  -=  <<=  >>=  >>>=  &=  ^=  |=
+	/// }<pre>
+	fn assignment_operator(&mut self) -> Operator {
+		let mut ret: Operator;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSIGN => {
+				self.jj_consume_token(ASSIGN)?;
+				ret = AssignExpr.Operator::ASSIGN;
+			},
+			STARASSIGN => {
+				self.jj_consume_token(STARASSIGN)?;
+				ret = AssignExpr.Operator::MULTIPLY;
+			},
+			SLASHASSIGN => {
+				self.jj_consume_token(SLASHASSIGN)?;
+				ret = AssignExpr.Operator::DIVIDE;
+			},
+			REMASSIGN => {
+				self.jj_consume_token(REMASSIGN)?;
+				ret = AssignExpr.Operator::REMAINDER;
+			},
+			PLUSASSIGN => {
+				self.jj_consume_token(PLUSASSIGN)?;
+				ret = AssignExpr.Operator::PLUS;
+			},
+			MINUSASSIGN => {
+				self.jj_consume_token(MINUSASSIGN)?;
+				ret = AssignExpr.Operator::MINUS;
+			},
+			LSHIFTASSIGN => {
+				self.jj_consume_token(LSHIFTASSIGN)?;
+				ret = AssignExpr.Operator::LEFT_SHIFT;
+			},
+			RSIGNEDSHIFTASSIGN => {
+				self.jj_consume_token(RSIGNEDSHIFTASSIGN)?;
+				ret = AssignExpr.Operator::SIGNED_RIGHT_SHIFT;
+			},
+			RUNSIGNEDSHIFTASSIGN => {
+				self.jj_consume_token(RUNSIGNEDSHIFTASSIGN)?;
+				ret = AssignExpr.Operator::UNSIGNED_RIGHT_SHIFT;
+			},
+			ANDASSIGN => {
+				self.jj_consume_token(ANDASSIGN)?;
+				ret = AssignExpr.Operator::BINARY_AND;
+			},
+			XORASSIGN => {
+				self.jj_consume_token(XORASSIGN)?;
+				ret = AssignExpr.Operator::XOR;
+			},
+			ORASSIGN => {
+				self.jj_consume_token(ORASSIGN)?;
+				ret = AssignExpr.Operator::BINARY_OR;
+			},
+			_ => {
 				self.jj_la1[84] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -4819,28 +7627,31 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn conditional_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let left: Expression;
-		let right: Expression;
+	/// // TODO: Examine further re: missing(?) {@code LambdaExpression} or whether it is permissive enough to include it.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.25
+	/// <pre>{@code
+	/// ConditionalExpression:
+	/// ConditionalOrExpression
+	/// ConditionalOrExpression ? Expression : ConditionalExpression
+	/// ConditionalOrExpression ? Expression : LambdaExpression
+	/// }<pre>
+	fn conditional_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut left: Expression;
+		let mut right: Expression;
 		ret = self.conditional_or_expression()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					left = self.expression()?;
-					self.jj_consume_token()?;
-					right = self.expression()?;
-					ret = ConditionalExpr::new(&self.range(ret, &self.token()), ret, left, right);
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			HOOK => {
+				self.jj_consume_token(HOOK)?;
+				left = self.expression()?;
+				self.jj_consume_token(COLON)?;
+				right = self.expression()?;
+				ret = ConditionalExpr::new(&self.range(ret, &self.token()), ret, left, right);
+			},
+			_ => {
 				self.jj_la1[85] = self.jj_gen;
 				;
 			}
@@ -4849,29 +7660,33 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn conditional_or_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.24
+	/// <pre>{@code
+	/// ConditionalOrExpression:
+	/// ConditionalAndExpression
+	/// ConditionalOrExpression || ConditionalAndExpression
+	/// }<pre>
+	fn conditional_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
 		ret = self.conditional_and_expression()?;
 		'label_32: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				SC_OR => {
+				},
+				_ => {
 					self.jj_la1[86] = self.jj_gen;
 					break 'label_32;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(SC_OR)?;
 			right = self.conditional_and_expression()?;
 			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::OR);
 		}
@@ -4879,29 +7694,45 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn conditional_and_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.23
+	/// <pre>{@code
+	/// ConditionalAndExpression:
+	/// InclusiveOrExpression
+	/// ConditionalAndExpression && InclusiveOrExpression
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn conditional_and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
 		ret = self.inclusive_or_expression()?;
 		'label_33: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				SC_AND => {
+				},
+				_ => {
 					self.jj_la1[87] = self.jj_gen;
 					break 'label_33;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(SC_AND)?;
 			right = self.inclusive_or_expression()?;
 			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::AND);
 		}
@@ -4909,29 +7740,40 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn inclusive_or_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.22
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-InclusiveOrExpression
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn inclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
 		ret = self.exclusive_or_expression()?;
 		'label_34: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				BIT_OR => {
+				},
+				_ => {
 					self.jj_la1[88] = self.jj_gen;
 					break 'label_34;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(BIT_OR)?;
 			right = self.exclusive_or_expression()?;
 			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::BINARY_OR);
 		}
@@ -4939,29 +7781,40 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn exclusive_or_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.22
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-ExclusiveOrExpression
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn exclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
 		ret = self.and_expression()?;
 		'label_35: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				XOR => {
+				},
+				_ => {
 					self.jj_la1[89] = self.jj_gen;
 					break 'label_35;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(XOR)?;
 			right = self.and_expression()?;
 			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::XOR);
 		}
@@ -4969,29 +7822,40 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn and_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
+	/// <strong>
+	/// Note subtle distinctions between inclusive and exclusive expressions.
+	/// </strong>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.22
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-AndExpression
+	/// <pre>{@code
+	/// AndExpression:
+	/// EqualityExpression
+	/// AndExpression & EqualityExpression
+	/// ExclusiveOrExpression:
+	/// AndExpression
+	/// ExclusiveOrExpression ^ AndExpression
+	/// InclusiveOrExpression:
+	/// ExclusiveOrExpression
+	/// InclusiveOrExpression | ExclusiveOrExpression
+	/// }<pre>
+	fn and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
 		ret = self.equality_expression()?;
 		'label_36: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				BIT_AND => {
+				},
+				_ => {
 					self.jj_la1[90] = self.jj_gen;
 					break 'label_36;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(BIT_AND)?;
 			right = self.equality_expression()?;
 			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::BINARY_AND);
 		}
@@ -4999,48 +7863,56 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn equality_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
-		let op: BinaryExpr.Operator;
+	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.21
+	/// <pre>{@code
+	/// EqualityExpression:
+	/// RelationalExpression
+	/// EqualityExpression == RelationalExpression
+	/// EqualityExpression != RelationalExpression
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ShiftExpression
+	/// RelationalExpression < ShiftExpression
+	/// RelationalExpression > ShiftExpression
+	/// RelationalExpression <= ShiftExpression
+	/// RelationalExpression >= ShiftExpression
+	/// RelationalExpression instanceof ReferenceType
+	/// }<pre>
+	fn equality_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
+		let mut op: Operator;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
 		// Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
 		ret = self.instance_of_expression()?;
 		'label_37: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				EQ => {
+				},
+				NE => {
+				},
+				_ => {
 					self.jj_la1[91] = self.jj_gen;
 					break 'label_37;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::EQUALS;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::NOT_EQUALS;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				EQ => {
+					self.jj_consume_token(EQ)?;
+					op = BinaryExpr.Operator::EQUALS;
+				},
+				NE => {
+					self.jj_consume_token(NE)?;
+					op = BinaryExpr.Operator::NOT_EQUALS;
+				},
+				_ => {
 					self.jj_la1[92] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -5053,104 +7925,105 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn pattern_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
-		let ret: PatternExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
+	/// <pre>{@code
+	/// Pattern:
+	/// TypePattern
+	/// RecordPattern
+	/// }<pre>
+	fn pattern_expression(&mut self) -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
+		let mut ret: PatternExpr;
 		if self.jj_2_34(2147483647) {
 			ret = self.type_pattern_expression()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.record_pattern_expression()?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					ret = self.record_pattern_expression()?;
+				},
+				_ => {
 					self.jj_la1[93] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -5161,104 +8034,106 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn component_pattern_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
-		let ret: ComponentPatternExpr;
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
+	/// https://openjdk.org/jeps/456
+	/// <pre>{@code
+	/// ComponentPattern:
+	/// Pattern
+	/// MatchAllPattern
+	/// }<pre>
+	fn component_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
+		let mut ret: ComponentPatternExpr;
 		if self.jj_2_35(2147483647) {
 			ret = self.match_all_pattern_expression()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.pattern_expression()?;
-						break;
-					}
-				}
-				_ =>  {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					ret = self.pattern_expression()?;
+				},
+				_ => {
 					self.jj_la1[94] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
@@ -5269,178 +8144,283 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_pattern_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
-		let modifier: ModifierHolder;
-		let type: Type;
-		let name: SimpleName;
+	/// https://openjdk.java.net/jeps/375
+	/// The instanceof grammar is extended accordingly:
+	/// <pre>{@code
+	/// TypePattern:
+	/// LocalVariableDeclaration
+	/// }<pre>
+	fn type_pattern_expression(&self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
+		let mut modifier: ModifierHolder;
+		let mut type_: Type;
+		let mut name: SimpleName;
 		modifier = self.modifiers()?;
-		type = self.type(modifier.annotations)?;
+		type_ = self.type_(modifier.annotations)?;
 		name = self.simple_name()?;
 		{
 			if "" != null {
-				return TypePatternExpr::new(&self.range(type, &self.token()), modifier.modifiers, type, name);
+				return TypePatternExpr::new(&self.range(type_, &self.token()), modifier.modifiers, type_, name);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn record_pattern_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
-		let modifier: ModifierHolder;
-		let type: ReferenceType;
-		let pattern_list: NodeList<ComponentPatternExpr>;
+	/// https://openjdk.org/jeps/440
+	/// https://openjdk.org/jeps/456
+	/// <pre><code>
+	/// RecordPattern:
+	/// ReferenceType ( [ComponentPatternList] )
+	/// ComponentPatternList:
+	/// ComponentPattern {, ComponentPattern }
+	/// </code></pre>
+	fn record_pattern_expression(&self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
+		let mut modifier: ModifierHolder;
+		let mut type_: ReferenceType;
+		let mut pattern_list: NodeList<ComponentPatternExpr>;
 		modifier = self.modifiers()?;
-		type = self.reference_type(modifier.annotations)?;
+		type_ = self.reference_type(modifier.annotations)?;
 		pattern_list = self.pattern_list()?;
 		{
 			if "" != null {
-				return RecordPatternExpr::new(&self.range(type, &self.token()), modifier.modifiers, type, pattern_list);
+				return RecordPatternExpr::new(&self.range(type_, &self.token()), modifier.modifiers, type_, pattern_list);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn match_all_pattern_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
-		let modifier: ModifierHolder;
+	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
+	/// https://openjdk.org/jeps/456
+	/// <pre>{@code
+	/// MatchAllPattern:
+	/// _
+	/// }<pre>
+	fn match_all_pattern_expression(&self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
+		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(UNNAMED_PLACEHOLDER)?;
 		{
 			if "" != null {
 				return MatchAllPatternExpr::new(&self.range(&self.token(), &self.token()), modifier.modifiers);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn pattern_list(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let pattern: ComponentPatternExpr;
-		let ret: NodeList<ComponentPatternExpr> = NodeList<>::new();
-		self.jj_consume_token()?;
-		pattern = self.component_pattern_expression()?;
-		ret.add(pattern);
-		'label_38: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
+	/// https://openjdk.org/jeps/440
+	/// <pre><code>
+	/// PatternList:
+	/// Pattern {, Pattern }
+	/// </code></pre>
+	fn pattern_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut pattern: ComponentPatternExpr;
+		let ret: NodeList<ComponentPatternExpr> = NodeList::new();
+		self.jj_consume_token(LPAREN)?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ABSTRACT => {
+			},
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			_DEFAULT => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FINAL => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NATIVE => {
+			},
+			NON_SEALED => {
+			},
+			PERMITS => {
+			},
+			PRIVATE => {
+			},
+			PROTECTED => {
+			},
+			PUBLIC => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STATIC => {
+			},
+			STRICTFP => {
+			},
+			SYNCHRONIZED => {
+			},
+			TRANSIENT => {
+			},
+			VOLATILE => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			AT => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				pattern = self.component_pattern_expression()?;
+				ret.add(pattern);
+				'label_38: while true {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						COMMA => {
+						},
+						_ => {
+							self.jj_la1[95] = self.jj_gen;
+							break 'label_38;
+						}
 					}
+					self.jj_consume_token(COMMA)?;
+					pattern = self.component_pattern_expression()?;
+					ret.add(pattern);
 				}
-				_ =>  {
-					self.jj_la1[95] = self.jj_gen;
-					break 'label_38;
-				}
+			},
+			_ => {
+				self.jj_la1[96] = self.jj_gen;
+				;
 			}
-			self.jj_consume_token()?;
-			pattern = self.component_pattern_expression()?;
-			ret.add(pattern);
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn instance_of_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let type: ReferenceType;
+	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ShiftExpression
+	/// RelationalExpression < ShiftExpression
+	/// RelationalExpression > ShiftExpression
+	/// RelationalExpression <= ShiftExpression
+	/// RelationalExpression >= ShiftExpression
+	/// RelationalExpression instanceof ReferenceType
+	/// }<pre>
+	fn instance_of_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut type_: ReferenceType;
 		let annotations: NodeList<AnnotationExpr>;
-		let pattern: PatternExpr;
+		let mut pattern: PatternExpr;
 		ret = self.relational_expression()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					if self.jj_2_36(2147483647) {
-						pattern = self.pattern_expression()?;
-						ret = InstanceOfExpr::new(&self.range(ret, &self.token()), ret, &pattern.get_type().as_reference_type()?, pattern);
-					} else {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									type = self.annotated_reference_type()?;
-									ret = InstanceOfExpr::new(&self.range(ret, &self.token()), ret, type, null);
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[96] = self.jj_gen;
-								self.jj_consume_token(-1)?;
-								return Err(ParseException::new());
-							}
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			INSTANCEOF => {
+				self.jj_consume_token(INSTANCEOF)?;
+				if self.jj_2_36(2147483647) {
+					pattern = self.pattern_expression()?;
+					ret = InstanceOfExpr::new(&self.range(ret, &self.token()), ret, &pattern.get_type().as_reference_type()?, pattern);
+				} else {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STRICTFP => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						IDENTIFIER => {
+						},
+						AT => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							type_ = self.annotated_reference_type()?;
+							ret = InstanceOfExpr::new(&self.range(ret, &self.token()), ret, type_, null);
+						},
+						_ => {
+							self.jj_la1[97] = self.jj_gen;
+							self.jj_consume_token(-1)?;
+							return Err(ParseException::new());
 						}
 					}
-					break;
 				}
-			}
-			_ =>  {
-				self.jj_la1[97] = self.jj_gen;
+			},
+			_ => {
+				self.jj_la1[98] = self.jj_gen;
 				;
 			}
 		}
@@ -5448,65 +8428,70 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn relational_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
-		let op: BinaryExpr.Operator;
+	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ShiftExpression
+	/// RelationalExpression < ShiftExpression
+	/// RelationalExpression > ShiftExpression
+	/// RelationalExpression <= ShiftExpression
+	/// RelationalExpression >= ShiftExpression
+	/// RelationalExpression instanceof ReferenceType
+	/// }<pre>
+	/// // Note that JDK 13/14 introduce pattern Matching for instanceof
+	/// https://openjdk.java.net/jeps/375
+	/// The instanceof grammar is extended accordingly:
+	/// <pre>{@code
+	/// RelationalExpression:
+	/// ...
+	/// RelationalExpression instanceof ReferenceType
+	/// RelationalExpression instanceof Pattern
+	/// Pattern:
+	/// ReferenceType Identifier
+	/// }<pre>
+	fn relational_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
+		let mut op: Operator;
 		ret = self.shift_expression()?;
 		'label_39: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[98] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LT => {
+				},
+				GE => {
+				},
+				LE => {
+				},
+				GT => {
+				},
+				_ => {
+					self.jj_la1[99] = self.jj_gen;
 					break 'label_39;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::LESS;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::GREATER;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::LESS_EQUALS;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::GREATER_EQUALS;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[99] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LT => {
+					self.jj_consume_token(LT)?;
+					op = BinaryExpr.Operator::LESS;
+				},
+				GT => {
+					self.jj_consume_token(GT)?;
+					op = BinaryExpr.Operator::GREATER;
+				},
+				LE => {
+					self.jj_consume_token(LE)?;
+					op = BinaryExpr.Operator::LESS_EQUALS;
+				},
+				GE => {
+					self.jj_consume_token(GE)?;
+					op = BinaryExpr.Operator::GREATER_EQUALS;
+				},
+				_ => {
+					self.jj_la1[100] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -5518,36 +8503,38 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn shift_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
-		let op: BinaryExpr.Operator;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.19
+	/// <pre>{@code
+	/// ShiftExpression:
+	/// AdditiveExpression
+	/// ShiftExpression << AdditiveExpression
+	/// ShiftExpression >> AdditiveExpression
+	/// ShiftExpression >>> AdditiveExpression
+	/// }<pre>
+	fn shift_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
+		let mut op: Operator;
 		ret = self.additive_expression()?;
 		'label_40: while true {
-			if self.jj_2_37(1) {
-			} else {
+			if self.jj_2_37(1) {} else {
 				break 'label_40;
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::LEFT_SHIFT;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[100] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LSHIFT => {
+					self.jj_consume_token(LSHIFT)?;
+					op = BinaryExpr.Operator::LEFT_SHIFT;
+				},
+				_ => {
+					self.jj_la1[101] = self.jj_gen;
 					if self.jj_2_38(1) {
-						self.rsignedshift()?;
+						self.r_s_i_g_n_e_d_s_h_i_f_t()?;
 						op = BinaryExpr.Operator::SIGNED_RIGHT_SHIFT;
 					} else if self.jj_2_39(1) {
-						self.runsignedshift()?;
+						self.r_u_n_s_i_g_n_e_d_s_h_i_f_t()?;
 						op = BinaryExpr.Operator::UNSIGNED_RIGHT_SHIFT;
 					} else {
 						self.jj_consume_token(-1)?;
@@ -5562,47 +8549,43 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn additive_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
-		let op: BinaryExpr.Operator;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.18
+	/// <pre>{@code
+	/// AdditiveExpression:
+	/// MultiplicativeExpression
+	/// AdditiveExpression + MultiplicativeExpression
+	/// AdditiveExpression - MultiplicativeExpression
+	/// }<pre>
+	fn additive_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
+		let mut op: Operator;
 		ret = self.multiplicative_expression()?;
 		'label_41: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[101] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				PLUS => {
+				},
+				MINUS => {
+				},
+				_ => {
+					self.jj_la1[102] = self.jj_gen;
 					break 'label_41;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::PLUS;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::MINUS;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[102] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				PLUS => {
+					self.jj_consume_token(PLUS)?;
+					op = BinaryExpr.Operator::PLUS;
+				},
+				MINUS => {
+					self.jj_consume_token(MINUS)?;
+					op = BinaryExpr.Operator::MINUS;
+				},
+				_ => {
+					self.jj_la1[103] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -5614,56 +8597,50 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn multiplicative_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let right: Expression;
-		let op: BinaryExpr.Operator;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.17
+	/// <pre>{@code
+	/// MultiplicativeExpression:
+	/// UnaryExpression
+	/// MultiplicativeExpression * UnaryExpression
+	/// MultiplicativeExpression / UnaryExpression
+	/// MultiplicativeExpression % UnaryExpression
+	/// }<pre>
+	fn multiplicative_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut right: Expression;
+		let mut op: Operator;
 		ret = self.unary_expression()?;
 		'label_42: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[103] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				STAR => {
+				},
+				SLASH => {
+				},
+				REM => {
+				},
+				_ => {
+					self.jj_la1[104] = self.jj_gen;
 					break 'label_42;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::MULTIPLY;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::DIVIDE;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = BinaryExpr.Operator::REMAINDER;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[104] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				STAR => {
+					self.jj_consume_token(STAR)?;
+					op = BinaryExpr.Operator::MULTIPLY;
+				},
+				SLASH => {
+					self.jj_consume_token(SLASH)?;
+					op = BinaryExpr.Operator::DIVIDE;
+				},
+				REM => {
+					self.jj_consume_token(REM)?;
+					op = BinaryExpr.Operator::REMAINDER;
+				},
+				_ => {
+					self.jj_la1[105] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -5675,158 +8652,157 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn unary_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let op: UnaryExpr.Operator;
-		let begin: JavaToken = ;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					ret = self.pre_increment_expression()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					ret = self.pre_decrement_expression()?;
-					break;
-				}
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								op = UnaryExpr.Operator::PLUS;
-								begin = self.token();
-								break;
-							}
-						}
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								op = UnaryExpr.Operator::MINUS;
-								begin = self.token();
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[105] = self.jj_gen;
-							self.jj_consume_token(-1)?;
-							return Err(ParseException::new());
-						}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// UnaryExpression:
+	/// PreIncrementExpression
+	/// PreDecrementExpression
+	/// + UnaryExpression
+	/// - UnaryExpression
+	/// UnaryExpressionNotPlusMinus
+	/// PreIncrementExpression:
+	/// ++ UnaryExpression
+	/// PreDecrementExpression:
+	/// -- UnaryExpression
+	/// UnaryExpressionNotPlusMinus:
+	/// PostfixExpression
+	/// ~ UnaryExpression
+	/// ! UnaryExpression
+	/// CastExpression
+	/// SwitchExpression
+	/// }<pre>
+	fn unary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut op: Operator;
+		let mut begin: JavaToken = INVALID;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			INCR => {
+				ret = self.pre_increment_expression()?;
+			},
+			DECR => {
+				ret = self.pre_decrement_expression()?;
+			},
+			PLUS => {
+			},
+			MINUS => {
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					PLUS => {
+						self.jj_consume_token(PLUS)?;
+						op = UnaryExpr.Operator::PLUS;
+						begin = self.token();
+					},
+					MINUS => {
+						self.jj_consume_token(MINUS)?;
+						op = UnaryExpr.Operator::MINUS;
+						begin = self.token();
+					},
+					_ => {
+						self.jj_la1[106] = self.jj_gen;
+						self.jj_consume_token(-1)?;
+						return Err(ParseException::new());
 					}
-					ret = self.unary_expression()?;
-					ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, op);
-					break;
 				}
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.unary_expression_not_plus_minus()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[106] = self.jj_gen;
+				ret = self.unary_expression()?;
+				ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, op);
+			},
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				ret = self.unary_expression_not_plus_minus()?;
+			},
+			_ => {
+				self.jj_la1[107] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
@@ -5835,15 +8811,18 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn pre_increment_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let begin: JavaToken = ;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// PreIncrementExpression:
+	/// ++ UnaryExpression
+	/// }<pre>
+	fn pre_increment_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut begin: JavaToken = INVALID;
+		self.jj_consume_token(INCR)?;
 		begin = self.token();
 		ret = self.unary_expression()?;
 		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, UnaryExpr.Operator::PREFIX_INCREMENT);
@@ -5851,15 +8830,18 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn pre_decrement_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// PreDecrementExpression:
+	/// -- UnaryExpression
+	/// }<pre>
+	fn pre_decrement_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut begin: JavaToken;
+		self.jj_consume_token(DECR)?;
 		begin = self.token();
 		ret = self.unary_expression()?;
 		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, UnaryExpr.Operator::PREFIX_DECREMENT);
@@ -5867,152 +8849,144 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn unary_expression_not_plus_minus(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let op: UnaryExpr.Operator;
-		let begin: JavaToken = ;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-				{
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								op = UnaryExpr.Operator::BITWISE_COMPLEMENT;
-								begin = self.token();
-								break;
-							}
-						}
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								op = UnaryExpr.Operator::LOGICAL_COMPLEMENT;
-								begin = self.token();
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[107] = self.jj_gen;
-							self.jj_consume_token(-1)?;
-							return Err(ParseException::new());
-						}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// UnaryExpressionNotPlusMinus:
+	/// PostfixExpression
+	/// ~ UnaryExpression
+	/// ! UnaryExpression
+	/// CastExpression
+	/// SwitchExpression
+	/// }<pre>
+	fn unary_expression_not_plus_minus(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut op: Operator;
+		let mut begin: JavaToken = INVALID;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			BANG => {
+			},
+			TILDE => {
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					TILDE => {
+						self.jj_consume_token(TILDE)?;
+						op = UnaryExpr.Operator::BITWISE_COMPLEMENT;
+						begin = self.token();
+					},
+					BANG => {
+						self.jj_consume_token(BANG)?;
+						op = UnaryExpr.Operator::LOGICAL_COMPLEMENT;
+						begin = self.token();
+					},
+					_ => {
+						self.jj_la1[108] = self.jj_gen;
+						self.jj_consume_token(-1)?;
+						return Err(ParseException::new());
 					}
-					ret = self.unary_expression()?;
-					ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, op);
-					break;
 				}
-			}
-			_ =>  {
-				self.jj_la1[108] = self.jj_gen;
+				ret = self.unary_expression()?;
+				ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, op);
+			},
+			_ => {
+				self.jj_la1[109] = self.jj_gen;
 				if self.jj_2_40(2147483647) {
 					ret = self.cast_expression()?;
 				} else {
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-							{
-								ret = self.postfix_expression()?;
-								break;
-							}
-						}
-						 =>  {
-							{
-								ret = self.switch_expression()?;
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[109] = self.jj_gen;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FALSE => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						NEW => {
+						},
+						NULL => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STRICTFP => {
+						},
+						SUPER => {
+						},
+						THIS => {
+						},
+						TRUE => {
+						},
+						VOID => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						LONG_LITERAL => {
+						},
+						INTEGER_LITERAL => {
+						},
+						FLOATING_POINT_LITERAL => {
+						},
+						CHARACTER_LITERAL => {
+						},
+						STRING_LITERAL => {
+						},
+						TEXT_BLOCK_LITERAL => {
+						},
+						IDENTIFIER => {
+						},
+						LPAREN => {
+						},
+						AT => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							ret = self.postfix_expression()?;
+						},
+						SWITCH => {
+							ret = self.switch_expression()?;
+						},
+						_ => {
+							self.jj_la1[110] = self.jj_gen;
 							self.jj_consume_token(-1)?;
 							return Err(ParseException::new());
 						}
@@ -6024,33 +8998,33 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn postfix_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let op: UnaryExpr.Operator;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
+	/// <pre>{@code
+	/// PostfixExpression:
+	/// Primary
+	/// ExpressionName
+	/// PostIncrementExpression
+	/// PostDecrementExpression
+	/// }<pre>
+	fn postfix_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut op: Operator;
 		ret = self.primary_expression()?;
 		if self.jj_2_41(2) {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = UnaryExpr.Operator::POSTFIX_INCREMENT;
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						op = UnaryExpr.Operator::POSTFIX_DECREMENT;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[110] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				INCR => {
+					self.jj_consume_token(INCR)?;
+					op = UnaryExpr.Operator::POSTFIX_INCREMENT;
+				},
+				DECR => {
+					self.jj_consume_token(DECR)?;
+					op = UnaryExpr.Operator::POSTFIX_DECREMENT;
+				},
+				_ => {
+					self.jj_la1[111] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -6063,116 +9037,120 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn cast_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let reference_type: ReferenceType;
-		let primitive_type: PrimitiveType;
-		let begin: JavaToken = ;
-		let annotations: NodeList<AnnotationExpr>;
-		let types_of_multi_cast: NodeList<ReferenceType> = self.empty_node_list();
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.16
+	/// <pre>{@code
+	/// CastExpression:
+	/// ( PrimitiveType ) UnaryExpression
+	/// ( ReferenceType {AdditionalBound} ) UnaryExpressionNotPlusMinus
+	/// ( ReferenceType {AdditionalBound} ) LambdaExpression
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// AdditionalBound:
+	/// & InterfaceType
+	/// }<pre>
+	fn cast_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut reference_type: ReferenceType;
+		let mut primitive_type: PrimitiveType;
+		let mut begin: JavaToken = INVALID;
+		let mut annotations: NodeList<AnnotationExpr>;
+		let mut types_of_multi_cast: NodeList<ReferenceType> = self.empty_node_list();
+		self.jj_consume_token(LPAREN)?;
 		begin = self.token();
 		annotations = self.annotations()?;
 		if self.jj_2_42(2) {
 			primitive_type = self.primitive_type(annotations)?;
-			self.jj_consume_token()?;
+			self.jj_consume_token(RPAREN)?;
 			ret = self.unary_expression()?;
 			ret = CastExpr::new(&self.range(begin, &self.token()), primitive_type, ret);
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						// ( ReferenceType {AdditionalBound} ) UnaryExpressionNotPlusMinus
-						// ( ReferenceType {AdditionalBound} ) LambdaExpression
-						reference_type = self.reference_type(annotations)?;
-						types_of_multi_cast = self.add(types_of_multi_cast, reference_type);
-						'label_43: while true {
-							match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-								 =>  {
-									{
-										break;
-									}
-								}
-								_ =>  {
-									self.jj_la1[111] = self.jj_gen;
-									break 'label_43;
-								}
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					// ( ReferenceType {AdditionalBound} ) UnaryExpressionNotPlusMinus
+					// ( ReferenceType {AdditionalBound} ) LambdaExpression
+					reference_type = self.reference_type(annotations)?;
+					types_of_multi_cast = self.add(types_of_multi_cast, reference_type);
+					'label_43: while true {
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							BIT_AND => {
+							},
+							_ => {
+								self.jj_la1[112] = self.jj_gen;
+								break 'label_43;
 							}
-							self.jj_consume_token()?;
-							reference_type = self.annotated_reference_type()?;
-							types_of_multi_cast = self.add(types_of_multi_cast, reference_type);
 						}
-						self.jj_consume_token()?;
-						ret = self.unary_expression_not_plus_minus()?;
-						if types_of_multi_cast.size() > 1 {
-							ret = CastExpr::new(&self.range(begin, &self.token()), IntersectionType::new(&self.range(&types_of_multi_cast.get(0), &types_of_multi_cast.get(types_of_multi_cast.size() - 1)), types_of_multi_cast), ret);
-						} else {
-							ret = CastExpr::new(&self.range(begin, &self.token()), reference_type, ret);
-						}
-						break;
+						self.jj_consume_token(BIT_AND)?;
+						reference_type = self.annotated_reference_type()?;
+						types_of_multi_cast = self.add(types_of_multi_cast, reference_type);
 					}
-				}
-				_ =>  {
-					self.jj_la1[112] = self.jj_gen;
+					self.jj_consume_token(RPAREN)?;
+					ret = self.unary_expression_not_plus_minus()?;
+					if types_of_multi_cast.size() > 1 {
+						ret = CastExpr::new(&self.range(begin, &self.token()), IntersectionType::new(&self.range(&types_of_multi_cast.get(0), &types_of_multi_cast.get(types_of_multi_cast.size() - 1)), types_of_multi_cast), ret);
+					} else {
+						ret = CastExpr::new(&self.range(begin, &self.token()), reference_type, ret);
+					}
+				},
+				_ => {
+					self.jj_la1[113] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -6182,17 +9160,31 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn primary_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.8
+	/// <pre>{@code
+	/// Primary:
+	/// PrimaryNoNewArray
+	/// ArrayCreationExpression
+	/// PrimaryNoNewArray:
+	/// Literal
+	/// ClassLiteral
+	/// this
+	/// TypeName . this
+	/// ( Expression )
+	/// ClassInstanceCreationExpression
+	/// FieldAccess
+	/// ArrayAccess
+	/// MethodInvocation
+	/// MethodReference
+	/// }<pre>
+	fn primary_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
 		ret = self.primary_prefix()?;
 		'label_44: while true {
-			if self.jj_2_43(2) {
-			} else {
+			if self.jj_2_43(2) {} else {
 				break 'label_44;
 			}
 			ret = self.primary_suffix(ret)?;
@@ -6201,17 +9193,15 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn primary_expression_without_super_suffix(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_expression_without_super_suffix(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
 		ret = self.primary_prefix()?;
 		'label_45: while true {
-			if self.jj_2_44(2147483647) {
-			} else {
+			if self.jj_2_44(2147483647) {} else {
 				break 'label_45;
 			}
 			ret = self.primary_suffix_without_super(ret)?;
@@ -6220,477 +9210,419 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn primary_prefix(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression = null;
-		let name: SimpleName;
-		let type_args: RangedList<Type> = RangedList<Type>::new(null);
-		let args: NodeList<Expression> = self.empty_node_list();
-		let params: NodeList<Parameter> = self.empty_node_list();
-		let has_args: bool = false;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_prefix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression = null;
+		let mut name: SimpleName;
+		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
+		let mut args: NodeList<Expression> = self.empty_node_list();
+		let mut params: NodeList<Parameter> = self.empty_node_list();
+		let mut has_args: bool = false;
 		let is_lambda: bool = false;
-		let type: Type;
-		let begin: JavaToken;
+		let mut type_: Type;
+		let mut begin: JavaToken;
 		let p: Parameter = null;
 		let id: SimpleName = null;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.literal()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = ThisExpr::new(&self.token_range(), null);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = SuperExpr::new(&self.token_range(), null);
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-										{
-											type_args = self.type_arguments()?;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[113] = self.jj_gen;
-										;
-									}
-								}
-								name = self.simple_name()?;
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-										{
-											args = self.arguments()?;
-											has_args = true;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[114] = self.jj_gen;
-										;
-									}
-								}
-								if has_args {
-									ret = MethodCallExpr::new(&self.range(ret, &self.token()), ret, type_args.list, name, args);
-								} else {
-									ret = FieldAccessExpr::new(&self.range(ret, &self.token()), ret, &self.empty_node_list(), name);
-								}
-								break;
-							}
-						}
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-										{
-											type_args = self.type_arguments()?;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[115] = self.jj_gen;
-										;
-									}
-								}
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-										{
-											self.identifier()?;
-											break;
-										}
-									}
-									 =>  {
-										{
-											self.jj_consume_token()?;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[116] = self.jj_gen;
-										self.jj_consume_token(-1)?;
-										return Err(ParseException::new());
-									}
-								}
-								ret = MethodReferenceExpr::new(&self.range(ret, &self.token()), ret, type_args.list, self.token.image);
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[117] = self.jj_gen;
-							self.jj_consume_token(-1)?;
-							return Err(ParseException::new());
-						}
-					}
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					begin = self.token();
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								ret = LambdaExpr::new(&self.range(begin, &self.token()), params, BlockStmt::new(), true);
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[118] = self.jj_gen;
-							if self.jj_2_45(2147483647) {
-								params = self.lambda_parameters()?;
-								self.jj_consume_token()?;
-								ret = LambdaExpr::new(&self.range(begin, &self.token()), params, BlockStmt::new(), true);
-							} else if self.jj_2_46(2147483647) {
-								params = self.inferred_lambda_parameters()?;
-								self.jj_consume_token()?;
-								ret = LambdaExpr::new(&self.range(begin, &self.token()), params, BlockStmt::new(), true);
-							} else {
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-									}
-									 =>  {
-										{
-											// This could still be a lambda expression, but this is handled after matching -> elsewhere
-											ret = self.expression()?;
-											self.jj_consume_token()?;
-											ret = EnclosedExpr::new(&self.range(begin, &self.token()), ret);
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[119] = self.jj_gen;
-										self.jj_consume_token(-1)?;
-										return Err(ParseException::new());
-									}
-								}
-							}
-						}
-					}
-					break;
-				}
-			}
-			 =>  {
-				{
-					ret = self.allocation_expression(null)?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[123] = self.jj_gen;
-				if self.jj_2_47(2147483647) {
-					type = self.result_type(&self.empty_node_list())?;
-					self.jj_consume_token()?;
-					self.jj_consume_token()?;
-					ret = ClassExpr::new(&self.range(type, &self.token()), type);
-				} else if self.jj_2_48(2147483647) {
-					type = self.annotated_type()?;
-					self.jj_consume_token()?;
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			FALSE => {
+			},
+			NULL => {
+			},
+			TRUE => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+				ret = self.literal()?;
+			},
+			THIS => {
+				self.jj_consume_token(THIS)?;
+				ret = ThisExpr::new(&self.token_range(), null);
+			},
+			SUPER => {
+				self.jj_consume_token(SUPER)?;
+				ret = SuperExpr::new(&self.token_range(), null);
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					DOT => {
+						self.jj_consume_token(DOT)?;
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							LT => {
 								type_args = self.type_arguments()?;
-								break;
+							},
+							_ => {
+								self.jj_la1[114] = self.jj_gen;
+								;
 							}
 						}
-						_ =>  {
-							self.jj_la1[120] = self.jj_gen;
+						name = self.simple_name()?;
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							LPAREN => {
+								args = self.arguments()?;
+								has_args = true;
+							},
+							_ => {
+								self.jj_la1[115] = self.jj_gen;
+								;
+							}
+						}
+						if has_args {
+							ret = MethodCallExpr::new(&self.range(ret, &self.token()), ret, type_args.list, name, args);
+						} else {
+							ret = FieldAccessExpr::new(&self.range(ret, &self.token()), ret, &self.empty_node_list(), name);
+						}
+					},
+					DOUBLECOLON => {
+						self.jj_consume_token(DOUBLECOLON)?;
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							LT => {
+								type_args = self.type_arguments()?;
+							},
+							_ => {
+								self.jj_la1[116] = self.jj_gen;
+								;
+							}
+						}
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							ASSERT => {
+							},
+							ENUM => {
+							},
+							PERMITS => {
+							},
+							RECORD => {
+							},
+							SEALED => {
+							},
+							STRICTFP => {
+							},
+							YIELD => {
+							},
+							REQUIRES => {
+							},
+							TO => {
+							},
+							WITH => {
+							},
+							OPEN => {
+							},
+							OPENS => {
+							},
+							USES => {
+							},
+							MODULE => {
+							},
+							EXPORTS => {
+							},
+							PROVIDES => {
+							},
+							TRANSITIVE => {
+							},
+							WHEN => {
+							},
+							IDENTIFIER => {
+							},
+							UNNAMED_PLACEHOLDER => {
+								self.identifier()?;
+							},
+							NEW => {
+								self.jj_consume_token(NEW)?;
+							},
+							_ => {
+								self.jj_la1[117] = self.jj_gen;
+								self.jj_consume_token(-1)?;
+								return Err(ParseException::new());
+							}
+						}
+						ret = MethodReferenceExpr::new(&self.range(ret, &self.token()), ret, type_args.list, self.token.image);
+					},
+					_ => {
+						self.jj_la1[118] = self.jj_gen;
+						self.jj_consume_token(-1)?;
+						return Err(ParseException::new());
+					}
+				}
+			},
+			LPAREN => {
+				self.jj_consume_token(LPAREN)?;
+				begin = self.token();
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					RPAREN => {
+						self.jj_consume_token(RPAREN)?;
+						ret = LambdaExpr::new(&self.range(begin, &self.token()), params, BlockStmt::new(), true);
+					},
+					_ => {
+						self.jj_la1[119] = self.jj_gen;
+						if self.jj_2_45(2147483647) {
+							params = self.lambda_parameters()?;
+							self.jj_consume_token(RPAREN)?;
+							ret = LambdaExpr::new(&self.range(begin, &self.token()), params, BlockStmt::new(), true);
+						} else if self.jj_2_46(2147483647) {
+							params = self.inferred_lambda_parameters()?;
+							self.jj_consume_token(RPAREN)?;
+							ret = LambdaExpr::new(&self.range(begin, &self.token()), params, BlockStmt::new(), true);
+						} else {
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								ASSERT => {
+								},
+								BOOLEAN => {
+								},
+								BYTE => {
+								},
+								CHAR => {
+								},
+								DOUBLE => {
+								},
+								ENUM => {
+								},
+								FALSE => {
+								},
+								FLOAT => {
+								},
+								INT => {
+								},
+								LONG => {
+								},
+								NEW => {
+								},
+								NULL => {
+								},
+								PERMITS => {
+								},
+								RECORD => {
+								},
+								SEALED => {
+								},
+								SHORT => {
+								},
+								STRICTFP => {
+								},
+								SUPER => {
+								},
+								SWITCH => {
+								},
+								THIS => {
+								},
+								TRUE => {
+								},
+								VOID => {
+								},
+								YIELD => {
+								},
+								REQUIRES => {
+								},
+								TO => {
+								},
+								WITH => {
+								},
+								OPEN => {
+								},
+								OPENS => {
+								},
+								USES => {
+								},
+								MODULE => {
+								},
+								EXPORTS => {
+								},
+								PROVIDES => {
+								},
+								TRANSITIVE => {
+								},
+								WHEN => {
+								},
+								LONG_LITERAL => {
+								},
+								INTEGER_LITERAL => {
+								},
+								FLOATING_POINT_LITERAL => {
+								},
+								CHARACTER_LITERAL => {
+								},
+								STRING_LITERAL => {
+								},
+								TEXT_BLOCK_LITERAL => {
+								},
+								IDENTIFIER => {
+								},
+								LPAREN => {
+								},
+								AT => {
+								},
+								BANG => {
+								},
+								TILDE => {
+								},
+								INCR => {
+								},
+								DECR => {
+								},
+								PLUS => {
+								},
+								MINUS => {
+								},
+								UNNAMED_PLACEHOLDER => {
+									// This could still be a lambda expression, but this is handled after matching -> elsewhere
+									ret = self.expression()?;
+									self.jj_consume_token(RPAREN)?;
+									ret = EnclosedExpr::new(&self.range(begin, &self.token()), ret);
+								},
+								_ => {
+									self.jj_la1[120] = self.jj_gen;
+									self.jj_consume_token(-1)?;
+									return Err(ParseException::new());
+								}
+							}
+						}
+					}
+				}
+			},
+			NEW => {
+				ret = self.allocation_expression(null)?;
+			},
+			_ => {
+				self.jj_la1[124] = self.jj_gen;
+				if self.jj_2_47(2147483647) {
+					type_ = self.result_type(&self.empty_node_list())?;
+					self.jj_consume_token(DOT)?;
+					self.jj_consume_token(CLASS)?;
+					ret = ClassExpr::new(&self.range(type_, &self.token()), type_);
+				} else if self.jj_2_48(2147483647) {
+					type_ = self.annotated_type()?;
+					self.jj_consume_token(DOUBLECOLON)?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						LT => {
+							type_args = self.type_arguments()?;
+						},
+						_ => {
+							self.jj_la1[121] = self.jj_gen;
 							;
 						}
 					}
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-							{
-								self.identifier()?;
-								break;
-							}
-						}
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[121] = self.jj_gen;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						ENUM => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						STRICTFP => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						IDENTIFIER => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							self.identifier()?;
+						},
+						NEW => {
+							self.jj_consume_token(NEW)?;
+						},
+						_ => {
+							self.jj_la1[122] = self.jj_gen;
 							self.jj_consume_token(-1)?;
 							return Err(ParseException::new());
 						}
 					}
-					ret = TypeExpr::new(&self.range(type, type), type);
+					ret = TypeExpr::new(&self.range(type_, type_), type_);
 					ret = MethodReferenceExpr::new(&self.range(ret, &self.token()), ret, type_args.list, self.token.image);
 				} else {
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-							{
-								name = self.simple_name()?;
-								begin = self.token();
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-										{
-											args = self.arguments()?;
-											has_args = true;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[122] = self.jj_gen;
-										;
-									}
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						ENUM => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						STRICTFP => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						IDENTIFIER => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							name = self.simple_name()?;
+							begin = self.token();
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								LPAREN => {
+									args = self.arguments()?;
+									has_args = true;
+								},
+								_ => {
+									self.jj_la1[123] = self.jj_gen;
+									;
 								}
-								if has_args {
-									ret = MethodCallExpr::new(&self.range(begin, &self.token()), null, null, name, args);
-								} else {
-									ret = NameExpr::new(name);
-								}
-								break;
 							}
-						}
-						_ =>  {
-							self.jj_la1[124] = self.jj_gen;
+							if has_args {
+								ret = MethodCallExpr::new(&self.range(begin, &self.token()), null, null, name, args);
+							} else {
+								ret = NameExpr::new(name);
+							}
+						},
+						_ => {
+							self.jj_la1[125] = self.jj_gen;
 							self.jj_consume_token(-1)?;
 							return Err(ParseException::new());
 						}
@@ -6702,27 +9634,23 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn primary_suffix(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_suffix(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
 		if self.jj_2_49(2) {
 			ret = self.primary_suffix_without_super(scope)?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						self.jj_consume_token()?;
-						ret = SuperExpr::new(&self.range(scope, &self.token()), &self.scope_to_name(scope)?);
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[125] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				DOT => {
+					self.jj_consume_token(DOT)?;
+					self.jj_consume_token(SUPER)?;
+					ret = SuperExpr::new(&self.range(scope, &self.token()), &self.scope_to_name(scope)?);
+				},
+				_ => {
+					self.jj_la1[126] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -6732,162 +9660,69 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn primary_suffix_without_super(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let type_args: RangedList<Type> = RangedList<Type>::new(null);
-		let args: NodeList<Expression> = self.empty_node_list();
-		let has_args: bool = false;
-		let name: SimpleName;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-							{
-								self.jj_consume_token()?;
-								ret = ThisExpr::new(&self.range(scope, &self.token()), &self.scope_to_name(scope)?);
-								break;
+	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
+	fn primary_suffix_without_super(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
+		let mut args: NodeList<Expression> = self.empty_node_list();
+		let mut has_args: bool = false;
+		let mut name: SimpleName;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			DOT => {
+				self.jj_consume_token(DOT)?;
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					THIS => {
+						self.jj_consume_token(THIS)?;
+						ret = ThisExpr::new(&self.range(scope, &self.token()), &self.scope_to_name(scope)?);
+					},
+					NEW => {
+						ret = self.allocation_expression(scope)?;
+					},
+					_ => {
+						self.jj_la1[129] = self.jj_gen;
+						if self.jj_2_50(2147483647) {
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								LT => {
+									type_args = self.type_arguments()?;
+								},
+								_ => {
+									self.jj_la1[127] = self.jj_gen;
+									;
+								}
 							}
-						}
-						 =>  {
-							{
-								ret = self.allocation_expression(scope)?;
-								break;
+							name = self.simple_name()?;
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								LPAREN => {
+									args = self.arguments()?;
+									has_args = true;
+								},
+								_ => {
+									self.jj_la1[128] = self.jj_gen;
+									;
+								}
 							}
-						}
-						_ =>  {
-							self.jj_la1[128] = self.jj_gen;
-							if self.jj_2_50(2147483647) {
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-										{
-											type_args = self.type_arguments()?;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[126] = self.jj_gen;
-										;
-									}
-								}
-								name = self.simple_name()?;
-								match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-									 =>  {
-										{
-											args = self.arguments()?;
-											has_args = true;
-											break;
-										}
-									}
-									_ =>  {
-										self.jj_la1[127] = self.jj_gen;
-										;
-									}
-								}
-								if has_args {
-									ret = MethodCallExpr::new(&self.range(scope, &self.token()), scope, type_args.list, name, args);
-								} else {
-									ret = FieldAccessExpr::new(&self.range(scope, &self.token()), scope, type_args.list, name);
-								}
+							if has_args {
+								ret = MethodCallExpr::new(&self.range(scope, &self.token()), scope, type_args.list, name, args);
 							} else {
-								self.jj_consume_token(-1)?;
-								return Err(ParseException::new());
+								ret = FieldAccessExpr::new(&self.range(scope, &self.token()), scope, type_args.list, name);
 							}
+						} else {
+							self.jj_consume_token(-1)?;
+							return Err(ParseException::new());
 						}
 					}
-					break;
 				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = self.expression()?;
-					self.jj_consume_token()?;
-					ret = ArrayAccessExpr::new(&self.range(scope, &self.token()), scope, ret);
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[129] = self.jj_gen;
-				self.jj_consume_token(-1)?;
-				return Err(ParseException::new());
-			}
-		}
-		{
-			if "" != null {
-				return ret;
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn literal(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = IntegerLiteralExpr::new(&self.token_range(), self.token.image);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = LongLiteralExpr::new(&self.token_range(), self.token.image);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = DoubleLiteralExpr::new(&self.token_range(), self.token.image);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = CharLiteralExpr::new(&self.token_range(), &self.unquote(self.token.image));
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = StringLiteralExpr::new(&self.token_range(), &self.unquote(self.token.image));
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = TextBlockLiteralExpr::new(&self.token_range(), &self.un_triple_quote(self.token.image));
-					break;
-				}
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.boolean_literal()?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					ret = self.null_literal()?;
-					break;
-				}
-			}
-			_ =>  {
+			},
+			LBRACKET => {
+				self.jj_consume_token(LBRACKET)?;
+				ret = self.expression()?;
+				self.jj_consume_token(RBRACKET)?;
+				ret = ArrayAccessExpr::new(&self.range(scope, &self.token()), scope, ret);
+			},
+			_ => {
 				self.jj_la1[130] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -6897,29 +9732,57 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn boolean_literal(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = BooleanLiteralExpr::new(&self.token_range(), true);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					ret = BooleanLiteralExpr::new(&self.token_range(), false);
-					break;
-				}
-			}
-			_ =>  {
+	/// Note that a Long Literal is defined as an {@code IntegerLiteral}, suffixed by "L"
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.1
+	/// <pre>{@code
+	/// Literal:
+	/// IntegerLiteral
+	/// FloatingPointLiteral
+	/// BooleanLiteral
+	/// CharacterLiteral
+	/// StringLiteral
+	/// TextBlock
+	/// NullLiteral
+	/// }</pre>
+	fn literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			INTEGER_LITERAL => {
+				self.jj_consume_token(INTEGER_LITERAL)?;
+				ret = IntegerLiteralExpr::new(&self.token_range(), self.token.image);
+			},
+			LONG_LITERAL => {
+				self.jj_consume_token(LONG_LITERAL)?;
+				ret = LongLiteralExpr::new(&self.token_range(), self.token.image);
+			},
+			FLOATING_POINT_LITERAL => {
+				self.jj_consume_token(FLOATING_POINT_LITERAL)?;
+				ret = DoubleLiteralExpr::new(&self.token_range(), self.token.image);
+			},
+			CHARACTER_LITERAL => {
+				self.jj_consume_token(CHARACTER_LITERAL)?;
+				ret = CharLiteralExpr::new(&self.token_range(), &self.unquote(self.token.image));
+			},
+			STRING_LITERAL => {
+				self.jj_consume_token(STRING_LITERAL)?;
+				ret = StringLiteralExpr::new(&self.token_range(), &self.unquote(self.token.image));
+			},
+			TEXT_BLOCK_LITERAL => {
+				self.jj_consume_token(TEXT_BLOCK_LITERAL)?;
+				ret = TextBlockLiteralExpr::new(&self.token_range(), &self.un_triple_quote(self.token.image));
+			},
+			FALSE => {
+			},
+			TRUE => {
+				ret = self.boolean_literal()?;
+			},
+			NULL => {
+				ret = self.null_literal()?;
+			},
+			_ => {
 				self.jj_la1[131] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
@@ -6929,301 +9792,28 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn null_literal(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		self.jj_consume_token()?;
-		{
-			if "" != null {
-				return NullLiteralExpr::new(&self.token_range());
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn arguments(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Expression> = self.empty_node_list();
-		self.jj_consume_token()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.argument_list()?;
-					break;
-				}
-			}
-			_ =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.3
+	/// <pre>{@code
+	/// BooleanLiteral:
+	/// (one of)
+	/// true false
+	/// }</pre>
+	fn boolean_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			TRUE => {
+				self.jj_consume_token(TRUE)?;
+				ret = BooleanLiteralExpr::new(&self.token_range(), true);
+			},
+			FALSE => {
+				self.jj_consume_token(FALSE)?;
+				ret = BooleanLiteralExpr::new(&self.token_range(), false);
+			},
+			_ => {
 				self.jj_la1[132] = self.jj_gen;
-				;
-			}
-		}
-		self.jj_consume_token()?;
-		{
-			if "" != null {
-				return ret;
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn argument_list(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Expression> = self.empty_node_list();
-		let expr: Expression;
-		expr = self.expression()?;
-		ret.add(expr);
-		'label_46: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[133] = self.jj_gen;
-					break 'label_46;
-				}
-			}
-			self.jj_consume_token()?;
-			expr = self.expression()?;
-			ret.add(expr);
-		}
-		{
-			if "" != null {
-				return ret;
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn allocation_expression(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		let type: Type;
-		let type_args: RangedList<Type> = RangedList<Type>::new(null);
-		let anonymous_body: NodeList<BodyDeclaration<?>> = null;
-		let args: NodeList<Expression>;
-		let begin: JavaToken = ;
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		self.jj_consume_token()?;
-		if scope == null {
-			begin = self.token();
-		} else {
-			begin = self.or_if_invalid(begin, scope);
-		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					type_args = self.type_arguments()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[134] = self.jj_gen;
-				;
-			}
-		}
-		annotations = self.annotations()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					// new array of primitives
-					type = self.primitive_type(annotations)?;
-					ret = self.array_creation(begin, type)?;
-					break;
-				}
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					// new reference type e.g. class (or an array of those)
-					type = self.class_or_interface_type(annotations)?;
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-						}
-						 =>  {
-							{
-								// new Integer[6] -- the array doesn't have parameters.
-								ret = self.array_creation(begin, type)?;
-								break;
-							}
-						}
-						 =>  {
-							{
-								// new Integer(6) -- not an array if parameters being passed.
-								args = self.arguments()?;
-								if self.jj_2_51(2) {
-									anonymous_body = self.class_or_interface_body()?;
-								} else {
-									;
-								}
-								ret = ObjectCreationExpr::new(&self.range(begin, &self.token()), scope, type as ClassOrInterfaceType, type_args.list, args, anonymous_body);
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[135] = self.jj_gen;
-							self.jj_consume_token(-1)?;
-							return Err(ParseException::new());
-						}
-					}
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[136] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
@@ -7232,130 +9822,474 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, type: &com::github::javaparser::ast::type::type::Type) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		let expr: Expression = null;
-		let array_initializer_expr: ArrayInitializerExpr = null;
-		let inits: NodeList<Expression> = self.empty_node_list();
-		let accum: List<NodeList<AnnotationExpr>> = ArrayList<NodeList<AnnotationExpr>>::new();
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		let array_creation_level_start: JavaToken = ;
-		let level_ranges: List<TokenRange> = ArrayList<TokenRange>::new();
-		'label_47: while true {
-			annotations = self.annotations()?;
-			self.jj_consume_token()?;
-			array_creation_level_start =  if annotations.is_empty() { self.token() } else { self.or_if_invalid(array_creation_level_start, &annotations.get(0)) };
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.8
+	/// <pre>{@code
+	/// NullLiteral:
+	/// null
+	/// }</pre>
+	fn null_literal(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		self.jj_consume_token(NULL)?;
+		{
+			if "" != null {
+				return NullLiteralExpr::new(&self.token_range());
+			}
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
+	/// <pre>{@code
+	/// MethodInvocation:
+	/// MethodName ( [ArgumentList] )
+	/// TypeName . [TypeArguments] Identifier ( [ArgumentList] )
+	/// ExpressionName . [TypeArguments] Identifier ( [ArgumentList] )
+	/// Primary . [TypeArguments] Identifier ( [ArgumentList] )
+	/// super . [TypeArguments] Identifier ( [ArgumentList] )
+	/// TypeName . super . [TypeArguments] Identifier ( [ArgumentList] )
+	/// ArgumentList:
+	/// Expression {, Expression}
+	/// }</pre>
+	fn arguments(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<Expression> = self.empty_node_list();
+		self.jj_consume_token(LPAREN)?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				ret = self.argument_list()?;
+			},
+			_ => {
+				self.jj_la1[133] = self.jj_gen;
+				;
+			}
+		}
+		self.jj_consume_token(RPAREN)?;
+		{
+			if "" != null {
+				return ret;
+			}
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
+	/// <pre>{@code
+	/// ArgumentList:
+	/// Expression {, Expression}
+	/// }</pre>
+	fn argument_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let ret: NodeList<Expression> = self.empty_node_list();
+		let mut expr: Expression;
+		expr = self.expression()?;
+		ret.add(expr);
+		'label_46: while true {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
+					self.jj_la1[134] = self.jj_gen;
+					break 'label_46;
 				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						expr = self.expression()?;
-						break;
+			}
+			self.jj_consume_token(COMMA)?;
+			expr = self.expression()?;
+			ret.add(expr);
+		}
+		{
+			if "" != null {
+				return ret;
+			}
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.9
+	/// <pre>{@code
+	/// ClassInstanceCreationExpression:
+	/// UnqualifiedClassInstanceCreationExpression
+	/// ExpressionName . UnqualifiedClassInstanceCreationExpression
+	/// Primary . UnqualifiedClassInstanceCreationExpression
+	/// UnqualifiedClassInstanceCreationExpression:
+	/// new [TypeArguments] ClassOrInterfaceTypeToInstantiate ( [ArgumentList] ) [ClassBody]
+	/// ClassOrInterfaceTypeToInstantiate:
+	/// {Annotation} Identifier {. {Annotation} Identifier} [TypeArgumentsOrDiamond]
+	/// TypeArgumentsOrDiamond:
+	/// TypeArguments
+	/// <>
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// ArgumentList:
+	/// Expression {, Expression}
+	/// }</pre>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.10
+	/// <pre>{@code
+	/// ArrayCreationExpression:
+	/// new PrimitiveType DimExprs [Dims]
+	/// new ClassOrInterfaceType DimExprs [Dims]
+	/// new PrimitiveType Dims ArrayInitializer
+	/// new ClassOrInterfaceType Dims ArrayInitializer
+	/// DimExprs:
+	/// DimExpr {DimExpr}
+	/// DimExpr:
+	/// {Annotation} [ Expression ]
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn allocation_expression(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		let mut type_: Type;
+		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
+		let mut anonymous_body: NodeList<BodyDeclaration<?>> = null;
+		let mut args: NodeList<Expression>;
+		let mut begin: JavaToken = INVALID;
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		self.jj_consume_token(NEW)?;
+		if scope == null {
+			begin = self.token();
+		} else {
+			begin = self.or_if_invalid(begin, scope);
+		}
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LT => {
+				type_args = self.type_arguments()?;
+			},
+			_ => {
+				self.jj_la1[135] = self.jj_gen;
+				;
+			}
+		}
+		annotations = self.annotations()?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			SHORT => {
+				// new array of primitives
+				type_ = self.primitive_type(annotations)?;
+				ret = self.array_creation(begin, type_)?;
+			},
+			ASSERT => {
+			},
+			ENUM => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				// new reference type e.g. class (or an array of those)
+				type_ = self.class_or_interface_type(annotations)?;
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					LBRACKET => {
+					},
+					AT => {
+						// new Integer[6] -- the array doesn't have parameters.
+						ret = self.array_creation(begin, type_)?;
+					},
+					LPAREN => {
+						// new Integer(6) -- not an array if parameters being passed.
+						args = self.arguments()?;
+						if self.jj_2_51(2) {
+							anonymous_body = self.class_or_interface_body()?;
+						} else {
+							;
+						}
+						ret = ObjectCreationExpr::new(&self.range(begin, &self.token()), scope, type_ as ClassOrInterfaceType, type_args.list, args, anonymous_body);
+					},
+					_ => {
+						self.jj_la1[136] = self.jj_gen;
+						self.jj_consume_token(-1)?;
+						return Err(ParseException::new());
 					}
 				}
-				_ =>  {
-					self.jj_la1[137] = self.jj_gen;
+			},
+			_ => {
+				self.jj_la1[137] = self.jj_gen;
+				self.jj_consume_token(-1)?;
+				return Err(ParseException::new());
+			}
+		}
+		{
+			if "" != null {
+				return ret;
+			}
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.10
+	/// <pre>{@code
+	/// ArrayCreationExpression:
+	/// new PrimitiveType DimExprs [Dims]
+	/// new ClassOrInterfaceType DimExprs [Dims]
+	/// new PrimitiveType Dims ArrayInitializer
+	/// new ClassOrInterfaceType Dims ArrayInitializer
+	/// DimExprs:
+	/// DimExpr {DimExpr}
+	/// DimExpr:
+	/// {Annotation} [ Expression ]
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }</pre>
+	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+		let mut expr: Expression = null;
+		let mut array_initializer_expr: ArrayInitializerExpr = null;
+		let mut inits: NodeList<Expression> = self.empty_node_list();
+		let mut accum: Vec<NodeList<AnnotationExpr>> = ArrayList<NodeList<AnnotationExpr>>::new();
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		let mut array_creation_level_start: JavaToken = INVALID;
+		let level_ranges: Vec<TokenRange> = ArrayList<TokenRange>::new();
+		'label_47: while true {
+			annotations = self.annotations()?;
+			self.jj_consume_token(LBRACKET)?;
+			array_creation_level_start = if annotations.is_empty() { self.token() } else { self.or_if_invalid(array_creation_level_start, &annotations.get(0)) };
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				SWITCH => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				BANG => {
+				},
+				TILDE => {
+				},
+				INCR => {
+				},
+				DECR => {
+				},
+				PLUS => {
+				},
+				MINUS => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					expr = self.expression()?;
+				},
+				_ => {
+					self.jj_la1[138] = self.jj_gen;
 					;
 				}
 			}
@@ -7363,36 +10297,63 @@ impl GeneratedJavaParser {
 			inits = self.add(inits, expr);
 			annotations = null;
 			expr = null;
-			self.jj_consume_token()?;
+			self.jj_consume_token(RBRACKET)?;
 			level_ranges.add(&self.range(array_creation_level_start, &self.token()));
-			if self.jj_2_52(2) {
-			} else {
+			if self.jj_2_52(2) {} else {
 				break 'label_47;
 			}
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					array_initializer_expr = self.array_initializer()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[138] = self.jj_gen;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LBRACE => {
+				array_initializer_expr = self.array_initializer()?;
+			},
+			_ => {
+				self.jj_la1[139] = self.jj_gen;
 				;
 			}
 		}
 		{
 			if "" != null {
-				return self.juggle_array_creation(&self.range(begin, &self.token()), level_ranges, type, inits, accum, array_initializer_expr);
+				return self.juggle_array_creation(&self.range(begin, &self.token()), level_ranges, type_, inits, accum, array_initializer_expr);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::statement::Statement {
-		let ret: Statement;
+	/*
+	 * Statement syntax follows.
+	 */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.5
+	/// <pre>{@code
+	/// Statement:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatement
+	/// IfThenStatement
+	/// IfThenElseStatement
+	/// WhileStatement
+	/// ForStatement
+	/// StatementNoShortIf:
+	/// StatementWithoutTrailingSubstatement
+	/// LabeledStatementNoShortIf
+	/// IfThenElseStatementNoShortIf
+	/// WhileStatementNoShortIf
+	/// ForStatementNoShortIf
+	/// StatementWithoutTrailingSubstatement:
+	/// Block
+	/// EmptyStatement
+	/// ExpressionStatement
+	/// AssertStatement
+	/// SwitchStatement
+	/// DoStatement
+	/// BreakStatement
+	/// ContinueStatement
+	/// ReturnStatement
+	/// SynchronizedStatement
+	/// ThrowStatement
+	/// TryStatement
+	/// YieldStatement
+	/// }</pre>
+	fn statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+		let mut ret: Statement;
 		let r0 = 'try0: {
 			if self.jj_2_53(2) {
 				ret = match self.labeled_statement() {
@@ -7410,223 +10371,181 @@ impl GeneratedJavaParser {
 					Ok(s) => s,
 				};
 			} else {
-				match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-					 =>  {
-						{
-							ret = match self.block() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.empty_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-						{
-							ret = match self.statement_expression() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.switch_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.if_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.while_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.do_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.for_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.break_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.continue_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.return_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.throw_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.synchronized_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					 =>  {
-						{
-							ret = match self.try_statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					_ =>  {
-						self.jj_la1[139] = self.jj_gen;
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					LBRACE => {
+						ret = match self.block() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					SEMICOLON => {
+						ret = match self.empty_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					ASSERT => {
+					},
+					BOOLEAN => {
+					},
+					BYTE => {
+					},
+					CHAR => {
+					},
+					DOUBLE => {
+					},
+					ENUM => {
+					},
+					FALSE => {
+					},
+					FLOAT => {
+					},
+					INT => {
+					},
+					LONG => {
+					},
+					NEW => {
+					},
+					NULL => {
+					},
+					PERMITS => {
+					},
+					RECORD => {
+					},
+					SEALED => {
+					},
+					SHORT => {
+					},
+					STRICTFP => {
+					},
+					SUPER => {
+					},
+					THIS => {
+					},
+					TRUE => {
+					},
+					VOID => {
+					},
+					YIELD => {
+					},
+					REQUIRES => {
+					},
+					TO => {
+					},
+					WITH => {
+					},
+					OPEN => {
+					},
+					OPENS => {
+					},
+					USES => {
+					},
+					MODULE => {
+					},
+					EXPORTS => {
+					},
+					PROVIDES => {
+					},
+					TRANSITIVE => {
+					},
+					WHEN => {
+					},
+					LONG_LITERAL => {
+					},
+					INTEGER_LITERAL => {
+					},
+					FLOATING_POINT_LITERAL => {
+					},
+					CHARACTER_LITERAL => {
+					},
+					STRING_LITERAL => {
+					},
+					TEXT_BLOCK_LITERAL => {
+					},
+					IDENTIFIER => {
+					},
+					LPAREN => {
+					},
+					AT => {
+					},
+					INCR => {
+					},
+					DECR => {
+					},
+					UNNAMED_PLACEHOLDER => {
+						ret = match self.statement_expression() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					SWITCH => {
+						ret = match self.switch_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					IF => {
+						ret = match self.if_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					WHILE => {
+						ret = match self.while_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					DO => {
+						ret = match self.do_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					FOR => {
+						ret = match self.for_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					BREAK => {
+						ret = match self.break_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					CONTINUE => {
+						ret = match self.continue_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					RETURN => {
+						ret = match self.return_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					THROW => {
+						ret = match self.throw_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					SYNCHRONIZED => {
+						ret = match self.synchronized_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					TRY => {
+						ret = match self.try_statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					_ => {
+						self.jj_la1[140] = self.jj_gen;
 						match self.jj_consume_token(-1) {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
@@ -7639,84 +10558,99 @@ impl GeneratedJavaParser {
 				if "" != null {
 					return ret;
 				}
-	
 			}
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(e @ ParseException) => {
-				let error_range: TokenRange = self.recover_statement(, , , e);
+				let error_range: TokenRange = self.recover_statement(SEMICOLON, LBRACE, RBRACE, e);
 				{
 					if "" != null {
 						return UnparsableStmt::new(error_range);
 					}
-	
 				}
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn assert_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		let check: Expression;
-		let msg: Expression = null;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.10
+	/// <pre>{@code
+	/// AssertStatement:
+	/// assert Expression ;
+	/// assert Expression : Expression ;
+	/// }</pre>
+	fn assert_statement(&mut self) -> com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
+		let mut check: Expression;
+		let mut msg: Expression = null;
+		let mut begin: JavaToken;
+		self.jj_consume_token(ASSERT)?;
 		begin = self.token();
 		check = self.expression()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					msg = self.expression()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[140] = self.jj_gen;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			COLON => {
+				self.jj_consume_token(COLON)?;
+				msg = self.expression()?;
+			},
+			_ => {
+				self.jj_la1[141] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return AssertStmt::new(&self.range(begin, &self.token()), check, msg);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn labeled_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
-		let label: SimpleName;
-		let stmt: Statement;
-		let begin: JavaToken;
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.7
+	/// <pre>{@code
+	/// LabeledStatement:
+	/// Identifier : Statement
+	/// LabeledStatementNoShortIf:
+	/// Identifier : StatementNoShortIf
+	/// }</pre>
+	fn labeled_statement(&self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
+		let mut label: SimpleName;
+		let mut stmt: Statement;
+		let mut begin: JavaToken;
 		label = self.simple_name()?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(COLON)?;
 		stmt = self.statement()?;
 		{
 			if "" != null {
 				return LabeledStmt::new(&self.range(begin, &self.token()), label, stmt);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn block(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
-		let stmts: NodeList<Statement> = self.empty_node_list();
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.2
+	/// <pre>{@code
+	/// Block:
+	/// { [BlockStatements] }
+	/// BlockStatements:
+	/// BlockStatement {BlockStatement}
+	/// BlockStatement:
+	/// LocalVariableDeclarationStatement
+	/// ClassDeclaration
+	/// Statement
+	/// }</pre>
+	fn block(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+		let mut stmts: NodeList<Statement> = self.empty_node_list();
+		let mut begin: JavaToken;
+		self.jj_consume_token(LBRACE)?;
 		begin = self.token();
 		let r0 = 'try0: {
 			stmts = match self.statements() {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
-			match self.jj_consume_token() {
+			match self.jj_consume_token(RBRACE) {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -7724,34 +10658,60 @@ impl GeneratedJavaParser {
 				if "" != null {
 					return BlockStmt::new(&self.range(begin, &self.token()), stmts);
 				}
-	
 			}
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(e @ ParseException) => {
-				self.recover(, e);
+				self.recover(RBRACE, e);
 				let block: BlockStmt = BlockStmt::new(&self.range(begin, &self.token()), NodeList<Statement>::new());
-				block.set_parsed(UNPARSABLE);
+				block.set_parsed(Parsedness::Unparsable);
 				{
 					if "" != null {
 						return block;
 					}
-	
 				}
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		break 'try0 Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn block_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::statement::Statement {
-		let ret: Statement;
-		let expr: Expression;
-		let type_decl: ClassOrInterfaceDeclaration;
-		let record_declaration: RecordDeclaration;
-		let modifier: ModifierHolder;
+	/// Classes inside body statements can only be abstract or final. The semantic checks must check it.
+	/// TODO/FIXME: Note that the JLS specifies {@code ClassDeclaration} (thus {@code NormalClassDeclaration} and {@code EnumDeclaration}, but not interface.
+	/// TODO/FIXME: Is this a bug in the grammar?
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-Statement
+	/// <pre>{@code
+	/// Block:
+	/// { [BlockStatements] }
+	/// BlockStatements:
+	/// BlockStatement {BlockStatement}
+	/// BlockStatement:
+	/// LocalVariableDeclarationStatement
+	/// ClassDeclaration
+	/// Statement
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1
+	/// <pre>{@code
+	/// ClassDeclaration:
+	/// NormalClassDeclaration
+	/// EnumDeclaration
+	/// NormalClassDeclaration:
+	/// {ClassModifier} class TypeIdentifier [TypeParameters] [Superclass] [Superinterfaces] ClassBody
+	/// }</pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9
+	/// <pre>{@code
+	/// EnumDeclaration:
+	/// {ClassModifier} enum TypeIdentifier [Superinterfaces] EnumBody
+	/// }</pre>
+	fn block_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+		let mut ret: Statement;
+		let mut expr: Expression;
+		let mut type_decl: ClassOrInterfaceDeclaration;
+		let mut record_declaration: RecordDeclaration;
+		let mut modifier: ModifierHolder;
 		let r0 = 'try0: {
 			if self.jj_2_56(2147483647) {
 				// JLS specifies local class. Since java 16 local enum or interface are allowed.
@@ -7789,7 +10749,7 @@ impl GeneratedJavaParser {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				};
-				match self.jj_consume_token() {
+				match self.jj_consume_token(SEMICOLON) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				};
@@ -7800,132 +10760,129 @@ impl GeneratedJavaParser {
 					Ok(s) => s,
 				};
 			} else {
-				match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-					}
-					 =>  {
-						{
-							ret = match self.statement() {
-								Err(e) => break 'try0 Err(e),
-								Ok(s) => s,
-							};
-							break;
-						}
-					}
-					_ =>  {
-						self.jj_la1[141] = self.jj_gen;
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					ASSERT => {
+					},
+					BOOLEAN => {
+					},
+					BREAK => {
+					},
+					BYTE => {
+					},
+					CHAR => {
+					},
+					CONTINUE => {
+					},
+					DO => {
+					},
+					DOUBLE => {
+					},
+					ENUM => {
+					},
+					FALSE => {
+					},
+					FLOAT => {
+					},
+					FOR => {
+					},
+					IF => {
+					},
+					INT => {
+					},
+					LONG => {
+					},
+					NEW => {
+					},
+					NULL => {
+					},
+					PERMITS => {
+					},
+					RECORD => {
+					},
+					RETURN => {
+					},
+					SEALED => {
+					},
+					SHORT => {
+					},
+					STRICTFP => {
+					},
+					SUPER => {
+					},
+					SWITCH => {
+					},
+					SYNCHRONIZED => {
+					},
+					THIS => {
+					},
+					THROW => {
+					},
+					TRUE => {
+					},
+					TRY => {
+					},
+					VOID => {
+					},
+					WHILE => {
+					},
+					YIELD => {
+					},
+					REQUIRES => {
+					},
+					TO => {
+					},
+					WITH => {
+					},
+					OPEN => {
+					},
+					OPENS => {
+					},
+					USES => {
+					},
+					MODULE => {
+					},
+					EXPORTS => {
+					},
+					PROVIDES => {
+					},
+					TRANSITIVE => {
+					},
+					WHEN => {
+					},
+					LONG_LITERAL => {
+					},
+					INTEGER_LITERAL => {
+					},
+					FLOATING_POINT_LITERAL => {
+					},
+					CHARACTER_LITERAL => {
+					},
+					STRING_LITERAL => {
+					},
+					TEXT_BLOCK_LITERAL => {
+					},
+					IDENTIFIER => {
+					},
+					LPAREN => {
+					},
+					LBRACE => {
+					},
+					SEMICOLON => {
+					},
+					AT => {
+					},
+					INCR => {
+					},
+					DECR => {
+					},
+					UNNAMED_PLACEHOLDER => {
+						ret = match self.statement() {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
+					},
+					_ => {
+						self.jj_la1[142] = self.jj_gen;
 						match self.jj_consume_token(-1) {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
@@ -7938,48 +10895,42 @@ impl GeneratedJavaParser {
 				if "" != null {
 					return ret;
 				}
-	
 			}
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(e @ ParseException) => {
-				let error_range: TokenRange = self.recover_statement(, , , e);
+				let error_range: TokenRange = self.recover_statement(SEMICOLON, LBRACE, RBRACE, e);
 				{
 					if "" != null {
 						return UnparsableStmt::new(error_range);
 					}
-	
 				}
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn variable_declaration_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let modifier: ModifierHolder;
-		let partial_type: Type;
+	fn variable_declaration_expression(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		let mut modifier: ModifierHolder;
+		let mut partial_type: Type;
 		let variables: NodeList<VariableDeclarator> = NodeList<VariableDeclarator>::new();
-		let var: VariableDeclarator;
+		let mut var: VariableDeclarator;
 		modifier = self.modifiers()?;
-		partial_type = self.type(&self.empty_node_list())?;
+		partial_type = self.type_(&self.empty_node_list())?;
 		var = self.variable_declarator(partial_type)?;
 		variables.add(var);
 		'label_48: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[142] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
+					self.jj_la1[143] = self.jj_gen;
 					break 'label_48;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			var = self.variable_declarator(partial_type)?;
 			variables.add(var);
 		}
@@ -7988,139 +10939,140 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return VariableDeclarationExpr::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, variables);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn empty_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.6
+	/// <pre>{@code
+	/// EmptyStatement:
+	/// ;
+	/// }</pre>
+	fn empty_statement(&self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return EmptyStmt::new(&self.token_range());
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn lambda_body(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::statement::Statement {
-		let expr: Expression;
-		let n: Statement = null;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					expr = self.expression()?;
-					n = ExpressionStmt::new(&self.range(expr, &self.token()), expr);
-					break;
-				}
-			}
-			 =>  {
-				{
-					n = self.block()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[143] = self.jj_gen;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.2
+	/// <pre>{@code
+	/// LambdaBody:
+	/// Expression
+	/// Block
+	/// }</pre>
+	fn lambda_body(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+		let mut expr: Expression;
+		let mut n: Statement = null;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				expr = self.expression()?;
+				n = ExpressionStmt::new(&self.range(expr, &self.token()), expr);
+			},
+			LBRACE => {
+				n = self.block()?;
+			},
+			_ => {
+				self.jj_la1[144] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
@@ -8129,631 +11081,650 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return n;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn statement_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
-		let expr: Expression;
-		let op: AssignExpr.Operator;
-		let value: Expression;
+	fn statement_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+		let mut expr: Expression;
+		let mut op: Operator;
+		let mut value: Expression;
 		let type_args: RangedList<Type> = RangedList<Type>::new(null);
 		let lambda_body: Statement;
 		if self.jj_2_62(2) {
 			expr = self.pre_increment_expression()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						expr = self.pre_decrement_expression()?;
-						break;
-					}
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						expr = self.primary_expression()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-										 =>  {
-											{
-												self.jj_consume_token()?;
-												expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, UnaryExpr.Operator::POSTFIX_INCREMENT);
-												break;
-											}
-										}
-										 =>  {
-											{
-												self.jj_consume_token()?;
-												expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, UnaryExpr.Operator::POSTFIX_DECREMENT);
-												break;
-											}
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-										}
-										 =>  {
-											{
-												op = self.assignment_operator()?;
-												value = self.expression()?;
-												expr = AssignExpr::new(&self.range(expr, &self.token()), expr, value, op);
-												break;
-											}
-										}
-										_ =>  {
-											self.jj_la1[144] = self.jj_gen;
-											self.jj_consume_token(-1)?;
-											return Err(ParseException::new());
-										}
-									}
-									break;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				DECR => {
+					expr = self.pre_decrement_expression()?;
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					expr = self.primary_expression()?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSIGN => {
+						},
+						INCR => {
+						},
+						DECR => {
+						},
+						PLUSASSIGN => {
+						},
+						MINUSASSIGN => {
+						},
+						STARASSIGN => {
+						},
+						SLASHASSIGN => {
+						},
+						ANDASSIGN => {
+						},
+						ORASSIGN => {
+						},
+						XORASSIGN => {
+						},
+						REMASSIGN => {
+						},
+						LSHIFTASSIGN => {
+						},
+						RSIGNEDSHIFTASSIGN => {
+						},
+						RUNSIGNEDSHIFTASSIGN => {
+							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+								INCR => {
+									self.jj_consume_token(INCR)?;
+									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, UnaryExpr.Operator::POSTFIX_INCREMENT);
+								},
+								DECR => {
+									self.jj_consume_token(DECR)?;
+									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, UnaryExpr.Operator::POSTFIX_DECREMENT);
+								},
+								ASSIGN => {
+								},
+								PLUSASSIGN => {
+								},
+								MINUSASSIGN => {
+								},
+								STARASSIGN => {
+								},
+								SLASHASSIGN => {
+								},
+								ANDASSIGN => {
+								},
+								ORASSIGN => {
+								},
+								XORASSIGN => {
+								},
+								REMASSIGN => {
+								},
+								LSHIFTASSIGN => {
+								},
+								RSIGNEDSHIFTASSIGN => {
+								},
+								RUNSIGNEDSHIFTASSIGN => {
+									op = self.assignment_operator()?;
+									value = self.expression()?;
+									expr = AssignExpr::new(&self.range(expr, &self.token()), expr, value, op);
+								},
+								_ => {
+									self.jj_la1[145] = self.jj_gen;
+									self.jj_consume_token(-1)?;
+									return Err(ParseException::new());
 								}
 							}
-							_ =>  {
-								self.jj_la1[145] = self.jj_gen;
-								;
-							}
+						},
+						_ => {
+							self.jj_la1[146] = self.jj_gen;
+							;
 						}
-						break;
 					}
-				}
-				_ =>  {
-					self.jj_la1[146] = self.jj_gen;
+				},
+				_ => {
+					self.jj_la1[147] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return ExpressionStmt::new(&self.range(expr, &self.token()), expr);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn switch_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		let selector: Expression;
-		let entry: SwitchEntry;
-		let entries: NodeList<SwitchEntry> = self.empty_node_list();
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// Note that the {@code SwitchExpression} and {@code SwitchStatemnt} are similar but different. // TODO: Why/How?
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.11
+	/// <pre>{@code
+	/// SwitchStatement:
+	/// switch ( Expression ) SwitchBlock
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// SwitchBlock:
+	/// { SwitchRule {SwitchRule} }
+	/// { {SwitchBlockStatementGroup} {SwitchLabel :} }
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// SwitchLabel -> Block
+	/// SwitchLabel -> ThrowStatement
+	/// SwitchBlockStatementGroup:
+	/// SwitchLabel : {SwitchLabel :} BlockStatements
+	/// SwitchLabel:
+	/// case CaseConstant {, CaseConstant}
+	/// default
+	/// CaseConstant:
+	/// ConditionalExpression
+	/// }</pre>
+	fn switch_statement(&mut self) -> com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
+		let mut selector: Expression;
+		let mut entry: SwitchEntry;
+		let mut entries: NodeList<SwitchEntry> = self.empty_node_list();
+		let mut begin: JavaToken;
+		self.jj_consume_token(SWITCH)?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(LPAREN)?;
 		selector = self.expression()?;
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
+		self.jj_consume_token(LBRACE)?;
 		'label_49: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[147] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				CASE => {
+				},
+				_DEFAULT => {
+				},
+				_ => {
+					self.jj_la1[148] = self.jj_gen;
 					break 'label_49;
 				}
 			}
 			entry = self.switch_entry()?;
 			entries = self.add(entries, entry);
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return SwitchStmt::new(&self.range(begin, &self.token()), selector, entries);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn switch_expression(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		let selector: Expression;
-		let entry: SwitchEntry;
-		let entries: NodeList<SwitchEntry> = self.empty_node_list();
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// Note that the {@code SwitchExpression} and {@code SwitchStatemnt} are similar but different. // TODO: Why/How?
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.28
+	/// <pre>{@code
+	/// SwitchExpression:
+	/// switch ( Expression ) SwitchBlock
+	/// }</pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// SwitchBlock:
+	/// { SwitchRule {SwitchRule} }
+	/// { {SwitchBlockStatementGroup} {SwitchLabel :} }
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// SwitchLabel -> Block
+	/// SwitchLabel -> ThrowStatement
+	/// SwitchBlockStatementGroup:
+	/// SwitchLabel : {SwitchLabel :} BlockStatements
+	/// SwitchLabel:
+	/// case CaseConstant {, CaseConstant}
+	/// default
+	/// CaseConstant:
+	/// ConditionalExpression
+	/// }</pre>
+	fn switch_expression(&mut self) -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
+		let mut selector: Expression;
+		let mut entry: SwitchEntry;
+		let mut entries: NodeList<SwitchEntry> = self.empty_node_list();
+		let mut begin: JavaToken;
+		self.jj_consume_token(SWITCH)?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(LPAREN)?;
 		selector = self.expression()?;
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
+		self.jj_consume_token(LBRACE)?;
 		'label_50: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[148] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				CASE => {
+				},
+				_DEFAULT => {
+				},
+				_ => {
+					self.jj_la1[149] = self.jj_gen;
 					break 'label_50;
 				}
 			}
 			entry = self.switch_entry()?;
 			entries = self.add(entries, entry);
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return SwitchExpr::new(&self.range(begin, &self.token()), selector, entries);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn switch_entry(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		let label: Expression = null;
-		let labels: NodeList<Expression> = self.empty_node_list();
-		let stmts: NodeList<Statement> = self.empty_node_list();
-		let begin: JavaToken;
-		let ret: SwitchEntry;
-		let stmt: Statement = null;
+	/// Note that the {@code SwitchBlock} (JLS) and {@code SwitchEntry} (JavaParser) are equivlent.
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.11.1
+	/// <pre>{@code
+	/// SwitchBlock:
+	/// { SwitchRule {SwitchRule} }
+	/// { {SwitchBlockStatementGroup} {SwitchLabel :} }
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// SwitchLabel -> Block
+	/// SwitchLabel -> ThrowStatement
+	/// SwitchBlockStatementGroup:
+	/// SwitchLabel : {SwitchLabel :} BlockStatements
+	/// SwitchLabel:
+	/// case CaseConstant {, CaseConstant}
+	/// case null [, default]
+	/// case CasePattern [Guard]
+	/// default
+	/// CaseConstant:
+	/// ConditionalExpression
+	/// CasePattern:
+	/// Pattern
+	/// Guard:
+	/// when Expression
+	/// }</pre>
+	fn switch_entry(&mut self) -> com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
+		let mut label: Expression = null;
+		let mut labels: NodeList<Expression> = self.empty_node_list();
+		let mut stmts: NodeList<Statement> = self.empty_node_list();
+		let mut begin: JavaToken;
+		let mut ret: SwitchEntry;
+		let mut stmt: Statement = null;
 		let expr: Expression = null;
-		let is_default: bool = false;
-		let guard: Expression = null;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					begin = self.token();
-					if self.jj_2_63(3) {
-						label = self.null_literal()?;
-						labels = self.add(labels, label);
-						self.jj_consume_token()?;
-						self.jj_consume_token()?;
-						is_default = true;
-					} else if self.jj_2_64(2147483647) {
+		let mut is_default: bool = false;
+		let mut guard: Expression = null;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			CASE => {
+				self.jj_consume_token(CASE)?;
+				begin = self.token();
+				if self.jj_2_64(3) {
+					label = self.null_literal()?;
+					labels = self.add(labels, label);
+					self.jj_consume_token(COMMA)?;
+					self.jj_consume_token(_DEFAULT)?;
+					is_default = true;
+				} else if self.jj_2_65(2147483647) {
+					label = self.pattern_expression()?;
+					labels = self.add(labels, label);
+					'label_51: while true {
+						if self.jj_2_63(2147483647) {} else {
+							break 'label_51;
+						}
+						self.jj_consume_token(COMMA)?;
 						label = self.pattern_expression()?;
 						labels = self.add(labels, label);
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									self.jj_consume_token()?;
-									guard = self.conditional_expression()?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[149] = self.jj_gen;
-								;
-							}
-						}
-					} else {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									label = self.conditional_expression()?;
-									labels = self.add(labels, label);
-									'label_51: while true {
-										match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-											 =>  {
-												{
-													break;
-												}
-											}
-											_ =>  {
-												self.jj_la1[150] = self.jj_gen;
-												break 'label_51;
-											}
-										}
-										self.jj_consume_token()?;
-										label = self.conditional_expression()?;
-										labels = self.add(labels, label);
-									}
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[151] = self.jj_gen;
-								self.jj_consume_token(-1)?;
-								return Err(ParseException::new());
-							}
+					}
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						WHEN => {
+							self.jj_consume_token(WHEN)?;
+							guard = self.conditional_expression()?;
+						},
+						_ => {
+							self.jj_la1[150] = self.jj_gen;
+							;
 						}
 					}
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					begin = self.token();
-					is_default = true;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[152] = self.jj_gen;
-				self.jj_consume_token(-1)?;
-				return Err(ParseException::new());
-			}
-		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					stmts = self.statements()?;
-					ret = SwitchEntry::new(&self.range(begin, &self.token()), labels, STATEMENT_GROUP, stmts, is_default, guard);
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-						}
-						 =>  {
-							{
-								stmt = self.switch_entry_expression()?;
-								let r: TokenRange = self.range(begin, &self.token());
-								stmts.add(stmt);
-								ret = SwitchEntry::new(r, labels, EXPRESSION, stmts, is_default, guard);
-								break;
+				} else {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FALSE => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						NEW => {
+						},
+						NULL => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STRICTFP => {
+						},
+						SUPER => {
+						},
+						SWITCH => {
+						},
+						THIS => {
+						},
+						TRUE => {
+						},
+						VOID => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						LONG_LITERAL => {
+						},
+						INTEGER_LITERAL => {
+						},
+						FLOATING_POINT_LITERAL => {
+						},
+						CHARACTER_LITERAL => {
+						},
+						STRING_LITERAL => {
+						},
+						TEXT_BLOCK_LITERAL => {
+						},
+						IDENTIFIER => {
+						},
+						LPAREN => {
+						},
+						AT => {
+						},
+						BANG => {
+						},
+						TILDE => {
+						},
+						INCR => {
+						},
+						DECR => {
+						},
+						PLUS => {
+						},
+						MINUS => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							label = self.conditional_expression()?;
+							labels = self.add(labels, label);
+							'label_52: while true {
+								match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+									COMMA => {
+									},
+									_ => {
+										self.jj_la1[151] = self.jj_gen;
+										break 'label_52;
+									}
+								}
+								self.jj_consume_token(COMMA)?;
+								label = self.conditional_expression()?;
+								labels = self.add(labels, label);
 							}
-						}
-						 =>  {
-							{
-								stmt = self.block()?;
-								let r: TokenRange = self.range(begin, &self.token());
-								stmts.add(stmt);
-								ret = SwitchEntry::new(r, labels, BLOCK, stmts, is_default, guard);
-								break;
-							}
-						}
-						 =>  {
-							{
-								stmt = self.throw_statement()?;
-								let r: TokenRange = self.range(begin, &self.token());
-								stmts.add(stmt);
-								ret = SwitchEntry::new(r, labels, THROWS_STATEMENT, stmts, is_default, guard);
-								break;
-							}
-						}
-						_ =>  {
-							self.jj_la1[153] = self.jj_gen;
+						},
+						_ => {
+							self.jj_la1[152] = self.jj_gen;
 							self.jj_consume_token(-1)?;
 							return Err(ParseException::new());
 						}
 					}
-					break;
 				}
+			},
+			_DEFAULT => {
+				self.jj_consume_token(_DEFAULT)?;
+				begin = self.token();
+				is_default = true;
+			},
+			_ => {
+				self.jj_la1[153] = self.jj_gen;
+				self.jj_consume_token(-1)?;
+				return Err(ParseException::new());
 			}
-			_ =>  {
-				self.jj_la1[154] = self.jj_gen;
+		}
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			COLON => {
+				self.jj_consume_token(COLON)?;
+				stmts = self.statements()?;
+				ret = SwitchEntry::new(&self.range(begin, &self.token()), labels, STATEMENT_GROUP, stmts, is_default, guard);
+			},
+			ARROW => {
+				self.jj_consume_token(ARROW)?;
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					ASSERT => {
+					},
+					BOOLEAN => {
+					},
+					BYTE => {
+					},
+					CHAR => {
+					},
+					DOUBLE => {
+					},
+					ENUM => {
+					},
+					FALSE => {
+					},
+					FLOAT => {
+					},
+					INT => {
+					},
+					LONG => {
+					},
+					NEW => {
+					},
+					NULL => {
+					},
+					PERMITS => {
+					},
+					RECORD => {
+					},
+					SEALED => {
+					},
+					SHORT => {
+					},
+					STRICTFP => {
+					},
+					SUPER => {
+					},
+					SWITCH => {
+					},
+					THIS => {
+					},
+					TRUE => {
+					},
+					VOID => {
+					},
+					YIELD => {
+					},
+					REQUIRES => {
+					},
+					TO => {
+					},
+					WITH => {
+					},
+					OPEN => {
+					},
+					OPENS => {
+					},
+					USES => {
+					},
+					MODULE => {
+					},
+					EXPORTS => {
+					},
+					PROVIDES => {
+					},
+					TRANSITIVE => {
+					},
+					WHEN => {
+					},
+					LONG_LITERAL => {
+					},
+					INTEGER_LITERAL => {
+					},
+					FLOATING_POINT_LITERAL => {
+					},
+					CHARACTER_LITERAL => {
+					},
+					STRING_LITERAL => {
+					},
+					TEXT_BLOCK_LITERAL => {
+					},
+					IDENTIFIER => {
+					},
+					LPAREN => {
+					},
+					AT => {
+					},
+					BANG => {
+					},
+					TILDE => {
+					},
+					INCR => {
+					},
+					DECR => {
+					},
+					PLUS => {
+					},
+					MINUS => {
+					},
+					UNNAMED_PLACEHOLDER => {
+						stmt = self.switch_entry_expression()?;
+						let r: TokenRange = self.range(begin, &self.token());
+						stmts.add(stmt);
+						ret = SwitchEntry::new(r, labels, EXPRESSION, stmts, is_default, guard);
+					},
+					LBRACE => {
+						stmt = self.block()?;
+						let r: TokenRange = self.range(begin, &self.token());
+						stmts.add(stmt);
+						ret = SwitchEntry::new(r, labels, BLOCK, stmts, is_default, guard);
+					},
+					THROW => {
+						stmt = self.throw_statement()?;
+						let r: TokenRange = self.range(begin, &self.token());
+						stmts.add(stmt);
+						ret = SwitchEntry::new(r, labels, THROWS_STATEMENT, stmts, is_default, guard);
+					},
+					_ => {
+						self.jj_la1[154] = self.jj_gen;
+						self.jj_consume_token(-1)?;
+						return Err(ParseException::new());
+					}
+				}
+			},
+			_ => {
+				self.jj_la1[155] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
@@ -8762,16 +11733,24 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn switch_entry_expression(&self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
-		let expr: Expression;
+	/// This method provides special handling for the case
+	/// <pre>{@code
+	/// SwitchRule:
+	/// SwitchLabel -> Expression ;
+	/// }</pre}
+	/// for switch entries in the JLS. The expression in the entry body is
+	/// represented as an ExpressionStmt in JavaParser, but the regular
+	/// StatementExpression() production cannot be used since that only
+	/// supports a subset of expressions while any expression is supported
+	/// in the entry body.
+	fn switch_entry_expression(&self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+		let mut expr: Expression;
 		expr = self.expression()?;
-		self.jj_consume_token()?;
-		let r: TokenRange = expr.get_token_range().orElse(null);
+		self.jj_consume_token(SEMICOLON)?;
+		let mut r: TokenRange = expr.get_token_range().orElse(null);
 		if r != null {
 			r = r.with_end(&self.token())?;
 		}
@@ -8779,32 +11758,36 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ExpressionStmt::new(r, expr);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn if_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::if_stmt::IfStmt {
-		let condition: Expression;
-		let then_stmt: Statement;
-		let else_stmt: Statement = null;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.9
+	/// <pre>{@code
+	/// IfThenStatement:
+	/// if ( Expression ) Statement
+	/// IfThenElseStatement:
+	/// if ( Expression ) StatementNoShortIf else Statement
+	/// IfThenElseStatementNoShortIf:
+	/// if ( Expression ) StatementNoShortIf else StatementNoShortIf
+	/// }</pre>
+	fn if_statement(&mut self) -> com::github::javaparser::ast::stmt::if_stmt::IfStmt {
+		let mut condition: Expression;
+		let mut then_stmt: Statement;
+		let mut else_stmt: Statement = null;
+		let mut begin: JavaToken;
+		self.jj_consume_token(IF)?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(LPAREN)?;
 		condition = self.expression()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
 		then_stmt = self.statement()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					else_stmt = self.statement()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[155] = self.jj_gen;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ELSE => {
+				self.jj_consume_token(ELSE)?;
+				else_stmt = self.statement()?;
+			},
+			_ => {
+				self.jj_la1[156] = self.jj_gen;
 				;
 			}
 		}
@@ -8812,725 +11795,745 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return IfStmt::new(&self.range(begin, &self.token()), condition, then_stmt, else_stmt);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn while_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		let condition: Expression;
-		let body: Statement;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
+	/// <pre>{@code
+	/// WhileStatement:
+	/// while ( Expression ) Statement
+	/// WhileStatementNoShortIf:
+	/// while ( Expression ) StatementNoShortIf
+	/// }</pre>
+	fn while_statement(&self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
+		let mut condition: Expression;
+		let mut body: Statement;
+		let mut begin: JavaToken;
+		self.jj_consume_token(WHILE)?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(LPAREN)?;
 		condition = self.expression()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
 		body = self.statement()?;
 		{
 			if "" != null {
 				return WhileStmt::new(&self.range(begin, &self.token()), condition, body);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn do_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		let condition: Expression;
-		let body: Statement;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
+	/// <pre>{@code
+	/// DoStatement:
+	/// do Statement while ( Expression ) ;
+	/// }</pre>
+	fn do_statement(&self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt {
+		let mut condition: Expression;
+		let mut body: Statement;
+		let mut begin: JavaToken;
+		self.jj_consume_token(DO)?;
 		begin = self.token();
 		body = self.statement()?;
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(WHILE)?;
+		self.jj_consume_token(LPAREN)?;
 		condition = self.expression()?;
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return DoStmt::new(&self.range(begin, &self.token()), body, condition);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn for_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::statement::Statement {
-		let var_expr: VariableDeclarationExpr = null;
-		let expr: Expression = null;
-		let init: NodeList<Expression> = self.empty_node_list();
-		let update: NodeList<Expression> = self.empty_node_list();
-		let body: Statement;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// ForStatement:
+	/// BasicForStatement
+	/// EnhancedForStatement
+	/// ForStatementNoShortIf:
+	/// BasicForStatementNoShortIf
+	/// EnhancedForStatementNoShortIf
+	/// }</pre>
+	fn for_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+		let mut var_expr: VariableDeclarationExpr = null;
+		let mut expr: Expression = null;
+		let mut init: NodeList<Expression> = self.empty_node_list();
+		let mut update: NodeList<Expression> = self.empty_node_list();
+		let mut body: Statement;
+		let mut begin: JavaToken;
+		self.jj_consume_token(FOR)?;
 		begin = self.token();
-		self.jj_consume_token()?;
-		if self.jj_2_65(2147483647) {
+		self.jj_consume_token(LPAREN)?;
+		if self.jj_2_66(2147483647) {
 			var_expr = self.variable_declaration_expression()?;
-			self.jj_consume_token()?;
+			self.jj_consume_token(COLON)?;
 			expr = self.expression()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									init = self.for_init()?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[156] = self.jj_gen;
-								;
-							}
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NEW => {
+				},
+				NON_SEALED => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				SWITCH => {
+				},
+				SYNCHRONIZED => {
+				},
+				THIS => {
+				},
+				TRANSIENT => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				SEMICOLON => {
+				},
+				AT => {
+				},
+				BANG => {
+				},
+				TILDE => {
+				},
+				INCR => {
+				},
+				DECR => {
+				},
+				PLUS => {
+				},
+				MINUS => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ABSTRACT => {
+						},
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						_DEFAULT => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FALSE => {
+						},
+						FINAL => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						NATIVE => {
+						},
+						NEW => {
+						},
+						NON_SEALED => {
+						},
+						NULL => {
+						},
+						PERMITS => {
+						},
+						PRIVATE => {
+						},
+						PROTECTED => {
+						},
+						PUBLIC => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STATIC => {
+						},
+						STRICTFP => {
+						},
+						SUPER => {
+						},
+						SWITCH => {
+						},
+						SYNCHRONIZED => {
+						},
+						THIS => {
+						},
+						TRANSIENT => {
+						},
+						TRUE => {
+						},
+						VOID => {
+						},
+						VOLATILE => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						LONG_LITERAL => {
+						},
+						INTEGER_LITERAL => {
+						},
+						FLOATING_POINT_LITERAL => {
+						},
+						CHARACTER_LITERAL => {
+						},
+						STRING_LITERAL => {
+						},
+						TEXT_BLOCK_LITERAL => {
+						},
+						IDENTIFIER => {
+						},
+						LPAREN => {
+						},
+						AT => {
+						},
+						BANG => {
+						},
+						TILDE => {
+						},
+						INCR => {
+						},
+						DECR => {
+						},
+						PLUS => {
+						},
+						MINUS => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							init = self.for_init()?;
+						},
+						_ => {
+							self.jj_la1[157] = self.jj_gen;
+							;
 						}
-						self.jj_consume_token()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									expr = self.expression()?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[157] = self.jj_gen;
-								;
-							}
-						}
-						self.jj_consume_token()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									update = self.for_update()?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[158] = self.jj_gen;
-								;
-							}
-						}
-						break;
 					}
-				}
-				_ =>  {
-					self.jj_la1[159] = self.jj_gen;
-					self.jj_consume_token(-1)?;
-					return Err(ParseException::new());
-				}
-			}
-		}
-		self.jj_consume_token()?;
-		body = self.statement()?;
-		if var_expr != null {
-			{
-				if "" != null {
-					return ForEachStmt::new(&self.range(begin, &self.token()), var_expr, expr, body);
-				}
-	
-			}
-		}
-		{
-			if "" != null {
-				return ForStmt::new(&self.range(begin, &self.token()), init, expr, update, body);
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn for_init(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Expression>;
-		let expr: Expression;
-		if self.jj_2_66(2147483647) {
-			expr = self.variable_declaration_expression()?;
-			ret = NodeList<Expression>::new();
-			ret.add(expr);
-		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.expression_list()?;
-						break;
+					self.jj_consume_token(SEMICOLON)?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FALSE => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						NEW => {
+						},
+						NULL => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STRICTFP => {
+						},
+						SUPER => {
+						},
+						SWITCH => {
+						},
+						THIS => {
+						},
+						TRUE => {
+						},
+						VOID => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						LONG_LITERAL => {
+						},
+						INTEGER_LITERAL => {
+						},
+						FLOATING_POINT_LITERAL => {
+						},
+						CHARACTER_LITERAL => {
+						},
+						STRING_LITERAL => {
+						},
+						TEXT_BLOCK_LITERAL => {
+						},
+						IDENTIFIER => {
+						},
+						LPAREN => {
+						},
+						AT => {
+						},
+						BANG => {
+						},
+						TILDE => {
+						},
+						INCR => {
+						},
+						DECR => {
+						},
+						PLUS => {
+						},
+						MINUS => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							expr = self.expression()?;
+						},
+						_ => {
+							self.jj_la1[158] = self.jj_gen;
+							;
+						}
 					}
-				}
-				_ =>  {
+					self.jj_consume_token(SEMICOLON)?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						ASSERT => {
+						},
+						BOOLEAN => {
+						},
+						BYTE => {
+						},
+						CHAR => {
+						},
+						DOUBLE => {
+						},
+						ENUM => {
+						},
+						FALSE => {
+						},
+						FLOAT => {
+						},
+						INT => {
+						},
+						LONG => {
+						},
+						NEW => {
+						},
+						NULL => {
+						},
+						PERMITS => {
+						},
+						RECORD => {
+						},
+						SEALED => {
+						},
+						SHORT => {
+						},
+						STRICTFP => {
+						},
+						SUPER => {
+						},
+						SWITCH => {
+						},
+						THIS => {
+						},
+						TRUE => {
+						},
+						VOID => {
+						},
+						YIELD => {
+						},
+						REQUIRES => {
+						},
+						TO => {
+						},
+						WITH => {
+						},
+						OPEN => {
+						},
+						OPENS => {
+						},
+						USES => {
+						},
+						MODULE => {
+						},
+						EXPORTS => {
+						},
+						PROVIDES => {
+						},
+						TRANSITIVE => {
+						},
+						WHEN => {
+						},
+						LONG_LITERAL => {
+						},
+						INTEGER_LITERAL => {
+						},
+						FLOATING_POINT_LITERAL => {
+						},
+						CHARACTER_LITERAL => {
+						},
+						STRING_LITERAL => {
+						},
+						TEXT_BLOCK_LITERAL => {
+						},
+						IDENTIFIER => {
+						},
+						LPAREN => {
+						},
+						AT => {
+						},
+						BANG => {
+						},
+						TILDE => {
+						},
+						INCR => {
+						},
+						DECR => {
+						},
+						PLUS => {
+						},
+						MINUS => {
+						},
+						UNNAMED_PLACEHOLDER => {
+							update = self.for_update()?;
+						},
+						_ => {
+							self.jj_la1[159] = self.jj_gen;
+							;
+						}
+					}
+				},
+				_ => {
 					self.jj_la1[160] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
 			}
 		}
+		self.jj_consume_token(RPAREN)?;
+		body = self.statement()?;
+		if var_expr != null {
+			{
+				if "" != null {
+					return ForEachStmt::new(&self.range(begin, &self.token()), var_expr, expr, body);
+				}
+			}
+		}
+		{
+			if "" != null {
+				return ForStmt::new(&self.range(begin, &self.token()), init, expr, update, body);
+			}
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// BasicForStatement:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) Statement
+	/// BasicForStatementNoShortIf:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) StatementNoShortIf
+	/// ForInit:
+	/// StatementExpressionList
+	/// LocalVariableDeclaration
+	/// ForUpdate:
+	/// StatementExpressionList
+	/// StatementExpressionList:
+	/// StatementExpression {, StatementExpression}
+	/// }</pre>
+	fn for_init(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<Expression>;
+		let mut expr: Expression;
+		if self.jj_2_67(2147483647) {
+			expr = self.variable_declaration_expression()?;
+			ret = NodeList<Expression>::new();
+			ret.add(expr);
+		} else {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				SWITCH => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				BANG => {
+				},
+				TILDE => {
+				},
+				INCR => {
+				},
+				DECR => {
+				},
+				PLUS => {
+				},
+				MINUS => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					ret = self.expression_list()?;
+				},
+				_ => {
+					self.jj_la1[161] = self.jj_gen;
+					self.jj_consume_token(-1)?;
+					return Err(ParseException::new());
+				}
+			}
+		}
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn expression_list(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// BasicForStatement:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) Statement
+	/// BasicForStatementNoShortIf:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) StatementNoShortIf
+	/// ForInit:
+	/// StatementExpressionList
+	/// LocalVariableDeclaration
+	/// ForUpdate:
+	/// StatementExpressionList
+	/// StatementExpressionList:
+	/// StatementExpression {, StatementExpression}
+	/// }</pre>
+	fn expression_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<Expression> = NodeList<Expression>::new();
-		let expr: Expression;
+		let mut expr: Expression;
 		expr = self.expression()?;
 		ret.add(expr);
-		'label_52: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[161] = self.jj_gen;
-					break 'label_52;
+		'label_53: while true {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
+					self.jj_la1[162] = self.jj_gen;
+					break 'label_53;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			expr = self.expression()?;
 			ret.add(expr);
 		}
@@ -9538,418 +12541,453 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn for_update(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<Expression>;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
+	/// <pre>{@code
+	/// BasicForStatement:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) Statement
+	/// BasicForStatementNoShortIf:
+	/// for ( [ForInit] ; [Expression] ; [ForUpdate] ) StatementNoShortIf
+	/// ForInit:
+	/// StatementExpressionList
+	/// LocalVariableDeclaration
+	/// ForUpdate:
+	/// StatementExpressionList
+	/// StatementExpressionList:
+	/// StatementExpression {, StatementExpression}
+	/// }</pre>
+	fn for_update(&self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<Expression>;
 		ret = self.expression_list()?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn break_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		let label: SimpleName = null;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.15
+	/// <pre>{@code
+	/// BreakStatement:
+	/// break [Identifier] ;
+	/// }</pre>
+	fn break_statement(&mut self) -> com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
+		let mut label: SimpleName = null;
+		let mut begin: JavaToken;
+		self.jj_consume_token(BREAK)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					label = self.simple_name()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[162] = self.jj_gen;
-				;
-			}
-		}
-		self.jj_consume_token()?;
-		{
-			if "" != null {
-				return BreakStmt::new(&self.range(begin, &self.token()), label);
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn yield_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
-		let value: Expression;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
-		begin = self.token();
-		value = self.expression()?;
-		self.jj_consume_token()?;
-		{
-			if "" != null {
-				return YieldStmt::new(&self.range(begin, &self.token()), value);
-			}
-	
-		}
-		return Err(IllegalStateException::new("Missing return statement in function"));
-	}
-
-	pub fn continue_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		let label: SimpleName = null;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
-		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					label = self.simple_name()?;
-					break;
-				}
-			}
-			_ =>  {
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			ENUM => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				label = self.simple_name()?;
+			},
+			_ => {
 				self.jj_la1[163] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
-				return ContinueStmt::new(&self.range(begin, &self.token()), label);
+				return BreakStmt::new(&self.range(begin, &self.token()), label);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn return_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		let expr: Expression = null;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.21
+	/// <pre>{@code
+	/// YieldStatement:
+	/// yield Expression ;
+	/// }</pre>
+	fn yield_statement(&self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
+		let mut value: Expression;
+		let mut begin: JavaToken;
+		self.jj_consume_token(YIELD)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
+		value = self.expression()?;
+		self.jj_consume_token(SEMICOLON)?;
+		{
+			if "" != null {
+				return YieldStmt::new(&self.range(begin, &self.token()), value);
 			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
-					expr = self.expression()?;
-					break;
-				}
-			}
-			_ =>  {
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.16
+	/// <pre>{@code
+	/// ContinueStatement:
+	/// continue [Identifier] ;
+	/// }</pre>
+	fn continue_statement(&mut self) -> com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
+		let mut label: SimpleName = null;
+		let mut begin: JavaToken;
+		self.jj_consume_token(CONTINUE)?;
+		begin = self.token();
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			ENUM => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			STRICTFP => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			IDENTIFIER => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				label = self.simple_name()?;
+			},
+			_ => {
 				self.jj_la1[164] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
+		{
+			if "" != null {
+				return ContinueStmt::new(&self.range(begin, &self.token()), label);
+			}
+		}
+		return Err(IllegalStateException::new("Missing return statement in function"));
+	}
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.17
+	/// <pre>{@code
+	/// ReturnStatement:
+	/// return [Expression] ;
+	/// }</pre>
+	fn return_statement(&mut self) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
+		let mut expr: Expression = null;
+		let mut begin: JavaToken;
+		self.jj_consume_token(RETURN)?;
+		begin = self.token();
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				expr = self.expression()?;
+			},
+			_ => {
+				self.jj_la1[165] = self.jj_gen;
+				;
+			}
+		}
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return ReturnStmt::new(&self.range(begin, &self.token()), expr);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn throw_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
-		let expr: Expression;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.18
+	/// <pre>{@code
+	/// ThrowStatement:
+	/// throw Expression ;
+	/// }</pre>
+	fn throw_statement(&self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
+		let mut expr: Expression;
+		let mut begin: JavaToken;
+		self.jj_consume_token(THROW)?;
 		begin = self.token();
 		expr = self.expression()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
 				return ThrowStmt::new(&self.range(begin, &self.token()), expr);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn synchronized_statement(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
-		let expr: Expression;
-		let body: BlockStmt;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.19
+	/// <pre>{@code
+	/// SynchronizedStatement:
+	/// synchronized ( Expression ) Block
+	/// }</pre>
+	fn synchronized_statement(&self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
+		let mut expr: Expression;
+		let mut body: BlockStmt;
+		let mut begin: JavaToken;
+		self.jj_consume_token(SYNCHRONIZED)?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(LPAREN)?;
 		expr = self.expression()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
 		body = self.block()?;
 		{
 			if "" != null {
 				return SynchronizedStmt::new(&self.range(begin, &self.token()), expr, body);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn try_statement(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		let resources: NodeList<Expression> = self.empty_node_list();
-		let try_block: BlockStmt;
-		let finally_block: BlockStmt = null;
-		let catchs: NodeList<CatchClause> = self.empty_node_list();
-		let catch_block: BlockStmt;
-		let except_modifier: ModifierHolder;
-		let exception_type: ReferenceType;
-		let exception_types: NodeList<ReferenceType> = self.empty_node_list();
-		let except_id: Pair<SimpleName, List<ArrayBracketPair>>;
-		let begin: JavaToken;
-		let catch_begin: JavaToken;
-		let types_begin: JavaToken;
-		let param_end: JavaToken;
-		let type: Type;
-		self.jj_consume_token()?;
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20
+	/// <pre>{@code
+	/// TryStatement:
+	/// try Block Catches
+	/// try Block [Catches] Finally
+	/// TryWithResourcesStatement
+	/// Catches:
+	/// CatchClause {CatchClause}
+	/// CatchClause:
+	/// catch ( CatchFormalParameter ) Block
+	/// CatchFormalParameter:
+	/// {VariableModifier} CatchType VariableDeclaratorId
+	/// CatchType:
+	/// UnannClassType {| ClassType}
+	/// Finally:
+	/// finally Block
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// VariableDeclaratorId:
+	/// Identifier [Dims]
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn try_statement(&mut self) -> com::github::javaparser::ast::stmt::try_stmt::TryStmt {
+		let mut resources: NodeList<Expression> = self.empty_node_list();
+		let mut try_block: BlockStmt;
+		let mut finally_block: BlockStmt = null;
+		let mut catchs: NodeList<CatchClause> = self.empty_node_list();
+		let mut catch_block: BlockStmt;
+		let mut except_modifier: ModifierHolder;
+		let mut exception_type: ReferenceType;
+		let mut exception_types: NodeList<ReferenceType> = self.empty_node_list();
+		let mut except_id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut begin: JavaToken;
+		let mut catch_begin: JavaToken;
+		let mut types_begin: JavaToken;
+		let mut param_end: JavaToken;
+		let mut type_: Type;
+		self.jj_consume_token(TRY)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					resources = self.resource_specification()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[165] = self.jj_gen;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			LPAREN => {
+				resources = self.resource_specification()?;
+			},
+			_ => {
+				self.jj_la1[166] = self.jj_gen;
 				;
 			}
 		}
 		try_block = self.block()?;
-		'label_53: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[166] = self.jj_gen;
-					break 'label_53;
+		'label_54: while true {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				CATCH => {
+				},
+				_ => {
+					self.jj_la1[167] = self.jj_gen;
+					break 'label_54;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(CATCH)?;
 			catch_begin = self.token();
-			self.jj_consume_token()?;
+			self.jj_consume_token(LPAREN)?;
 			except_modifier = self.modifiers()?;
 			types_begin = except_modifier.begin;
 			exception_type = self.reference_type(&self.empty_node_list())?;
 			exception_types.add(exception_type);
 			types_begin = self.or_if_invalid(types_begin, &self.token());
-			'label_54: while true {
-				match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-					 =>  {
-						{
-							break;
-						}
-					}
-					_ =>  {
-						self.jj_la1[167] = self.jj_gen;
-						break 'label_54;
+			'label_55: while true {
+				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+					BIT_OR => {
+					},
+					_ => {
+						self.jj_la1[168] = self.jj_gen;
+						break 'label_55;
 					}
 				}
-				self.jj_consume_token()?;
+				self.jj_consume_token(BIT_OR)?;
 				exception_type = self.annotated_reference_type()?;
 				exception_types.add(exception_type);
 			}
 			except_id = self.variable_declarator_id()?;
 			param_end = self.token();
-			self.jj_consume_token()?;
+			self.jj_consume_token(RPAREN)?;
 			catch_block = self.block()?;
 			if exception_types.size() > 1 {
-				type = UnionType::new(&self.range(&exception_types.get(0), &exception_types.get(exception_types.size() - 1)), exception_types);
+				type_ = UnionType::new(&self.range(&exception_types.get(0), &exception_types.get(exception_types.size() - 1)), exception_types);
 			} else {
-				type = exception_types.get(0) as Type;
+				type_ = exception_types.get(0) as Type;
 			}
-			let catch_type: Parameter = Parameter::new(&self.range(types_begin, param_end), except_modifier.modifiers, except_modifier.annotations, type, false, &self.empty_node_list(), except_id.a);
+			let catch_type: Parameter = Parameter::new(&self.range(types_begin, param_end), except_modifier.modifiers, except_modifier.annotations, type_, false, &self.empty_node_list(), except_id.a);
 			catchs = self.add(catchs, CatchClause::new(&self.range(catch_begin, &self.token()), catch_type, catch_block));
 			exception_types = self.empty_node_list();
 		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					finally_block = self.block()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[168] = self.jj_gen;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			FINALLY => {
+				self.jj_consume_token(FINALLY)?;
+				finally_block = self.block()?;
+			},
+			_ => {
+				self.jj_la1[169] = self.jj_gen;
 				;
 			}
 		}
@@ -9957,41 +12995,80 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return TryStmt::new(&self.range(begin, &self.token()), resources, try_block, catchs, finally_block);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn resource_specification(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let variables: NodeList<Expression>;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
+	/// <pre>{@code
+	/// TryWithResourcesStatement:
+	/// try ResourceSpecification Block [Catches] [Finally]
+	/// ResourceSpecification:
+	/// ( ResourceList [;] )
+	/// ResourceList:
+	/// Resource {; Resource}
+	/// Resource:
+	/// {VariableModifier} LocalVariableType Identifier = Expression
+	/// VariableAccess
+	/// VariableAccess:
+	/// ExpressionName
+	/// FieldAccess
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// LocalVariableType:
+	/// UnannType
+	/// var
+	/// }<pre>
+	fn resource_specification(&self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut variables: NodeList<Expression>;
+		self.jj_consume_token(LPAREN)?;
 		variables = self.resources()?;
-		if self.jj_2_67(2) {
-			self.jj_consume_token()?;
+		if self.jj_2_68(2) {
+			self.jj_consume_token(SEMICOLON)?;
 		} else {
 			;
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RPAREN)?;
 		{
 			if "" != null {
 				return variables;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn resources(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
+	/// <pre>{@code
+	/// ResourceList:
+	/// Resource {; Resource}
+	/// Resource:
+	/// {VariableModifier} LocalVariableType Identifier = Expression
+	/// VariableAccess
+	/// VariableAccess:
+	/// ExpressionName
+	/// FieldAccess
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// LocalVariableType:
+	/// UnannType
+	/// var
+	/// }<pre>
+	fn resources(&self) -> com::github::javaparser::ast::node_list::NodeList {
 		let expressions: NodeList<Expression> = NodeList<Expression>::new();
-		let expr: Expression;
+		let mut expr: Expression;
 		expr = self.resource()?;
 		expressions.add(expr);
-		'label_55: while true {
-			if self.jj_2_68(2) {
-			} else {
-				break 'label_55;
+		'label_56: while true {
+			if self.jj_2_69(2) {} else {
+				break 'label_56;
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(SEMICOLON)?;
 			expr = self.resource()?;
 			expressions.add(expr);
 		}
@@ -9999,110 +13076,124 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return expressions;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn resource(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let expr: Expression;
-		if self.jj_2_69(2147483647) {
+	/// // TODO: Examine more closely.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
+	/// <pre>{@code
+	/// Resource:
+	/// {VariableModifier} LocalVariableType Identifier = Expression
+	/// VariableAccess
+	/// VariableAccess:
+	/// ExpressionName
+	/// FieldAccess
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// VariableModifier:
+	/// Annotation
+	/// final
+	/// LocalVariableType:
+	/// UnannType
+	/// var
+	/// }<pre>
+	fn resource(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut expr: Expression;
+		if self.jj_2_70(2147483647) {
 			/* this is a bit more lenient than we need to be, e.g. allowing access modifiers like private*/ 
 			expr = self.variable_declaration_expression()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						expr = self.primary_expression()?;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[169] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					expr = self.primary_expression()?;
+				},
+				_ => {
+					self.jj_la1[170] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -10112,39 +13203,43 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return expr;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn runsignedshift(&self) /* thrown(com.github.javaparser.ParseException) */ {
-		if self.get_token(1).kind ==  && self.get_token(1).realKind ==  {
-		} else {
+	/* We use productions to match >>>, >> and > so that we can keep the
+	 * type declaration syntax with generics clean
+	 */
+	fn r_u_n_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */ {
+		if self.get_token(1).kind == GT && self.get_token(1).realKind == RUNSIGNEDSHIFT {} else {
 			self.jj_consume_token(-1)?;
 			return Err(ParseException::new());
 		}
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(GT)?;
+		self.jj_consume_token(GT)?;
+		self.jj_consume_token(GT)?;
 	}
-
-	pub fn rsignedshift(&self) /* thrown(com.github.javaparser.ParseException) */ {
-		if self.get_token(1).kind ==  && self.get_token(1).realKind ==  {
-		} else {
+	fn r_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */ {
+		if self.get_token(1).kind == GT && self.get_token(1).realKind == RSIGNEDSHIFT {} else {
 			self.jj_consume_token(-1)?;
 			return Err(ParseException::new());
 		}
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
+		self.jj_consume_token(GT)?;
+		self.jj_consume_token(GT)?;
 	}
-
-	pub fn annotations(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
-		let annotation: AnnotationExpr;
-		'label_56: while true {
-			if self.jj_2_70(2147483647) {
-			} else {
-				break 'label_56;
+	/*  ANNOTATION SYNTAX - Annotation syntax follows. */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
+	/// <pre>{@code
+	/// Annotation:
+	/// NormalAnnotation
+	/// MarkerAnnotation
+	/// SingleElementAnnotation
+	/// }<pre>
+	fn annotations(&self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
+		let mut annotation: AnnotationExpr;
+		'label_57: while true {
+			if self.jj_2_71(2147483647) {} else {
+				break 'label_57;
 			}
 			annotation = self.annotation()?;
 			annotations = self.add(annotations, annotation);
@@ -10153,78 +13248,118 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return annotations;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		let ret: AnnotationExpr;
-		let name: Name;
-		let pairs: NodeList<MemberValuePair> = self.empty_node_list();
-		let begin: JavaToken;
-		let member_val: Expression;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
+	/// <pre>{@code
+	/// Annotation:
+	/// NormalAnnotation
+	/// MarkerAnnotation
+	/// SingleElementAnnotation
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// NormalAnnotation:
+	/// @ TypeName ( [ElementValuePairList] )
+	/// ElementValuePairList:
+	/// ElementValuePair {, ElementValuePair}
+	/// ElementValuePair:
+	/// Identifier = ElementValue
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.2
+	/// <blockquote>
+	/// It [The marker annotation] is shorthand for the normal annotation:
+	/// {@code @TypeName()}
+	/// </blockquote>
+	/// <pre>{@code
+	/// MarkerAnnotation:
+	/// @ TypeName
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.3
+	/// <blockquote>
+	/// It [The single element annotation] is shorthand for the normal annotation:
+	/// {@code @TypeName(value = ElementValue)}
+	/// </blockquote>
+	/// <pre>{@code
+	/// SingleElementAnnotation:
+	/// @ TypeName ( ElementValue )
+	/// }<pre>
+	fn annotation(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+		let mut ret: AnnotationExpr;
+		let mut name: Name;
+		let mut pairs: NodeList<MemberValuePair> = self.empty_node_list();
+		let mut begin: JavaToken;
+		let mut member_val: Expression;
+		self.jj_consume_token(AT)?;
 		begin = self.token();
 		name = self.name()?;
-		if self.jj_2_71(2147483647) {
-			self.jj_consume_token()?;
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						pairs = self.member_value_pairs()?;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[170] = self.jj_gen;
+		if self.jj_2_72(2147483647) {
+			self.jj_consume_token(LPAREN)?;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				ENUM => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				STRICTFP => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					pairs = self.member_value_pairs()?;
+				},
+				_ => {
+					self.jj_la1[171] = self.jj_gen;
 					;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(RPAREN)?;
 			ret = NormalAnnotationExpr::new(&self.range(begin, &self.token()), name, pairs);
-		} else if self.jj_2_72(2147483647) {
-			self.jj_consume_token()?;
+		} else if self.jj_2_73(2147483647) {
+			self.jj_consume_token(LPAREN)?;
 			member_val = self.member_value()?;
-			self.jj_consume_token()?;
+			self.jj_consume_token(RPAREN)?;
 			ret = SingleMemberAnnotationExpr::new(&self.range(begin, &self.token()), name, member_val);
 		} else {
 			ret = MarkerAnnotationExpr::new(&self.range(begin, &self.token()), name);
@@ -10233,29 +13368,34 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn member_value_pairs(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// Note that {@code MemberValuePairs} (JavaParser) is synonymous with {@code ElementValuePairList} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// NormalAnnotation:
+	/// @ TypeName ( [ElementValuePairList] )
+	/// ElementValuePairList:
+	/// ElementValuePair {, ElementValuePair}
+	/// ElementValuePair:
+	/// Identifier = ElementValue
+	/// }<pre>
+	fn member_value_pairs(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<MemberValuePair> = NodeList<MemberValuePair>::new();
-		let pair: MemberValuePair;
+		let mut pair: MemberValuePair;
 		pair = self.member_value_pair()?;
 		ret.add(pair);
-		'label_57: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[171] = self.jj_gen;
-					break 'label_57;
+		'label_58: while true {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				COMMA => {
+				},
+				_ => {
+					self.jj_la1[172] = self.jj_gen;
+					break 'label_58;
 				}
 			}
-			self.jj_consume_token()?;
+			self.jj_consume_token(COMMA)?;
 			pair = self.member_value_pair()?;
 			ret.add(pair);
 		}
@@ -10263,146 +13403,163 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn member_value_pair(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		let name: SimpleName;
-		let value: Expression;
-		let begin: JavaToken;
+	/// Note that {@code MemberValuePair} (JavaParser) is synonymous with {@code ElementValuePair} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// ElementValuePair:
+	/// Identifier = ElementValue
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn member_value_pair(&self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+		let mut name: SimpleName;
+		let mut value: Expression;
+		let mut begin: JavaToken;
 		name = self.simple_name()?;
 		begin = self.token();
-		self.jj_consume_token()?;
+		self.jj_consume_token(ASSIGN)?;
 		value = self.member_value()?;
 		{
 			if "" != null {
 				return MemberValuePair::new(&self.range(begin, &self.token()), name, value);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn member_value(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		if self.jj_2_73(2147483647) {
+	/// Note that {@code MemberValue} (JavaParser) is synonymous with {@code ElementValue} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-ElementValue
+	/// <pre>{@code
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn member_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		if self.jj_2_74(2147483647) {
 			ret = self.annotation()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						ret = self.member_value_array_initializer()?;
-						break;
-					}
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.conditional_expression()?;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[172] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				LBRACE => {
+					ret = self.member_value_array_initializer()?;
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				SWITCH => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				BANG => {
+				},
+				TILDE => {
+				},
+				INCR => {
+				},
+				DECR => {
+				},
+				PLUS => {
+				},
+				MINUS => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					ret = self.conditional_expression()?;
+				},
+				_ => {
+					self.jj_la1[173] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -10412,488 +13569,511 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn member_value_array_initializer(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
+	/// Note that {@code MemberValueArrayInitializer} (JavaParser) is synonymous with {@code ElementValueArrayInitializer} (JLS)
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// <pre>{@code
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn member_value_array_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let ret: NodeList<Expression> = self.empty_node_list();
-		let member: Expression;
-		let begin: JavaToken;
-		self.jj_consume_token()?;
+		let mut member: Expression;
+		let mut begin: JavaToken;
+		self.jj_consume_token(LBRACE)?;
 		begin = self.token();
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-			}
-			 =>  {
-				{
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			ASSERT => {
+			},
+			BOOLEAN => {
+			},
+			BYTE => {
+			},
+			CHAR => {
+			},
+			DOUBLE => {
+			},
+			ENUM => {
+			},
+			FALSE => {
+			},
+			FLOAT => {
+			},
+			INT => {
+			},
+			LONG => {
+			},
+			NEW => {
+			},
+			NULL => {
+			},
+			PERMITS => {
+			},
+			RECORD => {
+			},
+			SEALED => {
+			},
+			SHORT => {
+			},
+			STRICTFP => {
+			},
+			SUPER => {
+			},
+			SWITCH => {
+			},
+			THIS => {
+			},
+			TRUE => {
+			},
+			VOID => {
+			},
+			YIELD => {
+			},
+			REQUIRES => {
+			},
+			TO => {
+			},
+			WITH => {
+			},
+			OPEN => {
+			},
+			OPENS => {
+			},
+			USES => {
+			},
+			MODULE => {
+			},
+			EXPORTS => {
+			},
+			PROVIDES => {
+			},
+			TRANSITIVE => {
+			},
+			WHEN => {
+			},
+			LONG_LITERAL => {
+			},
+			INTEGER_LITERAL => {
+			},
+			FLOATING_POINT_LITERAL => {
+			},
+			CHARACTER_LITERAL => {
+			},
+			STRING_LITERAL => {
+			},
+			TEXT_BLOCK_LITERAL => {
+			},
+			IDENTIFIER => {
+			},
+			LPAREN => {
+			},
+			LBRACE => {
+			},
+			AT => {
+			},
+			BANG => {
+			},
+			TILDE => {
+			},
+			INCR => {
+			},
+			DECR => {
+			},
+			PLUS => {
+			},
+			MINUS => {
+			},
+			UNNAMED_PLACEHOLDER => {
+				member = self.member_value()?;
+				ret.add(member);
+				'label_59: while true {
+					if self.jj_2_75(2) {} else {
+						break 'label_59;
+					}
+					self.jj_consume_token(COMMA)?;
 					member = self.member_value()?;
 					ret.add(member);
-					'label_58: while true {
-						if self.jj_2_74(2) {
-						} else {
-							break 'label_58;
-						}
-						self.jj_consume_token()?;
-						member = self.member_value()?;
-						ret.add(member);
-					}
-					break;
 				}
-			}
-			_ =>  {
-				self.jj_la1[173] = self.jj_gen;
-				;
-			}
-		}
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					break;
-				}
-			}
-			_ =>  {
+			},
+			_ => {
 				self.jj_la1[174] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			COMMA => {
+				self.jj_consume_token(COMMA)?;
+			},
+			_ => {
+				self.jj_la1[175] = self.jj_gen;
+				;
+			}
+		}
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ArrayInitializerExpr::new(&self.range(begin, &self.token()), ret);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation_type_declaration(&self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		let name: SimpleName;
-		let members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let begin: JavaToken = modifier.begin;
-		self.jj_consume_token()?;
+	/* ANNOTATION TYPES */
+	/// <blockquote>
+	/// An annotation type declaration specifies a new annotation type, a special kind of interface type.
+	/// To distinguish an annotation type declaration from a normal interface declaration, the keyword interface is preceded by an at-sign (@).
+	/// </blockquote>
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6
+	/// <pre>{@code
+	/// AnnotationTypeDeclaration:
+	/// {InterfaceModifier} @ interface TypeIdentifier AnnotationTypeBody
+	/// }<pre>
+	fn annotation_type_declaration(&self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		let mut name: SimpleName;
+		let mut members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut begin: JavaToken = modifier.begin;
+		self.jj_consume_token(AT)?;
 		begin = self.or_if_invalid(begin, &self.token());
-		self.jj_consume_token()?;
+		self.jj_consume_token(INTERFACE)?;
 		name = self.simple_name()?;
 		members = self.annotation_type_body()?;
 		{
 			if "" != null {
 				return AnnotationDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, name, members);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation_type_body(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node_list::NodeList {
-		let ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
-		let member: BodyDeclaration;
-		self.jj_consume_token()?;
-		'label_59: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[175] = self.jj_gen;
-					break 'label_59;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
+	/// <pre>{@code
+	/// AnnotationTypeBody:
+	/// { {AnnotationTypeMemberDeclaration} }
+	/// AnnotationTypeMemberDeclaration:
+	/// AnnotationTypeElementDeclaration
+	/// ConstantDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// }<pre>
+	fn annotation_type_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+		let mut ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
+		let mut member: BodyDeclaration;
+		self.jj_consume_token(LBRACE)?;
+		'label_60: while true {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				SEMICOLON => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+				},
+				_ => {
+					self.jj_la1[176] = self.jj_gen;
+					break 'label_60;
 				}
 			}
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						member = self.annotation_body_declaration()?;
-						ret = self.add_when_not_null(ret, member);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[176] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ABSTRACT => {
+				},
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				CLASS => {
+				},
+				_DEFAULT => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FINAL => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				INTERFACE => {
+				},
+				LONG => {
+				},
+				NATIVE => {
+				},
+				NON_SEALED => {
+				},
+				PERMITS => {
+				},
+				PRIVATE => {
+				},
+				PROTECTED => {
+				},
+				PUBLIC => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STATIC => {
+				},
+				STRICTFP => {
+				},
+				SYNCHRONIZED => {
+				},
+				TRANSIENT => {
+				},
+				VOLATILE => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				IDENTIFIER => {
+				},
+				AT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					member = self.annotation_body_declaration()?;
+					ret = self.add_when_not_null(ret, member);
+				},
+				SEMICOLON => {
+					self.jj_consume_token(SEMICOLON)?;
+				},
+				_ => {
+					self.jj_la1[177] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation_body_declaration(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		let modifier: ModifierHolder;
-		let ret: BodyDeclaration;
+	/// Note that {@code AnnotationTypeMemberDeclaration} (JLS) and {@code AnnotationBodyDeclaration} (JavaParser) are synonymous.
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
+	/// <pre>{@code
+	/// AnnotationTypeBody:
+	/// { {AnnotationTypeMemberDeclaration} }
+	/// AnnotationTypeMemberDeclaration:
+	/// AnnotationTypeElementDeclaration
+	/// ConstantDeclaration
+	/// ClassDeclaration
+	/// InterfaceDeclaration
+	/// ;
+	/// AnnotationTypeElementDeclaration:
+	/// {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
+	/// AnnotationTypeElementModifier:
+	/// (one of)
+	/// Annotation public
+	/// abstract
+	/// ClassDeclaration:
+	/// NormalClassDeclaration
+	/// EnumDeclaration
+	/// RecordDeclaration
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn annotation_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+		let mut modifier: ModifierHolder;
+		let mut ret: BodyDeclaration;
 		modifier = self.modifiers()?;
-		if self.jj_2_75(2147483647) {
+		if self.jj_2_76(2147483647) {
 			ret = self.record_declaration(modifier)?;
-		} else if self.jj_2_76(2147483647) {
+		} else if self.jj_2_77(2147483647) {
 			ret = self.annotation_type_member_declaration(modifier)?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.class_or_interface_declaration(modifier)?;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[177] = self.jj_gen;
-					if self.jj_2_77(2147483647) {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				CLASS => {
+				},
+				INTERFACE => {
+					ret = self.class_or_interface_declaration(modifier)?;
+				},
+				_ => {
+					self.jj_la1[178] = self.jj_gen;
+					if self.jj_2_78(2147483647) {
 						ret = self.enum_declaration(modifier)?;
 					} else {
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									ret = self.annotation_type_declaration(modifier)?;
-									break;
-								}
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-							}
-							 =>  {
-								{
-									ret = self.field_declaration(modifier)?;
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[178] = self.jj_gen;
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							AT => {
+								ret = self.annotation_type_declaration(modifier)?;
+							},
+							ASSERT => {
+							},
+							BOOLEAN => {
+							},
+							BYTE => {
+							},
+							CHAR => {
+							},
+							DOUBLE => {
+							},
+							ENUM => {
+							},
+							FLOAT => {
+							},
+							INT => {
+							},
+							LONG => {
+							},
+							PERMITS => {
+							},
+							RECORD => {
+							},
+							SEALED => {
+							},
+							SHORT => {
+							},
+							STRICTFP => {
+							},
+							YIELD => {
+							},
+							REQUIRES => {
+							},
+							TO => {
+							},
+							WITH => {
+							},
+							OPEN => {
+							},
+							OPENS => {
+							},
+							USES => {
+							},
+							MODULE => {
+							},
+							EXPORTS => {
+							},
+							PROVIDES => {
+							},
+							TRANSITIVE => {
+							},
+							WHEN => {
+							},
+							IDENTIFIER => {
+							},
+							UNNAMED_PLACEHOLDER => {
+								ret = self.field_declaration(modifier)?;
+							},
+							_ => {
+								self.jj_la1[179] = self.jj_gen;
 								self.jj_consume_token(-1)?;
 								return Err(ParseException::new());
 							}
@@ -10906,207 +14086,216 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation_type_member_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		let type: Type;
-		let name: SimpleName;
-		let default_val: Expression = null;
+	/// Note that {@code AnnotationTypeElementDeclaration} (JLS) and {@code AnnotationTypeMemberDeclaration} (JavaParser) are synonymous.
+	/// // TODO/FIXME: Consider missing `[Dims] (present in the JLS, but not the JavaParser grammar)
+	/// // TODO/FIXME: {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
+	/// <pre>{@code
+	/// AnnotationTypeElementDeclaration:
+	/// {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
+	/// AnnotationTypeElementModifier:
+	/// (one of)
+	/// Annotation public
+	/// abstract
+	/// }<pre>
+	/// For Convenience:
+	/// <pre>{@code
+	/// Dims:
+	/// {Annotation} [ ] {{Annotation} [ ]}
+	/// }<pre>
+	fn annotation_type_member_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		let mut type_: Type;
+		let mut name: SimpleName;
+		let mut default_val: Expression = null;
 		// TODO/FIXME: Consider missing `[Dims] (present in the JLS, but not the JavaParser grammar)
 		// TODO/FIXME: {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
-		type = self.type(&self.empty_node_list())?;
+		type_ = self.type_(&self.empty_node_list())?;
 		name = self.simple_name()?;
-		self.jj_consume_token()?;
-		self.jj_consume_token()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					default_val = self.default_value()?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[179] = self.jj_gen;
+		self.jj_consume_token(LPAREN)?;
+		self.jj_consume_token(RPAREN)?;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			_DEFAULT => {
+				default_val = self.default_value()?;
+			},
+			_ => {
+				self.jj_la1[180] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
-		let begin: JavaToken = self.or_if_invalid(modifier.begin, type);
+		self.jj_consume_token(SEMICOLON)?;
+		let begin: JavaToken = self.or_if_invalid(modifier.begin, type_);
 		{
 			if "" != null {
-				return AnnotationMemberDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type, name, default_val);
+				return AnnotationMemberDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_, name, default_val);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn default_value(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
-		self.jj_consume_token()?;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.2
+	/// <pre>{@code
+	/// DefaultValue:
+	/// default ElementValue
+	/// }<pre>
+	/// For Convenience:
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-ElementValue
+	/// <pre>{@code
+	/// ElementValue:
+	/// ConditionalExpression
+	/// ElementValueArrayInitializer
+	/// Annotation
+	/// ElementValueArrayInitializer:
+	/// { [ElementValueList] [,] }
+	/// ElementValueList:
+	/// ElementValue {, ElementValue}
+	/// }<pre>
+	fn default_value(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
+		self.jj_consume_token(_DEFAULT)?;
 		ret = self.member_value()?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn module_directive(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
-		let modifiers: ModifierHolder;
-		let name: Name;
-		let tmp_name: Name;
+	/* MODULES - Module syntax follows */
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-ModuleDirective
+	/// <pre>{@code
+	/// ModuleDirective:
+	/// requires {RequiresModifier} ModuleName ;
+	/// exports PackageName [to ModuleName {, ModuleName}] ;
+	/// opens PackageName [to ModuleName {, ModuleName}] ;
+	/// uses TypeName ;
+	/// provides TypeName with TypeName {, TypeName} ;
+	/// RequiresModifier:
+	/// (one of)
+	/// transitive static
+	/// }<pre>
+	fn module_directive(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+		let mut modifiers: ModifierHolder;
+		let mut name: Name;
+		let mut tmp_name: Name;
 		let names: NodeList<Name> = self.empty_node_list();
-		let begin: JavaToken;
-		let directive: ModuleDirective;
-		let transitive_exceptional_token: JavaToken;
-		if self.jj_2_78(2147483647) {
-			self.jj_consume_token()?;
+		let mut begin: JavaToken;
+		let mut directive: ModuleDirective;
+		let mut transitive_exceptional_token: JavaToken;
+		if self.jj_2_79(2147483647) {
+			self.jj_consume_token(REQUIRES)?;
 			begin = self.token();
-			self.jj_consume_token()?;
+			self.jj_consume_token(TRANSITIVE)?;
 			transitive_exceptional_token = self.token();
-			self.set_token_kind();
-			self.jj_consume_token()?;
+			self.set_token_kind(IDENTIFIER);
+			self.jj_consume_token(SEMICOLON)?;
 			directive = ModuleRequiresDirective::new(&self.range(begin, &self.token()), NodeList<Modifier>::new(), Name::new(&self.range(transitive_exceptional_token, transitive_exceptional_token), null, &transitive_exceptional_token.get_text()));
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						begin = self.token();
-						modifiers = self.modifiers()?;
-						name = self.name()?;
-						self.jj_consume_token()?;
-						directive = ModuleRequiresDirective::new(&self.range(begin, &self.token()), modifiers.modifiers, name);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						begin = self.token();
-						name = self.name()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									self.jj_consume_token()?;
-									tmp_name = self.name()?;
-									names.add(tmp_name);
-									'label_60: while true {
-										match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-											 =>  {
-												{
-													break;
-												}
-											}
-											_ =>  {
-												self.jj_la1[180] = self.jj_gen;
-												break 'label_60;
-											}
-										}
-										self.jj_consume_token()?;
-										tmp_name = self.name()?;
-										names.add(tmp_name);
-									}
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[181] = self.jj_gen;
-								;
-							}
-						}
-						self.jj_consume_token()?;
-						directive = ModuleExportsDirective::new(&self.range(begin, &self.token()), name, names);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						begin = self.token();
-						name = self.name()?;
-						match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-							 =>  {
-								{
-									self.jj_consume_token()?;
-									tmp_name = self.name()?;
-									names.add(tmp_name);
-									'label_61: while true {
-										match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-											 =>  {
-												{
-													break;
-												}
-											}
-											_ =>  {
-												self.jj_la1[182] = self.jj_gen;
-												break 'label_61;
-											}
-										}
-										self.jj_consume_token()?;
-										tmp_name = self.name()?;
-										names.add(tmp_name);
-									}
-									break;
-								}
-							}
-							_ =>  {
-								self.jj_la1[183] = self.jj_gen;
-								;
-							}
-						}
-						self.jj_consume_token()?;
-						directive = ModuleOpensDirective::new(&self.range(begin, &self.token()), name, names);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						begin = self.token();
-						name = self.name()?;
-						self.jj_consume_token()?;
-						directive = ModuleUsesDirective::new(&self.range(begin, &self.token()), name);
-						break;
-					}
-				}
-				 =>  {
-					{
-						self.jj_consume_token()?;
-						begin = self.token();
-						name = self.name()?;
-						self.jj_consume_token()?;
-						tmp_name = self.name()?;
-						names.add(tmp_name);
-						'label_62: while true {
-							match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-								 =>  {
-									{
-										break;
-									}
-								}
-								_ =>  {
-									self.jj_la1[184] = self.jj_gen;
-									break 'label_62;
-								}
-							}
-							self.jj_consume_token()?;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				REQUIRES => {
+					self.jj_consume_token(REQUIRES)?;
+					begin = self.token();
+					modifiers = self.modifiers()?;
+					name = self.name()?;
+					self.jj_consume_token(SEMICOLON)?;
+					directive = ModuleRequiresDirective::new(&self.range(begin, &self.token()), modifiers.modifiers, name);
+				},
+				EXPORTS => {
+					self.jj_consume_token(EXPORTS)?;
+					begin = self.token();
+					name = self.name()?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						TO => {
+							self.jj_consume_token(TO)?;
 							tmp_name = self.name()?;
 							names.add(tmp_name);
+							'label_61: while true {
+								match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+									COMMA => {
+									},
+									_ => {
+										self.jj_la1[181] = self.jj_gen;
+										break 'label_61;
+									}
+								}
+								self.jj_consume_token(COMMA)?;
+								tmp_name = self.name()?;
+								names.add(tmp_name);
+							}
+						},
+						_ => {
+							self.jj_la1[182] = self.jj_gen;
+							;
 						}
-						self.jj_consume_token()?;
-						directive = ModuleProvidesDirective::new(&self.range(begin, &self.token()), name, names);
-						break;
 					}
-				}
-				_ =>  {
-					self.jj_la1[185] = self.jj_gen;
+					self.jj_consume_token(SEMICOLON)?;
+					directive = ModuleExportsDirective::new(&self.range(begin, &self.token()), name, names);
+				},
+				OPENS => {
+					self.jj_consume_token(OPENS)?;
+					begin = self.token();
+					name = self.name()?;
+					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+						TO => {
+							self.jj_consume_token(TO)?;
+							tmp_name = self.name()?;
+							names.add(tmp_name);
+							'label_62: while true {
+								match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+									COMMA => {
+									},
+									_ => {
+										self.jj_la1[183] = self.jj_gen;
+										break 'label_62;
+									}
+								}
+								self.jj_consume_token(COMMA)?;
+								tmp_name = self.name()?;
+								names.add(tmp_name);
+							}
+						},
+						_ => {
+							self.jj_la1[184] = self.jj_gen;
+							;
+						}
+					}
+					self.jj_consume_token(SEMICOLON)?;
+					directive = ModuleOpensDirective::new(&self.range(begin, &self.token()), name, names);
+				},
+				USES => {
+					self.jj_consume_token(USES)?;
+					begin = self.token();
+					name = self.name()?;
+					self.jj_consume_token(SEMICOLON)?;
+					directive = ModuleUsesDirective::new(&self.range(begin, &self.token()), name);
+				},
+				PROVIDES => {
+					self.jj_consume_token(PROVIDES)?;
+					begin = self.token();
+					name = self.name()?;
+					self.jj_consume_token(WITH)?;
+					tmp_name = self.name()?;
+					names.add(tmp_name);
+					'label_63: while true {
+						match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+							COMMA => {
+							},
+							_ => {
+								self.jj_la1[185] = self.jj_gen;
+								break 'label_63;
+							}
+						}
+						self.jj_consume_token(COMMA)?;
+						tmp_name = self.name()?;
+						names.add(tmp_name);
+					}
+					self.jj_consume_token(SEMICOLON)?;
+					directive = ModuleProvidesDirective::new(&self.range(begin, &self.token()), name, names);
+				},
+				_ => {
+					self.jj_la1[186] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -11116,181 +14305,176 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return directive;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn module_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		let directives: NodeList<ModuleDirective> = NodeList<ModuleDirective>::new();
-		let open: bool = false;
-		let directive: ModuleDirective;
-		let name: Name;
-		let begin: JavaToken = modifier.begin;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-				{
-					self.jj_consume_token()?;
-					open = true;
-					begin = self.or_if_invalid(begin, &self.token());
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[186] = self.jj_gen;
+	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.7
+	/// <pre>{@code
+	/// ModuleDeclaration:
+	/// {Annotation} [open] module Identifier {. Identifier} { {ModuleDirective} }
+	/// }<pre>
+	fn module_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+		let mut directives: NodeList<ModuleDirective> = NodeList<ModuleDirective>::new();
+		let mut open: bool = false;
+		let mut directive: ModuleDirective;
+		let mut name: Name;
+		let mut begin: JavaToken = modifier.begin;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			OPEN => {
+				self.jj_consume_token(OPEN)?;
+				open = true;
+				begin = self.or_if_invalid(begin, &self.token());
+			},
+			_ => {
+				self.jj_la1[187] = self.jj_gen;
 				;
 			}
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(MODULE)?;
 		begin = self.or_if_invalid(begin, &self.token());
 		name = self.name()?;
-		self.jj_consume_token()?;
-		'label_63: while true {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[187] = self.jj_gen;
-					break 'label_63;
+		self.jj_consume_token(LBRACE)?;
+		'label_64: while true {
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				REQUIRES => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				_ => {
+					self.jj_la1[188] = self.jj_gen;
+					break 'label_64;
 				}
 			}
 			directive = self.module_directive()?;
 			directives = self.add(directives, directive);
 		}
-		self.jj_consume_token()?;
+		self.jj_consume_token(RBRACE)?;
 		{
 			if "" != null {
 				return ModuleDeclaration::new(&self.range(begin, &self.token()), modifier.annotations, name, open, directives);
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn block_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
-		let ret: BlockStmt;
+	/* Rules for matching partial inputs.
+	 * These rules are needed to properly terminate them -
+	 * if we simply use the usual rules, they will ignore everything in the provider
+	 * after they matched their desired input, which will lead to unexpected behaviour
+	 */
+	fn block_parse_start(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+		let mut ret: BlockStmt;
 		ret = self.block()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn block_statement_parse_start(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::statement::Statement {
-		let ret: Statement;
-		if self.jj_2_79(3) {
+	fn block_statement_parse_start(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+		let mut ret: Statement;
+		if self.jj_2_80(3) {
 			ret = self.block_statement()?;
 		} else {
-			match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-				}
-				 =>  {
-					{
-						ret = self.explicit_constructor_invocation()?;
-						break;
-					}
-				}
-				_ =>  {
-					self.jj_la1[188] = self.jj_gen;
+			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+				ASSERT => {
+				},
+				BOOLEAN => {
+				},
+				BYTE => {
+				},
+				CHAR => {
+				},
+				DOUBLE => {
+				},
+				ENUM => {
+				},
+				FALSE => {
+				},
+				FLOAT => {
+				},
+				INT => {
+				},
+				LONG => {
+				},
+				NEW => {
+				},
+				NULL => {
+				},
+				PERMITS => {
+				},
+				RECORD => {
+				},
+				SEALED => {
+				},
+				SHORT => {
+				},
+				STRICTFP => {
+				},
+				SUPER => {
+				},
+				THIS => {
+				},
+				TRUE => {
+				},
+				VOID => {
+				},
+				YIELD => {
+				},
+				REQUIRES => {
+				},
+				TO => {
+				},
+				WITH => {
+				},
+				OPEN => {
+				},
+				OPENS => {
+				},
+				USES => {
+				},
+				MODULE => {
+				},
+				EXPORTS => {
+				},
+				PROVIDES => {
+				},
+				TRANSITIVE => {
+				},
+				WHEN => {
+				},
+				LONG_LITERAL => {
+				},
+				INTEGER_LITERAL => {
+				},
+				FLOATING_POINT_LITERAL => {
+				},
+				CHARACTER_LITERAL => {
+				},
+				STRING_LITERAL => {
+				},
+				TEXT_BLOCK_LITERAL => {
+				},
+				IDENTIFIER => {
+				},
+				LPAREN => {
+				},
+				AT => {
+				},
+				LT => {
+				},
+				UNNAMED_PLACEHOLDER => {
+					ret = self.explicit_constructor_invocation()?;
+				},
+				_ => {
+					self.jj_la1[189] = self.jj_gen;
 					self.jj_consume_token(-1)?;
 					return Err(ParseException::new());
 				}
@@ -11301,92 +14485,78 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn import_declaration_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		let ret: ImportDeclaration;
+	fn import_declaration_parse_start(&self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+		let mut ret: ImportDeclaration;
 		ret = self.import_declaration()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn expression_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::expression::Expression {
-		let ret: Expression;
+	fn expression_parse_start(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+		let mut ret: Expression;
 		ret = self.expression()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		let ret: AnnotationExpr;
+	fn annotation_parse_start(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+		let mut ret: AnnotationExpr;
 		ret = self.annotation()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn annotation_body_declaration_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		let ret: BodyDeclaration<?>;
+	fn annotation_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+		let mut ret: BodyDeclaration<?>;
 		ret = self.annotation_body_declaration()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn class_or_interface_body_declaration_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		let ret: BodyDeclaration<?>;
+	fn class_or_interface_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+		let mut ret: BodyDeclaration<?>;
 		ret = self.class_or_interface_body_declaration()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn class_or_interface_type_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
-		let ret: ClassOrInterfaceType;
+	fn class_or_interface_type_parse_start(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+		let mut ret: ClassOrInterfaceType;
 		ret = self.annotated_class_or_interface_type()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn result_type_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type::Type {
-		let annotations: NodeList<AnnotationExpr>;
-		let ret: Type;
+	fn result_type_parse_start(&self) -> com::github::javaparser::ast::type::type::Type {
+		let mut annotations: NodeList<AnnotationExpr>;
+		let mut ret: Type;
 		annotations = self.annotations()?;
 		ret = self.result_type(annotations)?;
 		self.jj_consume_token(0)?;
@@ -11394,116 +14564,93 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn variable_declaration_expression_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let ret: VariableDeclarationExpr;
+	fn variable_declaration_expression_parse_start(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		let mut ret: VariableDeclarationExpr;
 		ret = self.variable_declaration_expression()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn explicit_constructor_invocation_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		let ret: ExplicitConstructorInvocationStmt;
+	fn explicit_constructor_invocation_parse_start(&self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+		let mut ret: ExplicitConstructorInvocationStmt;
 		ret = self.explicit_constructor_invocation()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn name_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::name::Name {
-		let ret: Name;
+	fn name_parse_start(&self) -> com::github::javaparser::ast::expr::name::Name {
+		let mut ret: Name;
 		ret = self.name()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn simple_name_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::expr::simple_name::SimpleName {
-		let ret: SimpleName;
+	fn simple_name_parse_start(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+		let mut ret: SimpleName;
 		ret = self.simple_name()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn parameter_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.AssertionError | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::parameter::Parameter {
-		let ret: Parameter;
+	fn parameter_parse_start(&self) -> com::github::javaparser::ast::body::parameter::Parameter {
+		let mut ret: Parameter;
 		ret = self.parameter()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn package_declaration_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		let ret: PackageDeclaration;
+	fn package_declaration_parse_start(&self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
+		let mut ret: PackageDeclaration;
 		ret = self.package_declaration()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_declaration_parse_start(&mut self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		let ret: TypeDeclaration<?>;
-		let modifier: ModifierHolder;
+	fn type_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+		let mut ret: TypeDeclaration<?>;
+		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
-		match  if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
-			 =>  {
-			}
-			 =>  {
-				{
-					ret = self.class_or_interface_declaration(modifier)?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					ret = self.enum_declaration(modifier)?;
-					break;
-				}
-			}
-			 =>  {
-				{
-					ret = self.annotation_type_declaration(modifier)?;
-					break;
-				}
-			}
-			_ =>  {
-				self.jj_la1[189] = self.jj_gen;
+		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
+			CLASS => {
+			},
+			INTERFACE => {
+				ret = self.class_or_interface_declaration(modifier)?;
+			},
+			ENUM => {
+				ret = self.enum_declaration(modifier)?;
+			},
+			AT => {
+				ret = self.annotation_type_declaration(modifier)?;
+			},
+			_ => {
+				self.jj_la1[190] = self.jj_gen;
 				self.jj_consume_token(-1)?;
 				return Err(ParseException::new());
 			}
@@ -11513,14 +14660,12 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn module_declaration_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		let ret: ModuleDeclaration;
-		let modifiers: ModifierHolder;
+	fn module_declaration_parse_start(&self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+		let mut ret: ModuleDeclaration;
+		let mut modifiers: ModifierHolder;
 		modifiers = self.modifiers()?;
 		ret = self.module_declaration(modifiers)?;
 		self.jj_consume_token(0)?;
@@ -11528,27 +14673,23 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn module_directive_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
-		let ret: ModuleDirective;
+	fn module_directive_parse_start(&self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+		let mut ret: ModuleDirective;
 		ret = self.module_directive()?;
 		self.jj_consume_token(0)?;
 		{
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn type_parameter_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
-		let ret: TypeParameter;
-		let annotations: NodeList<AnnotationExpr>;
+	fn type_parameter_parse_start(&self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
+		let mut ret: TypeParameter;
+		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;
 		ret = self.type_parameter(annotations)?;
 		self.jj_consume_token(0)?;
@@ -11556,14 +14697,12 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
-	pub fn method_declaration_parse_start(&self) /* thrown(com.github.javaparser.ParseException | java.lang.IllegalStateException) */ -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		let ret: MethodDeclaration;
-		let modifier: ModifierHolder;
+	fn method_declaration_parse_start(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		let mut ret: MethodDeclaration;
+		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
 		ret = self.method_declaration(modifier)?;
 		self.jj_consume_token(0)?;
@@ -11571,11 +14710,9 @@ impl GeneratedJavaParser {
 			if "" != null {
 				return ret;
 			}
-	
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-
 	fn jj_2_1(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11588,13 +14725,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_1());
+			}
 		}
 		self.jj_save(0, xla);
-	
-	}
 
+	}
 	fn jj_2_2(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11607,13 +14747,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_2());
+			}
 		}
 		self.jj_save(1, xla);
-	
-	}
 
+	}
 	fn jj_2_3(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11626,13 +14769,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_3());
+			}
 		}
 		self.jj_save(2, xla);
-	
-	}
 
+	}
 	fn jj_2_4(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11645,13 +14791,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_4());
+			}
 		}
 		self.jj_save(3, xla);
-	
-	}
 
+	}
 	fn jj_2_5(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11664,13 +14813,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_5());
+			}
 		}
 		self.jj_save(4, xla);
-	
-	}
 
+	}
 	fn jj_2_6(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11683,13 +14835,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_6());
+			}
 		}
 		self.jj_save(5, xla);
-	
-	}
 
+	}
 	fn jj_2_7(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11702,13 +14857,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_7());
+			}
 		}
 		self.jj_save(6, xla);
-	
-	}
 
+	}
 	fn jj_2_8(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11721,13 +14879,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_8());
+			}
 		}
 		self.jj_save(7, xla);
-	
-	}
 
+	}
 	fn jj_2_9(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11740,13 +14901,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_9());
+			}
 		}
 		self.jj_save(8, xla);
-	
-	}
 
+	}
 	fn jj_2_10(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11759,13 +14923,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_10());
+			}
 		}
 		self.jj_save(9, xla);
-	
-	}
 
+	}
 	fn jj_2_11(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11778,13 +14945,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_11());
+			}
 		}
 		self.jj_save(10, xla);
-	
-	}
 
+	}
 	fn jj_2_12(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11797,13 +14967,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_12());
+			}
 		}
 		self.jj_save(11, xla);
-	
-	}
 
+	}
 	fn jj_2_13(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11816,13 +14989,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_13());
+			}
 		}
 		self.jj_save(12, xla);
-	
-	}
 
+	}
 	fn jj_2_14(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11835,13 +15011,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_14());
+			}
 		}
 		self.jj_save(13, xla);
-	
-	}
 
+	}
 	fn jj_2_15(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11854,13 +15033,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_15());
+			}
 		}
 		self.jj_save(14, xla);
-	
-	}
 
+	}
 	fn jj_2_16(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11873,13 +15055,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_16());
+			}
 		}
 		self.jj_save(15, xla);
-	
-	}
 
+	}
 	fn jj_2_17(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11892,13 +15077,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_17());
+			}
 		}
 		self.jj_save(16, xla);
-	
-	}
 
+	}
 	fn jj_2_18(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11911,13 +15099,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_18());
+			}
 		}
 		self.jj_save(17, xla);
-	
-	}
 
+	}
 	fn jj_2_19(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11930,13 +15121,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_19());
+			}
 		}
 		self.jj_save(18, xla);
-	
-	}
 
+	}
 	fn jj_2_20(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11949,13 +15143,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_20());
+			}
 		}
 		self.jj_save(19, xla);
-	
-	}
 
+	}
 	fn jj_2_21(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11968,13 +15165,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_21());
+			}
 		}
 		self.jj_save(20, xla);
-	
-	}
 
+	}
 	fn jj_2_22(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -11987,13 +15187,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_22());
+			}
 		}
 		self.jj_save(21, xla);
-	
-	}
 
+	}
 	fn jj_2_23(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12006,13 +15209,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_23());
+			}
 		}
 		self.jj_save(22, xla);
-	
-	}
 
+	}
 	fn jj_2_24(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12025,13 +15231,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_24());
+			}
 		}
 		self.jj_save(23, xla);
-	
-	}
 
+	}
 	fn jj_2_25(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12044,13 +15253,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_25());
+			}
 		}
 		self.jj_save(24, xla);
-	
-	}
 
+	}
 	fn jj_2_26(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12063,13 +15275,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_26());
+			}
 		}
 		self.jj_save(25, xla);
-	
-	}
 
+	}
 	fn jj_2_27(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12082,13 +15297,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_27());
+			}
 		}
 		self.jj_save(26, xla);
-	
-	}
 
+	}
 	fn jj_2_28(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12101,13 +15319,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_28());
+			}
 		}
 		self.jj_save(27, xla);
-	
-	}
 
+	}
 	fn jj_2_29(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12120,13 +15341,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_29());
+			}
 		}
 		self.jj_save(28, xla);
-	
-	}
 
+	}
 	fn jj_2_30(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12139,13 +15363,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_30());
+			}
 		}
 		self.jj_save(29, xla);
-	
-	}
 
+	}
 	fn jj_2_31(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12158,13 +15385,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_31());
+			}
 		}
 		self.jj_save(30, xla);
-	
-	}
 
+	}
 	fn jj_2_32(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12177,13 +15407,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_32());
+			}
 		}
 		self.jj_save(31, xla);
-	
-	}
 
+	}
 	fn jj_2_33(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12196,13 +15429,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_33());
+			}
 		}
 		self.jj_save(32, xla);
-	
-	}
 
+	}
 	fn jj_2_34(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12215,13 +15451,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_34());
+			}
 		}
 		self.jj_save(33, xla);
-	
-	}
 
+	}
 	fn jj_2_35(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12234,13 +15473,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_35());
+			}
 		}
 		self.jj_save(34, xla);
-	
-	}
 
+	}
 	fn jj_2_36(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12253,13 +15495,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_36());
+			}
 		}
 		self.jj_save(35, xla);
-	
-	}
 
+	}
 	fn jj_2_37(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12272,13 +15517,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_37());
+			}
 		}
 		self.jj_save(36, xla);
-	
-	}
 
+	}
 	fn jj_2_38(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12291,13 +15539,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_38());
+			}
 		}
 		self.jj_save(37, xla);
-	
-	}
 
+	}
 	fn jj_2_39(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12310,13 +15561,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_39());
+			}
 		}
 		self.jj_save(38, xla);
-	
-	}
 
+	}
 	fn jj_2_40(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12329,13 +15583,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_40());
+			}
 		}
 		self.jj_save(39, xla);
-	
-	}
 
+	}
 	fn jj_2_41(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12348,13 +15605,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_41());
+			}
 		}
 		self.jj_save(40, xla);
-	
-	}
 
+	}
 	fn jj_2_42(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12367,13 +15627,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_42());
+			}
 		}
 		self.jj_save(41, xla);
-	
-	}
 
+	}
 	fn jj_2_43(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12386,13 +15649,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_43());
+			}
 		}
 		self.jj_save(42, xla);
-	
-	}
 
+	}
 	fn jj_2_44(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12405,13 +15671,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_44());
+			}
 		}
 		self.jj_save(43, xla);
-	
-	}
 
+	}
 	fn jj_2_45(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12424,13 +15693,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_45());
+			}
 		}
 		self.jj_save(44, xla);
-	
-	}
 
+	}
 	fn jj_2_46(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12443,13 +15715,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_46());
+			}
 		}
 		self.jj_save(45, xla);
-	
-	}
 
+	}
 	fn jj_2_47(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12462,13 +15737,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_47());
+			}
 		}
 		self.jj_save(46, xla);
-	
-	}
 
+	}
 	fn jj_2_48(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12481,13 +15759,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_48());
+			}
 		}
 		self.jj_save(47, xla);
-	
-	}
 
+	}
 	fn jj_2_49(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12500,13 +15781,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_49());
+			}
 		}
 		self.jj_save(48, xla);
-	
-	}
 
+	}
 	fn jj_2_50(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12519,13 +15803,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_50());
+			}
 		}
 		self.jj_save(49, xla);
-	
-	}
 
+	}
 	fn jj_2_51(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12538,13 +15825,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_51());
+			}
 		}
 		self.jj_save(50, xla);
-	
-	}
 
+	}
 	fn jj_2_52(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12557,13 +15847,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_52());
+			}
 		}
 		self.jj_save(51, xla);
-	
-	}
 
+	}
 	fn jj_2_53(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12576,13 +15869,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_53());
+			}
 		}
 		self.jj_save(52, xla);
-	
-	}
 
+	}
 	fn jj_2_54(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12595,13 +15891,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_54());
+			}
 		}
 		self.jj_save(53, xla);
-	
-	}
 
+	}
 	fn jj_2_55(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12614,13 +15913,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_55());
+			}
 		}
 		self.jj_save(54, xla);
-	
-	}
 
+	}
 	fn jj_2_56(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12633,13 +15935,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_56());
+			}
 		}
 		self.jj_save(55, xla);
-	
-	}
 
+	}
 	fn jj_2_57(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12652,13 +15957,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_57());
+			}
 		}
 		self.jj_save(56, xla);
-	
-	}
 
+	}
 	fn jj_2_58(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12671,13 +15979,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_58());
+			}
 		}
 		self.jj_save(57, xla);
-	
-	}
 
+	}
 	fn jj_2_59(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12690,13 +16001,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_59());
+			}
 		}
 		self.jj_save(58, xla);
-	
-	}
 
+	}
 	fn jj_2_60(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12709,13 +16023,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_60());
+			}
 		}
 		self.jj_save(59, xla);
-	
-	}
 
+	}
 	fn jj_2_61(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12728,13 +16045,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_61());
+			}
 		}
 		self.jj_save(60, xla);
-	
-	}
 
+	}
 	fn jj_2_62(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12747,13 +16067,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_62());
+			}
 		}
 		self.jj_save(61, xla);
-	
-	}
 
+	}
 	fn jj_2_63(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12766,13 +16089,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_63());
+			}
 		}
 		self.jj_save(62, xla);
-	
-	}
 
+	}
 	fn jj_2_64(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12785,13 +16111,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_64());
+			}
 		}
 		self.jj_save(63, xla);
-	
-	}
 
+	}
 	fn jj_2_65(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12804,13 +16133,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_65());
+			}
 		}
 		self.jj_save(64, xla);
-	
-	}
 
+	}
 	fn jj_2_66(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12823,13 +16155,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_66());
+			}
 		}
 		self.jj_save(65, xla);
-	
-	}
 
+	}
 	fn jj_2_67(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12842,13 +16177,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_67());
+			}
 		}
 		self.jj_save(66, xla);
-	
-	}
 
+	}
 	fn jj_2_68(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12861,13 +16199,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_68());
+			}
 		}
 		self.jj_save(67, xla);
-	
-	}
 
+	}
 	fn jj_2_69(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12880,13 +16221,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_69());
+			}
 		}
 		self.jj_save(68, xla);
-	
-	}
 
+	}
 	fn jj_2_70(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12899,13 +16243,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_70());
+			}
 		}
 		self.jj_save(69, xla);
-	
-	}
 
+	}
 	fn jj_2_71(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12918,13 +16265,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_71());
+			}
 		}
 		self.jj_save(70, xla);
-	
-	}
 
+	}
 	fn jj_2_72(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12937,13 +16287,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_72());
+			}
 		}
 		self.jj_save(71, xla);
-	
-	}
 
+	}
 	fn jj_2_73(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12956,13 +16309,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_73());
+			}
 		}
 		self.jj_save(72, xla);
-	
-	}
 
+	}
 	fn jj_2_74(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12975,13 +16331,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_74());
+			}
 		}
 		self.jj_save(73, xla);
-	
-	}
 
+	}
 	fn jj_2_75(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -12994,13 +16353,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_75());
+			}
 		}
 		self.jj_save(74, xla);
-	
-	}
 
+	}
 	fn jj_2_76(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -13013,13 +16375,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_76());
+			}
 		}
 		self.jj_save(75, xla);
-	
-	}
 
+	}
 	fn jj_2_77(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -13032,13 +16397,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_77());
+			}
 		}
 		self.jj_save(76, xla);
-	
-	}
 
+	}
 	fn jj_2_78(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -13051,13 +16419,16 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_78());
+			}
 		}
 		self.jj_save(77, xla);
-	
-	}
 
+	}
 	fn jj_2_79(&mut self, xla: i32) -> bool {
 		self.jj_la = xla;
 		self.jj_scanpos = self.token;
@@ -13070,68 +16441,104 @@ impl GeneratedJavaParser {
 			Err(e @ LookaheadSuccess) => {
 				return true;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_79());
+			}
 		}
 		self.jj_save(78, xla);
-	
-	}
 
-	fn jj_3_r_191(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	}
+	fn jj_2_80(&mut self, xla: i32) -> bool {
+		self.jj_la = xla;
+		self.jj_scanpos = self.token;
+		self.jj_lastpos = self.token;
+		let r0 = 'try0: {
+			return (!self.jj_3_80());
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ LookaheadSuccess) => {
+				return true;
+			},
+			Err(_) => {
+				return true;
+			},
+			Ok(_) => {
+				return (!self.jj_3_80());
+			}
+		}
+		self.jj_save(79, xla);
+
+	}
+	fn jj_3_r_459(&self) -> bool {
+		if self.jj_3_r_471() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_299(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_117(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_49() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_192() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_49(&self) -> bool {
+		if self.jj_3_r_118() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_300(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_19() {
 			self.jj_scanpos = xsp;
 			if self.jj_3_r_356() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
+	fn jj_3_67(&self) -> bool {
+		if self.jj_3_r_129() {
+			return true;
+		}
+		if self.jj_3_r_88() {
+			return true;
+		}
+		if self.jj_3_r_86() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_192(&self) -> bool {
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
+		if self.jj_scan_token(SUPER)? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_19(&self) -> bool {
-		if self.jj_3_r_89() {
+		if self.jj_3_r_90() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_468(&mut self) -> bool {
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_515() {
-				self.jj_scanpos = xsp;
-				break;
-			}
 		}
 		return false;
 	}
-
 	fn jj_3_r_356(&mut self) -> bool {
-		if self.jj_3_r_128() {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_383() {
 			self.jj_scanpos = xsp;
@@ -13148,7 +16555,6 @@ impl GeneratedJavaParser {
 								if self.jj_3_r_389() {
 									return true;
 								}
-	
 							}
 						}
 					}
@@ -13157,9 +16563,8 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_85(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_86(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_scan_token(75)? {
 			self.jj_scanpos = xsp;
@@ -13202,7 +16607,6 @@ impl GeneratedJavaParser {
 																					if self.jj_scan_token(98)? {
 																						return true;
 																					}
-	
 																				}
 																			}
 																		}
@@ -13224,264 +16628,201 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_117(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_383(&self) -> bool {
+		if self.jj_3_r_231() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_471(&mut self) -> bool {
+		if self.jj_3_r_106() {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_518() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_118(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_192() {
+		if self.jj_3_r_193() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_193() {
+			if self.jj_3_r_194() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_515(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_383(&self) -> bool {
-		if self.jj_3_r_230() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_384(&self) -> bool {
-		if self.jj_3_r_138() {
+		if self.jj_3_r_139() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_192(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_237() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_238() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_239() {
-					return true;
-				}
-	
-			}
 		}
 		return false;
 	}
-
 	fn jj_3_r_385(&self) -> bool {
-		if self.jj_3_r_408() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_386(&self) -> bool {
-		if self.jj_3_r_409() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_237(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_387(&self) -> bool {
 		if self.jj_3_r_410() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_14(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_193(&mut self) -> bool {
+		if self.jj_scan_token(DOT)? {
 			return true;
 		}
-	
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
+		if self.jj_3_r_238() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_239() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_240() {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_518(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_106() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_386(&self) -> bool {
+		if self.jj_3_r_411() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_387(&self) -> bool {
+		if self.jj_3_r_412() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_14(&mut self) -> bool {
+		if self.jj_scan_token(RECORD)? {
+			return true;
+		}
 		if self.jj_3_r_91() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_92() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_238(&self) -> bool {
-		if self.jj_3_r_267() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_388(&self) -> bool {
-		if self.jj_3_r_65() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_15(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_239(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_297() {
+		if self.jj_3_r_92() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_90() {
+		if self.jj_3_r_93() {
 			return true;
 		}
-	
+		return false;
+	}
+	fn jj_3_r_238(&self) -> bool {
+		if self.jj_scan_token(THIS)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_388(&self) -> bool {
+		if self.jj_3_r_66() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_15(&self) -> bool {
+		if self.jj_scan_token(ENUM)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_239(&self) -> bool {
+		if self.jj_3_r_268() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_240(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_298() {
 			self.jj_scanpos = xsp;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_389(&self) -> bool {
-		if self.jj_3_r_411() {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_16(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_297(&self) -> bool {
-		if self.jj_3_r_103() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_298(&self) -> bool {
-		if self.jj_3_r_243() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_17(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_93() {
+		if self.jj_3_r_299() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_513(&self) -> bool {
-		if self.jj_3_r_468() {
+	fn jj_3_r_389(&self) -> bool {
+		if self.jj_3_r_413() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_93(&self) -> bool {
-		if self.jj_3_r_143() {
+	fn jj_3_16(&self) -> bool {
+		if self.jj_scan_token(AT)? {
 			return true;
 		}
-	
+		if self.jj_scan_token(INTERFACE)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_193(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_298(&self) -> bool {
+		if self.jj_3_r_104() {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_18(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_87() {
+	fn jj_3_17(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_94() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
-		if self.jj_3_r_85()? {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_299(&self) -> bool {
+		if self.jj_3_r_244() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_94(&self) -> bool {
+		if self.jj_3_r_144() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_18(&mut self) -> bool {
+		if self.jj_3_r_88() {
+			return true;
+		}
+		if self.jj_3_r_86()? {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_94() {
+			if self.jj_3_r_95() {
 				self.jj_scanpos = xsp;
 				break;
 			}
@@ -13494,175 +16835,163 @@ impl GeneratedJavaParser {
 				if self.jj_scan_token(107)? {
 					return true;
 				}
-	
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_50(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_194(&self) -> bool {
+		if self.jj_scan_token(LBRACKET)? {
+			return true;
+		}
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(RBRACKET)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_50(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_122() {
+		if self.jj_3_r_123() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_85()? {
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_122(&self) -> bool {
-		if self.jj_3_r_103() {
+	fn jj_3_r_123(&self) -> bool {
+		if self.jj_3_r_104() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_105(&mut self) -> bool {
-		if self.jj_3_r_177() {
+	fn jj_3_r_516(&self) -> bool {
+		if self.jj_3_r_471() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_106(&mut self) -> bool {
+		if self.jj_3_r_178() {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_241() {
+		if self.jj_3_r_242() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_91(&self) -> bool {
-		if self.jj_3_r_143() {
+	fn jj_3_r_92(&self) -> bool {
+		if self.jj_3_r_144() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_241(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_242(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_33() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_301() {
+			if self.jj_3_r_302() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_302() {
+				if self.jj_3_r_303() {
 					return true;
 				}
-	
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_65(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_87() {
+	fn jj_3_r_66(&mut self) -> bool {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
-		if self.jj_3_r_135() {
+		if self.jj_3_r_136() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_140() {
+			if self.jj_3_r_141() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_342(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_33(&self) -> bool {
+		if self.jj_3_r_105() {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_3_r_106() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_141(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_136() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_95(&self) -> bool {
+		if self.jj_3_r_147() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_302(&self) -> bool {
+		if self.jj_scan_token(ARROW)? {
+			return true;
+		}
+		if self.jj_3_r_358() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_343(&mut self) -> bool {
+		if self.jj_scan_token(BREAK)? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_375() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_33(&self) -> bool {
-		if self.jj_3_r_104() {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_375(&self) -> bool {
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_140(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_135() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_94(&self) -> bool {
-		if self.jj_3_r_146() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_260(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_261(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_318() {
+		if self.jj_3_r_319() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_319() {
+			if self.jj_3_r_320() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_320() {
+				if self.jj_3_r_321() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_321() {
+					if self.jj_3_r_322() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_322() {
+						if self.jj_3_r_323() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_323() {
+							if self.jj_3_r_324() {
 								self.jj_scanpos = xsp;
-								if self.jj_3_r_324() {
+								if self.jj_3_r_325() {
 									self.jj_scanpos = xsp;
-									if self.jj_3_r_325() {
+									if self.jj_3_r_326() {
 										return true;
 									}
-	
 								}
 							}
 						}
@@ -13672,192 +17001,150 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_301(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_375(&self) -> bool {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		if self.jj_3_r_358() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_318(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_303(&mut self) -> bool {
+		if self.jj_scan_token(DOUBLECOLON)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_302(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_359() {
 			self.jj_scanpos = xsp;
 		}
-	
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_360() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(42)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_319(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_319(&self) -> bool {
+		if self.jj_scan_token(INTEGER_LITERAL)? {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_r_359(&self) -> bool {
-		if self.jj_3_r_103() {
+		if self.jj_3_r_104() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_320(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_320(&self) -> bool {
+		if self.jj_scan_token(LONG_LITERAL)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_360(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_85()? {
+	fn jj_3_r_360(&self) -> bool {
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_321(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_321(&self) -> bool {
+		if self.jj_scan_token(FLOATING_POINT_LITERAL)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_127(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_322(&self) -> bool {
+		if self.jj_scan_token(CHARACTER_LITERAL)? {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_322(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_323(&self) -> bool {
+		if self.jj_scan_token(STRING_LITERAL)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_323(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_324(&self) -> bool {
+		if self.jj_scan_token(TEXT_BLOCK_LITERAL)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_325(&self) -> bool {
 		if self.jj_3_r_367() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_325(&self) -> bool {
-		if self.jj_3_r_133() {
+	fn jj_3_r_128(&self) -> bool {
+		if self.jj_scan_token(YIELD)? {
 			return true;
 		}
-	
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_135(&mut self) -> bool {
-		if self.jj_3_r_119() {
+	fn jj_3_r_326(&self) -> bool {
+		if self.jj_3_r_134() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_136(&mut self) -> bool {
+		if self.jj_3_r_120() {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_206() {
+		if self.jj_3_r_207() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_206(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_207(&self) -> bool {
+		if self.jj_scan_token(ASSIGN)? {
 			return true;
 		}
-	
-		if self.jj_3_r_95() {
+		if self.jj_3_r_96() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_104(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_105(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_165() {
+		if self.jj_3_r_166() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_166() {
+			if self.jj_3_r_167() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_167() {
+				if self.jj_3_r_168() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_168() {
+					if self.jj_3_r_169() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_169() {
+						if self.jj_3_r_170() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_170() {
+							if self.jj_3_r_171() {
 								self.jj_scanpos = xsp;
-								if self.jj_3_r_171() {
+								if self.jj_3_r_172() {
 									self.jj_scanpos = xsp;
-									if self.jj_3_r_172() {
+									if self.jj_3_r_173() {
 										self.jj_scanpos = xsp;
-										if self.jj_3_r_173() {
+										if self.jj_3_r_174() {
 											self.jj_scanpos = xsp;
-											if self.jj_3_r_174() {
+											if self.jj_3_r_175() {
 												self.jj_scanpos = xsp;
-												if self.jj_3_r_175() {
+												if self.jj_3_r_176() {
 													self.jj_scanpos = xsp;
-													if self.jj_3_r_176() {
+													if self.jj_3_r_177() {
 														return true;
 													}
-	
 												}
 											}
 										}
@@ -13871,367 +17158,253 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_343(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_166(&self) -> bool {
+		if self.jj_scan_token(ASSIGN)? {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_376() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
+	fn jj_3_r_167(&self) -> bool {
+		if self.jj_scan_token(STARASSIGN)? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_367(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_400() {
 			self.jj_scanpos = xsp;
 			if self.jj_3_r_401() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_165(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_168(&self) -> bool {
+		if self.jj_scan_token(SLASHASSIGN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_166(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_169(&self) -> bool {
+		if self.jj_scan_token(REMASSIGN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_r_170(&self) -> bool {
+		if self.jj_scan_token(PLUSASSIGN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_171(&self) -> bool {
+		if self.jj_scan_token(MINUSASSIGN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_344(&mut self) -> bool {
+		if self.jj_scan_token(CONTINUE)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_376() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_172(&self) -> bool {
+		if self.jj_scan_token(LSHIFTASSIGN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_400(&self) -> bool {
+		if self.jj_scan_token(TRUE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_173(&self) -> bool {
+		if self.jj_scan_token(RSIGNEDSHIFTASSIGN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_174(&self) -> bool {
+		if self.jj_scan_token(RUNSIGNEDSHIFTASSIGN)? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_376(&self) -> bool {
-		if self.jj_3_r_90() {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_167(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_401(&self) -> bool {
+		if self.jj_scan_token(FALSE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_168(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_175(&self) -> bool {
+		if self.jj_scan_token(ANDASSIGN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_169(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_176(&self) -> bool {
+		if self.jj_scan_token(XORASSIGN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_400(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_177(&self) -> bool {
+		if self.jj_scan_token(ORASSIGN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_170(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_134(&self) -> bool {
+		if self.jj_scan_token(NULL)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_171(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_345(&mut self) -> bool {
+		if self.jj_scan_token(RETURN)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_401(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_172(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_173(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_174(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_175(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_176(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_133(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_344(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_377() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_r_377(&self) -> bool {
-		if self.jj_3_r_105() {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_119(&mut self) -> bool {
-		if self.jj_3_r_90() {
+	fn jj_3_r_120(&mut self) -> bool {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_195() {
+			if self.jj_3_r_196() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_177(&mut self) -> bool {
-		if self.jj_3_r_233() {
+	fn jj_3_r_178(&mut self) -> bool {
+		if self.jj_3_r_234() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_300() {
+		if self.jj_3_r_301() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_195(&self) -> bool {
-		if self.jj_3_r_146() {
+	fn jj_3_r_196(&self) -> bool {
+		if self.jj_3_r_147() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_300(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_301(&self) -> bool {
+		if self.jj_scan_token(HOOK)? {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(COLON)? {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_345(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_244(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_243(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_303() {
+		if self.jj_3_r_304() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_303(&self) -> bool {
+	fn jj_3_r_346(&self) -> bool {
+		if self.jj_scan_token(THROW)? {
+			return true;
+		}
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_304(&self) -> bool {
 		if self.jj_3_r_361() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_95(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_96(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_150() {
+		if self.jj_3_r_151() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_151() {
+			if self.jj_3_r_152() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_346(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_148() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_150(&self) -> bool {
-		if self.jj_3_r_220() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_361(&mut self) -> bool {
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_393() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		return false;
-	}
-
 	fn jj_3_r_151(&self) -> bool {
-		if self.jj_3_r_105() {
+		if self.jj_3_r_221() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_233(&mut self) -> bool {
-		if self.jj_3_r_290() {
+	fn jj_3_r_152(&self) -> bool {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_234(&mut self) -> bool {
+		if self.jj_3_r_291() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_357() {
@@ -14241,68 +17414,85 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_393(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_361(&mut self) -> bool {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
-			return true;
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_393() {
+				self.jj_scanpos = xsp;
+				break;
+			}
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_357(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_347(&self) -> bool {
+		if self.jj_scan_token(SYNCHRONIZED)? {
 			return true;
 		}
-	
-		if self.jj_3_r_290() {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_149() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_1(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_357(&self) -> bool {
+		if self.jj_scan_token(SC_OR)? {
 			return true;
 		}
-	
+		if self.jj_3_r_291() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_220(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_393(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_3_r_106() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_1(&self) -> bool {
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_221(&mut self) -> bool {
+		if self.jj_scan_token(LBRACE)? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_394() {
 			self.jj_scanpos = xsp;
 		}
-	
 		xsp = self.jj_scanpos;
 		if self.jj_scan_token(108)? {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_r_394(&mut self) -> bool {
-		if self.jj_3_r_95() {
+		if self.jj_3_r_96() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_20() {
@@ -14312,33 +17502,26 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_20(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_20(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		if self.jj_3_r_95() {
+		if self.jj_3_r_96() {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_2(&self) -> bool {
-		if self.jj_3_r_64() {
+		if self.jj_3_r_65() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_290(&mut self) -> bool {
-		if self.jj_3_r_349() {
+	fn jj_3_r_291(&mut self) -> bool {
+		if self.jj_3_r_350() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_390() {
@@ -14348,467 +17531,372 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_390(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_390(&self) -> bool {
+		if self.jj_scan_token(SC_AND)? {
 			return true;
 		}
-	
-		if self.jj_3_r_349() {
+		if self.jj_3_r_350() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_347(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_268(&mut self) -> bool {
+		if self.jj_scan_token(NEW)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_333() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_103() {
+			return true;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_334() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_335() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_348(&mut self) -> bool {
+		if self.jj_scan_token(TRY)? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_378() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_148() {
+		if self.jj_3_r_149() {
 			return true;
 		}
-	
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_502() {
+		if self.jj_3_r_505() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_503() {
+			if self.jj_3_r_506() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
 	fn jj_3_r_378(&self) -> bool {
 		if self.jj_3_r_405() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_267(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_333(&self) -> bool {
+		if self.jj_3_r_104() {
 			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_332() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_333() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_334() {
-				return true;
-			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_502(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_505(&mut self) -> bool {
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_510() {
+			if self.jj_3_r_513() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_511() {
+		if self.jj_3_r_514() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_332(&self) -> bool {
+	fn jj_3_r_413(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_436() {
+			self.jj_scanpos = xsp;
+		}
 		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_510(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_3_r_121() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		if self.jj_3_r_128() {
+		if self.jj_3_r_93() {
 			return true;
 		}
-	
-		if self.jj_3_r_215() {
-			return true;
-		}
-	
-		let xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_514() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		if self.jj_3_r_119() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_148() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_333(&self) -> bool {
-		if self.jj_3_r_115() {
-			return true;
-		}
-	
-		if self.jj_3_r_370() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_411(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_434() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_3_r_120() {
-			return true;
-		}
-	
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		if self.jj_3_r_92() {
-			return true;
-		}
-	
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_453() {
+			if self.jj_3_r_455() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_454() {
+		if self.jj_3_r_456() {
 			self.jj_scanpos = xsp;
 		}
-	
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_455() {
+		if self.jj_3_r_457() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(107)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_434(&self) -> bool {
-		if self.jj_3_r_143() {
+	fn jj_3_r_334(&self) -> bool {
+		if self.jj_3_r_116() {
 			return true;
 		}
-	
+		if self.jj_3_r_370() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_334(&mut self) -> bool {
-		if self.jj_3_r_162() {
+	fn jj_3_r_436(&self) -> bool {
+		if self.jj_3_r_144() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_335(&mut self) -> bool {
+		if self.jj_3_r_163() {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_371() {
 			self.jj_scanpos = xsp;
 			if self.jj_3_r_372() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_349(&mut self) -> bool {
+	fn jj_3_r_513(&mut self) -> bool {
+		if self.jj_scan_token(CATCH)? {
+			return true;
+		}
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_129() {
+			return true;
+		}
+		if self.jj_3_r_216() {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_517() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		if self.jj_3_r_120() {
+			return true;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_149() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_350(&mut self) -> bool {
 		if self.jj_3_r_379() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_412() {
+			if self.jj_3_r_414() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_453(&self) -> bool {
-		if self.jj_3_r_146() {
+	fn jj_3_r_455(&self) -> bool {
+		if self.jj_3_r_147() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_514(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_456(&mut self) -> bool {
+		if self.jj_scan_token(THROWS)? {
 			return true;
 		}
-	
-		if self.jj_3_r_292() {
+		if self.jj_3_r_293() {
 			return true;
 		}
-	
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_470() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
 		return false;
 	}
-
 	fn jj_3_r_371(&self) -> bool {
 		if self.jj_3_r_370() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_454(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_414(&self) -> bool {
+		if self.jj_scan_token(BIT_OR)? {
 			return true;
 		}
-	
-		if self.jj_3_r_292() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_467() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		return false;
-	}
-
-	fn jj_3_r_412(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		if self.jj_3_r_379() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_372(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_243()? {
+	fn jj_3_r_470(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_3_r_293() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_517(&self) -> bool {
+		if self.jj_scan_token(BIT_OR)? {
+			return true;
+		}
+		if self.jj_3_r_293() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_372(&mut self) -> bool {
+		if self.jj_3_r_244()? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_51() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_467(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_457(&self) -> bool {
+		if self.jj_3_r_149() {
 			return true;
 		}
-	
-		if self.jj_3_r_292() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_455(&self) -> bool {
-		if self.jj_3_r_148() {
+	fn jj_3_3(&self) -> bool {
+		if self.jj_3_r_66()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_3(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_65()? {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_51(&self) -> bool {
-		if self.jj_3_r_123() {
+		if self.jj_3_r_124() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_503(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_148() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_511(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_148() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_64(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_65(&mut self) -> bool {
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_139() {
+			if self.jj_3_r_140() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(PACKAGE)? {
 			return true;
 		}
-	
-		if self.jj_3_r_66() {
+		if self.jj_3_r_67() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_139(&self) -> bool {
-		if self.jj_3_r_141() {
+	fn jj_3_r_140(&self) -> bool {
+		if self.jj_3_r_142() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_292(&self) -> bool {
-		if self.jj_3_r_102() {
+	fn jj_3_r_506(&self) -> bool {
+		if self.jj_scan_token(FINALLY)? {
 			return true;
 		}
-	
-		if self.jj_3_r_215() {
+		if self.jj_3_r_149() {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_r_514(&self) -> bool {
+		if self.jj_scan_token(FINALLY)? {
+			return true;
+		}
+		if self.jj_3_r_149() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_293(&self) -> bool {
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_3_r_216() {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_379(&mut self) -> bool {
 		if self.jj_3_r_406() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_435() {
+			if self.jj_3_r_437() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_121(&self) -> bool {
-		if self.jj_3_r_102() {
+	fn jj_3_r_122(&self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_3_r_87() {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_435(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_437(&self) -> bool {
+		if self.jj_scan_token(XOR)? {
 			return true;
 		}
-	
 		if self.jj_3_r_406() {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_r_370(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		if self.jj_3_52() {
 			return true;
 		}
-	
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_52() {
@@ -14820,222 +17908,176 @@ impl GeneratedJavaParser {
 		if self.jj_3_r_402() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_52(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_102() {
+	fn jj_3_52(&mut self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LBRACKET)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_124() {
+		if self.jj_3_r_125() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RBRACKET)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_405(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_402(&self) -> bool {
+		if self.jj_3_r_221()? {
 			return true;
 		}
-	
-		if self.jj_3_r_438() {
+		return false;
+	}
+	fn jj_3_r_125(&self) -> bool {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_405(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_440() {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_67() {
+		if self.jj_3_68() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_402(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_220()? {
+	fn jj_3_68(&self) -> bool {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_124(&self) -> bool {
-		if self.jj_3_r_105() {
+	fn jj_3_4(&self) -> bool {
+		if self.jj_scan_token(MODULE)? {
 			return true;
 		}
-	
+		if self.jj_3_r_67() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_67(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_4(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_66() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_406(&mut self) -> bool {
-		if self.jj_3_r_428() {
+		if self.jj_3_r_430() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_445() {
+			if self.jj_3_r_447() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_92(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_93(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_149() {
+		if self.jj_3_r_150() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_445(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_447(&self) -> bool {
+		if self.jj_scan_token(BIT_AND)? {
 			return true;
 		}
-	
-		if self.jj_3_r_428() {
+		if self.jj_3_r_430() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_149(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_150(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_217() {
+		if self.jj_3_r_218() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_218() {
+			if self.jj_3_r_219() {
 				return true;
 			}
-	
 		}
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_219() {
+			if self.jj_3_r_220() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_217(&self) -> bool {
-		if self.jj_3_r_96() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_438(&mut self) -> bool {
-		if self.jj_3_r_134() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_68() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		return false;
-	}
-
-	fn jj_3_68(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_134() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_218(&self) -> bool {
-		if self.jj_3_r_118() {
+		if self.jj_3_r_97() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_219(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_219(&self) -> bool {
+		if self.jj_3_r_119() {
 			return true;
 		}
-	
-		if self.jj_3_r_118() {
-			return true;
-		}
-	
 		return false;
 	}
-
+	fn jj_3_r_220(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_119() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_440(&mut self) -> bool {
+		if self.jj_3_r_135() {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_69() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		return false;
+	}
 	fn jj_3_21(&self) -> bool {
-		if self.jj_3_r_96() {
+		if self.jj_3_r_97() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_231(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_69(&self) -> bool {
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		if self.jj_3_r_135() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_232(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_53() {
 			self.jj_scanpos = xsp;
@@ -15043,36 +18085,35 @@ impl GeneratedJavaParser {
 				self.jj_scanpos = xsp;
 				if self.jj_3_55() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_274() {
+					if self.jj_3_r_275() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_275() {
+						if self.jj_3_r_276() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_276() {
+							if self.jj_3_r_277() {
 								self.jj_scanpos = xsp;
-								if self.jj_3_r_277() {
+								if self.jj_3_r_278() {
 									self.jj_scanpos = xsp;
-									if self.jj_3_r_278() {
+									if self.jj_3_r_279() {
 										self.jj_scanpos = xsp;
-										if self.jj_3_r_279() {
+										if self.jj_3_r_280() {
 											self.jj_scanpos = xsp;
-											if self.jj_3_r_280() {
+											if self.jj_3_r_281() {
 												self.jj_scanpos = xsp;
-												if self.jj_3_r_281() {
+												if self.jj_3_r_282() {
 													self.jj_scanpos = xsp;
-													if self.jj_3_r_282() {
+													if self.jj_3_r_283() {
 														self.jj_scanpos = xsp;
-														if self.jj_3_r_283() {
+														if self.jj_3_r_284() {
 															self.jj_scanpos = xsp;
-															if self.jj_3_r_284() {
+															if self.jj_3_r_285() {
 																self.jj_scanpos = xsp;
-																if self.jj_3_r_285() {
+																if self.jj_3_r_286() {
 																	self.jj_scanpos = xsp;
-																	if self.jj_3_r_286() {
+																	if self.jj_3_r_287() {
 																		self.jj_scanpos = xsp;
-																		if self.jj_3_r_287() {
+																		if self.jj_3_r_288() {
 																			return true;
 																		}
-	
 																	}
 																}
 															}
@@ -15091,49 +18132,34 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_428(&mut self) -> bool {
-		if self.jj_3_r_439() {
+	fn jj_3_r_430(&mut self) -> bool {
+		if self.jj_3_r_441() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_462() {
+			if self.jj_3_r_465() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
 	fn jj_3_53(&self) -> bool {
-		if self.jj_3_r_125() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_54(&self) -> bool {
 		if self.jj_3_r_126() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_55(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_127()? {
+	fn jj_3_54(&self) -> bool {
+		if self.jj_3_r_127() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_128(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_129(&mut self) -> bool {
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_5() {
@@ -15143,101 +18169,80 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_274(&self) -> bool {
-		if self.jj_3_r_148() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_462(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_465(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_471() {
+		if self.jj_3_r_474() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_472() {
+			if self.jj_3_r_475() {
 				return true;
 			}
-	
 		}
-		if self.jj_3_r_439() {
+		if self.jj_3_r_441() {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_55(&self) -> bool {
+		if self.jj_3_r_128()? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_275(&self) -> bool {
-		if self.jj_3_r_335() {
+		if self.jj_3_r_149() {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_r_276(&self) -> bool {
 		if self.jj_3_r_336() {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_r_277(&self) -> bool {
 		if self.jj_3_r_337() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_278(&self) -> bool {
-		if self.jj_3_r_338() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_5(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_67() {
+		if self.jj_3_r_68() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_68() {
+			if self.jj_3_r_69() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_69() {
+				if self.jj_3_r_70() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_70() {
+					if self.jj_3_r_71() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_71() {
+						if self.jj_3_r_72() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_72() {
+							if self.jj_3_r_73() {
 								self.jj_scanpos = xsp;
-								if self.jj_3_r_73() {
+								if self.jj_3_r_74() {
 									self.jj_scanpos = xsp;
-									if self.jj_3_r_74() {
+									if self.jj_3_r_75() {
 										self.jj_scanpos = xsp;
-										if self.jj_3_r_75() {
+										if self.jj_3_r_76() {
 											self.jj_scanpos = xsp;
-											if self.jj_3_r_76() {
+											if self.jj_3_r_77() {
 												self.jj_scanpos = xsp;
-												if self.jj_3_r_77() {
+												if self.jj_3_r_78() {
 													self.jj_scanpos = xsp;
-													if self.jj_3_r_78() {
+													if self.jj_3_r_79() {
 														self.jj_scanpos = xsp;
-														if self.jj_3_r_79() {
+														if self.jj_3_r_80() {
 															self.jj_scanpos = xsp;
-															if self.jj_3_r_80() {
+															if self.jj_3_r_81() {
 																self.jj_scanpos = xsp;
-																if self.jj_3_r_81() {
+																if self.jj_3_r_82() {
 																	self.jj_scanpos = xsp;
-																	if self.jj_3_r_82() {
+																	if self.jj_3_r_83() {
 																		return true;
 																	}
-	
 																}
 															}
 														}
@@ -15255,122 +18260,77 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
+	fn jj_3_r_278(&self) -> bool {
+		if self.jj_3_r_338() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_474(&self) -> bool {
+		if self.jj_scan_token(EQ)? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_279(&self) -> bool {
 		if self.jj_3_r_339() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_471(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_280(&self) -> bool {
 		if self.jj_3_r_340() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_134(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_204() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_205() {
-				return true;
-			}
-	
+	fn jj_3_r_475(&self) -> bool {
+		if self.jj_scan_token(NE)? {
+			return true;
 		}
 		return false;
 	}
-
 	fn jj_3_r_281(&self) -> bool {
 		if self.jj_3_r_341() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_472(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_282(&self) -> bool {
+		if self.jj_3_r_342() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_282(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_342()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_283(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_283(&self) -> bool {
 		if self.jj_3_r_343()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_284(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_68(&self) -> bool {
+		if self.jj_scan_token(PUBLIC)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_284(&self) -> bool {
 		if self.jj_3_r_344()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_67(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_285(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_285(&self) -> bool {
 		if self.jj_3_r_345()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_204(&self) -> bool {
-		if self.jj_3_r_130() {
+	fn jj_3_r_331(&mut self) -> bool {
+		if self.jj_3_r_119() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_286(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_346()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_330(&mut self) -> bool {
-		if self.jj_3_r_118() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_368() {
@@ -15380,343 +18340,288 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_68(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_69(&self) -> bool {
+		if self.jj_scan_token(STATIC)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_287(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_286(&self) -> bool {
+		if self.jj_3_r_346()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_135(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_205() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_206() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_287(&self) -> bool {
 		if self.jj_3_r_347()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_69(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_70(&self) -> bool {
+		if self.jj_scan_token(PROTECTED)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_368(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_288(&self) -> bool {
+		if self.jj_3_r_348()? {
 			return true;
 		}
-	
-		if self.jj_3_r_118() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_69(&self) -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_368(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		if self.jj_3_r_87() {
+		if self.jj_3_r_119() {
 			return true;
 		}
-	
-		if self.jj_3_r_135() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_70(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_71(&self) -> bool {
+		if self.jj_scan_token(PRIVATE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_108(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_109(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_178() {
+		if self.jj_3_r_179() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_179() {
+			if self.jj_3_r_180() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_71(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_72(&self) -> bool {
+		if self.jj_scan_token(FINAL)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_178(&self) -> bool {
+	fn jj_3_r_205(&self) -> bool {
+		if self.jj_3_r_131() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_179(&self) -> bool {
+		if self.jj_3_r_107() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_73(&self) -> bool {
+		if self.jj_scan_token(ABSTRACT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_74(&self) -> bool {
+		if self.jj_scan_token(SYNCHRONIZED)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_70(&self) -> bool {
+		if self.jj_3_r_129() {
+			return true;
+		}
+		if self.jj_3_r_88() {
+			return true;
+		}
+		if self.jj_3_r_136() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_75(&self) -> bool {
+		if self.jj_scan_token(NATIVE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_180(&self) -> bool {
+		if self.jj_3_r_235() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_76(&self) -> bool {
+		if self.jj_scan_token(TRANSIENT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_206(&self) -> bool {
+		if self.jj_3_r_251() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_77(&self) -> bool {
+		if self.jj_scan_token(VOLATILE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_127(&mut self) -> bool {
+		if self.jj_scan_token(ASSERT)? {
+			return true;
+		}
 		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_205(&self) -> bool {
-		if self.jj_3_r_250() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_72(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_73(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_74(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_179(&self) -> bool {
-		if self.jj_3_r_234() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_75(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_126(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_199() {
+		if self.jj_3_r_200() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_76(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_34(&self) -> bool {
+		if self.jj_3_r_107() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_111(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_78(&self) -> bool {
+		if self.jj_scan_token(STRICTFP)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_79(&self) -> bool {
+		if self.jj_scan_token(TRANSITIVE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_200(&self) -> bool {
+		if self.jj_scan_token(COLON)? {
+			return true;
+		}
+		if self.jj_3_r_106() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_80(&self) -> bool {
+		if self.jj_scan_token(_DEFAULT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_112(&mut self) -> bool {
 		self.jj_looking_ahead = true;
-		self.jj_sem_l_a = self.get_token(1).kind ==  && self.get_token(1).realKind == ;
+		self.jj_sem_l_a = self.get_token(1).kind == GT && self.get_token(1).realKind == RUNSIGNEDSHIFT;
+		self.jj_looking_ahead = false;
+		if !self.jj_sem_l_a || self.jj_3_r_182() {
+			return true;
+		}
+		if self.jj_scan_token(GT)? {
+			return true;
+		}
+		if self.jj_scan_token(GT)? {
+			return true;
+		}
+		if self.jj_scan_token(GT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_81(&self) -> bool {
+		if self.jj_scan_token(SEALED)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_82(&self) -> bool {
+		if self.jj_scan_token(NON_SEALED)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_380(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_407() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_408() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_83(&self) -> bool {
+		if self.jj_3_r_142() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_111(&mut self) -> bool {
+		self.jj_looking_ahead = true;
+		self.jj_sem_l_a = self.get_token(1).kind == GT && self.get_token(1).realKind == RSIGNEDSHIFT;
 		self.jj_looking_ahead = false;
 		if !self.jj_sem_l_a || self.jj_3_r_181() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(GT)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(GT)? {
 			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_34(&self) -> bool {
-		if self.jj_3_r_106() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_77(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_199(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_78(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_79(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_80(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_110(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		self.jj_looking_ahead = true;
-		self.jj_sem_l_a = self.get_token(1).kind ==  && self.get_token(1).realKind == ;
-		self.jj_looking_ahead = false;
-		if !self.jj_sem_l_a || self.jj_3_r_180() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_81(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_181(&self) -> bool {
-		return false;
-	}
-
-	fn jj_3_r_350(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_380() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_381() {
-				return true;
-			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_82(&self) -> bool {
-		if self.jj_3_r_141() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_380(&self) -> bool {
-		if self.jj_3_r_107() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_180(&self) -> bool {
-		return false;
-	}
-
-	fn jj_3_r_125(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_231() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_381(&self) -> bool {
+	fn jj_3_r_182(&self) -> bool { false }
+	fn jj_3_r_407(&self) -> bool {
 		if self.jj_3_r_108() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_331(&mut self) -> bool {
-		if self.jj_3_r_119() {
+	fn jj_3_r_408(&self) -> bool {
+		if self.jj_3_r_109() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_126(&self) -> bool {
+		if self.jj_3_r_91() {
+			return true;
+		}
+		if self.jj_scan_token(COLON)? {
+			return true;
+		}
+		if self.jj_3_r_232() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_181(&self) -> bool { false }
+	fn jj_3_r_332(&mut self) -> bool {
+		if self.jj_3_r_120() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_369() {
@@ -15726,321 +18631,248 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
 	fn jj_3_35(&self) -> bool {
-		if self.jj_3_r_107() {
+		if self.jj_3_r_108() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_102(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_369(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_120() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_103(&mut self) -> bool {
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_163() {
+			if self.jj_3_r_164() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_369(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_107(&self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		if self.jj_3_r_119() {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
+		if self.jj_3_r_91() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_163(&self) -> bool {
-		if self.jj_3_r_141() {
+	fn jj_3_r_164(&self) -> bool {
+		if self.jj_3_r_142() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_106(&self) -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_149(&self) -> bool {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
-		if self.jj_3_r_87() {
+		if self.jj_3_r_217() {
 			return true;
 		}
-	
-		if self.jj_3_r_90() {
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_70(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_71(&self) -> bool {
+		if self.jj_scan_token(AT)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_148(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_119(&mut self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		if self.jj_3_r_216() {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_118(&mut self) -> bool {
-		if self.jj_3_r_128() {
-			return true;
-		}
-	
-		if self.jj_3_r_87() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_194() {
+		if self.jj_3_r_195() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_119() {
+		if self.jj_3_r_120() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_230(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_231(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_272() {
+		if self.jj_3_r_273() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_273() {
+			if self.jj_3_r_274() {
 				return true;
 			}
-	
 		}
-		if self.jj_3_r_90() {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_310() {
-			self.jj_scanpos = xsp;
-		}
-	
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_311() {
 			self.jj_scanpos = xsp;
 		}
-	
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_312() {
 			self.jj_scanpos = xsp;
 		}
-	
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_313() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_123() {
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_314() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_124() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_234(&self) -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_235(&self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		if self.jj_3_r_215() {
+		if self.jj_3_r_216() {
 			return true;
 		}
-	
-		if self.jj_3_r_291() {
+		if self.jj_3_r_292() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_194(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_102() {
+	fn jj_3_r_195(&self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(ELLIPSIS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_272(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_273(&self) -> bool {
+		if self.jj_scan_token(CLASS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_273(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_274(&self) -> bool {
+		if self.jj_scan_token(INTERFACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_310(&self) -> bool {
-		if self.jj_3_r_143() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_311(&self) -> bool {
+		if self.jj_3_r_144() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_312(&self) -> bool {
 		if self.jj_3_r_363() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_312(&self) -> bool {
-		if self.jj_3_r_252() {
+	fn jj_3_r_313(&self) -> bool {
+		if self.jj_3_r_253() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_313(&self) -> bool {
+	fn jj_3_r_314(&self) -> bool {
 		if self.jj_3_r_364() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_107(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_108(&self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(UNNAMED_PLACEHOLDER)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_96(&self) -> bool {
-		if self.jj_3_r_102() {
+	fn jj_3_r_97(&self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_3_r_87() {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
-		if self.jj_3_r_152() {
+		if self.jj_3_r_153() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_141(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_292(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		if self.jj_3_r_66() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_254() {
+		if self.jj_3_r_351() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_255() {
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_142(&mut self) -> bool {
+		if self.jj_scan_token(AT)? {
+			return true;
+		}
+		if self.jj_3_r_67() {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_255() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_256() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_256() {
+				if self.jj_3_r_257() {
 					return true;
 				}
-	
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_291(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_350() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_351() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_99(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_100(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_155() {
+		if self.jj_3_r_156() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_156() {
+			if self.jj_3_r_157() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_157() {
+				if self.jj_3_r_158() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_158() {
+					if self.jj_3_r_159() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_159() {
+						if self.jj_3_r_160() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_160() {
+							if self.jj_3_r_161() {
 								self.jj_scanpos = xsp;
-								if self.jj_3_r_161() {
+								if self.jj_3_r_162() {
 									return true;
 								}
-	
 							}
 						}
 					}
@@ -16049,306 +18881,268 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_254(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_351(&mut self) -> bool {
+		if self.jj_3_r_380() {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_314() {
-			self.jj_scanpos = xsp;
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_381() {
+				self.jj_scanpos = xsp;
+				break;
+			}
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_314(&self) -> bool {
+	fn jj_3_r_153(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_222() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(THIS)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_255(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_315() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_222(&self) -> bool {
+		if self.jj_3_r_67() {
+			return true;
+		}
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_381(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_380() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_156(&self) -> bool {
+		if self.jj_3_r_129() {
+			return true;
+		}
+		if self.jj_3_r_231() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_315(&self) -> bool {
 		if self.jj_3_r_365() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_351(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_256(&self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		if self.jj_3_r_350() {
+		if self.jj_3_r_138() {
 			return true;
 		}
-	
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_255(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_157(&self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
+		if self.jj_3_r_139() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_72(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
 		if self.jj_3_r_137() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_152(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_221() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_155(&self) -> bool {
-		if self.jj_3_r_128() {
-			return true;
-		}
-	
-		if self.jj_3_r_230() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_221(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_66() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_71(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_136() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(102)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_256(&self) -> bool {
-		return false;
-	}
-
-	fn jj_3_r_156(&self) -> bool {
-		if self.jj_3_r_128() {
-			return true;
-		}
-	
-		if self.jj_3_r_138() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_136(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_72(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_22(&self) -> bool {
-		if self.jj_3_r_66() {
+		if self.jj_3_r_67() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_138(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_139(&mut self) -> bool {
+		if self.jj_scan_token(RECORD)? {
 			return true;
 		}
-	
-		if self.jj_3_r_90() {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_210() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_92()? {
-			return true;
-		}
-	
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_211() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_212() {
+		if self.jj_3_r_93()? {
 			return true;
 		}
-	
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_212() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_213() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_56(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_257(&self) -> bool { false }
+	fn jj_3_56(&mut self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_scan_token(19)? {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(39)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_157(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_127()? {
+	fn jj_3_r_158(&self) -> bool {
+		if self.jj_3_r_128()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_210(&self) -> bool {
-		if self.jj_3_r_143() {
+	fn jj_3_r_137(&self) -> bool {
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
+		if self.jj_scan_token(ASSIGN)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_158(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_126()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_57(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_128() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_129() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_92()? {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_211(&self) -> bool {
-		if self.jj_3_r_252() {
+		if self.jj_3_r_144() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_159(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_130() {
+	fn jj_3_73(&self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_439(&mut self) -> bool {
-		if self.jj_3_r_458() {
+	fn jj_3_r_212(&self) -> bool {
+		if self.jj_3_r_253() {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_470() {
-			self.jj_scanpos = xsp;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_58(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_159(&self) -> bool {
 		if self.jj_3_r_127()? {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_57(&mut self) -> bool {
+		if self.jj_3_r_129() {
+			return true;
+		}
+		if self.jj_scan_token(RECORD)? {
+			return true;
+		}
+		if self.jj_3_r_91() {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_130() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_93()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_160(&self) -> bool {
+		if self.jj_3_r_131() {
+			return true;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_441(&mut self) -> bool {
+		if self.jj_3_r_460() {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_473() {
+			self.jj_scanpos = xsp;
+		}
+		return false;
+	}
+	fn jj_3_58(&self) -> bool {
+		if self.jj_3_r_128()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_59(&self) -> bool {
+		if self.jj_3_r_127()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_473(&mut self) -> bool {
+		if self.jj_scan_token(INSTANCEOF)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_484() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_485() {
+				return true;
+			}
+		}
+		return false;
+	}
 	fn jj_3_r_365(&mut self) -> bool {
 		if self.jj_3_r_398() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_399() {
@@ -16358,573 +19152,432 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_59(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_126()? {
+	fn jj_3_60(&self) -> bool {
+		if self.jj_3_r_131() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_470(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_481() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_482() {
-				return true;
-			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_399(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_161(&self) -> bool {
+		if self.jj_3_r_132() {
 			return true;
 		}
-	
+		return false;
+	}
+	fn jj_3_r_162(&self) -> bool {
+		if self.jj_3_r_232() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_484(&self) -> bool {
+		if self.jj_3_r_109() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_399(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
 		if self.jj_3_r_398() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_60(&self) -> bool {
-		if self.jj_3_r_130() {
+	fn jj_3_r_412(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_435() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_160(&self) -> bool {
-		if self.jj_3_r_131() {
+		if self.jj_3_r_93()? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_161(&self) -> bool {
-		if self.jj_3_r_231() {
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_454() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_481(&self) -> bool {
-		if self.jj_3_r_108() {
+		if self.jj_3_r_217() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_482(&self) -> bool {
-		if self.jj_3_r_292() {
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_r_485(&self) -> bool {
+		if self.jj_3_r_293() {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_61(&self) -> bool {
-		if self.jj_3_r_131() {
+		if self.jj_3_r_132() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_410(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_433() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_90() {
+	fn jj_3_r_435(&self) -> bool {
+		if self.jj_3_r_144() {
 			return true;
 		}
-	
-		if self.jj_3_r_92()? {
-			return true;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_452() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_216() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_130(&mut self) -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_131(&mut self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
-		if self.jj_3_r_87() {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
-		if self.jj_3_r_135() {
+		if self.jj_3_r_136() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_200() {
+			if self.jj_3_r_201() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
 	fn jj_3_36(&self) -> bool {
-		if self.jj_3_r_108() {
+		if self.jj_3_r_109() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_433(&self) -> bool {
-		if self.jj_3_r_143() {
+	fn jj_3_r_363(&mut self) -> bool {
+		if self.jj_scan_token(EXTENDS)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_363(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_3_r_308() {
 			return true;
 		}
-	
-		if self.jj_3_r_307() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_473() {
+			if self.jj_3_r_476() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_200(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_454(&mut self) -> bool {
+		if self.jj_scan_token(THROWS)? {
 			return true;
 		}
-	
-		if self.jj_3_r_135() {
+		if self.jj_3_r_293() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_452(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_292() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_466() {
+			if self.jj_3_r_469() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_473(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_476(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		if self.jj_3_r_307() {
+		if self.jj_3_r_308() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_129(&self) -> bool {
-		if self.jj_3_r_143() {
+	fn jj_3_r_201(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
+		if self.jj_3_r_136() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_466(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_469(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		if self.jj_3_r_292() {
+		if self.jj_3_r_293() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_398(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_90() {
+	fn jj_3_r_130(&self) -> bool {
+		if self.jj_3_r_144() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_137() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_335(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_398(&self) -> bool {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
+		if self.jj_scan_token(ASSIGN)? {
+			return true;
+		}
+		if self.jj_3_r_138() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_458(&mut self) -> bool {
-		if self.jj_3_r_469() {
+	fn jj_3_r_336(&self) -> bool {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_460(&mut self) -> bool {
+		if self.jj_3_r_472() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_480() {
+			if self.jj_3_r_483() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_480(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_483(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_485() {
+		if self.jj_3_r_488() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_486() {
+			if self.jj_3_r_489() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_487() {
+				if self.jj_3_r_490() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_488() {
+					if self.jj_3_r_491() {
 						return true;
 					}
-	
 				}
 			}
 		}
-		if self.jj_3_r_469() {
+		if self.jj_3_r_472() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_137(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_207() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_208() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_209() {
-					return true;
-				}
-	
-			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_252(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_253(&mut self) -> bool {
+		if self.jj_scan_token(IMPLEMENTS)? {
 			return true;
 		}
-	
-		if self.jj_3_r_307() {
+		if self.jj_3_r_308() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_308() {
+			if self.jj_3_r_309() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_485(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_309(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
+		if self.jj_3_r_308() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_308(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_488(&self) -> bool {
+		if self.jj_scan_token(LT)? {
 			return true;
 		}
-	
-		if self.jj_3_r_307() {
-			return true;
-		}
-	
 		return false;
 	}
-
+	fn jj_3_r_132(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_202() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_203() {
+				return true;
+			}
+		}
+		return false;
+	}
 	fn jj_3_r_358(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_391() {
 			self.jj_scanpos = xsp;
 			if self.jj_3_r_392() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_486(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_489(&self) -> bool {
+		if self.jj_scan_token(GT)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_207(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_141()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_131(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_138(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_201() {
+		if self.jj_3_r_208() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_202() {
-				return true;
+			if self.jj_3_r_209() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_210() {
+					return true;
+				}
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_487(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_490(&self) -> bool {
+		if self.jj_scan_token(LE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_208(&self) -> bool {
-		if self.jj_3_r_251() {
+	fn jj_3_r_491(&self) -> bool {
+		if self.jj_scan_token(GE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_488(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_202(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_243() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(THIS)? {
 			return true;
 		}
-	
+		if self.jj_3_r_244()? {
+			return true;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
 		return false;
 	}
-
 	fn jj_3_r_391(&self) -> bool {
-		if self.jj_3_r_105() {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_r_208(&self) -> bool {
+		if self.jj_3_r_142()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_392(&self) -> bool {
+		if self.jj_3_r_149()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_243(&self) -> bool {
+		if self.jj_3_r_104() {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_209(&self) -> bool {
-		if self.jj_3_r_177() {
+		if self.jj_3_r_252() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_201(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_242() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_243()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_392(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_148()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_242(&self) -> bool {
-		if self.jj_3_r_103() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_73(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_202(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_244() {
-			self.jj_scanpos = xsp;
-		}
-	
+	fn jj_3_r_203(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_245() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_243()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_24(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_98() {
+		if self.jj_3_r_246() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SUPER)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_244()? {
 			return true;
 		}
-	
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_244(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_97() {
+	fn jj_3_r_210(&self) -> bool {
+		if self.jj_3_r_178() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_98(&self) -> bool {
-		if self.jj_3_r_103() {
+	fn jj_3_24(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_99() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(THIS)? {
 			return true;
 		}
-	
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
 		return false;
 	}
-
+	fn jj_3_74(&self) -> bool {
+		if self.jj_scan_token(AT)? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_245(&self) -> bool {
-		if self.jj_3_r_103() {
+		if self.jj_3_r_98() {
 			return true;
 		}
-	
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_336(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_99(&self) -> bool {
+		if self.jj_3_r_104() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_246(&self) -> bool {
+		if self.jj_3_r_104() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_337(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_62() {
 			self.jj_scanpos = xsp;
@@ -16933,22 +19586,18 @@ impl GeneratedJavaParser {
 				if self.jj_3_r_374() {
 					return true;
 				}
-	
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_469(&mut self) -> bool {
-		if self.jj_3_r_479() {
+	fn jj_3_r_472(&mut self) -> bool {
+		if self.jj_3_r_482() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_37() {
@@ -16958,275 +19607,191 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_251(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_364(&mut self) -> bool {
+		if self.jj_scan_token(PERMITS)? {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_422() {
-			self.jj_scanpos = xsp;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_scan_token(108)? {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_308() {
 			return true;
 		}
-	
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_477() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
 		return false;
 	}
-
+	fn jj_3_23(&self) -> bool {
+		if self.jj_3_r_98() {
+			return true;
+		}
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_62(&self) -> bool {
-		if self.jj_3_r_132() {
+		if self.jj_3_r_133() {
 			return true;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_37(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_109() {
+		if self.jj_3_r_110() {
 			self.jj_scanpos = xsp;
 			if self.jj_3_38() {
 				self.jj_scanpos = xsp;
 				if self.jj_3_39() {
 					return true;
 				}
-	
 			}
 		}
-		if self.jj_3_r_479() {
+		if self.jj_3_r_482() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_364(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_307() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_474() {
-				self.jj_scanpos = xsp;
-				break;
-			}
 		}
 		return false;
 	}
-
-	fn jj_3_23(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_97() {
+	fn jj_3_r_252(&mut self) -> bool {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_424() {
+			self.jj_scanpos = xsp;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_scan_token(108)? {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
+	fn jj_3_r_477(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_308() {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_373(&self) -> bool {
-		if self.jj_3_r_304() {
+		if self.jj_3_r_305() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_422(&mut self) -> bool {
-		if self.jj_3_r_137() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_74() {
-				self.jj_scanpos = xsp;
-				break;
-			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_474(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_307() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_374(&mut self) -> bool {
-		if self.jj_3_r_250() {
+		if self.jj_3_r_251() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_404() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_109(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_110(&self) -> bool {
+		if self.jj_scan_token(LSHIFT)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_38(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_110()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_74(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_137() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_39(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_38(&self) -> bool {
 		if self.jj_3_r_111()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_404(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_425() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_426() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_427() {
-					return true;
-				}
-	
-			}
-		}
-		return false;
-	}
-
-	fn jj_3_r_425(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_424(&mut self) -> bool {
+		if self.jj_3_r_138() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_426(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_427(&self) -> bool {
-		if self.jj_3_r_104() {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_479(&mut self) -> bool {
-		if self.jj_3_r_484() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_495() {
+			if self.jj_3_75() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_409(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_39(&self) -> bool {
+		if self.jj_3_r_112()? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		if self.jj_3_r_449() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_495(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_404(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_498() {
+		if self.jj_3_r_427() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_499() {
-				return true;
+			if self.jj_3_r_428() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_429() {
+					return true;
+				}
 			}
-	
 		}
-		if self.jj_3_r_484() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_216(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_427(&self) -> bool {
+		if self.jj_scan_token(INCR)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_428(&self) -> bool {
+		if self.jj_scan_token(DECR)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_75(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_138() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_429(&self) -> bool {
+		if self.jj_3_r_105() {
+			return true;
+		}
+		if self.jj_3_r_106() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_482(&mut self) -> bool {
+		if self.jj_3_r_487() {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_498() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_217(&mut self) -> bool {
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_25() {
@@ -17236,86 +19801,96 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
+	fn jj_3_r_498(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_501() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_502() {
+				return true;
+			}
+		}
+		if self.jj_3_r_487() {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_25(&self) -> bool {
-		if self.jj_3_r_99() {
+		if self.jj_3_r_100() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_498(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_411(&self) -> bool {
+		if self.jj_scan_token(AT)? {
 			return true;
 		}
-	
+		if self.jj_scan_token(INTERFACE)? {
+			return true;
+		}
+		if self.jj_3_r_91() {
+			return true;
+		}
+		if self.jj_3_r_451() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_499(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_501(&self) -> bool {
+		if self.jj_scan_token(PLUS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_408(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_410(&mut self) -> bool {
+		if self.jj_scan_token(ENUM)? {
 			return true;
 		}
-	
-		if self.jj_3_r_90() {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_446() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_447() {
-			self.jj_scanpos = xsp;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_scan_token(108)? {
-			self.jj_scanpos = xsp;
-		}
-	
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_448() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_449() {
+			self.jj_scanpos = xsp;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_scan_token(108)? {
+			self.jj_scanpos = xsp;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_450() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(RBRACE)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_446(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_252()? {
+	fn jj_3_r_502(&self) -> bool {
+		if self.jj_scan_token(MINUS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_447(&mut self) -> bool {
-		if self.jj_3_r_83() {
+	fn jj_3_r_448(&self) -> bool {
+		if self.jj_3_r_253()? {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_449(&mut self) -> bool {
+		if self.jj_3_r_84() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_6() {
@@ -17325,29 +19900,74 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_337(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_6(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_84() {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
+		return false;
+	}
+	fn jj_3_r_338(&mut self) -> bool {
+		if self.jj_scan_token(SWITCH)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_scan_token(LBRACE)? {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_503() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		if self.jj_scan_token(RBRACE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_450(&mut self) -> bool {
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_466() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_90(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_148() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_149()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_487(&mut self) -> bool {
+		if self.jj_3_r_204() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_500() {
@@ -17355,323 +19975,209 @@ impl GeneratedJavaParser {
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_6(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_148(&self) -> bool {
+		if self.jj_scan_token(STATIC)? {
 			return true;
-		}
-	
-		if self.jj_3_r_83() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_448(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_463() {
-				self.jj_scanpos = xsp;
-				break;
-			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_484(&mut self) -> bool {
-		if self.jj_3_r_203() {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_497() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		return false;
-	}
-
-	fn jj_3_r_89(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_466(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_147() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_148()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_449(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_464() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_147(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_463(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_477() {
+		if self.jj_3_r_480() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(107)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_477(&self) -> bool {
-		if self.jj_3_r_299() {
+	fn jj_3_r_480(&self) -> bool {
+		if self.jj_3_r_300() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_500(&self) -> bool {
-		if self.jj_3_r_407() {
+	fn jj_3_r_503(&self) -> bool {
+		if self.jj_3_r_409() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_497(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_500(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_505() {
+		if self.jj_3_r_508() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_506() {
+			if self.jj_3_r_509() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_507() {
+				if self.jj_3_r_510() {
 					return true;
 				}
-	
 			}
 		}
-		if self.jj_3_r_203() {
+		if self.jj_3_r_204() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_464(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_451(&mut self) -> bool {
+		if self.jj_scan_token(LBRACE)? {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_467() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		if self.jj_scan_token(RBRACE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_508(&self) -> bool {
+		if self.jj_scan_token(STAR)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_467(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_481() {
+			self.jj_scanpos = xsp;
+			if self.jj_scan_token(107)? {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_481(&self) -> bool {
+		if self.jj_3_r_486() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_509(&self) -> bool {
+		if self.jj_scan_token(SLASH)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_510(&self) -> bool {
+		if self.jj_scan_token(REM)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_88(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_145() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_146() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_145(&self) -> bool {
+		if self.jj_3_r_216() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_84(&mut self) -> bool {
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_143() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		if self.jj_3_r_91() {
+			return true;
+		}
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_478() {
 			self.jj_scanpos = xsp;
-			if self.jj_scan_token(107)? {
-				return true;
-			}
-	
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_479() {
+			self.jj_scanpos = xsp;
 		}
 		return false;
 	}
-
+	fn jj_3_r_146(&self) -> bool {
+		if self.jj_3_r_116() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_143(&self) -> bool {
+		if self.jj_3_r_142()? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_478(&self) -> bool {
-		if self.jj_3_r_483() {
+		if self.jj_3_r_244()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_505(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_479(&self) -> bool {
+		if self.jj_3_r_124() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_506(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_507(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_87(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_144() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_145() {
-				return true;
-			}
-	
-		}
-		return false;
-	}
-
-	fn jj_3_r_144(&self) -> bool {
-		if self.jj_3_r_215() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_83(&mut self) -> bool {
-		let xsp: Token;
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_142() {
-				self.jj_scanpos = xsp;
-				break;
-			}
-		}
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_475() {
-			self.jj_scanpos = xsp;
-		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_476() {
-			self.jj_scanpos = xsp;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_145(&self) -> bool {
-		if self.jj_3_r_115() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_142(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_141()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_475(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_243()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_476(&self) -> bool {
-		if self.jj_3_r_123() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_26(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_100() {
+		if self.jj_3_r_101() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_101() {
+			if self.jj_3_r_102() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_100(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_115() {
+	fn jj_3_r_101(&self) -> bool {
+		if self.jj_3_r_116() {
 			return true;
 		}
-	
-		if self.jj_3_r_102() {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LBRACKET)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_355(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_355(&mut self) -> bool {
+		if self.jj_scan_token(SWITCH)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_382() {
@@ -17679,53 +20185,79 @@ impl GeneratedJavaParser {
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_203(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_204(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_246() {
+		if self.jj_3_r_247() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_247() {
+			if self.jj_3_r_248() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_248() {
+				if self.jj_3_r_249() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_249() {
+					if self.jj_3_r_250() {
 						return true;
 					}
-	
 				}
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_483(&mut self) -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_247(&self) -> bool {
+		if self.jj_3_r_133() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_248(&self) -> bool {
+		if self.jj_3_r_305() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_382(&self) -> bool {
+		if self.jj_3_r_409() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_249(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_489() {
+		if self.jj_3_r_306() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_490() {
+			if self.jj_3_r_307() {
+				return true;
+			}
+		}
+		if self.jj_3_r_204() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_486(&mut self) -> bool {
+		if self.jj_3_r_129() {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_492() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_493() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_491() {
+				if self.jj_3_r_494() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_492() {
+					if self.jj_3_r_495() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_493() {
+						if self.jj_3_r_496() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_494() {
+							if self.jj_3_r_497() {
 								return true;
 							}
-	
 						}
 					}
 				}
@@ -17733,231 +20265,120 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_246(&self) -> bool {
-		if self.jj_3_r_132() {
+	fn jj_3_r_306(&self) -> bool {
+		if self.jj_scan_token(PLUS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_247(&self) -> bool {
-		if self.jj_3_r_304() {
+	fn jj_3_r_307(&self) -> bool {
+		if self.jj_scan_token(MINUS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_382(&self) -> bool {
-		if self.jj_3_r_407() {
+	fn jj_3_r_492(&self) -> bool {
+		if self.jj_3_r_139()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_248(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_250(&self) -> bool {
+		if self.jj_3_r_237() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_493(&self) -> bool {
+		if self.jj_3_r_499() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_494(&self) -> bool {
+		if self.jj_3_r_231() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_216(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_305() {
+		if self.jj_3_r_259() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_306() {
+			if self.jj_3_r_260() {
 				return true;
 			}
-	
-		}
-		if self.jj_3_r_203() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_489(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_138()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_305(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_490(&self) -> bool {
-		if self.jj_3_r_496() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_306(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_249(&self) -> bool {
-		if self.jj_3_r_236() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_491(&self) -> bool {
-		if self.jj_3_r_230() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_492(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_408()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_75(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_138()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_493(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_409()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_76(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_87() {
-			return true;
-		}
-	
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_494(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_65()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_215(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_258() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_259() {
-				return true;
-			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_77(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_495(&self) -> bool {
+		if self.jj_3_r_410()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_132(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_76(&self) -> bool {
+		if self.jj_3_r_139()? {
 			return true;
 		}
-	
-		if self.jj_3_r_203() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_143(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_496(&self) -> bool {
+		if self.jj_3_r_411()? {
 			return true;
 		}
-	
-		if self.jj_3_r_102() {
+		return false;
+	}
+	fn jj_3_77(&self) -> bool {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
-		if self.jj_3_r_213() {
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_144(&mut self) -> bool {
+		if self.jj_scan_token(LT)? {
+			return true;
+		}
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_3_r_214() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_214() {
+			if self.jj_3_r_215() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(GT)? {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_258(&mut self) -> bool {
-		if self.jj_3_r_115() {
-			return true;
-		}
-	
-		let xsp: Token;
-		if self.jj_3_r_316() {
-			return true;
-		}
-	
-		while true {
-			xsp = self.jj_scanpos;
-			if self.jj_3_r_316() {
-				self.jj_scanpos = xsp;
-				break;
-			}
 		}
 		return false;
 	}
-
+	fn jj_3_r_497(&self) -> bool {
+		if self.jj_3_r_66()? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_r_259(&mut self) -> bool {
-		if self.jj_3_r_162() {
+		if self.jj_3_r_116() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
+		if self.jj_3_r_317() {
+			return true;
+		}
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_317() {
@@ -17967,436 +20388,379 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_316(&self) -> bool {
-		if self.jj_3_r_146() {
+	fn jj_3_r_133(&self) -> bool {
+		if self.jj_scan_token(INCR)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_214(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_3_r_204() {
 			return true;
-		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_3_r_213() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_101(&self) -> bool {
-		if self.jj_3_r_162() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_317(&self) -> bool {
-		if self.jj_3_r_146() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_27(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_304(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_203() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_407(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_429() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_430() {
-				return true;
-			}
-	
-		}
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_431() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_432() {
-				return true;
-			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_496(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_87() {
+	fn jj_3_78(&self) -> bool {
+		if self.jj_scan_token(ENUM)? {
 			return true;
-		}
-	
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_504() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_28(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_429(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_63() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_440() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_441() {
-					return true;
-				}
-	
-			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_146(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_102() {
+	fn jj_3_r_260(&mut self) -> bool {
+		if self.jj_3_r_163() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_504(&self) -> bool {
-		if self.jj_3_r_512() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_213(&mut self) -> bool {
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_257() {
-			self.jj_scanpos = xsp;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_257(&self) -> bool {
-		if self.jj_3_r_315() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_236(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_293() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_294() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_295() {
-					self.jj_scanpos = xsp;
-					if self.jj_3_r_296() {
-						return true;
-					}
-	
-				}
-			}
-		}
-		return false;
-	}
-
-	fn jj_3_63(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_133()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_293(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_352() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_353() {
-				return true;
-			}
-	
-		}
-		if self.jj_3_r_203() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_352(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_440(&mut self) -> bool {
-		if self.jj_3_r_108() {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_459() {
-			self.jj_scanpos = xsp;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_294(&self) -> bool {
-		if self.jj_3_r_112() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_353(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_295(&self) -> bool {
-		if self.jj_3_r_354() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_459(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_177() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_296(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_355()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_307(&self) -> bool {
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_3_r_162() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_441(&mut self) -> bool {
-		if self.jj_3_r_177() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_460() {
+			if self.jj_3_r_318() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_512(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_317(&self) -> bool {
+		if self.jj_3_r_147() {
 			return true;
 		}
-	
-		if self.jj_3_r_137() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_64(&self) -> bool {
-		if self.jj_3_r_108() {
+	fn jj_3_r_215(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_3_r_214() {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_430(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_102(&self) -> bool {
+		if self.jj_3_r_163() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_40(&self) -> bool {
-		if self.jj_3_r_112() {
+	fn jj_3_r_318(&self) -> bool {
+		if self.jj_3_r_147() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_431(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_27(&self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_3_r_216() {
+		if self.jj_scan_token(LBRACKET)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_460(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_305(&self) -> bool {
+		if self.jj_scan_token(DECR)? {
 			return true;
 		}
-	
-		if self.jj_3_r_177() {
+		if self.jj_3_r_204() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_432(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+	fn jj_3_r_409(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_442() {
+		if self.jj_3_r_431() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_443() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_444() {
-					return true;
-				}
-	
+			if self.jj_3_r_432() {
+				return true;
+			}
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_433() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_434() {
+				return true;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_315(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_28(&self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_3_r_307() {
+		if self.jj_scan_token(LBRACKET)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_147(&self) -> bool {
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_scan_token(LBRACKET)? {
+			return true;
+		}
+		if self.jj_scan_token(RBRACKET)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_431(&mut self) -> bool {
+		if self.jj_scan_token(CASE)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_64() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_442() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_443() {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_499(&mut self) -> bool {
+		if self.jj_3_r_88() {
+			return true;
+		}
+		if self.jj_3_r_91() {
+			return true;
+		}
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_507() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_507(&self) -> bool {
+		if self.jj_3_r_515() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_214(&mut self) -> bool {
+		if self.jj_3_r_91() {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_258() {
+			self.jj_scanpos = xsp;
+		}
+		return false;
+	}
+	fn jj_3_r_258(&self) -> bool {
+		if self.jj_3_r_316() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_237(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_294() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_295() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_296() {
+					self.jj_scanpos = xsp;
+					if self.jj_3_r_297() {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+	fn jj_3_64(&self) -> bool {
+		if self.jj_3_r_134()? {
+			return true;
+		}
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_scan_token(_DEFAULT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_294(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_352() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_353() {
+				return true;
+			}
+		}
+		if self.jj_3_r_204() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_352(&self) -> bool {
+		if self.jj_scan_token(TILDE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_442(&mut self) -> bool {
+		if self.jj_3_r_109() {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_461() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_462() {
+			self.jj_scanpos = xsp;
+		}
+		return false;
+	}
+	fn jj_3_r_295(&self) -> bool {
+		if self.jj_3_r_113() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_353(&self) -> bool {
+		if self.jj_scan_token(BANG)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_296(&self) -> bool {
+		if self.jj_3_r_354() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_308(&self) -> bool {
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_3_r_163() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_297(&self) -> bool {
+		if self.jj_3_r_355()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_461(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_109() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_65(&self) -> bool {
+		if self.jj_3_r_109() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_462(&self) -> bool {
+		if self.jj_scan_token(WHEN)? {
+			return true;
+		}
+		if self.jj_3_r_178() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_443(&mut self) -> bool {
+		if self.jj_3_r_178() {
+			return true;
+		}
+		let mut xsp: Token;
+		while true {
+			xsp = self.jj_scanpos;
+			if self.jj_3_r_463() {
+				self.jj_scanpos = xsp;
+				break;
+			}
+		}
+		return false;
+	}
+	fn jj_3_40(&self) -> bool {
+		if self.jj_3_r_113() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_515(&self) -> bool {
+		if self.jj_scan_token(_DEFAULT)? {
+			return true;
+		}
+		if self.jj_3_r_138() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_432(&self) -> bool {
+		if self.jj_scan_token(_DEFAULT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_63(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_109() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_433(&self) -> bool {
+		if self.jj_scan_token(COLON)? {
+			return true;
+		}
+		if self.jj_3_r_217() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_463(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_178() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_316(&mut self) -> bool {
+		if self.jj_scan_token(EXTENDS)? {
+			return true;
+		}
+		if self.jj_3_r_308() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_r_366() {
@@ -18406,18 +20770,15 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_162(&mut self) -> bool {
-		if self.jj_3_r_90() {
+	fn jj_3_r_163(&mut self) -> bool {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_29() {
 			self.jj_scanpos = xsp;
 		}
-	
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_30() {
@@ -18427,448 +20788,394 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_442(&self) -> bool {
-		if self.jj_3_r_461() {
+	fn jj_3_r_434(&mut self) -> bool {
+		if self.jj_scan_token(ARROW)? {
 			return true;
 		}
-	
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_444() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_445() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_446() {
+					return true;
+				}
+			}
+		}
 		return false;
 	}
-
-	fn jj_3_r_354(&mut self) -> bool {
-		if self.jj_3_r_250() {
+	fn jj_3_29(&self) -> bool {
+		if self.jj_3_r_104() {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_354(&mut self) -> bool {
+		if self.jj_3_r_251() {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_41() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_29(&self) -> bool {
+	fn jj_3_r_366(&self) -> bool {
+		if self.jj_scan_token(BIT_AND)? {
+			return true;
+		}
+		if self.jj_3_r_308() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_444(&self) -> bool {
+		if self.jj_3_r_464() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_41(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_114() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_115() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_30(&mut self) -> bool {
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
 		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_366(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		if self.jj_3_r_307() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_41(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_113() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_114() {
-				return true;
-			}
-	
-		}
-		return false;
-	}
-
-	fn jj_3_r_443(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_148()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_30(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_3_r_90() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_31() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
 	fn jj_3_31(&self) -> bool {
+		if self.jj_3_r_104() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_445(&self) -> bool {
+		if self.jj_3_r_149()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_114(&self) -> bool {
+		if self.jj_scan_token(INCR)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_115(&self) -> bool {
+		if self.jj_scan_token(DECR)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_446(&self) -> bool {
+		if self.jj_3_r_346()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_104(&mut self) -> bool {
+		if self.jj_scan_token(LT)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_165() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(GT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_113(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
 		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_113(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_444(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_345()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_114(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_103(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_164() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_78(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_461(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_112(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_42() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_182() {
+			if self.jj_3_r_183() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_164(&mut self) -> bool {
-		if self.jj_3_r_232() {
+	fn jj_3_r_165(&mut self) -> bool {
+		if self.jj_3_r_233() {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_271() {
+			if self.jj_3_r_272() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_123(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_124(&mut self) -> bool {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_198() {
+			if self.jj_3_r_199() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_271(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_79(&self) -> bool {
+		if self.jj_scan_token(REQUIRES)? {
 			return true;
 		}
-	
-		if self.jj_3_r_232() {
+		if self.jj_scan_token(TRANSITIVE)? {
 			return true;
 		}
-	
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_42(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_115() {
+	fn jj_3_r_272(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_233() {
 			return true;
 		}
-	
-		if self.jj_3_r_203() {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_198(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_464(&self) -> bool {
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_199(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_240() {
+		if self.jj_3_r_241() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(107)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_240(&self) -> bool {
-		if self.jj_3_r_299() {
+	fn jj_3_r_241(&self) -> bool {
+		if self.jj_3_r_300() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_182(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_215() {
+	fn jj_3_42(&self) -> bool {
+		if self.jj_3_r_116() {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_204() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_183(&mut self) -> bool {
+		if self.jj_3_r_216() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_235() {
+			if self.jj_3_r_236() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
-		if self.jj_3_r_236() {
+		if self.jj_3_r_237() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_235(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_233(&mut self) -> bool {
+		if self.jj_3_r_103() {
 			return true;
 		}
-	
-		if self.jj_3_r_292() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_232(&mut self) -> bool {
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_288() {
+		if self.jj_3_r_289() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_289() {
+			if self.jj_3_r_290() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_212(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_236(&self) -> bool {
+		if self.jj_scan_token(BIT_AND)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_3_r_293() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_213(&mut self) -> bool {
+		if self.jj_scan_token(LBRACE)? {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_253() {
+			if self.jj_3_r_254() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_288(&self) -> bool {
-		if self.jj_3_r_87() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_r_289(&self) -> bool {
-		if self.jj_3_r_348() {
+		if self.jj_3_r_88() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_338(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_290(&self) -> bool {
+		if self.jj_3_r_349() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_231() {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_501() {
-			self.jj_scanpos = xsp;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_253(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_254(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_309() {
+		if self.jj_3_r_310() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(107)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_309(&self) -> bool {
+	fn jj_3_r_310(&self) -> bool {
 		if self.jj_3_r_362() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_501(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_339(&mut self) -> bool {
+		if self.jj_scan_token(IF)? {
 			return true;
 		}
-	
-		if self.jj_3_r_231() {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_232() {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_504() {
+			self.jj_scanpos = xsp;
+		}
 		return false;
 	}
-
-	fn jj_3_r_348(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_349(&mut self) -> bool {
+		if self.jj_scan_token(HOOK)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_403() {
 			self.jj_scanpos = xsp;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_250(&mut self) -> bool {
-		if self.jj_3_r_153() {
+	fn jj_3_r_504(&self) -> bool {
+		if self.jj_scan_token(ELSE)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_3_r_232() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_403(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_425() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_426() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_425(&self) -> bool {
+		if self.jj_scan_token(EXTENDS)? {
+			return true;
+		}
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_3_r_216() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_251(&mut self) -> bool {
+		if self.jj_3_r_154() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_43() {
@@ -18878,166 +21185,99 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_403(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_423() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_424() {
-				return true;
-			}
-	
+	fn jj_3_r_426(&self) -> bool {
+		if self.jj_scan_token(SUPER)? {
+			return true;
+		}
+		if self.jj_3_r_103() {
+			return true;
+		}
+		if self.jj_3_r_216() {
+			return true;
 		}
 		return false;
 	}
-
-	fn jj_3_r_423(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_3_r_215() {
-			return true;
-		}
-	
-		return false;
-	}
-
 	fn jj_3_43(&self) -> bool {
-		if self.jj_3_r_116() {
+		if self.jj_3_r_117() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_424(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_98(&mut self) -> bool {
+		if self.jj_3_r_154() {
 			return true;
 		}
-	
-		if self.jj_3_r_102() {
-			return true;
-		}
-	
-		if self.jj_3_r_215() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_339(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_231() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_97(&mut self) -> bool {
-		if self.jj_3_r_153() {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_154() {
+			if self.jj_3_r_155() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_154(&self) -> bool {
-		if self.jj_3_r_117() {
+	fn jj_3_r_340(&self) -> bool {
+		if self.jj_scan_token(WHILE)? {
 			return true;
 		}
-	
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_232() {
+			return true;
+		}
 		return false;
 	}
-
 	fn jj_3_r_362(&mut self) -> bool {
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_13() {
 			self.jj_scanpos = xsp;
 			if self.jj_3_r_395() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_13(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_89()? {
+	fn jj_3_r_155(&self) -> bool {
+		if self.jj_3_r_118() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_79(&self) -> bool {
-		if self.jj_3_r_99() {
+	fn jj_3_13(&self) -> bool {
+		if self.jj_3_r_90()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_44(&self) -> bool {
-		if self.jj_3_r_117() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_115(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_116(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_183() {
+		if self.jj_3_r_184() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_184() {
+			if self.jj_3_r_185() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_185() {
+				if self.jj_3_r_186() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_186() {
+					if self.jj_3_r_187() {
 						self.jj_scanpos = xsp;
-						if self.jj_3_r_187() {
+						if self.jj_3_r_188() {
 							self.jj_scanpos = xsp;
-							if self.jj_3_r_188() {
+							if self.jj_3_r_189() {
 								self.jj_scanpos = xsp;
-								if self.jj_3_r_189() {
+								if self.jj_3_r_190() {
 									self.jj_scanpos = xsp;
-									if self.jj_3_r_190() {
+									if self.jj_3_r_191() {
 										return true;
 									}
-	
 								}
 							}
 						}
@@ -19047,440 +21287,338 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_340(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_395(&mut self) -> bool {
+		if self.jj_3_r_129() {
 			return true;
 		}
-	
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_415() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_416() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_417() {
+					self.jj_scanpos = xsp;
+					if self.jj_3_r_418() {
+						self.jj_scanpos = xsp;
+						if self.jj_3_r_419() {
+							self.jj_scanpos = xsp;
+							if self.jj_3_r_420() {
+								self.jj_scanpos = xsp;
+								if self.jj_3_r_421() {
+									self.jj_scanpos = xsp;
+									if self.jj_3_r_422() {
+										return true;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+	fn jj_3_44(&self) -> bool {
+		if self.jj_3_r_118() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_80(&self) -> bool {
+		if self.jj_3_r_100() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_184(&self) -> bool {
+		if self.jj_scan_token(BOOLEAN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_415(&self) -> bool {
 		if self.jj_3_r_231() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_395(&mut self) -> bool {
-		if self.jj_3_r_128() {
+	fn jj_3_r_185(&self) -> bool {
+		if self.jj_scan_token(CHAR)? {
 			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_413() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_414() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_415() {
-					self.jj_scanpos = xsp;
-					if self.jj_3_r_416() {
-						self.jj_scanpos = xsp;
-						if self.jj_3_r_417() {
-							self.jj_scanpos = xsp;
-							if self.jj_3_r_418() {
-								self.jj_scanpos = xsp;
-								if self.jj_3_r_419() {
-									self.jj_scanpos = xsp;
-									if self.jj_3_r_420() {
-										return true;
-									}
-	
-								}
-							}
-						}
-					}
-				}
-			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_183(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_341(&self) -> bool {
+		if self.jj_scan_token(DO)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_413(&self) -> bool {
-		if self.jj_3_r_230() {
+		if self.jj_3_r_232() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_184(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(WHILE)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_414(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_408()? {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_153(&mut self) -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_222() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_223() {
-				self.jj_scanpos = xsp;
-				if self.jj_3_r_224() {
-					self.jj_scanpos = xsp;
-					if self.jj_3_r_225() {
-						self.jj_scanpos = xsp;
-						if self.jj_3_r_226() {
-							self.jj_scanpos = xsp;
-							if self.jj_3_r_227() {
-								self.jj_scanpos = xsp;
-								if self.jj_3_r_228() {
-									self.jj_scanpos = xsp;
-									if self.jj_3_r_229() {
-										return true;
-									}
-	
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		return false;
-	}
-
-	fn jj_3_r_185(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_186(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_415(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_138()? {
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_187(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_222(&self) -> bool {
-		if self.jj_3_r_260() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_416(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_409()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_188(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_223(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_189(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_7(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_224(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_261() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_262() {
-				return true;
-			}
-	
-		}
-		return false;
-	}
-
-	fn jj_3_r_417(&self) -> bool {
-		if self.jj_3_r_436() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_190(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_8(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_418(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_416(&self) -> bool {
 		if self.jj_3_r_410()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_9(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_186(&self) -> bool {
+		if self.jj_scan_token(BYTE)? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_261(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+	fn jj_3_r_154(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_326() {
+		if self.jj_3_r_223() {
 			self.jj_scanpos = xsp;
+			if self.jj_3_r_224() {
+				self.jj_scanpos = xsp;
+				if self.jj_3_r_225() {
+					self.jj_scanpos = xsp;
+					if self.jj_3_r_226() {
+						self.jj_scanpos = xsp;
+						if self.jj_3_r_227() {
+							self.jj_scanpos = xsp;
+							if self.jj_3_r_228() {
+								self.jj_scanpos = xsp;
+								if self.jj_3_r_229() {
+									self.jj_scanpos = xsp;
+									if self.jj_3_r_230() {
+										return true;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
 		}
-	
-		if self.jj_3_r_90() {
+		return false;
+	}
+	fn jj_3_r_187(&self) -> bool {
+		if self.jj_scan_token(SHORT)? {
 			return true;
 		}
-	
+		return false;
+	}
+	fn jj_3_r_417(&self) -> bool {
+		if self.jj_3_r_139()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_188(&self) -> bool {
+		if self.jj_scan_token(INT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_418(&self) -> bool {
+		if self.jj_3_r_411()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_189(&self) -> bool {
+		if self.jj_scan_token(LONG)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_223(&self) -> bool {
+		if self.jj_3_r_261() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_190(&self) -> bool {
+		if self.jj_scan_token(FLOAT)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_7(&self) -> bool {
+		if self.jj_scan_token(ENUM)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_224(&self) -> bool {
+		if self.jj_scan_token(THIS)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_419(&self) -> bool {
+		if self.jj_3_r_438() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_191(&self) -> bool {
+		if self.jj_scan_token(DOUBLE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_225(&mut self) -> bool {
+		if self.jj_scan_token(SUPER)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_262() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_263() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_8(&self) -> bool {
+		if self.jj_scan_token(RECORD)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_420(&self) -> bool {
+		if self.jj_3_r_412()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_9(&self) -> bool {
+		if self.jj_scan_token(AT)? {
+			return true;
+		}
+		if self.jj_scan_token(INTERFACE)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_421(&self) -> bool {
+		if self.jj_3_r_66()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_262(&mut self) -> bool {
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_327() {
 			self.jj_scanpos = xsp;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_419(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_65()? {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_326(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_103()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_420(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_411()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_10(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_84() {
+		if self.jj_3_r_328() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_327(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_243()? {
+	fn jj_3_r_422(&self) -> bool {
+		if self.jj_3_r_413()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_84(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_143()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_341(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+	fn jj_3_10(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_396() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_397() {
-				return true;
-			}
-	
-		}
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_231() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_11(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_86() {
+		if self.jj_3_r_85() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_3_r_85()? {
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_120(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_327(&self) -> bool {
+		if self.jj_3_r_104()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_85(&self) -> bool {
+		if self.jj_3_r_144()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_328(&self) -> bool {
+		if self.jj_3_r_244()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_11(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_196() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_197() {
-				return true;
-			}
-	
-		}
-		return false;
-	}
-
-	fn jj_3_r_86(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_143()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_12(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
 		if self.jj_3_r_87() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
-		if self.jj_3_r_85()? {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		return false;
+	}
+	fn jj_3_r_121(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_197() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_198() {
+				return true;
+			}
+		}
+		return false;
+	}
+	fn jj_3_r_87(&self) -> bool {
+		if self.jj_3_r_144()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_12(&mut self) -> bool {
+		if self.jj_3_r_88() {
+			return true;
+		}
+		if self.jj_3_r_86()? {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_88() {
+			if self.jj_3_r_89() {
 				self.jj_scanpos = xsp;
 				break;
 			}
@@ -19493,246 +21631,179 @@ impl GeneratedJavaParser {
 				if self.jj_scan_token(107)? {
 					return true;
 				}
-	
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_262(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_197(&self) -> bool {
+		if self.jj_scan_token(VOID)? {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_328() {
-			self.jj_scanpos = xsp;
+		return false;
+	}
+	fn jj_3_r_263(&mut self) -> bool {
+		if self.jj_scan_token(DOUBLECOLON)? {
+			return true;
 		}
-	
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_329() {
+			self.jj_scanpos = xsp;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_330() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(42)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_196(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_342(&mut self) -> bool {
+		if self.jj_scan_token(FOR)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_328(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_103()? {
+		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_329(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_197(&self) -> bool {
-		if self.jj_3_r_87() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_225(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		let xsp: Token;
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_263() {
+		if self.jj_3_r_396() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_264() {
+			if self.jj_3_r_397() {
+				return true;
+			}
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		if self.jj_3_r_232() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_198(&self) -> bool {
+		if self.jj_3_r_88() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_329(&self) -> bool {
+		if self.jj_3_r_104()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_330(&self) -> bool {
+		if self.jj_3_r_86()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_226(&mut self) -> bool {
+		if self.jj_scan_token(LPAREN)? {
+			return true;
+		}
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_264() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_265() {
 				self.jj_scanpos = xsp;
-				if self.jj_3_r_265() {
+				if self.jj_3_r_266() {
 					self.jj_scanpos = xsp;
-					if self.jj_3_r_266() {
+					if self.jj_3_r_267() {
 						return true;
 					}
-	
 				}
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_396(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_130() {
+	fn jj_3_r_396(&self) -> bool {
+		if self.jj_3_r_131() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(COLON)? {
 			return true;
 		}
-	
-		if self.jj_3_r_105() {
+		if self.jj_3_r_106() {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_263(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_397(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
+	fn jj_3_r_438(&mut self) -> bool {
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_421() {
+		if self.jj_3_r_452() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_3_r_91() {
 			return true;
 		}
-	
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_508() {
+		if self.jj_3_r_453() {
 			self.jj_scanpos = xsp;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_509() {
-			self.jj_scanpos = xsp;
+		if self.jj_3_r_217() {
+			return true;
 		}
-	
+		if self.jj_scan_token(RBRACE)? {
+			return true;
+		}
 		return false;
 	}
-
-	fn jj_3_r_436(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_450() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_3_r_90() {
+	fn jj_3_r_264(&self) -> bool {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_451() {
-			self.jj_scanpos = xsp;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_216() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_421(&self) -> bool {
-		if self.jj_3_r_437() {
+	fn jj_3_r_452(&self) -> bool {
+		if self.jj_3_r_144()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_264(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_330() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_450(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_143()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_65(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_130() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_508(&self) -> bool {
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_509(&self) -> bool {
-		if self.jj_3_r_513() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_265(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_265(&self) -> bool {
 		if self.jj_3_r_331() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_66(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_85()? {
+	fn jj_3_r_397(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_423() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
-	
-		let xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_511() {
+			self.jj_scanpos = xsp;
+		}
+		if self.jj_scan_token(SEMICOLON)? {
+			return true;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_512() {
+			self.jj_scanpos = xsp;
+		}
+		return false;
+	}
+	fn jj_3_r_67(&mut self) -> bool {
+		if self.jj_3_r_86()? {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
 			if self.jj_3_32() {
@@ -19742,465 +21813,241 @@ impl GeneratedJavaParser {
 		}
 		return false;
 	}
-
-	fn jj_3_r_451(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
+	fn jj_3_r_423(&self) -> bool {
+		if self.jj_3_r_439() {
 			return true;
 		}
-	
-		if self.jj_3_r_292() {
+		return false;
+	}
+	fn jj_3_r_266(&self) -> bool {
+		if self.jj_3_r_332() {
 			return true;
 		}
-	
-		let xsp: Token;
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_453(&mut self) -> bool {
+		if self.jj_scan_token(THROWS)? {
+			return true;
+		}
+		if self.jj_3_r_293() {
+			return true;
+		}
+		let mut xsp: Token;
 		while true {
 			xsp = self.jj_scanpos;
-			if self.jj_3_r_465() {
+			if self.jj_3_r_468() {
 				self.jj_scanpos = xsp;
 				break;
 			}
 		}
 		return false;
 	}
-
-	fn jj_3_r_88(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_146()? {
+	fn jj_3_66(&self) -> bool {
+		if self.jj_3_r_131() {
 			return true;
 		}
-	
+		if self.jj_scan_token(COLON)? {
+			return true;
+		}
 		return false;
 	}
-
+	fn jj_3_r_511(&self) -> bool {
+		if self.jj_3_r_106() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_89(&self) -> bool {
+		if self.jj_3_r_147()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_468(&self) -> bool {
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		if self.jj_3_r_293() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_512(&self) -> bool {
+		if self.jj_3_r_516() {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_32(&self) -> bool {
+		if self.jj_scan_token(DOT)? {
+			return true;
+		}
+		if self.jj_3_r_86()? {
+			return true;
+		}
+		return false;
+	}
 	fn jj_3_45(&self) -> bool {
-		if self.jj_3_r_118() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_465(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_292() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_266(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_105() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_32(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_226(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_267()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_227(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_120() {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_46(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
 		if self.jj_3_r_119() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_228(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_r_267(&self) -> bool {
+		if self.jj_3_r_106() {
+			return true;
+		}
+		if self.jj_scan_token(RPAREN)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_227(&self) -> bool {
+		if self.jj_3_r_268()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_228(&self) -> bool {
 		if self.jj_3_r_121() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(DOT)? {
 			return true;
 		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_268() {
-			self.jj_scanpos = xsp;
+		if self.jj_scan_token(CLASS)? {
+			return true;
 		}
-	
+		return false;
+	}
+	fn jj_3_46(&self) -> bool {
+		if self.jj_3_r_120() {
+			return true;
+		}
+		if self.jj_scan_token(COMMA)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_229(&mut self) -> bool {
+		if self.jj_3_r_122() {
+			return true;
+		}
+		if self.jj_scan_token(DOUBLECOLON)? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
 		if self.jj_3_r_269() {
+			self.jj_scanpos = xsp;
+		}
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_270() {
 			self.jj_scanpos = xsp;
 			if self.jj_scan_token(42)? {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_268(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_103()? {
+	fn jj_3_r_91(&self) -> bool {
+		if self.jj_3_r_86()? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_47(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_120() {
+	fn jj_3_r_269(&self) -> bool {
+		if self.jj_3_r_104()? {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
-		if self.jj_scan_token()? {
-			return true;
-		}
-	
 		return false;
 	}
-
-	fn jj_3_r_269(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_90(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_229(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_90()? {
-			return true;
-		}
-	
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_r_270() {
-			self.jj_scanpos = xsp;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_48(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
+	fn jj_3_47(&self) -> bool {
 		if self.jj_3_r_121() {
 			return true;
 		}
-	
-		if self.jj_scan_token()? {
+		if self.jj_scan_token(DOT)? {
 			return true;
 		}
-	
-		return false;
-	}
-
-	fn jj_3_r_270(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_243()? {
+		if self.jj_scan_token(CLASS)? {
 			return true;
 		}
-	
 		return false;
 	}
-
-	fn jj_3_r_437(&mut self) -> bool {
-		let xsp: Token;
+	fn jj_3_r_270(&self) -> bool {
+		if self.jj_3_r_86()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_230(&mut self) -> bool {
+		if self.jj_3_r_91()? {
+			return true;
+		}
+		let mut xsp: Token;
 		xsp = self.jj_scanpos;
-		if self.jj_3_r_456() {
+		if self.jj_3_r_271() {
 			self.jj_scanpos = xsp;
-			if self.jj_3_r_457() {
+		}
+		return false;
+	}
+	fn jj_3_48(&self) -> bool {
+		if self.jj_3_r_122() {
+			return true;
+		}
+		if self.jj_scan_token(DOUBLECOLON)? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_271(&self) -> bool {
+		if self.jj_3_r_244()? {
+			return true;
+		}
+		return false;
+	}
+	fn jj_3_r_439(&mut self) -> bool {
+		let mut xsp: Token;
+		xsp = self.jj_scanpos;
+		if self.jj_3_r_458() {
+			self.jj_scanpos = xsp;
+			if self.jj_3_r_459() {
 				return true;
 			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_r_456(&self) -> bool {
-		if self.jj_3_r_130() {
+	fn jj_3_r_458(&self) -> bool {
+		if self.jj_3_r_131() {
 			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_457(&self) -> bool {
-		if self.jj_3_r_468() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_r_116(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		let xsp: Token;
-		xsp = self.jj_scanpos;
-		if self.jj_3_49() {
-			self.jj_scanpos = xsp;
-			if self.jj_3_r_191()? {
-				return true;
-			}
-	
 		}
 		return false;
 	}
-
-	fn jj_3_66(&self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ -> bool {
-		if self.jj_3_r_128() {
-			return true;
-		}
-	
-		if self.jj_3_r_87() {
-			return true;
-		}
-	
-		if self.jj_3_r_85()? {
-			return true;
-		}
-	
-		return false;
-	}
-
-	fn jj_3_49(&self) -> bool {
-		if self.jj_3_r_117() {
-			return true;
-		}
-	
-		return false;
-	}
-
-	init {
-	    jj_la1_init_0();
-	    jj_la1_init_1();
-	    jj_la1_init_2();
-	    jj_la1_init_3();
-	    jj_la1_init_4();
-	}
-
-	fn jj_la1_init_0(&mut self) {
-		self.jj_la1_0 = : [i32; ] = [0; ];
-	}
-
-	fn jj_la1_init_1(&mut self) {
-		self.jj_la1_1 = : [i32; ] = [0; ];
-	}
-
-	fn jj_la1_init_2(&mut self) {
-		self.jj_la1_2 = : [i32; ] = [0; ];
-	}
-
-	fn jj_la1_init_3(&mut self) {
-		self.jj_la1_3 = : [i32; ] = [0; ];
-	}
-
-	fn jj_la1_init_4(&mut self) {
-		self.jj_la1_4 = : [i32; ] = [0; ];
-	}
-
-	pub fn new(stream: &com::github::javaparser::provider::Provider) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		self.jj_input_stream = SimpleCharStream::new(stream, 1, 1);
-		self.token_source = GeneratedJavaParserTokenManager::new(self.jj_input_stream);
-		self.token = Token::new();
-		self.jj_ntk = -1;
-		self.jj_gen = 0;
-		 {
-			let i: i32 = 0;
-			while i < 190 {
-				{
-					self.jj_la1[i] = -1;
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.jj_2_rtns.length {
-				{
-					self.jj_2_rtns[i] = JJCalls::new();
-				}
-				i += 1;
-			 }
-		 }
-	
-	}
-
-	pub fn new(sdsl: &/* Java */ java::lang::String /**/) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		this(StringProvider::new(sdsl));
-	}
-
-	pub fn re_init(&self, sdsl: &/* Java */ java::lang::String /**/) {
-		self.re_init(StringProvider::new(sdsl));
-	}
-
-	pub fn re_init(&mut self, stream: &com::github::javaparser::provider::Provider) {
-		if self.jj_input_stream == null {
-			self.jj_input_stream = SimpleCharStream::new(stream, 1, 1);
-		} else {
-			self.jj_input_stream.re_init(stream, 1, 1);
-		}
-		if self.token_source == null {
-			self.token_source = GeneratedJavaParserTokenManager::new(self.jj_input_stream);
-		}
-		self.token_source.re_init(self.jj_input_stream);
-		self.token = Token::new();
-		self.jj_ntk = -1;
-		self.jj_gen = 0;
-		 {
-			let i: i32 = 0;
-			while i < 190 {
-				{
-					self.jj_la1[i] = -1;
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.jj_2_rtns.length {
-				{
-					self.jj_2_rtns[i] = JJCalls::new();
-				}
-				i += 1;
-			 }
-		 }
-	
-	}
-
-	pub fn new(tm: &com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		self.token_source = tm;
-		self.token = Token::new();
-		self.jj_ntk = -1;
-		self.jj_gen = 0;
-		 {
-			let i: i32 = 0;
-			while i < 190 {
-				{
-					self.jj_la1[i] = -1;
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.jj_2_rtns.length {
-				{
-					self.jj_2_rtns[i] = JJCalls::new();
-				}
-				i += 1;
-			 }
-		 }
-	
-	}
-
-	pub fn re_init(&mut self, tm: &com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) {
-		self.token_source = tm;
-		self.token = Token::new();
-		self.jj_ntk = -1;
-		self.jj_gen = 0;
-		 {
-			let i: i32 = 0;
-			while i < 190 {
-				{
-					self.jj_la1[i] = -1;
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.jj_2_rtns.length {
-				{
-					self.jj_2_rtns[i] = JJCalls::new();
-				}
-				i += 1;
-			 }
-		 }
-	
-	}
-
-	fn jj_consume_token(&mut self, kind: i32) /* thrown(com.github.javaparser.ParseException | com.github.javaparser.TokenMgrException) */ -> com::github::javaparser::token::Token {
+	fn jj_consume_token(&mut self, kind: i32) -> com::github::javaparser::token::Token {
 		/* final */ let old_token: Token = self.token;
 		if self.token.next != null {
 			self.token = self.token.next;
-		}
-		else {
+		}else {
 			self.token.next = self.token_source.get_next_token()?;
 			self.token = self.token.next;
 		}
 		self.jj_ntk = -1;
 		if self.token.kind == kind {
 			self.jj_gen += 1;
-			if self.jj_gc += 1 > 100 {
+			if self.jj_gc += 1 /* check: UnaryExpr */ > 100 {
 				self.jj_gc = 0;
-				 {
-					let i: i32 = 0;
-					while i < self.jj_2_rtns.length {
-						{
-							let c: JJCalls = self.jj_2_rtns[i];
-							while c != null {
-								if c.gen < self.jj_gen {
-									c.first = null;
-								}
-	
-								c = c.next;
-							}
+				for i in 0..self.jj_2_rtns.length {
+					let mut c: JJCalls = self.jj_2_rtns[i];
+					while c != null {
+						if c.gen < self.jj_gen {
+							c.first = null;
 						}
-						i += 1;
-					 }
-				 }
-	
+						c = c.next;
+					}
+				}
 			}
 			return self.token;
 		}
@@ -20208,8 +22055,7 @@ impl GeneratedJavaParser {
 		self.jj_kind = kind;
 		return Err(self.generate_parse_exception());
 	}
-
-	fn jj_scan_token(&mut self, kind: i32) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess | com.github.javaparser.TokenMgrException) */ -> bool {
+	fn jj_scan_token(&mut self, kind: i32) -> bool {
 		if self.jj_scanpos == self.jj_lastpos {
 			self.jj_la -= 1;
 			if self.jj_scanpos.next == null {
@@ -20221,8 +22067,8 @@ impl GeneratedJavaParser {
 			self.jj_scanpos = self.jj_scanpos.next;
 		}
 		if self.jj_rescan {
-			let i: i32 = 0;
-			let tok: Token = self.token;
+			let mut i: i32 = 0;
+			let mut tok: Token = self.token;
 			while tok != null && tok != self.jj_scanpos {
 				i += 1;
 				tok = tok.next;
@@ -20230,96 +22076,45 @@ impl GeneratedJavaParser {
 			if tok != null {
 				self.jj_add_error_token(kind, i);
 			}
-	
 		}
 		if self.jj_scanpos.kind != kind {
 			return true;
 		}
-	
 		if self.jj_la == 0 && self.jj_scanpos == self.jj_lastpos {
 			return Err(self.jj_ls);
 		}
-	
 		return false;
 	}
-
-	pub fn get_next_token(&mut self) /* thrown(com.github.javaparser.TokenMgrException) */ -> com::github::javaparser::token::Token {
-		if self.token.next != null {
-			self.token = self.token.next;
-		}
-		else {self.token = self.token.next = self.token_source.get_next_token()?;
-		}
-	
-		self.jj_ntk = -1;
-		self.jj_gen += 1;
-		return self.token;
-	}
-
-	pub fn get_token(&self, index: i32) /* thrown(com.github.javaparser.TokenMgrException) */ -> com::github::javaparser::token::Token {
-		let t: Token =  if self.jj_looking_ahead { self.jj_scanpos } else { self.token };
-		 {
-			let i: i32 = 0;
-			while i < index {
-				{
-					if t.next == null {
-						t.next = self.token_source.get_next_token()?;
-					}
-	
-					t = t.next;
-				}
-				i += 1;
-			 }
-		 }
-	
-		return t;
-	}
-
-	fn jj_ntk_f(&mut self) /* thrown(com.github.javaparser.TokenMgrException) */ -> i32 {
+	fn jj_ntk_f(&mut self) -> i32 {
 		/* final */ let nt: Token = self.jj_nt = self.token.next;
-		/* final */ let ret: i32;
+		/* final */ let mut ret: i32;
 		if nt == null {
 			self.token.next = self.token_source.get_next_token()?;
 			ret = self.jj_ntk = self.token.next.kind;
 		} else {ret = self.jj_ntk = nt.kind;
 		}
-	
 		return ret;
 	}
-
 	fn jj_add_error_token(&mut self, kind: i32, pos: i32) {
 		if pos >= 100 {
 			return;
 		}
 		if pos == self.jj_endpos + 1 {
-			self.jj_lasttokens[self.jj_endpos += 1 !!!check!!! post increment] = kind;
+			self.jj_lasttokens[self.jj_endpos += 1 /* check: UnaryExpr */] = kind;
 		} else if self.jj_endpos != 0 {
 			self.jj_expentry = : [i32; self.jj_endpos] = [0; self.jj_endpos];
-			 {
-				let i: i32 = 0;
-				while i < self.jj_endpos {
-					{
-						self.jj_expentry[i] = self.jj_lasttokens[i];
-					}
-					i += 1;
-				 }
-			 }
-	
+			for i in 0..self.jj_endpos {
+				self.jj_expentry[i] = self.jj_lasttokens[i];
+			}
 			for /* final */ oldentry in self.jj_expentries {
 				if oldentry.length == self.jj_expentry.length {
-					let is_matched: bool = true;
-					 {
-						let i: i32 = 0;
-						while i < self.jj_expentry.length {
-							{
-								if oldentry[i] != self.jj_expentry[i] {
-									is_matched = false;
-									break;
-								}
-							}
-							i += 1;
-						 }
-					 }
-	
+					let mut is_matched: bool = true;
+					for i in 0..self.jj_expentry.length {
+						if oldentry[i] != self.jj_expentry[i] {
+							is_matched = false;
+							break;
+						}
+					}
 					if is_matched {
 						self.jj_expentries.add(self.jj_expentry);
 						break;
@@ -20332,593 +22127,479 @@ impl GeneratedJavaParser {
 			}
 		}
 	}
-
-	pub fn generate_parse_exception(&mut self) -> com::github::javaparser::parse_exception::ParseException {
+	/// Generate ParseException.
+	/// @return new Exception object. Never <code>null</code>
+	fn generate_parse_exception(&mut self) -> com::github::javaparser::parse_exception::ParseException {
 		self.jj_expentries.clear();
 		let la1tokens: [bool; 153] = [false; 153];
 		if self.jj_kind >= 0 {
 			la1tokens[self.jj_kind] = true;
 			self.jj_kind = -1;
 		}
-		 {
-			let i: i32 = 0;
-			while i < 190 {
-				{
-					if self.jj_la1[i] == self.jj_gen {
-						 {
-							let j: i32 = 0;
-							while j < 32 {
-								{
-									if (self.jj_la1_0[i] & (1 << j)) != 0 {
-										la1tokens[j] = true;
-									}
-									if (self.jj_la1_1[i] & (1 << j)) != 0 {
-										la1tokens[32 + j] = true;
-									}
-									if (self.jj_la1_2[i] & (1 << j)) != 0 {
-										la1tokens[64 + j] = true;
-									}
-									if (self.jj_la1_3[i] & (1 << j)) != 0 {
-										la1tokens[96 + j] = true;
-									}
-									if (self.jj_la1_4[i] & (1 << j)) != 0 {
-										la1tokens[128 + j] = true;
-									}
-								}
-								j += 1;
-							 }
-						 }
-	
+		for i in 0..191 {
+			if self.jj_la1[i] == self.jj_gen {
+				for j in 0..32 {
+					if (self.jj_la1_0[i] & (1 << j)) != 0 {
+						la1tokens[j] = true;
+					}
+					if (self.jj_la1_1[i] & (1 << j)) != 0 {
+						la1tokens[32 + j] = true;
+					}
+					if (self.jj_la1_2[i] & (1 << j)) != 0 {
+						la1tokens[64 + j] = true;
+					}
+					if (self.jj_la1_3[i] & (1 << j)) != 0 {
+						la1tokens[96 + j] = true;
+					}
+					if (self.jj_la1_4[i] & (1 << j)) != 0 {
+						la1tokens[128 + j] = true;
 					}
 				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < 153 {
-				{
-					if la1tokens[i] {
-						self.jj_expentry = : [i32; 1] = [0; 1];
-						self.jj_expentry[0] = i;
-						self.jj_expentries.add(self.jj_expentry);
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+			}
+		}
+		for i in 0..153 {
+			if la1tokens[i] {
+				self.jj_expentry = : [i32; 1] = [0; 1];
+				self.jj_expentry[0] = i;
+				self.jj_expentries.add(self.jj_expentry);
+			}
+		}
 		self.jj_endpos = 0;
 		self.jj_rescan_token();
 		self.jj_add_error_token(0, 0);
 		let exptokseq: [[i32; ]; self.jj_expentries.size()] = [[0; ]; self.jj_expentries.size()];
-		 {
-			let i: i32 = 0;
-			while i < self.jj_expentries.size() {
-				{
-					exptokseq[i] = self.jj_expentries.get(i);
-				}
-				i += 1;
-			 }
-		 }
-	
-		return ParseException::new(self.token, exptokseq, ,  if self.token_source == null { null } else { GeneratedJavaParserTokenManager.lexStateNames[self.token_source.curLexState] });
+		for i in 0..self.jj_expentries.size() {
+			exptokseq[i] = self.jj_expentries.get(i);
+		}
+		return ParseException::new(self.token, exptokseq, token_image, if self.token_source == null { null } else { GeneratedJavaParserTokenManager.lexStateNames[self.token_source.curLexState] });
 	}
-
-	pub fn trace_enabled(&self) -> bool {
-		return false;
-	}
-
-	pub fn enable_tracing(&self) {
-	}
-
-	pub fn disable_tracing(&self) {
-	}
-
+	/// @return Always <code>false</code>.
+	fn trace_enabled(&self) -> bool { false }
+	/// Enable tracing.
+	fn enable_tracing(&self) {}
+	/// Disable tracing.
+	fn disable_tracing(&self) {}
 	fn jj_rescan_token(&mut self) /* thrown(com.github.javaparser.GeneratedJavaParser.LookaheadSuccess) */ {
 		self.jj_rescan = true;
-		 {
-			let i: i32 = 0;
-			while i < 79 {
-				{
-					let r0 = 'try0: {
-						let p: JJCalls = self.jj_2_rtns[i];
-						loop { {
-							if p.gen > self.jj_gen {
-								self.jj_la = p.arg;
-								self.jj_scanpos = p.first;
-								self.jj_lastpos = p.first;
-								match i {
-									0 =>  {
-										match self.jj_3_1() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									1 =>  {
-										self.jj_3_2();
-										break;
-									}
-									2 =>  {
-										match self.jj_3_3() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									3 =>  {
-										match self.jj_3_4() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									4 =>  {
-										self.jj_3_5();
-										break;
-									}
-									5 =>  {
-										match self.jj_3_6() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									6 =>  {
-										match self.jj_3_7() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									7 =>  {
-										match self.jj_3_8() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									8 =>  {
-										match self.jj_3_9() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									9 =>  {
-										match self.jj_3_10() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									10 =>  {
-										match self.jj_3_11() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									11 =>  {
-										match self.jj_3_12() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									12 =>  {
-										match self.jj_3_13() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									13 =>  {
-										match self.jj_3_14() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									14 =>  {
-										match self.jj_3_15() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									15 =>  {
-										match self.jj_3_16() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									16 =>  {
-										match self.jj_3_17() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									17 =>  {
-										match self.jj_3_18() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									18 =>  {
-										self.jj_3_19();
-										break;
-									}
-									19 =>  {
-										match self.jj_3_20() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									20 =>  {
-										self.jj_3_21();
-										break;
-									}
-									21 =>  {
-										self.jj_3_22();
-										break;
-									}
-									22 =>  {
-										match self.jj_3_23() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									23 =>  {
-										match self.jj_3_24() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									24 =>  {
-										self.jj_3_25();
-										break;
-									}
-									25 =>  {
-										self.jj_3_26();
-										break;
-									}
-									26 =>  {
-										match self.jj_3_27() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									27 =>  {
-										match self.jj_3_28() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									28 =>  {
-										self.jj_3_29();
-										break;
-									}
-									29 =>  {
-										match self.jj_3_30() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									30 =>  {
-										self.jj_3_31();
-										break;
-									}
-									31 =>  {
-										match self.jj_3_32() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									32 =>  {
-										self.jj_3_33();
-										break;
-									}
-									33 =>  {
-										self.jj_3_34();
-										break;
-									}
-									34 =>  {
-										self.jj_3_35();
-										break;
-									}
-									35 =>  {
-										self.jj_3_36();
-										break;
-									}
-									36 =>  {
-										self.jj_3_37();
-										break;
-									}
-									37 =>  {
-										match self.jj_3_38() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									38 =>  {
-										match self.jj_3_39() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									39 =>  {
-										self.jj_3_40();
-										break;
-									}
-									40 =>  {
-										self.jj_3_41();
-										break;
-									}
-									41 =>  {
-										match self.jj_3_42() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									42 =>  {
-										self.jj_3_43();
-										break;
-									}
-									43 =>  {
-										self.jj_3_44();
-										break;
-									}
-									44 =>  {
-										self.jj_3_45();
-										break;
-									}
-									45 =>  {
-										match self.jj_3_46() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									46 =>  {
-										match self.jj_3_47() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									47 =>  {
-										match self.jj_3_48() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									48 =>  {
-										self.jj_3_49();
-										break;
-									}
-									49 =>  {
-										match self.jj_3_50() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									50 =>  {
-										self.jj_3_51();
-										break;
-									}
-									51 =>  {
-										match self.jj_3_52() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									52 =>  {
-										self.jj_3_53();
-										break;
-									}
-									53 =>  {
-										self.jj_3_54();
-										break;
-									}
-									54 =>  {
-										match self.jj_3_55() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									55 =>  {
-										match self.jj_3_56() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									56 =>  {
-										match self.jj_3_57() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									57 =>  {
-										match self.jj_3_58() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									58 =>  {
-										match self.jj_3_59() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									59 =>  {
-										self.jj_3_60();
-										break;
-									}
-									60 =>  {
-										self.jj_3_61();
-										break;
-									}
-									61 =>  {
-										self.jj_3_62();
-										break;
-									}
-									62 =>  {
-										match self.jj_3_63() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									63 =>  {
-										self.jj_3_64();
-										break;
-									}
-									64 =>  {
-										match self.jj_3_65() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									65 =>  {
-										match self.jj_3_66() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									66 =>  {
-										match self.jj_3_67() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									67 =>  {
-										match self.jj_3_68() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									68 =>  {
-										self.jj_3_69();
-										break;
-									}
-									69 =>  {
-										match self.jj_3_70() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									70 =>  {
-										match self.jj_3_71() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									71 =>  {
-										match self.jj_3_72() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									72 =>  {
-										match self.jj_3_73() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									73 =>  {
-										match self.jj_3_74() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									74 =>  {
-										match self.jj_3_75() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									75 =>  {
-										match self.jj_3_76() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									76 =>  {
-										match self.jj_3_77() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									77 =>  {
-										match self.jj_3_78() {
-											Err(e) => break 'try0 Err(e),
-											Ok(s) => s,
-										};
-										break;
-									}
-									78 =>  {
-										self.jj_3_79();
-										break;
-									}
-								}
+		for i in 0..80 {
+			let r0 = 'try0: {
+				let mut p: JJCalls = self.jj_2_rtns[i];
+				loop {
+					if p.gen > self.jj_gen {
+						self.jj_la = p.arg;
+						self.jj_scanpos = p.first;
+						self.jj_lastpos = p.first;
+						match i {
+							0 => {
+								match self.jj_3_1() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							1 => {
+								self.jj_3_2();
+							},
+							2 => {
+								match self.jj_3_3() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							3 => {
+								match self.jj_3_4() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							4 => {
+								self.jj_3_5();
+							},
+							5 => {
+								match self.jj_3_6() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							6 => {
+								match self.jj_3_7() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							7 => {
+								match self.jj_3_8() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							8 => {
+								match self.jj_3_9() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							9 => {
+								match self.jj_3_10() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							10 => {
+								match self.jj_3_11() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							11 => {
+								match self.jj_3_12() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							12 => {
+								match self.jj_3_13() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							13 => {
+								match self.jj_3_14() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							14 => {
+								match self.jj_3_15() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							15 => {
+								match self.jj_3_16() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							16 => {
+								match self.jj_3_17() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							17 => {
+								match self.jj_3_18() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							18 => {
+								self.jj_3_19();
+							},
+							19 => {
+								match self.jj_3_20() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							20 => {
+								self.jj_3_21();
+							},
+							21 => {
+								self.jj_3_22();
+							},
+							22 => {
+								match self.jj_3_23() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							23 => {
+								match self.jj_3_24() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							24 => {
+								self.jj_3_25();
+							},
+							25 => {
+								self.jj_3_26();
+							},
+							26 => {
+								match self.jj_3_27() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							27 => {
+								match self.jj_3_28() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							28 => {
+								self.jj_3_29();
+							},
+							29 => {
+								match self.jj_3_30() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							30 => {
+								self.jj_3_31();
+							},
+							31 => {
+								match self.jj_3_32() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							32 => {
+								self.jj_3_33();
+							},
+							33 => {
+								self.jj_3_34();
+							},
+							34 => {
+								self.jj_3_35();
+							},
+							35 => {
+								self.jj_3_36();
+							},
+							36 => {
+								self.jj_3_37();
+							},
+							37 => {
+								match self.jj_3_38() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							38 => {
+								match self.jj_3_39() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							39 => {
+								self.jj_3_40();
+							},
+							40 => {
+								self.jj_3_41();
+							},
+							41 => {
+								match self.jj_3_42() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							42 => {
+								self.jj_3_43();
+							},
+							43 => {
+								self.jj_3_44();
+							},
+							44 => {
+								self.jj_3_45();
+							},
+							45 => {
+								match self.jj_3_46() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							46 => {
+								match self.jj_3_47() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							47 => {
+								match self.jj_3_48() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							48 => {
+								self.jj_3_49();
+							},
+							49 => {
+								match self.jj_3_50() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							50 => {
+								self.jj_3_51();
+							},
+							51 => {
+								match self.jj_3_52() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							52 => {
+								self.jj_3_53();
+							},
+							53 => {
+								self.jj_3_54();
+							},
+							54 => {
+								match self.jj_3_55() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							55 => {
+								match self.jj_3_56() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							56 => {
+								match self.jj_3_57() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							57 => {
+								match self.jj_3_58() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							58 => {
+								match self.jj_3_59() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							59 => {
+								self.jj_3_60();
+							},
+							60 => {
+								self.jj_3_61();
+							},
+							61 => {
+								self.jj_3_62();
+							},
+							62 => {
+								match self.jj_3_63() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							63 => {
+								match self.jj_3_64() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							64 => {
+								self.jj_3_65();
+							},
+							65 => {
+								match self.jj_3_66() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							66 => {
+								self.jj_3_67();
+							},
+							67 => {
+								match self.jj_3_68() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							68 => {
+								match self.jj_3_69() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							69 => {
+								self.jj_3_70();
+							},
+							70 => {
+								match self.jj_3_71() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							71 => {
+								match self.jj_3_72() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							72 => {
+								match self.jj_3_73() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							73 => {
+								match self.jj_3_74() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							74 => {
+								match self.jj_3_75() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							75 => {
+								match self.jj_3_76() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							76 => {
+								match self.jj_3_77() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							77 => {
+								match self.jj_3_78() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							78 => {
+								match self.jj_3_79() {
+									Err(e) => break 'try0 Err(e),
+									Ok(s) => s,
+								};
+							},
+							79 => {
+								self.jj_3_80();
 							}
-							p = p.next;
-						}if !(p != null) break;}
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(e @ LookaheadSuccess) => {
-						/*  ignore */ 
-						},
-						Err(e) => Err(e)?,
-						Ok => (),
+						}
+					}
+					p = p.next;
+					if !(p != null) {
+						break;
 					}
 				}
-				i += 1;
-			 }
-		 }
-	
+				break 'try0 Ok(());
+			};
+			match r0 {
+				Err(e @ LookaheadSuccess) => {/*  ignore */ 
+				},
+				Err(_) => (),
+				Ok(_) => (),
+			}
+		}
 		self.jj_rescan = false;
 	}
-
 	fn jj_save(&self, index: i32, xla: i32) {
-		let p: JJCalls = self.jj_2_rtns[index];
+		let mut p: JJCalls = self.jj_2_rtns[index];
 		while p.gen > self.jj_gen {
 			if p.next == null {
 				p.next = JJCalls::new();
@@ -20930,6 +22611,77 @@ impl GeneratedJavaParser {
 		p.gen = self.jj_gen + xla - self.jj_la;
 		p.first = self.token;
 		p.arg = xla;
+	}
+}
+
+impl GeneratedJavaParser {
+	static jj_la1_0: &[i32];
+
+	static jj_la1_1: &[i32];
+
+	static jj_la1_2: &[i32];
+
+	static jj_la1_3: &[i32];
+
+	static jj_la1_4: &[i32];
+
+	init {
+	    jj_la1_init_0();
+	    jj_la1_init_1();
+	    jj_la1_init_2();
+	    jj_la1_init_3();
+	    jj_la1_init_4();
+	}
+
+	fn jj_la1_init_0() {
+		self.jj_la1_0 = : [i32; ] = [0; ];
+	}
+
+	fn jj_la1_init_1() {
+		self.jj_la1_1 = : [i32; ] = [0; ];
+	}
+
+	fn jj_la1_init_2() {
+		self.jj_la1_2 = : [i32; ] = [0; ];
+	}
+
+	fn jj_la1_init_3() {
+		self.jj_la1_3 = : [i32; ] = [0; ];
+	}
+
+	fn jj_la1_init_4() {
+		self.jj_la1_4 = : [i32; ] = [0; ];
+	}
+
+	pub fn new(stream: &com::github::javaparser::provider::Provider) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+		self.jj_input_stream = SimpleCharStream::new(stream, 1, 1);
+		self.token_source = GeneratedJavaParserTokenManager::new(self.jj_input_stream);
+		self.token = Token::new();
+		self.jj_ntk = -1;
+		self.jj_gen = 0;
+		for i in 0..191 {
+			self.jj_la1[i] = -1;
+		}
+		for i in 0..self.jj_2_rtns.length {
+			self.jj_2_rtns[i] = JJCalls::new();
+		}
+	}
+
+	pub fn new(s_d_s_l: String) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+		this(StringProvider::new(s_d_s_l));
+	}
+
+	pub fn new(tm: &com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+		self.token_source = tm;
+		self.token = Token::new();
+		self.jj_ntk = -1;
+		self.jj_gen = 0;
+		for i in 0..191 {
+			self.jj_la1[i] = -1;
+		}
+		for i in 0..self.jj_2_rtns.length {
+			self.jj_2_rtns[i] = JJCalls::new();
+		}
 	}
 }
 

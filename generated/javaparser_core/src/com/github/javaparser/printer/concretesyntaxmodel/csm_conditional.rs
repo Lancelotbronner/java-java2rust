@@ -6,25 +6,25 @@ use java::util::Arrays;
 use java::util::List;
 
 pub struct CsmConditional {
-	condition: com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition,
-	properties: /* Java */ java::util::List /**/,
+	condition: Condition,
+	properties: Vec<ObservableProperty>,
 	then_element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 	else_element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 }
 
 impl CsmConditional {
-	pub fn get_condition(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition {
+	pub fn get_condition(&self) -> Condition {
 		return self.condition;
 	}
 
-	pub fn get_property(&self) /* thrown(java.lang.IllegalStateException) */ -> com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		if self.properties.size() > 1 {
 			return Err(IllegalStateException::new());
 		}
 		return self.properties.get(0);
 	}
 
-	pub fn get_properties(&self) -> /* Java */ java::util::List /**/ {
+	pub fn get_properties(&self) -> Vec<ObservableProperty> {
 		return self.properties;
 	}
 
@@ -36,14 +36,14 @@ impl CsmConditional {
 		return self.else_element;
 	}
 
-	pub fn new(property: &com::github::javaparser::ast::observer::observable_property::ObservableProperty, condition: &com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
 		self.properties = Arrays::asList(property);
 		self.condition = condition;
 		self.thenElement = then_element;
 		self.elseElement = else_element;
 	}
 
-	pub fn new(properties: &/* Java */ java::util::List /**/, condition: &com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(properties: Vec<ObservableProperty>, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
 		if properties.size() < 1 {
 			return Err(IllegalArgumentException::new());
 		}
@@ -53,12 +53,12 @@ impl CsmConditional {
 		self.elseElement = else_element;
 	}
 
-	pub fn new(property: &com::github::javaparser::ast::observer::observable_property::ObservableProperty, condition: &com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
 		this(property, condition, then_element, CsmNone::new());
 	}
 
 	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
-		let test: bool = false;
+		let mut test: bool = false;
 		for prop in self.properties {
 			test = test || self.condition.evaluate(node, prop);
 		}
@@ -72,4 +72,9 @@ impl CsmConditional {
 
 impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmConditional {}
 
-pub enum Condition;
+pub enum Condition {
+	IsEmpty,
+	IsNotEmpty,
+	IsPresent,
+	Flag
+}

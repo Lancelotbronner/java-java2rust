@@ -56,35 +56,35 @@ impl LazyType {
 		return self.get_type().is_wildcard();
 	}
 
-	pub fn as_array_type(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
+	pub fn as_array_type(&self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
 		return self.get_type().as_array_type()?;
 	}
 
-	pub fn as_reference_type(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn as_reference_type(&self) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		return self.get_type().as_reference_type()?;
 	}
 
-	pub fn as_type_parameter(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	pub fn as_type_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
 		return self.get_type().as_type_parameter()?;
 	}
 
-	pub fn as_type_variable(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
+	pub fn as_type_variable(&self) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
 		return self.get_type().as_type_variable()?;
 	}
 
-	pub fn as_primitive(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType {
+	pub fn as_primitive(&self) -> ResolvedPrimitiveType {
 		return self.get_type().as_primitive()?;
 	}
 
-	pub fn as_wildcard(&self) /* thrown(java.lang.UnsupportedOperationException) */ -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	pub fn as_wildcard(&self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
 		return self.get_type().as_wildcard()?;
 	}
 
-	pub fn describe(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn describe(&self) -> String {
 		return self.get_type().describe();
 	}
 
-	pub fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &/* Java */ java::util::Map /**/) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.get_type().replace_type_variables(tp, replaced, inferred_types);
 	}
 

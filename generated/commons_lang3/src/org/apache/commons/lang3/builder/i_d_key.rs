@@ -1,10 +1,12 @@
+/// Wrap an identity key (System.identityHashCode()) so that an object can only be equal() to itself.
+/// This is necessary to disambiguate the occasional duplicate identityHashCodes that can occur.
 struct IDKey {
-	value: /* Java */ java::lang::Object /**/,
+	value: (),
 	id: i32,
 }
 
 impl IDKey {
-	fn new(value: &/* Java */ java::lang::Object /**/) -> org::apache::commons::lang3::builder::id_key::IDKey {
+	fn new(value: ()) -> org::apache::commons::lang3::builder::i_d_key::IDKey {
 		// This is the Object hash code
 		self.id = System::identityHashCode(value);
 		// There have been some cases (LANG-459) that return the
@@ -13,7 +15,10 @@ impl IDKey {
 		self.value = value;
 	}
 
-	pub fn equals(&self, other: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Tests if instances are equal.
+	/// @param other The other object to compare to
+	/// @return if the instances are for the same object
+	pub fn equals(&self, other: ()) -> bool {
 		if !(other instanceof IDKey) {
 			return false;
 		}
@@ -25,6 +30,8 @@ impl IDKey {
 		return self.value == id_key.value;
 	}
 
+	/// Gets the hash code, the system identity hash code.
+	/// @return the hash code.
 	pub fn hash_code(&self) -> i32 {
 		return self.id;
 	}

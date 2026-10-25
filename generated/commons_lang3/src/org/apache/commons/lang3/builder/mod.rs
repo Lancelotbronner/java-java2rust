@@ -10,7 +10,7 @@ pub mod equals_builder;
 pub mod equals_exclude;
 pub mod hash_code_builder;
 pub mod hash_code_exclude;
-pub mod id_key;
+pub mod i_d_key;
 pub mod multiline_recursive_to_string_style;
 pub mod recursive_to_string_style;
 pub mod reflection;

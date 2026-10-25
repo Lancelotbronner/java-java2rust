@@ -13,13 +13,19 @@ use java::util::stream::Collector;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
 
-pub struct NodeList<N: com::github::javaparser::ast::node::Node> {
-	inner_list: /* Java */ java::util::List /**/ = ArrayList<>::new(0),
+/// A list of nodes.
+/// It usually has a parent node.
+/// Unlike normal Nodes, this does not mean that it is a child of that parent.
+/// Instead, this list will make every node it contains a child of its parent.
+/// This way, a NodeList does not create an extra level inside the AST.
+/// @param <N> the type of nodes contained.
+pub struct NodeList<N> {
+	inner_list: Vec<N>,
 	parent_node: com::github::javaparser::ast::node::Node,
-	observers: /* Java */ java::util::List /**/ = ArrayList<>::new(),
+	observers: Vec<com::github::javaparser::ast::observer::ast_observer::AstObserver>,
 }
 
-impl<N: com::github::javaparser::ast::node::Node> NodeList {
+impl<N> NodeList {
 	pub fn new() -> com::github::javaparser::ast::node_list::NodeList {
 		self.parent_node = null;
 	}
@@ -28,17 +34,17 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		self.add_all(n);
 	}
 
-	pub fn new(n: &N) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn new(n: &[N]) -> com::github::javaparser::ast::node_list::NodeList {
 		self.add_all(&Arrays::asList(n));
 	}
 
-	pub fn add(&self, node: &N) -> bool {
+	pub fn add(&self, node: N) -> bool {
 		self.notify_element_added(&self.inner_list.size(), node);
 		self.own(node);
 		return self.inner_list.add(node);
 	}
 
-	fn own(&self, node: &N) {
+	fn own(&self, node: N) {
 		if node == null {
 			return;
 		}
@@ -62,25 +68,25 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return self.remove(self.inner_list.size() - 1);
 	}
 
-	pub fn node_list<X: com::github::javaparser::ast::node::Node>(&self, nodes: &X) -> com::github::javaparser::ast::node_list::NodeList {
-		/* final */ let node_list: NodeList<X> = NodeList<>::new();
+	pub fn node_list<X>(nodes: &[X]) -> com::github::javaparser::ast::node_list::NodeList {
+		/* final */ let node_list: NodeList<X> = NodeList::new();
 		Collections::addAll(node_list, nodes);
 		return node_list;
 	}
 
-	pub fn node_list<X: com::github::javaparser::ast::node::Node>(&self, nodes: &/* Java */ java::util::Collection /**/) -> com::github::javaparser::ast::node_list::NodeList {
-		/* final */ let node_list: NodeList<X> = NodeList<>::new();
+	pub fn node_list<X>(nodes: &/* Java */ java::util::Collection /**/) -> com::github::javaparser::ast::node_list::NodeList {
+		/* final */ let node_list: NodeList<X> = NodeList::new();
 		node_list.add_all(nodes);
 		return node_list;
 	}
 
-	pub fn node_list<X: com::github::javaparser::ast::node::Node>(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::node_list::NodeList {
-		/* final */ let node_list: NodeList<X> = NodeList<>::new();
+	pub fn node_list<X>(nodes: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::node_list::NodeList {
+		/* final */ let node_list: NodeList<X> = NodeList::new();
 		node_list.add_all(nodes);
 		return node_list;
 	}
 
-	pub fn contains(&self, node: &N) -> bool {
+	pub fn contains(&self, node: N) -> bool {
 		return self.inner_list.contains(node);
 	}
 
@@ -97,9 +103,9 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return NodeListIterator::new(self.inner_list);
 	}
 
-	pub fn set(&self, index: i32, element: &N) /* thrown(java.lang.IllegalArgumentException) */ -> N {
+	pub fn set(&self, index: i32, element: N) -> N {
 		if index < 0 || index >= self.inner_list.size() {
-			return Err(IllegalArgumentException::new("Illegal index. The index should be between 0 and " + self.inner_list.size() + " excluded. It is instead " + index));
+			return Err(IllegalArgumentException::new(format!("Illegal index. The index should be between 0 and {a0 = self.inner_list.size()} excluded. It is instead {index}")));
 		}
 		if element == self.inner_list.get(index) {
 			return element;
@@ -116,7 +122,6 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		if remove != null {
 			remove.set_parent_node(null);
 		}
-	
 		return remove;
 	}
 
@@ -134,23 +139,27 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		}
 	}
 
-	pub fn add(&self, index: i32, node: &N) {
+	pub fn add(&self, index: i32, node: N) {
 		self.notify_element_added(index, node);
 		self.own(node);
 		self.inner_list.add(index, node);
 	}
 
-	pub fn add_first(&self, node: &N) -> com::github::javaparser::ast::node_list::NodeList {
+	/// Inserts the node before all other nodes.
+	pub fn add_first(&self, node: N) -> com::github::javaparser::ast::node_list::NodeList {
 		self.add(0, node);
 		return self;
 	}
 
-	pub fn add_last(&self, node: &N) -> com::github::javaparser::ast::node_list::NodeList {
+	/// Inserts the node after all other nodes. (This is simply an alias for add.)
+	pub fn add_last(&self, node: N) -> com::github::javaparser::ast::node_list::NodeList {
 		self.add(node);
 		return self;
 	}
 
-	pub fn add_after(&self, node: &N, after_this_node: &N) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// Inserts the node after afterThisNode.
+	/// @throws IllegalArgumentException when afterThisNode is not in this list.
+	pub fn add_after(&self, node: N, after_this_node: N) -> com::github::javaparser::ast::node_list::NodeList {
 		let i: i32 = self.index_of(after_this_node);
 		if i == -1 {
 			return Err(IllegalArgumentException::new("Can't find node to insert after."));
@@ -159,7 +168,9 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return self;
 	}
 
-	pub fn add_before(&self, node: &N, before_this_node: &N) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::ast::node_list::NodeList {
+	/// Inserts the node before beforeThisNode.
+	/// @throws IllegalArgumentException when beforeThisNode is not in this list.
+	pub fn add_before(&self, node: N, before_this_node: N) -> com::github::javaparser::ast::node_list::NodeList {
 		let i: i32 = self.index_of(before_this_node);
 		if i == -1 {
 			return Err(IllegalArgumentException::new("Can't find node to insert before."));
@@ -168,6 +179,7 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return self;
 	}
 
+	/// @return the first node, or empty if the list is empty.
 	pub fn get_first(&self) -> /* Java */ java::util::Optional /**/ {
 		if self.is_empty() {
 			return Optional::empty();
@@ -175,6 +187,7 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return Optional::of(&self.get(0));
 	}
 
+	/// @return the last node, or empty if the list is empty.
 	pub fn get_last(&self) -> /* Java */ java::util::Optional /**/ {
 		if self.is_empty() {
 			return Optional::empty();
@@ -186,6 +199,9 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return Optional::ofNullable(self.parent_node);
 	}
 
+	/// Sets the parentNode
+	/// @param parentNode the parentNode
+	/// @return this, the NodeList
 	pub fn set_parent_node(&mut self, parent_node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node_list::NodeList {
 		self.parent_node = parent_node;
 		self.set_as_parent_node_of(self.inner_list);
@@ -196,64 +212,74 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return self.parent_node;
 	}
 
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: &A) -> R {
+	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
 		return v.visit(self, arg);
 	}
 
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: &A) {
+	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) {
 		v.visit(self, arg);
 	}
 
+	/// @see java.lang.Iterable#forEach(java.util.function.Consumer)
 	pub fn for_each(&self, action: &/* Java */ java::util::function::Consumer /**/) {
 		self.inner_list.forEach(action);
 	}
 
-	pub fn contains(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	/// @see java.util.List#contains(java.lang.Object)
+	pub fn contains(&self, o: ()) -> bool {
 		return self.inner_list.contains(o);
 	}
 
-	pub fn to_array(&self) -> &[/* Java */ java::lang::Object /**/] {
+	/// @see java.util.List#toArray()
+	pub fn to_array(&self) -> &[()] {
 		return self.inner_list.toArray();
 	}
 
-	pub fn to_array<T>(&self, a: &&[T]) -> &[T] {
+	/// @see java.util.List#toArray(java.lang.Object[])
+	pub fn to_array<T>(&self, a: &[T]) -> &[T] {
 		return self.inner_list.toArray(a);
 	}
 
-	pub fn remove(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	/// @see java.util.List#remove(java.lang.Object)
+	pub fn remove(&self, o: ()) -> bool {
 		if o instanceof Node {
 			return self.remove(o as Node);
 		}
 		return false;
 	}
 
+	/// @see java.util.List#containsAll(java.util.Collection)
 	pub fn contains_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
 		return self.inner_list.containsAll(c);
 	}
 
+	/// @see java.util.List#addAll(java.util.Collection)
 	pub fn add_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
 		c.forEach(self::add);
 		return !c.isEmpty();
 	}
 
-	pub fn add_all(&self, index: i32, c: &/* Java */ java::util::Collection /**/) -> bool {
+	/// @see java.util.List#addAll(int, java.util.Collection)
+	pub fn add_all(&self, mut index: i32, c: &/* Java */ java::util::Collection /**/) -> bool {
 		for e in c {
-			self.add(index += 1 !!!check!!! post increment, e);
+			self.add(index += 1 /* check: UnaryExpr */, e);
 		}
 		return !c.isEmpty();
 	}
 
+	/// @see java.util.List#removeAll(java.util.Collection)
 	pub fn remove_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
-		let changed: bool = false;
+		let mut changed: bool = false;
 		for e in c {
 			changed = self.remove(e) || changed;
 		}
 		return changed;
 	}
 
+	/// @see java.util.List#retainAll(java.util.Collection)
 	pub fn retain_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
-		let changed: bool = false;
-		for e in self.stream().filter(|it|!c.contains(it)).toArray() {
+		let mut changed: bool = false;
+		for e in self.stream().filter(|it| !c.contains(it)).toArray() {
 			if !c.contains(e) {
 				changed = self.remove(e) || changed;
 			}
@@ -261,81 +287,86 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return changed;
 	}
 
+	/// @see java.util.List#replaceAll(java.util.function.UnaryOperator)
 	pub fn replace_all(&self, operator: &/* Java */ java::util::function::UnaryOperator /**/) {
-		 {
-			let i: i32 = 0;
-			while i < self.size() {
-				{
-					.set(i, &operator.apply(&self.get(i)));
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..self.size() {
+			.set(i, &operator.apply(&self.get(i)));
+		}
 	}
 
+	/// @see java.util.Collection#removeIf(java.util.function.Predicate)
 	pub fn remove_if(&self, filter: &/* Java */ java::util::function::Predicate /**/) -> bool {
-		let changed: bool = false;
+		let mut changed: bool = false;
 		for e in self.stream().filter(filter).toArray() {
 			changed = self.remove(e) || changed;
 		}
 		return changed;
 	}
 
+	/// @see java.util.List#clear()
 	pub fn clear(&self) {
 		while !self.is_empty() {
 			self.remove(0);
 		}
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	/// @see java.util.List#equals(java.lang.Object)
+	pub fn equals(&self, o: ()) -> bool {
 		return self.inner_list.equals(o);
 	}
 
+	/// @see java.util.List#hashCode()
 	pub fn hash_code(&self) -> i32 {
 		return self.inner_list.hashCode();
 	}
 
-	pub fn index_of(&self, o: &/* Java */ java::lang::Object /**/) -> i32 {
+	/// @see java.util.List#indexOf(java.lang.Object)
+	pub fn index_of(&self, o: ()) -> i32 {
 		return self.inner_list.indexOf(o);
 	}
 
-	pub fn last_index_of(&self, o: &/* Java */ java::lang::Object /**/) -> i32 {
+	/// @see java.util.List#lastIndexOf(java.lang.Object)
+	pub fn last_index_of(&self, o: ()) -> i32 {
 		return self.inner_list.lastIndexOf(o);
 	}
 
+	/// @see java.util.List#listIterator()
 	pub fn list_iterator(&self) -> /* Java */ java::util::ListIterator /**/ {
 		// Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
 		return NodeListIterator::new(self.inner_list);
 	}
 
+	/// @see java.util.List#listIterator(int)
 	pub fn list_iterator(&self, index: i32) -> /* Java */ java::util::ListIterator /**/ {
 		// Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
 		return NodeListIterator::new(self.inner_list, index);
 	}
 
+	/// @see java.util.Collection#parallelStream()
 	pub fn parallel_stream(&self) -> /* Java */ java::util::stream::Stream /**/ {
 		return self.inner_list.parallelStream();
 	}
 
-	pub fn sub_list(&self, from_index: i32, to_index: i32) -> /* Java */ java::util::List /**/ {
+	/// @see java.util.List#subList(int, int)
+	pub fn sub_list(&self, from_index: i32, to_index: i32) -> Vec<N> {
 		return self.inner_list.subList(from_index, to_index);
 	}
 
+	/// @see java.util.List#spliterator()
 	pub fn spliterator(&self) -> /* Java */ java::util::Spliterator /**/ {
 		return self.inner_list.spliterator();
 	}
 
 	fn notify_element_added(&self, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) {
-		self.observers.forEach(|o|o.list_change(self, AstObserver::com::github::javaparser::ast::observer::ast_observer::ListChangeType::ADDITION, index, node_added_or_removed));
+		self.observers.forEach(|o| o.list_change(self, AstObserver::ListChangeType::ADDITION, index, node_added_or_removed));
 	}
 
 	fn notify_element_removed(&self, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) {
-		self.observers.forEach(|o|o.list_change(self, AstObserver::com::github::javaparser::ast::observer::ast_observer::ListChangeType::REMOVAL, index, node_added_or_removed));
+		self.observers.forEach(|o| o.list_change(self, AstObserver::ListChangeType::REMOVAL, index, node_added_or_removed));
 	}
 
 	fn notify_element_replaced(&self, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) {
-		self.observers.forEach(|o|o.list_replacement(self, index, &self.get(index), node_added_or_removed));
+		self.observers.forEach(|o| o.list_replacement(self, index, &self.get(index), node_added_or_removed));
 	}
 
 	pub fn unregister(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
@@ -352,7 +383,9 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return self.observers.contains(observer);
 	}
 
-	pub fn replace(&self, old: &N, replacement: &N) /* thrown(java.lang.IllegalArgumentException) */ -> bool {
+	/// Replaces the first node that is equal to "old" with "replacement".
+	/// @return true if a replacement has happened.
+	pub fn replace(&self, old: N, replacement: N) -> bool {
 		let i: i32 = self.index_of(old);
 		if i == -1 {
 			return false;
@@ -361,6 +394,7 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		return true;
 	}
 
+	/// @return the opposite of isEmpty()
 	pub fn is_non_empty(&self) -> bool {
 		return !self.is_empty();
 	}
@@ -369,17 +403,16 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		if self.is_non_empty() {
 			consumer.accept(self);
 		}
-	
 	}
 
-	pub fn to_node_list<T: com::github::javaparser::ast::node::Node>(&self) -> /* Java */ java::util::stream::Collector /**/ {
-		return Collector::of(NodeList::new, NodeList::add, |(left, right)|{
+	pub fn to_node_list<T>() -> /* Java */ java::util::stream::Collector /**/ {
+		return Collector::of(NodeList::new, NodeList::add, |left, right| {
 			left.add_all(right);
 			return left;
 		});
 	}
 
-	fn set_as_parent_node_of(&self, child_nodes: &/* Java */ java::util::List /**/) {
+	fn set_as_parent_node_of(&self, child_nodes: Vec<com::github::javaparser::ast::node::Node>) {
 		if child_nodes != null {
 			for current in child_nodes {
 				current.set_parent_node(&self.get_parent_node_for_children());
@@ -393,28 +426,28 @@ impl<N: com::github::javaparser::ast::node::Node> NodeList {
 		}
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return self.inner_list.stream().map(Node::toString).collect(&Collectors::joining(", ", "[", "]"));
 	}
 }
 
-impl<N: com::github::javaparser::ast::node::Node> /* Java */ java::util::List /**/ for NodeList<N> {}
+impl<N> Vec<N> for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> /* Java */ java::util::SequencedCollection /**/ for NodeList<N> {}
+impl<N> /* Java */ java::util::SequencedCollection /**/ for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> /* Java */ java::util::Collection /**/ for NodeList<N> {}
+impl<N> /* Java */ java::util::Collection /**/ for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> /* Java */ java::lang::Iterable /**/ for NodeList<N> {}
+impl<N> /* Java */ java::lang::Iterable /**/ for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> /* Java */ java::lang::Iterable /**/ for NodeList<N> {}
+impl<N> /* Java */ java::lang::Iterable /**/ for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> com::github::javaparser::has_parent_node::HasParentNode for NodeList<N> {}
+impl<N> com::github::javaparser::has_parent_node::HasParentNode for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
+impl<N> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> com::github::javaparser::ast::visitor::visitable::Visitable for NodeList<N> {}
+impl<N> com::github::javaparser::ast::visitor::visitable::Visitable for NodeList<N> {}
 
-impl<N: com::github::javaparser::ast::node::Node> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
+impl<N> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
 
 struct NodeListIterator {
 	iterator: /* Java */ java::util::ListIterator /**/,
@@ -422,11 +455,11 @@ struct NodeListIterator {
 }
 
 impl NodeListIterator {
-	pub fn new(list: &/* Java */ java::util::List /**/) -> com::github::javaparser::ast::node_list::NodeListIterator {
+	pub fn new(list: Vec<N>) -> com::github::javaparser::ast::node_list::NodeListIterator {
 		self.iterator = list.listIterator();
 	}
 
-	pub fn new(list: &/* Java */ java::util::List /**/, index: i32) -> com::github::javaparser::ast::node_list::NodeListIterator {
+	pub fn new(list: Vec<N>, index: i32) -> com::github::javaparser::ast::node_list::NodeListIterator {
 		self.iterator = list.listIterator(index);
 	}
 
@@ -457,7 +490,7 @@ impl NodeListIterator {
 	}
 
 	pub fn remove(&self) {
-		let index: i32 = .indexOf(self.current);
+		let index: i32 = inner_list.indexOf(self.current);
 		if index != -1 {
 			self.notify_element_removed(index, self.current);
 			self.current.set_parent_node(null);
@@ -465,21 +498,21 @@ impl NodeListIterator {
 		self.iterator.remove();
 	}
 
-	pub fn set(&self, n: &N) /* thrown(java.lang.IllegalArgumentException) */ {
-		let index: i32 = .indexOf(self.current);
-		if index < 0 || index >= .size() {
-			return Err(IllegalArgumentException::new("Illegal index. The index should be between 0 and " + .size() + " excluded. It is instead " + index));
+	pub fn set(&self, n: N) /* thrown(java.lang.IllegalArgumentException) */ {
+		let index: i32 = inner_list.indexOf(self.current);
+		if index < 0 || index >= inner_list.size() {
+			return Err(IllegalArgumentException::new(format!("Illegal index. The index should be between 0 and {a0 = inner_list.size()} excluded. It is instead {index}")));
 		}
-		if n != .get(index) {
+		if n != inner_list.get(index) {
 			self.notify_element_replaced(index, n);
-			.get(index).set_parent_node(null);
+			inner_list.get(index).set_parent_node(null);
 			self.set_as_parent_node_of(n);
 			self.iterator.set(n);
 		}
 	}
 
-	pub fn add(&self, n: &N) {
-		self.notify_element_added(&.size(), n);
+	pub fn add(&self, n: N) {
+		self.notify_element_added(&inner_list.size(), n);
 		self.own(n);
 		self.iterator.add(n);
 	}

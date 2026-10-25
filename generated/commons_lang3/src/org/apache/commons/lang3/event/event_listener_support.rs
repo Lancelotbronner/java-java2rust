@@ -16,8 +16,29 @@ use crate::org::apache::commons::lang3::Validate;
 use crate::org::apache::commons::lang3::exception::ExceptionUtils;
 use crate::org::apache::commons::lang3::function::FailableConsumer;
 
+/// Manages a list of event listeners of a given generic type. This class provides {@link #addListener(Object)} and {@link #removeListener(Object)} methods for
+/// managing listeners, as well as a {@link #fire()} method for firing events to the listeners.
+/// <p>
+/// For example, to support ActionEvents:
+/// </p>
+/// <pre>{@code
+/// public class MyActionEventSource {
+/// private EventListenerSupport<ActionListener> actionListeners = EventListenerSupport.create(ActionListener.class);
+/// public void someMethodThatFiresAction() {
+/// ActionEvent e = new ActionEvent(this, ActionEvent.ACTION_PERFORMED, "something");
+/// actionListeners.fire().actionPerformed(e);
+/// }
+/// }
+/// }</pre>
+/// <p>
+/// Events are fired
+/// <p>
+/// Serializing an {@link EventListenerSupport} instance will result in any non-{@link Serializable} listeners being silently dropped.
+/// </p>
+/// @param <L> the type of event listener that is supported by this proxy.
+/// @since 3.0
 pub struct EventListenerSupport<L> {
-	listeners: /* Java */ java::util::List /**/ = CopyOnWriteArrayList<>::new(),
+	listeners: Vec<L>,
 	proxy: L,
 	prototype_array: &[L],
 }
@@ -25,12 +46,22 @@ pub struct EventListenerSupport<L> {
 impl<L> EventListenerSupport {
 	static serialVersionUID: i64 = 3593265990380473632;
 
-	pub fn create<T>(&self, listener_interface: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
-		return EventListenerSupport<>::new(listener_interface);
+	/// Creates an EventListenerSupport object which supports the specified
+	/// listener type.
+	/// @param <T> the type of the listener interface
+	/// @param listenerInterface the type of listener interface that will receive
+	/// events posted using this class.
+	/// @return an EventListenerSupport object which supports the specified
+	/// listener type.
+	/// @throws NullPointerException if {@code listenerInterface} is
+	/// {@code null}.
+	/// @throws IllegalArgumentException if {@code listenerInterface} is
+	/// not an interface.
+	pub fn create<T>(listener_interface: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
+		return EventListenerSupport::new(listener_interface);
 	}
 
-	fn new() -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
-	}
+	fn new() -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {}
 
 	pub fn new(listener_interface: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
 		this(listener_interface, &Thread::currentThread().getContextClassLoader());
@@ -44,58 +75,103 @@ impl<L> EventListenerSupport {
 		self.initialize_transient_fields(listener_interface, class_loader);
 	}
 
-	pub fn add_listener(&self, listener: &L) {
+	/// Adds an event listener.
+	/// <p>
+	/// Listeners are called in the order added.
+	/// </p>
+	/// @param listener the event listener (may not be {@code null}).
+	/// @throws NullPointerException if {@code listener} is {@code null}.
+	pub fn add_listener(&self, listener: L) {
 		self.add_listener(listener, true);
 	}
 
-	pub fn add_listener(&self, listener: &L, allow_duplicate: bool) {
+	/// Adds an event listener. Will not add a pre-existing listener object to the list if {@code allowDuplicate} is false.
+	/// <p>
+	/// Listeners are called in the order added.
+	/// </p>
+	/// @param listener       the event listener (may not be {@code null}).
+	/// @param allowDuplicate the flag for determining if duplicate listener objects are allowed to be registered.
+	/// @throws NullPointerException if {@code listener} is {@code null}.
+	/// @since 3.5
+	pub fn add_listener(&self, listener: L, allow_duplicate: bool) {
 		Objects::requireNonNull(listener, "listener");
 		if allow_duplicate || !self.listeners.contains(listener) {
 			self.listeners.add(listener);
 		}
 	}
 
+	/// Creates the {@link InvocationHandler} responsible for calling
+	/// to the managed listeners. Subclasses can override to provide custom behavior.
+	/// @return ProxyInvocationHandler
 	fn create_invocation_handler(&self) -> /* Java */ java::lang::reflect::InvocationHandler /**/ {
 		return ProxyInvocationHandler::new();
 	}
 
+	/// Creates the proxy object.
+	/// @param listenerInterface the class of the listener interface
+	/// @param classLoader the class loader to be used
 	fn create_proxy(&mut self, listener_interface: &/* Java */ java::lang::Class /**/, class_loader: &/* Java */ java::lang::ClassLoader /**/) {
 		self.proxy = listener_interface.cast(&Proxy::newProxyInstance(class_loader, : [Option<Class>; ] = [None; ], &self.create_invocation_handler()));
 	}
 
+	/// Returns a proxy object which can be used to call listener methods on all
+	/// of the registered event listeners. All calls made to this proxy will be
+	/// forwarded to all registered listeners.
+	/// @return a proxy object which can be used to call listener methods on all
+	/// of the registered event listeners
 	pub fn fire(&self) -> L {
 		return self.proxy;
 	}
 
+	/// Gets the number of registered listeners.
+	/// @return the number of registered listeners.
 	fn get_listener_count(&self) -> i32 {
 		return self.listeners.size();
 	}
 
+	/// Gets an array containing the currently registered listeners.
+	/// Modification to this array's elements will have no effect on the
+	/// {@link EventListenerSupport} instance.
+	/// @return L[]
 	pub fn get_listeners(&self) -> &[L] {
 		return self.listeners.toArray(self.prototype_array);
 	}
 
+	/// Initializes transient fields.
+	/// @param listenerInterface the class of the listener interface
+	/// @param classLoader the class loader to be used
 	fn initialize_transient_fields(&mut self, listener_interface: &/* Java */ java::lang::Class /**/, class_loader: &/* Java */ java::lang::ClassLoader /**/) {
 		// Will throw CCE here if not correct
 		self.prototypeArray = ArrayUtils::new_instance(listener_interface, 0);
 		self.create_proxy(listener_interface, class_loader);
 	}
 
+	/// Deserializes the next object into this instance.
+	/// @param objectInputStream the input stream
+	/// @throws IOException if an IO error occurs
+	/// @throws ClassNotFoundException if the class cannot be resolved
 	fn read_object(&mut self, object_input_stream: &/* Java */ java::io::ObjectInputStream /**/) /* thrown(java.io.IOException | java.lang.ClassNotFoundException) */ {
-		/* final */ let src_listeners: Vec<L> = object_input_stream.readObject() as Vec<L>;
-		self.listeners = CopyOnWriteArrayList<>::new(src_listeners);
+		/* final */ let src_listeners: [L; _] = object_input_stream.readObject() as [L; _];
+		self.listeners = CopyOnWriteArrayList::new(src_listeners);
 		/* final */ let listener_interface: Class<L> = ArrayUtils::get_component_type(src_listeners);
 		self.initialize_transient_fields(listener_interface, &Thread::currentThread().getContextClassLoader());
 	}
 
-	pub fn remove_listener(&self, listener: &L) {
+	/// Removes an event listener.
+	/// @param listener the event listener (may not be {@code null}).
+	/// @throws NullPointerException if {@code listener} is
+	/// {@code null}.
+	pub fn remove_listener(&self, listener: L) {
 		self.listeners.remove(&Objects::requireNonNull(listener, "listener"));
 	}
 
+	/// Serializes this instance onto the given ObjectOutputStream.
+	/// @param objectOutputStream the output stream
+	/// @throws IOException if an IO error occurs
 	fn write_object(&self, object_output_stream: &/* Java */ java::io::ObjectOutputStream /**/) /* thrown(java.io.IOException) */ {
-		/* final */ let serializable_listeners: ArrayList<L> = ArrayList<>::new();
+		/* final */ let serializable_listeners: ArrayList<L> = ArrayList::new();
 		// Don't just rely on instanceof Serializable:
-		let test_object_output_stream: ObjectOutputStream = ObjectOutputStream::new(ByteArrayOutputStream::new());
+		let mut test_object_output_stream: ObjectOutputStream = ObjectOutputStream::new(ByteArrayOutputStream::new());
 		for /* final */ listener in self.listeners {
 			let r0 = 'try0: {
 				test_object_output_stream.writeObject(listener);
@@ -107,8 +183,8 @@ impl<L> EventListenerSupport {
 					//recreate test stream in case of indeterminate state
 					test_object_output_stream = ObjectOutputStream::new(ByteArrayOutputStream::new());
 				},
-				Err(e) => Err(e)?,
-				Ok => (),
+				Err(_) => (),
+				Ok(_) => (),
 			}
 		}
 		// We can reconstitute everything we need from an array of our listeners,
@@ -119,6 +195,7 @@ impl<L> EventListenerSupport {
 
 impl<L> /* Java */ java::io::Serializable /**/ for EventListenerSupport<L> {}
 
+/// Invokes listeners through {@link #invoke(Object, Method, Object[])} in the order added to the underlying {@link List}.
 struct ProxyInvocationHandler {
 	handler: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 }
@@ -132,12 +209,29 @@ impl ProxyInvocationHandler {
 		self.handler = Objects::requireNonNull(handler);
 	}
 
+	/// Handles an exception thrown by a listener. By default rethrows the given Throwable.
+	/// @param t The Throwable
+	/// @throws IllegalAccessException thrown by the listener.
+	/// @throws IllegalArgumentException thrown by the listener.
+	/// @throws InvocationTargetException thrown by the listener.
+	/// @since 3.15.0
 	fn handle(&self, t: &/* Java */ java::lang::Throwable /**/) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException | java.lang.reflect.InvocationTargetException) */ {
 		self.handler.accept(t);
 	}
 
-	pub fn invoke(&self, unused_proxy: &/* Java */ java::lang::Object /**/, method: &/* Java */ java::lang::reflect::Method /**/, args: &&[/* Java */ java::lang::Object /**/]) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException | java.lang.reflect.InvocationTargetException) */ -> /* Java */ java::lang::Object /**/ {
-		for /* final */ listener in  {
+	/// Propagates the method call to all registered listeners in place of the proxy listener object.
+	/// <p>
+	/// Calls listeners in the order added to the underlying {@link List}.
+	/// </p>
+	/// @param unusedProxy the proxy object representing a listener on which the invocation was called; not used
+	/// @param method the listener method that will be called on all of the listeners.
+	/// @param args event arguments to propagate to the listeners.
+	/// @return the result of the method call
+	/// @throws InvocationTargetException if an error occurs
+	/// @throws IllegalArgumentException if an error occurs
+	/// @throws IllegalAccessException if an error occurs
+	pub fn invoke(&self, unused_proxy: (), method: &/* Java */ java::lang::reflect::Method /**/, args: &[()]) -> () {
+		for /* final */ listener in listeners {
 			let r0 = 'try0: {
 				method.invoke(listener, args);
 				break 'try0 Ok(());
@@ -148,11 +242,11 @@ impl ProxyInvocationHandler {
 						return Err(e);
 					};
 				},
-				Err(e) => Err(e)?,
-				Ok => (),
+				Err(_) => (),
+				Ok(_) => (),
 			}
 		}
-		return null;
+		unimplemented!();
 	}
 }
 

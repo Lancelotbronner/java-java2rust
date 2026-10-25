@@ -2,4 +2,13 @@ use crate::com::github::javaparser::ast::Modifier::Keyword::PUBLIC;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
 
-pub trait NodeWithPublicModifier<N: com::github::javaparser::ast::node::Node>;
+/// A node that can be public.
+pub trait NodeWithPublicModifier: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: com::github::javaparser::ast::node::Node> {
+	fn is_public(&self) -> bool {
+		return self.has_modifier(Keyword::Public);
+	}
+
+	fn set_public(&self, set: bool) -> N {
+		return self.set_modifier(Keyword::Public, set);
+	}
+}

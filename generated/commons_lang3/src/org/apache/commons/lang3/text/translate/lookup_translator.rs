@@ -3,6 +3,13 @@ use java::io::Writer;
 use java::util::HashMap;
 use java::util::HashSet;
 
+/// Translates a value using a lookup table.
+/// @since 3.0
+/// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
+/// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/LookupTranslator.html">
+/// LookupTranslator</a>.
+pub trait LookupTranslator: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
+
 pub struct LookupTranslator {
 	lookup_map: /* Java */ java::util::HashMap /**/,
 	prefix_set: /* Java */ java::util::HashSet /**/,
@@ -10,12 +17,100 @@ pub struct LookupTranslator {
 	longest: i32,
 }
 
+impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for LookupTranslator {
+	/// {@inheritDoc}
+	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+		// check if translation exists for the input at position index
+		if self.prefix_set.contains(&input.charAt(index)) {
+			let mut max: i32 = self.longest;
+			if index + self.longest > input.length() {
+				max = input.length() - index;
+			}
+			// implement greedy algorithm by trying maximum match first
+			{
+				let mut i: i32 = max;
+				while i >= self.shortest {
+					/* final */ let sub_seq: CharSequence = input.subSequence(index, index + i);
+					/* final */ let result: String = self.lookup_map.get(&sub_seq.toString());
+					if result != null {
+						out.write(result);
+						return i;
+					}
+					i -= 1;
+				}
+			}
+		}
+		return 0;
+	}
+	/// {@inheritDoc}
+	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+		// check if translation exists for the input at position index
+		if self.prefix_set.contains(&input.charAt(index)) {
+			let mut max: i32 = self.longest;
+			if index + self.longest > input.length() {
+				max = input.length() - index;
+			}
+			// implement greedy algorithm by trying maximum match first
+			{
+				let mut i: i32 = max;
+				while i >= self.shortest {
+					/* final */ let sub_seq: CharSequence = input.subSequence(index, index + i);
+					/* final */ let result: String = self.lookup_map.get(&sub_seq.toString());
+					if result != null {
+						out.write(result);
+						return i;
+					}
+					i -= 1;
+				}
+			}
+		}
+		return 0;
+	}
+	/// {@inheritDoc}
+	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+		// check if translation exists for the input at position index
+		if self.prefix_set.contains(&input.charAt(index)) {
+			let mut max: i32 = self.longest;
+			if index + self.longest > input.length() {
+				max = input.length() - index;
+			}
+			// implement greedy algorithm by trying maximum match first
+			{
+				let mut i: i32 = max;
+				while i >= self.shortest {
+					/* final */ let sub_seq: CharSequence = input.subSequence(index, index + i);
+					/* final */ let result: String = self.lookup_map.get(&sub_seq.toString());
+					if result != null {
+						out.write(result);
+						return i;
+					}
+					i -= 1;
+				}
+			}
+		}
+		return 0;
+	}
+	/// Helper method to create a merger of this translator with another set of
+	/// translators. Useful in customizing the standard functionality.
+	/// @param translators CharSequenceTranslator array of translators to merge with this one.
+	/// @return CharSequenceTranslator merging this translator with the others.
+	fn with(&self, translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
+		new_array[0] = self;
+		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
+	}
+}
+
+impl org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator for LookupTranslator {
+
+}
+
 impl LookupTranslator {
-	pub fn new(lookup: &&[/* Java */ java::lang::CharSequence /**/]) -> org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
-		self.lookup_map = HashMap<>::new();
-		self.prefix_set = HashSet<>::new();
-		let tmp_shortest: i32 = Integer::MAX_VALUE;
-		let tmp_longest: i32 = 0;
+	pub fn new(lookup: &[&[/* Java */ java::lang::CharSequence /**/]]) -> org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
+		self.lookup_map = HashMap::new();
+		self.prefix_set = HashSet::new();
+		let mut tmp_shortest: i32 = Integer::MAX_VALUE;
+		let mut tmp_longest: i32 = 0;
 		if lookup != null {
 			for /* final */ seq in lookup {
 				self.lookupMap.put(&seq[0].toString(), &seq[1].toString());
@@ -31,32 +126,5 @@ impl LookupTranslator {
 		}
 		self.shortest = tmp_shortest;
 		self.longest = tmp_longest;
-	}
-
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) /* thrown(java.io.IOException) */ -> i32 {
-		// check if translation exists for the input at position index
-		if self.prefix_set.contains(&input.charAt(index)) {
-			let max: i32 = self.longest;
-			if index + self.longest > input.length() {
-				max = input.length() - index;
-			}
-			// implement greedy algorithm by trying maximum match first
-			 {
-				let i: i32 = max;
-				while i >= self.shortest {
-					{
-						/* final */ let sub_seq: CharSequence = input.subSequence(index, index + i);
-						/* final */ let result: String = self.lookup_map.get(&sub_seq.toString());
-						if result != null {
-							out.write(result);
-							return i;
-						}
-					}
-					i -= 1;
-				 }
-			 }
-	
-		}
-		return 0;
 	}
 }

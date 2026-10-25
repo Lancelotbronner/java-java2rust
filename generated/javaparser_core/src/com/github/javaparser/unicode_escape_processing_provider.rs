@@ -3,14 +3,15 @@ use java::util::ArrayList;
 use java::util::Collections;
 use java::util::List;
 
+/// {@link Provider} un-escaping unicode escape sequences in the input sequence.
 pub struct UnicodeEscapeProcessingProvider {
 	_data: &[u16],
 	_len: i32 = 0,
 	_pos: i32 = 0,
 	_backslash_seen: bool,
-	_input_line: com::github::javaparser::unicode_escape_processing_provider::LineCounter = LineCounter::new(),
-	_output_line: com::github::javaparser::unicode_escape_processing_provider::LineCounter = LineCounter::new(),
-	_mapping_builder: com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder = PositionMappingBuilder::new(_outputLine, _inputLine),
+	_input_line: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
+	_output_line: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
+	_mapping_builder: com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder,
 	_input: com::github::javaparser::provider::Provider,
 }
 
@@ -32,16 +33,18 @@ impl UnicodeEscapeProcessingProvider {
 		self._data = : [Option<char>; buffer_size] = [None; buffer_size];
 	}
 
+	/// The {@link LineCounter} of the input file.
 	pub fn get_input_counter(&self) -> com::github::javaparser::unicode_escape_processing_provider::LineCounter {
 		return self._inputLine;
 	}
 
+	/// The {@link LineCounter} of the output file.
 	pub fn get_output_counter(&self) -> com::github::javaparser::unicode_escape_processing_provider::LineCounter {
 		return self._outputLine;
 	}
 
-	pub fn read(&self, mut buffer: &&[u16], offset: i32, len: i32) /* thrown(java.io.IOException) */ -> i32 {
-		let pos: i32 = offset;
+	pub fn read(&self, buffer: &[u16], offset: i32, len: i32) -> i32 {
+		let mut pos: i32 = offset;
 		let stop: i32 = offset + len;
 		while pos < stop {
 			let ch: i32 = self._outputLine.process(&self.next_output_char());
@@ -53,7 +56,7 @@ impl UnicodeEscapeProcessingProvider {
 				break;
 			}
 			self._mappingBuilder.update();
-			buffer[pos += 1 !!!check!!! post increment] = ch as char;
+			buffer[pos += 1 /* check: UnaryExpr */] = ch as char;
 		}
 		return pos - offset;
 	}
@@ -62,26 +65,19 @@ impl UnicodeEscapeProcessingProvider {
 		self._input.close();
 	}
 
-	fn next_output_char(&self) /* thrown(java.io.IOException) */ -> i32 {
+	/// Produces the next un-escaped character to be written to the output.
+	/// @return The next character or {@code -1} if no more characters are available.
+	fn next_output_char(&self) -> i32 {
 		let next: i32 = self.next_input_char();
 		match next {
-			self.EOF =>  {
-				return self.EOF;
-			}
-			self.BACKSLASH =>  {
-				{
-					if self._backslashSeen {
-						return self.clear_back_slash_seen(next);
-					}
-					return self.back_slash_seen();
-				}
-			}
-			_ =>  {
-				{
-					// An arbitrary character.
+			self.EOF => self.EOF,
+			self.BACKSLASH => {
+				if self._backslashSeen {
 					return self.clear_back_slash_seen(next);
 				}
-			}
+				return self.back_slash_seen();
+			},
+			_ => self.clear_back_slash_seen(next),
 		}
 	}
 
@@ -90,55 +86,38 @@ impl UnicodeEscapeProcessingProvider {
 		return next;
 	}
 
-	fn back_slash_seen(&mut self) /* thrown(java.io.IOException) */ -> i32 {
+	fn back_slash_seen(&mut self) -> i32 {
 		self._backslashSeen = true;
 		let next: i32 = self.next_input_char();
 		match next {
-			self.EOF =>  {
-				// End of file after backslash produces the backslash itself.
+			self.EOF => self.BACKSLASH,
+			'u' => self.unicode_start_seen(),
+			_ => {
+				self.push_back(next);
 				return self.BACKSLASH;
-			}
-			'u' =>  {
-				{
-					return self.unicode_start_seen();
-				}
-			}
-			_ =>  {
-				{
-					self.push_back(next);
-					return self.BACKSLASH;
-				}
 			}
 		}
 	}
 
-	fn unicode_start_seen(&self) /* thrown(java.io.IOException) */ -> i32 {
-		let u_cnt: i32 = 1;
+	fn unicode_start_seen(&self) -> i32 {
+		let mut u_cnt: i32 = 1;
 		while true {
 			let next: i32 = self.next_input_char();
 			match next {
-				self.EOF =>  {
-					{
-						self.push_back_us(u_cnt);
-						return self.BACKSLASH;
-					}
-				}
-				'u' =>  {
-					{
-						u_cnt += 1;
-						continue;
-					}
-				}
-				_ =>  {
-					{
-						return self.read_digits(u_cnt, next);
-					}
-				}
+				self.EOF => {
+					self.push_back_us(u_cnt);
+					return self.BACKSLASH;
+				},
+				'u' => {
+					u_cnt += 1;
+					continue;
+				},
+				_ => self.read_digits(u_cnt, next),
 			}
 		}
 	}
 
-	fn read_digits(&self, u_cnt: i32, next3: i32) /* thrown(java.io.IOException) */ -> i32 {
+	fn read_digits(&self, u_cnt: i32, next3: i32) -> i32 {
 		let digit3: i32 = com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next3);
 		if digit3 < 0 {
 			self.push_back(next3);
@@ -177,19 +156,12 @@ impl UnicodeEscapeProcessingProvider {
 	}
 
 	fn push_back_us(&self, cnt: i32) {
-		 {
-			let n: i32 = 0;
-			while n < cnt {
-				{
-					self.push_back('u');
-				}
-				n += 1;
-			 }
-		 }
-	
+		for n in 0..cnt {
+			self.push_back('u');
+		}
 	}
 
-	fn digit(&self, ch: i32) -> i32 {
+	fn digit(ch: i32) -> i32 {
 		if ch >= '0' && ch <= '9' {
 			return ch - '0';
 		}
@@ -202,26 +174,30 @@ impl UnicodeEscapeProcessingProvider {
 		return -1;
 	}
 
-	fn next_input_char(&self) /* thrown(java.io.IOException) */ -> i32 {
+	/// Processes column/line information from the input file.
+	/// @return The next character or {@code -1} if no more input is available.
+	fn next_input_char(&self) -> i32 {
 		let result: i32 = self.next_buffered_char();
 		return self._inputLine.process(result);
 	}
 
-	fn next_buffered_char(&self) /* thrown(java.io.IOException) */ -> i32 {
+	/// Retrieves the next un-escaped character from the buffered {@link #_input}.
+	/// @return The next character or {@code -1} if no more input is available.
+	fn next_buffered_char(&mut self) -> i32 {
 		while self.is_buffer_empty() {
 			let direct: i32 = self.fill_buffer();
 			if direct < 0 {
 				return self.EOF;
 			}
 		}
-		return self._data[self._pos += 1 !!!check!!! post increment];
+		return self._data[self._pos += 1 /* check: UnaryExpr */];
 	}
 
 	fn is_buffer_empty(&self) -> bool {
 		return self._pos >= self._len;
 	}
 
-	fn fill_buffer(&mut self) /* thrown(java.io.IOException) */ -> i32 {
+	fn fill_buffer(&mut self) -> i32 {
 		self._pos = 0;
 		let direct: i32 = self._input.read(self._data, 0, self._data.length);
 		if direct != 0 {
@@ -253,9 +229,10 @@ impl UnicodeEscapeProcessingProvider {
 				System::arraycopy(self._data, 0, self._data, self._pos, cnt);
 			}
 		}
-		self._data[self._pos -= 1] = ch as char;
+		self._data[self._pos -= 1/* check: UnaryExpr */] = ch as char;
 	}
 
+	/// The {@link PositionMapping} being built during processing the file.
 	pub fn get_position_mapping(&self) -> com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
 		return self._mappingBuilder.get_mapping();
 	}
@@ -267,8 +244,9 @@ impl /* Java */ java::io::Closeable /**/ for UnicodeEscapeProcessingProvider {}
 
 impl /* Java */ java::lang::AutoCloseable /**/ for UnicodeEscapeProcessingProvider {}
 
+/// An algorithm mapping {@link Position} form two corresponding files.
 pub struct PositionMapping {
-	_deltas: /* Java */ java::util::List /**/ = ArrayList<>::new(),
+	_deltas: Vec<com::github::javaparser::unicode_escape_processing_provider::DeltaInfo>,
 }
 
 impl PositionMapping {
@@ -276,6 +254,7 @@ impl PositionMapping {
 		super();
 	}
 
+	/// Whether this is the identity transformation.
 	pub fn is_empty(&self) -> bool {
 		return self._deltas.isEmpty();
 	}
@@ -284,6 +263,7 @@ impl PositionMapping {
 		self._deltas.add(DeltaInfo::new(line, column, line_delta, column_delta));
 	}
 
+	/// Looks up the {@link PositionUpdate} for the given Position.
 	pub fn lookup(&self, position: &com::github::javaparser::position::Position) -> com::github::javaparser::unicode_escape_processing_provider::PositionUpdate {
 		let result: i32 = Collections::binarySearch(self._deltas, position);
 		if result >= 0 {
@@ -297,10 +277,12 @@ impl PositionMapping {
 		return self._deltas.get(insert_index - 1);
 	}
 
+	/// Transforms the given {@link Position}.
 	pub fn transform(&self, pos: &com::github::javaparser::position::Position) -> com::github::javaparser::position::Position {
 		return self.lookup(pos).transform(pos);
 	}
 
+	/// Transforms the given {@link Range}.
 	pub fn transform(&self, range: &com::github::javaparser::range::Range) -> com::github::javaparser::range::Range {
 		let begin: Position = self.transform(range.begin);
 		let end: Position = self.transform(range.end);
@@ -312,9 +294,28 @@ impl PositionMapping {
 	}
 }
 
-pub trait PositionUpdate;
+/// Algorithm updating a {@link Position} from one file to a
+/// {@link Position} in a corresponding file.
+pub trait PositionUpdate {
+	/// Maps the given line to an original line.
+	fn transform_line(&self, line: i32) -> i32;
+
+	/// Maps the given column to an original column.
+	fn transform_column(&self, column: i32) -> i32;
+
+	/// The transformed position.
+	fn transform(&self, pos: &com::github::javaparser::position::Position) -> com::github::javaparser::position::Position {
+		let line: i32 = pos.line;
+		let column: i32 = pos.column;
+		let transformed_line: i32 = self.transform_line(line);
+		let transformed_column: i32 = self.transform_column(column);
+		return Position::new(transformed_line, transformed_column);
+	}
+}
 
 struct DeltaInfo {
+	line: i32,
+	column: i32,
 	_line_delta: i32,
 	_column_delta: i32,
 }
@@ -334,8 +335,8 @@ impl DeltaInfo {
 		return source_column + self._columnDelta;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "(" +  + ", " +  + ": " + self._lineDelta + ", " + self._columnDelta + ")";
+	pub fn to_string(&self) -> String {
+		return format!("({line}, {column}: {a0 = self._lineDelta}, {a1 = self._columnDelta})");
 	}
 }
 
@@ -346,7 +347,7 @@ impl /* Java */ java::lang::Comparable /**/ for DeltaInfo {}
 struct PositionMappingBuilder {
 	_left: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
 	_right: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_mapping: com::github::javaparser::unicode_escape_processing_provider::PositionMapping = PositionMapping::new(),
+	_mapping: com::github::javaparser::unicode_escape_processing_provider::PositionMapping,
 	_line_delta: i32 = 0,
 	_column_delta: i32 = 0,
 }
@@ -358,6 +359,7 @@ impl PositionMappingBuilder {
 		self.update();
 	}
 
+	/// The built {@link PositionMapping}.
 	pub fn get_mapping(&self) -> com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
 		return self._mapping;
 	}
@@ -373,6 +375,9 @@ impl PositionMappingBuilder {
 	}
 }
 
+/// Processor keeping track of the current line and column in a stream of
+/// incoming characters.
+/// @see #process(int)
 pub struct LineCounter {
 	_cr_seen: bool,
 	_line: i32 = 1,
@@ -384,48 +389,41 @@ impl LineCounter {
 		super();
 	}
 
+	/// The line of the currently processed input character.
 	pub fn get_line(&self) -> i32 {
 		return self._line;
 	}
 
+	/// The column of the currently processed input character.
 	pub fn get_column(&self) -> i32 {
 		return self._column;
 	}
 
+	/// The current position.
 	pub fn get_position(&self) -> com::github::javaparser::position::Position {
 		return Position::new(&self.get_line(), &self.get_column());
 	}
 
+	/// Analyzes the given character for line feed.
 	pub fn process(&mut self, ch: i32) -> i32 {
 		match ch {
-			 =>  {
-				{
-					break;
-				}
-			}
-			 =>  {
-				{
-					self.inc_line();
-					self._crSeen = true;
-					break;
-				}
-			}
-			 =>  {
-				{
-					// CR LF does only count as a single line terminator.
-					if self._crSeen {
-						self._crSeen = false;
-					} else {
-						self.inc_line();
-					}
-					break;
-				}
-			}
-			_ =>  {
-				{
+			EOF => {
+			},
+			CR => {
+				self.inc_line();
+				self._crSeen = true;
+			},
+			LF => {
+				// CR LF does only count as a single line terminator.
+				if self._crSeen {
 					self._crSeen = false;
-					self._column += 1;
+				} else {
+					self.inc_line();
 				}
+			},
+			_ => {
+				self._crSeen = false;
+				self._column += 1;
 			}
 		}
 		return ch;

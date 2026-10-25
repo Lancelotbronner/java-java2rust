@@ -6,21 +6,18 @@ use crate::com::github::javaparser::ast::type::UnknownType;
 use java::util::IdentityHashMap;
 use java::util::Map;
 
+/// We want to recognize and ignore "phantom" nodes, like the fake type of variable in FieldDeclaration
+/// @deprecated This class is no longer used phantom node are now an attribute of each node
 pub struct PhantomNodeLogic;
 
 impl PhantomNodeLogic {
 	static LEVELS_TO_EXPLORE: i32 = 3;
 
-	static isPhantomNodeCache: /* Java */ java::util::Map /**/ = /* Java */ java::util::Collections /**/::synchronizedMap(IdentityHashMap<>::new());
+	static isPhantomNodeCache: HashMap<com::github::javaparser::ast::node::Node, bool> = /* Java */ java::util::Collections /**/::synchronizedMap(IdentityHashMap::new());
 
-	static cacheCleaner: com::github::javaparser::ast::observer::ast_observer::AstObserver = AstObserverAdapter::new() {
-		pub fn parent_change(&self, observed_node: &Node, previous_parent: &Node, new_parent: &Node) {
-			is_phantom_node_cache.remove(observed_node);
-		}
-	
-	};
+	static cacheCleaner: com::github::javaparser::ast::observer::ast_observer::AstObserver = Anon::new();
 
-	fn is_phantom_node(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn is_phantom_node(node: &com::github::javaparser::ast::node::Node) -> bool {
 		if self.is_phantom_node_cache.containsKey(node) {
 			return self.is_phantom_node_cache.get(node);
 		}
@@ -33,11 +30,14 @@ impl PhantomNodeLogic {
 		return res;
 	}
 
-	fn in_phantom_node(&self, node: &com::github::javaparser::ast::node::Node, levels: i32) -> bool {
+	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
+	fn in_phantom_node(node: &com::github::javaparser::ast::node::Node, levels: i32) -> bool {
 		return node.get_parent_node().isPresent() && (com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::PhantomNodeLogic::is_phantom_node(&node.get_parent_node().get()) || com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::PhantomNodeLogic::in_phantom_node(&node.get_parent_node().get(), levels - 1));
 	}
 
-	pub fn clean_up_cache(&self) {
+	/// Clean up the cache used by the LexicalPreserving logic. This should only be used once you're done printing all parsed data with
+	/// a JavaParser's configuration setLexicalPreservationEnabled=true.
+	pub fn clean_up_cache() {
 		self.is_phantom_node_cache.clear();
 	}
 }

@@ -14,17 +14,38 @@ use crate::org::apache::commons::lang3::StringUtils;
 use crate::org::apache::commons::lang3::SystemUtils;
 use crate::org::apache::commons::lang3::Validate;
 
+/// Utilities for working with {@link Field}s by reflection. Adapted and refactored from the dormant [reflect] Commons
+/// sandbox component.
+/// <p>
+/// The ability is provided to break the scoping restrictions coded by the programmer. This can allow fields to be
+/// changed that shouldn't be. This facility should be used with care.
+/// </p>
+/// @since 2.5
 pub struct FieldUtils;
 
 impl FieldUtils {
-	pub fn get_all_fields(&self, cls: &/* Java */ java::lang::Class /**/) -> &[/* Java */ java::lang::reflect::Field /**/] {
+	/// Gets all fields of the given class and its parents (if any).
+	/// @param cls
+	/// the {@link Class} to query
+	/// @return an array of Fields (possibly empty).
+	/// @throws NullPointerException
+	/// if the class is {@code null}.
+	/// @since 3.2
+	pub fn get_all_fields(cls: &/* Java */ java::lang::Class /**/) -> &[/* Java */ java::lang::reflect::Field /**/] {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).toArray(ArrayUtils::EMPTY_FIELD_ARRAY);
 	}
 
-	pub fn get_all_fields_list(&self, cls: &/* Java */ java::lang::Class /**/) -> /* Java */ java::util::List /**/ {
+	/// Gets all fields of the given class and its parents (if any).
+	/// @param cls
+	/// the {@link Class} to query
+	/// @return a list of Fields (possibly empty).
+	/// @throws NullPointerException
+	/// if the class is {@code null}.
+	/// @since 3.2
+	pub fn get_all_fields_list(cls: &/* Java */ java::lang::Class /**/) -> Vec</* Java */ java::lang::reflect::Field /**/> {
 		Objects::requireNonNull(cls, "cls");
-		/* final */ let all_fields: List<Field> = ArrayList<>::new();
-		let current_class: Class<?> = cls;
+		/* final */ let all_fields: Vec<Field> = ArrayList::new();
+		let mut current_class: Class<?> = cls;
 		while current_class != null {
 			Collections::addAll(all_fields, &current_class.getDeclaredFields());
 			current_class = current_class.getSuperclass();
@@ -32,11 +53,40 @@ impl FieldUtils {
 		return all_fields;
 	}
 
-	pub fn get_declared_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::reflect::Field /**/ {
+	/// Gets an accessible {@link Field} by name respecting scope. Only the specified class will be considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @return the Field object.
+	/// @throws NullPointerException
+	/// if the class is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, or empty.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn get_declared_field(cls: &/* Java */ java::lang::Class /**/, field_name: String) -> /* Java */ java::lang::reflect::Field /**/ {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, false);
 	}
 
-	pub fn get_declared_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, force_access: bool) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::reflect::Field /**/ {
+	/// Gets an accessible {@link Field} by name, breaking scope if requested. Only the specified class will be
+	/// considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @return the Field object
+	/// @throws NullPointerException
+	/// if the class is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, or empty.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn get_declared_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, force_access: bool) -> /* Java */ java::lang::reflect::Field /**/ {
 		Objects::requireNonNull(cls, "cls");
 		Validate::is_true(&StringUtils::is_not_blank(field_name), "The field name must not be blank/empty")?;
 		let r0 = 'try0: {
@@ -44,7 +94,7 @@ impl FieldUtils {
 			/* final */ let field: Field = cls.getDeclaredField(field_name);
 			if !MemberUtils::is_accessible(field) {
 				if !force_access {
-					return null;
+					unimplemented!();
 				}
 				field.setAccessible(true);
 			}
@@ -52,89 +102,165 @@ impl FieldUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NoSuchFieldException) => {
-			// ignore
+			Err(e @ NoSuchFieldException) => {// ignore
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return field;
+			}
 		}
-		return null;
+		unimplemented!();
 	}
 
-	pub fn get_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::reflect::Field /**/ {
+	/// Gets an accessible {@link Field} by name respecting scope. Superclasses/interfaces will be considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @return the Field object.
+	/// @throws NullPointerException
+	/// if the class is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, or empty
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn get_field(cls: &/* Java */ java::lang::Class /**/, field_name: String) -> /* Java */ java::lang::reflect::Field /**/ {
 		return MemberUtils::set_accessible_workaround(&org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, false));
 	}
 
-	pub fn get_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, force_access: bool) /* thrown(java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::reflect::Field /**/ {
+	/// Gets an accessible {@link Field} by name, breaking scope if requested. Superclasses/interfaces will be
+	/// considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @return the Field object.
+	/// @throws NullPointerException if the class is {@code null}.
+	/// @throws IllegalArgumentException if the field name is blank or empty or is matched at multiple places
+	/// in the inheritance hierarchy.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn get_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, force_access: bool) -> /* Java */ java::lang::reflect::Field /**/ {
 		Objects::requireNonNull(cls, "cls");
 		Validate::is_true(&StringUtils::is_not_blank(field_name), "The field name must not be blank/empty")?;
 		// check up the superclass hierarchy
-		 {
-			let acls: Class<?> = cls;
+		{
+			let mut acls: Class<?> = cls;
 			while acls != null {
-				{
-					let r0 = 'try0: {
-						/* final */ let field: Field = acls.getDeclaredField(field_name);
-						// and it returns accurate results
-						if !MemberUtils::is_public(field) {
-							if !force_access {
-								continue;
-							}
-							field.setAccessible(true);
+				let r0 = 'try0: {
+					/* final */ let field: Field = acls.getDeclaredField(field_name);
+					// and it returns accurate results
+					if !MemberUtils::is_public(field) {
+						if !force_access {
+							continue;
 						}
+						field.setAccessible(true);
+					}
+					return field;
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e @ NoSuchFieldException) => {// ignore
+					},
+					Err(_) => (),
+					Ok(_) => {
 						return field;
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(e @ NoSuchFieldException) => {
-						// ignore
-						},
-						Err(e) => Err(e)?,
-						Ok => (),
 					}
 				}
 				acls = acls.getSuperclass();
-			 }
-		 }
-	
+			}
+		}
 		// check the public interface case. This must be manually searched for
 		// incase there is a public supersuperclass field hidden by a private/package
 		// superclass field.
-		let match: Field = null;
+		let mut match_: Field = null;
 		for /* final */ class1 in ClassUtils::get_all_interfaces(cls) {
 			let r1 = 'try1: {
 				/* final */ let test: Field = class1.getField(field_name);
-				if let Err(e) = Validate::is_true(match == null, "Reference to field %s is ambiguous relative to %s; a matching field exists on two or more implemented interfaces.", field_name, cls) {
+				if let Err(e) = Validate::is_true(match_ == null, "Reference to field %s is ambiguous relative to %s; a matching field exists on two or more implemented interfaces.", field_name, cls) {
 					return Err(e);
 				};
-				match = test;
+				match_ = test;
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(e @ NoSuchFieldException) => {
-				// ignore
+				Err(e @ NoSuchFieldException) => {// ignore
 				},
-				Err(e) => Err(e)?,
-				Ok => (),
+				Err(_) => (),
+				Ok(_) => (),
 			}
 		}
-		return match;
+		return match_;
 	}
 
-	pub fn get_fields_list_with_annotation(&self, cls: &/* Java */ java::lang::Class /**/, annotation_cls: &/* Java */ java::lang::Class /**/) -> /* Java */ java::util::List /**/ {
+	/// Gets all fields of the given class and its parents (if any) that are annotated with the given annotation.
+	/// @param cls
+	/// the {@link Class} to query.
+	/// @param annotationCls
+	/// the {@link Annotation} that must be present on a field to be matched.
+	/// @return a list of Fields (possibly empty).
+	/// @throws NullPointerException
+	/// if the class or annotation are {@code null}.
+	/// @since 3.4
+	pub fn get_fields_list_with_annotation(cls: &/* Java */ java::lang::Class /**/, annotation_cls: &/* Java */ java::lang::Class /**/) -> Vec</* Java */ java::lang::reflect::Field /**/> {
 		Objects::requireNonNull(annotation_cls, "annotationCls");
-		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).stream().filter(|field|field.getAnnotation(annotation_cls) != null).collect(&Collectors::toList());
+		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).stream().filter(|field| field.getAnnotation(annotation_cls) != null).collect(&Collectors::toList());
 	}
 
-	pub fn get_fields_with_annotation(&self, cls: &/* Java */ java::lang::Class /**/, annotation_cls: &/* Java */ java::lang::Class /**/) -> &[/* Java */ java::lang::reflect::Field /**/] {
+	/// Gets all fields of the given class and its parents (if any) that are annotated with the given annotation.
+	/// @param cls
+	/// the {@link Class} to query.
+	/// @param annotationCls
+	/// the {@link Annotation} that must be present on a field to be matched
+	/// @return an array of Fields (possibly empty).
+	/// @throws NullPointerException
+	/// if the class or annotation are {@code null}.
+	/// @since 3.4
+	pub fn get_fields_with_annotation(cls: &/* Java */ java::lang::Class /**/, annotation_cls: &/* Java */ java::lang::Class /**/) -> &[/* Java */ java::lang::reflect::Field /**/] {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_fields_list_with_annotation(cls, annotation_cls).toArray(ArrayUtils::EMPTY_FIELD_ARRAY);
 	}
 
-	pub fn read_declared_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads the named {@code public} {@link Field}. Only the class of the specified object will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @return the value of the field.
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank or empty, or could not be found.
+	/// @throws IllegalAccessException
+	/// if the named field is not {@code public}
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_declared_field(target: (), field_name: String) -> () {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_declared_field(target, field_name, false);
 	}
 
-	pub fn read_declared_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Gets a {@link Field} value by name. Only the class of the specified object will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match public fields.
+	/// @return the Field object.
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank or empty, or could not be found.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_declared_field(target: (), field_name: String, force_access: bool) -> () {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class<?> = target.getClass();
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
@@ -143,31 +269,125 @@ impl FieldUtils {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, target, false);
 	}
 
-	pub fn read_declared_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Gets the value of a {@code static} {@link Field} by name. The field must be {@code public}. Only the specified
+	/// class will be considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @return the value of the field.
+	/// @throws NullPointerException
+	/// if the class is {@code null}, or the field could not be found.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, empty, or is not {@code static}.
+	/// @throws IllegalAccessException
+	/// if the field is not accessible
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_declared_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String) -> () {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_declared_static_field(cls, field_name, false);
 	}
 
-	pub fn read_declared_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Gets the value of a {@code static} {@link Field} by name. Only the specified class will be considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @return the Field object
+	/// @throws NullPointerException
+	/// if the class is {@code null}, or the field could not be found.
+	/// @throws IllegalArgumentException
+	/// if the field name is blank or empty, is not {@code static}.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_declared_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, force_access: bool) -> () {
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate declared field %s.%s", &cls.getName(), field_name);
 		// already forced access above, don't repeat it here:
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(field, false);
 	}
 
-	pub fn read_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, target: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads an accessible {@link Field}.
+	/// @param field
+	/// the field to use.
+	/// @param target
+	/// the object to call on, may be {@code null} for {@code static} fields.
+	/// @return the field value
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalAccessException
+	/// if the field is not accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_field(field: &/* Java */ java::lang::reflect::Field /**/, target: ()) -> () {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, target, false);
 	}
 
-	pub fn read_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, target: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads a {@link Field}.
+	/// @param field
+	/// the field to use.
+	/// @param target
+	/// the object to call on, may be {@code null} for {@code static} fields.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method.
+	/// @return the field value
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_field(field: &/* Java */ java::lang::reflect::Field /**/, target: (), force_access: bool) -> () {
 		Objects::requireNonNull(field, "field");
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::set_accessible(field, force_access).get(target);
 	}
 
-	pub fn read_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads the named {@code public} {@link Field}. Superclasses will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @return the value of the field.
+	/// @throws NullPointerException
+	/// if the target is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, empty, or could not be found.
+	/// @throws IllegalAccessException
+	/// if the named field is not {@code public}.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_field(target: (), field_name: String) -> () {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(target, field_name, false);
 	}
 
-	pub fn read_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads the named {@link Field}. Superclasses will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @return the field value
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, empty, or could not be found.
+	/// @throws IllegalAccessException
+	/// if the named field is not made accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_field(target: (), field_name: String, force_access: bool) -> () {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class<?> = target.getClass();
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
@@ -176,32 +396,114 @@ impl FieldUtils {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, target, false)?;
 	}
 
-	pub fn read_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads the named {@code public static} {@link Field}. Superclasses will be considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @return the value of the field.
+	/// @throws NullPointerException
+	/// if the class is {@code null}, or the field could not be found.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank or empty, or is not {@code static}.
+	/// @throws IllegalAccessException
+	/// if the field is not accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String) -> () {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(cls, field_name, false);
 	}
 
-	pub fn read_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads the named {@code static} {@link Field}. Superclasses will be considered.
+	/// @param cls
+	/// the {@link Class} to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @return the Field object.
+	/// @throws NullPointerException
+	/// if the class is {@code null}, or the field could not be found.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank or empty, or is not {@code static}.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, force_access: bool) -> () {
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate field '%s' on %s", field_name, cls);
 		// already forced access above, don't repeat it here:
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(field, false);
 	}
 
-	pub fn read_static_field(&self, field: &/* Java */ java::lang::reflect::Field /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads an accessible {@code static} {@link Field}.
+	/// @param field
+	/// to read.
+	/// @return the field value.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field is not {@code static}.
+	/// @throws IllegalAccessException
+	/// if the field is not accessible
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_static_field(field: &/* Java */ java::lang::reflect::Field /**/) -> () {
 		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(field, false);
 	}
 
-	pub fn read_static_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ -> /* Java */ java::lang::Object /**/ {
+	/// Reads a static {@link Field}.
+	/// @param field
+	/// to read.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method.
+	/// @return the field value.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field is not {@code static}.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn read_static_field(field: &/* Java */ java::lang::reflect::Field /**/, force_access: bool) -> () {
 		Objects::requireNonNull(field, "field");
 		Validate::is_true(&MemberUtils::is_static(field), "The field '%s' is not static", &field.getName())?;
-		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, null as Object, force_access)?;
+		return org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, null as (), force_access)?;
 	}
 
-	pub fn remove_final_modifier(&self, field: &/* Java */ java::lang::reflect::Field /**/) /* thrown(java.lang.UnsupportedOperationException) */ {
+	/// Removes the final modifier from a {@link Field}.
+	/// @param field
+	/// to remove the final modifier.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	/// @since 3.2
+	pub fn remove_final_modifier(field: &/* Java */ java::lang::reflect::Field /**/) /* thrown(java.lang.UnsupportedOperationException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::remove_final_modifier(field, true)?;
 	}
 
-	pub fn remove_final_modifier(&self, field: &/* Java */ java::lang::reflect::Field /**/, force_access: bool) /* thrown(java.lang.UnsupportedOperationException) */ {
+	/// Removes the final modifier from a {@link Field}.
+	/// @param field
+	/// to remove the final modifier.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	/// @deprecated As of Java 12, we can no longer drop the {@code final} modifier, thus
+	/// rendering this method obsolete. The JDK discussion about this change can be found
+	/// here: https://mail.openjdk.java.net/pipermail/core-libs-dev/2018-November/056486.html
+	/// @since 3.3
+	pub fn remove_final_modifier(field: &/* Java */ java::lang::reflect::Field /**/, force_access: bool) /* thrown(java.lang.UnsupportedOperationException) */ {
 		Objects::requireNonNull(field, "field");
 		let r0 = 'try0: {
 			if Modifier::isFinal(&field.getModifiers()) {
@@ -212,33 +514,33 @@ impl FieldUtils {
 					modifiers_field.setAccessible(true);
 				}
 				let r1 = 'try1: {
-					modifiers_field.setInt(field, field.getModifiers() & ~Modifier::FINAL);
+					modifiers_field.setInt(field, field.getModifiers() & !Modifier::FINAL);
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(e) => Err(e)?,
-					Ok => (),
+					Err(_) => (),
+					Ok(_) => (),
 				}
 				if do_force_access {
 					modifiers_field.setAccessible(false);
 				}
-	
+
 			}
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NoSuchFieldExceptionIllegalAccessException | ) => {
+			Err(e @ (NoSuchFieldException | IllegalAccessException)) => {
 				if SystemUtils::is_java_version_at_least(JavaVersion::JAVA_12) {
 					break 'try1 Err(UnsupportedOperationException::new("In java 12+ final cannot be removed.", e));
 				}
 			// else no exception is thrown because we can modify final.
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => (),
 		}
 	}
 
-	fn set_accessible(&self, field: &/* Java */ java::lang::reflect::Field /**/, force_access: bool) -> /* Java */ java::lang::reflect::Field /**/ {
+	fn set_accessible(field: &/* Java */ java::lang::reflect::Field /**/, force_access: bool) -> /* Java */ java::lang::reflect::Field /**/ {
 		if force_access && !field.isAccessible() {
 			field.setAccessible(true);
 		} else {
@@ -247,11 +549,45 @@ impl FieldUtils {
 		return field;
 	}
 
-	pub fn write_declared_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a {@code public} {@link Field}. Only the specified class will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param value
+	/// the new value.
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank or empty, or could not be found,
+	/// or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_declared_field(target: (), field_name: String, value: ()) /* thrown(java.lang.IllegalAccessException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_declared_field(target, field_name, value, false);
 	}
 
-	pub fn write_declared_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+	/// Writes a {@code public} {@link Field}. Only the specified class will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param value
+	/// the new value.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank or empty, or could not be found,
+	/// or {@code value} is not assignable
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_declared_field(target: (), field_name: String, value: (), force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class<?> = target.getClass();
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
@@ -260,31 +596,134 @@ impl FieldUtils {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, target, value, false);
 	}
 
-	pub fn write_declared_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a named {@code public static} {@link Field}. Only the specified class will be considered.
+	/// @param cls
+	/// {@link Class} on which the field is to be found.
+	/// @param fieldName
+	/// to write.
+	/// @param value
+	/// the new value.
+	/// @throws NullPointerException
+	/// if {@code cls} is {@code null} or the field cannot be located.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, empty, not {@code static}, or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not {@code public} or is {@code final}
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_declared_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, value: ()) /* thrown(java.lang.IllegalAccessException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_declared_static_field(cls, field_name, value, false);
 	}
 
-	pub fn write_declared_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a named {@code static} {@link Field}. Only the specified class will be considered.
+	/// @param cls
+	/// {@link Class} on which the field is to be found.
+	/// @param fieldName
+	/// to write
+	/// @param value
+	/// the new value.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the {@code AccessibleObject#setAccessible(boolean)} method.
+	/// {@code false} will only match {@code public} fields.
+	/// @throws NullPointerException
+	/// if {@code cls} is {@code null} or the field cannot be located.
+	/// @throws IllegalArgumentException
+	/// if the field name is {@code null}, blank, empty, not {@code static}, or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible or is {@code final}
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_declared_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, value: (), force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate declared field %s.%s", &cls.getName(), field_name);
 		// already forced access above, don't repeat it here:
-		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as Object, value, false);
+		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as (), value, false);
 	}
 
-	pub fn write_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, target: &/* Java */ java::lang::Object /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes an accessible {@link Field}.
+	/// @param field
+	/// to write.
+	/// @param target
+	/// the object to call on, may be {@code null} for {@code static} fields.
+	/// @param value
+	/// the new value.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not accessible or is {@code final}.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_field(field: &/* Java */ java::lang::reflect::Field /**/, target: (), value: ()) /* thrown(java.lang.IllegalAccessException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, target, value, false);
 	}
 
-	pub fn write_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, target: &/* Java */ java::lang::Object /**/, value: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a {@link Field}.
+	/// @param field
+	/// to write.
+	/// @param target
+	/// the object to call on, may be {@code null} for {@code static} fields
+	/// @param value
+	/// the new value.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible or is {@code final}
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_field(field: &/* Java */ java::lang::reflect::Field /**/, target: (), value: (), force_access: bool) /* thrown(java.lang.IllegalAccessException) */ {
 		Objects::requireNonNull(field, "field");
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::set_accessible(field, force_access).set(target, value);
 	}
 
-	pub fn write_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a {@code public} {@link Field}. Superclasses will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param value
+	/// the new value.
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank, empty, or could not be found,
+	/// or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_field(target: (), field_name: String, value: ()) /* thrown(java.lang.IllegalAccessException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(target, field_name, value, false);
 	}
 
-	pub fn write_field(&self, target: &/* Java */ java::lang::Object /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+	/// Writes a {@link Field}. Superclasses will be considered.
+	/// @param target
+	/// the object to reflect, must not be {@code null}.
+	/// @param fieldName
+	/// the field name to obtain.
+	/// @param value
+	/// the new value.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank, empty, or could not be found,
+	/// or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_field(target: (), field_name: String, value: (), force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class<?> = target.getClass();
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
@@ -293,28 +732,92 @@ impl FieldUtils {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, target, value, false)?;
 	}
 
-	pub fn write_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a named {@code public static} {@link Field}. Superclasses will be considered.
+	/// @param cls
+	/// {@link Class} on which the field is to be found.
+	/// @param fieldName
+	/// to write.
+	/// @param value
+	/// the new value.
+	/// @throws NullPointerException
+	/// if {@code target} is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank or empty, the field cannot be located or is
+	/// not {@code static}, or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not {@code public} or is {@code final}
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, value: ()) /* thrown(java.lang.IllegalAccessException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_static_field(cls, field_name, value, false);
 	}
 
-	pub fn write_static_field(&self, cls: &/* Java */ java::lang::Class /**/, field_name: &/* Java */ java::lang::String /**/, value: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a named {@code static} {@link Field}. Superclasses will be considered.
+	/// @param cls
+	/// {@link Class} on which the field is to be found.
+	/// @param fieldName
+	/// to write.
+	/// @param value
+	/// the new value.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @throws NullPointerException
+	/// if {@code cls} is {@code null} or the field cannot be located.
+	/// @throws IllegalArgumentException
+	/// if {@code fieldName} is {@code null}, blank or empty, the field not {@code static}, or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible or is {@code final}.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_static_field(cls: &/* Java */ java::lang::Class /**/, field_name: String, value: (), force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		/* final */ let field: Field = org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate field %s on %s", field_name, cls);
 		// already forced access above, don't repeat it here:
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_static_field(field, value, false);
 	}
 
-	pub fn write_static_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalAccessException) */ {
+	/// Writes a {@code public static} {@link Field}.
+	/// @param field
+	/// to write.
+	/// @param value
+	/// the new value.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field is not {@code static}, or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not {@code public} or is {@code final}.
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_static_field(field: &/* Java */ java::lang::reflect::Field /**/, value: ()) /* thrown(java.lang.IllegalAccessException) */ {
 		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_static_field(field, value, false);
 	}
 
-	pub fn write_static_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, value: &/* Java */ java::lang::Object /**/, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+	/// Writes a static {@link Field}.
+	/// @param field
+	/// to write.
+	/// @param value
+	/// the new value.
+	/// @param forceAccess
+	/// whether to break scope restrictions using the
+	/// {@link AccessibleObject#setAccessible(boolean)} method. {@code false} will only
+	/// match {@code public} fields.
+	/// @throws NullPointerException
+	/// if the field is {@code null}.
+	/// @throws IllegalArgumentException
+	/// if the field is not {@code static}, or {@code value} is not assignable.
+	/// @throws IllegalAccessException
+	/// if the field is not made accessible or is {@code final}
+	/// @throws SecurityException if an underlying accessible object's method denies the request.
+	/// @see SecurityManager#checkPermission
+	pub fn write_static_field(field: &/* Java */ java::lang::reflect::Field /**/, value: (), force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(field, "field");
 		Validate::is_true(&MemberUtils::is_static(field), "The field %s.%s is not static", &field.getDeclaringClass().getName(), &field.getName())?;
-		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as Object, value, force_access)?;
+		org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as (), value, force_access)?;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::reflect::field_utils::FieldUtils {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::reflect::field_utils::FieldUtils {// empty
 	}
 }

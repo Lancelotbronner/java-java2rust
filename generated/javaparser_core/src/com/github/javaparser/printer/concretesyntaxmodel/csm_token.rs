@@ -10,7 +10,7 @@ use crate::com::github::javaparser::utils::LineSeparator;
 
 pub struct CsmToken {
 	token_type: i32,
-	content: /* Java */ java::lang::String /**/,
+	content: String,
 }
 
 impl CsmToken {
@@ -18,7 +18,7 @@ impl CsmToken {
 		return self.token_type;
 	}
 
-	pub fn get_content(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn get_content(&self) -> String {
 		return self.content;
 	}
 
@@ -37,7 +37,7 @@ impl CsmToken {
 		}
 	}
 
-	pub fn new(token_type: i32, content: &/* Java */ java::lang::String /**/) -> com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
+	pub fn new(token_type: i32, content: String) -> com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
 		self.tokenType = token_type;
 		self.content = content;
 	}
@@ -50,34 +50,30 @@ impl CsmToken {
 		}
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), self.content);
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let csm_token: CsmToken = o as CsmToken;
 		if self.token_type != csm_token.tokenType {
 			return false;
 		}
-	
-		if  if self.content != null { !self.content.equals(csm_token.content) } else { csm_token.content != null } {
+		if if self.content != null { !self.content.equals(csm_token.content) } else { csm_token.content != null } {
 			return false;
 		}
-	
 		return true;
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		let result: i32 = self.token_type;
-		result = 31 * result + ( if self.content != null { self.content.hashCode() } else { 0 });
+		let mut result: i32 = self.token_type;
+		result = 31 * result + (if self.content != null { self.content.hashCode() } else { 0 });
 		return result;
 	}
 
@@ -93,6 +89,9 @@ impl CsmToken {
 		return TokenTypes::is_end_of_line_token(self.token_type);
 	}
 
+	/*
+	     * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
+	     */
 	pub fn is_corresponding_element(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
 		return (text_element instanceof TokenTextElement) && (text_element as TokenTextElement).get_token_kind() == self.get_token_type() && (text_element as TokenTextElement).get_text().equals(&self.get_content());
 	}

@@ -9,54 +9,174 @@ use java::util::function::Function;
 use java::util::function::Supplier;
 use crate::org::apache::commons::lang3::exception::UncheckedIllegalAccessException;
 
+/// Converts {@link Method} objects to lambdas.
+/// <p>
+/// More specifically, produces instances of single-method interfaces which redirect calls to methods; see
+/// {@link #asInterfaceInstance(Class, Method)}.
+/// </p>
+/// <h2>Calling supplier methods with no arguments</h2>
+/// <p>
+/// If the interface's single-method defines no arguments, use {@link #asFunction(Method)} and then apply the function
+/// passing in the object to receive the method call.
+/// </p>
+/// <p>
+/// For example to invoke {@link String#length()}:
+/// </p>
+/// <pre>{@code
+/// final Method method = String.class.getMethod("length");
+/// final Function<String, Integer> function = MethodInvokers.asFunction(method);
+/// assertEquals(3, function.apply("ABC"));
+/// }</pre>
+/// <h2>Calling function methods with one argument</h2>
+/// <p>
+/// If the interface's single-method defines one argument, use {@link #asBiFunction(Method)} and then apply the function
+/// passing in the object to receive the method call. The second argument to the function is the only argument to the
+/// method.
+/// </p>
+/// <p>
+/// For example to invoke {@link String#charAt(int)}:
+/// </p>
+/// <pre>{@code
+/// final Method method = String.class.getMethod("charAt", int.class);
+/// final BiFunction<String, Integer, Character> function = MethodInvokers.asBiFunction(method);
+/// assertEquals('C', function.apply("ABC", 2));
+/// }</pre>
+/// @since 3.13.0
 pub struct MethodInvokers;
 
 impl MethodInvokers {
-	pub fn as_bi_consumer<T, U>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::BiConsumer /**/ {
+	/// Produces a {@link BiConsumer} for a given <em>consumer</em> Method. For example, a classic setter method (as opposed
+	/// to a fluent setter). You call the BiConsumer with two arguments: (1) the object receiving the method call, and (2)
+	/// the method argument.
+	/// @param <T> the type of the first argument to the operation: The type containing the Method.
+	/// @param <U> the type of the second argument to the operation: The type of the method argument.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_bi_consumer<T, U>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::BiConsumer /**/ {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(BiConsumer.class, method);
 	}
 
-	pub fn as_bi_function<T, U, R>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::BiFunction /**/ {
+	/// Produces a {@link BiFunction} for a given a <em>function</em> Method. You call the BiFunction with two arguments: (1)
+	/// the object receiving the method call, and (2) the method argument. The BiFunction return type must match the method's
+	/// return type.
+	/// <p>
+	/// For example to invoke {@link String#charAt(int)}:
+	/// </p>
+	/// <pre>{@code
+	/// final Method method = String.class.getMethod("charAt", int.class);
+	/// final BiFunction<String, Integer, Character> function = MethodInvokers.asBiFunction(method);
+	/// assertEquals('C', function.apply("ABC", 2));
+	/// }</pre>
+	/// @param <T> the type of the first argument to the function: The type containing the method.
+	/// @param <U> the type of the second argument to the function: the method argument type.
+	/// @param <R> the type of the result of the function: The method return type.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_bi_function<T, U, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::BiFunction /**/ {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(BiFunction.class, method);
 	}
 
-	pub fn as_failable_bi_consumer<T, U>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
+	/// Produces a {@link FailableBiConsumer} for a given <em>consumer</em> Method. For example, a classic setter method (as
+	/// opposed to a fluent setter). You call the FailableBiConsumer with two arguments: (1) the object receiving the method
+	/// call, and (2) the method argument.
+	/// @param <T> the type of the first argument to the operation: The type containing the Method.
+	/// @param <U> the type of the second argument to the operation: The type of the method argument.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_failable_bi_consumer<T, U>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableBiConsumer.class, method);
 	}
 
-	pub fn as_failable_bi_function<T, U, R>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
+	/// Produces a {@link FailableBiFunction} for a given a <em>function</em> Method. You call the FailableBiFunction with
+	/// two arguments: (1) the object receiving the method call, and (2) the method argument. The BiFunction return type must
+	/// match the method's return type.
+	/// @param <T> the type of the first argument to the function: The type containing the method.
+	/// @param <U> the type of the second argument to the function: the method argument type.
+	/// @param <R> the type of the result of the function: The method return type.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_failable_bi_function<T, U, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableBiFunction.class, method);
 	}
 
-	pub fn as_failable_function<T, R>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	/// Produces a {@link FailableFunction} for a given a <em>supplier</em> Method. You call the Function with one argument:
+	/// the object receiving the method call. The FailableFunction return type must match the method's return type.
+	/// @param <T> the type of the first argument to the function: The type containing the method.
+	/// @param <R> the type of the result of the function: The method return type.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_failable_function<T, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableFunction.class, method);
 	}
 
-	pub fn as_failable_supplier<R>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
+	/// Produces a {@link FailableSupplier} for a given a <em>supplier</em> Method. The FailableSupplier return type must
+	/// match the method's return type.
+	/// <p>
+	/// Only works with static methods.
+	/// </p>
+	/// @param <R> The Method return type.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_failable_supplier<R>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableSupplier.class, method);
 	}
 
-	pub fn as_function<T, R>(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::Function /**/ {
+	/// Produces a {@link Function} for a given a <em>supplier</em> Method. You call the Function with one argument: the
+	/// object receiving the method call. The Function return type must match the method's return type.
+	/// <p>
+	/// For example to invoke {@link String#length()}:
+	/// </p>
+	/// <pre>{@code
+	/// final Method method = String.class.getMethod("length");
+	/// final Function<String, Integer> function = MethodInvokers.asFunction(method);
+	/// assertEquals(3, function.apply("ABC"));
+	/// }</pre>
+	/// @param <T> the type of the first argument to the function: The type containing the method.
+	/// @param <R> the type of the result of the function: The method return type.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_function<T, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::Function /**/ {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(Function.class, method);
 	}
 
-	pub fn as_interface_instance<T>(&self, interface_class: &/* Java */ java::lang::Class /**/, method: &/* Java */ java::lang::reflect::Method /**/) /* thrown(org.apache.commons.lang3.exception.UncheckedIllegalAccessException) */ -> T {
+	/// Produces an instance of the given single-method interface which redirects its calls to the given method.
+	/// <p>
+	/// For the definition of "single-method", see {@link MethodHandleProxies#asInterfaceInstance(Class, MethodHandle)}.
+	/// </p>
+	/// @param <T> The interface type.
+	/// @param interfaceClass a class object representing {@code T}.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	/// @see MethodHandleProxies#asInterfaceInstance(Class, MethodHandle)
+	pub fn as_interface_instance<T>(interface_class: &/* Java */ java::lang::Class /**/, method: &/* Java */ java::lang::reflect::Method /**/) -> T {
 		return MethodHandleProxies::asInterfaceInstance(&Objects::requireNonNull(interface_class, "interfaceClass"), &org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect_unchecked(method)?);
 	}
 
-	pub fn as_supplier<R>(&self, method: &/* Java */ java::lang::reflect::Method /**/) /* thrown(org.apache.commons.lang3.exception.UncheckedIllegalAccessException) */ -> /* Java */ java::util::function::Supplier /**/ {
+	/// Produces a {@link Supplier} for a given a <em>supplier</em> Method. The Supplier return type must match the method's
+	/// return type.
+	/// <p>
+	/// Only works with static methods.
+	/// </p>
+	/// @param <R> The Method return type.
+	/// @param method the method to invoke.
+	/// @return a correctly-typed wrapper for the given target.
+	pub fn as_supplier<R>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::Supplier /**/ {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(Supplier.class, method)?;
 	}
 
-	fn require_method(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::reflect::Method /**/ {
+	/// Throws NullPointerException if {@code method} is {@code null}.
+	/// @param method The method to test.
+	/// @return The given method.
+	/// @throws NullPointerException if {@code method} is {@code null}.
+	fn require_method(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::reflect::Method /**/ {
 		return Objects::requireNonNull(method, "method");
 	}
 
-	fn unreflect(&self, method: &/* Java */ java::lang::reflect::Method /**/) /* thrown(java.lang.IllegalAccessException) */ -> /* Java */ java::lang::invoke::MethodHandle /**/ {
+	fn unreflect(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::invoke::MethodHandle /**/ {
 		return MethodHandles::lookup().unreflect(&org::apache::commons::lang3::function::method_invokers::MethodInvokers::require_method(method));
 	}
 
-	fn unreflect_unchecked(&self, method: &/* Java */ java::lang::reflect::Method /**/) /* thrown(java.lang.IllegalAccessException | org.apache.commons.lang3.exception.UncheckedIllegalAccessException) */ -> /* Java */ java::lang::invoke::MethodHandle /**/ {
+	fn unreflect_unchecked(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::invoke::MethodHandle /**/ {
 		let r0 = 'try0: {
 			return match org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect(method) {
 				Err(e) => break 'try0 Err(e),
@@ -68,12 +188,13 @@ impl MethodInvokers {
 			Err(e @ IllegalAccessException) => {
 				break 'try0 Err(UncheckedIllegalAccessException::new(e));
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => (),
+			Ok(_) => {
+				return org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect(method)?;
+			}
 		}
 	}
 
-	fn new() -> org::apache::commons::lang3::function::method_invokers::MethodInvokers {
-	// noop
+	fn new() -> org::apache::commons::lang3::function::method_invokers::MethodInvokers {// noop
 	}
 }

@@ -1,3 +1,25 @@
+/*
+ * Copyright (C) 2007-2010 Júlio Vilmar Gesser.
+ * Copyright (C) 2011, 2013-2026 The JavaParser Team.
+ *
+ * This file is part of JavaParser.
+ *
+ * JavaParser can be used either under the terms of
+ * a) the GNU Lesser General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ * b) the terms of the Apache License
+ *
+ * You should have received a copy of both licenses in LICENCE.LGPL and
+ * LICENCE.APACHE. Please refer to those files for details.
+ *
+ * JavaParser is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ */
+
+/// Token Manager Error.
 pub struct TokenMgrException {
 	error_code: i32,
 }
@@ -13,83 +35,95 @@ impl TokenMgrException {
 
 	pub static LOOP_DETECTED: i32 = 3;
 
-	fn add_escapes(&self, str: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/*
+	   * Ordinals for various reasons why an Error of this type can be thrown.
+	   */
+	/// Replaces unprintable characters by their escaped (or unicode escaped)
+	/// equivalents in the given string
+	fn add_escapes(str: String) -> String {
 		let retval: StringBuilder = StringBuilder::new();
-		 {
-			let i: i32 = 0;
-			while i < str.length() {
-				{
-					/* final */ let ch: char = str.charAt(i);
-					match ch {
-						'\b' =>  {
-							retval.append("\\b");
-							continue;
-						}
-						'\t' =>  {
-							retval.append("\\t");
-							continue;
-						}
-						'\n' =>  {
-							retval.append("\\n");
-							continue;
-						}
-						'\f' =>  {
-							retval.append("\\f");
-							continue;
-						}
-						'\r' =>  {
-							retval.append("\\r");
-							continue;
-						}
-						'\"' =>  {
-							retval.append("\\\"");
-							continue;
-						}
-						'\'' =>  {
-							retval.append("\\\'");
-							continue;
-						}
-						'\\' =>  {
-							retval.append("\\\\");
-							continue;
-						}
-						_ =>  {
-							if ch < 0x20 || ch > 0x7e {
-								let s: String = "0000" + Integer::toString(ch, 16);
-								retval.append("\\u").append(&s.substring(s.length() - 4, &s.length()));
-							} else {
-								retval.append(ch);
-							}
-							continue;
-						}
+		for i in 0..str.length() {
+			/* final */ let ch: char = str.charAt(i);
+			match ch {
+				'\b' => {
+					retval.append("\\b");
+					continue;
+				},
+				'\t' => {
+					retval.append("\\t");
+					continue;
+				},
+				'\n' => {
+					retval.append("\\n");
+					continue;
+				},
+				'\f' => {
+					retval.append("\\f");
+					continue;
+				},
+				'\r' => {
+					retval.append("\\r");
+					continue;
+				},
+				'\"' => {
+					retval.append("\\\"");
+					continue;
+				},
+				'\'' => {
+					retval.append("\\\'");
+					continue;
+				},
+				'\\' => {
+					retval.append("\\\\");
+					continue;
+				},
+				_ => {
+					if ch < 0x20 || ch > 0x7e {
+						let s: String = format!("0000{a0 = Integer::toString(ch, 16)}");
+						retval.append("\\u").append(&s.substring(s.length() - 4, &s.length()));
+					} else {
+						retval.append(ch);
 					}
+					continue;
 				}
-				i += 1;
-			 }
-		 }
-	
+			}
+		}
 		return retval.toString();
 	}
 
-	fn lexical_err(&self, eof_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &/* Java */ java::lang::String /**/, cur_char: i32) -> /* Java */ java::lang::String /**/ {
+	/// Returns a detailed message for the Error when it is thrown by the
+	/// token manager to indicate a lexical error.
+	/// Parameters :
+	/// EOFSeen     : indicates if EOF caused the lexical error
+	/// curLexState : lexical state in which this error occurred
+	/// errorLine   : line number when the error occurred
+	/// errorColumn : column number when the error occurred
+	/// errorAfter  : prefix that was seen before this error occurred
+	/// curchar     : the offending character
+	/// Note: You can customize the lexical error message by modifying this method.
+	fn lexical_err(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: String, cur_char: i32) -> String {
 		let cur_char1: char = cur_char as char;
-		return ("Lexical error at line " + error_line + ", column " + error_column + ".  Encountered: " + ( if eof_seen { "<EOF> " } else { ("\"" + com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(&String::valueOf(cur_char1)) + "\"") + " (" + cur_char + "), " }) + "after : \"" + com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(error_after) + "\"");
+		return (format!("Lexical error at line {error_line}, column {error_column}.  Encountered: {a0 = (if e_o_f_seen { "<EOF> " } else { format!("{a0 = (format!("\"{a0 = com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(&String::valueOf(cur_char1))}\""))} ({cur_char}), ") })}after : \"{a1 = com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(error_after)}\""));
 	}
 
-	pub fn get_message(&self) -> /* Java */ java::lang::String /**/ {
+	/// You can also modify the body of this method to customize your error messages.
+	/// For example, cases like LOOP_DETECTED and INVALID_LEXICAL_STATE are not
+	/// of end-users concern, so you can return something like :
+	/// "Internal Error : Please file a bug report .... "
+	/// from this method for such cases in the release version of your parser.
+	pub fn get_message(&self) -> String {
 		return super.getMessage();
 	}
 
-	pub fn new() -> com::github::javaparser::token_mgr_exception::TokenMgrException {
-	}
+	pub fn new() -> com::github::javaparser::token_mgr_exception::TokenMgrException {}
 
-	pub fn new(message: &/* Java */ java::lang::String /**/, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
+	pub fn new(message: String, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
 		super(message);
 		self.error_code = reason;
 	}
 
-	pub fn new(eof_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &/* Java */ java::lang::String /**/, cur_char: i32, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
-		this(&com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(eof_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
+	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: String, cur_char: i32, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
+		this(&com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
 	}
 }
 

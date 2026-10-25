@@ -1,3 +1,5 @@
+/// Unchecked {@link InterruptedException}.
+/// @since 3.13.0
 pub struct UncheckedInterruptedException;
 
 impl UncheckedInterruptedException {

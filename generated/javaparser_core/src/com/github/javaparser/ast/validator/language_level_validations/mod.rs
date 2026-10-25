@@ -28,6 +28,7 @@ pub mod java22_validator;
 pub mod java23_validator;
 pub mod java24_validator;
 pub mod java25_validator;
+pub mod java26_validator;
 pub mod java5_validator;
 pub mod java6_validator;
 pub mod java7_validator;

@@ -23,7 +23,37 @@ use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceT
 use java::util::Optional;
 use java::util::function::Consumer;
 
+/// A definition of a class or interface.<br>{@code class X { ... }}<br>{@code interface X { ... }}
+/// @author Julio Vilmar Gesser
+pub trait ClassOrInterfaceDeclaration: com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	/// For LPP support, the name and modifiers of a compact class must be marked as phantom nodes. This is a
+	/// convenience method that updates the PHANTOM_KEY for all relevant nodes when isCompact is changed.
+	/// @param newIsCompact the new value of isCompact. Needed because observers are notified of the change
+	/// before the value of the field is changed.
+	fn process_is_compact_change(&self, new_is_compact: bool);
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_extended_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_permitted_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn is_interface(&self) -> bool;
+	fn set_extended_types(&mut self, extended_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_permitted_types(&mut self, permitted_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_interface(&mut self, is_interface: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	/// @return is this class's parent a LocalClassDeclarationStmt ?
+	fn is_local_class_declaration(&self) -> bool;
+	/// @return is this an inner class?
+	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
+	fn is_inner_class(&self) -> bool;
+	fn is_compact(&self) -> bool;
+	fn set_compact(&mut self, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+}
+
 pub struct ClassOrInterfaceDeclaration {
+	annotations: com::github::javaparser::ast::node_list::NodeList,
 	is_interface: bool,
 	is_compact: bool,
 	type_parameters: com::github::javaparser::ast::node_list::NodeList,
@@ -32,13 +62,567 @@ pub struct ClassOrInterfaceDeclaration {
 	permitted_types: com::github::javaparser::ast::node_list::NodeList,
 }
 
+impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
+	fn custom_initialization(&self) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
+		// The LPP crashes if the name or modifiers of a class don't have a range, but since the compact class name
+		// is synthetic, this will always be the case for the implicit name and final modifier. There is already
+		// a mechanism to handle this case in the LPP in the form of the `PHANTOM_KEY` data property. If this is
+		// set to true for a given, the LPP does not attempt to find the range for this node.
+		// To handle this for classes, an observer is created for all ClassOrInterfaceDeclarations to monitor
+		// name/modifier changes along with the isCompact field and to set these as phantom or not when appropriate.
+		// Another option would be to override the setName, setCompact etc. methods to include this functionality,
+		// but a mechanism to stop the code generators from overwriting these methods would be necessary.
+		self.register(Anon::new(), ObserverRegistrationMode::JUST_THIS_NODE)?;
+		self.process_is_compact_change(&self.is_compact());
+	}
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	/*
+	     * If there is a printer defined in CompilationUnit, returns it
+	     * else create a new DefaultPrettyPrinter with default parameters
+	     */
+	fn get_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	fn create_default_printer(&self)nullnull
+	/*
+	     * returns a default printer configuration
+	     */
+	fn get_default_printer_configuration(&self)nullnull
+	/// This is a comment associated with this node.
+	/// @return comment property
+	fn get_comment(&self)nullnull
+	/// @return the range of characters in the source code that this node covers.
+	fn get_range(&self)nullnull
+	/// @return the range of tokens that this node covers.
+	fn get_token_range(&self)nullnull
+	fn set_token_range(&mut self, token_range: null)nullnull
+	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
+	/// no range information is known, or that it is not of interest.
+	fn set_range(&mut self, range: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_comment(&mut self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_line_comment(&self, comment: null)nullnull
+	/// Use this to store additional information to this node.
+	/// @param comment to be set
+	fn set_block_comment(&self, comment: null)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	/// @return pretty printed source code for this node and its children.
+	fn to_string(&self)nullnull
+	fn hash_code(&self)nullnull
+	fn equals(&self, obj: null)nullnull
+	fn get_parent_node(&self)nullnull
+	/// Contains all nodes that have this node set as their parent.
+	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
+	/// @return all nodes that have this node as their parent.
+	fn get_child_nodes(&self)nullnull
+	fn add_orphan_comment(&self, comment: null)nullnull
+	fn remove_orphan_comment(&self, comment: null)nullnull
+	/// This is a list of Comment which are inside the node and are not associated
+	/// with any meaningful AST Node.
+	/// <p>
+	/// For example, comments at the end of methods (immediately before the parenthesis)
+	/// or at the end of CompilationUnit are orphan comments.
+	/// <p>
+	/// When more than one comment preceeds a statement, the one immediately preceding it
+	/// it is associated with the statements, while the others are orphans.
+	/// <p>
+	/// Changes to this list are not persisted.
+	/// @return all comments that cannot be attributed to a concept
+	fn get_orphan_comments(&self)nullnull
+	/// This is the list of Comment which are contained in the Node either because
+	/// they are properly associated to one of its children or because they are floating
+	/// around inside the Node
+	/// @return all Comments within the node as a list
+	fn get_all_contained_comments(&self)nullnull
+	/// Assign a new parent to this node, removing it
+	/// from the list of children of the previous parent, if any.
+	/// @param newParentNode node to be set as parent
+	fn set_parent_node(&mut self, new_parent_node: null)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)nullnull
+	/// Recursively finds all nodes of a certain type.
+	/// @param clazz the type of node to find.
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_child_nodes_by_type(&self, clazz: null)nullnull
+	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
+	fn get_nodes_by_type(&self, clazz: null)nullnull
+	/// Gets data for this node using the given key.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @throws IllegalStateException if the key was not set in this node.
+	/// @see Node#containsData(DataKey)
+	/// @see DataKey
+	fn get_data(&self, key: null)nullnull
+	/// Gets data for this node using the given key or returns an {@code Optional.empty()}.
+	/// @param <M> The type of the data.
+	/// @param key The key for the data
+	/// @return The data.
+	/// @see DataKey
+	fn find_data(&self, key: null)nullnull
+	/// This method was added to support the clone method.
+	/// @return all known data keys.
+	fn get_data_keys(&self)nullnull
+	/// Sets data for this node using the given key.
+	/// For information on creating DataKey, see {@link DataKey}.
+	/// @param <M>    The type of data
+	/// @param key    The singleton key for the data
+	/// @param object The data object
+	/// @see DataKey
+	fn set_data(&mut self, key: null, object: null)nullnull
+	/// @return does this node have data for this key?
+	/// @see DataKey
+	fn contains_data(&self, key: null)nullnull
+	/// Remove data by key.
+	/// @see DataKey
+	fn remove_data(&self, key: null)nullnull
+	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.extended_types.size() {
+			if self.extended_types.get(i) == node {
+				self.extended_types.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.permitted_types.size() {
+			if self.permitted_types.get(i) == node {
+				self.permitted_types.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.type_parameters.size() {
+			if self.type_parameters.get(i) == node {
+				self.type_parameters.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.extended_types.size() {
+			if self.extended_types.get(i) == node {
+				self.extended_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		for i in 0..self.permitted_types.size() {
+			if self.permitted_types.get(i) == node {
+				self.permitted_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		for i in 0..self.type_parameters.size() {
+			if self.type_parameters.get(i) == node {
+				self.type_parameters.set(i, replacement_node as TypeParameter)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node);
+	}
+	/// Forcibly removes this node from the AST.
+	/// If it cannot be removed from the parent with remove(),
+	/// it will try to remove its parent instead,
+	/// until it finds a node that can be removed,
+	/// or no parent can be found.
+	/// <p>
+	/// Since everything at CompilationUnit level is removable,
+	/// this method will only (silently) fail when the node is in a detached AST fragment.
+	fn remove_forced(&self)nullnull
+	fn get_parent_node_for_children(&self)nullnull
+	fn set_as_parent_node_of(&self, child_node: null)nullnull
+	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
+	fn unregister(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	fn register(&self, observer: null)nullnull
+	/// Register the observer for the current node and all the contained node and nodelists, recursively.
+	fn register_for_subtree(&self, observer: null)nullnull
+	fn is_registered(&self, observer: null)nullnull
+	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.extended_types.size() {
+			if self.extended_types.get(i) == node {
+				self.extended_types.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.permitted_types.size() {
+			if self.permitted_types.get(i) == node {
+				self.permitted_types.remove(i);
+				return true;
+			}
+		}
+		for i in 0..self.type_parameters.size() {
+			if self.type_parameters.get(i) == node {
+				self.type_parameters.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn remove_comment(&self)nullnull
+	fn clone(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceDeclaration }
+	fn get_meta_model(&self) -> com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel { JavaParserMetaModel::classOrInterfaceDeclarationMetaModel }
+	/// @return whether this node was successfully parsed or not.
+	/// If it was not, only the range and tokenRange fields will be valid.
+	fn get_parsed(&self)nullnull
+	/// Used by the parser to flag unparsable nodes.
+	fn set_parsed(&mut self, parsed: null)nullnull
+	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.extended_types.size() {
+			if self.extended_types.get(i) == node {
+				self.extended_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		for i in 0..self.implemented_types.size() {
+			if self.implemented_types.get(i) == node {
+				self.implemented_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		for i in 0..self.permitted_types.size() {
+			if self.permitted_types.get(i) == node {
+				self.permitted_types.set(i, replacement_node as ClassOrInterfaceType)?;
+				return true;
+			}
+		}
+		for i in 0..self.type_parameters.size() {
+			if self.type_parameters.get(i) == node {
+				self.type_parameters.set(i, replacement_node as TypeParameter)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node);
+	}
+	/// Finds the root node of this AST by finding the topmost parent.
+	fn find_root_node(&self)nullnull
+	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
+	fn find_compilation_unit(&self)nullnull
+	fn get_line_ending_style_or_default(&self, default_line_separator: null)nullnull
+	fn get_line_ending_style(&self)nullnull
+	fn get_symbol_resolver(&self)nullnull
+	fn tree_iterator(&self, traversal: null)nullnull
+	fn tree_iterable(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Make a stream of nodes using traversal algorithm "traversal".
+	fn stream(&self, traversal: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
+	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
+	fn walk(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
+	fn find_all(&self, node_type: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
+	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
+	/// most general findFirst method. All other findFirst methods are based on this.
+	fn find_first(&self, traversal: null, consumer: null)nullnull
+	/*
+	     * Find a node by a range. The search is performed on the current node and its children.
+	     */
+	fn find_by_range(&self, range: null)nullnull
+	/// Determines whether this node is an ancestor of the given node. A node is <i>not</i> an ancestor of itself.
+	/// @param descendant the node for which to determine whether it has this node as an ancestor.
+	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
+	/// @see HasParentNode#isDescendantOf(Node)
+	fn is_ancestor_of(&self, descendant: null)nullnull
+	/*
+	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
+	     */
+	fn has_scope(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/*
+	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
+	     */
+	fn is_phantom(&self)nullnull
+	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
+	fn in_phantom_node(&self, node: null, levels: null)nullnull
+}
+
+impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for ClassOrInterfaceDeclaration {
+	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+		if annotations == self.annotations {
+			return self as T;
+		}
+		self.notify_property_change(ObservableProperty::ANNOTATIONS, self.annotations, annotations);
+		if self.annotations != null {
+			self.annotations.set_parent_node(null);
+		}
+		self.annotations = annotations;
+		self.set_as_parent_node_of(annotations);
+		return self as T;
+	}
+	fn is_annotation_declaration(&self) -> bool { false }
+	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_annotation_member_declaration(&self) -> bool { false }
+	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_callable_declaration(&self) -> bool { false }
+	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_class_or_interface_declaration(&self) -> bool { true }
+	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self }
+	fn is_constructor_declaration(&self) -> bool { false }
+	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_compact_constructor_declaration(&self) -> bool { false }
+	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_enum_constant_declaration(&self) -> bool { false }
+	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_enum_declaration(&self) -> bool { false }
+	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_field_declaration(&self) -> bool { false }
+	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_initializer_declaration(&self) -> bool { false }
+	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_method_declaration(&self) -> bool { false }
+	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_type_declaration(&self)nullnull
+	fn as_type_declaration(&self)nullnull
+	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_type_declaration(&self, action: null)nullnull
+	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_type_declaration(&self)nullnull
+	fn is_record_declaration(&self) -> bool { false }
+	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+}
+
+impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for ClassOrInterfaceDeclaration {
+	/// Adds the given declaration to the specified type.
+	/// @param decl member declaration
+	fn add_member(&self, decl: null)nullnull
+	fn get_members(&self)nullnull
+	/// Return the modifiers of this type declaration.
+	/// @return modifiers
+	/// @see Modifier
+	fn get_modifiers(&self)nullnull
+	fn set_members(&mut self, members: null)nullnull
+	fn set_modifiers(&mut self, modifiers: null)nullnull
+	fn set_name(&mut self, name: null)nullnull
+	fn get_name(&self)nullnull
+	/// @return is this type's parent a CompilationUnit?
+	fn is_top_level_type(&self)nullnull
+	/// @return methods or constructors whose signatures match the passed signature.
+	fn get_callables_with_signature(&self, signature: null)nullnull
+	fn get_fully_qualified_name(&self) -> /* Java */ java::util::Optional /**/ {
+		if self.is_local_class_declaration() {
+			return Optional::empty();
+		}
+		return super.get_fully_qualified_name();
+	}
+	/// @return is this type's parent a TypeDeclaration?
+	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
+	fn is_nested_type(&self)nullnull
+	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedReferenceTypeDeclaration.class) }
+}
+
+impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration for ClassOrInterfaceDeclaration {
+	/// For LPP support, the name and modifiers of a compact class must be marked as phantom nodes. This is a
+	/// convenience method that updates the PHANTOM_KEY for all relevant nodes when isCompact is changed.
+	/// @param newIsCompact the new value of isCompact. Needed because observers are notified of the change
+	/// before the value of the field is changed.
+	fn process_is_compact_change(&self, new_is_compact: bool) {
+		let name: SimpleName = self.get_name();
+		if name != null {
+			self.get_name().set_data(PHANTOM_KEY, new_is_compact);
+		}
+		let modifiers: NodeList<Modifier> = self.get_modifiers();
+		if modifiers != null {
+			self.get_modifiers().forEach(|modifier| {
+				if modifier.get_keyword().equals(Modifier::Keyword::FINAL) {
+					modifier.set_data(PHANTOM_KEY, new_is_compact);
+				}
+			});
+		}
+	}
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_extended_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.extended_types }
+	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.implemented_types }
+	fn get_permitted_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.permitted_types }
+	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList { self.type_parameters }
+	fn is_interface(&self) -> bool { self.is_interface }
+	fn set_extended_types(&mut self, extended_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(extended_types)?;
+		if extended_types == self.extendedTypes {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::EXTENDED_TYPES, self.extendedTypes, extended_types);
+		if self.extendedTypes != null {
+			self.extendedTypes.set_parent_node(null);
+		}
+		self.extendedTypes = extended_types;
+		self.set_as_parent_node_of(extended_types);
+		return self;
+	}
+	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
+		if implemented_types == self.implementedTypes {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::IMPLEMENTED_TYPES, self.implementedTypes, implemented_types);
+		if self.implementedTypes != null {
+			self.implementedTypes.set_parent_node(null);
+		}
+		self.implementedTypes = implemented_types;
+		self.set_as_parent_node_of(implemented_types);
+		return self;
+	}
+	fn set_permitted_types(&mut self, permitted_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(permitted_types)?;
+		if permitted_types == self.permittedTypes {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::PERMITTED_TYPES, self.permittedTypes, permitted_types);
+		if self.permittedTypes != null {
+			self.permittedTypes.set_parent_node(null);
+		}
+		self.permittedTypes = permitted_types;
+		self.set_as_parent_node_of(permitted_types);
+		return self;
+	}
+	fn set_interface(&mut self, is_interface: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		if is_interface == self.isInterface {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::INTERFACE, self.isInterface, is_interface);
+		self.isInterface = is_interface;
+		return self;
+	}
+	fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(type_parameters)?;
+		if type_parameters == self.typeParameters {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::TYPE_PARAMETERS, self.typeParameters, type_parameters);
+		if self.typeParameters != null {
+			self.typeParameters.set_parent_node(null);
+		}
+		self.typeParameters = type_parameters;
+		self.set_as_parent_node_of(type_parameters);
+		return self;
+	}
+	/// @return is this class's parent a LocalClassDeclarationStmt ?
+	fn is_local_class_declaration(&self) -> bool { self.get_parent_node().map(|p| p instanceof LocalClassDeclarationStmt).orElse(false) }
+	/// @return is this an inner class?
+	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
+	fn is_inner_class(&self) -> bool { self.is_nested_type() && !self.is_interface && !self.is_static() }
+	fn is_compact(&self) -> bool { self.is_compact }
+	fn set_compact(&mut self, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		if is_compact == self.isCompact {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::COMPACT, self.isCompact, is_compact);
+		self.isCompact = is_compact;
+		return self;
+	}
+}
+
 impl ClassOrInterfaceDeclaration {
 	pub fn new() -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		this(null, NodeList<>::new(), NodeList<>::new(), false, SimpleName::new(), NodeList<>::new(), NodeList<>::new(), NodeList<>::new(), NodeList<>::new(), NodeList<>::new());
+		this(null, NodeList::new(), NodeList::new(), false, SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &/* Java */ java::lang::String /**/) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		this(null, modifiers, NodeList<>::new(), is_interface, SimpleName::new(name), NodeList<>::new(), NodeList<>::new(), NodeList<>::new(), NodeList<>::new(), NodeList<>::new());
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		this(null, modifiers, NodeList::new(), is_interface, SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &com::github::javaparser::ast::node_list::NodeList, extended_types: &com::github::javaparser::ast::node_list::NodeList, implemented_types: &com::github::javaparser::ast::node_list::NodeList, permitted_types: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
@@ -68,350 +652,6 @@ impl ClassOrInterfaceDeclaration {
 		self.set_implemented_types(implemented_types);
 		self.set_permitted_types(permitted_types);
 		self.custom_initialization();
-	}
-
-	fn process_is_compact_change(&self, new_is_compact: bool) {
-		let name: SimpleName = self.get_name();
-		if name != null {
-			self.get_name().set_data(, new_is_compact);
-		}
-		let modifiers: NodeList<Modifier> = self.get_modifiers();
-		if modifiers != null {
-			self.get_modifiers().forEach(|modifier|{
-				if modifier.get_keyword().equals(Modifier::com::github::javaparser::ast::modifier::Keyword::FINAL) {
-					modifier.set_data(, new_is_compact);
-				}
-			});
-		}
-	}
-
-	pub fn custom_initialization(&self) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
-		// The LPP crashes if the name or modifiers of a class don't have a range, but since the compact class name
-		// is synthetic, this will always be the case for the implicit name and final modifier. There is already
-		// a mechanism to handle this case in the LPP in the form of the `PHANTOM_KEY` data property. If this is
-		// set to true for a given, the LPP does not attempt to find the range for this node.
-		// To handle this for classes, an observer is created for all ClassOrInterfaceDeclarations to monitor
-		// name/modifier changes along with the isCompact field and to set these as phantom or not when appropriate.
-		// Another option would be to override the setName, setCompact etc. methods to include this functionality,
-		// but a mechanism to stop the code generators from overwriting these methods would be necessary.
-		self.register(AstObserverAdapter::new() {
-			pub fn property_change(&self, observed_node: &Node, property: &ObservableProperty, old_value: &Object, new_value: &Object) {
-				if !(observed_node instanceof ClassOrInterfaceDeclaration) {
-					return Err(IllegalStateException::new("It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration"));
-				}
-				if property.equals(ObservableProperty::NAME) {
-					// If the name of the class changes, mark it as a phantom node if the class is compact
-					let new_name: SimpleName = new_value as SimpleName;
-					new_name.set_data(, self.is_compact);
-				} else if property.equals(ObservableProperty::MODIFIERS) {
-					// If modifiers change, mark them as phantom nodes if the class is compact
-					let new_modifiers: NodeList<Modifier> = new_value as NodeList<Modifier>;
-					new_modifiers.forEach(|modifier|{
-						if modifier.get_keyword().equals(Modifier::com::github::javaparser::ast::modifier::Keyword::FINAL) {
-							modifier.set_data(, self.is_compact);
-						}
-					});
-				} else if property.equals(ObservableProperty::COMPACT) {
-					// If a compact class is made non-compact or vice versa, handle it properly
-					self.process_is_compact_change(new_value as bool);
-				}
-			}
-	
-		}, ObserverRegistrationMode::JUST_THIS_NODE)?;
-		self.process_is_compact_change(&self.is_compact());
-	}
-
-	pub fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: &/* Java */ java::lang::Object /**/, new_value: &/* Java */ java::lang::Object /**/) /* thrown(java.lang.IllegalStateException) */ {
-		if !(observed_node instanceof ClassOrInterfaceDeclaration) {
-			return Err(IllegalStateException::new("It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration"));
-		}
-		if property.equals(ObservableProperty::NAME) {
-			// If the name of the class changes, mark it as a phantom node if the class is compact
-			let new_name: SimpleName = new_value as SimpleName;
-			new_name.set_data(, self.is_compact);
-		} else if property.equals(ObservableProperty::MODIFIERS) {
-			// If modifiers change, mark them as phantom nodes if the class is compact
-			let new_modifiers: NodeList<Modifier> = new_value as NodeList<Modifier>;
-			new_modifiers.forEach(|modifier|{
-				if modifier.get_keyword().equals(Modifier::com::github::javaparser::ast::modifier::Keyword::FINAL) {
-					modifier.set_data(, self.is_compact);
-				}
-			});
-		} else if property.equals(ObservableProperty::COMPACT) {
-			// If a compact class is made non-compact or vice versa, handle it properly
-			self.process_is_compact_change(new_value as bool);
-		}
-	}
-
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: &A) -> R {
-		return v.visit(self, arg);
-	}
-
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: &A) {
-		v.visit(self, arg);
-	}
-
-	pub fn get_extended_types(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.extended_types;
-	}
-
-	pub fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.implemented_types;
-	}
-
-	pub fn get_permitted_types(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.permitted_types;
-	}
-
-	pub fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList {
-		return self.type_parameters;
-	}
-
-	pub fn is_interface(&self) -> bool {
-		return self.is_interface;
-	}
-
-	pub fn set_extended_types(&mut self, extended_types: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(extended_types)?;
-		if extended_types == self.extendedTypes {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::EXTENDED_TYPES, self.extendedTypes, extended_types);
-		if self.extendedTypes != null {
-			self.extendedTypes.set_parent_node(null);
-		}
-	
-		self.extendedTypes = extended_types;
-		self.set_as_parent_node_of(extended_types);
-		return self;
-	}
-
-	pub fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
-		if implemented_types == self.implementedTypes {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::IMPLEMENTED_TYPES, self.implementedTypes, implemented_types);
-		if self.implementedTypes != null {
-			self.implementedTypes.set_parent_node(null);
-		}
-	
-		self.implementedTypes = implemented_types;
-		self.set_as_parent_node_of(implemented_types);
-		return self;
-	}
-
-	pub fn set_permitted_types(&mut self, permitted_types: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(permitted_types)?;
-		if permitted_types == self.permittedTypes {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::PERMITTED_TYPES, self.permittedTypes, permitted_types);
-		if self.permittedTypes != null {
-			self.permittedTypes.set_parent_node(null);
-		}
-	
-		self.permittedTypes = permitted_types;
-		self.set_as_parent_node_of(permitted_types);
-		return self;
-	}
-
-	pub fn set_interface(&mut self, is_interface: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		if is_interface == self.isInterface {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::INTERFACE, self.isInterface, is_interface);
-		self.isInterface = is_interface;
-		return self;
-	}
-
-	pub fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_parameters)?;
-		if type_parameters == self.typeParameters {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::TYPE_PARAMETERS, self.typeParameters, type_parameters);
-		if self.typeParameters != null {
-			self.typeParameters.set_parent_node(null);
-		}
-	
-		self.typeParameters = type_parameters;
-		self.set_as_parent_node_of(type_parameters);
-		return self;
-	}
-
-	pub fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
-		if node == null {
-			return false;
-		}
-		 {
-			let i: i32 = 0;
-			while i < self.extended_types.size() {
-				{
-					if self.extended_types.get(i) == node {
-						self.extended_types.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.implemented_types.size() {
-				{
-					if self.implemented_types.get(i) == node {
-						self.implemented_types.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.permitted_types.size() {
-				{
-					if self.permitted_types.get(i) == node {
-						self.permitted_types.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.type_parameters.size() {
-				{
-					if self.type_parameters.get(i) == node {
-						self.type_parameters.remove(i);
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return super.remove(node);
-	}
-
-	pub fn is_local_class_declaration(&self) -> bool {
-		return self.get_parent_node().map(|p|p instanceof LocalClassDeclarationStmt).orElse(false);
-	}
-
-	pub fn get_fully_qualified_name(&self) -> /* Java */ java::util::Optional /**/ {
-		if self.is_local_class_declaration() {
-			return Optional::empty();
-		}
-		return super.get_fully_qualified_name();
-	}
-
-	pub fn is_inner_class(&self) -> bool {
-		return self.is_nested_type() && !self.is_interface && !self.is_static();
-	}
-
-	pub fn clone(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return self.accept(CloneVisitor::new(), null) as ClassOrInterfaceDeclaration;
-	}
-
-	pub fn get_meta_model(&self) -> com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel {
-		return JavaParserMetaModel::classOrInterfaceDeclarationMetaModel;
-	}
-
-	pub fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException) */ -> bool {
-		if node == null {
-			return false;
-		}
-		 {
-			let i: i32 = 0;
-			while i < self.extended_types.size() {
-				{
-					if self.extended_types.get(i) == node {
-						self.extended_types.set(i, replacement_node as ClassOrInterfaceType)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.implemented_types.size() {
-				{
-					if self.implemented_types.get(i) == node {
-						self.implemented_types.set(i, replacement_node as ClassOrInterfaceType)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.permitted_types.size() {
-				{
-					if self.permitted_types.get(i) == node {
-						self.permitted_types.set(i, replacement_node as ClassOrInterfaceType)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = 0;
-			while i < self.type_parameters.size() {
-				{
-					if self.type_parameters.get(i) == node {
-						self.type_parameters.set(i, replacement_node as TypeParameter)?;
-						return true;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
-		return super.replace(node, replacement_node);
-	}
-
-	pub fn is_class_or_interface_declaration(&self) -> bool {
-		return true;
-	}
-
-	pub fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return self;
-	}
-
-	pub fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {
-		action.accept(self);
-	}
-
-	pub fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		return self.get_symbol_resolver().resolve_declaration(self, ResolvedReferenceTypeDeclaration.class);
-	}
-
-	pub fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ {
-		return Optional::of(self);
-	}
-
-	pub fn is_compact(&self) -> bool {
-		return self.is_compact;
-	}
-
-	pub fn set_compact(&mut self, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		if is_compact == self.isCompact {
-			return self;
-		}
-		self.notify_property_change(ObservableProperty::COMPACT, self.isCompact, is_compact);
-		self.isCompact = is_compact;
-		return self;
 	}
 }
 
@@ -470,3 +710,29 @@ impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModi
 impl com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for ClassOrInterfaceDeclaration {}
 
 impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
+
+struct Anon;
+
+impl Anon {
+	pub fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ()) /* thrown(java.lang.IllegalStateException) */ {
+		if !(observed_node instanceof ClassOrInterfaceDeclaration) {
+			return Err(IllegalStateException::new("It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration"));
+		}
+		if property.equals(ObservableProperty::NAME) {
+			// If the name of the class changes, mark it as a phantom node if the class is compact
+			let new_name: SimpleName = new_value as SimpleName;
+			new_name.set_data(PHANTOM_KEY, is_compact);
+		} else if property.equals(ObservableProperty::MODIFIERS) {
+			// If modifiers change, mark them as phantom nodes if the class is compact
+			let new_modifiers: NodeList<Modifier> = new_value as NodeList<Modifier>;
+			new_modifiers.forEach(|modifier| {
+				if modifier.get_keyword().equals(Modifier::Keyword::FINAL) {
+					modifier.set_data(PHANTOM_KEY, is_compact);
+				}
+			});
+		} else if property.equals(ObservableProperty::COMPACT) {
+			// If a compact class is made non-compact or vice versa, handle it properly
+			self.process_is_compact_change(new_value as bool);
+		}
+	}
+}

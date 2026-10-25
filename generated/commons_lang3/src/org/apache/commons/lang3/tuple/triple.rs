@@ -2,6 +2,16 @@ use java::io::Serializable;
 use java::util::Objects;
 use crate::org::apache::commons::lang3::builder::CompareToBuilder;
 
+/// A triple consisting of three elements.
+/// <p>This class is an abstract implementation defining the basic API.
+/// It refers to the elements as 'left', 'middle' and 'right'.</p>
+/// <p>Subclass implementations may be mutable or immutable.
+/// However, there is no restriction on the type of the stored objects that may be stored.
+/// If mutable objects are stored in the triple, then the triple itself effectively becomes mutable.</p>
+/// @param <L> the left element type.
+/// @param <M> the middle element type.
+/// @param <R> the right element type.
+/// @since 3.2
 pub struct Triple<L, M, R>;
 
 impl<L, M, R> Triple {
@@ -9,27 +19,58 @@ impl<L, M, R> Triple {
 
 	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::triple::Triple] = ;
 
-	pub fn empty_array<L, M, R>(&self) -> &[org::apache::commons::lang3::tuple::triple::Triple] {
-		return self.EMPTY_ARRAY as Vec<Triple<L, M, R>>;
+	/// Returns the empty array singleton that can be assigned without compiler warning.
+	/// @param <L> the left element type.
+	/// @param <M> the middle element type.
+	/// @param <R> the right element type.
+	/// @return the empty array singleton that can be assigned without compiler warning.
+	/// @since 3.10
+	pub fn empty_array<L, M, R>() -> &[org::apache::commons::lang3::tuple::triple::Triple] {
+		return self.EMPTY_ARRAY as [Triple<L, M, R>; _];
 	}
 
-	pub fn of<L, M, R>(&self, left: &L, middle: &M, right: &R) -> org::apache::commons::lang3::tuple::triple::Triple {
+	/// Obtains an immutable triple of three objects inferring the generic types.
+	/// @param <L> the left element type.
+	/// @param <M> the middle element type.
+	/// @param <R> the right element type.
+	/// @param left  the left element, may be null.
+	/// @param middle the middle element, may be null.
+	/// @param right  the right element, may be null.
+	/// @return an immutable triple formed from the three parameters, not null.
+	pub fn of<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::triple::Triple {
 		return ImmutableTriple::of(left, middle, right);
 	}
 
-	pub fn of_non_null<L, M, R>(&self, left: &L, middle: &M, right: &R) -> org::apache::commons::lang3::tuple::triple::Triple {
+	/// Obtains an immutable triple of three non-null objects inferring the generic types.
+	/// @param <L> the left element type.
+	/// @param <M> the middle element type.
+	/// @param <R> the right element type.
+	/// @param left  the left element, may not be null.
+	/// @param middle  the middle element, may not be null.
+	/// @param right  the right element, may not be null.
+	/// @return an immutable triple formed from the three parameters, not null.
+	/// @throws NullPointerException if any input is null.
+	/// @since 3.13.0
+	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::triple::Triple {
 		return ImmutableTriple::of_non_null(left, middle, right);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::tuple::triple::Triple {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::tuple::triple::Triple {// empty
 	}
 
+	/// Compares the triple based on the left element, followed by the middle element,
+	/// finally the right element.
+	/// The types must be {@link Comparable}.
+	/// @param other  the other triple, not null.
+	/// @return negative if this is less, zero if equal, positive if greater.
 	pub fn compare_to(&self, other: &org::apache::commons::lang3::tuple::triple::Triple) -> i32 {
 		return CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_middle(), &other.get_middle()).append(&self.get_right(), &other.get_right()).to_comparison();
 	}
 
-	pub fn equals(&self, obj: &/* Java */ java::lang::Object /**/) -> bool {
+	/// Compares this triple to another based on the three elements.
+	/// @param obj  the object to compare to, null returns false.
+	/// @return true if the elements of the triple are equal.
+	pub fn equals(&self, obj: ()) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -40,22 +81,42 @@ impl<L, M, R> Triple {
 		return false;
 	}
 
-	pub fn get_left(&self) -> L ;
+	/// Gets the left element from this triple.
+	/// @return the left element, may be null.
+	pub fn get_left(&self) -> L {}
 
-	pub fn get_middle(&self) -> M ;
+	/// Gets the middle element from this triple.
+	/// @return the middle element, may be null.
+	pub fn get_middle(&self) -> M {}
 
-	pub fn get_right(&self) -> R ;
+	/// Gets the right element from this triple.
+	/// @return the right element, may be null.
+	pub fn get_right(&self) -> R {}
 
+	/// Returns a suitable hash code.
+	/// <p>
+	/// The hash code is adapted from the definition in {@code Map.Entry}.
+	/// </p>
+	/// @return the hash code.
 	pub fn hash_code(&self) -> i32 {
 		// See Map.Entry API specification
 		return Objects::hashCode(&self.get_left()) ^ Objects::hashCode(&self.get_middle()) ^ Objects::hashCode(&self.get_right());
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")";
+	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
+	/// @return a string describing this object, not null.
+	pub fn to_string(&self) -> String {
+		return format!("({a0 = self.get_left()},{a1 = self.get_middle()},{a2 = self.get_right()})");
 	}
 
-	pub fn to_string(&self, format: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Formats the receiver using the given format.
+	/// <p>This uses {@link java.util.Formattable} to perform the formatting. Three variables may
+	/// be used to embed the left and right elements. Use {@code %1$s} for the left
+	/// element, {@code %2$s} for the middle and {@code %3$s} for the right element.
+	/// The default format used by {@code toString()} is {@code (%1$s,%2$s,%3$s)}.</p>
+	/// @param format  the format string, optionally containing {@code %1$s}, {@code %2$s} and {@code %3$s}, not null.
+	/// @return the formatted string, not null.
+	pub fn to_string(&self, format: String) -> String {
 		return String::format(format, &self.get_left(), &self.get_middle(), &self.get_right());
 	}
 }

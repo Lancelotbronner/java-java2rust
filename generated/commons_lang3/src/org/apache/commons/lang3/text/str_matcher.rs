@@ -3,6 +3,16 @@ use crate::org::apache::commons::lang3::ArraySorter;
 use crate::org::apache::commons::lang3::ArrayUtils;
 use crate::org::apache::commons::lang3::StringUtils;
 
+/// A matcher class that can be queried to determine if a character array
+/// portion matches.
+/// <p>
+/// This class comes complete with various factory methods.
+/// If these do not suffice, you can subclass and implement your own matcher.
+/// </p>
+/// @since 2.2
+/// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
+/// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/matcher/StringMatcherFactory.html">
+/// StringMatcherFactory</a>.
 pub struct StrMatcher;
 
 impl StrMatcher {
@@ -24,12 +34,18 @@ impl StrMatcher {
 
 	static NONE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = NoMatcher::new();
 
-	pub fn char_matcher(&self, ch: u16) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Creates a matcher from a character.
+	/// @param ch  the character to match, must not be null.
+	/// @return a new Matcher for the given char.
+	pub fn char_matcher(ch: u16) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return CharMatcher::new(ch);
 	}
 
-	pub fn char_set_matcher(&self, chars: u16) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		if ArrayUtils.isEmpty(chars) {
+	/// Creates a matcher from a set of characters.
+	/// @param chars  the characters to match, null or empty matches nothing.
+	/// @return a new matcher for the given char[].
+	pub fn char_set_matcher(chars: &[u16]) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+		if ArrayUtils::is_empty(chars) {
 			return self.NONE_MATCHER;
 		}
 		if chars.length == 1 {
@@ -38,7 +54,10 @@ impl StrMatcher {
 		return CharSetMatcher::new(chars);
 	}
 
-	pub fn char_set_matcher(&self, chars: &/* Java */ java::lang::String /**/) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Creates a matcher from a string representing a set of characters.
+	/// @param chars  the characters to match, null or empty matches nothing.
+	/// @return a new Matcher for the given characters.
+	pub fn char_set_matcher(chars: String) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if StringUtils::is_empty(chars) {
 			return self.NONE_MATCHER;
 		}
@@ -48,59 +67,127 @@ impl StrMatcher {
 		return CharSetMatcher::new(&chars.toCharArray());
 	}
 
-	pub fn comma_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the comma character.
+	/// @return the matcher for a comma.
+	pub fn comma_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.COMMA_MATCHER;
 	}
 
-	pub fn double_quote_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the double quote character.
+	/// @return the matcher for a double quote.
+	pub fn double_quote_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.DOUBLE_QUOTE_MATCHER;
 	}
 
-	pub fn none_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for no characters.
+	/// @return the matcher that matches nothing.
+	pub fn none_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.NONE_MATCHER;
 	}
 
-	pub fn quote_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the single or double quote character.
+	/// @return the matcher for a single or double quote.
+	pub fn quote_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.QUOTE_MATCHER;
 	}
 
-	pub fn single_quote_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the single quote character.
+	/// @return the matcher for a single quote.
+	pub fn single_quote_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.SINGLE_QUOTE_MATCHER;
 	}
 
-	pub fn space_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the space character.
+	/// @return the matcher for a space.
+	pub fn space_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.SPACE_MATCHER;
 	}
 
-	pub fn split_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the same characters as StringTokenizer,
+	/// namely space, tab, newline and form-feed.
+	/// @return the split matcher.
+	pub fn split_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.SPLIT_MATCHER;
 	}
 
-	pub fn string_matcher(&self, str: &/* Java */ java::lang::String /**/) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Creates a matcher for a string.
+	/// @param str  the string to match, null or empty matches nothing.
+	/// @return a new Matcher for the given String.
+	pub fn string_matcher(str: String) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if StringUtils::is_empty(str) {
 			return self.NONE_MATCHER;
 		}
 		return StringMatcher::new(str);
 	}
 
-	pub fn tab_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher for the tab character.
+	/// @return the matcher for a tab.
+	pub fn tab_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.TAB_MATCHER;
 	}
 
-	pub fn trim_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	/// Gets the matcher to String trim() whitespace characters.
+	/// @return the trim matcher.
+	pub fn trim_matcher() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.TRIM_MATCHER;
 	}
 
-	fn new() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
-	}
+	fn new() -> org::apache::commons::lang3::text::str_matcher::StrMatcher {}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32) -> i32 {
+	/// Tests whether the number of matching characters, zero for no match.
+	/// <p>
+	/// This method is called to check for a match.
+	/// The parameter {@code pos} represents the current position to be
+	/// checked in the string {@code buffer} (a character array which must
+	/// not be changed).
+	/// The API guarantees that {@code pos} is a valid index for {@code buffer}.
+	/// </p>
+	/// <p>
+	/// The matching code may check one character or many.
+	/// It may check characters preceding {@code pos} as well as those after.
+	/// </p>
+	/// <p>
+	/// It must return zero for no match, or a positive number if a match was found.
+	/// The number indicates the number of characters that matched.
+	/// </p>
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	/// @since 2.4
+	pub fn is_match(&self, buffer: &[u16], pos: i32) -> i32 {
 		return self.is_match(buffer, pos, 0, buffer.length);
 	}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 ;
+	/// Tests whether the number of matching characters, zero for no match.
+	/// <p>
+	/// This method is called to check for a match.
+	/// The parameter {@code pos} represents the current position to be
+	/// checked in the string {@code buffer} (a character array which must
+	/// not be changed).
+	/// The API guarantees that {@code pos} is a valid index for {@code buffer}.
+	/// </p>
+	/// <p>
+	/// The character array may be larger than the active area to be matched.
+	/// Only values in the buffer between the specified indices may be accessed.
+	/// </p>
+	/// <p>
+	/// The matching code may check one character or many.
+	/// It may check characters preceding {@code pos} as well as those
+	/// after, so long as no checks exceed the bounds specified.
+	/// </p>
+	/// <p>
+	/// It must return zero for no match, or a positive number if a match was found.
+	/// The number indicates the number of characters that matched.
+	/// </p>
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @param bufferStart  the first active index in the buffer, valid for buffer.
+	/// @param bufferEnd  the end index (exclusive) of the active buffer, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	pub fn is_match(&self, buffer: &[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {}
 }
 
+/// Class used to define a character for matching purposes.
 struct CharMatcher {
 	ch: u16,
 }
@@ -110,78 +197,107 @@ impl CharMatcher {
 		self.ch = ch;
 	}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
-		return  if self.ch == buffer[pos] { 1 } else { 0 };
+	/// Tests whether or not the given character matches.
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @param bufferStart  the first active index in the buffer, valid for buffer.
+	/// @param bufferEnd  the end index of the active buffer, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	pub fn is_match(&self, buffer: &[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
+		return if self.ch == buffer[pos] { 1 } else { 0 };
 	}
 }
 
+/// Class used to define a set of characters for matching purposes.
 struct CharSetMatcher {
 	chars: &[u16],
 }
 
 impl CharSetMatcher {
-	fn new(chars: &&[u16]) -> org::apache::commons::lang3::text::str_matcher::CharSetMatcher {
+	fn new(chars: &[u16]) -> org::apache::commons::lang3::text::str_matcher::CharSetMatcher {
 		self.chars = ArraySorter.sort(&chars.clone());
 	}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
-		return  if Arrays::binarySearch(self.chars, buffer[pos]) >= 0 { 1 } else { 0 };
+	/// Returns whether or not the given character matches.
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @param bufferStart  the first active index in the buffer, valid for buffer.
+	/// @param bufferEnd  the end index of the active buffer, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	pub fn is_match(&self, buffer: &[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
+		return if Arrays::binarySearch(self.chars, buffer[pos]) >= 0 { 1 } else { 0 };
 	}
 }
 
+/// Class used to match no characters.
 struct NoMatcher;
 
 impl NoMatcher {
-	fn new() -> org::apache::commons::lang3::text::str_matcher::NoMatcher {
-	}
+	fn new() -> org::apache::commons::lang3::text::str_matcher::NoMatcher {}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
+	/// Always returns {@code false}.
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @param bufferStart  the first active index in the buffer, valid for buffer.
+	/// @param bufferEnd  the end index of the active buffer, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	pub fn is_match(&self, buffer: &[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
 		return 0;
 	}
 }
 
+/// Class used to define a set of characters for matching purposes.
 struct StringMatcher {
 	chars: &[u16],
 }
 
 impl StringMatcher {
-	fn new(str: &/* Java */ java::lang::String /**/) -> org::apache::commons::lang3::text::str_matcher::StringMatcher {
+	fn new(str: String) -> org::apache::commons::lang3::text::str_matcher::StringMatcher {
 		self.chars = str.toCharArray();
 	}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
+	/// Tests whether or not the given text matches the stored string.
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @param bufferStart  the first active index in the buffer, valid for buffer.
+	/// @param bufferEnd  the end index of the active buffer, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	pub fn is_match(&self, buffer: &[u16], mut pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
 		/* final */ let len: i32 = self.chars.length;
 		if pos + len > buffer_end {
 			return 0;
 		}
-		 {
-			let i: i32 = 0;
+		{
+			let mut i: i32 = 0;
 			while i < self.chars.length {
-				{
-					if self.chars[i] != buffer[pos] {
-						return 0;
-					}
+				if self.chars[i] != buffer[pos] {
+					return 0;
 				}
 				i += 1;
 				pos += 1;
-			 }
-		 }
-	
+			}
+		}
 		return len;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return super.toString() + ' ' + Arrays::toString(self.chars);
 	}
 }
 
+/// Class used to match whitespace as per trim().
 struct TrimMatcher;
 
 impl TrimMatcher {
-	fn new() -> org::apache::commons::lang3::text::str_matcher::TrimMatcher {
-	}
+	fn new() -> org::apache::commons::lang3::text::str_matcher::TrimMatcher {}
 
-	pub fn is_match(&self, buffer: &&[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
-		return  if buffer[pos] <= 32 { 1 } else { 0 };
+	/// Tests whether or not the given character matches.
+	/// @param buffer  the text content to match against, do not change.
+	/// @param pos  the starting position for the match, valid for buffer.
+	/// @param bufferStart  the first active index in the buffer, valid for buffer.
+	/// @param bufferEnd  the end index of the active buffer, valid for buffer.
+	/// @return the number of matching characters, zero for no match.
+	pub fn is_match(&self, buffer: &[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {
+		return if buffer[pos] <= 32 { 1 } else { 0 };
 	}
 }

@@ -2,94 +2,104 @@ use java::io::File;
 use java::nio::file::Path;
 use java::nio::file::Paths;
 
+/// Helpers for {@link System}.
+/// <p>
+/// If a system property cannot be read due to security restrictions, the corresponding field in this class will be set to {@code null} and a message will be
+/// written to {@code System.err}.
+/// </p>
+/// <p>
+/// #ThreadSafe#
+/// </p>
+/// @since 1.0
+/// @see SystemProperties
 pub struct SystemUtils;
 
 impl SystemUtils {
-	static OS_NAME_WINDOWS_PREFIX: /* Java */ java::lang::String /**/ = "Windows";
+	static OS_NAME_WINDOWS_PREFIX: String = "Windows";
 
-	pub static FILE_ENCODING: /* Java */ java::lang::String /**/ = SystemProperties::get_file_encoding();
+	pub static FILE_ENCODING: String = SystemProperties::get_file_encoding();
 
-	pub static FILE_SEPARATOR: /* Java */ java::lang::String /**/ = SystemProperties::get_file_separator();
+	pub static FILE_SEPARATOR: String = SystemProperties::get_file_separator();
 
-	pub static JAVA_AWT_FONTS: /* Java */ java::lang::String /**/ = SystemProperties::get_java_awt_fonts();
+	pub static JAVA_AWT_FONTS: String = SystemProperties::get_java_awt_fonts();
 
-	pub static JAVA_AWT_GRAPHICSENV: /* Java */ java::lang::String /**/ = SystemProperties::get_java_awt_graphicsenv();
+	pub static JAVA_AWT_GRAPHICSENV: String = SystemProperties::get_java_awt_graphicsenv();
 
-	pub static JAVA_AWT_HEADLESS: /* Java */ java::lang::String /**/ = SystemProperties::get_java_awt_headless();
+	pub static JAVA_AWT_HEADLESS: String = SystemProperties::get_java_awt_headless();
 
-	pub static JAVA_AWT_PRINTERJOB: /* Java */ java::lang::String /**/ = SystemProperties::get_java_awt_printerjob();
+	pub static JAVA_AWT_PRINTERJOB: String = SystemProperties::get_java_awt_printerjob();
 
-	pub static JAVA_CLASS_PATH: /* Java */ java::lang::String /**/ = SystemProperties::get_java_class_path();
+	pub static JAVA_CLASS_PATH: String = SystemProperties::get_java_class_path();
 
-	pub static JAVA_CLASS_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_java_class_version();
+	pub static JAVA_CLASS_VERSION: String = SystemProperties::get_java_class_version();
 
-	pub static JAVA_COMPILER: /* Java */ java::lang::String /**/ = SystemProperties::get_java_compiler();
+	pub static JAVA_COMPILER: String = SystemProperties::get_java_compiler();
 
-	pub static JAVA_ENDORSED_DIRS: /* Java */ java::lang::String /**/ = SystemProperties::get_java_endorsed_dirs();
+	pub static JAVA_ENDORSED_DIRS: String = SystemProperties::get_java_endorsed_dirs();
 
-	pub static JAVA_EXT_DIRS: /* Java */ java::lang::String /**/ = SystemProperties::get_java_ext_dirs();
+	pub static JAVA_EXT_DIRS: String = SystemProperties::get_java_ext_dirs();
 
-	pub static JAVA_HOME: /* Java */ java::lang::String /**/ = SystemProperties::get_java_home();
+	pub static JAVA_HOME: String = SystemProperties::get_java_home();
 
-	pub static JAVA_IO_TMPDIR: /* Java */ java::lang::String /**/ = SystemProperties::get_java_io_tmpdir();
+	pub static JAVA_IO_TMPDIR: String = SystemProperties::get_java_io_tmpdir();
 
-	pub static JAVA_LIBRARY_PATH: /* Java */ java::lang::String /**/ = SystemProperties::get_java_library_path();
+	pub static JAVA_LIBRARY_PATH: String = SystemProperties::get_java_library_path();
 
-	pub static JAVA_RUNTIME_NAME: /* Java */ java::lang::String /**/ = SystemProperties::get_java_runtime_name();
+	pub static JAVA_RUNTIME_NAME: String = SystemProperties::get_java_runtime_name();
 
-	pub static JAVA_RUNTIME_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_java_runtime_version();
+	pub static JAVA_RUNTIME_VERSION: String = SystemProperties::get_java_runtime_version();
 
-	pub static JAVA_SPECIFICATION_NAME: /* Java */ java::lang::String /**/ = SystemProperties::get_java_specification_name();
+	pub static JAVA_SPECIFICATION_NAME: String = SystemProperties::get_java_specification_name();
 
-	pub static JAVA_SPECIFICATION_VENDOR: /* Java */ java::lang::String /**/ = SystemProperties::get_java_specification_vendor();
+	pub static JAVA_SPECIFICATION_VENDOR: String = SystemProperties::get_java_specification_vendor();
 
-	pub static JAVA_SPECIFICATION_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_java_specification_version();
+	pub static JAVA_SPECIFICATION_VERSION: String = SystemProperties::get_java_specification_version();
 
-	static JAVA_SPECIFICATION_VERSION_AS_ENUM: org::apache::commons::lang3::java_version::JavaVersion = JavaVersion::get(JAVA_SPECIFICATION_VERSION);
+	static JAVA_SPECIFICATION_VERSION_AS_ENUM: JavaVersion = JavaVersion::get(JAVA_SPECIFICATION_VERSION);
 
-	pub static JAVA_UTIL_PREFS_PREFERENCES_FACTORY: /* Java */ java::lang::String /**/ = SystemProperties::get_java_util_prefs_preferences_factory();
+	pub static JAVA_UTIL_PREFS_PREFERENCES_FACTORY: String = SystemProperties::get_java_util_prefs_preferences_factory();
 
-	pub static JAVA_VENDOR: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vendor();
+	pub static JAVA_VENDOR: String = SystemProperties::get_java_vendor();
 
-	pub static JAVA_VENDOR_URL: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vendor_url();
+	pub static JAVA_VENDOR_URL: String = SystemProperties::get_java_vendor_url();
 
-	pub static JAVA_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_java_version();
+	pub static JAVA_VERSION: String = SystemProperties::get_java_version();
 
-	pub static JAVA_VM_INFO: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_info();
+	pub static JAVA_VM_INFO: String = SystemProperties::get_java_vm_info();
 
-	pub static JAVA_VM_NAME: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_name();
+	pub static JAVA_VM_NAME: String = SystemProperties::get_java_vm_name();
 
-	pub static JAVA_VM_SPECIFICATION_NAME: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_specification_name();
+	pub static JAVA_VM_SPECIFICATION_NAME: String = SystemProperties::get_java_vm_specification_name();
 
-	pub static JAVA_VM_SPECIFICATION_VENDOR: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_specification_vendor();
+	pub static JAVA_VM_SPECIFICATION_VENDOR: String = SystemProperties::get_java_vm_specification_vendor();
 
-	pub static JAVA_VM_SPECIFICATION_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_specification_version();
+	pub static JAVA_VM_SPECIFICATION_VERSION: String = SystemProperties::get_java_vm_specification_version();
 
-	pub static JAVA_VM_VENDOR: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_vendor();
+	pub static JAVA_VM_VENDOR: String = SystemProperties::get_java_vm_vendor();
 
-	pub static JAVA_VM_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_java_vm_version();
+	pub static JAVA_VM_VERSION: String = SystemProperties::get_java_vm_version();
 
-	pub static LINE_SEPARATOR: /* Java */ java::lang::String /**/ = SystemProperties::get_line_separator();
+	pub static LINE_SEPARATOR: String = SystemProperties::get_line_separator();
 
-	pub static OS_ARCH: /* Java */ java::lang::String /**/ = SystemProperties::get_os_arch();
+	pub static OS_ARCH: String = SystemProperties::get_os_arch();
 
-	pub static OS_NAME: /* Java */ java::lang::String /**/ = SystemProperties::get_os_name();
+	pub static OS_NAME: String = SystemProperties::get_os_name();
 
-	pub static OS_VERSION: /* Java */ java::lang::String /**/ = SystemProperties::get_os_version();
+	pub static OS_VERSION: String = SystemProperties::get_os_version();
 
-	pub static PATH_SEPARATOR: /* Java */ java::lang::String /**/ = SystemProperties::get_path_separator();
+	pub static PATH_SEPARATOR: String = SystemProperties::get_path_separator();
 
-	pub static USER_COUNTRY: /* Java */ java::lang::String /**/ = SystemProperties::get_property(SystemProperties::USER_COUNTRY, |()|SystemProperties::get_property(SystemProperties::USER_REGION));
+	pub static USER_COUNTRY: String = SystemProperties::get_property(SystemProperties::USER_COUNTRY, || SystemProperties::get_property(SystemProperties::USER_REGION));
 
-	pub static USER_DIR: /* Java */ java::lang::String /**/ = SystemProperties::get_user_dir();
+	pub static USER_DIR: String = SystemProperties::get_user_dir();
 
-	pub static USER_HOME: /* Java */ java::lang::String /**/ = SystemProperties::get_user_home();
+	pub static USER_HOME: String = SystemProperties::get_user_home();
 
-	pub static USER_LANGUAGE: /* Java */ java::lang::String /**/ = SystemProperties::get_user_language();
+	pub static USER_LANGUAGE: String = SystemProperties::get_user_language();
 
-	pub static USER_NAME: /* Java */ java::lang::String /**/ = SystemProperties::get_user_name();
+	pub static USER_NAME: String = SystemProperties::get_user_name();
 
-	pub static USER_TIMEZONE: /* Java */ java::lang::String /**/ = SystemProperties::get_user_timezone();
+	pub static USER_TIMEZONE: String = SystemProperties::get_user_timezone();
 
 	pub static IS_JAVA_1_1: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.1");
 
@@ -221,52 +231,88 @@ impl SystemUtils {
 
 	pub static IS_OS_WINDOWS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX);
 
-	pub static IS_OS_WINDOWS_2000: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 2000");
+	pub static IS_OS_WINDOWS_2000: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 2000"));
 
-	pub static IS_OS_WINDOWS_2003: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 2003");
+	pub static IS_OS_WINDOWS_2003: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 2003"));
 
-	pub static IS_OS_WINDOWS_2008: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Server 2008");
+	pub static IS_OS_WINDOWS_2008: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Server 2008"));
 
-	pub static IS_OS_WINDOWS_2012: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Server 2012");
+	pub static IS_OS_WINDOWS_2012: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Server 2012"));
 
-	pub static IS_OS_WINDOWS_95: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 95");
+	pub static IS_OS_WINDOWS_95: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 95"));
 
-	pub static IS_OS_WINDOWS_98: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 98");
+	pub static IS_OS_WINDOWS_98: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 98"));
 
-	pub static IS_OS_WINDOWS_ME: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Me");
+	pub static IS_OS_WINDOWS_ME: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Me"));
 
-	pub static IS_OS_WINDOWS_NT: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " NT");
+	pub static IS_OS_WINDOWS_NT: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} NT"));
 
-	pub static IS_OS_WINDOWS_XP: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " XP");
+	pub static IS_OS_WINDOWS_XP: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} XP"));
 
-	pub static IS_OS_WINDOWS_VISTA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Vista");
+	pub static IS_OS_WINDOWS_VISTA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Vista"));
 
-	pub static IS_OS_WINDOWS_7: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 7");
+	pub static IS_OS_WINDOWS_7: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 7"));
 
-	pub static IS_OS_WINDOWS_8: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 8");
+	pub static IS_OS_WINDOWS_8: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 8"));
 
-	pub static IS_OS_WINDOWS_10: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 10");
+	pub static IS_OS_WINDOWS_10: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 10"));
 
-	pub static IS_OS_WINDOWS_11: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 11");
+	pub static IS_OS_WINDOWS_11: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 11"));
 
 	pub static IS_OS_ZOS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("z/OS");
 
-	pub static USER_HOME_KEY: /* Java */ java::lang::String /**/ = "user.home";
+	pub static USER_HOME_KEY: String = "user.home";
 
-	pub static USER_NAME_KEY: /* Java */ java::lang::String /**/ = "user.name";
+	pub static USER_NAME_KEY: String = "user.name";
 
-	pub static USER_DIR_KEY: /* Java */ java::lang::String /**/ = "user.dir";
+	pub static USER_DIR_KEY: String = "user.dir";
 
-	pub static JAVA_IO_TMPDIR_KEY: /* Java */ java::lang::String /**/ = "java.io.tmpdir";
+	pub static JAVA_IO_TMPDIR_KEY: String = "java.io.tmpdir";
 
-	pub static JAVA_HOME_KEY: /* Java */ java::lang::String /**/ = "java.home";
+	pub static JAVA_HOME_KEY: String = "java.home";
 
-	pub static AWT_TOOLKIT: /* Java */ java::lang::String /**/ = SystemProperties::get_awt_toolkit();
+	pub static AWT_TOOLKIT: String = SystemProperties::get_awt_toolkit();
 
-	pub fn get_environment_variable(&self, name: &/* Java */ java::lang::String /**/, default_value: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	// System property constants
+	// -----------------------------------------------------------------------
+	// These MUST be declared first. Other constants depend on this.
+	// Java version checks
+	// -----------------------------------------------------------------------
+	// These MUST be declared after those above as they depend on the
+	// values being set up
+	// Operating system checks
+	// -----------------------------------------------------------------------
+	// These MUST be declared after those above as they depend on the
+	// values being set up
+	// Please advise dev@commons.apache.org if you want another added
+	// or a mistake corrected
+	/// The constant {@code true} if this is z/OS.
+	/// <p>
+	/// The result depends on the value of the {@link #OS_NAME} constant.
+	/// </p>
+	/// <p>
+	/// The field will return {@code false} if {@link #OS_NAME} is {@code null}.
+	/// </p>
+	/// <p>
+	/// This value is initialized when the class is loaded.
+	/// </p>
+	/// @since 3.5
+	// Values on a z/OS system I tested (Gary Gregory - 2016-03-12)
+	// os.arch = s390x
+	// os.encoding = ISO8859_1
+	// os.name = z/OS
+	/// Gets an environment variable, defaulting to {@code defaultValue} if the variable cannot be read.
+	/// <p>
+	/// If a {@link SecurityException} is caught, the return value is {@code defaultValue} and a message is written to {@code System.err}.
+	/// </p>
+	/// @param name         the environment variable name.
+	/// @param defaultValue the default value.
+	/// @return the environment variable value or {@code defaultValue} if a security problem occurs.
+	/// @since 3.8
+	pub fn get_environment_variable(name: String, default_value: String) -> String {
 		let r0 = 'try0: {
 			/* final */ let value: String = System::getenv(name);
-			return  if value == null { default_value } else { value };
+			return if value == null { default_value } else { value };
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -274,123 +320,274 @@ impl SystemUtils {
 				// System.err.println("Caught a SecurityException reading the environment variable '" + name + "'.");
 				return default_value;
 			},
-			Err(e) => Err(e)?,
-			Ok => (),
+			Err(_) => {
+				// System.err.println("Caught a SecurityException reading the environment variable '" + name + "'.");
+				return default_value;
+			},
+			Ok(_) => {
+				return if value == null { default_value } else { value };
+			}
 		}
 	}
 
-	pub fn get_host_name(&self) -> /* Java */ java::lang::String /**/ {
-		return  if self.IS_OS_WINDOWS { System::getenv("COMPUTERNAME") } else { System::getenv("HOSTNAME") };
+	/// Gets the host name from an environment variable ({@code COMPUTERNAME} on Windows, {@code HOSTNAME} elsewhere).
+	/// <p>
+	/// If you want to know what the network stack says is the host name, you should use {@code InetAddress.getLocalHost().getHostName()}.
+	/// </p>
+	/// @return the host name. Will be {@code null} if the environment variable is not defined.
+	/// @since 3.6
+	pub fn get_host_name() -> String {
+		return if self.IS_OS_WINDOWS { System::getenv("COMPUTERNAME") } else { System::getenv("HOSTNAME") };
 	}
 
-	pub fn get_java_home(&self) -> /* Java */ java::io::File /**/ {
+	/// Gets the current Java home directory as a {@link File}.
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getJavaHome()
+	/// @since 2.1
+	pub fn get_java_home() -> /* Java */ java::io::File /**/ {
 		return File::new(&SystemProperties::get_java_home());
 	}
 
-	pub fn get_java_home_path(&self) -> /* Java */ java::nio::file::Path /**/ {
+	/// Gets the current Java home directory as a {@link File}.
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getJavaHome()
+	/// @since 3.18.0
+	pub fn get_java_home_path() -> /* Java */ java::nio::file::Path /**/ {
 		return Paths::get(&SystemProperties::get_java_home());
 	}
 
-	pub fn get_java_io_tmp_dir(&self) -> /* Java */ java::io::File /**/ {
+	/// Gets the current Java IO temporary directory as a {@link File}.
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getJavaIoTmpdir()
+	/// @since 2.1
+	pub fn get_java_io_tmp_dir() -> /* Java */ java::io::File /**/ {
 		return File::new(&SystemProperties::get_java_io_tmpdir());
 	}
 
-	pub fn get_java_io_tmp_dir_path(&self) -> /* Java */ java::nio::file::Path /**/ {
+	/// Gets the current Java IO temporary directory as a {@link Path}.
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getJavaIoTmpdir()
+	/// @since 3.18.0
+	pub fn get_java_io_tmp_dir_path() -> /* Java */ java::nio::file::Path /**/ {
 		return Paths::get(&SystemProperties::get_java_io_tmpdir());
 	}
 
-	fn get_java_version_matches(&self, version_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests if the Java version matches the version we are running.
+	/// <p>
+	/// The result depends on the value of the {@link #JAVA_SPECIFICATION_VERSION} constant.
+	/// </p>
+	/// @param versionPrefix the prefix for the Java version.
+	/// @return true if matches, or false if not or can't determine.
+	fn get_java_version_matches(version_prefix: String) -> bool {
 		return org::apache::commons::lang3::system_utils::SystemUtils::is_java_version_match(self.JAVA_SPECIFICATION_VERSION, version_prefix);
 	}
 
-	fn get_os_matches(&self, os_name_prefix: &/* Java */ java::lang::String /**/, os_version_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests if the operating system matches the given name prefix and version prefix.
+	/// <p>
+	/// The result depends on the value of the {@link #OS_NAME} and {@link #OS_VERSION} constants.
+	/// </p>
+	/// <p>
+	/// The method returns {@code false} if {@link #OS_NAME} or {@link #OS_VERSION} is {@code null}.
+	/// </p>
+	/// @param osNamePrefix    the prefix for the OS name.
+	/// @param osVersionPrefix the prefix for the version.
+	/// @return true if matches, or false if not or can't determine.
+	fn get_os_matches(os_name_prefix: String, os_version_prefix: String) -> bool {
 		return org::apache::commons::lang3::system_utils::SystemUtils::is_os_match(self.OS_NAME, self.OS_VERSION, os_name_prefix, os_version_prefix);
 	}
 
-	fn get_os_name_matches(&self, os_name_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests if the operating system matches the given string with a case-insensitive comparison.
+	/// <p>
+	/// The result depends on the value of the {@link #OS_NAME} constant.
+	/// </p>
+	/// <p>
+	/// The method returns {@code false} if {@link #OS_NAME} is {@code null}.
+	/// </p>
+	/// @param osNamePrefix the prefix for the OS name.
+	/// @return true if matches, or false if not or can't determine.
+	fn get_os_name_matches(os_name_prefix: String) -> bool {
 		return org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(self.OS_NAME, os_name_prefix);
 	}
 
-	pub fn get_user_dir(&self) -> /* Java */ java::io::File /**/ {
+	/// Gets the current user directory as a {@link File}.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#USER_DIR}.
+	/// </p>
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getUserDir()
+	/// @since 2.1
+	pub fn get_user_dir() -> /* Java */ java::io::File /**/ {
 		return File::new(&SystemProperties::get_user_dir());
 	}
 
-	pub fn get_user_dir_path(&self) -> /* Java */ java::nio::file::Path /**/ {
+	/// Gets the current user directory as a {@link Path}.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#USER_DIR}.
+	/// </p>
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getUserDir()
+	/// @since 3.18.0
+	pub fn get_user_dir_path() -> /* Java */ java::nio::file::Path /**/ {
 		return Paths::get(&SystemProperties::get_user_dir());
 	}
 
-	pub fn get_user_home(&self) -> /* Java */ java::io::File /**/ {
+	/// Gets the current user home directory as a {@link File}.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#USER_HOME}.
+	/// </p>
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getUserHome()
+	/// @since 2.1
+	pub fn get_user_home() -> /* Java */ java::io::File /**/ {
 		return File::new(&SystemProperties::get_user_home());
 	}
 
-	pub fn get_user_home_path(&self) -> /* Java */ java::nio::file::Path /**/ {
+	/// Gets the current user home directory as a {@link Path}.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#USER_HOME}.
+	/// </p>
+	/// @return a directory.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getUserHome()
+	/// @since 3.18.0
+	pub fn get_user_home_path() -> /* Java */ java::nio::file::Path /**/ {
 		return Paths::get(&SystemProperties::get_user_home());
 	}
 
-	pub fn get_user_name(&self) -> /* Java */ java::lang::String /**/ {
+	/// Gets the current user name.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#USER_NAME}.
+	/// </p>
+	/// @return a name.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getUserName()
+	/// @since 3.10
+	/// @deprecated Use {@link SystemProperties#getUserName()}.
+	pub fn get_user_name() -> String {
 		return SystemProperties::get_user_name();
 	}
 
-	pub fn get_user_name(&self, default_value: &/* Java */ java::lang::String /**/) -> /* Java */ java::lang::String /**/ {
+	/// Gets the user name.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#USER_NAME}.
+	/// </p>
+	/// @param defaultValue A default value.
+	/// @return a name.
+	/// @throws SecurityException if a security manager exists and its {@code checkPropertyAccess} method doesn't allow access to the specified system property.
+	/// @see SystemProperties#getUserName()
+	/// @since 3.10
+	/// @deprecated Use {@link SystemProperties#getUserName(String)}.
+	pub fn get_user_name(default_value: String) -> String {
 		return SystemProperties::get_user_name(default_value);
 	}
 
-	pub fn is_java_awt_headless(&self) -> bool {
+	/// Tests whether the {@link #JAVA_AWT_HEADLESS} value is {@code true}.
+	/// <p>
+	/// The result is based on the system property {@value SystemProperties#JAVA_AWT_HEADLESS}.
+	/// </p>
+	/// @return {@code true} if {@code JAVA_AWT_HEADLESS} is {@code "true"}, {@code false} otherwise.
+	/// @see #JAVA_AWT_HEADLESS
+	/// @since 2.1
+	/// @since Java 1.4
+	/// @deprecated Deprecated without replacement.
+	pub fn is_java_awt_headless() -> bool {
 		return Boolean::TRUE.toString().equals(self.JAVA_AWT_HEADLESS);
 	}
 
-	pub fn is_java_version_at_least(&self, required_version: &org::apache::commons::lang3::java_version::JavaVersion) -> bool {
+	/// Tests whether the Java version is at least the requested version.
+	/// <p>
+	/// The result is based on the system property saved in {@link #JAVA_SPECIFICATION_VERSION}.
+	/// </p>
+	/// @param requiredVersion the required version, for example 1.31f.
+	/// @return {@code true} if the actual version is equal or greater than the required version.
+	pub fn is_java_version_at_least(required_version: &JavaVersion) -> bool {
 		return self.JAVA_SPECIFICATION_VERSION_AS_ENUM != null && self.JAVA_SPECIFICATION_VERSION_AS_ENUM.at_least(required_version);
 	}
 
-	pub fn is_java_version_at_most(&self, required_version: &org::apache::commons::lang3::java_version::JavaVersion) -> bool {
+	/// Tests whether the Java version is at most the requested version.
+	/// <p>
+	/// The result is based on the system property saved in {@link #JAVA_SPECIFICATION_VERSION}.
+	/// </p>
+	/// @param requiredVersion the required version, for example 1.31f.
+	/// @return {@code true} if the actual version is equal or less than the required version.
+	/// @since 3.9
+	pub fn is_java_version_at_most(required_version: &JavaVersion) -> bool {
 		return self.JAVA_SPECIFICATION_VERSION_AS_ENUM != null && self.JAVA_SPECIFICATION_VERSION_AS_ENUM.at_most(required_version);
 	}
 
-	fn is_java_version_match(&self, version: &/* Java */ java::lang::String /**/, version_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests whether the Java version matches.
+	/// <p>
+	/// This method is package private instead of private to support unit test invocation.
+	/// </p>
+	/// @param version       the actual Java version.
+	/// @param versionPrefix the prefix for the expected Java version.
+	/// @return true if matches, or false if not or can't determine.
+	fn is_java_version_match(version: String, version_prefix: String) -> bool {
 		if version == null {
 			return false;
 		}
 		return version.startsWith(version_prefix);
 	}
 
-	fn is_os_match(&self, os_name: &/* Java */ java::lang::String /**/, os_version: &/* Java */ java::lang::String /**/, os_name_prefix: &/* Java */ java::lang::String /**/, os_version_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests whether the operating system matches.
+	/// <p>
+	/// This method is package private instead of private to support unit test invocation.
+	/// </p>
+	/// @param osName          the actual OS name.
+	/// @param osVersion       the actual OS version.
+	/// @param osNamePrefix    the prefix for the expected OS name.
+	/// @param osVersionPrefix the prefix for the expected OS version.
+	/// @return true if matches, or false if not or can't determine.
+	fn is_os_match(os_name: String, os_version: String, os_name_prefix: String, os_version_prefix: String) -> bool {
 		if os_name == null || os_version == null {
 			return false;
 		}
 		return org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(os_name, os_name_prefix) && org::apache::commons::lang3::system_utils::SystemUtils::is_os_version_match(os_version, os_version_prefix);
 	}
 
-	fn is_os_name_match(&self, os_name: &/* Java */ java::lang::String /**/, os_name_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests whether the operating system matches with a case-insensitive comparison.
+	/// <p>
+	/// This method is package private instead of private to support unit test invocation.
+	/// </p>
+	/// @param osName       the actual OS name.
+	/// @param osNamePrefix the prefix for the expected OS name.
+	/// @return true for a case-insensitive match, or false if not.
+	fn is_os_name_match(os_name: String, os_name_prefix: String) -> bool {
 		if os_name == null {
 			return false;
 		}
 		return Strings::org::apache::commons::lang3::strings::Strings::CI.starts_with(os_name, os_name_prefix);
 	}
 
-	fn is_os_version_match(&self, os_version: &/* Java */ java::lang::String /**/, os_version_prefix: &/* Java */ java::lang::String /**/) -> bool {
+	/// Tests whether the operating system version matches.
+	/// <p>
+	/// This method is package private instead of private to support unit test invocation.
+	/// </p>
+	/// @param osVersion       the actual OS version.
+	/// @param osVersionPrefix the prefix for the expected OS version.
+	/// @return true if matches, or false if not or can't determine.
+	fn is_os_version_match(os_version: String, os_version_prefix: String) -> bool {
 		if StringUtils::is_empty(os_version) {
 			return false;
 		}
 		// Compare parts of the version string instead of using String.startsWith(String) because otherwise
 		// osVersionPrefix 10.1 would also match osVersion 10.10
-		/* final */ let version_prefix_parts: Vec<String> = JavaVersion::split(os_version_prefix);
-		/* final */ let version_parts: Vec<String> = JavaVersion::split(os_version);
-		 {
-			let i: i32 = 0;
-			while i < Math::min(version_prefix_parts.length, version_parts.length) {
-				{
-					if !version_prefix_parts[i].equals(version_parts[i]) {
-						return false;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		/* final */ let version_prefix_parts: [String; _] = JavaVersion::split(os_version_prefix);
+		/* final */ let version_parts: [String; _] = JavaVersion::split(os_version);
+		for i in 0..Math::min(version_prefix_parts.length, version_parts.length) {
+			if !version_prefix_parts[i].equals(version_parts[i]) {
+				return false;
+			}
+		}
 		return true;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::system_utils::SystemUtils {
-	}
+	pub fn new() -> org::apache::commons::lang3::system_utils::SystemUtils {}
 }

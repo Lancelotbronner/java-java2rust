@@ -1,3 +1,5 @@
+/// This validator validates according to Java 10 syntax rules -- including incubator/preview/second preview features.
+/// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>
 pub struct Java10PreviewValidator;
 
 impl Java10PreviewValidator {

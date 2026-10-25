@@ -11,13 +11,13 @@ pub struct EclipseImportOrderingStrategy {
 }
 
 impl EclipseImportOrderingStrategy {
-	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> /* Java */ java::util::List /**/ {
-		let static_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let java_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let java_x_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let org_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let com_imports: NodeList<ImportDeclaration> = NodeList<>::new();
-		let other_imports: NodeList<ImportDeclaration> = NodeList<>::new();
+	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> Vec<com::github::javaparser::ast::node_list::NodeList> {
+		let static_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let java_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let java_x_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let org_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let com_imports: NodeList<ImportDeclaration> = NodeList::new();
+		let other_imports: NodeList<ImportDeclaration> = NodeList::new();
 		for import_declaration in nodes {
 			// Check if is a static import
 			if import_declaration.is_static() {

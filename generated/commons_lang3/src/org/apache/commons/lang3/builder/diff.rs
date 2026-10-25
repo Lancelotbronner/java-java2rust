@@ -4,38 +4,124 @@ use crate::org::apache::commons::lang3::ObjectUtils;
 use crate::org::apache::commons::lang3::reflect::TypeUtils;
 use crate::org::apache::commons::lang3::tuple::Pair;
 
+/// A {@link Diff} contains the differences between two {@link Diffable} class fields.
+/// <p>
+/// Typically, {@link Diff}s are retrieved by using a {@link DiffBuilder} to produce a {@link DiffResult}, containing the differences between two objects.
+/// </p>
+/// @param <T> The type of object contained within this {@link Diff}. Differences between primitive objects are stored as their Object wrapper equivalent.
+/// @since 3.3
+pub trait Diff: org::apache::commons::lang3::tuple::pair::Pair {
+	/// Gets the name of the field.
+	/// @return the field name.
+	fn get_field_name(&self) -> String;
+	/// Gets the type of the field.
+	/// @return the field type.
+	/// @deprecated Unused, will be removed in 4.0.0.
+	fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/;
+	/// Throws {@link UnsupportedOperationException}.
+	/// @param value
+	/// ignored.
+	/// @return Throws {@link UnsupportedOperationException}.
+	fn set_value(&self, value: T) -> T;
+}
+
 pub struct Diff<T> {
-	type: /* Java */ java::lang::reflect::Type /**/,
-	field_name: /* Java */ java::lang::String /**/,
+	type_: /* Java */ java::lang::reflect::Type /**/,
+	field_name: String,
+}
+
+impl org::apache::commons::lang3::tuple::pair::Pair for Diff {
+	/// Accepts this key and value as arguments to the given consumer.
+	/// @param <E> The kind of thrown exception or error.
+	/// @param consumer the consumer to call.
+	/// @throws E Thrown when the consumer fails.
+	/// @since 3.13.0
+	fn accept(&self, consumer: null)nullnull
+	/// Applies this key and value as arguments to the given function.
+	/// @param <V> The function return type.
+	/// @param <E> The kind of thrown exception or error.
+	/// @param function the consumer to call.
+	/// @return the function's return value.
+	/// @throws E Thrown when the consumer fails.
+	/// @since 3.13.0
+	fn apply(&self, function: null)nullnull
+	/// Compares the pair based on the left element followed by the right element.
+	/// The types must be {@link Comparable}.
+	/// @param other  the other pair, not null.
+	/// @return negative if this is less, zero if equal, positive if greater.
+	fn compare_to(&self, other: null)nullnull
+	/// Compares this pair to another based on the two elements.
+	/// @param obj  the object to compare to, null returns false.
+	/// @return true if the elements of the pair are equal.
+	fn equals(&self, obj: null)nullnull
+	/// Gets the key from this pair.
+	/// <p>This method implements the {@code Map.Entry} interface returning the
+	/// left element as the key.</p>
+	/// @return the left element as the key, may be null.
+	fn get_key(&self)nullnull
+	/// Gets the left element from this pair.
+	/// <p>When treated as a key-value pair, this is the key.</p>
+	/// @return the left element, may be null.
+	fn get_left(&self)null {}
+	/// Gets the right element from this pair.
+	/// <p>When treated as a key-value pair, this is the value.</p>
+	/// @return the right element, may be null.
+	fn get_right(&self)null {}
+	/// Gets the value from this pair.
+	/// <p>This method implements the {@code Map.Entry} interface returning the
+	/// right element as the value.</p>
+	/// @return the right element as the value, may be null.
+	fn get_value(&self)nullnull
+	/// Returns a suitable hash code.
+	/// <p>
+	/// The hash code follows the definition in {@code Map.Entry}.
+	/// </p>
+	/// @return the hash code.
+	fn hash_code(&self)nullnull
+	/// Returns a {@link String} representation of the {@link Diff}, with the
+	/// following format:
+	/// <pre>
+	/// [fieldname: left-value, right-value]
+	/// </pre>
+	/// @return the string representation.
+	fn to_string(&self) -> String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
+	/// Returns a {@link String} representation of the {@link Diff}, with the
+	/// following format:
+	/// <pre>
+	/// [fieldname: left-value, right-value]
+	/// </pre>
+	/// @return the string representation.
+	fn to_string(&self) -> String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
+}
+
+impl org::apache::commons::lang3::builder::diff::Diff for Diff {
+	/// Gets the name of the field.
+	/// @return the field name.
+	fn get_field_name(&self) -> String { self.field_name }
+	/// Gets the type of the field.
+	/// @return the field type.
+	/// @deprecated Unused, will be removed in 4.0.0.
+	fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/ { self.type_ }
+	/// Throws {@link UnsupportedOperationException}.
+	/// @param value
+	/// ignored.
+	/// @return Throws {@link UnsupportedOperationException}.
+	fn set_value(&self, value: T) -> T {
+		return Err(UnsupportedOperationException::new("Cannot alter Diff object."));
+	}
 }
 
 impl<T> Diff {
 	static serialVersionUID: i64 = 1;
 
-	fn new(field_name: &/* Java */ java::lang::String /**/) -> org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: String) -> org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), Diff.class).get(Diff.class.getTypeParameters()[0]), Object.class);
+		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), Diff.class).get(Diff.class.getTypeParameters()[0]), ().class);
 	}
 
-	fn new(field_name: &/* Java */ java::lang::String /**/, type: &/* Java */ java::lang::reflect::Type /**/) -> org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: String, type_: &/* Java */ java::lang::reflect::Type /**/) -> org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = Objects::requireNonNull(type);
-	}
-
-	pub fn get_field_name(&self) -> /* Java */ java::lang::String /**/ {
-		return self.field_name;
-	}
-
-	pub fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/ {
-		return self.type;
-	}
-
-	pub fn set_value(&self, value: &T) /* thrown(java.lang.UnsupportedOperationException) */ -> T {
-		return Err(UnsupportedOperationException::new("Cannot alter Diff object."));
-	}
-
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right());
+		self.type = Objects::requireNonNull(type_);
 	}
 }
 

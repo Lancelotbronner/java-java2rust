@@ -1,12 +1,19 @@
 use crate::com::github::javaparser::ast::body::RecordDeclaration;
+use crate::com::github::javaparser::ast::expr::SwitchExpr;
 use crate::com::github::javaparser::ast::validator::RecordAsTypeIdentifierNotAllowed;
 use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
 use crate::com::github::javaparser::ast::validator::Validator;
 use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::RecordDeclarationValidator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::SwitchExprValidator;
 
+/// This validator validates according to Java 14 syntax rules.
+/// @see <a href="https://openjdk.java.net/projects/jdk/14/">https://openjdk.java.net/projects/jdk/14/</a>
 pub struct Java14Validator {
-	record_as_type_identifier_not_allowed: com::github::javaparser::ast::validator::validator::Validator = RecordAsTypeIdentifierNotAllowed::new(),
-	record_declaration_validator: com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator<>::new(RecordDeclaration.class, RecordDeclarationValidator::new()),
+	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
+	var_also_in_lambda_parameters: com::github::javaparser::ast::validator::validator::Validator,
+	record_as_type_identifier_not_allowed: com::github::javaparser::ast::validator::validator::Validator,
+	record_declaration_validator: com::github::javaparser::ast::validator::validator::Validator,
+	switch_expr_validator: com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl Java14Validator {
@@ -22,9 +29,10 @@ impl Java14Validator {
 	             *     <li>Yield is now permitted within a switch expression.</li>
 	             * </ul>
 	             */ 
-			self.remove()?;
-			self.remove()?;
-			self.remove()?;
+			self.remove(no_switch_expressions)?;
+			self.remove(only_one_label_in_switch_case)?;
+			self.remove(no_yield)?;
+			self.add(self.switch_expr_validator);
 		}
 	}
 }

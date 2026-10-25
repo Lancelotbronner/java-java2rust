@@ -12,19 +12,17 @@ impl Removed {
 		self.element = element;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
-		return "Removed{" + self.element + '}';
+	pub fn to_string(&self) -> String {
+		return format!("Removed{{a0 = self.element}{a1 = '}'}");
 	}
 
-	pub fn equals(&self, o: &/* Java */ java::lang::Object /**/) -> bool {
+	pub fn equals(&self, o: ()) -> bool {
 		if self == o {
 			return true;
 		}
-	
 		if o == null || self.getClass() != o.getClass() {
 			return false;
 		}
-	
 		let removed: Removed = o as Removed;
 		return self.element.equals(removed.element);
 	}
@@ -37,20 +35,20 @@ impl Removed {
 		return self.element;
 	}
 
-	pub fn get_child(&self) /* thrown(java.lang.IllegalStateException) */ -> com::github::javaparser::ast::node::Node {
+	pub fn get_child(&self) -> com::github::javaparser::ast::node::Node {
 		if self.is_child() {
-			let csm_child: LexicalDifferenceCalculator.CsmChild = self.element as LexicalDifferenceCalculator.CsmChild;
+			let csm_child: CsmChild = self.element as CsmChild;
 			return csm_child.get_child();
 		}
-		return Err(IllegalStateException::new("Removed is not a " + LexicalDifferenceCalculator.CsmChild.class.getSimpleName()));
+		return Err(IllegalStateException::new(format!("Removed is not a {a0 = CsmChild.class.getSimpleName()}")));
 	}
 
-	pub fn get_token_type(&self) /* thrown(java.lang.IllegalStateException) */ -> i32 {
+	pub fn get_token_type(&self) -> i32 {
 		if self.is_token() {
 			let csm_token: CsmToken = self.element as CsmToken;
 			return csm_token.get_token_type();
 		}
-		return Err(IllegalStateException::new("Removed is not a " + CsmToken.class.getSimpleName()));
+		return Err(IllegalStateException::new(format!("Removed is not a {a0 = CsmToken.class.getSimpleName()}")));
 	}
 
 	pub fn is_added(&self) -> bool {
@@ -71,7 +69,7 @@ impl Removed {
 
 	pub fn is_primitive_type(&self) -> bool {
 		if self.is_child() {
-			let csm_child: LexicalDifferenceCalculator.CsmChild = self.element as LexicalDifferenceCalculator.CsmChild;
+			let csm_child: CsmChild = self.element as CsmChild;
 			return csm_child.get_child() instanceof PrimitiveType;
 		}
 		return false;

@@ -21,7 +21,8 @@ public class Main implements Runnable {
 	@Option(names = "--language")
 	private ParserConfiguration.LanguageLevel languageLevel = ParserConfiguration.LanguageLevel.JAVA_25;
 
-	static void main(String[] args) {
+	// public: exec-maven-plugin's reflective invocation requires a public main
+	public static void main(String[] args) {
 		int exitCode = new CommandLine(new Main()).execute(args);
 		System.exit(exitCode);
 	}

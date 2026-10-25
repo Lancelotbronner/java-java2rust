@@ -4,4 +4,53 @@ use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::expr::Expression;
 use java::util::function::Function;
 
-pub trait NodeWithArguments<N: com::github::javaparser::ast::node::Node>;
+/// A node with arguments.
+pub trait NodeWithArguments<N: com::github::javaparser::ast::node::Node> {
+	fn set_arguments(&self, arguments: &com::github::javaparser::ast::node_list::NodeList) -> N;
+
+	fn get_arguments(&self) -> com::github::javaparser::ast::node_list::NodeList;
+
+	fn get_argument(&self, i: i32) -> com::github::javaparser::ast::expr::expression::Expression {
+		return self.get_arguments().get(i);
+	}
+
+	fn add_argument(&self, arg: String) -> N {
+		return self.add_argument(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_expression(arg));
+	}
+
+	fn add_argument(&self, arg: &com::github::javaparser::ast::expr::expression::Expression) -> N {
+		self.get_arguments().add(arg);
+		return self as N;
+	}
+
+	fn set_argument(&self, i: i32, arg: &com::github::javaparser::ast::expr::expression::Expression) -> N {
+		self.get_arguments().set(i, arg)?;
+		return self as N;
+	}
+
+	/*
+	     * Returns the position of the argument in the object's argument list.
+	     */
+	fn get_argument_position(&self, argument: &com::github::javaparser::ast::expr::expression::Expression) -> i32 {
+		return self.get_argument_position(argument, |expr| expr)?;
+	}
+
+	/*
+	     * Returns the position of the {@code argument} in the object's argument
+	     * list, after converting the argument using the given {@code converter}
+	     * function.
+	     */
+	fn get_argument_position(&self, argument: &com::github::javaparser::ast::expr::expression::Expression, converter: &/* Java */ java::util::function::Function /**/) -> i32 {
+		if argument == null {
+			return Err(IllegalStateException::new());
+		}
+		for i in 0..self.get_arguments().size() {
+			let mut expression: Expression = self.get_arguments().get(i);
+			expression = converter.apply(expression);
+			if expression == argument {
+				return i;
+			}
+		}
+		return Err(IllegalStateException::new());
+	}
+}

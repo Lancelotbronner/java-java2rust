@@ -1,3 +1,8 @@
+/// Abstracts the concept of wrapping a checked exception as unchecked.
+/// <p>
+/// Subclasses should only be used to wrap checked exception.
+/// </p>
+/// @since 3.13.0
 pub struct UncheckedException;
 
 impl UncheckedException {

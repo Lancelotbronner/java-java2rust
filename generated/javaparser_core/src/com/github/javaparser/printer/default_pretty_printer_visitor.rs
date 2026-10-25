@@ -25,6 +25,7 @@ use java::util;
 use java::util::concurrent::atomic::AtomicBoolean;
 use java::util::regex::Pattern;
 
+/// Outputs the AST as formatted Java source code.
 pub struct DefaultPrettyPrinterVisitor {
 	configuration: com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
 	printer: com::github::javaparser::printer::source_printer::SourcePrinter,
@@ -42,16 +43,20 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer = printer;
 	}
 
-	pub fn to_string(&self) -> /* Java */ java::lang::String /**/ {
+	pub fn to_string(&self) -> String {
 		return self.printer.to_string();
 	}
 
+	/// Print a list of modifiers on a declaration.
+	/// By default, this simply outputs the string representations of the modifiers separated by spaces.
 	fn print_modifiers(&self, modifiers: &com::github::javaparser::ast::node_list::NodeList) {
 		if modifiers.size() > 0 {
-			self.printer.print(modifiers.stream().map(Modifier::getKeyword).map(Modifier.Keyword::asString).collect(&/* Java */ java::util::stream::Collectors /**/::joining(" ")) + " ");
+			self.printer.print(format!("{a0 = modifiers.stream().map(Modifier::getKeyword).map(Keyword::asString).collect(&/* Java */ java::util::stream::Collectors /**/::joining(" "))} "));
 		}
 	}
 
+	/// Print a list of body declarations.
+	/// By default, this outputs declarations surrounded with a newline before and after.
 	fn print_members(&self, members: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
 		for /* final */ member in members {
 			self.printer.println();
@@ -60,30 +65,27 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
+	/// Print a list of compact class members. This is similar to {@see printMembers} with the exception that the
+	/// empty lines preceding the first member and following the last member are not printed.
 	fn print_compact_class_members(&self, members: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
-		let member: BodyDeclaration<?>;
+		let mut member: BodyDeclaration<?>;
 		let size: i32 = members.size();
-		 {
-			let i: i32 = 0;
-			while i < size {
-				{
-					member = members.get(i);
-					if i > 0 {
-						// Only print the preceding line if this is not the first member in the list
-						self.printer.println();
-					}
-					member.accept(self, arg);
-					if i < size - 1 {
-						// Only print the following line if this is not the last member in the list
-						self.printer.println();
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..size {
+			member = members.get(i);
+			if i > 0 {
+				// Only print the preceding line if this is not the first member in the list
+				self.printer.println();
+			}
+			member.accept(self, arg);
+			if i < size - 1 {
+				// Only print the following line if this is not the last member in the list
+				self.printer.println();
+			}
+		}
 	}
 
+	/// Print a list of annotations on a member, i.e., a top-level or body declaration.
+	/// By default, this outputs each annotation on a separate line.
 	fn print_member_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
 		if annotations.is_empty() {
 			return;
@@ -94,11 +96,15 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	fn print_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList, prefix_witha_space: bool, arg: &/* Java */ java::lang::Void /**/) {
+	/// Prints a list of annotations.
+	/// By default, outputs the {@code annotations} followed by spaces.
+	/// If {@code prefixWithASpace} is set, outputs an additional space at the beginning if there are annotations
+	/// to output.
+	fn print_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList, prefix_with_a_space: bool, arg: &/* Java */ java::lang::Void /**/) {
 		if annotations.is_empty() {
 			return;
 		}
-		if prefix_witha_space {
+		if prefix_with_a_space {
 			self.printer.print(" ");
 		}
 		for annotation in annotations {
@@ -107,53 +113,58 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
+	/// Print type arguments.
+	/// This outputs type arguments using the {@code <T1, ..., Tn>} syntax.
 	fn print_type_args(&self, node_with_type_arguments: &com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments, arg: &/* Java */ java::lang::Void /**/) {
 		let type_arguments: NodeList<Type> = node_with_type_arguments.get_type_arguments().orElse(null);
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(type_arguments) {
 			self.printer.print("<");
-			 {
-				/* final */ let i: Iterator<Type> = type_arguments.iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Type> = type_arguments.iterator();
+				while i.hasNext() {
 					/* final */ let t: Type = i.next();
 					t.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 			self.printer.print(">");
 		}
 	}
 
+	/// Print type parameters.
+	/// This outputs type parameters using the {@code <T1 [extends ...] [super...], ..., Tn>} syntax.
 	fn print_type_parameters(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			self.printer.print("<");
-			 {
-				/* final */ let i: Iterator<TypeParameter> = args.iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<TypeParameter> = args.iterator();
+				while i.hasNext() {
 					/* final */ let t: TypeParameter = i.next();
 					t.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 			self.printer.print(">");
 		}
 	}
 
-	fn print_arguments<T: com::github::javaparser::ast::expr::expression::Expression>(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.IllegalStateException) */ {
+	/// Outputs arguments to a method/constructor call.
+	/// This outputs arguments using the {@code (arg1, ..., argn)} syntax,
+	/// using either one-line or multi-line argument lists.
+	fn print_arguments<T>(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.IllegalStateException) */ {
 		self.printer.print("(");
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			let column_align_parameters: bool = (args.size() > 1) && self.get_option(ConfigOption::COLUMN_ALIGN_PARAMETERS).isPresent();
 			if column_align_parameters {
 				self.printer.indent_with_align_to(self.printer.get_cursor().column);
 			}
-			 {
-				/* final */ let i: Iterator<T> = args.iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<T> = args.iterator();
+				while i.hasNext() {
 					/* final */ let e: T = i.next();
 					e.accept(self, arg);
 					if i.hasNext() {
@@ -165,8 +176,7 @@ impl DefaultPrettyPrinterVisitor {
 						}
 					}
 				}
-			 }
-	
+			}
 			if column_align_parameters {
 				self.printer.unindent()?;
 			}
@@ -174,50 +184,65 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer.print(")");
 	}
 
-	fn print_pre_post_fix_optional_list(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/, prefix: &/* Java */ java::lang::String /**/, separator: &/* Java */ java::lang::String /**/, postfix: &/* Java */ java::lang::String /**/) {
+	/// General list output functionality - no output for empty lists.
+	/// This outputs nothing if {@code args} is empty, and {@code prefix args[0] separator ... separator arg[n] suffix}
+	/// otherwise.
+	/// @param args the nodes to output
+	/// @param arg ignored
+	/// @param prefix prefix for the list output
+	/// @param separator seperator between the list items
+	/// @param postfix suffix for the list output
+	fn print_pre_post_fix_optional_list(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/, prefix: String, separator: String, postfix: String) {
 		if !args.is_empty() {
 			self.printer.print(prefix);
-			 {
-				/* final */ let i: Iterator<? extends Visitable> = args.iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<? extends Visitable> = args.iterator();
+				while i.hasNext() {
 					/* final */ let v: Visitable = i.next();
 					v.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(separator);
 					}
 				}
-			 }
-	
+			}
 			self.printer.print(postfix);
 		}
 	}
 
-	fn print_pre_post_fix_required_list(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/, prefix: &/* Java */ java::lang::String /**/, separator: &/* Java */ java::lang::String /**/, postfix: &/* Java */ java::lang::String /**/) {
+	/// General list output functionality with output for empty lists.
+	/// This outputs @{code prefix suffix} if {@code args} is empty, and {@code prefix args[0] separator ... separator arg[n] suffix}
+	/// otherwise.
+	/// @param args the nodes to output
+	/// @param arg ignored
+	/// @param prefix prefix for the list output
+	/// @param separator seperator between the list items
+	/// @param postfix suffix for the list output
+	fn print_pre_post_fix_required_list(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/, prefix: String, separator: String, postfix: String) {
 		self.printer.print(prefix);
 		if !args.is_empty() {
-			 {
-				/* final */ let i: Iterator<? extends Visitable> = args.iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<? extends Visitable> = args.iterator();
+				while i.hasNext() {
 					/* final */ let v: Visitable = i.next();
 					v.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(separator);
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(postfix);
 	}
 
+	/// Output a comment, if any.
 	fn print_comment(&self, comment: &/* Java */ java::util::Optional /**/, arg: &/* Java */ java::lang::Void /**/) {
-		comment.ifPresent(|c|c.accept(self, arg));
+		comment.ifPresent(|c| c.accept(self, arg));
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
-		if n.get_parsed() == UNPARSABLE {
+		if n.get_parsed() == Parsedness::Unparsable {
 			self.printer.println("???");
 			return;
 		}
@@ -225,18 +250,17 @@ impl DefaultPrettyPrinterVisitor {
 			n.get_package_declaration().get().accept(self, arg);
 		}
 		self.print_imports(&n.get_imports(), arg);
-		 {
-			/* final */ let i: Iterator<TypeDeclaration<?>> = n.get_types().iterator();
-			while i.hasNext(){
+		{
+			/* final */ let mut i: Iterator<TypeDeclaration<?>> = n.get_types().iterator();
+			while i.hasNext() {
 				i.next().accept(self, arg);
 				self.printer.println();
 				if i.hasNext() {
 					self.printer.println();
 				}
 			}
-		 }
-	
-		n.get_module().ifPresent(|m|m.accept(self, arg));
+		}
+		n.get_module().ifPresent(|m| m.accept(self, arg));
 		self.print_orphan_comments_ending(n);
 	}
 
@@ -290,45 +314,42 @@ impl DefaultPrettyPrinterVisitor {
 			self.print_type_parameters(&n.get_type_parameters(), arg);
 			if !n.get_extended_types().is_empty() {
 				self.printer.print(" extends ");
-				 {
-					/* final */ let i: Iterator<ClassOrInterfaceType> = n.get_extended_types().iterator();
-					while i.hasNext(){
+				{
+					/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_extended_types().iterator();
+					while i.hasNext() {
 						/* final */ let c: ClassOrInterfaceType = i.next();
 						c.accept(self, arg);
 						if i.hasNext() {
 							self.printer.print(", ");
 						}
 					}
-				 }
-	
+				}
 			}
 			if !n.get_implemented_types().is_empty() {
 				self.printer.print(" implements ");
-				 {
-					/* final */ let i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
-					while i.hasNext(){
+				{
+					/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
+					while i.hasNext() {
 						/* final */ let c: ClassOrInterfaceType = i.next();
 						c.accept(self, arg);
 						if i.hasNext() {
 							self.printer.print(", ");
 						}
 					}
-				 }
-	
+				}
 			}
 			if !n.get_permitted_types().is_empty() {
 				self.printer.print(" permits ");
-				 {
-					/* final */ let i: Iterator<ClassOrInterfaceType> = n.get_permitted_types().iterator();
-					while i.hasNext(){
+				{
+					/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_permitted_types().iterator();
+					while i.hasNext() {
 						/* final */ let c: ClassOrInterfaceType = i.next();
 						c.accept(self, arg);
 						if i.hasNext() {
 							self.printer.print(", ");
 						}
 					}
-				 }
-	
+				}
 			}
 			self.printer.println(" {");
 			self.printer.indent()?;
@@ -357,32 +378,30 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_type_parameters(&n.get_type_parameters(), arg);
 		self.printer.print("(");
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_parameters()) {
-			 {
-				/* final */ let i: Iterator<Parameter> = n.get_parameters().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Parameter> = n.get_parameters().iterator();
+				while i.hasNext() {
 					/* final */ let p: Parameter = i.next();
 					p.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(")");
 		if !n.get_implemented_types().is_empty() {
 			self.printer.print(" implements ");
-			 {
-				/* final */ let i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
+				while i.hasNext() {
 					/* final */ let c: ClassOrInterfaceType = i.next();
 					c.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.println(" {");
 		self.printer.indent()?;
@@ -399,8 +418,8 @@ impl DefaultPrettyPrinterVisitor {
 		if self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() && self.get_option(ConfigOption::PRINT_JAVADOC).isPresent() {
 			self.printer.println(&n.get_header());
 			/* final */ let comment_content: String = com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_string());
-			let lines: Vec<String> = comment_content.split("\\R");
-			let stripped_lines: List<String> = ArrayList<>::new();
+			let lines: [String; _] = comment_content.split("\\R");
+			let stripped_lines: Vec<String> = ArrayList::new();
 			for line in lines {
 				/* final */ let trimmed_line: String = line.trim();
 				if trimmed_line.startsWith("*") {
@@ -409,9 +428,9 @@ impl DefaultPrettyPrinterVisitor {
 				line = com::github::javaparser::utils::utils::Utils::trim_trailing_spaces(line);
 				stripped_lines.add(line);
 			}
-			let skipping_leading_empty_lines: bool = true;
-			let prepend_empty_line: bool = false;
-			let prepend_space: bool = stripped_lines.stream().anyMatch(|line|!line.isEmpty() && !line.startsWith(" "));
+			let mut skipping_leading_empty_lines: bool = true;
+			let mut prepend_empty_line: bool = false;
+			let prepend_space: bool = stripped_lines.stream().anyMatch(|line| !line.isEmpty() && !line.startsWith(" "));
 			for line in stripped_lines {
 				if line.isEmpty() {
 					if !skipping_leading_empty_lines {
@@ -430,7 +449,7 @@ impl DefaultPrettyPrinterVisitor {
 					self.printer.println(line);
 				}
 			}
-			self.printer.println(" " + n.get_footer());
+			self.printer.println(format!(" {a0 = n.get_footer()}"));
 		}
 	}
 
@@ -457,17 +476,16 @@ impl DefaultPrettyPrinterVisitor {
 		n.get_name().accept(self, arg);
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_type_bound()) {
 			self.printer.print(" extends ");
-			 {
-				/* final */ let i: Iterator<ClassOrInterfaceType> = n.get_type_bound().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_type_bound().iterator();
+				while i.hasNext() {
 					/* final */ let c: ClassOrInterfaceType = i.next();
 					c.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(" & ");
 					}
 				}
-			 }
-	
+			}
 		}
 	}
 
@@ -479,14 +497,14 @@ impl DefaultPrettyPrinterVisitor {
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::type::array_type::ArrayType, arg: &/* Java */ java::lang::Void /**/) {
-		/* final */ let array_type_buffer: List<ArrayType> = LinkedList<>::new();
-		let type: Type = n;
-		while type instanceof ArrayType {
-			/* final */ let array_type: ArrayType = type as ArrayType;
+		/* final */ let array_type_buffer: Vec<ArrayType> = LinkedList::new();
+		let mut type_: Type = n;
+		while type_ instanceof ArrayType {
+			/* final */ let array_type: ArrayType = type_ as ArrayType;
 			array_type_buffer.add(array_type);
-			type = array_type.get_component_type();
+			type_ = array_type.get_component_type();
 		}
-		type.accept(self, arg);
+		type_.accept(self, arg);
 		for array_type in array_type_buffer {
 			self.print_annotations(&array_type.get_annotations(), true, arg);
 			self.printer.print("[]");
@@ -506,7 +524,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
-		let is_first: bool = true;
+		let mut is_first: bool = true;
 		for element in n.get_elements() {
 			if is_first {
 				is_first = false;
@@ -521,7 +539,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), true, arg);
-		let is_first: bool = true;
+		let mut is_first: bool = true;
 		for element in n.get_elements() {
 			if is_first {
 				is_first = false;
@@ -547,8 +565,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &/* Java */ java::lang::Void /**/) {
-	// Nothing to print
+	pub fn visit(&self, n: &com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &/* Java */ java::lang::Void /**/) {// Nothing to print
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
@@ -558,23 +575,22 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_modifiers(&n.get_modifiers());
 		if !n.get_variables().is_empty() {
 			let maximum_common_type: Optional<Type> = n.get_maximum_common_type();
-			maximum_common_type.ifPresent(|t|t.accept(self, arg));
+			maximum_common_type.ifPresent(|t| t.accept(self, arg));
 			if !maximum_common_type.isPresent() {
 				self.printer.print("???");
 			}
 		}
 		self.printer.print(" ");
-		 {
-			/* final */ let i: Iterator<VariableDeclarator> = n.get_variables().iterator();
-			while i.hasNext(){
+		{
+			/* final */ let mut i: Iterator<VariableDeclarator> = n.get_variables().iterator();
+			while i.hasNext() {
 				/* final */ let var: VariableDeclarator = i.next();
 				var.accept(self, arg);
 				if i.hasNext() {
 					self.printer.print(", ");
 				}
 			}
-		 }
-	
+		}
 		self.printer.print(";");
 	}
 
@@ -582,25 +598,18 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_name().accept(self, arg);
-		n.findAncestor(NodeWithVariables.class).ifPresent(|ancestor|(ancestor as NodeWithVariables<?>).get_maximum_common_type().ifPresent(|common_type|{
-			/* final */ let type: Type = n.get_type();
-			let array_type: ArrayType = null;
-			 {
-				let i: i32 = common_type.get_array_level();
-				while i < type.get_array_level() {
-					{
-						if array_type == null {
-							array_type = type as ArrayType;
-						} else {
-							array_type = array_type.get_component_type() as ArrayType;
-						}
-						self.print_annotations(&array_type.get_annotations(), true, arg);
-						self.printer.print("[]");
-					}
-					i += 1;
-				 }
-			 }
-	
+		n.find_ancestor(NodeWithVariables.class).if_present(|ancestor| (ancestor as NodeWithVariables<?>).get_maximum_common_type().ifPresent(|common_type| {
+			/* final */ let type_: Type = n.get_type();
+			let mut array_type: ArrayType = null;
+			for i in common_type.get_array_level()..type_.get_array_level() {
+				if array_type == null {
+					array_type = type_ as ArrayType;
+				} else {
+					array_type = array_type.get_component_type() as ArrayType;
+				}
+				self.print_annotations(&array_type.get_annotations(), true, arg);
+				self.printer.print("[]");
+			}
 		}));
 		if n.get_initializer().isPresent() {
 			self.printer.print(" = ");
@@ -621,21 +630,19 @@ impl DefaultPrettyPrinterVisitor {
 			} else {
 				self.printer.print(" ");
 			}
-			 {
-				/* final */ let i: Iterator<Expression> = n.get_values().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Expression> = n.get_values().iterator();
+				while i.hasNext() {
 					/* final */ let expr: Expression = i.next();
 					expr.accept(self, arg);
 					if i.hasNext() {
-						self.printer.print( if multi_line { "," } else { ", " });
+						self.printer.print(if multi_line { "," } else { ", " });
 						if multi_line {
 							self.printer.println();
 						}
-	
 					}
 				}
-			 }
-	
+			}
 			if multi_line {
 				self.printer.println();
 				self.printer.unindent()?;
@@ -648,8 +655,12 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer.print("}");
 	}
 
+	/// Should the given array initializer expression be output on multiple lines,
+	/// as an array of annotations?
+	/// @return true iff the {@code INDENT_PRINT_ARRAYS_OF_ANNOTATIONS} is set
+	/// and the array consists of {@code AnnotationExpr} entries.
 	fn do_print_as_array_of_annotations(&self, n: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> bool {
-		return self.get_option(ConfigOption::INDENT_PRINT_ARRAYS_OF_ANNOTATIONS).isPresent() && n.get_values().stream().allMatch(|s|s instanceof AnnotationExpr);
+		return self.get_option(ConfigOption::INDENT_PRINT_ARRAYS_OF_ANNOTATIONS).isPresent() && n.get_values().stream().allMatch(|s| s instanceof AnnotationExpr);
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::type::void_type::VoidType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
@@ -708,6 +719,7 @@ impl DefaultPrettyPrinterVisitor {
 		n.get_value().accept(self, arg);
 	}
 
+	/// work in progress for issue-545
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
@@ -835,7 +847,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("\"\"\"");
 		self.printer.indent()?;
-		n.strip_indent_of_lines().forEach(|line|{
+		n.strip_indent_of_lines().forEach(|line| {
 			self.printer.println();
 			self.printer.print(line);
 		});
@@ -885,10 +897,10 @@ impl DefaultPrettyPrinterVisitor {
 		let column_align_first_method_chain: AtomicBoolean = AtomicBoolean::new();
 		if self.get_option(ConfigOption::COLUMN_ALIGN_FIRST_METHOD_CHAIN).isPresent() {
 			// pick the kind of expressions where vertically aligning method calls is okay.
-			if n.findAncestor(Statement.class).map(|p|p.isReturnStmt() || p.isThrowStmt() || p.isAssertStmt() || p.isExpressionStmt()).orElse(false) {
+			if n.find_ancestor(Statement.class).map(|p| p.is_return_stmt() || p.is_throw_stmt() || p.is_assert_stmt() || p.is_expression_stmt()).or_else(false) {
 				// search for first parent that does not have its child as scope
-				let c: Node = n;
-				let p: Optional<Node> = c.get_parent_node();
+				let mut c: Node = n;
+				let mut p: Optional<Node> = c.get_parent_node();
 				while p.isPresent() && p.filter(NodeWithTraversableScope.class::isInstance).map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope).map(c::equals).orElse(false) {
 					c = p.get();
 					p = c.get_parent_node();
@@ -901,7 +913,7 @@ impl DefaultPrettyPrinterVisitor {
 		// this means we do not start reindenting for alignment or we undo it
 		let last_method_in_call_chain: AtomicBoolean = AtomicBoolean::new(true);
 		if column_align_first_method_chain.get() {
-			let node: Node = n;
+			let mut node: Node = n;
 			while node.get_parent_node().filter(NodeWithTraversableScope.class::isInstance).map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope).map(node::equals).orElse(false) {
 				node = node.get_parent_node().orElseThrow(AssertionError::new);
 				if node instanceof MethodCallExpr {
@@ -914,7 +926,7 @@ impl DefaultPrettyPrinterVisitor {
 		// this means that we probably started reindenting for alignment there
 		let method_call_with_scope_in_scope: AtomicBoolean = AtomicBoolean::new();
 		if column_align_first_method_chain.get() {
-			let s: Optional<Expression> = n.get_scope();
+			let mut s: Optional<Expression> = n.get_scope();
 			while s.filter(NodeWithTraversableScope.class::isInstance).isPresent() {
 				let parent_scope: Optional<Expression> = s.map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope);
 				if s.filter(MethodCallExpr.class::isInstance).isPresent() && parent_scope.isPresent() {
@@ -926,7 +938,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 		// we have a scope
 		// this means we are not the first method in the chain
-		n.get_scope().ifPresent(|scope|{
+		n.get_scope().ifPresent(|scope| {
 			scope.accept(self, arg);
 			if column_align_first_method_chain.get() {
 				if method_call_with_scope_in_scope.get() {
@@ -1005,39 +1017,37 @@ impl DefaultPrettyPrinterVisitor {
 		}
 		n.get_name().accept(self, arg);
 		self.printer.print("(");
-		n.get_receiver_parameter().ifPresent(|rp|{
+		n.get_receiver_parameter().ifPresent(|rp| {
 			rp.accept(self, arg);
 			if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_parameters()) {
 				self.printer.print(", ");
 			}
 		});
 		if !n.get_parameters().is_empty() {
-			 {
-				/* final */ let i: Iterator<Parameter> = n.get_parameters().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Parameter> = n.get_parameters().iterator();
+				while i.hasNext() {
 					/* final */ let p: Parameter = i.next();
 					p.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(")");
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_thrown_exceptions()) {
 			self.printer.print(" throws ");
-			 {
-				/* final */ let i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
+				while i.hasNext() {
 					/* final */ let name: ReferenceType = i.next();
 					name.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(" ");
 		n.get_body().accept(self, arg);
@@ -1055,17 +1065,16 @@ impl DefaultPrettyPrinterVisitor {
 		n.get_name().accept(self, arg);
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_thrown_exceptions()) {
 			self.printer.print(" throws ");
-			 {
-				/* final */ let i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
+				while i.hasNext() {
 					/* final */ let name: ReferenceType = i.next();
 					name.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(" ");
 		n.get_body().accept(self, arg);
@@ -1084,39 +1093,37 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer.print(" ");
 		n.get_name().accept(self, arg);
 		self.printer.print("(");
-		n.get_receiver_parameter().ifPresent(|rp|{
+		n.get_receiver_parameter().ifPresent(|rp| {
 			rp.accept(self, arg);
 			if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_parameters()) {
 				self.printer.print(", ");
 			}
 		});
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_parameters()) {
-			 {
-				/* final */ let i: Iterator<Parameter> = n.get_parameters().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Parameter> = n.get_parameters().iterator();
+				while i.hasNext() {
 					/* final */ let p: Parameter = i.next();
 					p.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(")");
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_thrown_exceptions()) {
 			self.printer.print(" throws ");
-			 {
-				/* final */ let i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
+				while i.hasNext() {
 					/* final */ let name: ReferenceType = i.next();
 					name.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		if !n.get_body().isPresent() {
 			self.printer.print(";");
@@ -1179,20 +1186,19 @@ impl DefaultPrettyPrinterVisitor {
 		}
 		self.print_modifiers(&n.get_modifiers());
 		if !n.get_variables().is_empty() {
-			n.get_maximum_common_type().ifPresent(|t|t.accept(self, arg));
+			n.get_maximum_common_type().ifPresent(|t| t.accept(self, arg));
 		}
 		self.printer.print(" ");
-		 {
-			/* final */ let i: Iterator<VariableDeclarator> = n.get_variables().iterator();
-			while i.hasNext(){
+		{
+			/* final */ let mut i: Iterator<VariableDeclarator> = n.get_variables().iterator();
+			while i.hasNext() {
 				/* final */ let v: VariableDeclarator = i.next();
 				v.accept(self, arg);
 				if i.hasNext() {
 					self.printer.print(", ");
 				}
 			}
-		 }
-	
+		}
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
@@ -1285,22 +1291,21 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		// old/new switch
-		/* final */ let separator: String =  if (n.get_type() == SwitchEntry::com::github::javaparser::ast::stmt::switch_entry::Type::STATEMENT_GROUP) { ":" } else { " ->" };
+		/* final */ let separator: String = if (n.get_type() == SwitchEntry::Type::STATEMENT_GROUP) { ":" } else { " ->" };
 		if com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_labels()) {
-			self.printer.print("default" + separator);
+			self.printer.print(format!("default{separator}"));
 		} else {
 			self.printer.print("case ");
-			 {
-				/* final */ let i: Iterator<Expression> = n.get_labels().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Expression> = n.get_labels().iterator();
+				while i.hasNext() {
 					/* final */ let label: Expression = i.next();
 					label.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 			// `case null, default -> ...` added in JEP 441
 			if n.get_labels().is_non_empty() && n.is_default() {
 				self.printer.print(", default");
@@ -1326,7 +1331,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("break");
-		n.get_label().ifPresent(|l|self.printer.print(" ").print(&l.get_identifier()));
+		n.get_label().ifPresent(|l| self.printer.print(" ").print(&l.get_identifier()));
 		self.printer.print(";");
 	}
 
@@ -1358,27 +1363,26 @@ impl DefaultPrettyPrinterVisitor {
 		n.get_name().accept(self, arg);
 		if !n.get_implemented_types().is_empty() {
 			self.printer.print(" implements ");
-			 {
-				/* final */ let i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
+				while i.hasNext() {
 					/* final */ let c: ClassOrInterfaceType = i.next();
 					c.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.println(" {");
 		self.printer.indent()?;
 		if n.get_entries().is_non_empty() {
 			// Either we hit the constant amount limit in the configurations, or any of the constants has a comment
-			/* final */ let align_vertically: bool = n.get_entries().size() > self.get_option(ConfigOption::MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY).get().as_integer() || n.get_entries().stream().anyMatch(|e|e.get_comment().isPresent());
+			/* final */ let align_vertically: bool = n.get_entries().size() > self.get_option(ConfigOption::MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY).get().as_integer() || n.get_entries().stream().anyMatch(|e| e.get_comment().isPresent());
 			self.printer.println();
-			 {
-				/* final */ let i: Iterator<EnumConstantDeclaration> = n.get_entries().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<EnumConstantDeclaration> = n.get_entries().iterator();
+				while i.hasNext() {
 					/* final */ let e: EnumConstantDeclaration = i.next();
 					e.accept(self, arg);
 					if i.hasNext() {
@@ -1389,8 +1393,7 @@ impl DefaultPrettyPrinterVisitor {
 						}
 					}
 				}
-			 }
-	
+			}
 		}
 		if !n.get_members().is_empty() {
 			self.printer.println(";");
@@ -1439,8 +1442,7 @@ impl DefaultPrettyPrinterVisitor {
 		if // block statement should start on the same line
 		then_block {
 			self.printer.print(") ");
-		}
-		else {
+		}else {
 			self.printer.println(")");
 			self.printer.indent()?;
 		}
@@ -1448,32 +1450,26 @@ impl DefaultPrettyPrinterVisitor {
 		if !then_block {
 			self.printer.unindent()?;
 		}
-	
 		if n.get_else_stmt().isPresent() {
 			if then_block {
 				self.printer.print(" ");
+			}else {self.printer.println();
 			}
-			else {self.printer.println();
-			}
-	
 			/* final */ let else_if: bool = n.get_else_stmt().orElse(null) instanceof IfStmt;
 			/* final */ let else_block: bool = n.get_else_stmt().orElse(null) instanceof BlockStmt;
 			if // put chained if and start of block statement on a same level
 			else_if || else_block {
 				self.printer.print("else ");
-			}
-			else {
+			}else {
 				self.printer.println("else");
 				self.printer.indent()?;
 			}
 			if n.get_else_stmt().isPresent() {
 				n.get_else_stmt().get().accept(self, arg);
 			}
-	
 			if !(else_if || else_block) {
 				self.printer.unindent()?;
 			}
-	
 		}
 	}
 
@@ -1490,7 +1486,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("continue");
-		n.get_label().ifPresent(|l|self.printer.print(" ").print(&l.get_identifier()));
+		n.get_label().ifPresent(|l| self.printer.print(" ").print(&l.get_identifier()));
 		self.printer.print(";");
 	}
 
@@ -1520,17 +1516,16 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("for (");
 		if n.get_initialization() != null {
-			 {
-				/* final */ let i: Iterator<Expression> = n.get_initialization().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Expression> = n.get_initialization().iterator();
+				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
 					e.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print("; ");
 		if n.get_compare().isPresent() {
@@ -1538,17 +1533,16 @@ impl DefaultPrettyPrinterVisitor {
 		}
 		self.printer.print("; ");
 		if n.get_update() != null {
-			 {
-				/* final */ let i: Iterator<Expression> = n.get_update().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<Expression> = n.get_update().iterator();
+				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
 					e.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(") ");
 		n.get_body().accept(self, arg);
@@ -1578,7 +1572,7 @@ impl DefaultPrettyPrinterVisitor {
 		if !n.get_resources().is_empty() {
 			self.printer.print("(");
 			let resources: Iterator<Expression> = n.get_resources().iterator();
-			let first: bool = true;
+			let mut first: bool = true;
 			while resources.hasNext() {
 				resources.next().accept(self, arg);
 				if resources.hasNext() {
@@ -1670,17 +1664,16 @@ impl DefaultPrettyPrinterVisitor {
 		n.get_name().accept(self, arg);
 		self.printer.print("(");
 		if n.get_pairs() != null {
-			 {
-				/* final */ let i: Iterator<MemberValuePair> = n.get_pairs().iterator();
-				while i.hasNext(){
+			{
+				/* final */ let mut i: Iterator<MemberValuePair> = n.get_pairs().iterator();
+				while i.hasNext() {
 					/* final */ let m: MemberValuePair = i.next();
 					m.accept(self, arg);
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
 				}
-			 }
-	
+			}
 		}
 		self.printer.print(")");
 	}
@@ -1706,21 +1699,14 @@ impl DefaultPrettyPrinterVisitor {
 		}
 		/* final */ let comment_content: String = com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_string());
 		// as BlockComment should not be formatted, -1 to preserve any trailing empty line if present
-		let lines: Vec<String> = comment_content.split("\\R", -1);
+		let lines: [String; _] = comment_content.split("\\R", -1);
 		self.printer.print(&n.get_header());
-		 {
-			let i: i32 = 0;
-			while i < (lines.length - 1) {
-				{
-					self.printer.print(lines[i]);
-					// Avoids introducing indentation in blockcomments. ie: do not use println() as it would trigger indentation
-					// at the next print call.
-					self.printer.print(&self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_value());
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..(lines.length - 1) {
+			self.printer.print(lines[i]);
+			// Avoids introducing indentation in blockcomments. ie: do not use println() as it would trigger indentation
+			// at the next print call.
+			self.printer.print(&self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_value());
+		}
 		// last line is not followed by a newline, and simply terminated with `*/`
 		self.printer.print(lines[lines.length - 1]);
 		self.printer.println(&n.get_footer());
@@ -1731,22 +1717,15 @@ impl DefaultPrettyPrinterVisitor {
 			return;
 		}
 		/* final */ let comment_content: String = com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_string());
-		let lines: Vec<String> = comment_content.split("\\R");
-		 {
-			let i: i32 = 0;
-			while i < (lines.length - 1) {
-				{
-					self.printer.print(&n.get_header());
-					self.printer.print(lines[i]);
-					// Avoids introducing indentation in markdown comments. ie: do not use println() as it would trigger
-					// indentation
-					// at the next print call.
-					self.printer.print(&self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_value());
-				}
-				i += 1;
-			 }
-		 }
-	
+		let lines: [String; _] = comment_content.split("\\R");
+		for i in 0..(lines.length - 1) {
+			self.printer.print(&n.get_header());
+			self.printer.print(lines[i]);
+			// Avoids introducing indentation in markdown comments. ie: do not use println() as it would trigger
+			// indentation
+			// at the next print call.
+			self.printer.print(&self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_value());
+		}
 		self.printer.print(&n.get_header());
 		self.printer.println(lines[lines.length - 1]);
 	}
@@ -1759,17 +1738,16 @@ impl DefaultPrettyPrinterVisitor {
 		if print_par {
 			self.printer.print("(");
 		}
-		 {
-			let i: Iterator<Parameter> = parameters.iterator();
-			while i.hasNext(){
+		{
+			let mut i: Iterator<Parameter> = parameters.iterator();
+			while i.hasNext() {
 				let p: Parameter = i.next();
 				p.accept(self, arg);
 				if i.hasNext() {
 					self.printer.print(", ");
 				}
 			}
-		 }
-	
+		}
 		if print_par {
 			self.printer.print(")");
 		}
@@ -1880,8 +1858,14 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer.print("???;");
 	}
 
+	/// Print imports using an import ordering strategy.
+	/// Orders imports using the selected ordering strategy, given
+	/// by {@code ORDER_IMPORTS} (which forces alphabetic ordering if set),
+	/// falling back to {@code SORT_IMPORTS_STRATEGY} (which yields a user-selected ordering),
+	/// and finally to {@link DefaultImportOrderingStrategy}, and out them in groups, seperated by
+	/// newlines.
 	fn print_imports(&self, imports: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
-		let strategy: ImportOrderingStrategy = DefaultImportOrderingStrategy::new();
+		let mut strategy: ImportOrderingStrategy = DefaultImportOrderingStrategy::new();
 		// Get Import strategy from configuration
 		let optional_strategy: Optional<ConfigurationOption> = self.get_option(ConfigOption::SORT_IMPORTS_STRATEGY);
 		if optional_strategy.isPresent() {
@@ -1896,7 +1880,7 @@ impl DefaultPrettyPrinterVisitor {
 			strategy.set_sort_imports_alphabetically(true);
 		}
 		// Sort the imports according to the strategy
-		let group_ordered_imports: List<NodeList<ImportDeclaration>> = strategy.sort_imports(imports);
+		let group_ordered_imports: Vec<NodeList<ImportDeclaration>> = strategy.sort_imports(imports);
 		for import_group in group_ordered_imports {
 			import_group.accept(self, arg);
 			if !import_group.is_empty() {
@@ -1905,83 +1889,62 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
+	/// Print all orphaned comments coming right before {@code node}.
 	fn print_orphan_comments_before_this_child_node(&self, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
 			return;
 		}
-	
 		if node instanceof Comment {
 			return;
 		}
-	
 		let parent: Node = node.get_parent_node().orElse(null);
 		if parent == null {
 			return;
 		}
-	
-		let everything: List<Node> = ArrayList<>::new(&parent.get_child_nodes());
+		let everything: Vec<Node> = ArrayList::new(&parent.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
-		let position_of_the_child: i32 = -1;
-		 {
-			let i: i32 = 0;
-			while i < everything.size() {
-				{
-					// indexOf is by equality, so this is used to index by identity
-					if everything.get(i) == node {
-						position_of_the_child = i;
-						break;
-					}
-				}
-				i += 1;
-			 }
-		 }
-	
+		let mut position_of_the_child: i32 = -1;
+		for i in 0..everything.size() {
+			// indexOf is by equality, so this is used to index by identity
+			if everything.get(i) == node {
+				position_of_the_child = i;
+				break;
+			}
+		}
 		if position_of_the_child == -1 {
 			return Err(AssertionError::new("I am not a child of my parent."));
 		}
-		let position_of_previous_child: i32 = -1;
-		 {
-			let i: i32 = position_of_the_child - 1;
+		let mut position_of_previous_child: i32 = -1;
+		{
+			let mut i: i32 = position_of_the_child - 1;
 			while i >= 0 && position_of_previous_child == -1 {
-				{
-					if !(everything.get(i) instanceof Comment) {
-						position_of_previous_child = i;
-					}
-	
+				if !(everything.get(i) instanceof Comment) {
+					position_of_previous_child = i;
 				}
 				i -= 1;
-			 }
-		 }
-	
-		 {
-			let i: i32 = position_of_previous_child + 1;
-			while i < position_of_the_child {
-				{
-					let node_to_print: Node = everything.get(i);
-					if !(node_to_print instanceof Comment) {
-						return Err(RuntimeException::new("Expected comment, instead " + node_to_print.getClass() + ". Position of previous child: " + position_of_previous_child + ", position of child " + position_of_the_child));
-					}
-	
-					node_to_print.accept(self, null);
-				}
-				i += 1;
-			 }
-		 }
-	
+			}
+		}
+		for i in position_of_previous_child + 1..position_of_the_child {
+			let node_to_print: Node = everything.get(i);
+			if !(node_to_print instanceof Comment) {
+				return Err(RuntimeException::new(format!("Expected comment, instead {a0 = node_to_print.getClass()}. Position of previous child: {position_of_previous_child}, position of child {position_of_the_child}")));
+			}
+			node_to_print.accept(self, null);
+		}
 	}
 
+	/// Print all orphan comments coming at the end of the given {@code node}.
 	fn print_orphan_comments_ending(&self, node: &com::github::javaparser::ast::node::Node) {
 		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
 			return;
 		}
-	
-		let everything: List<Node> = ArrayList<>::new(&node.get_child_nodes());
+		let everything: Vec<Node> = ArrayList::new(&node.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;
 		}
-		let comments_at_end: i32 = 0;
-		let finding_comments: bool = true;
+		let mut comments_at_end: i32 = 0;
+		let mut finding_comments: bool = true;
 		while finding_comments && comments_at_end < everything.size() {
 			let last: Node = everything.get(everything.size() - 1 - comments_at_end);
 			finding_comments = (last instanceof Comment);
@@ -1989,33 +1952,27 @@ impl DefaultPrettyPrinterVisitor {
 				comments_at_end += 1;
 			}
 		}
-		 {
-			let i: i32 = 0;
-			while i < comments_at_end {
-				{
-					everything.get(everything.size() - comments_at_end + i).accept(self, null);
-				}
-				i += 1;
-			 }
-		 }
-	
+		for i in 0..comments_at_end {
+			everything.get(everything.size() - comments_at_end + i).accept(self, null);
+		}
 	}
 
+	/// Conditionally increase indent.
 	fn indent_if(&self, expr: bool) /* thrown(java.lang.AssertionError) */ {
 		if expr {
 			self.printer.indent()?;
 		}
-	
 	}
 
+	/// Conditionally decrease indent.
 	fn unindent_if(&self, expr: bool) /* thrown(java.lang.IllegalStateException) */ {
 		if expr {
 			self.printer.unindent()?;
 		}
-	
 	}
 
-	fn get_option(&self, c_option: &com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption) -> /* Java */ java::util::Optional /**/ {
+	/// Get the value of a given configuration option.
+	fn get_option(&self, c_option: &ConfigOption) -> /* Java */ java::util::Optional /**/ {
 		return self.configuration.get(DefaultConfigurationOption::new(c_option));
 	}
 }

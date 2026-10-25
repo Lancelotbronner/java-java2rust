@@ -1,9 +1,17 @@
 use crate::org::apache::commons::lang3::BooleanUtils;
 
+/// Utility methods focusing on inheritance.
+/// @since 3.2
 pub struct InheritanceUtils;
 
 impl InheritanceUtils {
-	pub fn distance(&self, child: &/* Java */ java::lang::Class /**/, parent: &/* Java */ java::lang::Class /**/) -> i32 {
+	/// Returns the number of inheritance hops between two classes.
+	/// @param child the child class, may be {@code null}
+	/// @param parent the parent class, may be {@code null}
+	/// @return the number of generations between the child and parent; 0 if the same class;
+	/// -1 if the classes are not related as child and parent (includes where either class is null)
+	/// @since 3.2
+	pub fn distance(child: &/* Java */ java::lang::Class /**/, parent: &/* Java */ java::lang::Class /**/) -> i32 {
 		if child == null || parent == null {
 			return -1;
 		}
@@ -11,15 +19,14 @@ impl InheritanceUtils {
 			return 0;
 		}
 		/* final */ let c_parent: Class<?> = child.getSuperclass();
-		let d: i32 = BooleanUtils::to_integer(&parent.equals(c_parent));
+		let mut d: i32 = BooleanUtils::to_integer(&parent.equals(c_parent));
 		if d == 1 {
 			return d;
 		}
 		d += org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils::distance(c_parent, parent);
-		return  if d > 0 { d + 1 } else { -1 };
+		return if d > 0 { d + 1 } else { -1 };
 	}
 
-	pub fn new() -> org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {
-	// empty
+	pub fn new() -> org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {// empty
 	}
 }
