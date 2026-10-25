@@ -24,6 +24,38 @@ decisions back. See `.qwen/handoffs/` for per-agent detailed handoffs.
   `tests/Coverage.md` and `README.md` were updated to match reality. `AGENTS.md`
   still states 125/109/16 and needs the count updated (flagged, not edited yet).
 
+## Implementation plan (Agent 2) — summary & orchestration decisions
+
+Plan lives in `.qwen/handoffs/PLAN.md`: **9 workstreams, 12 tasks**, targeting
+`124 run, 124 pass` (from 124/75/49). Order: **T1 → T4 → T2 → T6 → T7 → T3 →
+T5 → T11 → T8 → T9 → T10 → T12**.
+
+- **2026-10-24 — Approving test re-pinning (T1) per the plan's decision register.**
+  Agent 2 found the 34 re-pinned expectations (commits `111a899`, `2e27f10`) are
+  **not internally consistent**, and 2 contain literal typos no generator change
+  can satisfy (a dropped space in `StringTest.canConvertStringConcatenationToRust`;
+  `License` vs the source's `Licence` in `CommentTest.packageDeclarationJavadoc`).
+  The plan's T1 is a **test-only** re-pin of ~14 expectations that picks ONE coherent
+  design (the re-pinned/idiomatic-Rust side) and re-pins the losers. ~9 of those are
+  currently-passing tests whose pins are invalid Rust (`trait B;`, `base: crate::A`,
+  struct-field initializers, `let l: Vec = …`, static→`&self`, etc.).
+  - **Orchestrator decision:** approve T1. This is exactly the "breaking change over
+    compatibility, no users" case. Every re-pin is justified in the register (D1–D14)
+    as invalid Rust / a typo / the minority of conflicting pins. It is test-only and
+    reversible.
+  - **Correction to the plan's T1 acceptance bar:** the plan says T1 leaves "75 pass".
+    That is impossible — re-pinning ~9 currently-passing tests to the new design makes
+    them **newly fail** until their workstream task changes the generator. The correct
+    T1 bar is: (a) all ~14 re-pins in place, each with a comment citing its decision
+    (D#); (b) the currently-failing typo/inconsistent pins are now coherent; (c) the
+    *only* newly-failing tests are the currently-passing ones on the re-pin list.
+    Expect the suite to dip to ~66 pass / ~58 fail after T1 and to climb back to
+    124/124 as T4→T12 land. Each later agent measures against the re-pin list, not the
+    original 49.
+- **Doc drift note:** `tests/Coverage.md` is the canonical, kept-current map — each
+  task must update the rows it flips. `AGENTS.md` still says 125/109/16 and is left
+  untouched per the no-doc-churn constraint; it will be corrected in a final pass.
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that
