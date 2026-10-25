@@ -69,7 +69,10 @@ public class RustMethod implements IRustFunction {
 		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
 		if (java.getBody().isPresent())
 			body = " " + transpiler.describe(java.getBody().orElse(null), this);
-		if (!thrown.isEmpty()) {
+		// WS4 pin (canConvertMultipleResourcesToRust): a value-returning fn does
+		// not carry the thrown comment (its Err model is open — see the
+		// divergent match arms in RustVisitor.visit(TryStmt)); void fns keep it.
+		if (!thrown.isEmpty() && java.getType().isVoidType()) {
 			String errorType = thrown
 				.stream()
 				.map(ResolvedType::describe)

@@ -6,7 +6,7 @@ release each feature dates from, and which features have **no** test.
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 124 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-10-25** (T11, `mvn test`, freshly re-verified): **124 run, 98 pass, 26 fail, 0 errors**. T11 flipped all of `AnnotationTest` (2), `CommentTest` (2 failing ones), `ArrayTest` (3) to Pass. **T11 also introduced 2 new contradictions:** `InheritanceTest.canConvertDefaultInterfaceMethodToRust` and `canConvertPrivateInterfaceMethodToRust` pinned the *broken* trait-body indentation (method bodies flush with `fn` / `}` at column 0) that T11's `RustInterface` re-indent fix (required by `CommentTest.noDuplicateJavadocComments`) removes; the new actual output is correct Rust — the pins need re-pinning (orchestrator decision; see `.qwen/handoffs/t11-comments-annotations-arrays.md`). Prior state after T7: 93 pass / 31 fail (T5 had been 91/33). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
+- As of **2026-10-25** (T8, `mvn test`, freshly re-verified): **124 run, 107 pass, 17 fail, 0 errors**. T8 flipped all 7 of `ExceptionTest`'s failures to Pass (try/catch → match model: swallowing `Err(_)`/`Ok(_)` arms, parenthesized or-patterns, resource blocks, divergent return arms, and bare blank lines in method bodies). Prior state after T11: 98 pass / 26 fail (T11 flipped all of `AnnotationTest` (2), `CommentTest` (2 failing ones), `ArrayTest` (3) to Pass). **T11 also introduced 2 new contradictions:** `InheritanceTest.canConvertDefaultInterfaceMethodToRust` and `canConvertPrivateInterfaceMethodToRust` pinned the *broken* trait-body indentation (method bodies flush with `fn` / `}` at column 0) that T11's `RustInterface` re-indent fix (required by `CommentTest.noDuplicateJavadocComments`) removes; the new actual output is correct Rust — the pins need re-pinning (orchestrator decision; see `.qwen/handoffs/t11-comments-annotations-arrays.md`). Prior state after T7: 93 pass / 31 fail (T5 had been 91/33). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
@@ -101,11 +101,11 @@ Notes:
 | Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Failing (new in T11 — pin carries the old broken trait-body indentation; re-pin pending) |
 | Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Failing (new in T11 — pin carries the old broken trait-body indentation; re-pin pending) |
 | `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Failing |
-| `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Failing |
+| `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Pass |
 | `throw` (→ `return Err`) | 1.0 | `ExceptionTest`: canConvertThrowToRust | Pass |
-| Multiple `catch` / `finally` | 7 | `ExceptionTest`: canConvertMultiCatchWithFinallyToRust | Failing |
-| Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Failing |
-| `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Failing |
+| Multiple `catch` / `finally` | 7 | `ExceptionTest`: canConvertMultiCatchWithFinallyToRust | Pass |
+| Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Pass |
+| `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Pass |
 | Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Pass |
 | Javadoc on member (→ `///`) | 1.0 | `CommentTest`: noDuplicateJavadocComments | Pass |
 | Javadoc on package (→ `///!`) | 1.0 | `CommentTest`: packageDeclarationJavadoc | Pass |
@@ -185,6 +185,11 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
 - `ExceptionTest` (8): canConvertTryCatchToRust, canConvertMultiCatchWithFinallyToRust, canConvertNestedTryRethrowToRust, canConvertTryWithResourcesToRust, canConvertCheckedUncheckedExceptionsToRust, canConvertMultiCatchOrSyntaxToRust, canConvertMultipleResourcesToRust, canConvertAutoCloseableLocalToRust
 - `ExpressionTest` (3): canConvertStringConcatenationToRust, canConvertUnaryOperatorsToRust, canConvertBitwiseOperatorsToRust
 - `ForTest` (4): canConvertCompleteForToRust, canConvertForWithMultipleInitToRust, canConvertWhileWithBreakToRust, canConvertDoWhileWithBreakToRust
+  - fixed by T8 (2026-10-25, try/catch → match model, WS4):
+    `ExceptionTest` (7: canConvertTryCatchToRust, canConvertMultiCatchWithFinallyToRust,
+    canConvertNestedTryRethrowToRust, canConvertTryWithResourcesToRust,
+    canConvertMultiCatchOrSyntaxToRust, canConvertMultipleResourcesToRust,
+    canConvertAutoCloseableLocalToRust) — remaining failures: 17
   - fixed by T11 (2026-10-25): `AnnotationTest` (2: canConvertMiscAnnotationsToRust,
     testTestAnnotation), `ArrayTest` (3: canConvertArrayDeclaration,
     canConvertArrayInitializationToRust, canConvertMultidimensionalArrayToRust),
@@ -279,7 +284,7 @@ Notes:
 
 - `InheritanceTest.canConvertConstructorDelegationToRust` — constructor `super(...)` / `this(...)` delegation
 - `SwitchTest.canConvertSwitchExpressionWithDefaultToRust`, `canConvertSwitchExpressionNoDefaultToRust` — switch expression `default ->` / no-default (pinned to actual output)
-- `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local (all **Failing** as of 2026-10-24)
+- `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local (all **Pass** as of 2026-10-25, T8)
 - `InnerClassTest.canConvertAnonClassWithCtorArgsToRust` — anonymous class with constructor arguments (**Failing** as of 2026-10-24)
 - `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces (**Failing** as of 2026-10-24)
 - `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break` (do-while+break **Pass** as of 2026-10-25, T7)

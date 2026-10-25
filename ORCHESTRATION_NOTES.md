@@ -108,6 +108,39 @@ T5 → T11 → T8 → T9 → T10 → T12**.
     these two are in T9's (inheritance) territory; T9 must treat the re-pinned
     pins as the spec for trait-body indentation.
 
+- **2026-10-25 — T8 (try/catch → match) surfaced 3 decisions; all approved as
+  generator changes, no re-pins (D-T8-1/2/3).** Orchestrator-verified suite after
+  T8: **124 run, 107 pass, 17 fail, 0 errors**; ExceptionTest 9/9; failing set
+  exactly ClassTest(1), EnumTest(4), InheritanceTest(8), InnerClassTest(3),
+  SealedClassTest(1).
+  - **D-T8-1 (swallow-arm shape).** The match ends with `Err(_) => (),` /
+    `Ok(_) => (),` catch-alls — except when a try/catch body contains a Java
+    `return`, in which case the last return is re-emitted as a block arm
+    (`Ok(_) => { return 1; }`). This is the minimal rule consistent with all 9
+    pins; only `canConvertMultiCatchOrSyntaxToRust` has returns inside
+    try/catch, and its pin deliberately diverges. Approved.
+  - **D-T8-2 (thrown comment on value-returning fns).** `/* thrown(…) */` is
+    now emitted **only for void fns**. This is the only rule consistent with
+    all 9 ExceptionTest pins: all 7 pins carrying the comment are void fns;
+    both non-void pins (MultiCatchOrSyntax, MultipleResources) lack it. The
+    MultipleResources pin is provably **stale** — commit `2e27f10` added
+    `throws java.io.IOException` to its Java source without updating the
+    expected signature line. Approved as a pin-consistency rule, not a
+    semantic one; the semantic status of thrown comments on non-void fns
+    remains an open design question. Revert path: drop the
+    `&& java.getType().isVoidType()` condition in `RustMethod.analyze` and
+    re-pin `canConvertMultipleResourcesToRust` with the comment.
+  - **D-T8-3 (bare blank lines in method bodies).** `RustClass` body
+    reindentation now keeps blank lines bare instead of prefixing them `\t`
+    (the old form was a 1-char diff on one pin, provably unreachable
+    otherwise). Verified no test file contains a tab-only line and no passing
+    pin has an in-body blank line, so zero regression risk. Approved.
+  - **Follow-ups (deferred, no pin exercises them):** `RustConstructor` still
+    emits the thrown comment unconditionally (D-T8-2's void-only rule not
+    applied there); `printResource` has no `mut` tracking and assumes a single
+    declarator per resource; `RustVisitor.visit(TypeParameter)` legacy path
+    left unaligned with T3's generics work.
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that

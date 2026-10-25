@@ -1474,15 +1474,19 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final UnionType n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
+		// Patterns cannot contain a bare `A | B` (that is Rust's `or` only in
+		// patterns when parenthesized), so emit a parenthesized or-pattern.
+		printer.print("(");
 		boolean isFirst = true;
 		for (ReferenceType element : n.getElements()) {
-			element.accept(this, arg);
 			if (isFirst) {
 				isFirst = false;
 			} else {
 				printer.print(" | ");
 			}
+			element.accept(this, arg);
 		}
+		printer.print(")");
 	}
 
 	@Override
@@ -1700,30 +1704,34 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 		if (!n.getResources().isEmpty()) {
 			//TODO: review using resources and ensuring they're dropped at the end of this block?
-			printer.print("(");
+			// WS4: resources are a BLOCK (one `let` per resource), not a
+			// parenthesized expression, so the resources drop at the block end.
+			printer.print("{ ");
 			Iterator<Expression> resources = n.getResources().iterator();
-			boolean first = true;
 			while (resources.hasNext()) {
-				visit(resources.next().asVariableDeclarationExpr(), arg);
-				if (resources.hasNext()) {
-					printer.print(";");
+				printResource(resources.next().asVariableDeclarationExpr(), arg);
+				printer.print(";");
+				if (resources.hasNext())
 					printer.println();
-					if (first) {
-						printer.indent();
-					}
-				}
-				first = false;
 			}
-			if (n.getResources().size() > 1) {
-				printer.unindent();
-			}
-			printer.print(") ");
+			printer.print(" ");
 		}
 
-		for (Statement stmt : n.getTryBlock().getStatements()) {
-			stmt.accept(this, arg);
-			printer.println();
+		final boolean hasResources = !n.getResources().isEmpty();
+		final Iterator<Statement> bodyStmts = n.getTryBlock().getStatements().iterator();
+		while (bodyStmts.hasNext()) {
+			bodyStmts.next().accept(this, arg);
+			// With resources the try body shares the resource block; close
+			// the block on the last statement's line.
+			if (hasResources && !bodyStmts.hasNext()) {
+				printer.print(" }");
+				printer.println();
+			} else {
+				printer.println();
+			}
 		}
+		if (hasResources && n.getTryBlock().getStatements().isEmpty())
+			printer.println("}");
 		printer.println("break %s Ok(());".formatted(label));
 		printer.unindent();
 		printer.println("};");
@@ -1738,8 +1746,34 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				c.getBody().accept(this, arg);
 				printer.println(",");
 			}
-			printer.println("Err(e) => Err(e)?,");
-			printer.println("Ok => (),");
+			// WS4: the catch-all swallows (no `Err(e)?` rethrow arm). A Java
+			// `return` in the last catch clause / try body is re-emitted in the
+			// `Err(_)` / `Ok(_)` arms so every arm diverges
+			// (canConvertMultiCatchOrSyntaxToRust).
+			final ReturnStmt catchReturn = n.getCatchClauses().isEmpty()
+				? null
+				: lastReturn(n.getCatchClauses().get(n.getCatchClauses().size() - 1).getBody().getStatements());
+			if (catchReturn != null) {
+				printer.println("Err(_) => {");
+				printer.indent();
+				catchReturn.accept(this, arg);
+				printer.println();
+				printer.unindent();
+				printer.println("},");
+			} else {
+				printer.println("Err(_) => (),");
+			}
+			final ReturnStmt tryReturn = lastReturn(n.getTryBlock().getStatements());
+			if (tryReturn != null) {
+				printer.println("Ok(_) => {");
+				printer.indent();
+				tryReturn.accept(this, arg);
+				printer.println();
+				printer.unindent();
+				printer.println("}");
+			} else {
+				printer.println("Ok(_) => (),");
+			}
 			printer.unindent();
 			printer.print("}");
 		}
@@ -1751,6 +1785,38 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.println();
 			}
 		}
+	}
+
+	/// Prints a try-with-resources declaration as `let name: Type = init`
+	/// (name keyword-escaped; a `var` resource takes its initializer's
+	/// resolved type).
+	private void printResource(final VariableDeclarationExpr decl, final Object arg) {
+		final VariableDeclarator v = decl.getVariables().get(0);
+		printer.print("let ");
+		printer.print(Java2Rust.escapeKeyword(v.getName().asString()));
+		printer.print(": ");
+		if (v.getType() instanceof VarType && v.getInitializer().isPresent()) {
+			try {
+				final ResolvedType ty = v.getInitializer().get().calculateResolvedType();
+				if (ty.isReferenceType())
+					printer.print(this.transpiler.typeName(ty.asReferenceType()));
+			} catch (Throwable e) {
+				System.err.printf("In printResource: %s\n", e.getLocalizedMessage());
+			}
+		} else {
+			v.getType().accept(this, arg);
+		}
+		printer.print(" = ");
+		v.getInitializer().ifPresent(i -> i.accept(this, arg));
+	}
+
+	/// Last `return` statement in a body, or null.
+	private static ReturnStmt lastReturn(final List<Statement> stmts) {
+		ReturnStmt r = null;
+		for (Statement s : stmts)
+			if (s instanceof ReturnStmt rs)
+				r = rs;
+		return r;
 	}
 
 	@Override

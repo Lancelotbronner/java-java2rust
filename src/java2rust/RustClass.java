@@ -91,9 +91,9 @@ public class RustClass extends RustItem {
 			"\n}");
 		impl.setEmptyValue("");
 		for (RustStatic field : statics)
-			impl.add("\t" + field.toString().replace("\n", "\n\t"));
+			impl.add("\t" + reindent(field.toString()));
 		for (IRustFunction method : methods)
-			impl.add("\t" + method.toString().replace("\n", "\n\t"));
+			impl.add("\t" + reindent(method.toString()));
 		sb.append(impl);
 
 		if (!impls.isEmpty()) {
@@ -101,6 +101,19 @@ public class RustClass extends RustItem {
 			sb.append(impls);
 		}
 
+		return sb.toString();
+	}
+
+	/// Indents every line of a method/static body one level, keeping blank
+	/// lines bare (a blanket `\n` → `\n\t` replace left a stray tab on them).
+	private static String reindent(String s) {
+		final String[] lines = s.split("\n", -1);
+		final StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < lines.length; i++) {
+			if (i > 0)
+				sb.append(lines[i].isEmpty() ? "\n" : "\n\t");
+			sb.append(lines[i]);
+		}
 		return sb.toString();
 	}
 }
