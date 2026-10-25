@@ -2,13 +2,14 @@ import org.junit.jupiter.api.Test;
 
 public class CollectionsFactoryTest {
 
-	// TODO: the field initializers (`java.util.List.of(...)`) were captured from the
-	// generator and are both invalid Rust (dotted path `java.util.List::of` is a parse
-	// error; `= ...` on a struct field is E0658). The collection mapping itself
-	// (`List<String>` → `Vec`, no type args, bare `HashMap`/`HashSet`) and the initializers
-	// are a design decision pending; the expectation drops the initializers.
+	// TODO: the collection mapping itself (`List<String>` → `Vec`, no type args, bare
+	// `HashMap`/`HashSet`) is a design decision pending (D1).
+	// D3: struct field initializers are dropped (Rust struct fields have no default
+	// values); D2: the old `= java.util.List::of(...)` initializers also used an
+	// unstripped dotted call scope.
 	@Test
 	public void canConvertCollectionsFactoriesToRust() {
+		// D2+D3: drop the (invalid Rust) field initializers, keep bare collection aliases
 		Java2Rust.assertConversion(
 			"""
 				public class A {
@@ -18,9 +19,9 @@ public class CollectionsFactoryTest {
 				}
 				""", """
 				pub struct A {
-					l: Vec = java.util.List::of("a"),
-					m: HashMap = java.util.Map::of("a", 1),
-					s: HashSet = java.util.Set::of("a"),
+					l: Vec,
+					m: HashMap,
+					s: HashSet,
 				}""");
 	}
 

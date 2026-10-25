@@ -23,6 +23,8 @@ public class StringTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// D10: string `+` becomes format! with named inline args (the old pin used `+` and
+	// dropped the literal's leading space — an unimplementable typo)
 	@Test
 	public void canConvertStringConcatenationToRust() {
 		String java = """
@@ -37,7 +39,7 @@ public class StringTest {
 
 			impl A {
 				fn concat(&self, i: i32) {
-					let s: String = "5 choose " + i + "gdgahdgs";
+					let s: String = format!("5 choose {i} gdgahdgs");
 				}
 			}
 			""";
@@ -46,6 +48,7 @@ public class StringTest {
 
 	@Test
 	public void canConvertStringMethodsToRust() {
+		// D2: call scopes strip to the simple name (java.nio.file.Files::readString → Files::readString)
 		Java2Rust.assertConversion(
 			"""
 				public class A {
@@ -71,8 +74,8 @@ public class StringTest {
 						let r: String = s.repeat(2);
 						let e: bool = s.equals("x");
 						let id: bool = s == "x";
-						let c: String = java.nio.file.Files::readString(&java.nio.file.Path::of("f"));
-						java.nio.file.Files::writeString(&java.nio.file.Path::of("f"), c);
+						let c: String = Files::readString(&Path::of("f"));
+						Files::writeString(&Path::of("f"), c);
 					}
 				}""");
 	}

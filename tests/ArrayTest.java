@@ -23,6 +23,8 @@ public class ArrayTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// D4: array sizes are always `_` (this pin's `[i32; 3]` conflicts with the
+	// re-pinned `[i32; _]` in canConvertArrayDeclaration — same syntax, cannot both hold)
 	@Test
 	public void canConvertArrayInitializationToRust() {
 		String java = """
@@ -37,7 +39,7 @@ public class ArrayTest {
 
 			impl A {
 				fn init(&self) {
-					let arr: [i32; 3] = [1, 2, 3];
+					let arr: [i32; _] = [1, 2, 3];
 				}
 			}
 			""";

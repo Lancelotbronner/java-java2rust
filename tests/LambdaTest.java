@@ -11,12 +11,13 @@ public class LambdaTest {
 				}
 			}
 			""";
+		// D1: resolvable types print as bare simple names (java::lang::Runnable → Runnable)
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn process(&self) {
-					let r: java::lang::Runnable = || System::out.println("hello");
+					let r: Runnable = || System::out.println("hello");
 				}
 			}
 			""";
@@ -32,12 +33,13 @@ public class LambdaTest {
 				}
 			}
 			""";
+		// D1: resolvable types print as bare simple names; wrappers unbox (Integer → i32)
 		String expected = """
 			struct A;
-			
+
 			impl A {
 				fn process(&self) {
-					let f: java::util::function::Function<java::lang::Integer, java::lang::Integer> = |x| x * 2;
+					let f: Function<i32, i32> = |x| x * 2;
 				}
 			}
 			""";
@@ -121,6 +123,7 @@ public class LambdaTest {
 
 	@Test
 	public void canConvertLambdaReturnSideEffectToRust() {
+		// D1: resolvable types print as bare simple names; wrappers unbox (Integer → i32)
 		Java2Rust.assertConversion(
 			"""
 				public class A {
@@ -140,7 +143,7 @@ public class LambdaTest {
 
 				impl A {
 					fn m(&self) -> i32 {
-						let s: java::util::function::Supplier<Integer> = || {
+						let s: Supplier<i32> = || {
 							self.x = 1;
 							return self.x;
 						};

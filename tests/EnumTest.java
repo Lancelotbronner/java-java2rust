@@ -73,6 +73,7 @@ public class EnumTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// D1: resolvable types print as bare simple names (java::lang::String → String)
 	@Test
 	public void canConvertEnumWithMethodsToRust() {
 		String java = """
@@ -90,11 +91,11 @@ public class EnumTest {
 			}
 			
 			impl Color {
-				pub fn desc(&self) -> java::lang::String {
+				pub fn desc(&self) -> String {
 					return "c";
 				}
-			
-				pub fn find(s: java::lang::String) -> Color {
+
+				pub fn find(s: String) -> Color {
 					return Color::Red
 				}
 			}

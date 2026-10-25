@@ -189,6 +189,8 @@ public class InheritanceTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// D5: empty traits get braces (`trait B;` is a Rust parse error);
+	// D6: `impl` for same-crate traits uses the bare name (`impl B for A`, not `crate::B`)
 	@Test
 	public void canConvertInterfaceWithImplements() {
 		String java = """
@@ -196,15 +198,17 @@ public class InheritanceTest {
 			class A implements B { }
 			""";
 		String expected = """
-			trait B;
+			trait B {}
 
 			struct A;
 
-			impl crate::B for A {}
+			impl B for A {}
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// D5: empty traits get braces (`trait X;` is a Rust parse error);
+	// D6: `impl` for same-crate traits uses the bare name (`impl B for A`, not `crate::B`)
 	@Test
 	public void canConvertClassWithMultipleImplementations() {
 		String java = """
@@ -213,15 +217,15 @@ public class InheritanceTest {
 			class A implements B, C { }
 			""";
 		String expected = """
-			trait B;
+			trait B {}
 
-			trait C;
+			trait C {}
 
 			struct A;
 
-			impl crate::B for A {}
+			impl B for A {}
 
-			impl crate::C for A {}
+			impl C for A {}
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
@@ -272,6 +276,7 @@ public class InheritanceTest {
 					fn helper(&self) {}
 				}""");
 	}
+	// D7: superclass fields are flattened into the subclass struct (no `base: crate::A` field)
 	@Test
 	public void canConvertConstructorDelegationToRust() {
 		String java = """
@@ -295,9 +300,9 @@ public class InheritanceTest {
 		}
 		
 		struct B {
-			base: crate::A,
+			x: i32,
 		}
-		
+
 		impl B {
 			fn new() -> crate::B {
 				super(3);

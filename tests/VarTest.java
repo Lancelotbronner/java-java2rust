@@ -4,6 +4,7 @@ public class VarTest {
 
 	@Test
 	public void canConvertVarInferenceToRust() {
+		// D2: call scopes strip to the simple name (java::util::List::of → List::of)
 		Java2Rust.assertConversion(
 			"""
 				public class A {
@@ -20,7 +21,7 @@ public class VarTest {
 					fn m(&self) {
 						let x = 1;
 						let s = "str";
-						let l = java::util::List::of(1, 2);
+						let l = List::of(1, 2);
 					}
 				}""");
 	}
