@@ -3,6 +3,11 @@ package java2rust;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.ast.expr.AnnotationExpr;
+import com.github.javaparser.ast.expr.Expression;
+import com.github.javaparser.ast.stmt.BlockStmt;
+import com.github.javaparser.ast.stmt.ExpressionStmt;
+import com.github.javaparser.ast.stmt.ReturnStmt;
+import com.github.javaparser.ast.stmt.Statement;
 import com.github.javaparser.ast.type.ReferenceType;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
@@ -31,6 +36,8 @@ public class RustMethod implements IRustFunction {
 	public RustItem item;
 	private String returnType;
 	private String body;
+	/// The one-statement body rendered as a bare expression, if applicable.
+	private String inline;
 
 	public RustMethod(RustItem item, MethodDeclaration java, ResolvedMethodDeclaration resolved) {
 		this.item = item;
@@ -39,7 +46,8 @@ public class RustMethod implements IRustFunction {
 		id = this.resolved.getQualifiedSignature();
 		this.visibility = RustVisibility.pub(java.isPublic());
 		this.name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(java.getNameAsString()));
-		params = new RustParams(RustSelf.REF, java.getParameters());
+		// D9: static methods are associated functions — no `&self`.
+		params = new RustParams(java.isStatic() ? null : RustSelf.REF, java.getParameters());
 		for (AnnotationExpr a : java.getAnnotations()) {
 			String attr = toRustAttribute(a);
 			if (attr != null)
@@ -67,8 +75,10 @@ public class RustMethod implements IRustFunction {
 		// Method analysis
 		String successType = transpiler.describe(java.getType());
 		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
-		if (java.getBody().isPresent())
+		if (java.getBody().isPresent()) {
 			body = " " + transpiler.describe(java.getBody().orElse(null), this);
+			inline = inlineBody(transpiler);
+		}
 		// WS4 pin (canConvertMultipleResourcesToRust): a value-returning fn does
 		// not carry the thrown comment (its Err model is open — see the
 		// divergent match arms in RustVisitor.visit(TryStmt)); void fns keep it.
@@ -79,6 +89,30 @@ public class RustMethod implements IRustFunction {
 				.sorted()
 				.collect(Collectors.joining(" | "));
 			returnType = " /* thrown(%s) */%s".formatted(errorType, returnType);
+		}
+	}
+
+	/// For one-statement bodies, the statement's expression rendered bare
+	/// (no `return` keyword, no `;`) — used by impl-for entries.
+	private String inlineBody(JavaTranspiler transpiler) {
+		BlockStmt b = java.getBody().get();
+		if (b.getStatements().size() != 1)
+			return null;
+		Statement s = b.getStatements().get(0);
+		Expression expr = s instanceof ReturnStmt r
+			? r.getExpression().orElse(null)
+			: s instanceof ExpressionStmt e ? e.getExpression() : null;
+		if (expr == null)
+			return null;
+		try {
+			RustVisitor v = new RustVisitor(transpiler);
+			v.method = this;
+			v.item = item;
+			expr.accept(v, null);
+			return v.toString();
+		} catch (Throwable t) {
+			System.err.printf("In inlineBody: %s\n", t.getLocalizedMessage());
+			return null;
 		}
 	}
 
@@ -122,6 +156,19 @@ public class RustMethod implements IRustFunction {
 	/// Renders this method as a trait method declaration (no `pub` visibility).
 	public String toTraitMethod() {
 		return commentPrefix() + "fn " + name + typarams + params + returnType + (hasBody() ? body : ";");
+	}
+
+	/// Renders this method as a class-trait entry: the body is dropped even
+	/// when present (implementations live in the impl-for blocks).
+	public String toClassTraitMethod() {
+		return commentPrefix() + "fn " + name + typarams + params + returnType + ";";
+	}
+
+	/// Renders this method as an impl-block entry: no `pub` visibility,
+	/// one-statement bodies inline, abstract methods get an empty body.
+	public String toImplMethod() {
+		String b = inline != null ? " { " + inline + " }" : (hasBody() ? body : " {}");
+		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
 	}
 
 	@Override

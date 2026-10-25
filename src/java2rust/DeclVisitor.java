@@ -10,9 +10,12 @@ import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.stmt.ThrowStmt;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
+import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,19 +90,40 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 					n.resolve().asInterface(),
 					RustVisibility.pub(n.isPublic()));
 		} else {
-			item = modules
+			ResolvedClassDeclaration decl = n.resolve().asClass();
+			RustClass clazz = modules
 				.peek()
 				.clazz(
 					n.getNameAsString(),
 					n,
-					n.resolve().asClass(),
+					decl,
 					RustVisibility.pub(n.isPublic()));
+			item = clazz;
+			// D7: flatten superclass fields into this struct (farthest ancestor first).
+			Deque<ResolvedClassDeclaration> chain = new ArrayDeque<>();
+			Optional<ResolvedClassDeclaration> sup = superclass(decl);
+			while (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
+				chain.addFirst(sup.get());
+				sup = superclass(sup.get());
+			}
+			for (ResolvedClassDeclaration ancestor : chain)
+				if (transpiler.item(ancestor.getId()) instanceof RustClass ac)
+					for (RustField field : ac.fields)
+						if (!clazz.fields.contains(field))
+							clazz.fields.add(field);
 		}
 		transpiler.register(item);
 
 		items.push(item);
 		super.visit(n, arg);
 		items.pop();
+	}
+
+	/// The direct superclass declaration (`java.lang.Object` may still match).
+	private static Optional<ResolvedClassDeclaration> superclass(ResolvedClassDeclaration c) {
+		return c.getSuperClass()
+			.flatMap(t -> t.getTypeDeclaration().map(d -> (ResolvedClassDeclaration) d))
+			.filter(d -> d instanceof ResolvedClassDeclaration);
 	}
 
 	@Override

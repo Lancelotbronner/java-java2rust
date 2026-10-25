@@ -96,6 +96,8 @@ public class LambdaTest {
 				}""");
 	}
 
+	// D9/D23: static methods take no self (T1 re-pinned ClassTest for D9 but
+	// missed this sibling pin, which still had `&self`)
 	@Test
 	public void canConvertMethodRefsToRust() {
 		Java2Rust.assertConversion(
@@ -117,7 +119,7 @@ public class LambdaTest {
 				impl A {
 					fn m(&self) {}
 
-					fn n(&self) {}
+					fn n() {}
 				}""");
 	}
 

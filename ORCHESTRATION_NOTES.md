@@ -141,6 +141,45 @@ T5 → T11 → T8 → T9 → T10 → T12**.
     declarator per resource; `RustVisitor.visit(TypeParameter)` legacy path
     left unaligned with T3's generics work.
 
+- **2026-10-25 — T9 (inheritance model) — generator change approved
+  (D-T9-1..6, detailed in the t9 handoff), 2 loser pins re-pinned (D23–D24).**
+  Targets met (orchestrator-verified): ClassTest 5/5, InheritanceTest 10/10,
+  SealedClassTest 1/1; bonus: `EnumTest.canConvertEnumImplementsMultipleToRust`
+  flipped green as a side effect of the `RustImpls` rework. Suite after the
+  re-pins: **124 run, 118 pass, 6 fail, 0 errors**; failing set exactly
+  EnumTest(3) + InnerClassTest(3).
+  - **D-T9-1:** a class emits its own `trait` only if it declares ≥1 instance
+    method AND participates in a hierarchy (extends non-Object, or is extended
+    by a class in the crate). Interfaces always get a trait (empty → `{}`, D5).
+  - **D-T9-2:** one chain `impl <T> for <S>` per trait (ancestor traits
+    top-down, only non-empty ones, + own trait); entries resolve to the
+    NEAREST override in the implementing class's chain; one-statement bodies
+    print inline (`{ 1 }`); class-trait entries are always bodyless `;` (the
+    body lives in the impl). Position: class-chain impls BEFORE the inherent
+    impl (plan ordering), interface impls AFTER it (D22 pins win).
+  - **D-T9-3:** the trait path in supertraits/impl-for carries `crate::` iff
+    the trait item is `pub` (describes the trait, not the implementor).
+  - **D-T9-4:** trait-body method separator — blank line for interfaces (D22
+    pins), none for class traits (consecutive bodyless `;` entries).
+  - **D-T9-5:** D7 flattening copies ancestor `RustField` objects (shared,
+    farthest ancestor first, deduped); `RustClass.base` deleted (breaking,
+    welcome).
+  - **D-T9-6:** D9 (static → no self) implemented in the `RustMethod`
+    constructor alongside T11's `#[test]` self-drop.
+  - **D23** `LambdaTest.canConvertMethodRefsToRust`: T1's D9 re-pin missed this
+    sibling — it still pinned `fn n(&self) {}` for a `static` method. Re-pinned
+    to `fn n() {}` (the D9 canonical form already pinned in
+    `ClassTest.putSelfAsParam`).
+  - **D24** `SuperThisTest.canConvertSuperThisAccessToRust`: pinned the pre-D7
+    `base: crate::B` field with no hierarchy traits — exactly the pattern D7
+    named the loser. Re-pinned to the WS6 output (flattened `x, y`;
+    `pub trait B`; `pub trait A: crate::B`; three impl-for blocks). Note:
+    `super.m()` is still printed verbatim — lowering `super` calls is an open
+    gap (the pre-D7 pin contained the same expression).
+  - **Follow-up:** flattening requires the ancestor to be registered at visit
+    time (declaration order within the unit); cross-file/circular inheritance
+    would be skipped silently — revisit if it ever bites.
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that

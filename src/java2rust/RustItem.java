@@ -33,6 +33,12 @@ public abstract class RustItem {
 
 	public abstract String path();
 
+	/// Path used in supertrait / `impl … for …` positions: `pub` items
+	/// print their crate path, other items print bare.
+	public String implPath() {
+		return visibility == RustVisibility.PUB ? path() : name;
+	}
+
 	public String name() {
 		return name;
 	}

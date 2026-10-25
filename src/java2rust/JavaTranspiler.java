@@ -58,6 +58,7 @@ public final class JavaTranspiler {
 	private final CombinedTypeSolver solvers = new CombinedTypeSolver();
 	private final Set<File> directories = new HashSet<>();
 	private final HashMap<String, String> names = new HashMap<>();
+	private final Map<String, RustItem> items = new HashMap<>();
 	private final Set<String> errors = new HashSet<>();
 	private final Map<String, RustMethod> methods = new HashMap<>();
 
@@ -237,6 +238,12 @@ public final class JavaTranspiler {
 
 	public void register(RustItem item) {
 		names.put(item.id(), item.path());
+		items.put(item.id(), item);
+	}
+
+	/// The registered IR item for a resolved type id, if any.
+	public @Nullable RustItem item(String id) {
+		return items.get(id);
 	}
 
 	public void registerName(String id, String name) {

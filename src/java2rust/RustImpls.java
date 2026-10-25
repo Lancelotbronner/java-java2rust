@@ -40,7 +40,10 @@ public class RustImpls {
 		Objects.requireNonNull(implemented);
 		for (ResolvedReferenceType i : implemented) {
 			try {
-				traits.add(transpiler.describe(i));
+				// Registered traits print their implPath (`pub` → crate path,
+				// otherwise bare); unregistered ones fall back to describe.
+				RustItem item = transpiler.item(i.getId());
+				traits.add(item != null ? item.implPath() : transpiler.describe(i));
 			} catch (Throwable e) {
 				System.err.printf("In RustImpl analysis: %s\n", e.getLocalizedMessage());
 				problems.add("%s".formatted(e.getMessage()));

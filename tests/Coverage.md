@@ -6,7 +6,8 @@ release each feature dates from, and which features have **no** test.
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 124 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-10-25** (T8, `mvn test`, freshly re-verified): **124 run, 107 pass, 17 fail, 0 errors**. T8 flipped all 7 of `ExceptionTest`'s failures to Pass (try/catch → match model: swallowing `Err(_)`/`Ok(_)` arms, parenthesized or-patterns, resource blocks, divergent return arms, and bare blank lines in method bodies). Prior state after T11: 98 pass / 26 fail (T11 flipped all of `AnnotationTest` (2), `CommentTest` (2 failing ones), `ArrayTest` (3) to Pass). **T11 also introduced 2 new contradictions:** `InheritanceTest.canConvertDefaultInterfaceMethodToRust` and `canConvertPrivateInterfaceMethodToRust` pinned the *broken* trait-body indentation (method bodies flush with `fn` / `}` at column 0) that T11's `RustInterface` re-indent fix (required by `CommentTest.noDuplicateJavadocComments`) removes; the new actual output is correct Rust — the pins need re-pinning (orchestrator decision; see `.qwen/handoffs/t11-comments-annotations-arrays.md`). Prior state after T7: 93 pass / 31 fail (T5 had been 91/33). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
+- As of **2026-10-25** (T9, `mvn test`, freshly re-verified): **124 run, 116 pass, 8 fail, 0 errors**. T9 (inheritance model, WS6: class traits, supertraits, field flattening, impl-for blocks, D9 statics, D5 empty traits, `crate::` trait paths) fixed `ClassTest.putSelfAsParam`, all 8 failing `InheritanceTest` tests (the 2 D22 interface tests stayed green; the T11 contradictions are resolved by the new trait model), `SealedClassTest.canConvertSealedClassesToRust`, and — bonus — `EnumTest.canConvertEnumImplementsMultipleToRust`. **T9 also introduced 2 new contradictions** (documented in `.qwen/handoffs/t9-inheritance.md`; re-pins pending): `LambdaTest.canConvertMethodRefsToRust` (pin has `&self` on a static method; D9 drops it) and `SuperThisTest.canConvertSuperThisAccessToRust` (pin has a `base:` field and no hierarchy traits; D7/WS6 flattens fields and emits traits/impl-for blocks). Prior state after T8: 124 run, 107 pass, 17 fail, 0 errors.
+- After T8: **124 run, 107 pass, 17 fail, 0 errors**. T8 flipped all 7 of `ExceptionTest`'s failures to Pass (try/catch → match model: swallowing `Err(_)`/`Ok(_)` arms, parenthesized or-patterns, resource blocks, divergent return arms, and bare blank lines in method bodies). Prior state after T11: 98 pass / 26 fail (T11 flipped all of `AnnotationTest` (2), `CommentTest` (2 failing ones), `ArrayTest` (3) to Pass). **T11 also introduced 2 new contradictions:** `InheritanceTest.canConvertDefaultInterfaceMethodToRust` and `canConvertPrivateInterfaceMethodToRust` pinned the *broken* trait-body indentation (method bodies flush with `fn` / `}` at column 0) that T11's `RustInterface` re-indent fix (required by `CommentTest.noDuplicateJavadocComments`) removes; the new actual output is correct Rust — the pins need re-pinning (orchestrator decision; see `.qwen/handoffs/t11-comments-annotations-arrays.md`). Prior state after T7: 93 pass / 31 fail (T5 had been 91/33). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
@@ -87,20 +88,20 @@ Notes:
 | Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Pass |
 | Method with parameter | 1.0 | `ClassTest`: canConvertMethodParameter | Pass |
 | Local variable declaration (`let`) | 1.0 | `ClassTest`: canConvertVariableDeclaration | Pass |
-| Instance method → `&self`, static → `&self` | 1.0 | `ClassTest`: putSelfAsParam | Pass |
+| Instance method → `&self`, static → no self (D9) | 1.0 | `ClassTest`: putSelfAsParam | Pass |
 | Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
 | Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass |
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Failing (pin `"n" + x` vs D10 `format!`, see T6 handoff) |
-| Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass |
+| Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Failing (new in T9 — pin has `&self` on a `static` method; D9 drops it; re-pin pending, see `.qwen/handoffs/t9-inheritance.md`) |
 | `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
-| Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Failing / Pass |
+| Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Pass |
 | Class `implements` interface(s) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations | Pass |
-| Class `extends` class (flattened fields) | 1.0 | `InheritanceTest`: canConvertClassWithExtends, canConvertClassWithConstructors | Failing |
-| Inheritance via supertraits (full chain) | 1.0 | `InheritanceTest`: canConvertClassWithDefaultMethods, canConvertInheritance | Failing |
-| `static` methods on inherited class | 1.0 | `InheritanceTest`: canConvertClassWithStaticMethods | Failing |
-| Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Failing (new in T11 — pin carries the old broken trait-body indentation; re-pin pending) |
-| Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Failing (new in T11 — pin carries the old broken trait-body indentation; re-pin pending) |
-| `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Failing |
+| Class `extends` class (flattened fields) | 1.0 | `InheritanceTest`: canConvertClassWithExtends, canConvertClassWithConstructors | Pass |
+| Inheritance via supertraits (full chain) | 1.0 | `InheritanceTest`: canConvertClassWithDefaultMethods, canConvertInheritance | Pass |
+| `static` methods on inherited class | 1.0 | `InheritanceTest`: canConvertClassWithStaticMethods | Pass |
+| Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Pass (T9 resolved the T11 contradiction: trait body, D5 braces and `impl crate::I` all match the pin) |
+| Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Pass (T9 resolved the T11 contradiction, as above) |
+| `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Pass |
 | `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Pass |
 | `throw` (→ `return Err`) | 1.0 | `ExceptionTest`: canConvertThrowToRust | Pass |
 | Multiple `catch` / `finally` | 7 | `ExceptionTest`: canConvertMultiCatchWithFinallyToRust | Pass |
@@ -116,13 +117,13 @@ Notes:
 | Record `implements` | 16 | `RecordTest`: canConvertRecordImplementsToRust | Pass |
 | Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Failing |
 | Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust | Failing |
-| `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Pass |
+| `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Failing (new in T9 — pin has a `base: crate::B` field and no hierarchy traits; D7/WS6 flattens fields and emits traits/impl-for blocks; re-pin pending, see `.qwen/handoffs/t9-inheritance.md`) |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Failing / Pass (first pin `"pair " + x + y` vs D10 `format!`, see T6 handoff) |
 | Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
 | Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Failing (pin `instanceof Integer` vs D1 `i32`, see T2 handoff) |
-| Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Failing |
+| Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Pass (T9: `sealed`/`non-sealed` drop as unprinted modifiers, D5 `pub trait I {}`, `impl crate::I for A {}`) |
 | `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Failing (T1 re-pin omits type args; D1 prints `Vec<String>`) |
 | `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Pass |
 | `Optional` / `isEmpty()` | 8/12 | `OptionalTest`: canConvertOptionalToRust | Pass |
@@ -196,6 +197,28 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
     `CommentTest` (2: noDuplicateJavadocComments, packageDeclarationJavadoc)
     — and *newly broke* the 2 `InheritanceTest` interface-method pins above
     (their pins carry the old broken trait-body indentation; re-pin pending)
+  - fixed by T9 (2026-10-25, inheritance model WS6: class traits, supertraits,
+    field flattening (D7, `base` deleted), impl-for blocks, D9 statics,
+    D5 empty-trait braces, `crate::` trait paths): `ClassTest.putSelfAsParam`,
+    `InheritanceTest` (8: canConvertClassWithExtends,
+    canConvertClassWithConstructors, canConvertClassWithStaticMethods,
+    canConvertClassWithDefaultMethods, canConvertInheritance,
+    canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations,
+    canConvertConstructorDelegationToRust — plus the 2 T11-broken pins
+    canConvertDefaultInterfaceMethodToRust / canConvertPrivateInterfaceMethodToRust
+    were already passing again at the T9 baseline), `SealedClassTest`
+    (canConvertSealedClassesToRust), `EnumTest` (1:
+    canConvertEnumImplementsMultipleToRust — bonus, not in the task's
+    expected set) — remaining failures: 8. **Two formerly-passing tests now
+    fail on pin-vs-decision-register contradictions** (documented in
+    `.qwen/handoffs/t9-inheritance.md`, need re-pins):
+    `LambdaTest.canConvertMethodRefsToRust` (D9: `static void n()` prints
+    `fn n() {}`, the pin still has `&self` — T1 re-pinned the sibling
+    `ClassTest.putSelfAsParam` but missed this one) and
+    `SuperThisTest.canConvertSuperThisAccessToRust` (D7/WS6: the `base:
+    crate::B` field is deleted, fields are flattened, and the `A extends B`
+    hierarchy emits `pub trait B`, `pub trait A: crate::B` plus impl-for
+    blocks; the pin has none of that).
   - fixed by T4 (2026-10-25): `AssertTest` (2), `ExpressionTest.canConvertBitwiseOperatorsToRust`,
     `ForTest.canConvertWhileWithBreakToRust`, `NameTest.testMethodCall` — remaining failures: 52
   - fixed by T2 (2026-10-25, type-name mapping D1+D2+D3+D13):
@@ -282,11 +305,11 @@ Notes:
 
 (Failing = re-pinned to corrected Rust by post-baseline commits, fails as of 2026-10-24.)
 
-- `InheritanceTest.canConvertConstructorDelegationToRust` — constructor `super(...)` / `this(...)` delegation
+- `InheritanceTest.canConvertConstructorDelegationToRust` — constructor `super(...)` / `this(...)` delegation (**Pass** as of 2026-10-25, T9)
 - `SwitchTest.canConvertSwitchExpressionWithDefaultToRust`, `canConvertSwitchExpressionNoDefaultToRust` — switch expression `default ->` / no-default (pinned to actual output)
 - `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local (all **Pass** as of 2026-10-25, T8)
 - `InnerClassTest.canConvertAnonClassWithCtorArgsToRust` — anonymous class with constructor arguments (**Failing** as of 2026-10-24)
-- `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces (**Failing** as of 2026-10-24)
+- `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces (**Pass** as of 2026-10-25, T9)
 - `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break` (do-while+break **Pass** as of 2026-10-25, T7)
 - `RecordTest.canConvertRecordCustomMethodsToRust` — record with custom `equals` / `hashCode` / `toString`
 - `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression (re-pinned to `assert!(cond, "msg")`; **Pass** as of 2026-10-25, T4)
