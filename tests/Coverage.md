@@ -82,17 +82,17 @@ Notes:
 | `char` / `byte` / `short` / `long` literals | 1.0 | `LiteralTest`: canConvertPrimitiveLiteralsToRust | Pass |
 | Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration | Pass |
 | Field with `final` | 1.0 | `ClassTest`: canConvertClassWithFinalVariables | Pass |
-| Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Failing |
-| Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Failing |
-| Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Failing |
+| Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Failing (class bounds, T3) |
+| Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Pass |
+| Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Pass |
 | Method with parameter | 1.0 | `ClassTest`: canConvertMethodParameter | Pass |
 | Local variable declaration (`let`) | 1.0 | `ClassTest`: canConvertVariableDeclaration | Pass |
 | Instance method → `&self`, static → `&self` | 1.0 | `ClassTest`: putSelfAsParam | Pass |
 | Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
-| Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Failing / Failing / Pass |
+| Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass |
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass |
 | Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass |
-| `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Failing |
+| `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
 | Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Failing |
 | Class `implements` interface(s) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations | Pass |
 | Class `extends` class (flattened fields) | 1.0 | `InheritanceTest`: canConvertClassWithExtends, canConvertClassWithConstructors | Failing |
@@ -106,7 +106,7 @@ Notes:
 | Multiple `catch` / `finally` | 7 | `ExceptionTest`: canConvertMultiCatchWithFinallyToRust | Failing |
 | Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Failing |
 | `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Failing |
-| Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Failing |
+| Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Pass |
 | Javadoc on member (→ `///`) | 1.0 | `CommentTest`: noDuplicateJavadocComments | Failing |
 | Javadoc on package (→ `///!`) | 1.0 | `CommentTest`: packageDeclarationJavadoc | Failing |
 | Markdown doc comments (JEP 540) | 25 | `CommentTest`: canConvertMarkdownDocCommentsToRust | Pass |
@@ -121,17 +121,17 @@ Notes:
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass |
 | Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
-| Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Pass |
+| Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Failing (pin `instanceof Integer` vs D1 `i32`, see T2 handoff) |
 | Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Failing |
-| `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Pass |
-| `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Failing |
+| `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Failing (T1 re-pin omits type args; D1 prints `Vec<String>`) |
+| `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Pass |
 | `Optional` / `isEmpty()` | 8/12 | `OptionalTest`: canConvertOptionalToRust | Pass |
-| Streams | 8 | `StreamTest`: canConvertStreamsToRust | Pass |
+| Streams | 8 | `StreamTest`: canConvertStreamsToRust | Failing (pin `-> Vec` + dotted scopes vs D1/D2, see T2 handoff) |
 | `String` methods (`isBlank`, `strip`, `lines`, `repeat`, `equals`) + `Files.readString`/`writeString` | 11 | `StringTest`: canConvertStringMethodsToRust | Pass |
 | String literal | 1.0 | `StringTest`: canConvertStringLiteralToRust | Pass |
 | Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Pass |
-| snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Failing (call) / Pass |
-| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Failing |
+| snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Pass |
+| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Pass |
 | Annotation `@Test` (→ `#[test]`) | — | `AnnotationTest`: testTestAnnotation | Failing |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Failing |
 
@@ -190,6 +190,21 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
 - `ForTest` (4): canConvertCompleteForToRust, canConvertForWithMultipleInitToRust, canConvertWhileWithBreakToRust, canConvertDoWhileWithBreakToRust
   - fixed by T4 (2026-10-25): `AssertTest` (2), `ExpressionTest.canConvertBitwiseOperatorsToRust`,
     `ForTest.canConvertWhileWithBreakToRust`, `NameTest.testMethodCall` — remaining failures: 52
+  - fixed by T2 (2026-10-25, type-name mapping D1+D2+D3+D13):
+    `ExceptionTest.canConvertCheckedUncheckedExceptionsToRust`,
+    `GenericsTest.canConvertGenericsBoundsAndWildcardsToRust`,
+    `GenericsTest.canConvertNestedGenericsToRust`,
+    `ImportPackageTest.canConvertPackageAndImportsToRust`,
+    `LambdaTest.canConvertLambdaWithParamsToRust`,
+    `LambdaTest.canConvertLambdaReturnSideEffectToRust`,
+    `StringTest.canConvertStringMethodsToRust`, `VarTest.canConvertVarInferenceToRust`
+    — remaining failures: 46. Two formerly-passing tests now fail on
+    pin-vs-decision-register contradictions (documented in
+    `.qwen/handoffs/t2-typemap.md`, need re-pins):
+    `StreamTest.canConvertStreamsToRust` (D1 `-> Vec<String>`, D2 `List::of`/
+    `Collectors::toList`) and
+    `PatternSwitchTest.canConvertInstanceofPatternToRust` (D1 unboxes
+    `instanceof Integer` → `instanceof i32`).
 - `GenericsTest` (3): all
 - `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
 - `ImportPackageTest` (1): canConvertPackageAndImportsToRust

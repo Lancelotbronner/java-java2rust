@@ -12,6 +12,7 @@ import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
 import com.github.javaparser.resolution.types.ResolvedReferenceType;
 import com.github.javaparser.resolution.types.ResolvedType;
+import com.github.javaparser.resolution.types.ResolvedWildcard;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.JarTypeSolver;
@@ -274,13 +275,59 @@ public final class JavaTranspiler {
 			};
 		if (ty.isArray())
 			return "&[%s]".formatted(describe(ty.asArrayType().getComponentType()));
-		if (ty.isReferenceType())
-			return this.describeViaId(
-				ty.asReferenceType().getId(),
-				ty.asReferenceType().describe());
+		if (ty.isReferenceType()) {
+			ResolvedReferenceType ref = ty.asReferenceType();
+			String id = ref.getId();
+			if (names.get(id) instanceof String name)
+				return name;
+			// D1: JDK aliases are printed bare WITH their type arguments
+			// (java.util.List<String> → Vec<String>).
+			if (JDK_TYPES.get(id) instanceof String mapped)
+				return withTypeArgs(mapped, ref);
+			return this.describeViaId(id, ref.describe());
+		}
 		if (ty.isTypeVariable())
 			return ty.asTypeVariable().describe();
 		throw new UnsupportedOperationException("Unknown ResolvedType " + ty);
+	}
+
+	/// D1: the Rust name for a resolvable reference type — its JDK alias
+	/// (`java.util.List` → `Vec`, `java.lang.Integer` → `i32`, …) or its
+	/// bare simple name (`java.util.Optional` → `Optional`). Type arguments
+	/// are added by the caller.
+	public String typeName(@NotNull ResolvedReferenceType ref) {
+		if (JDK_TYPES.get(ref.getId()) instanceof String mapped)
+			return mapped;
+		String qualified = ref.getQualifiedName();
+		return qualified.substring(qualified.lastIndexOf('.') + 1);
+	}
+
+	private String withTypeArgs(String name, ResolvedReferenceType ref) {
+		List<ResolvedType> args = ref.typeParametersValues();
+		if (args.isEmpty())
+			return name;
+		StringBuilder sb = new StringBuilder(name).append('<');
+		for (int i = 0; i < args.size(); i++) {
+			if (i > 0)
+				sb.append(", ");
+			sb.append(describeTypeArg(args.get(i)));
+		}
+		return sb.append('>').toString();
+	}
+
+	private String describeTypeArg(ResolvedType arg) {
+		if (arg.isWildcard()) {
+			// D1: wildcards drop to their bound (`? extends T`, `? super T` → `T`)
+			ResolvedWildcard w = arg.asWildcard();
+			if (w.isBounded())
+				return describe(w.getBoundedType());
+			return "?";
+		}
+		try {
+			return describe(arg);
+		} catch (Throwable t) {
+			return "/* Java */";
+		}
 	}
 
 	public String describe(@NotNull ResolvedReferenceTypeDeclaration ty) {

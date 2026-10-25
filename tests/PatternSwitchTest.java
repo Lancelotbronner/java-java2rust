@@ -90,7 +90,7 @@ public class PatternSwitchTest {
 						if o instanceof String {
 							System::out.println(&s.length());
 						}
-						if !(o instanceof Integer) {
+						if !(o instanceof i32) {
 							System::out.println("not int");
 						}
 					}

@@ -15,6 +15,7 @@ import com.github.javaparser.resolution.types.ResolvedType;
 import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserEnumConstantDeclaration;
 import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserFieldDeclaration;
 import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserParameterDeclaration;
+import com.github.javaparser.quality.NotNull;
 import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserVariableDeclaration;
 import com.github.javaparser.symbolsolver.reflectionmodel.ReflectionEnumConstantDeclaration;
 import org.apache.commons.lang3.StringUtils;
@@ -462,6 +463,23 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final ClassOrInterfaceType n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 
+		// D1: resolvable types print as their JDK alias or bare simple name,
+		// with their type arguments rendered (Integer → i32, List → Vec, …).
+		try {
+			ResolvedType ty = n.resolve();
+			if (ty != null && ty.isReferenceType()) {
+				printer.print(this.transpiler.typeName(ty.asReferenceType()));
+				if (!n.isUsingDiamondOperator()
+					&& n.getTypeArguments().isPresent()
+					&& !n.getTypeArguments().get().isEmpty())
+					printTypeArgs(n.getTypeArguments().get(), arg);
+				return;
+			}
+		} catch (Throwable e) {
+			System.err.printf("In ClassOrInterfaceType: %s\n", e.getLocalizedMessage());
+		}
+
+		// Unresolvable: existing source-form print.
 		if (n.getScope().isPresent()) {
 			n.getScope().get().accept(this, arg);
 			printer.print(".");
@@ -488,6 +506,46 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 			printer.print(">");
 		}
+	}
+
+	/// Prints a non-type call scope (receiver) through its normal visitor
+	/// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
+	/// print unchanged. Type scopes (static calls) use printTypeScope instead.
+	private void printScope(@Nullable Expression scope, final Object arg) {
+		if (scope == null)
+			return;
+		scope.accept(this, arg);
+	}
+
+	/// D2: a type scope on a static call strips to the simple name
+	/// (`java.util.List::of` → `List::of`). JavaParser parses dotted scopes
+	/// as FieldAccessExprs, and `FieldAccessExpr.resolve()` does not solve
+	/// package-qualified names, so the caller decides "this scope is a type"
+	/// from the resolved call (static + explicit scope) instead.
+	private void printTypeScope(@NotNull Expression scope, final Object arg) {
+		String full = fullDottedName(scope);
+		if (full != null)
+			printer.print(full.substring(full.lastIndexOf('.') + 1));
+		else
+			scope.accept(this, arg);
+	}
+
+	/// The full dotted name of a NameExpr / nested-FieldAccessExpr
+	/// expression (`java.util.List`), or null if the expression is some
+	/// other shape.
+	private @Nullable String fullDottedName(@NotNull Expression e) {
+		if (e.isNameExpr())
+			return e.asNameExpr().getNameAsString();
+		if (e.isFieldAccessExpr()) {
+			Expression sc = e.asFieldAccessExpr().getScope();
+			if (sc == null)
+				return e.asFieldAccessExpr().getNameAsString();
+			String prefix = fullDottedName(sc);
+			return prefix == null
+				? null
+				: prefix + "." + e.asFieldAccessExpr().getNameAsString();
+		}
+		return null;
 	}
 
 	@Override
@@ -1068,8 +1126,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		Set<ResolvedType> thrown = null;
 		boolean isVoid = false;
 		boolean isWithinTry = !tryBlock.isEmpty();
+		boolean staticCall = false;
 		try {
 			ResolvedMethodDeclaration resolved = n.resolve();
+			staticCall = resolved.isStatic();
 			access = resolved.isStatic() ? "::" : ".";
 			name = this.transpiler.nameOf(resolved.getQualifiedSignature(), name);
 			isVoid = resolved.getReturnType().isVoid();
@@ -1092,8 +1152,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (isWithinTry && thrown != null)
 			printer.print(isVoid ? "if let Err(e) = " : "match ");
 
-		if (n.getScope().isPresent())
-			n.getScope().get().accept(this, arg);
+		// D2: a static call's explicit scope is the type it's declared on —
+		// strip it to the simple name (`java.util.List::of` → `List::of`).
+		if (n.getScope().isPresent() && staticCall)
+			printTypeScope(n.getScope().get(), arg);
+		else
+			printScope(n.getScope().orElse(null), arg);
 		isMutating = false;
 
 		if (n.getTypeArguments().isPresent())
@@ -1287,7 +1351,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final ObjectCreationExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 		if (n.getScope().isPresent()) {
-			n.getScope().get().accept(this, arg);
+			// D2: the scope of `new X(...)` is the declaring type — strip it
+			// to the simple name.
+			printTypeScope(n.getScope().get(), arg);
 			printer.print(".");
 		}
 
@@ -1428,16 +1494,21 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		//TODO: get method associated to this return, ensure the return expression matches the return type
 		// The final expression is either `Ok(EXPR)`, `EXPR`, or `EXPR.into()`
 		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print("return");
-		if (n.getExpression().isPresent()) {
-			printer.print(" ");
-			//			if (idTracker.hasThrows()) {
-			//				printer.print("Ok(");
-			//			}
-			n.getExpression().get().accept(this, arg);
-			//			if (idTracker.hasThrows()) {
-			//				printer.print(")");
-			//			}
+		// D13: `return null` has no Rust equivalent → unimplemented!();
+		if (n.getExpression().isPresent() && n.getExpression().get().isNullLiteralExpr()) {
+			printer.print("unimplemented!()");
+		} else {
+			printer.print("return");
+			if (n.getExpression().isPresent()) {
+				printer.print(" ");
+				//				if (idTracker.hasThrows()) {
+				//					printer.print("Ok(");
+				//				}
+				n.getExpression().get().accept(this, arg);
+				//				if (idTracker.hasThrows()) {
+				//					printer.print(")");
+				//				}
+			}
 		}
 		printer.print(";");
 	}
@@ -1757,7 +1828,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			.get() instanceof ArrayInitializerExpr || n
 			.getInitializer()
 			.get() instanceof ArrayCreationExpr);
-		if (arg instanceof Type t && !isInitializedArray) {
+		// `var` declarations infer their type — no `: <type>` annotation.
+		if (arg instanceof Type t && !(t instanceof VarType) && !isInitializedArray) {
 			printer.print(": ");
 			t.accept(this, arg);
 		}

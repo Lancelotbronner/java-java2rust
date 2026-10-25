@@ -2,8 +2,8 @@ import org.junit.jupiter.api.Test;
 
 public class CollectionsFactoryTest {
 
-	// TODO: the collection mapping itself (`List<String>` → `Vec`, no type args, bare
-	// `HashMap`/`HashSet`) is a design decision pending (D1).
+	// D1 (resolved in T2): collection aliases print bare WITH type args
+	// (`List<String>` → `Vec<String>`, `HashMap<K,V>`, `HashSet<T>`).
 	// D3: struct field initializers are dropped (Rust struct fields have no default
 	// values); D2: the old `= java.util.List::of(...)` initializers also used an
 	// unstripped dotted call scope.
@@ -19,9 +19,9 @@ public class CollectionsFactoryTest {
 				}
 				""", """
 				pub struct A {
-					l: Vec,
-					m: HashMap,
-					s: HashSet,
+					l: Vec<String>,
+					m: HashMap<String, i32>,
+					s: HashSet<String>,
 				}""");
 	}
 

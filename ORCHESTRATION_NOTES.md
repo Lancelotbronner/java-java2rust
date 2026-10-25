@@ -56,6 +56,23 @@ T5 → T11 → T8 → T9 → T10 → T12**.
   task must update the rows it flips. `AGENTS.md` still says 125/109/16 and is left
   untouched per the no-doc-churn constraint; it will be corrected in a final pass.
 
+- **2026-10-24 — T2 surfaced 3 more pin-vs-design contradictions; re-pinned (D15–D17).**
+  The T2 generator change (D1 wrapper-unboxing + D2 scope-stripping) exposed two
+  currently-passing pins the register hadn't listed, plus one incomplete T1 re-pin.
+  Orchestrator re-pinned all three to the D1/D2-coherent (idiomatic) form — same
+  "breaking change, no users, loser is the pre-design pin" rationale as T1:
+  - **D15** `StreamTest.canConvertStreamsToRust`: `-> Vec` + dotted
+    `java.util.List::of`/`java.util.stream.Collectors::toList` → `-> Vec<String>` +
+    `List::of`/`Collectors::toList` (collection alias WITH type args; stripped scopes).
+  - **D16** `PatternSwitchTest.canConvertInstanceofPatternToRust`: `instanceof Integer`
+    → `instanceof i32` (wrapper unboxing).
+  - **D17** `CollectionsFactoryTest.canConvertCollectionsFactoriesToRust`: T1 had re-pinned
+    to bare `Vec`/`HashMap`/`HashSet`; corrected to the type-arg form
+    `Vec<String>`/`HashMap<String, i32>`/`HashSet<String>` (consistent with the
+    now-green `ImportPackageTest`).
+  If a later task surfaces yet another contradiction, resolve it the same way and add
+  it here (D18, …).
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that
