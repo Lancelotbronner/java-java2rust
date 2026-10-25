@@ -214,6 +214,39 @@ T5 → T11 → T8 → T9 → T10 → T12**.
     path (~L722) lacks WS7 treatment (tests exercise only the IR path); the
     `enumSemicolon` source scan mis-detects if a constant's args contain `;`.
 
+- **2026-10-25 — T12 (inner/anonymous classes) — model approved
+  (D-T12-1..3, detailed in the t12 handoff); the 3 plan-mandated
+  InnerClassTest re-pins were reviewed and accepted by the orchestrator.**
+  Orchestrator-verified suite: **124 run, 124 pass, 0 fail, 0 errors** — the
+  cumulative plan target is met.
+  - **D-T12-1:** member/local classes flatten to top-level `struct` + `impl`;
+    the declaration statement prints nothing; nested classes are excluded from
+    the D-T9 hierarchy model (no own trait / impl-for for the implicit
+    enclosing-class link); a field of another flattened class prints its bare
+    name (only own fields print `self.`).
+  - **D-T12-2:** anonymous class → `struct Anon;` + inherent `impl Anon` +
+    `Anon::new(args)`, or a closure when the target type is an interface with
+    exactly one declared non-static, non-default method (new `isSam` in
+    `JavaTranspiler`; SAM bodies attach to an unregistered scratch item so
+    they never leak into the enclosing impl). `Anon` names are per-unit
+    (`Anon`, `Anon_2`, …).
+  - **D-T12-3 (deviation from D14's primary option, approved):** `JDK_TYPES`
+    keeps `java.lang.Object` → `()`. D14 recommended adopting `Object`, but
+    4 currently-green `PatternSwitchTest` pins print `o: ()` (verified);
+    dropping the mapping would trade 4 green tests for 1 re-pin. The plan's
+    own fallback ("keep whichever keeps more tests green") applies. Revisit
+    together with a re-pin of those 4 pins if `Object` typing is ever wanted.
+  - Re-pins: all 3 InnerClassTest expectations replaced with the model's
+    actual output (byte-verified by the agent's probes); each test carries a
+    D14/T12 comment. Old pins were TODO comments / unbalanced braces /
+    unmatchable sketches (D14).
+  - Also fixed: `DeclVisitor.visit(VariableDeclarator)` now visits local-var
+    initializers (anon classes there were invisible to preanalyze since T2).
+  - **Follow-ups (deferred):** non-SAM anons don't model the base type's
+    interfaces; `isSam` counts declared methods only (miscounts multi-level
+    interface hierarchies); `Anon` names collide across units in a workspace;
+    `toString` overrides print as `pub fn to_string`, not a `Display` impl.
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that

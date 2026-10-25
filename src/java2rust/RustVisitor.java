@@ -253,11 +253,22 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (n.getStatements() != null && !n.getStatements().isEmpty()) {
 			printer.println();
 			printer.indent();
+			boolean any = false;
 			for (final Statement s : n.getStatements()) {
+				int mark = printer.push();
 				s.accept(this, arg);
-				printer.println();
+				boolean rendered = !printer.getMark(mark).isEmpty();
+				printer.drop();
+				if (rendered) {
+					printer.println();
+					any = true;
+				}
 			}
 			printer.unindent();
+			// All statements rendered nothing (e.g. D-T12-1 local class
+			// declarations) → the block prints as `{}`.
+			if (!any)
+				printer.deleteLast(1);
 		}
 		printOrphanCommentsEnding(n);
 		printer.print("}");
@@ -1270,10 +1281,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		try {
 			ResolvedValueDeclaration resolved = n.resolve();
 			if (resolved.isField() && item != null) {
-				if (Objects.equals(item.id(), resolved.asField().declaringType().getId())) {
+				// D-T12-1: a field of another (flattened) class prints bare;
+				// the enclosing class's own field prints as `self.`.
+				if (Objects.equals(item.id(), resolved.asField().declaringType().getId()))
 					printer.print("self.");
-					printer.print(name);
-				}
+				printer.print(name);
 			} else if (resolved instanceof JavaParserEnumConstantDeclaration || resolved instanceof ReflectionEnumConstantDeclaration) {
 				// WS7: enum constants print as `<Enum>::<Variant>` (Color::Red).
 				printEnumConstant(resolved);
@@ -1371,6 +1383,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ObjectCreationExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
+		// D-T12-2: a single-abstract-method anonymous class prints as a
+		// closure, not a `::new`.
+		if (n.getAnonymousClassBody().isPresent() && JavaTranspiler.isSam(n.getType())) {
+			printAnonClosure(n, arg);
+			return;
+		}
 		if (n.getScope().isPresent()) {
 			// D2: the scope of `new X(...)` is the declaring type — strip it
 			// to the simple name.
@@ -1386,18 +1404,47 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 		}
 
-		n.getType().accept(this, arg);
+		if (n.getAnonymousClassBody().isPresent()) {
+			// D-T12-2: the body is a top-level `struct Anon` (DeclVisitor).
+			printer.print(transpiler.anonClasses.getOrDefault(n, "Anon"));
+		} else {
+			n.getType().accept(this, arg);
+		}
 		printer.print("::new");
 
 		printArguments(n.getArguments(), arg);
+	}
 
-		if (n.getAnonymousClassBody().isPresent()) {
-			printer.println(" {");
-			printer.indent();
-			printMembers(n.getAnonymousClassBody().get(), arg, null);
-			printer.unindent();
-			printer.print("}");
+	/// D-T12-2: renders a single-abstract-method anonymous class as a
+	/// closure; the SAM method's body statements become the closure body.
+	private void printAnonClosure(ObjectCreationExpr n, Object arg) {
+		MethodDeclaration m = n.getAnonymousClassBody().get().stream()
+			.filter(x -> x instanceof MethodDeclaration md && !md.isStatic() && md.getBody().isPresent())
+			.map(x -> (MethodDeclaration) x)
+			.findFirst()
+			.orElse(null);
+		String params = m == null
+			? ""
+			: m.getParameters().stream()
+				.map(p -> toSnakeIfNecessary(p.getNameAsString()))
+				.collect(Collectors.joining(", "));
+		if (m == null || m.getBody().get().getStatements().isEmpty()) {
+			printer.print("|");
+			printer.print(params);
+			printer.print("|");
+			printer.print(" {}");
+			return;
 		}
+		printer.print("|");
+		printer.print(params);
+		printer.println("| {");
+		printer.indent();
+		for (Statement s : m.getBody().get().getStatements()) {
+			s.accept(this, arg);
+			printer.println();
+		}
+		printer.unindent();
+		printer.print("}");
 	}
 
 	@Override
@@ -1852,10 +1899,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(LocalClassDeclarationStmt n, Object arg) {
-		printer.startComment();
-		printer.print("LocalClassDeclarationStmt");
-		printer.println(n.toString());
-		printer.endComment();
+		// D-T12-1: member/local classes print as top-level structs (DeclVisitor).
 	}
 
 	@Override

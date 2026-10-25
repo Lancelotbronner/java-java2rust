@@ -2,12 +2,14 @@ package java2rust;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.Name;
 import com.github.javaparser.ast.stmt.Statement;
 import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.quality.NotNull;
+import com.github.javaparser.resolution.declarations.ResolvedInterfaceDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
 import com.github.javaparser.resolution.types.ResolvedReferenceType;
@@ -61,6 +63,9 @@ public final class JavaTranspiler {
 	private final Map<String, RustItem> items = new HashMap<>();
 	private final Set<String> errors = new HashSet<>();
 	private final Map<String, RustMethod> methods = new HashMap<>();
+	/// D-T12-2: anonymous class creation nodes that flatten to a top-level
+	/// `struct`, mapped to that struct's name (populated by DeclVisitor).
+	public final Map<Node, String> anonClasses = new IdentityHashMap<>();
 
 	public JavaTranspiler() {
 		this.solver = new JavaSymbolSolver(solvers);
@@ -307,6 +312,35 @@ public final class JavaTranspiler {
 			return mapped;
 		String qualified = ref.getQualifiedName();
 		return qualified.substring(qualified.lastIndexOf('.') + 1);
+	}
+
+	/// D-T12-2: true when the target type of an anonymous class is an
+	/// interface with exactly one abstract (non-static) method — the
+	/// expression prints as a Rust closure.
+	public static boolean isSam(@Nullable Type type) {
+		if (type == null)
+			return false;
+		try {
+			ResolvedType ty = type.resolve();
+			if (ty.isReferenceType()) {
+				ResolvedReferenceTypeDeclaration decl = ty
+					.asReferenceType()
+					.getTypeDeclaration()
+					.orElse(null);
+				if (decl instanceof ResolvedInterfaceDeclaration iface) {
+					// Abstract = declared, not static, not default.
+					long abstracts = iface
+						.getDeclaredMethods()
+						.stream()
+						.filter(m -> !m.isStatic() && !m.isDefaultMethod())
+						.count();
+					return abstracts == 1;
+				}
+			}
+		} catch (Throwable t) {
+			System.err.printf("In isSam: %s\n", t.getLocalizedMessage());
+		}
+		return false;
 	}
 
 	private String withTypeArgs(String name, ResolvedReferenceType ref) {

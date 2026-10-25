@@ -43,7 +43,8 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	private List<Comment> getParentOrphans(RustItem item) {
-		if (item instanceof RustClass c)
+		// RustAnonClass has no Java declaration node.
+		if (item instanceof RustClass c && c.java != null)
 			return c.java.getOrphanComments();
 		if (item instanceof RustInterface i)
 			return i.java.getOrphanComments();
@@ -314,13 +315,45 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
+	public void visit(ObjectCreationExpr n, Object arg) {
+		if (!n.getAnonymousClassBody().isPresent()) {
+			super.visit(n, arg);
+			return;
+		}
+		RustPackage module = modules.peek();
+		RustAnonClass item;
+		if (JavaTranspiler.isSam(n.getType())) {
+			// D-T12-2: single abstract method → closure; scratch item so the
+			// body's methods do not attach to the enclosing class.
+			item = new RustAnonClass("Anon", module);
+		} else {
+			item = new RustAnonClass(anonName(), module);
+			module.items().add(item);
+			transpiler.register(item);
+			transpiler.anonClasses.put(n, item.name);
+		}
+		items.push(item);
+		super.visit(n, arg);
+		items.pop();
+	}
+
+	private int anonCount;
+
+	private String anonName() {
+		anonCount++;
+		return anonCount == 1 ? "Anon" : "Anon_%d".formatted(anonCount);
+	}
+
+	@Override
 	public void visit(VariableDeclarator n, Object arg) {
 		if (items.isEmpty()) {
 			assert false;
 			return;
 		}
 		if (fields.isEmpty()) {
-			assert false;
+			// Local variable: no field to register, but the initializer may
+			// hold an anonymous class (D-T12-2) — still visit it.
+			n.getInitializer().ifPresent(e -> e.accept(this, arg));
 			return;
 		}
 		if (fields.peek().isStatic()) {

@@ -2,6 +2,9 @@ import org.junit.jupiter.api.Test;
 
 public class InnerClassTest {
 
+	// D14/T12: member/local classes flatten to top-level `struct` + `impl`
+	// (D-T12-1); the local class declaration statement prints nothing, so
+	// `A::m` is `{}`. Cross-class field access (`x`) prints the bare name.
 	@Test
 	public void canConvertInnerClassesToRust() {
 		Java2Rust.assertConversion(
@@ -24,24 +27,16 @@ public class InnerClassTest {
 				pub struct A {
 					x: i32 = 1,
 				}
-				
+
 				impl A {
-					fn m(&self) {
-						/* LocalClassDeclarationStmtclass Local {
-					
-					    int m() {
-					        return 2;
-					    }
-					}
-						*/
-					}
+					fn m(&self) {}
 				}
-				
+
 				struct Inner;
-				
+
 				impl Inner {
 					fn m(&self) -> i32 {
-						return ;
+						return x;
 					}
 				}
 				
@@ -62,6 +57,9 @@ public class InnerClassTest {
 				}""");
 	}
 
+	// D14/T12: a single-abstract-method anonymous class (Runnable) prints as
+	// a closure (D-T12-2); a non-SAM one (StringWriter) flattens to a
+	// top-level `struct Anon;` + `impl Anon` with `Anon::new(…)`.
 	@Test
 	public void canConvertAnonymousClassToRust() {
 		Java2Rust.assertConversion(
@@ -78,20 +76,26 @@ public class InnerClassTest {
 				}
 				""", """
 				pub struct A;
-				
+
 				impl A {
 					fn tmp(&self) {
-						//TODO: this is an anonymous class declaration. How do we represent that in Rust? Runnable is a trait here.
-						let r: java::lang::Runnable = Runnable::new() {
-						System::out.println("run");
-				
-						let w: java::io::StringWriter = java::io::StringWriter::new(32) {
-							fn x(&self) {}
-						},
+						let r: Runnable = || {
+							System::out.println("run");
+						};
+						let w: StringWriter = Anon::new(32);
 					}
+				}
+
+				struct Anon;
+
+				impl Anon {
+					fn x(&self) {}
 				}
 				""");
 	}
+	// D14/T12: a non-SAM anonymous class with ctor args flattens to a
+	// top-level `struct Anon;` + `impl Anon` instantiated as
+	// `Anon::new(o)` (D-T12-2); `Object` maps to `()` (D-T12-3).
 	@Test
 	public void canConvertAnonClassWithCtorArgsToRust() {
 		String java = """
@@ -103,14 +107,18 @@ public class InnerClassTest {
 		""";
 		String expected = """
 			pub struct A;
-			
+
 			impl A {
-				fn m(&self, o: Object) -> impl Object {
-					return Object::new(o) {
-						pub fn to_string(&self) -> String {
-							return "anon";
-						}
-					};
+				fn m(&self, o: ()) -> () {
+					return Anon::new(o);
+				}
+			}
+
+			struct Anon;
+
+			impl Anon {
+				pub fn to_string(&self) -> String {
+					return "anon";
 				}
 			}""";
 		Java2Rust.assertConversion(java, expected);

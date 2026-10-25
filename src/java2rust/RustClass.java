@@ -1,5 +1,6 @@
 package java2rust;
 
+import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.type.Type;
@@ -81,7 +82,11 @@ public class RustClass extends RustItem {
 	/// True if some other class in the same package extends this one (transitively).
 	private boolean extendedBy(JavaTranspiler transpiler) {
 		for (RustItem other : module.items()) {
-			if (!(other instanceof RustClass c) || c == this)
+			if (!(other instanceof RustClass c) || c == this || c.java == null)
+				continue;
+			// D-T12-1: a nested class's implicit link to its enclosing class
+			// does not count as a subclass.
+			if (nested(c.java))
 				continue;
 			Optional<ResolvedClassDeclaration> sup = superclass(c.resolved);
 			while (sup.isPresent()) {
@@ -100,10 +105,20 @@ public class RustClass extends RustItem {
 			.filter(d -> d instanceof ResolvedClassDeclaration);
 	}
 
+	/// D-T12-1: true for member (in a class/enum/record body) or local
+	/// (in a method body) class declarations — i.e. not a top-level decl.
+	private static boolean nested(ClassOrInterfaceDeclaration d) {
+		return !(d.getParentNode().orElse(null) instanceof CompilationUnit);
+	}
+
 	/// D-T9-1: emit `trait <Name>` when the class declares instance methods and
 	/// participates in a hierarchy (extends, or is extended); plus one
 	/// `impl <T> for <This>` block per trait in the chain + the own trait.
 	private void analyzeTrait(JavaTranspiler transpiler) {
+		// D-T12-1: nested classes flatten to top-level structs; the implicit
+		// enclosing-class hierarchy is dropped (no own trait, no impl-for).
+		if (nested(java))
+			return;
 		supers = supers(transpiler);
 		List<RustMethod> own = ownTraitMethods(this, supers);
 		if (instanceMethods(this).isEmpty() || (supers.isEmpty() && !extendedBy(transpiler)))
