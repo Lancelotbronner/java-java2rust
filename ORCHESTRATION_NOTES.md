@@ -73,6 +73,18 @@ T5 → T11 → T8 → T9 → T10 → T12**.
   If a later task surfaces yet another contradiction, resolve it the same way and add
   it here (D18, …).
 
+- **2026-10-24 — T6 surfaced 3 more; re-pinned (D18–D20).** The `format!` change (D10)
+  abolished `String + x` (invalid Rust, E0369), which 3 passing pins still used.
+  Re-pinned to the `format!` form (same rationale — the loser is pre-D10 invalid Rust):
+  - **D18** `LambdaTest.canConvertFunctionalInterfacesToRust`: `|x| "n" + x` →
+    `|x| format!("n{x}")` (the `b = x + y` int+int arm is untouched — D10 only targets
+    string `+`).
+  - **D19** `PatternSwitchTest.canConvertPatternSwitchToRust`: the three string arms
+    `"pair " + x + y` / `"str " + s` / `"int " + i` → `format!("pair {x}{y}")` /
+    `format!("str {s}")` / `format!("int {i}")`.
+  - **D20** `StreamTest.canConvertStreamsToRust`: `.map(|s| s + "!")` →
+    `.map(|s| format!("{s}!"))`.
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that

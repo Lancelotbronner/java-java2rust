@@ -232,9 +232,20 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final BinaryExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
+		if (n.getOperator() == BinaryExpr.Operator.PLUS && isStringConcatenation(n)) {
+			printStringExpression(n, arg);
+			return;
+		}
 		n.getLeft().accept(this, arg);
 		printer.print(" %s ".formatted(descriptionOf(n.getOperator())));
 		n.getRight().accept(this, arg);
+	}
+
+	// Java `+` over a chain that includes a string literal has no Rust operator;
+	// it becomes a single `format!` call (D10).
+	private boolean isStringConcatenation(final BinaryExpr n) {
+		return genStringExprSequence(n).stream()
+			.anyMatch(node -> node instanceof StringLiteralExpr);
 	}
 
 	private static String descriptionOf(BinaryExpr.Operator op) {
@@ -2347,27 +2358,26 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 	}
 
+	// Emits `format!("…")` for a `+` chain: string literals stay inline in the
+	// format string, variable operands become named inline arguments `{ident}`
+	// (complex expressions get a generated name, `{a0 = …}`) — D10.
 	private void printStringExpression(BinaryExpr n, final Object arg) {
 		List<Node> binChain = genStringExprSequence(n);
 		printer.print("format!(\"");
+		int nameIndex = 0;
 		for (Node node : binChain) {
 			if (node instanceof StringLiteralExpr) {
-				String value = ((StringLiteralExpr) node).getValue();
-				printer.print(value);
+				printer.print(((StringLiteralExpr) node).getValue());
 			} else {
-				printer.print("{}");
+				String rendered = acceptAndCut(node, arg);
+				if (rendered.matches("[a-z_][a-z0-9_]*")) {
+					printer.print("{" + rendered + "}");
+				} else {
+					printer.print("{a" + nameIndex++ + " = " + rendered + "}");
+				}
 			}
 		}
-		printer.print("\"");
-
-		for (Node node : binChain) {
-			if (!(node instanceof StringLiteralExpr) && node != n) {
-				printer.print(", ");
-				node.accept(this, arg);
-			}
-		}
-		printer.print(")");
-
+		printer.print("\")");
 	}
 
 	boolean isFloatInSiblings(Node n) {

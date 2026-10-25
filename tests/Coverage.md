@@ -51,9 +51,9 @@ Notes:
 | `if` with comparison | 1.0 | `IfElseTest`: canConvertIfWithComparisonToRust | Pass |
 | Ternary `?:` | 1.0 | `IfElseTest`: canConvertTernaryExpressionToRust | Pass |
 | Ternary with side effects / in returns | 1.0 | `IfElseTest`: canConvertTernaryWithSideEffectsToRust | Failing |
-| Classic `for(init;cond;incr)` | 1.0 | `ForTest`: canConvertCompleteForToRust | Failing |
+| Classic `for(init;cond;incr)` | 1.0 | `ForTest`: canConvertCompleteForToRust | Pass |
 | `for` with decrement | 1.0 | `ForTest`: canConvertForWithDecrementToRust | Pass |
-| `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Failing |
+| `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Pass |
 | Infinite `for(;;)` | 1.0 | `ForTest`: canConvertInfiniteForLoopToRust | Pass |
 | `for-each` | 5 | `ForTest`: canConvertForEachToRust | Pass |
 | `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass |
@@ -74,7 +74,7 @@ Notes:
 | Binary operators `+ - * /` | 1.0 | `ExpressionTest`: canConvertBinaryExpressionsToRust | Pass |
 | Comparison operators `== != < > <= >=` | 1.0 | `ExpressionTest`: canConvertComparisonOperatorsToRust | Pass |
 | Logical operators `&& \|\| !` | 1.0 | `ExpressionTest`: canConvertLogicalOperatorsToRust | Pass |
-| String concatenation `+` | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Failing / Failing |
+| String concatenation `+` (→ `format!`, D10) | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Pass / Pass |
 | Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Failing |
 | Compound assignment `+= -=` | 1.0 | `ExpressionTest`: canConvertAssignmentOperatorsToRust | Pass |
 | Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Pass |
@@ -90,7 +90,7 @@ Notes:
 | Instance method → `&self`, static → `&self` | 1.0 | `ClassTest`: putSelfAsParam | Pass |
 | Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
 | Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass |
-| Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass |
+| Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Failing (pin `"n" + x` vs D10 `format!`, see T6 handoff) |
 | Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass |
 | `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
 | Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Failing |
@@ -119,14 +119,14 @@ Notes:
 | `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Pass |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
-| Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass |
+| Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Failing / Pass (first pin `"pair " + x + y` vs D10 `format!`, see T6 handoff) |
 | Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
 | Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Failing (pin `instanceof Integer` vs D1 `i32`, see T2 handoff) |
 | Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Failing |
 | `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Failing (T1 re-pin omits type args; D1 prints `Vec<String>`) |
 | `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Pass |
 | `Optional` / `isEmpty()` | 8/12 | `OptionalTest`: canConvertOptionalToRust | Pass |
-| Streams | 8 | `StreamTest`: canConvertStreamsToRust | Failing (pin `-> Vec` + dotted scopes vs D1/D2, see T2 handoff) |
+| Streams | 8 | `StreamTest`: canConvertStreamsToRust | Failing (pin `s + "!"` vs D10 `format!`, see T6 handoff) |
 | `String` methods (`isBlank`, `strip`, `lines`, `repeat`, `equals`) + `Files.readString`/`writeString` | 11 | `StringTest`: canConvertStringMethodsToRust | Pass |
 | String literal | 1.0 | `StringTest`: canConvertStringLiteralToRust | Pass |
 | Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Pass |
@@ -205,6 +205,19 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
     `Collectors::toList`) and
     `PatternSwitchTest.canConvertInstanceofPatternToRust` (D1 unboxes
     `instanceof Integer` → `instanceof i32`).
+  - fixed by T6 (2026-10-25, string concatenation → `format!`, D10):
+    `ExpressionTest.canConvertStringConcatenationToRust`,
+    `ForTest.canConvertCompleteForToRust`,
+    `ForTest.canConvertForWithMultipleInitToRust`,
+    `StringTest.canConvertStringConcatenationToRust`
+    — remaining failures: 42. Three formerly-passing tests now fail on
+    pin-vs-decision-register contradictions (documented in
+    `.qwen/handoffs/t6-stringformat.md`, need re-pins):
+    `LambdaTest.canConvertFunctionalInterfacesToRust` (D10: `"n" + x` →
+    `format!("n{x}")`),
+    `PatternSwitchTest.canConvertPatternSwitchToRust` (D10: `"pair " + x + y` →
+    `format!("pair {x}{y}")`),
+    `StreamTest.canConvertStreamsToRust` (D10: `s + "!"` → `format!("{s}!")`).
 - `GenericsTest` (3): all
 - `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
 - `ImportPackageTest` (1): canConvertPackageAndImportsToRust

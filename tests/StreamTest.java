@@ -20,7 +20,7 @@ public class StreamTest {
 				
 				impl A {
 					fn out(&self) -> Vec<String> {
-						return List::of("a", "b", "c").stream().filter(|s| s.length() > 0).map(|s| s + "!").collect(&Collectors::toList());
+						return List::of("a", "b", "c").stream().filter(|s| s.length() > 0).map(|s| format!("{s}!")).collect(&Collectors::toList());
 					}
 				}""");
 	}
