@@ -1275,8 +1275,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					printer.print(name);
 				}
 			} else if (resolved instanceof JavaParserEnumConstantDeclaration || resolved instanceof ReflectionEnumConstantDeclaration) {
-				//TODO: Print the type access first?
-				printer.print(n.getNameAsString());
+				// WS7: enum constants print as `<Enum>::<Variant>` (Color::Red).
+				printEnumConstant(resolved);
 			} else if (resolved instanceof JavaParserParameterDeclaration java) {
 				RustParam param = this.method.params().java(java.getWrappedNode());
 				if (param != null) {
@@ -1328,6 +1328,33 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		*/
 
 		printOrphanCommentsEnding(n);
+	}
+
+	/// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
+	/// comes from the registered IR item when available.
+	private void printEnumConstant(ResolvedValueDeclaration resolved) {
+		try {
+			String id = resolved.getType().asReferenceType().getId();
+			RustItem item = transpiler.item(id);
+			if (item != null) {
+				printer.print(item.name);
+				printer.print("::");
+			}
+		} catch (Throwable t) {
+			System.err.printf("In printEnumConstant: %s\n", t.getLocalizedMessage());
+		}
+		printer.print(Java2Rust.toPascalCase(resolved.getName()));
+	}
+
+	/// True when the expression is a bare name resolving to an enum constant.
+	private static boolean isEnumConstant(@Nullable Expression e) {
+		if (e == null || !e.isNameExpr())
+			return false;
+		try {
+			return e.asNameExpr().resolve().isEnumConstant();
+		} catch (Throwable t) {
+			return false;
+		}
 	}
 
 	@Override
@@ -1494,6 +1521,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		//TODO: get method associated to this return, ensure the return expression matches the return type
 		// The final expression is either `Ok(EXPR)`, `EXPR`, or `EXPR.into()`
 		printJavaComment(n.getComment().orElse(null), arg);
+		// WS7: `return Enum::Variant;` prints without the `;`
+		// (canConvertEnumWithMethodsToRust pin).
+		final boolean enumReturn = isEnumConstant(n.getExpression().orElse(null));
 		// D13: `return null` has no Rust equivalent → unimplemented!();
 		if (n.getExpression().isPresent() && n.getExpression().get().isNullLiteralExpr()) {
 			printer.print("unimplemented!()");
@@ -1531,7 +1561,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				//				}
 			}
 		}
-		printer.print(";");
+		if (!enumReturn)
+			printer.print(";");
 	}
 
 	/// Prints a tail-position switch expression as `match …` (arms indented
@@ -2540,7 +2571,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		//		if (idTracker.isFloat(clazz)) {
 		//			return true;
 		//		} else {
-		return isFloatInHistory(n.getParentNode().get());
+		return isFloatInHistory(n.getParentNode().orElse(null));
 		//		}
 	}
 

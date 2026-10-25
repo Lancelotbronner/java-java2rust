@@ -196,10 +196,11 @@ public final class RustPackage extends RustItem {
 
 	/// Declares and returns a new enum.
 	public RustEnum enumeration(
-		EnumDeclaration java
+		EnumDeclaration java,
+		boolean semicolon
 	) {
 		//TODO: Ensure trait name is PascalCase
-		RustEnum item = new RustEnum(java, this);
+		RustEnum item = new RustEnum(java, this, semicolon);
 		items.add(item);
 		return item;
 	}

@@ -61,12 +61,16 @@ public final class RustJar {
 
 	public void addSourceCode(Path path, RustPackage pkg, String code) {
 		JavaParser parser = new JavaParser(StaticJavaParser.getParserConfiguration());
-		units.add(new RustUnit(this, path, pkg, parser.parse(code)));
+		RustUnit unit = new RustUnit(this, path, pkg, parser.parse(code));
+		unit.source = code;
+		units.add(unit);
 	}
 
 	public void addScript(Path path, RustPackage pkg, String code) {
 		JavaParser parser = new JavaParser(StaticJavaParser.getParserConfiguration());
-		units.add(new RustUnit(this, path, pkg, parser.parse(code)));
+		RustUnit unit = new RustUnit(this, path, pkg, parser.parse(code));
+		unit.source = code;
+		units.add(unit);
 	}
 
 	//TODO: The transpiler will directly parse source Jars and Java files into CompilationUnit and go through DeclVisitor.

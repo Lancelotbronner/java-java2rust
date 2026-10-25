@@ -1,5 +1,7 @@
 package java2rust;
 
+import com.github.javaparser.Position;
+import com.github.javaparser.Range;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.Node;
@@ -31,9 +33,12 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	private final Stack<IRustFunction> functions = new Stack<>();
 	private final Map<RustItem, Integer> orphanCursors = new HashMap<>();
 	private boolean isMutableScope;
+	/// The unit's original source text (for constructs the AST drops).
+	private final String source;
 
-	public DeclVisitor(JavaTranspiler transpiler, RustPackage module) {
+	public DeclVisitor(JavaTranspiler transpiler, RustPackage module, String source) {
 		this.transpiler = transpiler;
+		this.source = source;
 		modules.push(module);
 	}
 
@@ -142,8 +147,10 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(EnumDeclaration n, Object arg) {
-		RustItem item = modules.peek().enumeration(n);
+		RustItem item = modules.peek().enumeration(n, enumSemicolon(n));
 		transpiler.register(item);
+		// WS7: enums print as the bare simple name in type positions (D1).
+		transpiler.registerName(item.id(), item.name);
 
 		items.push(item);
 		super.visit(n, arg);
@@ -153,8 +160,41 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(EnumConstantDeclaration n, Object arg) {
 		if (items.peek() instanceof RustEnum e)
-			e.constant(n.getNameAsString());
+			e.constant(n.getNameAsString(), n.getArguments());
 		super.visit(n, arg);
+	}
+
+	/// The JavaParser AST drops the `;` that separates an enum's constants
+	/// from its members; recover it from the source text (a `;` before the
+	/// next `}` after the last constant).
+	private boolean enumSemicolon(EnumDeclaration n) {
+		if (source == null || n.getEntries().isEmpty() || !n.getRange().isPresent())
+			return false;
+		Range range = n.getRange().get();
+		int to = Math.min(offset(source, range.end), source.length());
+		int from = 0;
+		Range entry = n.getEntries().getLast().get().getRange().orElse(null);
+		if (entry != null)
+			from = Math.min(offset(source, entry.end), to);
+		for (int i = from; i < to; i++) {
+			char c = source.charAt(i);
+			if (c == ';')
+				return true;
+			if (c == '}')
+				return false;
+		}
+		return false;
+	}
+
+	private static int offset(String source, Position p) {
+		int off = 0;
+		int line = 1;
+		for (int i = 0; i < source.length() && line < p.line; i++) {
+			if (source.charAt(i) == '\n')
+				line++;
+			off = i + 1;
+		}
+		return off + p.column - 1;
 	}
 
 	@Override

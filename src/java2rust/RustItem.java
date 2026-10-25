@@ -70,4 +70,17 @@ public abstract class RustItem {
 		methods.add(rust);
 		return rust;
 	}
+
+	/// Indents every line of a body one level, keeping blank lines bare
+	/// (a blanket `\n` → `\n\t` replace left a stray tab on them).
+	public static String reindent(String s) {
+		final String[] lines = s.split("\n", -1);
+		final StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < lines.length; i++) {
+			if (i > 0)
+				sb.append(lines[i].isEmpty() ? "\n" : "\n\t");
+			sb.append(lines[i]);
+		}
+		return sb.toString();
+	}
 }
