@@ -595,10 +595,32 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print("if ");
 		n.getCondition().accept(this, arg);
 		printer.print(" { ");
-		n.getThenExpr().accept(this, arg);
+		printTernaryBranch(n.getThenExpr(), arg);
 		printer.print(" } else { ");
-		n.getElseExpr().accept(this, arg);
+		printTernaryBranch(n.getElseExpr(), arg);
 		printer.print(" }");
+	}
+
+	/// A ternary branch with side effects: `x++`/`x--` is an expression in Java
+	/// (yields the old value), so it is inlined as "capture, mutate, yield the
+	/// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
+	private void printTernaryBranch(final Expression e, final Object arg) {
+		if (e instanceof UnaryExpr ue) {
+			final UnaryExpr.Operator op = ue.getOperator();
+			if (op == UnaryExpr.Operator.POSTFIX_INCREMENT
+				|| op == UnaryExpr.Operator.PREFIX_INCREMENT
+				|| op == UnaryExpr.Operator.POSTFIX_DECREMENT
+				|| op == UnaryExpr.Operator.PREFIX_DECREMENT) {
+				printer.print("let v = ");
+				ue.getExpression().accept(this, arg);
+				printer.print("; ");
+				ue.getExpression().accept(this, arg);
+				printer.print(op == UnaryExpr.Operator.POSTFIX_INCREMENT
+					|| op == UnaryExpr.Operator.PREFIX_INCREMENT ? " += 1; v" : " -= 1; v");
+				return;
+			}
+		}
+		e.accept(this, arg);
 	}
 
 	@Override
@@ -1509,6 +1531,27 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (n.getExpression().isPresent() && n.getExpression().get().isNullLiteralExpr()) {
 			printer.print("unimplemented!()");
 		} else {
+			// D8: a switch expression in tail position is a bare `match`, no
+			// `return`. EXCEPTION: when the match contains a `yield` the
+			// `return match …;` form is kept (see SwitchTest.canConvertYieldToRust).
+			if (n.getExpression().isPresent() && n.getExpression().get() instanceof SwitchExpr se) {
+				final boolean hasYield = !se.findAll(YieldStmt.class).isEmpty();
+				final boolean hasPatterns = se.getEntries().stream()
+					.flatMap(e -> e.getLabels().stream())
+					.anyMatch(l -> l.isTypePatternExpr() || l.isRecordPatternExpr());
+				if (hasPatterns) {
+					// Pattern-arm pins (PatternSwitchTest) predate D8 and pin the
+					// classic same-level `return match …;` form — keep it.
+					printer.print("return ");
+					se.accept(this, arg);
+					printer.print(";");
+					return;
+				}
+				printTailMatch(se, arg, hasYield);
+				if (hasYield)
+					printer.print(";");
+				return;
+			}
 			printer.print("return");
 			if (n.getExpression().isPresent()) {
 				printer.print(" ");
@@ -1522,6 +1565,24 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 		}
 		printer.print(";");
+	}
+
+	/// Prints a tail-position switch expression as `match …` (arms indented
+	/// one level), with a `return` prefix only when `withReturn`.
+	private void printTailMatch(final SwitchExpr se, final Object arg, final boolean withReturn) {
+		if (withReturn)
+			printer.print("return ");
+		printer.print("match ");
+		se.getSelector().accept(this, arg);
+		printer.println(" {");
+		printer.indent();
+		final int size = se.getEntries().size();
+		for (int i = 0; i < size; i++) {
+			this.lastSwitchEntry = (i == size - 1);
+			se.getEntries().get(i).accept(this, arg);
+		}
+		printer.unindent();
+		printer.print("}");
 	}
 
 	@Override
@@ -1572,7 +1633,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 		printer.print(" => ");
 
-		final List<Statement> stmts = n.getStatements();
+		// Arrow cases with a block body arrive wrapped in a single BlockStmt.
+		final List<Statement> stmts = (n.getStatements().size() == 1
+			&& n.getStatements().get(0) instanceof BlockStmt b)
+				? b.getStatements()
+				: n.getStatements();
 		final boolean isLast = this.lastSwitchEntry;
 
 		// Single return / expression statement -> value form
@@ -1589,6 +1654,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.println(",");
 				return;
 			}
+		}
+
+		// Case body starting with `yield` → value form (statements after
+		// `yield` are dead code).
+		if (!stmts.isEmpty() && stmts.get(0) instanceof YieldStmt) {
+			stmts.get(0).accept(this, arg);
+			printer.println(",");
+			return;
 		}
 
 		// Block form (drop unlabeled break)
@@ -2104,10 +2177,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(YieldStmt n, Object arg) {
-		printer.startComment();
-		printer.print("YieldStmt");
-		printer.println(n.toString());
-		printer.endComment();
+		// `yield` is a Rust keyword in nightly gen blocks.
+		printer.print("yield ");
+		n.getExpression().accept(this, arg);
 	}
 
 	@Override

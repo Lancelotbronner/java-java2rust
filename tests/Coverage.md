@@ -6,7 +6,7 @@ release each feature dates from, and which features have **no** test.
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 124 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-10-25** (T3, `mvn test`, freshly re-verified): **124 run, 88 pass, 36 fail, 0 errors** (T3 flipped `GenericsTest.canConvertGenerics` to Pass; prior T7 state was 87 pass / 37 fail). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
+- As of **2026-10-25** (T5, `mvn test`, freshly re-verified): **124 run, 91 pass, 33 fail, 0 errors** (T5 flipped `IfElseTest.canConvertTernaryWithSideEffectsToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`, `SwitchTest.canConvertYieldToRust` to Pass; prior T3 state was 88 pass / 36 fail). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
@@ -50,7 +50,7 @@ Notes:
 | `if` / `else` / `else-if` | 1.0 | `IfElseTest`: canConvertSimpleIfToRust, canConvertIfElseToRust, canConvertIfElseIfToRust | Pass |
 | `if` with comparison | 1.0 | `IfElseTest`: canConvertIfWithComparisonToRust | Pass |
 | Ternary `?:` | 1.0 | `IfElseTest`: canConvertTernaryExpressionToRust | Pass |
-| Ternary with side effects / in returns | 1.0 | `IfElseTest`: canConvertTernaryWithSideEffectsToRust | Failing |
+| Ternary with side effects / in returns | 1.0 | `IfElseTest`: canConvertTernaryWithSideEffectsToRust | Pass |
 | Classic `for(init;cond;incr)` | 1.0 | `ForTest`: canConvertCompleteForToRust | Pass |
 | `for` with decrement | 1.0 | `ForTest`: canConvertForWithDecrementToRust | Pass |
 | `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Pass |
@@ -60,9 +60,9 @@ Notes:
 | `do-while` | 1.0 | `ForTest`: canConvertDoWhileToRust | Pass |
 | Labeled `break` / `continue` | 1.0 | `ForTest`: canConvertBreakWithLabelToRust, canConvertContinueToRust | Pass |
 | Switch **statement** (label + fallthrough, blocks) | 1.0 | `SwitchTest`: canConvertSwitchToMatch, canConvertSwitchWithBlocks | Pass |
-| Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Failing |
+| Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Pass (D8 tail form; the `WithDefault`/`NoDefault` sibling pins still fail on an arm-indentation conflict, see T5 note below) |
 | Switch on `String` | 7 | `SwitchTest`: canConvertSwitchOnStringToRust | Pass |
-| `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Failing |
+| `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Pass (nightly `gen fn`) |
 | Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass / Failing |
 | Array initializer `{...}` | 1.0 | `ArrayTest`: canConvertArrayInitializationToRust | Pass |
 | Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Failing |
@@ -222,6 +222,18 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
     `ExpressionTest.canConvertUnaryOperatorsToRust`,
     `ForTest.canConvertDoWhileWithBreakToRust`
     — remaining failures: 37.
+  - fixed by T5 (2026-10-25, ternary side effects, D8 switch-expression tail
+    form, `gen fn`/`yield`):
+    `IfElseTest.canConvertTernaryWithSideEffectsToRust`,
+    `SwitchTest.canConvertSwitchExpressionToMatch`,
+    `SwitchTest.canConvertYieldToRust`
+    — remaining failures: 33 (after T3's `GenericsTest.canConvertGenerics`
+    flip). `SwitchTest.canConvertSwitchExpressionWithDefaultToRust` and
+    `canConvertSwitchExpressionNoDefaultToRust` still fail: their T1 pins put
+    the match arms at the *same* indent as `match x {`, while
+    `canConvertSwitchExpressionToMatch` and `canConvertYieldToRust` pin arms
+    *indented* one level — same construct, mutually exclusive whitespace
+    (documented in `.qwen/handoffs/t5-ternary-switch.md`, needs re-pins).
 - `GenericsTest` (3): all
 - `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
 - `ImportPackageTest` (1): canConvertPackageAndImportsToRust

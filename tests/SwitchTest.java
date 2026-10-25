@@ -158,7 +158,7 @@ public class SwitchTest {
 					}
 				}""");
 	}
-	// D8: a switch expression in tail position is a bare `match`, no `return`
+	// D8/D21: a switch expression in tail position is a bare `match`, no `return`; arms indented
 	@Test
 	public void canConvertSwitchExpressionWithDefaultToRust() {
 		String java = """
@@ -172,16 +172,16 @@ public class SwitchTest {
 		impl A {
 			fn m(&self, x: i32) -> i32 {
 				match x {
-				1 => 10,
-				2 => 20,
-				_ => 0,
+					1 => 10,
+					2 => 20,
+					_ => 0,
 				}
 			}
 		}
 		""";
 		Java2Rust.assertConversion(java, expected);
 	}
-	// D8: a switch expression in tail position is a bare `match`, no `return`
+	// D8/D21: a switch expression in tail position is a bare `match`, no `return`; arms indented
 	@Test
 	public void canConvertSwitchExpressionNoDefaultToRust() {
 		String java = """
@@ -195,7 +195,7 @@ public class SwitchTest {
 		impl A {
 			fn m(&self, x: bool) -> i32 {
 				match x {
-				true => 1,
+					true => 1,
 				}
 			}
 		}

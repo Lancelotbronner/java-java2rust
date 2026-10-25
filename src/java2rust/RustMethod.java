@@ -26,6 +26,8 @@ public class RustMethod implements IRustFunction {
 	private final RustCalls calls = new RustCalls();
 	public final List<Comment> orphans = new ArrayList<>();
 	public final List<String> attributes = new ArrayList<>();
+	/// True when the body contains a `yield` — the method prints as a nightly `gen fn`.
+	public final boolean isGen;
 	public RustItem item;
 	private String returnType;
 	private String body;
@@ -43,6 +45,8 @@ public class RustMethod implements IRustFunction {
 			if (attr != null)
 				attributes.add(attr);
 		}
+		isGen = java.getBody().isPresent()
+			&& !java.getBody().get().findAll(com.github.javaparser.ast.stmt.YieldStmt.class).isEmpty();
 	}
 
 	public void analyze(JavaTranspiler transpiler, RustItem item) {
@@ -103,7 +107,7 @@ public class RustMethod implements IRustFunction {
 
 	@Override
 	public String toString() {
-		return commentPrefix() + attributesPrefix() + visibility + "fn " + name + typarams + params + returnType + (hasBody() ? body : " {}");
+		return commentPrefix() + attributesPrefix() + visibility + (isGen ? "gen fn " : "fn ") + name + typarams + params + returnType + (hasBody() ? body : " {}");
 	}
 
 	/// Renders this method as a trait method declaration (no `pub` visibility).

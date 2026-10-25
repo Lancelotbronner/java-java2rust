@@ -85,6 +85,18 @@ T5 → T11 → T8 → T9 → T10 → T12**.
   - **D20** `StreamTest.canConvertStreamsToRust`: `.map(|s| s + "!")` →
     `.map(|s| format!("{s}!"))`.
 
+- **2026-10-25 — T5 surfaced 2 more; re-pinned (D21).** D8's tail-form pins were
+  not mutually consistent on whitespace: `canConvertSwitchExpressionToMatch` and
+  `canConvertYieldToRust` pin match **arms indented** one level below `match x {`,
+  while `canConvertSwitchExpressionWithDefaultToRust`/`NoDefaultToRust` pinned arms
+  at the **same** level — same construct, both pin sets from T1 (`2cc506b`),
+  mutually exclusive (byte-verified). Orchestrator kept the **indented** form
+  (it is rustfmt's convention, matches the D8 canonical pin, and is what the
+  generator emits) and re-pinned the two same-level pins:
+  - **D21** `SwitchTest.{canConvertSwitchExpressionWithDefaultToRust,
+    canConvertSwitchExpressionNoDefaultToRust}`: arms indented one tab (one-line
+    whitespace change per test; D8 comment updated to D8/D21).
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that
