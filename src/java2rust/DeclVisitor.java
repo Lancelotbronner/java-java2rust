@@ -1,5 +1,6 @@
 package java2rust;
 
+import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.PackageDeclaration;
@@ -66,7 +67,11 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(PackageDeclaration n, Object arg) {
-		modules.peek().setPackageComment(n.getComment().orElse(null));
+		// A javadoc directly above `package` attaches to the CompilationUnit
+		// (not the PackageDeclaration), so consult both comment slots.
+		Node root = n.findRootNode();
+		Comment unit = root instanceof CompilationUnit cu ? cu.getComment().orElse(null) : null;
+		modules.peek().setPackageComment(n.getComment().orElse(null), unit);
 		super.visit(n, arg);
 	}
 

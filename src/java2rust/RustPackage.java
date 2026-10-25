@@ -38,10 +38,35 @@ public final class RustPackage extends RustItem {
 		return items.isEmpty() && subpackages.isEmpty();
 	}
 
-	public void setPackageComment(Comment c) {
-		String rendered = Java2Rust.renderInnerComment(c);
-		if (!rendered.isEmpty())
-			packageComment = rendered;
+	/// Stores the package-level comment(s): `direct` is attached to the
+	/// PackageDeclaration, `unit` to the CompilationUnit (a javadoc directly
+	/// above `package` ends up there). The javadoc renders as inner doc
+	/// comments (`///!`) first, then any direct non-javadoc comment.
+	public void setPackageComment(Comment direct, Comment unit) {
+		Comment javadoc = null;
+		if (direct != null && direct.isJavadocComment()) {
+			javadoc = direct;
+		} else if (unit != null && unit.isJavadocComment()) {
+			javadoc = unit;
+		} else if (direct != null) {
+			Comment nested = direct.getComment().orElse(null);
+			if (nested != null && nested.isJavadocComment())
+				javadoc = nested;
+		}
+		String inner = Java2Rust.renderInnerComment(javadoc);
+		String comment = direct != null && !direct.isJavadocComment()
+			? Java2Rust.renderComment(direct)
+			: "";
+		StringBuilder sb = new StringBuilder();
+		if (!inner.isEmpty())
+			sb.append(inner);
+		if (!comment.isEmpty()) {
+			if (!sb.isEmpty())
+				sb.append('\n');
+			sb.append(comment);
+		}
+		if (!sb.isEmpty())
+			packageComment = sb.toString();
 	}
 
 	/// Returns a stream that iterates through parent modules starting at the current module.

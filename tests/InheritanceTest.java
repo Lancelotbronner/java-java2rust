@@ -230,6 +230,7 @@ public class InheritanceTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// D22: trait method bodies indented at body level (T11 re-indented RustInterface output)
 	@Test
 	public void canConvertDefaultInterfaceMethodToRust() {
 		Java2Rust.assertConversion(
@@ -246,8 +247,8 @@ public class InheritanceTest {
 					fn a(&self);
 
 					fn b(&self) {
-					System::out.println("b");
-				}
+						System::out.println("b");
+					}
 				}
 
 				pub struct C;
@@ -259,6 +260,7 @@ public class InheritanceTest {
 				impl crate::I for C {}""");
 	}
 
+	// D22: trait method bodies indented at body level (T11 re-indented RustInterface output)
 	@Test
 	public void canConvertPrivateInterfaceMethodToRust() {
 		Java2Rust.assertConversion(
@@ -270,8 +272,8 @@ public class InheritanceTest {
 				""", """
 				pub trait I {
 					fn a(&self) {
-					self.helper();
-				}
+						self.helper();
+					}
 
 					fn helper(&self) {}
 				}""");

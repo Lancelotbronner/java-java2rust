@@ -97,6 +97,17 @@ T5 → T11 → T8 → T9 → T10 → T12**.
     canConvertSwitchExpressionNoDefaultToRust}`: arms indented one tab (one-line
     whitespace change per test; D8 comment updated to D8/D21).
 
+- **2026-10-25 — T11 surfaced 2 more; re-pinned (D22).** T11's `RustInterface`
+  re-indentation fix (required by `CommentTest.noDuplicateJavadocComments`) emits
+  trait method bodies at body indentation — correct Rust. Two previously-passing
+  `InheritanceTest` pins had enshrined the *old broken* indentation (body flush
+  with the `fn` line, closing `}` at column 0). Orchestrator re-pinned the
+  losers (whitespace-only, D22):
+  - **D22** `InheritanceTest.{canConvertDefaultInterfaceMethodToRust,
+    canConvertPrivateInterfaceMethodToRust}`: bodies indented one level. Note
+    these two are in T9's (inheritance) territory; T9 must treat the re-pinned
+    pins as the spec for trait-body indentation.
+
 ## Issues / Environment gotchas
 
 - **Background shells have a minimal PATH** (`/usr/bin:/bin:/usr/sbin:/sbin`) that

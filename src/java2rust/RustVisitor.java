@@ -136,16 +136,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 		if (!isNullOrEmpty(n.getValues())) {
 			if (t != null) {
-				List<Integer> dims = getDimensions(n, t);
-				StringBuilder sb = new StringBuilder();
-				sb.append(acceptAndCut(t, arg));
-				reverse(dims);
-				for (Integer i : dims) {
-					sb.insert(0, "[");
-					sb.append("; ").append(i).append("]");
-				}
+				// D4: the ArrayType renders every level as `[T; _]` — no size
+				// is taken from the initializer.
+				String type = acceptAndCut(t, arg);
 				printer.print(": ");
-				printer.print(sb.toString());
+				printer.print(type);
 				printer.print(" = ");
 			}
 			printer.print("[");
@@ -159,35 +154,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.pop();
 			printer.print("]");
 		}
-	}
-
-	List<Integer> getDimensions(ArrayInitializerExpr n, Type t) {
-		List<Integer> dimensions = new ArrayList<>();
-		Integer actsize = n.getValues().size();
-		while (n != null) {
-			dimensions.add(actsize);
-			actsize = null;
-			Expression firstValue = n.getValues().get(0);
-			if (firstValue instanceof ArrayInitializerExpr) {
-				Integer size = null;
-				for (Expression e : n.getValues()) {
-					ArrayInitializerExpr ai = (ArrayInitializerExpr) e;
-					if (size == null) {
-						size = ai.getValues().size();
-						n = ai;
-					} else {
-						if (size < ai.getValues().size()) {
-							size = ai.getValues().size();
-							n = ai;
-						}
-					}
-				}
-				actsize = size;
-			} else {
-				n = null;
-			}
-		}
-		return dimensions;
 	}
 
 	@Override
@@ -1135,10 +1101,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(MarkerAnnotationExpr n, Object arg) {
-		printer.startComment();
-		printer.print("MarkerAnnotationExpr");
-		printer.println(n.toString());
-		printer.endComment();
+		// Annotations without a Rust attribute counterpart are dropped silently
+		// (WS8) — a debug comment here corrupted the following declaration.
 	}
 
 	@Override
@@ -1368,10 +1332,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(NormalAnnotationExpr n, Object arg) {
-		printer.startComment();
-		printer.print("NormalAnnotationExpr");
-		printer.println(n.toString());
-		printer.endComment();
+		// Annotations without a Rust attribute counterpart are dropped silently (WS8).
 	}
 
 	@Override
@@ -1482,10 +1443,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(ArrayType n, Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 
-		for (int i = 0; i < n.getArrayLevel() - 1; i++)
+		// D4: every array level prints as a fixed-size array with size `_`,
+		// one `[T; _]` pair per level (`int[][]` -> `[[i32; _]; _]`).
+		for (int i = 0; i < n.getArrayLevel(); i++)
 			printer.print("[");
 		n.getElementType().accept(this, arg);
-		for (int i = 0; i < n.getArrayLevel() - 1; i++)
+		for (int i = 0; i < n.getArrayLevel(); i++)
 			printer.print("; _]");
 	}
 
@@ -1587,10 +1550,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(SingleMemberAnnotationExpr n, Object arg) {
-		printer.startComment();
-		printer.print("SingleMemberAnnotationExpr");
-		printer.println(n.toString());
-		printer.endComment();
+		// Annotations without a Rust attribute counterpart are dropped silently (WS8).
 	}
 
 	@Override

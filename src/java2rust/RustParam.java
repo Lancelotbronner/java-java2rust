@@ -9,17 +9,24 @@ public class RustParam {
 	private String type;
 	private boolean needsRef;
 	private boolean isArray;
+	private final boolean isVarArgs;
 	private String cache;
 
 	public RustParam(Parameter java) {
 		this.java = java;
 		name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(java.getNameAsString()));
+		isVarArgs = java.isVarArgs();
 	}
 
 	public void analyze(JavaTranspiler transpiler) {
-		type = transpiler.describe(java.getType());
+		if (isVarArgs) {
+			// A varargs parameter `T... xs` is a slice of the component type.
+			type = "&[" + transpiler.describe(java.getType()) + "]";
+		} else {
+			type = transpiler.describe(java.getType());
+		}
 		needsRef = transpiler.needsRef(java.getType().resolve());
-		isArray = java.getType().isArrayType();
+		isArray = java.getType().isArrayType() || isVarArgs;
 		cache = toRust();
 	}
 

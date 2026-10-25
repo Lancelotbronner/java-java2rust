@@ -96,11 +96,10 @@ public class RustInterface extends RustItem {
 			if (!first)
 				sb.append('\n');
 			first = false;
+			// Re-indent every line (comments included) to the trait-body indent.
+			String rendered = method instanceof RustMethod rm ? rm.toTraitMethod() : method.toString();
 			sb.append('\t');
-			if (method instanceof RustMethod rm)
-				sb.append(rm.toTraitMethod());
-			else
-				sb.append(method);
+			sb.append(rendered.replace("\n", "\n\t"));
 			sb.append('\n');
 		}
 		sb.append('}');

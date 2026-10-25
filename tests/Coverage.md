@@ -6,7 +6,7 @@ release each feature dates from, and which features have **no** test.
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 124 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-10-25** (T5, `mvn test`, freshly re-verified): **124 run, 91 pass, 33 fail, 0 errors** (T5 flipped `IfElseTest.canConvertTernaryWithSideEffectsToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`, `SwitchTest.canConvertYieldToRust` to Pass; prior T3 state was 88 pass / 36 fail). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
+- As of **2026-10-25** (T11, `mvn test`, freshly re-verified): **124 run, 98 pass, 26 fail, 0 errors**. T11 flipped all of `AnnotationTest` (2), `CommentTest` (2 failing ones), `ArrayTest` (3) to Pass. **T11 also introduced 2 new contradictions:** `InheritanceTest.canConvertDefaultInterfaceMethodToRust` and `canConvertPrivateInterfaceMethodToRust` pinned the *broken* trait-body indentation (method bodies flush with `fn` / `}` at column 0) that T11's `RustInterface` re-indent fix (required by `CommentTest.noDuplicateJavadocComments`) removes; the new actual output is correct Rust — the pins need re-pinning (orchestrator decision; see `.qwen/handoffs/t11-comments-annotations-arrays.md`). Prior state after T7: 93 pass / 31 fail (T5 had been 91/33). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
@@ -63,9 +63,9 @@ Notes:
 | Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Pass (D8 tail form; the `WithDefault`/`NoDefault` sibling pins still fail on an arm-indentation conflict, see T5 note below) |
 | Switch on `String` | 7 | `SwitchTest`: canConvertSwitchOnStringToRust | Pass |
 | `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Pass (nightly `gen fn`) |
-| Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass / Failing |
+| Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass |
 | Array initializer `{...}` | 1.0 | `ArrayTest`: canConvertArrayInitializationToRust | Pass |
-| Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Failing |
+| Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Pass |
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
 | Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Failing |
 | Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Failing |
@@ -93,13 +93,13 @@ Notes:
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Failing (pin `"n" + x` vs D10 `format!`, see T6 handoff) |
 | Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass |
 | `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
-| Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Failing |
+| Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Failing / Pass |
 | Class `implements` interface(s) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations | Pass |
 | Class `extends` class (flattened fields) | 1.0 | `InheritanceTest`: canConvertClassWithExtends, canConvertClassWithConstructors | Failing |
 | Inheritance via supertraits (full chain) | 1.0 | `InheritanceTest`: canConvertClassWithDefaultMethods, canConvertInheritance | Failing |
 | `static` methods on inherited class | 1.0 | `InheritanceTest`: canConvertClassWithStaticMethods | Failing |
-| Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Pass |
-| Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Pass |
+| Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Failing (new in T11 — pin carries the old broken trait-body indentation; re-pin pending) |
+| Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Failing (new in T11 — pin carries the old broken trait-body indentation; re-pin pending) |
 | `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Failing |
 | `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Failing |
 | `throw` (→ `return Err`) | 1.0 | `ExceptionTest`: canConvertThrowToRust | Pass |
@@ -107,8 +107,8 @@ Notes:
 | Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Failing |
 | `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Failing |
 | Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Pass |
-| Javadoc on member (→ `///`) | 1.0 | `CommentTest`: noDuplicateJavadocComments | Failing |
-| Javadoc on package (→ `///!`) | 1.0 | `CommentTest`: packageDeclarationJavadoc | Failing |
+| Javadoc on member (→ `///`) | 1.0 | `CommentTest`: noDuplicateJavadocComments | Pass |
+| Javadoc on package (→ `///!`) | 1.0 | `CommentTest`: packageDeclarationJavadoc | Pass |
 | Markdown doc comments (JEP 540) | 25 | `CommentTest`: canConvertMarkdownDocCommentsToRust | Pass |
 | Line comment `//` | 1.0 | `CommentTest`: canConvertLineComment | Pass |
 | Record (→ struct + derives) | 16 | `RecordTest`: canConvertRecordToRust | Pass |
@@ -132,8 +132,8 @@ Notes:
 | Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Pass |
 | snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Pass |
 | `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Pass |
-| Annotation `@Test` (→ `#[test]`) | — | `AnnotationTest`: testTestAnnotation | Failing |
-| `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Failing |
+| Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
+| `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |
 
 ### Feature-coverage summary (up to Java 25)
 
@@ -181,13 +181,16 @@ work-in-progress targets, not regressions.
 
 Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
 
-- `AnnotationTest` (2): canConvertMiscAnnotationsToRust, testTestAnnotation
-- `ArrayTest` (2): canConvertArrayDeclaration, canConvertMultidimensionalArrayToRust
-- `CommentTest` (2): noDuplicateJavadocComments, packageDeclarationJavadoc
 - `EnumTest` (4): canConvertEnumWithValuesToRust, enumDeclarationCreatesNewBlock, canConvertEnumWithMethodsToRust, canConvertEnumImplementsMultipleToRust
 - `ExceptionTest` (8): canConvertTryCatchToRust, canConvertMultiCatchWithFinallyToRust, canConvertNestedTryRethrowToRust, canConvertTryWithResourcesToRust, canConvertCheckedUncheckedExceptionsToRust, canConvertMultiCatchOrSyntaxToRust, canConvertMultipleResourcesToRust, canConvertAutoCloseableLocalToRust
 - `ExpressionTest` (3): canConvertStringConcatenationToRust, canConvertUnaryOperatorsToRust, canConvertBitwiseOperatorsToRust
 - `ForTest` (4): canConvertCompleteForToRust, canConvertForWithMultipleInitToRust, canConvertWhileWithBreakToRust, canConvertDoWhileWithBreakToRust
+  - fixed by T11 (2026-10-25): `AnnotationTest` (2: canConvertMiscAnnotationsToRust,
+    testTestAnnotation), `ArrayTest` (3: canConvertArrayDeclaration,
+    canConvertArrayInitializationToRust, canConvertMultidimensionalArrayToRust),
+    `CommentTest` (2: noDuplicateJavadocComments, packageDeclarationJavadoc)
+    — and *newly broke* the 2 `InheritanceTest` interface-method pins above
+    (their pins carry the old broken trait-body indentation; re-pin pending)
   - fixed by T4 (2026-10-25): `AssertTest` (2), `ExpressionTest.canConvertBitwiseOperatorsToRust`,
     `ForTest.canConvertWhileWithBreakToRust`, `NameTest.testMethodCall` — remaining failures: 52
   - fixed by T2 (2026-10-25, type-name mapping D1+D2+D3+D13):
@@ -237,7 +240,7 @@ Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
 - `GenericsTest` (3): all
 - `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
 - `ImportPackageTest` (1): canConvertPackageAndImportsToRust
-- `InheritanceTest` (5): canConvertClassWithExtends, canConvertClassWithConstructors, canConvertClassWithStaticMethods, canConvertClassWithDefaultMethods, canConvertInheritance
+- `InheritanceTest` (8 baseline; 10 as of T11): canConvertClassWithExtends, canConvertClassWithConstructors, canConvertClassWithStaticMethods, canConvertClassWithDefaultMethods, canConvertInheritance, canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations, canConvertConstructorDelegationToRust; **plus 2 new in T11** (pin carries the old broken trait-body indentation — re-pin pending): canConvertDefaultInterfaceMethodToRust, canConvertPrivateInterfaceMethodToRust
 - `InnerClassTest` (3): all
 - `LambdaTest` (3): canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaReturnSideEffectToRust
 - `NameTest` (1): testMethodCall

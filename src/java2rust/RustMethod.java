@@ -45,6 +45,12 @@ public class RustMethod implements IRustFunction {
 			if (attr != null)
 				attributes.add(attr);
 		}
+		// D12: `#[test]` is only legal on free functions — drop `&self` so
+		// `@Test` methods print without a receiver. Shared IR fix: both the
+		// `impl` body (toString) and trait methods (toTraitMethod) use `params`,
+		// and `mutateSelf()` is a no-op when `self` is null.
+		if (attributes.contains("#[test]"))
+			params.self = null;
 		isGen = java.getBody().isPresent()
 			&& !java.getBody().get().findAll(com.github.javaparser.ast.stmt.YieldStmt.class).isEmpty();
 	}
