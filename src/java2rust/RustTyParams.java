@@ -1,7 +1,10 @@
 package java2rust;
 
+import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedTypeParameterDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedTypeParametrizable;
+import com.github.javaparser.resolution.types.ResolvedReferenceType;
+import com.github.javaparser.resolution.types.ResolvedType;
 import com.github.javaparser.utils.Pair;
 
 import java.util.ArrayList;
@@ -26,8 +29,24 @@ public class RustTyParams {
 		for (ResolvedTypeParameterDeclaration param : typarams) {
 			try {
 				StringJoiner bounds = new StringJoiner("+");
-				for (var bound : param.getBounds())
-					bounds.add(transpiler.describe(bound.getType()));
+				for (var bound : param.getBounds()) {
+					// T3 (WS5, D13): class bounds (`C extends D` where `D` is a
+					// Rust struct/enum) are dropped; interface (trait) bounds and
+					// unresolvable bounds are kept (unresolvable ones print in
+					// the `/* Java */ ... /**/>` comment form).
+					ResolvedType bt = bound.getType();
+					if (bt.isReferenceType()) {
+						ResolvedReferenceType ref = bt.asReferenceType();
+						boolean isTrait = ref
+							.getTypeDeclaration()
+							.map(ResolvedReferenceTypeDeclaration::isInterface)
+							.orElse(false);
+						if (!isTrait
+								&& transpiler.nameOf(ref.getId()) != null)
+							continue;
+					}
+					bounds.add(transpiler.describe(bt));
+				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
 			} catch (Throwable e) {
 				System.err.println(e);
