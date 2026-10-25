@@ -3,9 +3,9 @@
 This fork was rewritten from scratch.
 The forked code serves only as a reminder for features to implement, it isn't called anywhere.
 
-## Features
+## Features (and Caveats)
 
-> Note: Currently only nightly Rust is targeted.
+> Note: Currently only nightly Rust is targeted, that means unsafe or experimental features can and should be used.
 
 - Converts Java names to Rust
   - *currently no handling for reserved names*
@@ -30,8 +30,16 @@ You can see the current state of things in the `generated` folder which is the t
 I generate it with the following command:
 
 ```sh
-java2rust generated --sources . --maven com.github.javaparser:javaparser-core:3.28.0 --maven org.apache.commons:commons-lang3:3.20.0
+java2rust generated --sources . --maven com.github.javaparser:javaparser-core:3.28.2 --maven org.apache.commons:commons-lang3:3.20.0
 ```
+
+## Test status
+
+The suite is 29 JUnit test classes (124 tests), all `Java2Rust.assertConversion(java, rust)` assertions.
+As of 2026-10-24 (`mvn test`): **124 run, 75 pass, 49 fail, 0 errors**. The 49 failures are the
+known baseline: 15 pre-existing ones plus 34 expectations that were re-pinned (2026-09-17 … 2026-10-02)
+to corrected Rust syntax the generator does not emit yet. `tests/Coverage.md` is the canonical,
+kept-current map of which constructs pass/fail.
 
 ## Roadmap
 
@@ -43,6 +51,7 @@ java2rust generated --sources . --maven com.github.javaparser:javaparser-core:3.
 - Ensure all printed types use the full path
 - Generate a `stderr.log` alongside the generated files for any occuring errors
 - Generate a `rustc.log` which documents the build errors
+- Complete transpilation from Java to idiomatic Rust.
 
 ## Usage
 

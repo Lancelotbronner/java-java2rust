@@ -4,9 +4,9 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 125 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests: 29 test files, 124 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of 2026-09-16 (`mvn test`, freshly re-verified today): 125 run, 109 pass, 16 fail, 0 errors. The 16 known failures are: `CommentTest` (3), `EnumTest.canConvertEnumWithValuesToRust`, `ExceptionTest.canConvertMultiCatchWithFinallyToRust`, `InheritanceTest` (5: extends/constructors/static/defaultMethods/inheritance), `InnerClassTest.canConvertInnerClassesToRust`, `LambdaTest.canConvertLambdaToRust` + `canConvertLambdaWithParamsToRust`, `NameTest.testMethodCall`, `StringTest.canConvertStringConcatenationToRust`, `SwitchTest.canConvertSwitchExpressionToMatch`.
+- As of **2026-10-24** (`mvn test`, freshly re-verified): **124 run, 75 pass, 49 fail, 0 errors**. See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
 - JavaParser 3.28.2 parses Java 8 … Java 25 constructs (the CLI default language level is `JAVA_25`). A few preview features remain **unparseable at `JAVA_25`** with this parser version; they are listed under "Not covered".
 
 ## Test files
@@ -16,7 +16,7 @@ Notes:
 | `ForTest.java` | 12 | control-flow loops (for, foreach, while, do-while, infinite, break/continue, labeled continue, do-while+break) |
 | `InheritanceTest.java` | 10 | extends / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private |
 | `ExpressionTest.java` | 8 | operators (binary, comparison, logical, string concat, unary, assignment, bitwise, precedence/short-circuit) |
-| `EnumTest.java` | 8 | enums (simple, values, fields, nested, methods, abstract+implements, implements multiple, values()/valueOf()) |
+| `EnumTest.java` | 7 | enums (simple, values, nested, methods, abstract+implements, implements multiple, values()/valueOf()) |
 | `ExceptionTest.java` | 9 | exceptions (try/catch, throw, multi-catch `A|B`+finally, nested try, try-with-resources single/multiple, `AutoCloseable` local, checked/unchecked) |
 | `IfElseTest.java` | 6 | conditionals (if, else, else-if, ternary, comparison, ternary side effects) |
 | `LambdaTest.java` | 6 | lambdas, functional interfaces, method references, return side effects |
@@ -50,41 +50,41 @@ Notes:
 | `if` / `else` / `else-if` | 1.0 | `IfElseTest`: canConvertSimpleIfToRust, canConvertIfElseToRust, canConvertIfElseIfToRust | Pass |
 | `if` with comparison | 1.0 | `IfElseTest`: canConvertIfWithComparisonToRust | Pass |
 | Ternary `?:` | 1.0 | `IfElseTest`: canConvertTernaryExpressionToRust | Pass |
-| Ternary with side effects / in returns | 1.0 | `IfElseTest`: canConvertTernaryWithSideEffectsToRust | Pass |
-| Classic `for(init;cond;incr)` | 1.0 | `ForTest`: canConvertCompleteForToRust | Pass |
+| Ternary with side effects / in returns | 1.0 | `IfElseTest`: canConvertTernaryWithSideEffectsToRust | Failing |
+| Classic `for(init;cond;incr)` | 1.0 | `ForTest`: canConvertCompleteForToRust | Failing |
 | `for` with decrement | 1.0 | `ForTest`: canConvertForWithDecrementToRust | Pass |
-| `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Pass |
+| `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Failing |
 | Infinite `for(;;)` | 1.0 | `ForTest`: canConvertInfiniteForLoopToRust | Pass |
 | `for-each` | 5 | `ForTest`: canConvertForEachToRust | Pass |
-| `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass |
+| `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass / Failing |
 | `do-while` | 1.0 | `ForTest`: canConvertDoWhileToRust | Pass |
 | Labeled `break` / `continue` | 1.0 | `ForTest`: canConvertBreakWithLabelToRust, canConvertContinueToRust | Pass |
 | Switch **statement** (label + fallthrough, blocks) | 1.0 | `SwitchTest`: canConvertSwitchToMatch, canConvertSwitchWithBlocks | Pass |
 | Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Failing |
 | Switch on `String` | 7 | `SwitchTest`: canConvertSwitchOnStringToRust | Pass |
-| `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Pass |
-| Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass |
+| `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Failing |
+| Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass / Failing |
 | Array initializer `{...}` | 1.0 | `ArrayTest`: canConvertArrayInitializationToRust | Pass |
-| Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Pass |
+| Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Failing |
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
-| Enum with constructor / fields | 5 | `EnumTest`: canConvertEnumWithValuesToRust, canConvertEnumWithFieldToRust | Failing / Pass |
-| Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass |
-| Enum with methods / abstract enum / `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertAbstractEnumImplementsToRust | Pass |
+| Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Failing |
+| Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Failing |
+| Enum with methods / abstract enum / `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertAbstractEnumImplementsToRust | Failing / Pass |
 | Enum `values()` / `valueOf()` | 5 | `EnumTest`: canConvertEnumValuesValueOfToRust | Pass |
 | Binary operators `+ - * /` | 1.0 | `ExpressionTest`: canConvertBinaryExpressionsToRust | Pass |
 | Comparison operators `== != < > <= >=` | 1.0 | `ExpressionTest`: canConvertComparisonOperatorsToRust | Pass |
 | Logical operators `&& \|\| !` | 1.0 | `ExpressionTest`: canConvertLogicalOperatorsToRust | Pass |
-| String concatenation `+` | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Pass / Failing |
-| Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Pass |
+| String concatenation `+` | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Failing / Failing |
+| Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Failing |
 | Compound assignment `+= -=` | 1.0 | `ExpressionTest`: canConvertAssignmentOperatorsToRust | Pass |
-| Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Pass |
+| Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Failing |
 | Integer / double / boolean literals | 1.0 | `LiteralTest`: canConvertIntegerLiteralsToRust, canConvertDoubleLiteralsToRust, canConvertBooleanLiteralsToRust | Pass |
 | `char` / `byte` / `short` / `long` literals | 1.0 | `LiteralTest`: canConvertPrimitiveLiteralsToRust | Pass |
 | Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration | Pass |
 | Field with `final` | 1.0 | `ClassTest`: canConvertClassWithFinalVariables | Pass |
-| Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Pass |
-| Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Pass |
-| Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Pass |
+| Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Failing |
+| Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Failing |
+| Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Failing |
 | Method with parameter | 1.0 | `ClassTest`: canConvertMethodParameter | Pass |
 | Local variable declaration (`let`) | 1.0 | `ClassTest`: canConvertVariableDeclaration | Pass |
 | Instance method → `&self`, static → `&self` | 1.0 | `ClassTest`: putSelfAsParam | Pass |
@@ -92,7 +92,7 @@ Notes:
 | Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Failing / Failing / Pass |
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass |
 | Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass |
-| `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
+| `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Failing |
 | Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Failing |
 | Class `implements` interface(s) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations | Pass |
 | Class `extends` class (flattened fields) | 1.0 | `InheritanceTest`: canConvertClassWithExtends, canConvertClassWithConstructors | Failing |
@@ -101,39 +101,39 @@ Notes:
 | Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Pass |
 | Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Pass |
 | `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Failing |
-| `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Pass |
+| `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Failing |
 | `throw` (→ `return Err`) | 1.0 | `ExceptionTest`: canConvertThrowToRust | Pass |
 | Multiple `catch` / `finally` | 7 | `ExceptionTest`: canConvertMultiCatchWithFinallyToRust | Failing |
-| Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Pass |
-| `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Pass |
-| Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Pass |
+| Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Failing |
+| `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Failing |
+| Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Failing |
 | Javadoc on member (→ `///`) | 1.0 | `CommentTest`: noDuplicateJavadocComments | Failing |
 | Javadoc on package (→ `///!`) | 1.0 | `CommentTest`: packageDeclarationJavadoc | Failing |
 | Markdown doc comments (JEP 540) | 25 | `CommentTest`: canConvertMarkdownDocCommentsToRust | Pass |
-| Line comment `//` | 1.0 | `CommentTest`: canConvertLineComment | Failing |
+| Line comment `//` | 1.0 | `CommentTest`: canConvertLineComment | Pass |
 | Record (→ struct + derives) | 16 | `RecordTest`: canConvertRecordToRust | Pass |
 | Record with explicit body | 16 | `RecordTest`: canConvertRecordWithBodyToRust | Pass |
 | Record `implements` | 16 | `RecordTest`: canConvertRecordImplementsToRust | Pass |
 | Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Failing |
-| Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust | Pass |
+| Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust | Failing |
 | `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Pass |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
-| `assert` | 1.4 | `AssertTest`: canConvertAssertToRust | Pass |
+| `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Failing |
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass |
 | Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
 | Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Pass |
-| Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Pass |
+| Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Failing |
 | `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Pass |
-| `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Pass |
+| `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Failing |
 | `Optional` / `isEmpty()` | 8/12 | `OptionalTest`: canConvertOptionalToRust | Pass |
 | Streams | 8 | `StreamTest`: canConvertStreamsToRust | Pass |
 | `String` methods (`isBlank`, `strip`, `lines`, `repeat`, `equals`) + `Files.readString`/`writeString` | 11 | `StringTest`: canConvertStringMethodsToRust | Pass |
 | String literal | 1.0 | `StringTest`: canConvertStringLiteralToRust | Pass |
 | Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Pass |
 | snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Failing (call) / Pass |
-| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Pass |
-| Annotation `@Test` (→ `#[test]`) | — | `AnnotationTest`: testTestAnnotation | Pass |
-| `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |
+| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Failing |
+| Annotation `@Test` (→ `#[test]`) | — | `AnnotationTest`: testTestAnnotation | Failing |
+| `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Failing |
 
 ### Feature-coverage summary (up to Java 25)
 
@@ -167,16 +167,76 @@ default `JAVA_25` language level (preview/failed JEPs):
 | Unnamed classes & instance `main` (preview) | 22 | 445 |
 | Flexible constructor bodies (preview) | 25 | 513 |
 
-## Added 2026-09-16 (13 tests, all passing — no regressions)
+## Re-baselined 2026-10-24 (124 run, 75 pass, 49 fail, 0 errors)
+
+After the 2026-09-16 baseline (125 run / 109 pass / 16 fail), three commits
+touched `src/` and the test sources — most importantly `111a899` (2026-09-17,
+"Start correcting invalid Rust syntax") and `2e27f10` (2026-10-02, "Add unit
+test validation command"), which re-pinned many test expectations to corrected
+Rust syntax that the generator does not produce yet (e.g. `pub trait I {}`
+instead of `pub trait I;`, `format!(…)` instead of `+` concatenation, `[i32; 2]`
+instead of `[i32; _]`, type-inferred `let x = 1;` instead of
+`let x: /* VarTypevar */ = 1;`). Those tests are now *expected* failures —
+work-in-progress targets, not regressions.
+
+Full list of the 49 known failures (re-verified with `mvn test` on 2026-10-24):
+
+- `AnnotationTest` (2): canConvertMiscAnnotationsToRust, testTestAnnotation
+- `ArrayTest` (2): canConvertArrayDeclaration, canConvertMultidimensionalArrayToRust
+- `AssertTest` (2): canConvertAssertToRust, canConvertAssertWithMessageToRust
+- `CommentTest` (2): noDuplicateJavadocComments, packageDeclarationJavadoc
+- `EnumTest` (4): canConvertEnumWithValuesToRust, enumDeclarationCreatesNewBlock, canConvertEnumWithMethodsToRust, canConvertEnumImplementsMultipleToRust
+- `ExceptionTest` (8): canConvertTryCatchToRust, canConvertMultiCatchWithFinallyToRust, canConvertNestedTryRethrowToRust, canConvertTryWithResourcesToRust, canConvertCheckedUncheckedExceptionsToRust, canConvertMultiCatchOrSyntaxToRust, canConvertMultipleResourcesToRust, canConvertAutoCloseableLocalToRust
+- `ExpressionTest` (3): canConvertStringConcatenationToRust, canConvertUnaryOperatorsToRust, canConvertBitwiseOperatorsToRust
+- `ForTest` (4): canConvertCompleteForToRust, canConvertForWithMultipleInitToRust, canConvertWhileWithBreakToRust, canConvertDoWhileWithBreakToRust
+- `GenericsTest` (3): all
+- `IfElseTest` (1): canConvertTernaryWithSideEffectsToRust
+- `ImportPackageTest` (1): canConvertPackageAndImportsToRust
+- `InheritanceTest` (5): canConvertClassWithExtends, canConvertClassWithConstructors, canConvertClassWithStaticMethods, canConvertClassWithDefaultMethods, canConvertInheritance
+- `InnerClassTest` (3): all
+- `LambdaTest` (3): canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaReturnSideEffectToRust
+- `NameTest` (1): testMethodCall
+- `SealedClassTest` (1): canConvertSealedClassesToRust
+- `StringTest` (1): canConvertStringConcatenationToRust
+- `SwitchTest` (2): canConvertSwitchExpressionToMatch, canConvertYieldToRust
+- `VarTest` (1): canConvertVarInferenceToRust
+
+Notes:
+- Of the 49, 15 are pre-existing 2026-09-16 baseline failures and 34 are the
+  re-pinned expectations above (one more re-pin than the "Added 2026-09-16"
+  list implies: `EnumTest.canConvertEnumImplementsMultipleToRust` was
+  also re-pinned by `2e27f10`). One formerly-failing test now **passes**:
+  `CommentTest.canConvertLineComment`.
+- Several tests from "Added 2026-09-16" below are among the 49 (marked there).
+
+## DISCREPANCIES (docs out of sync — do not edit AGENTS.md without review)
+
+- **`AGENTS.md` is stale**: it states `mvn test` gives *125 run, 109 pass, 16
+  fail* (as of 2026-09-16). Measured 2026-10-24: **124 run, 75 pass, 49 fail**.
+  AGENTS.md was deliberately not edited per task constraints; this discrepancy
+  should be reconciled upstream.
+- `AGENTS.md`/old `Coverage.md` claim **125** test methods; the sources contain
+  **124** (29 files). `EnumTest.java` has 7 tests, not 8 — the old "Test files"
+  table over-counted it by one.
+- Old `Coverage.md` referenced a **nonexistent** test method
+  `EnumTest.canConvertEnumWithFieldToRust` (the "Enum with constructor / fields"
+  row); that test does not exist in `EnumTest.java`. Row corrected.
+- The `tests` CLI subcommand requires `~/.cargo/bin/rustfmt` with the **nightly**
+  toolchain; this machine only has stable rustfmt 1.9.0 and no `rustup`, so it
+  could not be re-verified on 2026-10-24.
+
+## Added 2026-09-16 (13 tests; all passing at the time, several re-baselined to Failing on 2026-10-24)
+
+(Failing = re-pinned to corrected Rust by post-baseline commits, fails as of 2026-10-24.)
 
 - `InheritanceTest.canConvertConstructorDelegationToRust` — constructor `super(...)` / `this(...)` delegation
 - `SwitchTest.canConvertSwitchExpressionWithDefaultToRust`, `canConvertSwitchExpressionNoDefaultToRust` — switch expression `default ->` / no-default (pinned to actual output)
-- `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local
-- `InnerClassTest.canConvertAnonClassWithCtorArgsToRust` — anonymous class with constructor arguments
-- `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces
-- `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break`
+- `ExceptionTest.canConvertMultiCatchOrSyntaxToRust`, `canConvertMultipleResourcesToRust`, `canConvertAutoCloseableLocalToRust` — multi-catch `A | B`, `try` with multiple resources, `try` on an `AutoCloseable` local (all **Failing** as of 2026-10-24)
+- `InnerClassTest.canConvertAnonClassWithCtorArgsToRust` — anonymous class with constructor arguments (**Failing** as of 2026-10-24)
+- `EnumTest.canConvertEnumImplementsMultipleToRust` — enum implementing multiple interfaces (**Failing** as of 2026-10-24)
+- `ForTest.canConvertLabeledContinueInnerToRust`, `canConvertDoWhileWithBreakToRust` — labeled `continue` from an inner loop, `do-while` with `break` (do-while+break **Failing** as of 2026-10-24)
 - `RecordTest.canConvertRecordCustomMethodsToRust` — record with custom `equals` / `hashCode` / `toString`
-- `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression
+- `AssertTest.canConvertAssertWithMessageToRust` — `assert` with a message expression (**Failing** as of 2026-10-24)
 - `ExpressionTest.canConvertPrecedenceShortCircuitToRust` — operator precedence / short-circuit (`&&`, `||`) in assignments
 
 ## Remaining suggested gaps
