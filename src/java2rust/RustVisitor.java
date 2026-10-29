@@ -4,7 +4,6 @@ import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.body.*;
 import com.github.javaparser.ast.comments.*;
 import com.github.javaparser.ast.expr.*;
-import com.github.javaparser.ast.modules.*;
 import com.github.javaparser.ast.stmt.*;
 import com.github.javaparser.ast.type.*;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
@@ -23,7 +22,6 @@ import org.apache.commons.lang3.Strings;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static com.github.javaparser.utils.PositionUtils.sortByBeginPosition;
@@ -53,44 +51,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	public String getSource() {
 		return printer.getSource();
-	}
-
-	private void printJavadoc(final JavadocComment javadoc, final Object arg) {
-		if (javadoc != null) {
-			javadoc.accept(this, arg);
-		}
-	}
-
-	String acceptAndCopy(Node n, final Object arg) {
-		int mark = printer.push();
-		n.accept(this, arg);
-		String result = printer.getMark(mark);
-		printer.drop();
-		return result;
-	}
-
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-
-	@Override
-	public void visit(AnnotationDeclaration n, Object arg) {
-		printer.startComment();
-		printer.print("AnnotationDeclaration");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(AnnotationMemberDeclaration n, Object arg) {
-		printer.startComment();
-		printer.print("AnnotationMemberDeclaration");
-		printer.println(n.toString());
-		printer.endComment();
 	}
 
 	@Override
@@ -324,130 +284,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
-	public void visit(final ClassOrInterfaceDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-
-		final boolean[] staticSearched = { true };
-		Function<BodyDeclaration<?>, Boolean> selectFieldDeclarationBooleanFunction = mem -> {
-			if (mem instanceof FieldDeclaration fd) {
-				return fd.isStatic() == staticSearched[0];
-			} else {
-				return false;
-			}
-		};
-		if (!isNullOrEmpty(n.getMembers()))
-			printMembers(n.getMembers(), arg, selectFieldDeclarationBooleanFunction);
-
-		if (!isNullOrEmpty(n.getImplementedTypes())) {
-			printer.print("#[derive(");
-			for (final Iterator<ClassOrInterfaceType> i = n
-				.getImplementedTypes()
-				.iterator(); i.hasNext(); ) {
-				final ClassOrInterfaceType c = i.next();
-				c.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-			printer.println(")]");
-		}
-
-		n.getModifiers().accept(this, arg);
-		printer.endComment();
-
-		if (n.isInterface()) {
-			printer.print("trait ");
-		} else {
-			printer.print("struct ");
-		}
-
-		printer.print(n.getName().asString());
-
-		printTypeParameters(n.getTypeParameters(), arg);
-
-		if (!isNullOrEmpty(n.getExtendedTypes())) {
-			if (n.isInterface()) {
-				printer.print(" : ");
-
-				boolean first = true;
-				for (ClassOrInterfaceType i : n.getExtendedTypes()) {
-					if (first)
-						first = false;
-					else
-						printer.print(" + ");
-					i.accept(this, arg);
-				}
-				printer.println(" {");
-				printer.indent();
-			} else {
-				printer.println(" {");
-				printer.indent();
-				int count = n.getExtendedTypes().size() > 1 ? 0 : -1;
-				for (final ClassOrInterfaceType c : n.getExtendedTypes()) {
-					printer.print("base" + (count >= 0 ? ++count + "" : "") + ": ");
-					c.accept(this, arg);
-					printer.println(",");
-				}
-			}
-		} else {
-			printer.println(" {");
-			printer.indent();
-		}
-
-
-		staticSearched[0] = false;
-		if (!isNullOrEmpty(n.getMembers())) {
-			printMembers(n.getMembers(), arg, selectFieldDeclarationBooleanFunction);
-		}
-
-		printOrphanCommentsEnding(n);
-
-		if (!n.isInterface()) {
-			printer.unindent();
-			printer.println("}");
-			printer.println("");
-
-			printer.print("impl ");
-			printer.print(n.getName().asString());
-
-			printer.println(" {");
-			printer.indent();
-		}
-		if (!isNullOrEmpty(n.getMembers())) {
-			printMembers(n.getMembers(), arg, mem -> !(mem instanceof FieldDeclaration));
-		}
-		printer.unindent();
-		printer.println("}");
-
-	}
-
-	private void printMembers(
-		final List<BodyDeclaration<?>> members,
-		final Object arg,
-		Function<BodyDeclaration<?>, Boolean> filter
-	) {
-		for (final BodyDeclaration<?> member : members) {
-			if (filter == null || filter.apply(member)) {
-				member.accept(this, arg);
-			}
-		}
-	}
-
-	private void printTypeParameters(final List<TypeParameter> args, final Object arg) {
-		if (!isNullOrEmpty(args)) {
-			printer.print("<");
-			for (final Iterator<TypeParameter> i = args.iterator(); i.hasNext(); ) {
-				final TypeParameter t = i.next();
-				t.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-			printer.print(">");
-		}
-	}
-
-	@Override
 	public void visit(final ClassOrInterfaceType n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 
@@ -537,36 +373,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
-	public void visit(final CompilationUnit n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-
-		if (n.getPackageDeclaration().isPresent()) {
-			n.getPackageDeclaration().get().accept(this, arg);
-		}
-
-        /*
-        if (!isNullOrEmpty(n.getImports())) {
-            for (final ImportDeclaration i : n.getImports()) {
-                i.accept(this, arg);
-            }
-            printer.printLn();
-        }
-        */
-
-		if (!isNullOrEmpty(n.getTypes())) {
-			for (final Iterator<TypeDeclaration<?>> i = n.getTypes().iterator(); i.hasNext(); ) {
-				i.next().accept(this, arg);
-				printer.println();
-				if (i.hasNext()) {
-					printer.println();
-				}
-			}
-		}
-
-		printOrphanCommentsEnding(n);
-	}
-
-	@Override
 	public void visit(final ConditionalExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 		printer.print("if ");
@@ -598,48 +404,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 		}
 		e.accept(this, arg);
-	}
-
-	@Override
-	public void visit(final ConstructorDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		n.getModifiers().accept(this, arg);
-		printer.endComment();
-
-		printTypeParameters(n.getTypeParameters(), arg);
-		if (!n.getTypeParameters().isEmpty()) {
-			printer.print(" ");
-		}
-		printer.print("fn new");
-
-		printer.print("(");
-		if (!n.getParameters().isEmpty()) {
-			for (final Iterator<Parameter> i = n.getParameters().iterator(); i.hasNext(); ) {
-				final Parameter p = i.next();
-				p.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-		}
-		printer.print(") -> ");
-		printer.print(n.getName().asString());
-
-		if (!isNullOrEmpty(n.getThrownExceptions())) {
-			printer.print(" throws ");
-			for (final Iterator<ReferenceType> i = n
-				.getThrownExceptions()
-				.iterator(); i.hasNext(); ) {
-				final ReferenceType referenceType = i.next();
-				referenceType.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-		}
-		printer.print(" ");
-		n.getBody().accept(this, arg);
-		printer.println("\n");
 	}
 
 	@Override
@@ -709,71 +473,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (n.getInner() != null)
 			n.getInner().accept(this, arg);
 		printer.print(")");
-	}
-
-	@Override
-	public void visit(final EnumConstantDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print(Java2Rust.toPascalCase(n.getName().asString()));
-
-		if (n.getArguments() != null) {
-			printArguments(n.getArguments(), arg);
-		}
-
-		if (!n.getClassBody().isEmpty()) {
-			printer.println(" {");
-			printer.indent();
-			printMembers(n.getClassBody(), arg, null);
-			printer.unindent();
-			printer.println("}");
-		}
-	}
-
-	@Override
-	public void visit(final EnumDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		n.getModifiers().accept(this, arg);
-		printer.endComment();
-
-		printer.print("enum ");
-		printer.print(n.getName().asString());
-
-		if (!n.getImplementedTypes().isEmpty()) {
-			printer.print(" implements ");
-			for (final Iterator<ClassOrInterfaceType> i = n
-				.getImplementedTypes()
-				.iterator(); i.hasNext(); ) {
-				final ClassOrInterfaceType c = i.next();
-				c.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-		}
-
-		printer.println(" {");
-		printer.indent();
-		if (n.getEntries() != null) {
-			for (final Iterator<EnumConstantDeclaration> i = n
-				.getEntries()
-				.iterator(); i.hasNext(); ) {
-				final EnumConstantDeclaration e = i.next();
-				e.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-		}
-		if (!n.getMembers().isEmpty()) {
-			printer.println(";");
-			printMembers(n.getMembers(), arg, null);
-		} else {
-			if (!n.getEntries().isEmpty()) {
-				printer.println();
-			}
-		}
-		printer.unindent();
-		printer.print("}");
 	}
 
 	@Override
@@ -865,29 +564,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 
 		printer.print(access + name);
-	}
-
-	@Override
-	public void visit(final FieldDeclaration n, final Object arg) {
-		printOrphanCommentsBeforeThisChildNode(n);
-
-		printJavaComment(n.getComment().orElse(null), arg);
-		n.getModifiers().accept(this, arg);
-		printer.endComment();
-
-		// indent if necessary
-		printer.print("");
-
-		for (final Iterator<VariableDeclarator> i = n.getVariables().iterator(); i.hasNext(); ) {
-			final VariableDeclarator var = i.next();
-
-			var.accept(this, n.getCommonType());
-			if (i.hasNext()) {
-				printer.print(", ");
-			}
-		}
-
-		printer.println(",");
 	}
 
 	@Override
@@ -1050,15 +726,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
-	public void visit(final InitializerDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		if (n.isStatic()) {
-			printer.print("static ");
-		}
-		n.getBody().accept(this, arg);
-	}
-
-	@Override
 	public void visit(final InstanceOfExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 		n.getExpression().accept(this, arg);
@@ -1069,13 +736,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final IntegerLiteralExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		String output = removePlusAndSuffix(n.getValue());
-		if (isFloatInHistory(n)) {
-			printer.print(output + ".0");
-
-		} else {
-			printer.print(output);
-		}
+		printer.print(removePlusAndSuffix(n.getValue()));
 	}
 
 	@Override
@@ -1108,20 +769,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final LongLiteralExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 		printer.print(removePlusAndSuffix(n.getValue(), "l", "L"));
-	}
-
-	@Override
-	public void visit(MarkerAnnotationExpr n, Object arg) {
-		// Annotations without a Rust attribute counterpart are dropped silently
-		// (WS8) — a debug comment here corrupted the following declaration.
-	}
-
-	@Override
-	public void visit(final MemberValuePair n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print(n.getName().asString());
-		printer.print(" = ");
-		n.getValue().accept(this, arg);
 	}
 
 	@Override
@@ -1198,81 +845,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
-	public void visit(final MethodDeclaration n, final Object arg) {
-		printOrphanCommentsBeforeThisChildNode(n);
-
-		printJavaComment(n.getComment().orElse(null), arg);
-
-		for (AnnotationExpr a : n.getAnnotations()) {
-			if (a.getName().getIdentifier().equals("Test")) {
-				printer.println("#[test]");
-			}
-		}
-		n.getModifiers().accept(this, arg);
-		printer.endComment();
-		printer.print("fn ");
-		if (n.isDefault()) {
-			printer.print("default ");
-		}
-		printTypeParameters(n.getTypeParameters(), arg);
-		if (!isNullOrEmpty(n.getTypeParameters())) {
-			printer.print(" ");
-		}
-
-		int mark = printer.push();
-		n.getType().accept(this, arg);
-		String typeString = printer.getMark(mark);
-		printer.pop();
-		printer.print(toSnakeIfNecessary(n.getName().asString()));
-
-		printer.print("(");
-		if (!n.isStatic()) {
-			printer.print("&self");
-			if (!isNullOrEmpty(n.getParameters()))
-				printer.print(", ");
-		}
-		if (!isNullOrEmpty(n.getParameters())) {
-			for (final Iterator<Parameter> i = n.getParameters().iterator(); i.hasNext(); ) {
-				final Parameter p = i.next();
-				p.accept(this, arg);
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-		}
-		printer.print(") ");
-		if (!typeString.equals("void")) {
-			printer.print("-> ");
-
-			//				if (n.getArrayCount() > 0) {
-			//					printer.print("/* ");
-			//					for (int i = 0; i < n.getArrayCount(); i++) {
-			//						printer.print("[]");
-			//					}
-			//					printer.print(" */");
-			//				}
-
-			if (!isNullOrEmpty(n.getThrownExceptions())) {
-				replaceThrows(n, arg, typeString);
-			} else {
-				printer.print(typeString);
-			}
-			printer.print(" ");
-		} else {
-			if (!isNullOrEmpty(n.getThrownExceptions())) {
-				printer.print(" -> ");
-				replaceThrows(n, arg, "Void");
-			}
-		}
-		if (n.getBody().isEmpty()) {
-			printer.print(";");
-		} else {
-			n.getBody().get().accept(this, arg);
-		}
-		printer.println("\n");
-	}
-
-	@Override
 	public void visit(final NameExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 		String name = toSnakeIfNecessary(n.getNameAsString());
@@ -1328,17 +900,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (error)
 			printer.print(name);
 
-		/*
-		Optional<Pair<TypeDescription, Node>> b = idTracker.findDeclarationNodeFor(
-			n.getName()
-				.asString(), n);
-
-		if (b.isPresent() && (NodeEvaluator.isNonStaticFieldDeclaration(b.get().b) && idTracker.isOutsideConstructor() || NodeEvaluator.isNonStaticMethodDeclaration(
-			b.get().b))) {
-			printer.print("self.");
-		}
-		*/
-
 		printOrphanCommentsEnding(n);
 	}
 
@@ -1367,11 +928,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		} catch (Throwable t) {
 			return false;
 		}
-	}
-
-	@Override
-	public void visit(NormalAnnotationExpr n, Object arg) {
-		// Annotations without a Rust attribute counterpart are dropped silently (WS8).
 	}
 
 	@Override
@@ -1445,17 +1001,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 		printer.unindent();
 		printer.print("}");
-	}
-
-	@Override
-	public void visit(final PackageDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print("// package ");
-		n.getName().accept(this, arg);
-		printer.println(";");
-		printer.println();
-
-		printOrphanCommentsEnding(n);
 	}
 
 	@Override
@@ -1628,11 +1173,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 		printer.unindent();
 		printer.print("}");
-	}
-
-	@Override
-	public void visit(SingleMemberAnnotationExpr n, Object arg) {
-		// Annotations without a Rust attribute counterpart are dropped silently (WS8).
 	}
 
 	@Override
@@ -2122,81 +1662,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
-	public void visit(final ImportDeclaration n, final Object arg) {
-		printJavaComment(n.getComment().orElse(null), arg);
-		printer.print("use ");
-		if (n.isStatic()) {
-			printer.comment("static");
-		}
-		n.getName().accept(this, arg);
-		if (n.isAsterisk()) {
-			printer.print("::*");
-		}
-		printer.println(";");
-
-		printOrphanCommentsEnding(n);
-	}
-
-	@Override
-	public void visit(ModuleDeclaration n, Object arg) {
-		printer.startComment();
-		printer.print("ModuleDeclaration");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(ModuleRequiresDirective n, Object arg) {
-		printer.startComment();
-		printer.print("ModuleRequiresDirective");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(ModuleExportsDirective n, Object arg) {
-		printer.startComment();
-		printer.print("ModuleExportsDirective");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(ModuleProvidesDirective n, Object arg) {
-		printer.startComment();
-		printer.print("ModuleProvidesDirective");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(ModuleUsesDirective n, Object arg) {
-		printer.startComment();
-		printer.print("ModuleUsesDirective");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(ModuleOpensDirective n, Object arg) {
-		printer.startComment();
-		printer.print("ModuleOpensDirective");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
 	public void visit(UnparsableStmt n, Object arg) {
 		printer.startComment();
 		printer.print("UnparsableStmt");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(ReceiverParameter n, Object arg) {
-		printer.startComment();
-		printer.print("ReceiverParameter");
 		printer.println(n.toString());
 		printer.endComment();
 	}
@@ -2292,22 +1760,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
-	public void visit(RecordDeclaration n, Object arg) {
-		printer.startComment();
-		printer.print("RecordDeclaration");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
-	public void visit(CompactConstructorDeclaration n, Object arg) {
-		printer.startComment();
-		printer.print("CompactConstructorDeclaration");
-		printer.println(n.toString());
-		printer.endComment();
-	}
-
-	@Override
 	public void visit(RecordPatternExpr n, Object arg) {
 		printer.startComment();
 		printer.print("RecordPatternExpr");
@@ -2342,22 +1794,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		return Java2Rust.escapeKeyword(Java2Rust.identifier(n));
 	}
 
-	private void replaceThrows(MethodDeclaration n, Object arg, String typeString) {
-		printer.startComment();
-		printer.comment("throws ");
-		for (final Iterator<ReferenceType> i = n.getThrownExceptions().iterator(); i.hasNext(); ) {
-			final ReferenceType name = i.next();
-			name.accept(this, arg);
-			if (i.hasNext()) {
-				printer.comment(", ");
-			}
-		}
-		printer.endComment();
-		printer.print("Result<");
-		printer.print(typeString);
-		printer.print(", Rc<Exception>>");
-	}
-
 	private void encapsulateIfNotBlock(Statement n, final Object arg) {
 		if (n instanceof BlockStmt) {
 			n.accept(this, arg);
@@ -2376,19 +1812,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (!isNullOrEmpty(args)) {
 			for (final Iterator<Expression> i = args.iterator(); i.hasNext(); ) {
 				final Expression e = i.next();
-				if (e instanceof NameExpr ne) {
-					/*
-					Optional<Pair<TypeDescription, Node>> decl = idTracker.findDeclarationNodeFor(
-						ne.getName()
-							.asString(), ne);
-					if (decl.isPresent() && decl.get().b != null) {
-						final TypeDescription left = decl.get().a;
-						if (left != null && (!left.clazz.isPrimitive() || left.getArrayCount() > 0)) {
-							printer.print("&");
-						}
-					}
-					 */
-				} else if (e instanceof MethodCallExpr) {
+				if (e instanceof MethodCallExpr) {
 					printer.print("&");
 				}
 				e.accept(this, arg);
@@ -2502,13 +1926,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 	}
 
-	String replaceLengthAtEnd(String fieldAccess) {
-		if (fieldAccess.equals("length"))
-			return "len()";
-		else
-			return fieldAccess;
-	}
-
 	List<Node> genStringExprSequence(BinaryExpr n) {
 		List<Node> result = new ArrayList<>();
 		if (n.getOperator() == BinaryExpr.Operator.PLUS) {
@@ -2552,80 +1969,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 		printer.print("\")");
 	}
-
-	boolean isFloatInSiblings(Node n) {
-		if (n == null || n.getParentNode().isEmpty())
-			return false;
-		if (stopHistorySearch(n.getParentNode().get()))
-			return false;
-		List<Node> siblings = n.getParentNode().get().getChildNodes();
-		for (Node sibling : siblings) {
-			//			if (idTracker.isFloat(sibling)) {
-			//				return true;
-			//			}
-		}
-		return false;
-	}
-
-	/*
-	@Override
-	public void visit(final IntegerLiteralMinValueExpr n, final Object arg) {
-		printJavaComment(n.getComment(), arg);
-		printer.print(n.getValue());
-	}
-
-	@Override
-	public void visit(final LongLiteralMinValueExpr n, final Object arg) {
-		printJavaComment(n.getComment(), arg);
-		printer.print(n.getValue());
-	}
-
-	@Override
-	public void visit(MultiTypeParameter n, Object arg) {
-		printModifiers(n.getModifiers());
-
-		Type type = n.getType();
-		if (type != null) {
-			type.accept(this, arg);
-		}
-
-		printer.print(" ");
-		n
-			.getId()
-			.accept(this, arg);
-	}
-
-	@Override
-	public void visit(final TypeDeclarationStmt n, final Object arg) {
-		printJavaComment(n.getComment(), arg);
-		n
-			.getTypeDeclaration()
-			.accept(this, arg);
-	}
-	 */
-
-	boolean isFloatInHistory(Node n) {
-		if (stopHistorySearch(n))
-			return false;
-		if (n == null)
-			return false;
-		if (isFloatInSiblings(n))
-			return true;
-		//		Class clazz = idTracker.getType(n);
-		//		if (idTracker.isFloat(clazz)) {
-		//			return true;
-		//		} else {
-		return isFloatInHistory(n.getParentNode().orElse(null));
-		//		}
-	}
-
-	/*
-	@Override
-	public void visit(final EmptyMemberDeclaration n, final Object arg) {
-		printJavaComment(n.getComment(), arg);
-		printer.print(";");
-	}
-	 */
 
 	private boolean stopHistorySearch(Node n) {
 		return n instanceof VariableDeclarator || n instanceof MethodCallExpr || n instanceof Statement || n instanceof ArrayAccessExpr;
