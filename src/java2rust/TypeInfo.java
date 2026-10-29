@@ -1,0 +1,297 @@
+package java2rust;
+
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.NodeList;
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
+import com.github.javaparser.ast.body.EnumDeclaration;
+import com.github.javaparser.ast.body.RecordDeclaration;
+import com.github.javaparser.ast.expr.Expression;
+import com.github.javaparser.ast.type.Type;
+import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
+import com.github.javaparser.resolution.declarations.ResolvedTypeParameterDeclaration;
+import com.github.javaparser.resolution.types.ResolvedReferenceType;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.StringJoiner;
+
+/// Type-level analysis data for a {@link RustItem}, attached to (and read
+/// from) the item's Java AST node. Computed once by {@link #analyze} and
+/// rendered later by {@link RustRender}.
+public class TypeInfo {
+	/// Generic type parameters (`<T extends U>` → `<T: U>`).
+	public final RustTyParams typarams = new RustTyParams();
+	/// The trait for a class's own methods, pre-rendered — present only when
+	/// the class participates in a class hierarchy (extends, or is extended).
+	public @Nullable String ownTrait;
+	/// The methods that form a class's own trait.
+	public final List<MethodInfo> ownTraitMethods = new ArrayList<>();
+	/// `impl <T> for <This>` blocks for the superclass chain + own trait.
+	public final List<String> traitImpls = new ArrayList<>();
+	/// Supertrait paths (interface `extends` clause / direct superclass).
+	public final List<String> supertraits = new ArrayList<>();
+	/// Interface type parameters, rendered.
+	public final List<String> typeParams = new ArrayList<>();
+	/// Pre-rendered `impl … for … {}` blocks for implemented interfaces.
+	public final List<String> impls = new ArrayList<>();
+	/// Problems encountered while resolving implemented interfaces.
+	public final List<String> implProblems = new ArrayList<>();
+	/// Enum variant names (PascalCase), in source order.
+	public final List<String> constants = new ArrayList<>();
+	/// Per-constant constructor args, aligned with {@link #constants}.
+	public final List<List<Expression>> constantArgs = new ArrayList<>();
+	/// Per-constant rendered arg values, aligned with {@link #constants}.
+	public final List<List<String>> argValues = new ArrayList<>();
+	/// True when the Java declaration separates the enum's constants from
+	/// the members with a `;` (the AST drops it; recovered from the source).
+	public boolean semicolon;
+
+	/// Registers an enum constant (unit variant) with its constructor args.
+	public void constant(String name, NodeList<Expression> args) {
+		constants.add(Java2Rust.toPascalCase(name));
+		constantArgs.add(args);
+	}
+
+	/// Runs this item's type-level analysis. The item's statics, methods,
+	/// and fields must have been analyzed already.
+	public void analyze(RustItem item, JavaTranspiler transpiler) {
+		if (item.java instanceof ClassOrInterfaceDeclaration d) {
+			if (d.isInterface())
+				analyzeInterface(item, d, transpiler);
+			else
+				analyzeClass(item, transpiler);
+		} else if (item.java instanceof EnumDeclaration d) {
+			analyzeEnum(item, transpiler);
+		} else if (item.java instanceof RecordDeclaration d) {
+			analyzeRecord(item, transpiler);
+		}
+	}
+
+	/// Instance (non-static) declared methods.
+	private static List<MethodInfo> instanceMethods(RustItem item) {
+		List<MethodInfo> list = new ArrayList<>();
+		for (FunctionInfo m : item.methods)
+			if (m instanceof MethodInfo rm && !rm.java.isStatic())
+				list.add(rm);
+		return list;
+	}
+
+	/// The superclass chain, nearest first (`java.lang.Object` excluded).
+	private static List<RustItem> supers(ResolvedClassDeclaration decl, JavaTranspiler transpiler) {
+		List<RustItem> list = new ArrayList<>();
+		Optional<ResolvedClassDeclaration> sup = superclass(decl);
+		while (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
+			RustItem item = transpiler.item(sup.get().getId());
+			if (!(item != null && item.java instanceof ClassOrInterfaceDeclaration d) || d.isInterface())
+				break;
+			list.add(item);
+			sup = superclass(sup.get());
+		}
+		return list;
+	}
+
+	/// The direct superclass declaration (`java.lang.Object` may still match).
+	private static Optional<ResolvedClassDeclaration> superclass(ResolvedClassDeclaration c) {
+		return c.getSuperClass()
+			.flatMap(t -> t.getTypeDeclaration().map(d -> (ResolvedClassDeclaration) d))
+			.filter(d -> d instanceof ResolvedClassDeclaration);
+	}
+
+	/// D-T12-1: true for member (in a class/enum/record body) or local
+	/// (in a method body) class declarations — i.e. not a top-level decl.
+	private static boolean nested(ClassOrInterfaceDeclaration d) {
+		return !(d.getParentNode().orElse(null) instanceof CompilationUnit);
+	}
+
+	/// True if some other class in the same package extends this one (transitively).
+	private boolean extendedBy(RustItem item, JavaTranspiler transpiler) {
+		for (RustItem other : item.module.items()) {
+			if (other == item)
+				continue;
+			if (other.java instanceof ClassOrInterfaceDeclaration d && !d.isInterface()) {
+				// D-T12-1: a nested class's implicit link to its enclosing class
+				// does not count as a subclass.
+				if (nested(d))
+					continue;
+				Optional<ResolvedClassDeclaration> sup = superclass(other.resolved.asClass());
+				while (sup.isPresent()) {
+					if (sup.get().getId().equals(item.id()))
+						return true;
+					sup = superclass(sup.get());
+				}
+			}
+		}
+		return false;
+	}
+
+	/// The methods that form a class's own trait: its declared instance
+	/// methods that do not override a superclass method.
+	private static List<MethodInfo> ownTraitMethods(RustItem c, List<RustItem> chain) {
+		List<MethodInfo> list = new ArrayList<>();
+		for (MethodInfo m : instanceMethods(c)) {
+			boolean override = chain.stream().anyMatch(s ->
+				instanceMethods(s).stream()
+					.anyMatch(p -> p.java.getNameAsString().equals(m.java.getNameAsString())));
+			if (!override)
+				list.add(m);
+		}
+		return list;
+	}
+
+	/// D-T9-1: emit `trait <Name>` when the class declares instance methods and
+	/// participates in a hierarchy (extends, or is extended); plus one
+	/// `impl <T> for <This>` block per trait in the chain + the own trait.
+	private void analyzeTrait(RustItem item, JavaTranspiler transpiler) {
+		// D-T12-1: nested classes flatten to top-level structs; the implicit
+		// enclosing-class hierarchy is dropped (no own trait, no impl-for).
+		if (nested((ClassOrInterfaceDeclaration) item.java))
+			return;
+		List<RustItem> supers = supers(item.resolved.asClass(), transpiler);
+		List<MethodInfo> own = ownTraitMethods(item, supers);
+		if (instanceMethods(item).isEmpty() || (supers.isEmpty() && !extendedBy(item, transpiler)))
+			return;
+		// Supertraits: the direct superclass only, and only if it has instance methods.
+		if (!supers.isEmpty() && !instanceMethods(supers.get(0)).isEmpty())
+			supertraits.add(supers.get(0).implPath());
+		this.ownTraitMethods.addAll(own);
+		// Class traits render bodyless with no blank lines between methods and
+		// no comment; they have no fields or type parameters of their own.
+		ownTrait = RustRender.renderTrait(
+			item.name, item.visibility, supertraits, List.of(), List.of(), own, null, true);
+		// impl-for blocks: ancestors (farthest first), then the own trait.
+		List<RustItem> chain = new ArrayList<>(supers);
+		Collections.reverse(chain);
+		for (RustItem a : chain) {
+			List<MethodInfo> methods = ownTraitMethods(a, supers(a.resolved.asClass(), transpiler));
+			if (!methods.isEmpty())
+				traitImpls.add(implFor(a, item, methods, supers));
+		}
+		traitImpls.add(implFor(item, item, own, supers));
+	}
+
+	/// One `impl <T> for <S>` block; each trait method is resolved to the
+	/// nearest override in this class's chain.
+	private static String implFor(
+		RustItem traitOwner,
+		RustItem item,
+		List<MethodInfo> traitMethods,
+		List<RustItem> supers
+	) {
+		StringJoiner body = new StringJoiner(
+			"\n", "impl %s for %s {\n".formatted(traitOwner.implPath(), item.name), "\n}");
+		for (MethodInfo m : traitMethods)
+			body.add("\t" + RustItem.reindent(nearest(m, item, supers).toImplMethod()));
+		return body.toString();
+	}
+
+	/// The nearest non-static declared version of a method in this class's chain.
+	private static MethodInfo nearest(MethodInfo m, RustItem item, List<RustItem> supers) {
+		String javaName = m.java.getNameAsString();
+		MethodInfo self = find(item, javaName);
+		if (self != null)
+			return self;
+		for (RustItem s : supers) {
+			MethodInfo p = find(s, javaName);
+			if (p != null)
+				return p;
+		}
+		return m;
+	}
+
+	private static MethodInfo find(RustItem c, String javaName) {
+		for (MethodInfo m : instanceMethods(c))
+			if (m.java.getNameAsString().equals(javaName))
+				return m;
+		return null;
+	}
+
+	private void analyzeClass(RustItem item, JavaTranspiler transpiler) {
+		typarams.analyze(item.resolved.asClass(), transpiler);
+		analyzeTrait(item, transpiler);
+		try {
+			analyzeImpls(item, item.resolved.asClass().getAllInterfaces(), transpiler);
+		} catch (Throwable e) {
+			System.err.printf("In RustImpl analysis: %s\n", e.getLocalizedMessage());
+		}
+	}
+
+	private void analyzeRecord(RustItem item, JavaTranspiler transpiler) {
+		// Note: As records cannot implement interfaces this is expected to always be null
+		typarams.analyze(item.resolved.asRecord(), transpiler);
+		List<ResolvedReferenceType> interfaces = item.resolved.asRecord().getAllInterfaces();
+		if (interfaces != null)
+			analyzeImpls(item, interfaces, transpiler);
+	}
+
+	/// Resolves implemented interfaces to pre-rendered `impl … for … {}`
+	/// blocks; unresolvable ones are recorded as problems.
+	private void analyzeImpls(
+		RustItem item,
+		@Nullable List<ResolvedReferenceType> implemented,
+		JavaTranspiler transpiler
+	) {
+		if (implemented == null)
+			return;
+		for (ResolvedReferenceType i : implemented) {
+			try {
+				// Registered traits print their implPath (`pub` → crate path,
+				// otherwise bare); unregistered ones fall back to describe.
+				RustItem trait = transpiler.item(i.getId());
+				impls.add("impl%s %s for %s%s {}".formatted(
+					typarams.toBounds(),
+					trait != null ? trait.implPath() : transpiler.describe(i),
+					item.name,
+					typarams.toImpl()));
+			} catch (Throwable e) {
+				System.err.printf("In RustImpl analysis: %s\n", e.getLocalizedMessage());
+				implProblems.add("%s".formatted(e.getMessage()));
+			}
+		}
+	}
+
+	private void analyzeEnum(RustItem item, JavaTranspiler transpiler) {
+		for (List<Expression> args : constantArgs) {
+			List<String> rendered = new ArrayList<>();
+			for (Expression arg : args)
+				rendered.add(transpiler.describe(arg));
+			argValues.add(rendered);
+		}
+	}
+
+	private void analyzeInterface(RustItem item, ClassOrInterfaceDeclaration decl, JavaTranspiler transpiler) {
+		// Supertraits from the `extends` clause.
+		for (Type t : decl.getExtendedTypes()) {
+			try {
+				ResolvedReferenceType ref = t.resolve().asReferenceType();
+				RustItem supertrait = transpiler.item(ref.getId());
+				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeName(ref));
+			} catch (Throwable e) {
+				System.err.println(e);
+				supertraits.add("/* %s */".formatted(e.getMessage()));
+			}
+		}
+
+		for (ResolvedTypeParameterDeclaration param : item.resolved.asInterface().getTypeParameters()) {
+			try {
+				if (!param.isBounded()) {
+					typeParams.add(param.getName());
+					continue;
+				}
+				StringBuilder sb = new StringBuilder();
+				sb.append(param.getName());
+				sb.append(": ");
+				StringJoiner bounds = new StringJoiner("+");
+				for (var bound : param.getBounds())
+					bounds.add(transpiler.describe(bound.getType()));
+				sb.append(bounds);
+				typeParams.add(sb.toString());
+			} catch (Throwable e) {
+				System.err.println(e);
+				typeParams.add("/* %s */ %s".formatted(e.getMessage(), param.getName()));
+			}
+		}
+	}
+}

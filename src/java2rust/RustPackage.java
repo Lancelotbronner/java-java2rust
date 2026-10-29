@@ -3,6 +3,7 @@ package java2rust;
 import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.EnumDeclaration;
+import com.github.javaparser.ast.body.RecordDeclaration;
 import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedInterfaceDeclaration;
@@ -27,7 +28,7 @@ public final class RustPackage extends RustItem {
 	private final List<RustItem> items = new ArrayList<>();
 
 	RustPackage(String name, RustPackage module, RustVisibility visibility, RustJar crate) {
-		super(name, module, visibility);
+		super(name, module, visibility, null, null, null);
 		this.crate = crate;
 		List<String> tmp = ancestorsWithoutTop().map(RustPackage::use).toList().reversed();
 		id = StringUtils.join(tmp, ".");
@@ -152,14 +153,14 @@ public final class RustPackage extends RustItem {
 	}
 
 	/// Declares and returns a new class.
-	public RustClass clazz(
+	public RustItem clazz(
 		String name,
 		ClassOrInterfaceDeclaration java,
 		ResolvedClassDeclaration decl,
 		RustVisibility visibility
 	) {
 		//TODO: Ensure struct name is PascalCase
-		RustClass item = new RustClass(name, this, java, decl, visibility);
+		RustItem item = new RustItem(name, this, visibility, java, null, decl);
 		items.add(item);
 		return item;
 	}
@@ -170,37 +171,45 @@ public final class RustPackage extends RustItem {
 	//	}
 
 	/// Declares and returns a new record.
-	public RustRecord record(
+	public RustItem record(
 		String name,
+		RecordDeclaration java,
 		ResolvedRecordDeclaration decl,
 		RustVisibility visibility
 	) {
 		//TODO: Ensure struct name is PascalCase
-		RustRecord item = new RustRecord(name, this, decl, visibility);
+		RustItem item = new RustItem(name, this, visibility, java, null, decl);
 		items.add(item);
 		return item;
 	}
 
 	/// Declares and returns a new trait.
-	public RustInterface trait(
+	public RustItem trait(
 		String name,
 		ClassOrInterfaceDeclaration java,
 		ResolvedInterfaceDeclaration decl,
 		RustVisibility visibility
 	) {
 		//TODO: Ensure trait name is PascalCase
-		RustInterface item = new RustInterface(name, this, java, decl, visibility);
+		RustItem item = new RustItem(name, this, visibility, java, null, decl);
 		items.add(item);
 		return item;
 	}
 
 	/// Declares and returns a new enum.
-	public RustEnum enumeration(
+	public RustItem enumeration(
 		EnumDeclaration java,
 		boolean semicolon
 	) {
 		//TODO: Ensure trait name is PascalCase
-		RustEnum item = new RustEnum(java, this, semicolon);
+		RustItem item = new RustItem(
+			java.getNameAsString(),
+			this,
+			RustVisibility.pub(java.isPublic()),
+			java,
+			null,
+			java.resolve());
+		item.info.semicolon = semicolon;
 		items.add(item);
 		return item;
 	}

@@ -43,13 +43,12 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	private List<Comment> getParentOrphans(RustItem item) {
-		// RustAnonClass has no Java declaration node.
-		if (item instanceof RustClass c && c.java != null)
-			return c.java.getOrphanComments();
-		if (item instanceof RustInterface i)
-			return i.java.getOrphanComments();
-		if (item instanceof RustEnum e)
-			return e.java.getOrphanComments();
+		// Record declarations and anonymous classes are not attributed
+		// orphans (parity with the old per-class rendering).
+		if (item.java instanceof ClassOrInterfaceDeclaration d)
+			return d.getOrphanComments();
+		if (item.java instanceof EnumDeclaration e)
+			return e.getOrphanComments();
 		return List.of();
 	}
 
@@ -97,14 +96,13 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 					RustVisibility.pub(n.isPublic()));
 		} else {
 			ResolvedClassDeclaration decl = n.resolve().asClass();
-			RustClass clazz = modules
+			item = modules
 				.peek()
 				.clazz(
 					n.getNameAsString(),
 					n,
 					decl,
 					RustVisibility.pub(n.isPublic()));
-			item = clazz;
 			// D7: flatten superclass fields into this struct (farthest ancestor first).
 			Deque<ResolvedClassDeclaration> chain = new ArrayDeque<>();
 			Optional<ResolvedClassDeclaration> sup = superclass(decl);
@@ -112,11 +110,14 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 				chain.addFirst(sup.get());
 				sup = superclass(sup.get());
 			}
-			for (ResolvedClassDeclaration ancestor : chain)
-				if (transpiler.item(ancestor.getId()) instanceof RustClass ac)
-					for (FieldInfo field : ac.fields)
-						if (!clazz.fields.contains(field))
-							clazz.fields.add(field);
+			for (ResolvedClassDeclaration ancestor : chain) {
+				RustItem ac = transpiler.item(ancestor.getId());
+				if (!(ac != null && ac.java instanceof ClassOrInterfaceDeclaration a) || a.isInterface())
+					continue;
+				for (FieldInfo field : ac.fields)
+					if (!item.fields.contains(field))
+						item.fields.add(field);
+			}
 		}
 		transpiler.register(item);
 
@@ -160,8 +161,8 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(EnumConstantDeclaration n, Object arg) {
-		if (items.peek() instanceof RustEnum e)
-			e.constant(n.getNameAsString(), n.getArguments());
+		if (items.peek().java instanceof EnumDeclaration)
+			items.peek().info.constant(n.getNameAsString(), n.getArguments());
 		super.visit(n, arg);
 	}
 
@@ -321,16 +322,16 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			return;
 		}
 		RustPackage module = modules.peek();
-		RustAnonClass item;
+		RustItem item;
 		if (JavaTranspiler.isSam(n.getType())) {
 			// D-T12-2: single abstract method → closure; scratch item so the
 			// body's methods do not attach to the enclosing class.
-			item = new RustAnonClass("Anon", module);
+			item = new RustItem("Anon", module, RustVisibility.INFERRED, null, n, null);
 		} else {
-			item = new RustAnonClass(anonName(), module);
+			item = new RustItem(anonName(), module, RustVisibility.INFERRED, null, n, null);
 			module.items().add(item);
 			transpiler.register(item);
-			transpiler.anonClasses.put(n, item.name);
+			RustData.anonName(n, item.name);
 		}
 		items.push(item);
 		super.visit(n, arg);
@@ -383,7 +384,11 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(RecordDeclaration n, Object arg) {
 		items.push(modules
 			.peek()
-			.record(n.getNameAsString(), n.resolve().asRecord(), RustVisibility.pub(n.isPublic())));
+			.record(
+				n.getNameAsString(),
+				n,
+				n.resolve().asRecord(),
+				RustVisibility.pub(n.isPublic())));
 		super.visit(n, arg);
 		items.pop();
 	}

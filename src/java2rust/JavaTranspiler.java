@@ -2,7 +2,6 @@ package java2rust;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
-import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.Name;
@@ -63,9 +62,6 @@ public final class JavaTranspiler {
 	private final Map<String, RustItem> items = new HashMap<>();
 	private final Set<String> errors = new HashSet<>();
 	private final Map<String, FunctionInfo> methods = new HashMap<>();
-	/// D-T12-2: anonymous class creation nodes that flatten to a top-level
-	/// `struct`, mapped to that struct's name (populated by DeclVisitor).
-	public final Map<Node, String> anonClasses = new IdentityHashMap<>();
 
 	public JavaTranspiler() {
 		this.solver = new JavaSymbolSolver(solvers);

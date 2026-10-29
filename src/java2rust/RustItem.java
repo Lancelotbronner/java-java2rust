@@ -1,25 +1,49 @@
 package java2rust;
 
 import com.github.javaparser.ast.body.*;
+import com.github.javaparser.ast.expr.ObjectCreationExpr;
+import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class RustItem {
+/// One Rust crate item (class, interface, enum, record, or anonymous
+/// class). All computed information lives either on the item's Java AST
+/// node (via {@link RustData}) or in {@link #info}; this class is the thin
+/// registry entry that links the two.
+public class RustItem {
 	/// The Rust name of this item.
 	public final String name;
 	public final RustPackage module;
 	public final RustVisibility visibility;
+	/// The Java type declaration node; null for packages and anonymous
+	/// classes.
+	public final @Nullable TypeDeclaration<?> java;
+	/// The creation node for anonymous classes; null for all other items.
+	public final @Nullable ObjectCreationExpr anon;
+	public final @Nullable ResolvedReferenceTypeDeclaration resolved;
+	public final TypeInfo info = new TypeInfo();
 	public final List<FunctionInfo> methods = new ArrayList<>();
 	/// Instance (non-static) fields, in source order; flattened superclass
 	/// fields are shared {@link FieldInfo} instances (D7).
 	public final List<FieldInfo> fields = new ArrayList<>();
 	public final List<StaticInfo> statics = new ArrayList<>();
 
-	protected RustItem(String name, RustPackage module, RustVisibility visibility) {
+	public RustItem(
+		String name,
+		RustPackage module,
+		RustVisibility visibility,
+		@Nullable TypeDeclaration<?> java,
+		@Nullable ObjectCreationExpr anon,
+		@Nullable ResolvedReferenceTypeDeclaration resolved
+	) {
 		this.name = name;
 		this.module = module;
 		this.visibility = visibility;
+		this.java = java;
+		this.anon = anon;
+		this.resolved = resolved;
 	}
 
 	public void analyze(JavaTranspiler transpiler) {
@@ -27,11 +51,24 @@ public abstract class RustItem {
 			field.analyze(transpiler);
 		for (FunctionInfo method : methods)
 			method.analyze(transpiler);
+		// Anonymous classes never analyzed their fields (D-T12-2 parity).
+		if (anon == null)
+			for (FieldInfo field : fields)
+				field.analyze(transpiler);
+		info.analyze(this, transpiler);
 	}
 
-	public abstract String id();
+	public @Nullable String id() {
+		if (resolved != null)
+			return resolved.getId();
+		if (anon != null)
+			return "anon::" + name;
+		return null;
+	}
 
-	public abstract String path();
+	public String path() {
+		return "%s::%s".formatted(module.path, name);
+	}
 
 	/// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// print their crate path, other items print bare.
@@ -108,5 +145,10 @@ public abstract class RustItem {
 			sb.append(lines[i]);
 		}
 		return sb.toString();
+	}
+
+	@Override
+	public String toString() {
+		return RustRender.render(this);
 	}
 }

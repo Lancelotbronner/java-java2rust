@@ -1406,7 +1406,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 		if (n.getAnonymousClassBody().isPresent()) {
 			// D-T12-2: the body is a top-level `struct Anon` (DeclVisitor).
-			printer.print(transpiler.anonClasses.getOrDefault(n, "Anon"));
+			printer.print(RustData.anonName(n).orElse("Anon"));
 		} else {
 			n.getType().accept(this, arg);
 		}
