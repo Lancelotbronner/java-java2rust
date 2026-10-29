@@ -84,7 +84,7 @@ public class TypeInfo {
 		List<RustItem> list = new ArrayList<>();
 		Optional<ResolvedClassDeclaration> sup = superclass(decl);
 		while (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
-			RustItem item = transpiler.item(sup.get().getId());
+			RustItem item = transpiler.registry.item(sup.get().getId());
 			if (!(item != null && item.java instanceof ClassOrInterfaceDeclaration d) || d.isInterface())
 				break;
 			list.add(item);
@@ -239,10 +239,10 @@ public class TypeInfo {
 			try {
 				// Registered traits print their implPath (`pub` → crate path,
 				// otherwise bare); unregistered ones fall back to describe.
-				RustItem trait = transpiler.item(i.getId());
+				RustItem trait = transpiler.registry.item(i.getId());
 				impls.add("impl%s %s for %s%s {}".formatted(
 					typarams.toBounds(),
-					trait != null ? trait.implPath() : transpiler.describe(i),
+					trait != null ? trait.implPath() : transpiler.typeMapper.describe(i),
 					item.name,
 					typarams.toImpl()));
 			} catch (Throwable e) {
@@ -266,8 +266,8 @@ public class TypeInfo {
 		for (Type t : decl.getExtendedTypes()) {
 			try {
 				ResolvedReferenceType ref = t.resolve().asReferenceType();
-				RustItem supertrait = transpiler.item(ref.getId());
-				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeName(ref));
+				RustItem supertrait = transpiler.registry.item(ref.getId());
+				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeMapper.typeName(ref));
 			} catch (Throwable e) {
 				System.err.println(e);
 				supertraits.add("/* %s */".formatted(e.getMessage()));
@@ -285,7 +285,7 @@ public class TypeInfo {
 				sb.append(": ");
 				StringJoiner bounds = new StringJoiner("+");
 				for (var bound : param.getBounds())
-					bounds.add(transpiler.describe(bound.getType()));
+					bounds.add(transpiler.typeMapper.describe(bound.getType()));
 				sb.append(bounds);
 				typeParams.add(sb.toString());
 			} catch (Throwable e) {

@@ -111,7 +111,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 				sup = superclass(sup.get());
 			}
 			for (ResolvedClassDeclaration ancestor : chain) {
-				RustItem ac = transpiler.item(ancestor.getId());
+				RustItem ac = transpiler.registry.item(ancestor.getId());
 				if (!(ac != null && ac.java instanceof ClassOrInterfaceDeclaration a) || a.isInterface())
 					continue;
 				for (FieldInfo field : ac.fields)
@@ -119,7 +119,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 						item.fields.add(field);
 			}
 		}
-		transpiler.register(item);
+		transpiler.registry.register(item);
 
 		items.push(item);
 		super.visit(n, arg);
@@ -137,7 +137,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(ConstructorDeclaration n, Object arg) {
 		try {
 			ConstructorInfo method = items.peek().constructor(n);
-			transpiler.registerName(method.id, method.name);
+			transpiler.registry.registerName(method.id, method.name);
 			functions.push(method);
 			super.visit(n, arg);
 			functions.pop();
@@ -150,9 +150,9 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(EnumDeclaration n, Object arg) {
 		RustItem item = modules.peek().enumeration(n, enumSemicolon(n));
-		transpiler.register(item);
+		transpiler.registry.register(item);
 		// WS7: enums print as the bare simple name in type positions (D1).
-		transpiler.registerName(item.id(), item.name);
+		transpiler.registry.registerName(item.id(), item.name);
 
 		items.push(item);
 		super.visit(n, arg);
@@ -246,8 +246,8 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(MethodDeclaration n, Object arg) {
 		try {
 			MethodInfo method = items.peek().method(n);
-			transpiler.register(method);
-			transpiler.registerName(method.id, method.name);
+			transpiler.registry.register(method);
+			transpiler.registry.registerName(method.id, method.name);
 			// Attribute orphan comments that precede this method
 			RustItem parent = items.peek();
 			List<Comment> orphans = getParentOrphans(parent);
@@ -323,14 +323,14 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		}
 		RustPackage module = modules.peek();
 		RustItem item;
-		if (JavaTranspiler.isSam(n.getType())) {
+		if (transpiler.typeMapper.isSam(n.getType())) {
 			// D-T12-2: single abstract method → closure; scratch item so the
 			// body's methods do not attach to the enclosing class.
 			item = new RustItem("Anon", module, RustVisibility.INFERRED, null, n, null);
 		} else {
 			item = new RustItem(anonName(), module, RustVisibility.INFERRED, null, n, null);
 			module.items().add(item);
-			transpiler.register(item);
+			transpiler.registry.register(item);
 			RustData.anonName(n, item.name);
 		}
 		items.push(item);
@@ -359,12 +359,12 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		}
 		if (fields.peek().isStatic()) {
 			StaticInfo field = items.peek().staticField(fields.peek(), n);
-			transpiler.registerName(field.id, items.peek().path() + "::" + field.name);
+			transpiler.registry.registerName(field.id, items.peek().path() + "::" + field.name);
 			return;
 		}
 		FieldInfo field = items.peek().field(n);
 		String id = "%s.%s".formatted(items.peek().id(), n.getName());
-		transpiler.registerName(id, field.name);
+		transpiler.registry.registerName(id, field.name);
 	}
 
 	@Override

@@ -145,7 +145,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: String, lhs: &[u16], rhs: &[u16]) -> org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils.to_object(rhs), [u16; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [u16; _].class) };
 	}
 
 	/// Appends diffs from another {@link DiffResult}.
@@ -237,7 +237,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: String, lhs: &[i32], rhs: &[i32]) -> org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays.equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils.to_object(rhs), [i32; _].class) };
+		return if self.equals || Arrays.equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils.to_object(lhs), || ArrayUtils::to_object(rhs), [i32; _].class) };
 	}
 
 	/// Tests if two {@code long}s are equal.
@@ -257,7 +257,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: String, lhs: &[i64], rhs: &[i64]) -> org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [i64; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils.to_object(lhs), || ArrayUtils.to_object(rhs), [i64; _].class) };
 	}
 
 	/// Tests if two {@link Objects}s are equal.
@@ -277,10 +277,10 @@ impl<T> DiffBuilder {
 				return self.append(field_name, lhs as [bool; _], rhs as [bool; _]);
 			}
 			if test instanceof [i8; _] {
-				return .append(field_name, lhs as [i8; _], rhs as [i8; _]);
+				return self.append(field_name, lhs as [i8; _], rhs as [i8; _]);
 			}
 			if test instanceof [char; _] {
-				return .append(field_name, lhs as [char; _], rhs as [char; _]);
+				return self.append(field_name, lhs as [char; _], rhs as [char; _]);
 			}
 			if test instanceof [f64; _] {
 				return self.append(field_name, lhs as [f64; _], rhs as [f64; _]);
@@ -289,13 +289,13 @@ impl<T> DiffBuilder {
 				return self.append(field_name, lhs as [f32; _], rhs as [f32; _]);
 			}
 			if test instanceof [i32; _] {
-				return .append(field_name, lhs as [i32; _], rhs as [i32; _]);
+				return self.append(field_name, lhs as [i32; _], rhs as [i32; _]);
 			}
 			if test instanceof [i64; _] {
-				return .append(field_name, lhs as [i64; _], rhs as [i64; _]);
+				return self.append(field_name, lhs as [i64; _], rhs as [i64; _]);
 			}
 			if test instanceof [i16; _] {
-				return .append(field_name, lhs as [i16; _], rhs as [i16; _]);
+				return self.append(field_name, lhs as [i16; _], rhs as [i16; _]);
 			}
 			return self.append(field_name, lhs as [(); _], rhs as [(); _]);
 		}

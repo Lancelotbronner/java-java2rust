@@ -16,7 +16,7 @@ public class RustCalls {
 		callees.clear();
 		unresolvedCalls
 			.stream()
-			.map(transpiler::method)
+			.map(transpiler.registry::method)
 			.filter(Objects::nonNull)
 			.forEach(callees::add);
 		unresolvedCalls.clear();

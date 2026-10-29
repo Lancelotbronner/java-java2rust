@@ -37,11 +37,11 @@ impl RustTyParams {
 							Ok(s) => s,
 						};
 						let is_trait: bool = ref_.get_type_declaration().map(ResolvedReferenceTypeDeclaration::isInterface).orElse(false);
-						if !is_trait && transpiler.name_of(&ref_.get_id()) != null {
+						if !is_trait && transpiler.registry.name_of(&ref_.get_id()) != null {
 							continue;
 						}
 					}
-					bounds.add(&match transpiler.describe(bt) {
+					bounds.add(&match transpiler.typeMapper.describe(bt) {
 						Err(e) => break 'try0 Err(e),
 						Ok(s) => s,
 					});

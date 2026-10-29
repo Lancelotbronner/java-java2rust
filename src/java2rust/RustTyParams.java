@@ -42,10 +42,10 @@ public class RustTyParams {
 							.map(ResolvedReferenceTypeDeclaration::isInterface)
 							.orElse(false);
 						if (!isTrait
-								&& transpiler.nameOf(ref.getId()) != null)
+								&& transpiler.registry.nameOf(ref.getId()) != null)
 							continue;
 					}
-					bounds.add(transpiler.describe(bt));
+					bounds.add(transpiler.typeMapper.describe(bt));
 				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
 			} catch (Throwable e) {

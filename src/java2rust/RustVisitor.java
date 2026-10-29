@@ -292,7 +292,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		try {
 			ResolvedType ty = n.resolve();
 			if (ty != null && ty.isReferenceType()) {
-				printer.print(this.transpiler.typeName(ty.asReferenceType()));
+				printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
 				if (!n.isUsingDiamondOperator()
 					&& n.getTypeArguments().isPresent()
 					&& !n.getTypeArguments().get().isEmpty())
@@ -542,14 +542,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			ResolvedType ty = value.getType();
 			if (ty.isReferenceType()) {
 				String id = "%s.%s".formatted(ty.asReferenceType().getId(), n.getNameAsString());
-				name = transpiler.nameOf(id, name);
+				name = transpiler.registry.nameOf(id, name);
 			}
 		} catch (UnsolvedSymbolException _) {
 			// Assume it's a local type instead
 			try {
 				ResolvedType scope = n.getScope().calculateResolvedType();
 				access = "::";
-				name = transpiler.nameOf(scope.describe() + "." + name, name);
+				name = transpiler.registry.nameOf(scope.describe() + "." + name, name);
 			} catch (Throwable e) {
 				if (e.getLocalizedMessage() != null)
 					System.err.printf("In unsolved FieldAccessExpr: %s\n", e.getLocalizedMessage());
@@ -786,17 +786,17 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			ResolvedMethodDeclaration resolved = n.resolve();
 			staticCall = resolved.isStatic();
 			access = resolved.isStatic() ? "::" : ".";
-			name = this.transpiler.nameOf(resolved.getQualifiedSignature(), name);
+			name = this.transpiler.registry.nameOf(resolved.getQualifiedSignature(), name);
 			isVoid = resolved.getReturnType().isVoid();
 
-			FunctionInfo method = this.transpiler.method(resolved);
+			FunctionInfo method = this.transpiler.registry.method(resolved);
 			if (method != null && !method.thrown().isEmpty())
 				thrown = method.thrown();
 			if (method != null)
 				isMutating = method.params().isMutSelf();
 
 			if (n.getScope().isEmpty())
-				scope = resolved.isStatic() ? transpiler.describe(resolved.declaringType()) : "self";
+				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : "self";
 		} catch (Throwable e) {
 			System.err.printf("In MethodCallExpr: %s\n", e.getLocalizedMessage());
 			// Unresolved call: fall back to the raw name through the same
@@ -908,7 +908,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	private void printEnumConstant(ResolvedValueDeclaration resolved) {
 		try {
 			String id = resolved.getType().asReferenceType().getId();
-			RustItem item = transpiler.item(id);
+			RustItem item = transpiler.registry.item(id);
 			if (item != null) {
 				printer.print(item.name);
 				printer.print("::");
@@ -941,7 +941,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printJavaComment(n.getComment().orElse(null), arg);
 		// D-T12-2: a single-abstract-method anonymous class prints as a
 		// closure, not a `::new`.
-		if (n.getAnonymousClassBody().isPresent() && JavaTranspiler.isSam(n.getType())) {
+		if (n.getAnonymousClassBody().isPresent() && transpiler.typeMapper.isSam(n.getType())) {
 			printAnonClosure(n, arg);
 			return;
 		}
@@ -1417,7 +1417,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			try {
 				final ResolvedType ty = v.getInitializer().get().calculateResolvedType();
 				if (ty.isReferenceType())
-					printer.print(this.transpiler.typeName(ty.asReferenceType()));
+					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
 			} catch (Throwable e) {
 				System.err.printf("In printResource: %s\n", e.getLocalizedMessage());
 			}
@@ -1788,7 +1788,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	private String toSnakeIfNecessary(String n) {
-		String name = transpiler.nameOf(n);
+		String name = transpiler.registry.nameOf(n);
 		if (name != null)
 			return name;
 		return Java2Rust.escapeKeyword(Java2Rust.identifier(n));

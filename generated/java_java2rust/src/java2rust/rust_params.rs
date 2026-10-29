@@ -19,9 +19,9 @@ impl RustParams {
 		self.params = java.stream().map(RustParam::new).toList();
 	}
 
-	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
 		for param in self.params {
-			param.analyze(transpiler)?;
+			param.analyze(transpiler);
 		}
 		self.cache = self.to_rust();
 	}

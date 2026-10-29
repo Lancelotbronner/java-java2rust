@@ -1,18 +1,8 @@
 use javaparser_core::com::github::javaparser::ParserConfiguration;
 use javaparser_core::com::github::javaparser::StaticJavaParser;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::Expression;
 use javaparser_core::com::github::javaparser::ast::expr::Name;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
-use javaparser_core::com::github::javaparser::ast::type::Type;
-use javaparser_core::com::github::javaparser::quality::NotNull;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedWildcard;
 use javaparser_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
 use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::CombinedTypeSolver;
 use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::JarTypeSolver;
@@ -20,7 +10,6 @@ use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolv
 use javaparser_core::com::github::javaparser::utils::SourceZip;
 use crate::javaparser::SourceZipTypeSolver;
 use commons_lang3::org::apache::commons::io::FilenameUtils;
-use commons_lang3::org::jspecify::annotations::NonNull;
 use commons_lang3::org::jspecify::annotations::Nullable;
 use java::io::File;
 use java::io::IOException;
@@ -28,25 +17,19 @@ use java::nio::file::Files;
 use java::nio::file::Path;
 use java::nio::file::Paths;
 use java::util;
-use java::util::function::Supplier;
-use java::util::function::UnaryOperator;
 
 pub struct JavaTranspiler {
+	diagnostics: java2rust::diagnostics::Diagnostics,
+	registry: java2rust::name_registry::NameRegistry,
+	type_mapper: java2rust::type_mapper::TypeMapper,
 	crates: Vec<java2rust::rust_jar::RustJar>,
 	solver: /* Unsolved symbol : JavaSymbolSolver */ JavaSymbolSolver,
 	external_type_solver: java2rust::transpiler_type_solver::TranspilerTypeSolver,
 	solvers: /* Unsolved symbol : CombinedTypeSolver */ CombinedTypeSolver,
 	directories: HashSet</* Java */ java::io::File /**/>,
-	names: /* Java */ java::util::HashMap /**/,
-	items: HashMap<String, java2rust::rust_item::RustItem>,
-	errors: HashSet<String>,
-	methods: HashMap<String, java2rust::rust_method::RustMethod>,
-	anon_classes: HashMap<com::github::javaparser::ast::node::Node, String>,
 }
 
 impl JavaTranspiler {
-	static JDK_TYPES: HashMap<String, String> = Map::ofEntries(&Map::entry("java.lang.String", "String"), &Map::entry("java.lang.Integer", "i32"), &Map::entry("java.lang.Long", "i64"), &Map::entry("java.lang.Double", "f64"), &Map::entry("java.lang.Float", "f32"), &Map::entry("java.lang.Boolean", "bool"), &Map::entry("java.lang.Byte", "i8"), &Map::entry("java.lang.Short", "i16"), &Map::entry("java.lang.Character", "u16"), &Map::entry("java.lang.Object", "()"), &Map::entry("java.util.List", "Vec"), &Map::entry("java.util.Map", "HashMap"), &Map::entry("java.util.Set", "HashSet"));
-
 	pub fn new() -> java2rust::java_transpiler::JavaTranspiler {
 		self::solver = JavaSymbolSolver::new(self.solvers);
 		self.solvers.set_exception_handler(CombinedTypeSolver.ExceptionHandlers.IGNORE_ALL);
@@ -142,33 +125,6 @@ impl JavaTranspiler {
 		jar.add_source_code(&Path::of(filename), jar.lib, code);
 	}
 
-	pub fn register(&self, method: &java2rust::rust_method::RustMethod) {
-		self.methods.put(&method.resolved.get_qualified_signature(), method);
-	}
-
-	pub fn method(&self, qualified_signature: String) -> java2rust::rust_method::RustMethod {
-		let m: RustMethod = self.methods.get(qualified_signature);
-		if m == null && self.errors.add(qualified_signature) {
-			System::err.printf(&"Unknown method (not registered) '%s'\n".formatted(qualified_signature));
-		}
-		return m;
-	}
-
-	pub fn method(&self, resolved: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java2rust::rust_method::RustMethod {
-		return self.methods.get(&resolved.get_qualified_signature());
-	}
-
-	pub fn method(&self, decl: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> java2rust::rust_method::RustMethod {
-		let resolved: ResolvedMethodDeclaration = decl.resolve();
-		let signature: String = resolved.get_qualified_signature();
-		let mut method: RustMethod = self.methods.get(signature);
-		if method == null {
-			method = RustMethod::new(null, decl, resolved);
-			self.methods.put(signature, method);
-		}
-		return method;
-	}
-
 	pub fn number_of_tasks_to_analyze(&self) -> i64 {
 		return self.crates.size();
 	}
@@ -221,219 +177,6 @@ impl JavaTranspiler {
 		return sb.toString().trim();
 	}
 
-	pub fn register(&self, item: &java2rust::rust_item::RustItem) {
-		self.names.put(&item.id(), &item.path());
-		self.items.put(&item.id(), item);
-	}
-
-	/// /// The registered IR item for a resolved type id, if any.
-	pub fn item(&self, id: String) -> java2rust::rust_item::RustItem {
-		return self.items.get(id);
-	}
-
-	pub fn register_name(&self, id: String, name: String) {
-		self.names.put(id, name);
-	}
-
-	pub fn name_of(&self, id: String) -> String {
-		return self.names.get(id);
-	}
-
-	pub fn describe(&self, type_: &com::github::javaparser::ast::type::type::Type) -> String {
-		if type_.is_void_type() {
-			return "()";
-		}
-		let r0 = 'try0: {
-			let ty: ResolvedType = type_.resolve();
-			if ty != null {
-				return match self.describe(ty) {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				};
-			}
-			break 'try0 Ok(());
-		};
-		match r0 {
-			Err(e @ Throwable) => {
-				System::err.printf("Couldn't describe type: %s\n", &e.getLocalizedMessage());
-				return "/* %s */ %s".formatted(&e.getMessage(), type_);
-			},
-			Err(_) => {
-				return "/* %s */ %s".formatted(&e.getMessage(), type_);
-			},
-			Ok(_) => (),
-		}
-		return "/* Java */ %s".formatted(type_);
-	}
-
-	pub fn describe(&self, ty: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> String {
-		if ty.is_primitive() {
-			match ty.as_primitive()? {
-				ResolvedPrimitiveType::Byte => "i8",
-				ResolvedPrimitiveType::Short => "i16",
-				ResolvedPrimitiveType::Char => "u16",
-				ResolvedPrimitiveType::Int => "i32",
-				ResolvedPrimitiveType::Long => "i64",
-				ResolvedPrimitiveType::Boolean => "bool",
-				ResolvedPrimitiveType::Float => "f32",
-				ResolvedPrimitiveType::Double => "f64",
-			}
-		}
-		if ty.is_array() {
-			return "&[%s]".formatted(&self.describe(&ty.as_array_type()?.get_component_type())?);
-		}
-		if ty.is_reference_type() {
-			let ref_: ResolvedReferenceType = ty.as_reference_type()?;
-			let id: String = ref_.get_id();
-			if self.names.get(id) instanceof String {
-				return name;
-			}
-			// (java.util.List<String> → Vec<String>).
-			if self.JDK_TYPES.get(id) instanceof String {
-				return self.with_type_args(mapped, ref_);
-			}
-			return self.describe_via_id(id, &ref_.describe());
-		}
-		if ty.is_type_variable() {
-			return ty.as_type_variable()?.describe();
-		}
-		return Err(UnsupportedOperationException::new(format!("Unknown ResolvedType {ty}")));
-	}
-
-	/// /// D1: the Rust name for a resolvable reference type — its JDK alias
-	/// /// (`java.util.List` → `Vec`, `java.lang.Integer` → `i32`, …) or its
-	/// /// bare simple name (`java.util.Optional` → `Optional`). Type arguments
-	/// /// are added by the caller.
-	pub fn type_name(&self, ref_: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> String {
-		if self.JDK_TYPES.get(&ref_.get_id()) instanceof String {
-			return mapped;
-		}
-		let qualified: String = ref_.get_qualified_name();
-		return qualified.substring(qualified.lastIndexOf('.') + 1);
-	}
-
-	/// /// D-T12-2: true when the target type of an anonymous class is an
-	/// /// interface with exactly one abstract (non-static) method — the
-	/// /// expression prints as a Rust closure.
-	pub fn is_sam(type_: &com::github::javaparser::ast::type::type::Type) -> bool {
-		if type_ == null {
-			return false;
-		}
-		let r0 = 'try0: {
-			let ty: ResolvedType = type_.resolve();
-			if ty.is_reference_type() {
-				let decl: ResolvedReferenceTypeDeclaration = match ty.as_reference_type() {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				}.get_type_declaration().orElse(null);
-				if decl instanceof ResolvedInterfaceDeclaration {
-					// Abstract = declared, not static, not default.
-					let abstracts: i64 = iface.get_declared_methods().stream().filter(|m| !m.is_static() && !m.is_default_method()).count();
-					return abstracts == 1;
-				}
-			}
-			break 'try0 Ok(());
-		};
-		match r0 {
-			Err(e @ Throwable) => {
-				System::err.printf("In isSam: %s\n", &t.getLocalizedMessage());
-			},
-			Err(_) => (),
-			Ok(_) => (),
-		}
-		return false;
-	}
-
-	fn with_type_args(&self, name: String, ref_: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> String {
-		let args: Vec<ResolvedType> = ref_.type_parameters_values();
-		if args.isEmpty() {
-			return name;
-		}
-		let sb: StringBuilder = StringBuilder::new(name).append('<');
-		for i in 0..args.size() {
-			if i > 0 {
-				sb.append(", ");
-			}
-			sb.append(&self.describe_type_arg(&args.get(i)));
-		}
-		return sb.append('>').toString();
-	}
-
-	fn describe_type_arg(&self, arg: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> String {
-		if arg.is_wildcard() {
-			// D1: wildcards drop to their bound (`? extends T`, `? super T` → `T`)
-			let w: ResolvedWildcard = arg.as_wildcard()?;
-			if w.is_bounded() {
-				return self.describe(&w.get_bounded_type()?)?;
-			}
-			return "?";
-		}
-		let r0 = 'try0: {
-			return match self.describe(arg) {
-				Err(e) => break 'try0 Err(e),
-				Ok(s) => s,
-			};
-			break 'try0 Ok(());
-		};
-		match r0 {
-			Err(e @ Throwable) => {
-				return "/* Java */";
-			},
-			Err(_) => {
-				return "/* Java */";
-			},
-			Ok(_) => {
-				return match self.describe(arg) {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				};
-			}
-		}
-	}
-
-	pub fn describe(&self, ty: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> String {
-		return self.describe_via_id(&ty.get_id(), &ty.get_name());
-	}
-
-	fn describe_via_id(&self, id: String, insert: String) -> String {
-		return self.describe_via_id(id, || insert);
-	}
-
-	fn describe_via_id(&self, id: String, insert: &/* Java */ java::util::function::Supplier /**/) -> String {
-		if self.names.get(id) instanceof String {
-			return name;
-		}
-		if self.JDK_TYPES.get(id) instanceof String {
-			return mapped;
-		}
-		if self.errors.add(id) {
-			System::err.printf("Unknown identifier (not related to type solving) '%s'%n", id);
-		}
-		//		return names.put(id, name);
-		return "/* Java */ %s /**/".formatted(&id.replace(".", "::"));
-	}
-
-	fn describe_via_id(&self, id: String, insert: String, convert: &/* Java */ java::util::function::UnaryOperator /**/) -> String {
-		return self.describe_via_id(id, || convert.apply(insert));
-	}
-
-	pub fn name_of(&self, id: String, default_value: String) -> String {
-		let name: String = self.names.get(id);
-		return if name == null { default_value } else { name };
-	}
-
-	/// /// Returns true if a reference type should be printed with a leading `&`
-	/// /// in a method parameter. JDK-mapped types (String, i32, Vec, …) are
-	/// /// passed by value, so they do not need a reference; custom class
-	/// /// reference types do.
-	pub fn needs_ref(&self, ty: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if !ty.is_reference_type() {
-			return false;
-		}
-		let id: String = ty.as_reference_type()?.get_id();
-		return !self.JDK_TYPES.containsKey(id);
-	}
-
 	pub fn describe(&self, expr: &com::github::javaparser::ast::expr::expression::Expression) -> String {
 		if expr == null {
 			return "";
@@ -443,7 +186,7 @@ impl JavaTranspiler {
 		return visitor.to_string();
 	}
 
-	pub fn describe(&self, stmt: &com::github::javaparser::ast::stmt::statement::Statement, method: &java2rust::i_rust_function::IRustFunction) -> String {
+	pub fn describe(&self, stmt: &com::github::javaparser::ast::stmt::statement::Statement, method: &java2rust::function_info::FunctionInfo) -> String {
 		if stmt == null {
 			return "";
 		}

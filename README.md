@@ -25,6 +25,16 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - *currently no distinction between `>>` and `>>>`*
 - Support for specifying maven dependencies in order to improve analysis
 
+## Architecture in brief
+
+`JavaTranspiler` drives `preanalyze()` → `analyze()` → `generate()` over one
+`RustJar` per crate. Computed Rust information is stored directly on the
+JavaParser AST nodes via `DataKey` storage (`RustData`), not a parallel IR
+tree; `NameRegistry` (type id → name/item, method signature → `FunctionInfo`)
+and `TypeMapper` (Java type → printed Rust name) are the shared registries,
+and diagnostics go through a small deduplicating `Diagnostics` collector.
+See `PLAN.md` for the design rationale.
+
 ## Progress
 
 You can see the current state of things in the `generated` folder which is the transpiled project itself.

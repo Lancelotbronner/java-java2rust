@@ -175,7 +175,7 @@ impl StrTokenizer {
 	}
 
 	pub fn new(input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		self.chars = ArrayUtils::clone(input);
+		self.chars = ArrayUtils.clone(input);
 	}
 
 	pub fn new(input: &[u16], delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
@@ -604,7 +604,7 @@ impl StrTokenizer {
 	/// @return {@code this} instance.
 	pub fn reset(&mut self, input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.reset();
-		self.chars = ArrayUtils::clone(input);
+		self.chars = ArrayUtils.clone(input);
 		return self;
 	}
 
@@ -769,7 +769,7 @@ impl StrTokenizer {
 	/// @param count  the number of characters to tokenize, must be valid.
 	/// @return the modifiable list of String tokens, unmodifiable if null array or zero count.
 	fn tokenize(&self, src_chars: &[u16], offset: i32, count: i32) -> Vec<String> {
-		if ArrayUtils.is_empty(src_chars) {
+		if ArrayUtils::is_empty(src_chars) {
 			return Collections::emptyList();
 		}
 		/* final */ let buf: StrBuilder = StrBuilder::new();

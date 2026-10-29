@@ -148,6 +148,8 @@ copying `RustField` references natural).
 
 ## Status
 
-**In progress** (started 2026-07-22). This file is the live plan; the old
-content (triage of a 51-test suite on `fix-tests`) was historical and is
-superseded. `tests/Coverage.md` remains the kept-current coverage map.
+**Complete** (finished 2026-11-08). All five phases landed, each gated by
+`mvn test` → 124/124. Final verification: `generated/` regenerated with
+`mvn -q compile exec:java` and spot-checked; `tests/Coverage.md` unchanged
+(exact-output pins are untouched). `AGENTS.md` is now the kept-current
+architecture reference; this file is kept for the design rationale.

@@ -67,7 +67,7 @@ public class MethodInfo extends FunctionInfo {
 
 	@Override
 	protected void render(JavaTranspiler transpiler) {
-		String successType = transpiler.describe(java.getType());
+		String successType = transpiler.typeMapper.describe(java.getType());
 		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
 		if (java.getBody().isPresent()) {
 			body = " " + transpiler.describe(java.getBody().orElse(null), this);

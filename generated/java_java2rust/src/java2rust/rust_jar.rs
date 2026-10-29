@@ -70,9 +70,9 @@ impl RustJar {
 		}
 	}
 
-	pub fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
-		self.lib.analyze(transpiler);
-		self.main.analyze(transpiler);
+	pub fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+		self.lib.analyze(transpiler)?;
+		self.main.analyze(transpiler)?;
 	}
 
 	pub fn generate(&self, path: &/* Java */ java::nio::file::Path /**/) /* thrown(java.io.IOException) */ {

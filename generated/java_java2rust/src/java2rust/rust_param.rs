@@ -18,14 +18,14 @@ impl RustParam {
 		self.is_var_args = java.is_var_args();
 	}
 
-	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
 		if self.is_var_args {
 			// A varargs parameter `T... xs` is a slice of the component type.
-			self.type_ = format!("&[{a0 = transpiler.describe(&self.java.get_type())?}]");
+			self.type_ = format!("&[{a0 = transpiler.typeMapper.describe(&self.java.get_type())}]");
 		} else {
-			self.type_ = transpiler.describe(&self.java.get_type())?;
+			self.type_ = transpiler.typeMapper.describe(&self.java.get_type());
 		}
-		self.needs_ref = transpiler.needs_ref(&self.java.get_type().resolve())?;
+		self.needs_ref = transpiler.typeMapper.needs_ref(&self.java.get_type().resolve());
 		self.is_array = self.java.get_type().is_array_type() || self.is_var_args;
 		self.cache = self.to_rust();
 	}

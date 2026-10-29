@@ -9,7 +9,7 @@ pub struct CsmSequence {
 }
 
 impl CsmSequence {
-	pub fn new(elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_sequence::CsmSequence {
+	pub fn new(elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_sequence::CsmSequence {
 		if elements == null {
 			return Err(NullPointerException::new());
 		}

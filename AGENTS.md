@@ -2,7 +2,7 @@
 
 A Java → Rust nightly transpiler, written in Java. It uses JavaParser (3.28.2) with its symbol solver to convert Java sources — files, directories, or Maven sources jars — into compilable Rust crates. This fork was rewritten from scratch (the original forked code only serves as a feature reminder, it isn't called).
 
-`PLAN.md` is a historical triage doc for an earlier, smaller test suite (51 tests, branch `fix-tests`); it is no longer the source of truth. The kept-current coverage/known-failure map lives in `tests/Coverage.md`.
+`PLAN.md` documents the 2026-11 AST-attached (DataKey) re-architecture — complete, see its status section. The kept-current coverage/known-failure map lives in `tests/Coverage.md`.
 
 ## Build system
 
@@ -70,10 +70,10 @@ mvn -q test
 Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()` → `generate()` — over a list of `RustJar` (one per crate).
 
 - **`src/cli/Main.java`** — picocli entry point (`cli.Main`); wires parser config + symbol solver into a `JavaTranspiler` and runs the pipeline.
-- **`src/java2rust/JavaTranspiler.java`** — the driver. Owns: the `crates` list, a `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), the name registry (type id → Rust name; unregistered ids print as `/* Java */`), and the method registry (qualified signature → `RustMethod`, used to share a single `RustMethod` per Java method across units).
-- **`src/java2rust/DeclVisitor.java`** — `VoidVisitorAdapter` that walks each `CompilationUnit` and builds the Rust IR tree (`RustJar` → `RustPackage` modules → `RustUnit` → items), registering every item's name with the transpiler.
-- **`src/java2rust/RustVisitor.java`** (~2300 lines) — the heart of the transpiler: converts AST statements/expressions into printed Rust. Most of the outstanding transpiler TODOs live here.
-- **IR classes**: `RustJar` (crate, emits `Cargo.toml`), `RustPackage` (module), `RustUnit` (file), `RustClass`/`RustEnum`/`RustInterface`/`RustRecord`/`RustAnonClass` (type items), `RustMethod`/`RustConstructor`/`RustField`/`RustParam`/`RustParams`, `RustImpls`, `RustVisibility`, `RustSelf`, `RustStatic`, `RustInitializer`. `IRustFunction` is the common interface (method/lambda context). `RustPrinter` is the indentation-aware output builder.
+- **`src/java2rust/JavaTranspiler.java`** — the driver. Owns: the `crates` list, a `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), and the shared registries: `NameRegistry` (type id → Rust name / `RustItem`; qualified signature → `FunctionInfo`; unregistered ids print as `/* Java */`), `TypeMapper` (primitive + JDK-alias tables; `describe(Type/ResolvedType/…)`; `isSam`/`needsRef`), and `Diagnostics` (stderr collector, deduplicated). The only `RustVisitor` entry points are `describe(Expression)` and `describe(Statement, FunctionInfo)`.
+- **`src/java2rust/DeclVisitor.java`** — `VoidVisitorAdapter` that walks each `CompilationUnit` (the preanalyze pass) and builds the module tree (`RustJar` → `RustPackage` → `RustUnit` → `RustItem`), creating the per-node `*Info` data (stored on the AST via `RustData` `DataKey`s) and registering every name with the `NameRegistry`.
+- **`src/java2rust/RustVisitor.java`** (~1980 lines) — the heart of the transpiler: converts AST statements/expressions/types/comments into printed Rust. All declaration-level visits were deleted in the 2026-11 sweep; only what is reachable from the two `describe` entry points is live. Most of the outstanding transpiler TODOs live here.
+- **IR classes** (no shadow tree — computed info lives on the Java AST nodes via `DataKey` storage): `RustJar` (crate, emits `Cargo.toml`), `RustPackage` (module), `RustUnit` (file), `RustItem` (one concrete class per type item; holds the `TypeDeclaration`/`ObjectCreationExpr` node plus cached `methods`/`fields`/`statics` lists; rendered by `RustRender`), `TypeInfo` (type-level analysis, stored on `TypeDeclaration`), `FunctionInfo` (+ `MethodInfo`/`ConstructorInfo`/`InitInfo` stored on their declaration nodes), `FieldInfo`/`StaticInfo` (stored on `VariableDeclarator`). `RustData` holds every `DataKey` + accessors; `RustRender` holds the static render functions. Leaf helpers: `RustParam`/`RustParams`, `RustTyParams`, `RustSelf`, `RustVisibility`, `RustPrinter` (indentation-aware output builder).
 - **`src/java2rust/TranspilerTypeSolver.java`** — feedback loop: resolves already-transpiled types back into the symbol solver so later analysis sees the Rust names.
 - **`src/javaparser/SourceZipTypeSolver.java`** — type solver over a Maven `-sources.jar`.
 - **`src/java2rust/IdTracker.java` / `IdTrackerVisitor.java`** — tracks Java element ids for import/name resolution.
@@ -84,7 +84,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 
 ### Behavior to know
 
-- Primitive mapping (`JavaTranspiler.describe`): `byte`→`i8`, `short`→`i16`, `char`→`u16`, `int`→`i32`, `long`→`i64`, `boolean`→`bool`, `float`→`f32`, `double`→`f64`, `T[]`→`&[T]`, `void`→`()`.
+- Primitive mapping (`TypeMapper.describe`): `byte`→`i8`, `short`→`i16`, `char`→`u16`, `int`→`i32`, `long`→`i64`, `boolean`→`bool`, `float`→`f32`, `double`→`f64`, `T[]`→`&[T]`, `void`→`()`.
 - Methods take `&mut self` if any field is mutated (directly or indirectly), `&self` otherwise; parameters are by-value for primitives, by-reference for classes.
 - Unhandled/unresolvable constructs are emitted as `/* Java */ ...` comments (or `/* <error> */`) rather than aborting — a flood of "Unknown identifier" / "Unsolved symbol" stderr noise during runs is expected, not fatal.
 - Roadmap items (README): assign `RustPackage` to its `RustJar` for import tracking, generate a Cargo workspace, ensure printed types use full paths.

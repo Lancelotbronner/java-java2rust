@@ -1,6 +1,7 @@
 use javaparser_core::com::github::javaparser::ast::ImportDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::RecordDeclaration;
 use javaparser_core::com::github::javaparser::ast::comments::Comment;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedInterfaceDeclaration;
@@ -38,29 +39,33 @@ pub trait RustPackage: java2rust::rust_item::RustItem {
 	/// /// Creates and returns a local module.
 	fn mod_(&self, name: String, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_package::RustPackage;
 	/// /// Declares and returns a new class.
-	fn clazz(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_class::RustClass;
+	fn clazz(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem;
 	//	public <T extends RustItem> item(T item) {
 	//		items.add(item);
 	//		return item;
 	//	}
 	/// /// Declares and returns a new record.
-	fn record(&self, name: String, decl: &com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_record::RustRecord;
+	fn record(&self, name: String, java: &com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new trait.
-	fn trait_(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_interface::RustInterface;
+	fn trait_(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new enum.
-	fn enumeration(&self, java: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> java2rust::rust_enum::RustEnum;
+	fn enumeration(&self, java: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
 	fn use_(&self, java: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> java2rust::rust_import::RustImport;
 	fn generate(&self, parent: &/* Java */ java::nio::file::Path /**/);
-	fn to_string(&self) -> String;
 }
 
 pub struct RustPackage {
 	name: String,
 	module: java2rust::rust_package::RustPackage,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
-	methods: Vec<java2rust::i_rust_function::IRustFunction>,
-	statics: Vec<java2rust::rust_static::RustStatic>,
+	java: com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
+	anon: com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
+	resolved: com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
+	info: java2rust::type_info::TypeInfo,
+	methods: Vec<java2rust::function_info::FunctionInfo>,
+	fields: Vec<java2rust::field_info::FieldInfo>,
+	statics: Vec<java2rust::static_info::StaticInfo>,
 	id: String,
 	path: String,
 	crate_: java2rust::rust_jar::RustJar,
@@ -71,16 +76,16 @@ pub struct RustPackage {
 }
 
 impl java2rust::rust_item::RustItem for RustPackage {
-	fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
-		super.analyze(transpiler);
+	fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+		super.analyze(transpiler)?;
 		for item in self.items {
-			item.analyze(transpiler);
+			item.analyze(transpiler)?;
 		}
 		for imp in self.imports {
 			imp.analyze(transpiler);
 		}
 		for mod_ in self.subpackages {
-			mod_.analyze(transpiler);
+			mod_.analyze(transpiler)?;
 		}
 	}
 	fn id(&self) -> String { self.path }
@@ -89,26 +94,79 @@ impl java2rust::rust_item::RustItem for RustPackage {
 	/// /// print their crate path, other items print bare.
 	fn impl_path(&self) -> String { if self.visibility == RustVisibility::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name } }
 	fn name(&self) -> String { self.name }
-	fn field(&self, name: String, type_: &com::github::javaparser::ast::type::type::Type, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> java2rust::rust_field::RustField { null }
-	fn static_field(&self, field: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java2rust::rust_static::RustStatic {
-		let tmp: RustStatic = RustStatic::new(self, field, declarator);
-		self.statics.add(tmp);
-		return tmp;
+	/// /// The field info for an instance field declarator, created (and stored
+	/// /// on the node) when the declarator is first visited.
+	fn field(&self, java: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java2rust::field_info::FieldInfo {
+		let mut field: FieldInfo = RustData::field(java)?;
+		if field == null {
+			field = FieldInfo::new(java);
+			RustData::field(java, field);
+			self.fields.add(field);
+		}
+		return field;
 	}
-	fn method(&self, java: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> java2rust::rust_method::RustMethod {
-		let rust: RustMethod = RustMethod::new(self, java, &java.resolve());
-		self.methods.add(rust);
-		return rust;
+	/// /// The info for a static field declarator, created (and stored on the
+	/// /// node) when the declarator is first visited.
+	fn static_field(&self, field: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java2rust::static_info::StaticInfo {
+		let mut info: StaticInfo = RustData::static_field(declarator)?;
+		if info == null {
+			info = StaticInfo::new(field, declarator);
+			RustData::static_field(declarator, info);
+			self.statics.add(info);
+		}
+		return info;
 	}
-	fn constructor(&self, java: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> java2rust::rust_constructor::RustConstructor {
-		let rust: RustConstructor = RustConstructor::new(self, java, &java.resolve());
-		self.methods.add(rust);
-		return rust;
+	fn method(&self, java: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> java2rust::method_info::MethodInfo {
+		let mut method: MethodInfo = RustData::method(java)?;
+		if method == null {
+			method = MethodInfo::new(self, java, &java.resolve());
+			RustData::method(java, method);
+			self.methods.add(method);
+		}
+		return method;
 	}
-	fn initializer(&self, java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> java2rust::rust_initializer::RustInitializer {
-		let rust: RustInitializer = RustInitializer::new(self, java);
-		self.methods.add(rust);
-		return rust;
+	fn constructor(&self, java: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> java2rust::constructor_info::ConstructorInfo {
+		let mut method: ConstructorInfo = RustData::constructor(java)?;
+		if method == null {
+			method = ConstructorInfo::new(self, java, &java.resolve());
+			RustData::constructor(java, method);
+			self.methods.add(method);
+		}
+		return method;
+	}
+	fn initializer(&self, java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> java2rust::init_info::InitInfo {
+		let mut method: InitInfo = RustData::initializer(java)?;
+		if method == null {
+			method = InitInfo::new(self, java);
+			RustData::initializer(java, method);
+			self.methods.add(method);
+		}
+		return method;
+	}
+	fn to_string(&self) -> String {
+		let sb: StringBuilder = StringBuilder::new();
+		if self.package_comment != null {
+			sb.append(self.package_comment).append("\n\n");
+		}
+		if !self.subpackages.isEmpty() {
+			for submodule in self.subpackages {
+				sb.append(&"%smod %s;\n".formatted(submodule.visibility, submodule.name));
+			}
+		}
+		if !self.imports.isEmpty() {
+			for imp in self.imports {
+				sb.append(&"%s\n".formatted(&imp.to_string(self.crate_)));
+			}
+			sb.append("\n");
+		}
+		if !self.items.isEmpty() {
+			let items: StringJoiner = StringJoiner::new("\n\n");
+			for item in self.items {
+				items.add(&item.to_string()?);
+			}
+			sb.append(items);
+		}
+		return sb.toString();
 	}
 }
 
@@ -196,9 +254,9 @@ impl java2rust::rust_package::RustPackage for RustPackage {
 		return mod_;
 	}
 	/// /// Declares and returns a new class.
-	fn clazz(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_class::RustClass {
+	fn clazz(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem {
 		//TODO: Ensure struct name is PascalCase
-		let item: RustClass = RustClass::new(name, self, java, decl, visibility);
+		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);
 		return item;
 	}
@@ -207,23 +265,24 @@ impl java2rust::rust_package::RustPackage for RustPackage {
 	//		return item;
 	//	}
 	/// /// Declares and returns a new record.
-	fn record(&self, name: String, decl: &com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_record::RustRecord {
+	fn record(&self, name: String, java: &com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem {
 		//TODO: Ensure struct name is PascalCase
-		let item: RustRecord = RustRecord::new(name, self, decl, visibility);
+		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);
 		return item;
 	}
 	/// /// Declares and returns a new trait.
-	fn trait_(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_interface::RustInterface {
+	fn trait_(&self, name: String, java: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> java2rust::rust_item::RustItem {
 		//TODO: Ensure trait name is PascalCase
-		let item: RustInterface = RustInterface::new(name, self, java, decl, visibility);
+		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);
 		return item;
 	}
 	/// /// Declares and returns a new enum.
-	fn enumeration(&self, java: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> java2rust::rust_enum::RustEnum {
+	fn enumeration(&self, java: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> java2rust::rust_item::RustItem {
 		//TODO: Ensure trait name is PascalCase
-		let item: RustEnum = RustEnum::new(java, self, semicolon);
+		let item: RustItem = RustItem::new(&java.get_name_as_string(), self, &RustVisibility::pub_(&java.is_public()), java, null, &java.resolve());
+		item.info.semicolon = semicolon;
 		self.items.add(item);
 		return item;
 	}
@@ -262,36 +321,11 @@ impl java2rust::rust_package::RustPackage for RustPackage {
 			mod_.generate(dir);
 		}
 	}
-	fn to_string(&self) -> String {
-		let sb: StringBuilder = StringBuilder::new();
-		if self.package_comment != null {
-			sb.append(self.package_comment).append("\n\n");
-		}
-		if !self.subpackages.isEmpty() {
-			for submodule in self.subpackages {
-				sb.append(&"%smod %s;\n".formatted(submodule.visibility, submodule.name));
-			}
-		}
-		if !self.imports.isEmpty() {
-			for imp in self.imports {
-				sb.append(&"%s\n".formatted(&imp.to_string(self.crate_)));
-			}
-			sb.append("\n");
-		}
-		if !self.items.isEmpty() {
-			let items: StringJoiner = StringJoiner::new("\n\n");
-			for item in self.items {
-				items.add(&item.toString());
-			}
-			sb.append(items);
-		}
-		return sb.toString();
-	}
 }
 
 impl RustPackage {
 	fn new(name: String, module: &java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, crate_: &java2rust::rust_jar::RustJar) -> java2rust::rust_package::RustPackage {
-		super(name, module, visibility);
+		super(name, module, visibility, null, null, null);
 		self.crate = crate_;
 		let tmp: Vec<String> = self.ancestors_without_top().map(RustPackage::use).toList().reversed();
 		self.id = StringUtils::join(tmp, ".");

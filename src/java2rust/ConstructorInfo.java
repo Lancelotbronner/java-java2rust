@@ -46,7 +46,7 @@ public class ConstructorInfo extends FunctionInfo {
 
 	@Override
 	protected void render(JavaTranspiler transpiler) {
-		String successType = transpiler.describe(resolved.declaringType());
+		String successType = transpiler.typeMapper.describe(resolved.declaringType());
 		returnType = " -> %s ".formatted(successType);
 		//TODO: body should start with `let mut self = MyType {}` and end with `self`
 		body = transpiler.describe(java.getBody(), this);

@@ -22,7 +22,7 @@ public class FieldInfo {
 	public void analyze(JavaTranspiler transpiler) {
 		//TODO: use item's module to shorten the type via the imports
 		//TODO: that means the transpiler needs something that can convert a type to an ID path?
-		rustType = transpiler.describe(java.getType());
+		rustType = transpiler.typeMapper.describe(java.getType());
 		Expression initializer = java.getInitializer().orElse(null);
 		if (initializer != null && !isCallInitializer(initializer))
 			rustInitializer = transpiler.describe(initializer);

@@ -27,7 +27,7 @@ public class StaticInfo {
 	}
 
 	public void analyze(JavaTranspiler transpiler) {
-		this.rustType = transpiler.describe(resolved.getType());
+		this.rustType = transpiler.typeMapper.describe(resolved.getType());
 		if (java.getInitializer().isPresent())
 			this.rustInitializer = transpiler.describe(java.getInitializer().get());
 	}

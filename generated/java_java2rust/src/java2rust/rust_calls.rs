@@ -5,20 +5,20 @@ use java::util::Objects;
 use java::util::Set;
 
 pub struct RustCalls {
-	callers: HashSet<java2rust::i_rust_function::IRustFunction>,
-	callees: HashSet<java2rust::i_rust_function::IRustFunction>,
+	callers: HashSet<java2rust::function_info::FunctionInfo>,
+	callees: HashSet<java2rust::function_info::FunctionInfo>,
 	unresolved_calls: HashSet<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration>,
 }
 
 impl RustCalls {
 	pub fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
 		self.callees.clear();
-		self.unresolved_calls.stream().map(transpiler::method).filter(Objects::nonNull).forEach(callees::add);
+		self.unresolved_calls.stream().map(transpiler.registry::method).filter(Objects::nonNull).for_each(callees::add);
 		self.unresolved_calls.clear();
 		self.callees.forEach(self::addCaller);
 	}
 
-	pub fn add_caller(&self, caller: &java2rust::i_rust_function::IRustFunction) {
+	pub fn add_caller(&self, caller: &java2rust::function_info::FunctionInfo) {
 		self.callers.add(caller);
 	}
 

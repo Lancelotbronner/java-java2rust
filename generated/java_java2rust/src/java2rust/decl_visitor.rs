@@ -666,15 +666,12 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 
 impl java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 	fn get_parent_orphans(&self, item: &java2rust::rust_item::RustItem) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
-		// RustAnonClass has no Java declaration node.
-		if item instanceof RustClass && c.java != null {
-			return c.java.get_orphan_comments();
+		// orphans (parity with the old per-class rendering).
+		if item.java instanceof ClassOrInterfaceDeclaration {
+			return d.get_orphan_comments();
 		}
-		if item instanceof RustInterface {
-			return i.java.get_orphan_comments();
-		}
-		if item instanceof RustEnum {
-			return e.java.get_orphan_comments();
+		if item.java instanceof EnumDeclaration {
+			return e.get_orphan_comments();
 		}
 		return List::of();
 	}

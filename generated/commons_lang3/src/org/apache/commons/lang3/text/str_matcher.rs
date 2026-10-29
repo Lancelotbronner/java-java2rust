@@ -45,7 +45,7 @@ impl StrMatcher {
 	/// @param chars  the characters to match, null or empty matches nothing.
 	/// @return a new matcher for the given char[].
 	pub fn char_set_matcher(chars: &[u16]) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		if ArrayUtils::is_empty(chars) {
+		if ArrayUtils.is_empty(chars) {
 			return self.NONE_MATCHER;
 		}
 		if chars.length == 1 {

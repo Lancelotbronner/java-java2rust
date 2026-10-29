@@ -644,7 +644,7 @@ impl HashCodeBuilder {
 		} else if object instanceof [i32; _] {
 			self.append(object as [i32; _]);
 		} else if object instanceof [i16; _] {
-			.append(object as [i16; _]);
+			self.append(object as [i16; _]);
 		} else if object instanceof [char; _] {
 			self.append(object as [char; _]);
 		} else if object instanceof [i8; _] {
@@ -652,7 +652,7 @@ impl HashCodeBuilder {
 		} else if object instanceof [f64; _] {
 			self.append(object as [f64; _]);
 		} else if object instanceof [f32; _] {
-			self.append(object as [f32; _]);
+			.append(object as [f32; _]);
 		} else if object instanceof [bool; _] {
 			self.append(object as [bool; _]);
 		} else {

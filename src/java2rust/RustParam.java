@@ -21,11 +21,11 @@ public class RustParam {
 	public void analyze(JavaTranspiler transpiler) {
 		if (isVarArgs) {
 			// A varargs parameter `T... xs` is a slice of the component type.
-			type = "&[" + transpiler.describe(java.getType()) + "]";
+			type = "&[" + transpiler.typeMapper.describe(java.getType()) + "]";
 		} else {
-			type = transpiler.describe(java.getType());
+			type = transpiler.typeMapper.describe(java.getType());
 		}
-		needsRef = transpiler.needsRef(java.getType().resolve());
+		needsRef = transpiler.typeMapper.needsRef(java.getType().resolve());
 		isArray = java.getType().isArrayType() || isVarArgs;
 		cache = toRust();
 	}

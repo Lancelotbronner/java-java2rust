@@ -2,7 +2,6 @@ use javaparser_core::com::github::javaparser::ast;
 use javaparser_core::com::github::javaparser::ast::body;
 use javaparser_core::com::github::javaparser::ast::comments;
 use javaparser_core::com::github::javaparser::ast::expr;
-use javaparser_core::com::github::javaparser::ast::modules;
 use javaparser_core::com::github::javaparser::ast::stmt;
 use javaparser_core::com::github::javaparser::ast::type;
 use javaparser_core::com::github::javaparser::ast::visitor::VoidVisitorAdapter;
@@ -20,7 +19,6 @@ use commons_lang3::org::apache::commons::lang3::StringUtils;
 use commons_lang3::org::apache::commons::lang3::Strings;
 use commons_lang3::org::jspecify::annotations::Nullable;
 use java::util;
-use java::util::function::Function;
 use java::util::stream::Collectors;
 use javaparser_core::com::github::javaparser::utils::PositionUtils::sortByBeginPosition;
 use javaparser_core::com::github::javaparser::utils::Utils::isNullOrEmpty;
@@ -29,13 +27,9 @@ use java::util::Collections::reverse;
 pub trait RustVisitor: com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
 	fn to_string(&self) -> String;
 	fn get_source(&self) -> String;
-	fn print_javadoc(&self, javadoc: &com::github::javaparser::ast::comments::javadoc_comment::JavadocComment, arg: ());
-	fn accept_and_copy(&self, n: &com::github::javaparser::ast::node::Node, arg: ()) -> String;
 	// Java `+` over a chain that includes a string literal has no Rust operator;
 	// it becomes a single `format!` call (D10).
 	fn is_string_concatenation(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> bool;
-	fn print_members(&self, members: Vec<com::github::javaparser::ast::body::body_declaration::BodyDeclaration>, arg: (), filter: &/* Java */ java::util::function::Function /**/);
-	fn print_type_parameters(&self, args: Vec<com::github::javaparser::ast::type::type_parameter::TypeParameter>, arg: ());
 	fn print_type_args(&self, args: Vec<com::github::javaparser::ast::type::type::Type>, arg: ());
 	/// /// Prints a non-type call scope (receiver) through its normal visitor
 	/// /// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
@@ -77,7 +71,6 @@ pub trait RustVisitor: com::github::javaparser::ast::visitor::void_visitor_adapt
 	fn print_resource(&self, decl: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: ()) /* thrown(java.lang.UnsupportedOperationException) */;
 	fn is_embedded_in_stmt(&self, n: &com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> bool;
 	fn to_snake_if_necessary(&self, n: String) -> String;
-	fn replace_throws(&self, n: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, arg: (), type_string: String);
 	fn encapsulate_if_not_block(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ());
 	fn print_arguments(&self, args: Vec<com::github::javaparser::ast::expr::expression::Expression>, arg: ());
 	fn print_body_unwrapped(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ());
@@ -87,58 +80,12 @@ pub trait RustVisitor: com::github::javaparser::ast::visitor::void_visitor_adapt
 	fn default_value(&self, type_: String) -> String;
 	fn get_array_declaration(&self, type_or_default_value: String, dims: Vec<String>) -> String;
 	fn print_java_comment(&self, javacomment: &com::github::javaparser::ast::comments::comment::Comment, arg: ());
-	fn replace_length_at_end(&self, field_access: String) -> String;
 	fn gen_string_expr_sequence(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> Vec<com::github::javaparser::ast::node::Node>;
 	fn gen_string_part(&self, n: &com::github::javaparser::ast::node::Node, result: Vec<com::github::javaparser::ast::node::Node>);
 	// Emits `format!("…")` for a `+` chain: string literals stay inline in the
 	// format string, variable operands become named inline arguments `{ident}`
 	// (complex expressions get a generated name, `{a0 = …}`) — D10.
 	fn print_string_expression(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: ());
-	fn is_float_in_siblings(&self, n: &com::github::javaparser::ast::node::Node) -> bool;
-	/*
-		@Override
-		public void visit(final IntegerLiteralMinValueExpr n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			printer.print(n.getValue());
-		}
-	
-		@Override
-		public void visit(final LongLiteralMinValueExpr n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			printer.print(n.getValue());
-		}
-	
-		@Override
-		public void visit(MultiTypeParameter n, Object arg) {
-			printModifiers(n.getModifiers());
-	
-			Type type = n.getType();
-			if (type != null) {
-				type.accept(this, arg);
-			}
-	
-			printer.print(" ");
-			n
-				.getId()
-				.accept(this, arg);
-		}
-	
-		@Override
-		public void visit(final TypeDeclarationStmt n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			n
-				.getTypeDeclaration()
-				.accept(this, arg);
-		}
-		 */
-	fn is_float_in_history(&self, n: &com::github::javaparser::ast::node::Node) -> bool;
-	/*
-		@Override
-		public void visit(final EmptyMemberDeclaration n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			printer.print(";");
-		}
-		 */
 	fn stop_history_search(&self, n: &com::github::javaparser::ast::node::Node) -> bool;
 }
 
@@ -147,1395 +94,742 @@ pub struct RustVisitor {
 	printer: java2rust::rust_printer::RustPrinter,
 	try_block: /* Java */ java::util::Stack /**/,
 	item: java2rust::rust_item::RustItem,
-	method: java2rust::i_rust_function::IRustFunction,
+	method: java2rust::function_info::FunctionInfo,
 	is_var_decl_stmt: bool = true,
 	is_mutating: bool = false,
 	last_switch_entry: bool = false,
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RustVisitor {
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
-	}
-	//	@Override
-	//	public void visit(final EmptyTypeDeclaration n, final Object arg) {
-	//		printJavaComment(n.getComment(), arg);
-	//		printer.print(";");
-	//
-	//		printOrphanCommentsEnding(n);
-	//	}
-	fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: ()) {
-		self.printer.start_comment();
-		self.printer.print("AnnotationDeclaration");
-		self.printer.println(&n.to_string());
-		self.printer.end_comment();
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
+	}
+	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+		self.print_java_comment(&n.get_comment().orElse(null), arg);
+		n.get_name().accept(self, arg);
+		self.printer.print("[");
+		n.get_index().accept(self, arg);
+		self.printer.print("]");
 	}
 }
 
 impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	fn to_string(&self) -> String { self.printer.to_string() }
 	fn get_source(&self) -> String { self.printer.get_source() }
-	fn print_javadoc(&self, javadoc: &com::github::javaparser::ast::comments::javadoc_comment::JavadocComment, arg: ()) {
-		if javadoc != null {
-			javadoc.accept(self, arg);
-		}
-	}
-	fn accept_and_copy(&self, n: &com::github::javaparser::ast::node::Node, arg: ()) -> String {
-		let mark: i32 = self.printer.push();
-		n.accept(self, arg);
-		let result: String = self.printer.get_mark(mark);
-		self.printer.drop();
-		return result;
-	}
 	// Java `+` over a chain that includes a string literal has no Rust operator;
 	// it becomes a single `format!` call (D10).
 	fn is_string_concatenation(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> bool { self.gen_string_expr_sequence(n).stream().anyMatch(|node| node instanceof StringLiteralExpr) }
-	fn print_members(&self, members: Vec<com::github::javaparser::ast::body::body_declaration::BodyDeclaration>, arg: (), filter: &/* Java */ java::util::function::Function /**/) {
-		for /* final */ member in members {
-			if filter == null || filter.apply(member) {
-				member.accept(self, arg);
-			}
-		}
-	}
-	fn print_type_parameters(&self, args: Vec<com::github::javaparser::ast::type::type_parameter::TypeParameter>, arg: ()) {
-		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
-			self.printer.print("<");
-			{
-				/* final */ let mut i: Iterator<TypeParameter> = args.iterator();
-				while i.hasNext() {
-					/* final */ let t: TypeParameter = i.next();
-					t.accept(self, arg);
-					if i.hasNext() {
-						self.printer.print(", ");
-					}
-				}
-			}
-			self.printer.print(">");
-		}
-	}
 	fn print_type_args(&self, args: Vec<com::github::javaparser::ast::type::type::Type>, arg: ()) {
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			self.printer.print("<");
@@ -1645,7 +939,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			}.get_id();
-			let item: RustItem = self.transpiler.item(id);
+			let item: RustItem = self.transpiler.registry.item(id);
 			if item != null {
 				self.printer.print(item.name);
 				self.printer.print("::");
@@ -1714,7 +1008,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 			let r0 = 'try0: {
 				/* final */ let ty: ResolvedType = v.get_initializer().get().calculate_resolved_type();
 				if ty.is_reference_type() {
-					self.printer.print(&self.transpiler.type_name(&match ty.as_reference_type() {
+					self.printer.print(&self.transpiler.typeMapper.type_name(&match ty.as_reference_type() {
 						Err(e) => break 'try0 Err(e),
 						Ok(s) => s,
 					}));
@@ -1739,29 +1033,11 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
 	}
 	fn to_snake_if_necessary(&self, n: String) -> String {
-		let name: String = self.transpiler.name_of(n);
+		let name: String = self.transpiler.registry.name_of(n);
 		if name != null {
 			return name;
 		}
 		return Java2Rust::escape_keyword(&Java2Rust::identifier(n));
-	}
-	fn replace_throws(&self, n: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, arg: (), type_string: String) {
-		self.printer.start_comment();
-		self.printer.comment("throws ");
-		{
-			/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
-			while i.hasNext() {
-				/* final */ let name: ReferenceType = i.next();
-				name.accept(self, arg);
-				if i.hasNext() {
-					self.printer.comment(", ");
-				}
-			}
-		}
-		self.printer.end_comment();
-		self.printer.print("Result<");
-		self.printer.print(type_string);
-		self.printer.print(", Rc<Exception>>");
 	}
 	fn encapsulate_if_not_block(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ()) {
 		if n instanceof BlockStmt {
@@ -1782,18 +1058,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 				/* final */ let mut i: Iterator<Expression> = args.iterator();
 				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
-					if e instanceof NameExpr {/* 
-						Optional<Pair<TypeDescription, Node>> decl = idTracker.findDeclarationNodeFor(
-							ne.getName()
-								.asString(), ne);
-						if (decl.isPresent() && decl.get().b != null) {
-							final TypeDescription left = decl.get().a;
-							if (left != null && (!left.clazz.isPrimitive() || left.getArrayCount() > 0)) {
-								printer.print("&");
-							}
-						}
-						 */ 
-					} else if e instanceof MethodCallExpr {
+					if e instanceof MethodCallExpr {
 						self.printer.print("&");
 					}
 					e.accept(self, arg);
@@ -1902,12 +1167,6 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 			javacomment.accept(self, arg);
 		}
 	}
-	fn replace_length_at_end(&self, field_access: String) -> String {
-		if field_access.equals("length") {
-			return "len()";
-		}else {return field_access;
-		}
-	}
 	fn gen_string_expr_sequence(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> Vec<com::github::javaparser::ast::node::Node> {
 		let result: Vec<Node> = ArrayList::new();
 		if n.get_operator() == BinaryExpr::Operator::PLUS {
@@ -1947,77 +1206,6 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		self.printer.print("\")");
 	}
-	fn is_float_in_siblings(&self, n: &com::github::javaparser::ast::node::Node) -> bool {
-		if n == null || n.get_parent_node().isEmpty() {
-			return false;
-		}
-		if self.stop_history_search(&n.get_parent_node().get()) {
-			return false;
-		}
-		let siblings: Vec<Node> = n.get_parent_node().get().get_child_nodes();
-		for sibling in siblings {//			if (idTracker.isFloat(sibling)) {
-		//				return true;
-		//			}
-		}
-		return false;
-	}
-	/*
-		@Override
-		public void visit(final IntegerLiteralMinValueExpr n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			printer.print(n.getValue());
-		}
-
-		@Override
-		public void visit(final LongLiteralMinValueExpr n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			printer.print(n.getValue());
-		}
-
-		@Override
-		public void visit(MultiTypeParameter n, Object arg) {
-			printModifiers(n.getModifiers());
-
-			Type type = n.getType();
-			if (type != null) {
-				type.accept(this, arg);
-			}
-
-			printer.print(" ");
-			n
-				.getId()
-				.accept(this, arg);
-		}
-
-		@Override
-		public void visit(final TypeDeclarationStmt n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			n
-				.getTypeDeclaration()
-				.accept(this, arg);
-		}
-		 */
-	fn is_float_in_history(&self, n: &com::github::javaparser::ast::node::Node) -> bool {
-		if self.stop_history_search(n) {
-			return false;
-		}
-		if n == null {
-			return false;
-		}
-		if self.is_float_in_siblings(n) {
-			return true;
-		}
-		//		} else {
-		return self.is_float_in_history(&n.get_parent_node().orElse(null));
-	//		}
-	}
-	/*
-		@Override
-		public void visit(final EmptyMemberDeclaration n, final Object arg) {
-			printJavaComment(n.getComment(), arg);
-			printer.print(";");
-		}
-		 */
 	fn stop_history_search(&self, n: &com::github::javaparser::ast::node::Node) -> bool { n instanceof VariableDeclarator || n instanceof MethodCallExpr || n instanceof Statement || n instanceof ArrayAccessExpr }
 }
 
