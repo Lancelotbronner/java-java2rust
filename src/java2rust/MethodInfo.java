@@ -8,71 +8,65 @@ import com.github.javaparser.ast.stmt.BlockStmt;
 import com.github.javaparser.ast.stmt.ExpressionStmt;
 import com.github.javaparser.ast.stmt.ReturnStmt;
 import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.ast.stmt.YieldStmt;
 import com.github.javaparser.ast.type.ReferenceType;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
-public class RustMethod implements IRustFunction {
+/// Info for a `MethodDeclaration`, stored on the node (see {@link RustData}).
+public class MethodInfo extends FunctionInfo {
 	public final MethodDeclaration java;
 	public final ResolvedMethodDeclaration resolved;
-	public final String id;
-	public final RustVisibility visibility;
-	public final String name;
-	public final RustTyParams typarams = new RustTyParams();
-	private final RustParams params;
-	private final Set<ResolvedType> thrown = new HashSet<>();
-	private final RustCalls calls = new RustCalls();
 	public final List<Comment> orphans = new ArrayList<>();
 	public final List<String> attributes = new ArrayList<>();
 	/// True when the body contains a `yield` — the method prints as a nightly `gen fn`.
 	public final boolean isGen;
-	public RustItem item;
-	private String returnType;
-	private String body;
 	/// The one-statement body rendered as a bare expression, if applicable.
 	private String inline;
 
-	public RustMethod(RustItem item, MethodDeclaration java, ResolvedMethodDeclaration resolved) {
-		this.item = item;
+	public MethodInfo(RustItem item, MethodDeclaration java, ResolvedMethodDeclaration resolved) {
+		super(
+			item,
+			(resolved == null ? java.resolve() : resolved).getQualifiedSignature(),
+			Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(java.getNameAsString())),
+			RustVisibility.pub(java.isPublic()),
+			// D9: static methods are associated functions — no `&self`.
+			new RustParams(java.isStatic() ? null : RustSelf.REF, java.getParameters()));
 		this.java = java;
 		this.resolved = resolved == null ? java.resolve() : resolved;
-		id = this.resolved.getQualifiedSignature();
-		this.visibility = RustVisibility.pub(java.isPublic());
-		this.name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(java.getNameAsString()));
-		// D9: static methods are associated functions — no `&self`.
-		params = new RustParams(java.isStatic() ? null : RustSelf.REF, java.getParameters());
 		for (AnnotationExpr a : java.getAnnotations()) {
 			String attr = toRustAttribute(a);
 			if (attr != null)
 				attributes.add(attr);
 		}
 		// D12: `#[test]` is only legal on free functions — drop `&self` so
-		// `@Test` methods print without a receiver. Shared IR fix: both the
+		// `@Test` methods print without a receiver. Shared info fix: both the
 		// `impl` body (toString) and trait methods (toTraitMethod) use `params`,
 		// and `mutateSelf()` is a no-op when `self` is null.
 		if (attributes.contains("#[test]"))
 			params.self = null;
 		isGen = java.getBody().isPresent()
-			&& !java.getBody().get().findAll(com.github.javaparser.ast.stmt.YieldStmt.class).isEmpty();
+			&& !java.getBody().get().findAll(YieldStmt.class).isEmpty();
 	}
 
-	public void analyze(JavaTranspiler transpiler, RustItem item) {
+	@Override
+	protected void prepare(JavaTranspiler transpiler) {
 		typarams.analyze(resolved, transpiler);
 		params.analyze(transpiler);
-		calls.analyze(transpiler);
-		// Assign all thrown errors
-		for (IRustFunction callee : calls.callees)
-			thrown.addAll(callee.thrown());
+	}
+
+	@Override
+	protected void thrown(JavaTranspiler transpiler) {
 		for (ReferenceType ty : java.getThrownExceptions())
 			thrown.add(ty.resolve());
-		// Method analysis
+	}
+
+	@Override
+	protected void render(JavaTranspiler transpiler) {
 		String successType = transpiler.describe(java.getType());
 		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
 		if (java.getBody().isPresent()) {
@@ -169,23 +163,5 @@ public class RustMethod implements IRustFunction {
 	public String toImplMethod() {
 		String b = inline != null ? " { " + inline + " }" : (hasBody() ? body : " {}");
 		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
-	}
-
-	@Override
-	public RustItem item() { return item; }
-
-	@Override
-	public @NonNull RustParams params() {
-		return params;
-	}
-
-	@Override
-	public RustCalls calls() {
-		return calls;
-	}
-
-	@Override
-	public Set<ResolvedType> thrown() {
-		return thrown;
 	}
 }

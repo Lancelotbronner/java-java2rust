@@ -14,7 +14,6 @@ import java.util.StringJoiner;
 public class RustInterface extends RustItem {
 	public final ClassOrInterfaceDeclaration java;
 	public final @Nullable ResolvedInterfaceDeclaration decl;
-	public final List<RustField> fields = new ArrayList<>();
 	public final List<String> params = new ArrayList<>();
 	public final List<String> supertraits = new ArrayList<>();
 	/// Blank line between every pair of methods (interfaces); when false,
@@ -48,8 +47,8 @@ public class RustInterface extends RustItem {
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
 		super.analyze(transpiler);
-		for (RustField field : fields)
-			field.analyze(transpiler, this);
+		for (FieldInfo field : fields)
+			field.analyze(transpiler);
 
 		// Supertraits from the `extends` clause.
 		for (Type t : java.getExtendedTypes()) {
@@ -122,20 +121,20 @@ public class RustInterface extends RustItem {
 			return sb.toString();
 		}
 		sb.append(" {\n");
-		for (RustField field : fields) {
+		for (FieldInfo field : fields) {
 			sb.append('\t');
 			sb.append(field);
 			sb.append(",\n");
 		}
 		boolean first = true;
-		for (IRustFunction method : methods) {
+		for (FunctionInfo method : methods) {
 			// Blank line between methods: always for interfaces, never for
 			// class traits (their entries render bodyless).
 			if (!first && blankBetweenBodyless)
 				sb.append('\n');
 			first = false;
 			// Re-indent every line (comments included) to the trait-body indent.
-			String rendered = method instanceof RustMethod rm
+			String rendered = method instanceof MethodInfo rm
 				? (decl == null ? rm.toClassTraitMethod() : rm.toTraitMethod())
 				: method.toString();
 			sb.append('\t');

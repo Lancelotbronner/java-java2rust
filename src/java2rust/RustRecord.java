@@ -1,17 +1,12 @@
 package java2rust;
 
-import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.resolution.declarations.ResolvedRecordDeclaration;
-import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
 
 public class RustRecord extends RustItem {
 	public final ResolvedRecordDeclaration decl;
-	public final List<RustField> fields = new ArrayList<>();
 	public final RustImpls impls;
 	public final RustTyParams typarams = new RustTyParams();
 
@@ -29,8 +24,8 @@ public class RustRecord extends RustItem {
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
 		super.analyze(transpiler);
-		for (RustField field : fields)
-			field.analyze(transpiler, this);
+		for (FieldInfo field : fields)
+			field.analyze(transpiler);
 		typarams.analyze(decl, transpiler);
 		impls.analyze(decl, transpiler);
 	}
@@ -42,13 +37,6 @@ public class RustRecord extends RustItem {
 
 	public String path() {
 		return "%s::%s".formatted(module.path, name);
-	}
-
-	/// Creates and returns a new field.
-	public RustField field(String name, Type type, @Nullable Expression initializer) {
-		RustField field = new RustField(name, type, initializer);
-		fields.add(field);
-		return field;
 	}
 
 	@Override
@@ -67,7 +55,7 @@ public class RustRecord extends RustItem {
 		}
 
 		sb.append(" {\n");
-		for (RustField field : fields) {
+		for (FieldInfo field : fields) {
 			sb.append('\t');
 			sb.append(field);
 			sb.append(",\n");
@@ -79,9 +67,9 @@ public class RustRecord extends RustItem {
 			"\n\nimpl%s %s {\n".formatted(typarams, name),
 			"}");
 		impl.setEmptyValue("");
-		for (RustStatic field : statics)
+		for (StaticInfo field : statics)
 			impl.add("\t" + field.toString().replace("\n", "\n\t"));
-		for (IRustFunction method : methods)
+		for (FunctionInfo method : methods)
 			impl.add(method.toString());
 		sb.append(impl);
 

@@ -30,7 +30,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	private final Stack<RustPackage> modules = new Stack<>();
 	private final Stack<RustItem> items = new Stack<>();
 	private final Stack<FieldDeclaration> fields = new Stack<>();
-	private final Stack<IRustFunction> functions = new Stack<>();
+	private final Stack<FunctionInfo> functions = new Stack<>();
 	private final Map<RustItem, Integer> orphanCursors = new HashMap<>();
 	private boolean isMutableScope;
 	/// The unit's original source text (for constructs the AST drops).
@@ -114,7 +114,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			}
 			for (ResolvedClassDeclaration ancestor : chain)
 				if (transpiler.item(ancestor.getId()) instanceof RustClass ac)
-					for (RustField field : ac.fields)
+					for (FieldInfo field : ac.fields)
 						if (!clazz.fields.contains(field))
 							clazz.fields.add(field);
 		}
@@ -135,7 +135,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(ConstructorDeclaration n, Object arg) {
 		try {
-			RustConstructor method = items.peek().constructor(n);
+			ConstructorInfo method = items.peek().constructor(n);
 			transpiler.registerName(method.id, method.name);
 			functions.push(method);
 			super.visit(n, arg);
@@ -208,7 +208,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(InitializerDeclaration n, Object arg) {
 		try {
-			RustInitializer method = items.peek().initializer(n);
+			InitInfo method = items.peek().initializer(n);
 			functions.push(method);
 			super.visit(n, arg);
 			functions.pop();
@@ -234,7 +234,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 					n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN"));
 			return;
 		}
-		IRustFunction function = functions.peek();
+		FunctionInfo function = functions.peek();
 		if (function == null)
 			return; //TODO: handle lambdas
 		function.calls().addCallee(n);
@@ -244,7 +244,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(MethodDeclaration n, Object arg) {
 		try {
-			RustMethod method = items.peek().method(n);
+			MethodInfo method = items.peek().method(n);
 			transpiler.register(method);
 			transpiler.registerName(method.id, method.name);
 			// Attribute orphan comments that precede this method
@@ -305,7 +305,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(ThrowStmt n, Object arg) {
 		super.visit(n, arg);
-		IRustFunction method = functions.peek();
+		FunctionInfo method = functions.peek();
 		try {
 			ResolvedType ty = n.getExpression().calculateResolvedType();
 			method.thrown().add(ty);
@@ -357,13 +357,11 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			return;
 		}
 		if (fields.peek().isStatic()) {
-			RustStatic field = items.peek().staticField(fields.peek(), n);
+			StaticInfo field = items.peek().staticField(fields.peek(), n);
 			transpiler.registerName(field.id, items.peek().path() + "::" + field.name);
 			return;
 		}
-		RustField field = items
-			.peek()
-			.field(n.getNameAsString(), n.getType(), n.getInitializer().orElse(null));
+		FieldInfo field = items.peek().field(n);
 		String id = "%s.%s".formatted(items.peek().id(), n.getName());
 		transpiler.registerName(id, field.name);
 	}

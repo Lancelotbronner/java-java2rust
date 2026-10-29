@@ -17,10 +17,10 @@ public class RustAnonClass extends RustClass {
 
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
-		for (RustStatic field : statics)
-			field.analyze(transpiler, this);
-		for (IRustFunction method : methods)
-			method.analyze(transpiler, this);
+		for (StaticInfo field : statics)
+			field.analyze(transpiler);
+		for (FunctionInfo method : methods)
+			method.analyze(transpiler);
 	}
 
 	@Override
@@ -30,7 +30,7 @@ public class RustAnonClass extends RustClass {
 			return sb.toString();
 		StringJoiner impl = new StringJoiner(
 			"\n\n", "\nimpl %s {\n".formatted(name), "\n}");
-		for (IRustFunction method : methods)
+		for (FunctionInfo method : methods)
 			impl.add("\t" + reindent(method.toString()));
 		sb.append(impl);
 		return sb.toString();

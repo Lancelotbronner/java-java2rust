@@ -35,7 +35,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	private final RustPrinter printer = new RustPrinter("\t");
 	private final Stack<String> tryBlock = new Stack<>();
 	public @Nullable RustItem item;
-	public @Nullable IRustFunction method;
+	public @Nullable FunctionInfo method;
 	private boolean isVarDeclStmt = true;
 	private boolean isMutating = false;
 	private boolean lastSwitchEntry = false;
@@ -1142,7 +1142,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			name = this.transpiler.nameOf(resolved.getQualifiedSignature(), name);
 			isVoid = resolved.getReturnType().isVoid();
 
-			RustMethod method = this.transpiler.method(resolved);
+			FunctionInfo method = this.transpiler.method(resolved);
 			if (method != null && !method.thrown().isEmpty())
 				thrown = method.thrown();
 			if (method != null)

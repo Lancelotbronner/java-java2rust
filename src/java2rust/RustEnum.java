@@ -3,9 +3,7 @@ package java2rust;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.body.EnumDeclaration;
 import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.resolution.declarations.ResolvedEnumDeclaration;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +12,6 @@ import java.util.StringJoiner;
 public class RustEnum extends RustItem {
 	public final EnumDeclaration java;
 	public final ResolvedEnumDeclaration resolved;
-	public final List<RustField> fields = new ArrayList<>();
 	public final List<String> constants = new ArrayList<>();
 	/// Per-constant constructor args, aligned with `constants`.
 	public final List<List<Expression>> constantArgs = new ArrayList<>();
@@ -33,8 +30,8 @@ public class RustEnum extends RustItem {
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
 		super.analyze(transpiler);
-		for (RustField field : fields)
-			field.analyze(transpiler, this);
+		for (FieldInfo field : fields)
+			field.analyze(transpiler);
 		for (List<Expression> args : constantArgs) {
 			List<String> rendered = new ArrayList<>();
 			for (Expression arg : args)
@@ -52,13 +49,6 @@ public class RustEnum extends RustItem {
 		return "%s::%s".formatted(module.path, name);
 	}
 
-	/// Creates and returns a new field.
-	public RustField field(String name, Type type, @Nullable Expression initializer) {
-		RustField field = new RustField(name, type, initializer);
-		fields.add(field);
-		return field;
-	}
-
 	/// Registers an enum constant (unit variant) with its constructor args.
 	public void constant(String name, NodeList<Expression> args) {
 		constants.add(Java2Rust.toPascalCase(name));
@@ -72,7 +62,7 @@ public class RustEnum extends RustItem {
 
 	/// WS7: constructor fields move out of the enum body into a match-based
 	/// accessor (`pub fn code(self) -> i32 { match self { … } }`).
-	private String accessor(RustField field, int index) {
+	private String accessor(FieldInfo field, int index) {
 		StringBuilder sb = new StringBuilder();
 		sb.append("pub fn ").append(field.name).append("(self) -> ")
 			.append(field.rustType != null ? field.rustType : "/* Java */").append(" {\n");
@@ -100,9 +90,9 @@ public class RustEnum extends RustItem {
 			return sb.toString();
 		}
 
-		List<RustMethod> rustMethods = new ArrayList<>();
-		for (IRustFunction method : methods)
-			if (method instanceof RustMethod m)
+		List<MethodInfo> rustMethods = new ArrayList<>();
+		for (FunctionInfo method : methods)
+			if (method instanceof MethodInfo m)
 				rustMethods.add(m);
 		// WS7: the impl block holds the enum's methods only when every one of
 		// them has a valid Rust form (public, non-abstract); otherwise the
@@ -117,7 +107,7 @@ public class RustEnum extends RustItem {
 				implEntries.add(accessor(fields.get(i), i));
 		}
 		if (emitMethods)
-			for (RustMethod m : rustMethods)
+			for (MethodInfo m : rustMethods)
 				implEntries.add(m.toString());
 
 		// Trailing comma on the last constant when the Java declaration had a

@@ -2,8 +2,6 @@ package java2rust;
 
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
-import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import org.jspecify.annotations.Nullable;
 
@@ -16,7 +14,6 @@ import java.util.StringJoiner;
 public class RustClass extends RustItem {
 	public final ClassOrInterfaceDeclaration java;
 	public final ResolvedClassDeclaration resolved;
-	public final List<RustField> fields = new ArrayList<>();
 	public final RustImpls impls;
 	public final RustTyParams typarams = new RustTyParams();
 	/// The trait for this class's own methods — present only when the class
@@ -44,18 +41,18 @@ public class RustClass extends RustItem {
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
 		super.analyze(transpiler);
-		for (RustField field : fields)
-			field.analyze(transpiler, this);
+		for (FieldInfo field : fields)
+			field.analyze(transpiler);
 		typarams.analyze(resolved, transpiler);
 		analyzeTrait(transpiler);
 		impls.analyze(resolved, transpiler);
 	}
 
 	/// Instance (non-static) declared methods.
-	private static List<RustMethod> instanceMethods(RustClass c) {
-		List<RustMethod> list = new ArrayList<>();
-		for (IRustFunction m : c.methods)
-			if (m instanceof RustMethod rm && !rm.java.isStatic())
+	private static List<MethodInfo> instanceMethods(RustClass c) {
+		List<MethodInfo> list = new ArrayList<>();
+		for (FunctionInfo m : c.methods)
+			if (m instanceof MethodInfo rm && !rm.java.isStatic())
 				list.add(rm);
 		return list;
 	}
@@ -120,7 +117,7 @@ public class RustClass extends RustItem {
 		if (nested(java))
 			return;
 		supers = supers(transpiler);
-		List<RustMethod> own = ownTraitMethods(this, supers);
+		List<MethodInfo> own = ownTraitMethods(this, supers);
 		if (instanceMethods(this).isEmpty() || (supers.isEmpty() && !extendedBy(transpiler)))
 			return;
 		RustInterface t = new RustInterface(name, module, java, null, visibility, false);
@@ -133,7 +130,7 @@ public class RustClass extends RustItem {
 		List<RustClass> chain = new ArrayList<>(supers);
 		Collections.reverse(chain);
 		for (RustClass a : chain) {
-			List<RustMethod> methods = ownTraitMethods(a, supers(a.resolved, transpiler));
+			List<MethodInfo> methods = ownTraitMethods(a, supers(a.resolved, transpiler));
 			if (!methods.isEmpty())
 				traitImpls.add(implFor(a, methods));
 		}
@@ -142,9 +139,9 @@ public class RustClass extends RustItem {
 
 	/// The methods that form a class's own trait: its declared instance
 	/// methods that do not override a superclass method.
-	private static List<RustMethod> ownTraitMethods(RustClass c, List<RustClass> chain) {
-		List<RustMethod> list = new ArrayList<>();
-		for (RustMethod m : instanceMethods(c)) {
+	private static List<MethodInfo> ownTraitMethods(RustClass c, List<RustClass> chain) {
+		List<MethodInfo> list = new ArrayList<>();
+		for (MethodInfo m : instanceMethods(c)) {
 			boolean override = chain.stream().anyMatch(s ->
 				instanceMethods(s).stream()
 					.anyMatch(p -> p.java.getNameAsString().equals(m.java.getNameAsString())));
@@ -156,30 +153,30 @@ public class RustClass extends RustItem {
 
 	/// One `impl <T> for <S>` block; each trait method is resolved to the
 	/// nearest override in this class's chain.
-	private String implFor(RustClass traitOwner, List<RustMethod> traitMethods) {
+	private String implFor(RustClass traitOwner, List<MethodInfo> traitMethods) {
 		StringJoiner body = new StringJoiner(
 			"\n", "impl %s for %s {\n".formatted(traitOwner.implPath(), name), "\n}");
-		for (RustMethod m : traitMethods)
+		for (MethodInfo m : traitMethods)
 			body.add("\t" + reindent(nearest(m).toImplMethod()));
 		return body.toString();
 	}
 
 	/// The nearest non-static declared version of a method in this class's chain.
-	private RustMethod nearest(RustMethod m) {
+	private MethodInfo nearest(MethodInfo m) {
 		String javaName = m.java.getNameAsString();
-		RustMethod self = find(this, javaName);
+		MethodInfo self = find(this, javaName);
 		if (self != null)
 			return self;
 		for (RustClass s : supers) {
-			RustMethod p = find(s, javaName);
+			MethodInfo p = find(s, javaName);
 			if (p != null)
 				return p;
 		}
 		return m;
 	}
 
-	private static RustMethod find(RustClass c, String javaName) {
-		for (RustMethod m : instanceMethods(c))
+	private static MethodInfo find(RustClass c, String javaName) {
+		for (MethodInfo m : instanceMethods(c))
 			if (m.java.getNameAsString().equals(javaName))
 				return m;
 		return null;
@@ -192,13 +189,6 @@ public class RustClass extends RustItem {
 
 	public String path() {
 		return "%s::%s".formatted(module.path, name);
-	}
-
-	/// Creates and returns a new field.
-	public RustField field(String name, Type type, @Nullable Expression initializer) {
-		RustField field = new RustField(name, type, initializer);
-		fields.add(field);
-		return field;
 	}
 
 	private String commentPrefix() {
@@ -221,7 +211,7 @@ public class RustClass extends RustItem {
 			sb.append(';');
 		else {
 			sb.append(" {\n");
-			for (RustField field : fields) {
+			for (FieldInfo field : fields) {
 				sb.append('\t');
 				sb.append(field);
 				sb.append(",\n");
@@ -238,11 +228,11 @@ public class RustClass extends RustItem {
 			"\n\nimpl%s %s {\n".formatted(typarams, name),
 			"\n}");
 		impl.setEmptyValue("");
-		for (RustStatic field : statics)
+		for (StaticInfo field : statics)
 			impl.add("\t" + reindent(field.toString()));
-		for (IRustFunction method : methods)
+		for (FunctionInfo method : methods)
 			// Own-trait instance methods live in the impl-for blocks.
-			if (ownTrait == null || !(method instanceof RustMethod m && !m.java.isStatic()))
+			if (ownTrait == null || !(method instanceof MethodInfo m && !m.java.isStatic()))
 				impl.add("\t" + reindent(method.toString()));
 		sb.append(impl);
 

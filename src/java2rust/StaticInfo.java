@@ -4,19 +4,19 @@ import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.body.VariableDeclarator;
 import com.github.javaparser.resolution.declarations.ResolvedFieldDeclaration;
 
-public class RustStatic {
-	public final RustItem parent;
+/// A static field, stored on its {@link VariableDeclarator} node.
+public class StaticInfo {
 	public final RustVisibility visibility;
 	/// The Rust name of this static field.
 	public final String name;
 	public final String id;
+	/// The Java static field declarator this static is stored on.
 	public final VariableDeclarator java;
 	public final ResolvedFieldDeclaration resolved;
 	public String rustType;
 	public String rustInitializer;
 
-	public RustStatic(RustItem parent, FieldDeclaration field, VariableDeclarator declarator) {
-		this.parent = parent;
+	StaticInfo(FieldDeclaration field, VariableDeclarator declarator) {
 		this.visibility = RustVisibility.pub(field.isPublic());
 		name = declarator.getNameAsString();
 		//TODO: Pass other modifiers from FieldDeclaration
@@ -26,7 +26,7 @@ public class RustStatic {
 		id = resolved.declaringType().getId() + "." + declarator.getNameAsString();
 	}
 
-	public void analyze(JavaTranspiler transpiler, RustItem item) {
+	public void analyze(JavaTranspiler transpiler) {
 		this.rustType = transpiler.describe(resolved.getType());
 		if (java.getInitializer().isPresent())
 			this.rustInitializer = transpiler.describe(java.getInitializer().get());

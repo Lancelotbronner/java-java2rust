@@ -8,8 +8,8 @@ import java.util.Objects;
 import java.util.Set;
 
 public class RustCalls {
-	public final Set<IRustFunction> callers = new HashSet<>();
-	public final Set<IRustFunction> callees = new HashSet<>();
+	public final Set<FunctionInfo> callers = new HashSet<>();
+	public final Set<FunctionInfo> callees = new HashSet<>();
 	private final Set<ResolvedMethodDeclaration> unresolvedCalls = new HashSet<>();
 
 	public void analyze(JavaTranspiler transpiler) {
@@ -23,7 +23,7 @@ public class RustCalls {
 		callees.forEach(this::addCaller);
 	}
 
-	public void addCaller(IRustFunction caller) {
+	public void addCaller(FunctionInfo caller) {
 		callers.add(caller);
 	}
 

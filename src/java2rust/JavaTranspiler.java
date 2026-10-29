@@ -62,7 +62,7 @@ public final class JavaTranspiler {
 	private final HashMap<String, String> names = new HashMap<>();
 	private final Map<String, RustItem> items = new HashMap<>();
 	private final Set<String> errors = new HashSet<>();
-	private final Map<String, RustMethod> methods = new HashMap<>();
+	private final Map<String, FunctionInfo> methods = new HashMap<>();
 	/// D-T12-2: anonymous class creation nodes that flatten to a top-level
 	/// `struct`, mapped to that struct's name (populated by DeclVisitor).
 	public final Map<Node, String> anonClasses = new IdentityHashMap<>();
@@ -166,28 +166,29 @@ public final class JavaTranspiler {
 		jar.addSourceCode(Path.of(filename), jar.lib, code);
 	}
 
-	public void register(RustMethod method) {
-		methods.put(method.resolved.getQualifiedSignature(), method);
+	public void register(FunctionInfo method) {
+		methods.put(method.id, method);
 	}
 
-	public @Nullable RustMethod method(@NotNull String qualifiedSignature) {
-		RustMethod m = methods.get(qualifiedSignature);
+	public @Nullable FunctionInfo method(@NotNull String qualifiedSignature) {
+		FunctionInfo m = methods.get(qualifiedSignature);
 		if (m == null && errors.add(qualifiedSignature))
 			System.err.printf("Unknown method (not registered) '%s'\n".formatted(qualifiedSignature));
 		return m;
 	}
 
-	public @Nullable RustMethod method(@NotNull ResolvedMethodDeclaration resolved) {
+	public @Nullable FunctionInfo method(@NotNull ResolvedMethodDeclaration resolved) {
 		return methods.get(resolved.getQualifiedSignature());
 	}
 
-	public @NonNull RustMethod method(@NotNull MethodDeclaration decl) {
-		ResolvedMethodDeclaration resolved = decl.resolve();
-		String signature = resolved.getQualifiedSignature();
-		RustMethod method = methods.get(signature);
+	/// The info for a method declaration, created (and stored on the node)
+	/// when the declaration was not visited by the preanalyze pass.
+	public @NonNull FunctionInfo method(@NotNull MethodDeclaration decl) {
+		MethodInfo method = RustData.method(decl);
 		if (method == null) {
-			method = new RustMethod(null, decl, resolved);
-			methods.put(signature, method);
+			method = new MethodInfo(null, decl, decl.resolve());
+			RustData.method(decl, method);
+			methods.put(method.id, method);
 		}
 		return method;
 	}
@@ -419,7 +420,7 @@ public final class JavaTranspiler {
 		return visitor.toString();
 	}
 
-	public String describe(Statement stmt, @Nullable IRustFunction method) {
+	public String describe(Statement stmt, @Nullable FunctionInfo method) {
 		if (stmt == null)
 			return "";
 		RustVisitor visitor = new RustVisitor(this);
