@@ -65,7 +65,7 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 mvn -q test
 ```
 
-> **Current state (2026-11-02, `mvn test`): 130 run, 107 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-11-03, `mvn test`): 131 run, 108 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -89,6 +89,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 
 - Primitive mapping (`TypeMapper.describe`): `byte`→`i8`, `short`→`i16`, `char`→`u16`, `int`→`i32`, `long`→`i64`, `boolean`→`bool`, `float`→`f32`, `double`→`f64`, `T[]`→`&[T]`, `void`→`()`.
 - The JDK is never transpiled (D-JDK): a `java` crate mirroring it is assumed, so a JDK binary name already is the path into that crate — `List` → `java::util::List`, `java.util.Map.Entry` → `java::util::Map::Entry`, `String` → `&java::lang::String` as a parameter — rather than being translated to `Vec`/`String` aliases (`TypeMapper.isJdk`).
+- Static fields (D-CONST): a Java `static final` whose initializer is a compile-time constant prints as a Rust `const` inside the `impl` block; any other static prints as a module-level `static` after the item, because Rust has no `static` inside `impl` (`StaticInfo.promotable` / `constant`).
 - Methods take `&mut self` if any field is mutated (directly or indirectly), `&self` otherwise; parameters are by-value for primitives, by-reference for classes.
 - Unhandled/unresolvable constructs are emitted as `/* Java */ ...` comments (or `/* <error> */`) rather than aborting — a flood of "Unknown identifier" / "Unsolved symbol" stderr noise during runs is expected, not fatal.
 - Roadmap items (README): assign `RustPackage` to its `RustJar` for import tracking, generate a Cargo workspace, ensure printed types use full paths.

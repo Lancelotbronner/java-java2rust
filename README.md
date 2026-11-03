@@ -24,6 +24,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - Mutated locals are emitted as `let mut`
   - *currently no distinction between `>>` and `>>>`*
 - JDK types are left alone: a `java` crate that mirrors the JDK is assumed, so `List` prints as `java::util::List` rather than becoming `Vec`
+- Java statics become Rust `const`s when their initializer is a compile-time constant; the rest become module-level `static`s, since Rust has no `static` inside `impl`
 - Support for specifying maven dependencies in order to improve analysis
 
 ## Architecture in brief
@@ -48,10 +49,10 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 32 JUnit test classes (130 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 32 JUnit test classes (131 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates).
-As of 2026-11-02 (`mvn test`): **130 run, 107 pass, 23 fail, 0 errors**. The 23 failures are the
+As of 2026-11-03 (`mvn test`): **131 run, 108 pass, 23 fail, 0 errors**. The 23 failures are the
 documented baseline, not regressions: 19 pins still expect the JDK aliases that `185b885` cleared (those
 types now print as `java::` crate paths and need re-pinning), 2 expect keyword identifiers escaped as
 `loop_`/`in_` where `r#loop`/`r#in` is printed, 2 expect mapped generic arguments

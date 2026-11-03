@@ -118,4 +118,115 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java2, expected2);
 	}
+
+	@Test
+	public void staticsBecomeConstsOrModuleGlobals() {
+		// A `static final` with a compile-time constant initializer becomes a `const`;
+		// `static` is not legal inside `impl`.
+		String java = """
+			class A { static final int MASK = 0x7; static final int BITS = 8; int n; }
+			""";
+		String expected = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				const MASK: i32 = 0x7;
+
+				const BITS: i32 = 8;
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+
+		// D-JDK: a JDK primitive static (`Integer.MAX_VALUE`) is a constant in the
+		// assumed `java` crate, so an initializer built from it stays a `const`.
+		String java2 = """
+			class A { public static final int MAX = Integer.MAX_VALUE >> 3; }
+			""";
+		String expected2 = """
+			struct A;
+
+			impl A {
+				pub const MAX: i32 = Integer::MAX_VALUE /* signed */ >> 3;
+			}
+			""";
+		Java2Rust.assertConversion(java2, expected2);
+
+		// Not final: a global, and globals live outside `impl`.
+		String java3 = """
+			class A { static int counter = 0; int n; }
+			""";
+		String expected3 = """
+			struct A {
+				n: i32,
+			}
+
+			static counter: i32 = 0;
+			""";
+		Java2Rust.assertConversion(java3, expected3);
+
+		// Final but computed at runtime (`System.lineSeparator()`): stays a global.
+		String java4 = """
+			class A { public static final String NAME = System.lineSeparator(); }
+			""";
+		String expected4 = """
+			struct A;
+
+			pub static NAME: java::lang::String = System::lineSeparator();
+			""";
+		Java2Rust.assertConversion(java4, expected4);
+
+		// Both kinds in one class: the consts in the impl, the global after it.
+		String java5 = """
+			class A { public static final int MAX = 4; public static int counter = 0; }
+			""";
+		String expected5 = """
+			struct A;
+
+			impl A {
+				pub const MAX: i32 = 4;
+			}
+
+			pub static counter: i32 = 0;
+			""";
+		Java2Rust.assertConversion(java5, expected5);
+
+		// A constant initializer may refer to another constant static: a bare name of
+		// the same class stays bare.
+		String java6 = """
+			class A { static final int BITS = 8; static final int MASK = BITS - 1; int n; }
+			""";
+		String expected6 = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				const BITS: i32 = 8;
+
+				const MASK: i32 = BITS - 1;
+			}
+			""";
+		Java2Rust.assertConversion(java6, expected6);
+
+		// … including across classes, where the reference carries the crate path.
+		String java7 = """
+			class A { public static final int BITS = 8; } class B { public static final int MASK = A.BITS - 1; }
+			""";
+		String expected7 = """
+			struct A;
+
+			impl A {
+				pub const BITS: i32 = 8;
+			}
+
+			struct B;
+
+			impl B {
+				pub const MASK: i32 = crate::A::BITS - 1;
+			}
+			""";
+		Java2Rust.assertConversion(java7, expected7);
+	}
 }

@@ -1,32 +1,5 @@
 # Next Tasks
 
-## Promote to `const` where possible, statics cannot be in impls
-
-Promote Java statics to `const` if possible.
-Statics (globals) cannot be within `impl`.
-
-```rust
-// For the following example we assume:
-// - Integer::MAX_VALUE is const
-// - StandardCharsets::ISO_8859_1 to be computed at runtime.
-
-// This is invalid Rust
-impl SomeStruct {
-	pub static MAX_CACHE_SIZE: i32 = Integer::MAX_VALUE /* signed */ >> 3;
-	pub static ISO_8859_1: String = StandardCharsets::ISO_8859_1.name()
-	static BIT_INDEX_MASK: i32 = 0x7;
-	static BITS_PER_BYTE: i32 = 8;
-}
-
-// This is valid rust, note that statics can't be declared in an impl
-impl SomeStruct {
-	pub const MAX_CACHE_SIZE: i32 = Integer::MAX_VALUE /* signed */ >> 3;
-	const BIT_INDEX_MASK: i32 = 0x7;
-	const BITS_PER_BYTE: i32 = 8;
-}
-pub static ISO_8859_1: String = StandardCharsets::ISO_8859_1.name()
-```
-
 ## Bug: Some functions are missing their `self` parameter
 
 Some functions are missing their `self`/`&self`/`&mut self` parameter. Example the

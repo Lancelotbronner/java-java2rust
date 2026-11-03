@@ -122,7 +122,7 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 
 	/// D-JDK: whether a binary name belongs to the JDK (the assumed `java` crate) rather than
 	/// to the sources being transpiled.
-	private boolean isJdk(@NonNull String id) {
+	public boolean isJdk(@NonNull String id) {
 		return id.startsWith("java.") || id.startsWith("javax.");
 	}
 }

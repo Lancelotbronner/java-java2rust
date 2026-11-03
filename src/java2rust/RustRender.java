@@ -58,8 +58,14 @@ public final class RustRender {
 			"\n\nimpl%s %s {\n".formatted(info.typarams, item.name),
 			"\n}");
 		impl.setEmptyValue("");
+		// D-CONST: promoted constants belong to the impl; a `static` global does not
+		// exist inside `impl` at all, so it is rendered after the item.
+		List<String> globals = new ArrayList<>();
 		for (StaticInfo field : item.statics)
-			impl.add("\t" + RustItem.reindent(field.toString()));
+			if (field.isConst)
+				impl.add("\t" + RustItem.reindent(field.toString()));
+			else
+				globals.add(field.toString());
 		for (FunctionInfo method : item.methods)
 			// Own-trait instance methods live in the impl-for blocks.
 			if (info.ownTrait == null || !(method instanceof MethodInfo m && !m.java.isStatic()))
@@ -67,6 +73,9 @@ public final class RustRender {
 		sb.append(impl);
 
 		sb.append(renderImpls(info));
+
+		for (String global : globals)
+			sb.append("\n\n").append(global);
 
 		return sb.toString();
 	}
@@ -259,13 +268,21 @@ public final class RustRender {
 			"\n\nimpl%s %s {\n".formatted(info.typarams, item.name),
 			"}");
 		impl.setEmptyValue("");
+		List<String> globals = new ArrayList<>();
 		for (StaticInfo field : item.statics)
-			impl.add("\t" + field.toString().replace("\n", "\n\t"));
+			// D-CONST: only a `const` may be declared inside `impl`.
+			if (field.isConst)
+				impl.add("\t" + field.toString().replace("\n", "\n\t"));
+			else
+				globals.add(field.toString());
 		for (FunctionInfo method : item.methods)
 			impl.add(method.toString());
 		sb.append(impl);
 
 		sb.append(renderImpls(info));
+
+		for (String global : globals)
+			sb.append("\n\n").append(global);
 
 		return sb.toString();
 	}
