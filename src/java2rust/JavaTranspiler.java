@@ -96,7 +96,7 @@ public final class JavaTranspiler {
 		System.out.printf("\tParsed %s source files%n", solver.paths.size());
 		System.out.printf("\tRegistered %s types%n", solver.types.size());
 
-		RustJar jar = RustJar.sources(id, name, zip);
+		RustJar jar = RustJar.sources(id, name, zip, diagnostics);
 		addJar(jar);
 	}
 
@@ -110,7 +110,8 @@ public final class JavaTranspiler {
 		RustJar jar = new RustJar(
 			input.getAbsolutePath(),
 			FilenameUtils.removeExtension(input.getName()),
-			src.toPath());
+			src.toPath(),
+			diagnostics);
 		addJar(jar);
 		if (directories.contains(src))
 			return;
@@ -121,7 +122,7 @@ public final class JavaTranspiler {
 
 	public void addSourceCode(String filename, String code) {
 		if (crates.isEmpty()) {
-			crates.add(new RustJar("test", "test", Path.of("test")));
+			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
 		}
 		RustJar jar = crates.getFirst();
 		jar.addSourceCode(Path.of(filename), jar.lib, code);
@@ -129,7 +130,7 @@ public final class JavaTranspiler {
 
 	public void addScript(String filename, String code) {
 		if (crates.isEmpty())
-			crates.add(new RustJar("test", "test", Path.of("test")));
+			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
 		RustJar jar = crates.getFirst();
 		jar.addSourceCode(Path.of(filename), jar.lib, code);
 	}
@@ -154,6 +155,14 @@ public final class JavaTranspiler {
 	public void generate(Path output) throws IOException {
 		for (RustJar jar : crates)
 			jar.generate(output);
+		writeDiagnostics(output);
+	}
+
+	/// Writes the collected diagnostics into `stderr.log`, beside the generated
+	/// crates, so a run's errors can be reviewed after its stderr is gone.
+	public void writeDiagnostics(Path output) throws IOException {
+		Files.createDirectories(output);
+		Files.writeString(output.resolve(Diagnostics.LOG_FILE), diagnostics.log());
 	}
 
 	/// Runs the full pipeline (preanalyze + analyze) on a single Java source
@@ -218,7 +227,7 @@ public final class JavaTranspiler {
 				try {
 					jar.add(input.toPath(), module);
 				} catch (IOException e) {
-					System.err.printf("Couldn't add unit to jar: %s\n", e);
+					diagnostics.errorEveryTime("Couldn't add unit to jar: %s".formatted(e));
 				}
 				return true;
 			}

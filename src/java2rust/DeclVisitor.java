@@ -142,7 +142,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			System.err.printf("In ConstructorDeclaration: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In ConstructorDeclaration: %s".formatted(e.getLocalizedMessage()));
 			//TODO: push error method.
 		}
 	}
@@ -214,7 +214,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			System.err.printf("In InitializerDeclaration: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In InitializerDeclaration: %s".formatted(e.getLocalizedMessage()));
 			//TODO: push error method.
 		}
 	}
@@ -226,13 +226,13 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			while (n1.isPresent() && !(n1.get() instanceof BodyDeclaration<?>))
 				n1 = n1.get().getParentNode();
 			if (n1.isEmpty())
-				System.err.printf("Unhandled method call context: <none>\n");
+				transpiler.diagnostics.errorEveryTime("Unhandled method call context: <none>");
 			else if (n1.get() instanceof EnumConstantDeclaration decl)
 				return; //TODO: Handle enum constant decls
 			else
-				System.err.printf(
-					"Unhandled method call context: %s\n",
-					n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN"));
+				transpiler.diagnostics.errorEveryTime(
+					"Unhandled method call context: %s".formatted(
+						n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")));
 			return;
 		}
 		FunctionInfo function = functions.peek();
@@ -268,7 +268,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			System.err.printf("In MethodDeclaration: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In MethodDeclaration: %s".formatted(e.getLocalizedMessage()));
 			//TODO: push error method.
 		}
 	}
@@ -311,7 +311,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			ResolvedType ty = n.getExpression().calculateResolvedType();
 			method.thrown().add(ty);
 		} catch (Throwable e) {
-			System.err.printf("In ThrowStmt: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In ThrowStmt: %s".formatted(e.getLocalizedMessage()));
 		}
 	}
 

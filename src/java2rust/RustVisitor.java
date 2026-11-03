@@ -300,7 +300,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				return;
 			}
 		} catch (Throwable e) {
-			System.err.printf("In ClassOrInterfaceType: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In ClassOrInterfaceType: %s".formatted(e.getLocalizedMessage()));
 		}
 
 		// Unresolvable: existing source-form print.
@@ -552,15 +552,16 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				name = transpiler.registry.nameOf(scope.describe() + "." + name, name);
 			} catch (Throwable e) {
 				if (e.getLocalizedMessage() != null)
-					System.err.printf("In unsolved FieldAccessExpr: %s\n", e.getLocalizedMessage());
+					transpiler.diagnostics.errorEveryTime(
+						"In unsolved FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
 				else
-					System.err.printf("In unsolved FieldAccessExpr: %s\n", e);
+					transpiler.diagnostics.errorEveryTime("In unsolved FieldAccessExpr: %s".formatted(e));
 			}
 		} catch (Throwable e) {
 			if (e.getLocalizedMessage() != null)
-				System.err.printf("In FieldAccessExpr: %s\n", e.getLocalizedMessage());
+				transpiler.diagnostics.errorEveryTime("In FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
 			else
-				System.err.printf("In FieldAccessExpr: %s\n", e);
+				transpiler.diagnostics.errorEveryTime("In FieldAccessExpr: %s".formatted(e));
 		}
 
 		printer.print(access + name);
@@ -798,7 +799,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (n.getScope().isEmpty())
 				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : "self";
 		} catch (Throwable e) {
-			System.err.printf("In MethodCallExpr: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
 			// Unresolved call: fall back to the raw name through the same
 			// snake_case/keyword path as resolved names.
 			name = toSnakeIfNecessary(name);
@@ -872,10 +873,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					if (parent instanceof LambdaExpr) {} else {
 						//TODO: This may happen in sub-method declarations such as anonymous classes, use a method stack instead.
 						//TODO: This may happen in catch clauses
-						System.err.printf(
-							"In NameExpr: could not match parameter '%s' to method.\n\t method: %s\n",
-							java.getWrappedNode(),
-							this.method);
+						transpiler.diagnostics.errorEveryTime(
+							"In NameExpr: could not match parameter '%s' to method.\n\t method: %s".formatted(
+								java.getWrappedNode(), this.method));
 					}
 					printer.print(name);
 				}
@@ -883,7 +883,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				//TODO: Get their values and add later
 				printer.print(name);
 			} else {
-				System.err.printf("In NameExpr: unknown resolved value: %s\n", resolved.getType());
+				transpiler.diagnostics.errorEveryTime(
+					"In NameExpr: unknown resolved value: %s".formatted(resolved.getType()));
 				error = true;
 			}
 		} catch (UnsolvedSymbolException e) {
@@ -891,9 +892,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print(name);
 		} catch (Throwable t) {
 			if (t.getLocalizedMessage() != null)
-				System.err.printf("In NameExpr: %s\n", t.getLocalizedMessage());
+				transpiler.diagnostics.errorEveryTime("In NameExpr: %s".formatted(t.getLocalizedMessage()));
 			else
-				System.err.printf("In NameExpr: %s\n", t);
+				transpiler.diagnostics.errorEveryTime("In NameExpr: %s".formatted(t));
 			error = true;
 		}
 
@@ -914,7 +915,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print("::");
 			}
 		} catch (Throwable t) {
-			System.err.printf("In printEnumConstant: %s\n", t.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In printEnumConstant: %s".formatted(t.getLocalizedMessage()));
 		}
 		printer.print(Java2Rust.toPascalCase(resolved.getName()));
 	}
@@ -1419,7 +1420,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				if (ty.isReferenceType())
 					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
 			} catch (Throwable e) {
-				System.err.printf("In printResource: %s\n", e.getLocalizedMessage());
+				transpiler.diagnostics.errorEveryTime("In printResource: %s".formatted(e.getLocalizedMessage()));
 			}
 		} else {
 			v.getType().accept(this, arg);

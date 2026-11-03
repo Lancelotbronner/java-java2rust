@@ -263,7 +263,7 @@ public final class RustPackage extends RustItem {
 			Files.createDirectories(dir);
 			Files.writeString(file, toString());
 		} catch (IOException e) {
-			System.err.println(e.getLocalizedMessage());
+			crate.diagnostics.errorEveryTime(e.getLocalizedMessage());
 		}
 
 		for (RustPackage mod : subpackages)

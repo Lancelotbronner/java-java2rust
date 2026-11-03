@@ -25,18 +25,26 @@ public final class RustJar {
 	public final @NonNull RustPackage lib;
 	/// The executable module, if applicable.
 	public final @NonNull RustPackage main;
+	/// Where this crate's diagnostics go (stderr + the generated `stderr.log`).
+	public final Diagnostics diagnostics;
 
-	public RustJar(String id, String name, Path path) {
+	public RustJar(String id, String name, Path path, Diagnostics diagnostics) {
 		this.id = id;
 		this.name = Java2Rust.camelCaseToSnakeCase(name).replace("-", "_");
 		this.path = path;
+		this.diagnostics = diagnostics;
 		this.lib = new RustPackage(this.name, null, RustVisibility.INFERRED, this);
 		this.main = new RustPackage(this.name, null, RustVisibility.INFERRED, this);
 	}
 
 	/// Parses a source jar, creating units for each source file within.
-	public static RustJar sources(String id, String name, SourceZip jar) throws IOException {
-		RustJar crate = new RustJar(id, name, jar.getZipPath());
+	public static RustJar sources(
+		String id,
+		String name,
+		SourceZip jar,
+		Diagnostics diagnostics
+	) throws IOException {
+		RustJar crate = new RustJar(id, name, jar.getZipPath(), diagnostics);
 		jar.setParserConfiguration(StaticJavaParser.getParserConfiguration());
 		jar.parse((SourceZip.Callback) (relativeZipEntryPath, result) -> {
 			RustPackage pkg = crate.lib;

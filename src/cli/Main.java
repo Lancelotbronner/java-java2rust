@@ -49,7 +49,7 @@ public class Main implements Runnable {
 			try {
 				sources[i] = sources[i].getCanonicalFile();
 			} catch (IOException e) {
-				System.err.printf("Failed to resolve sources: %s\n ", e);
+				transpiler.diagnostics.errorEveryTime("Failed to resolve sources: %s".formatted(e));
 			}
 		}
 
@@ -59,7 +59,7 @@ public class Main implements Runnable {
 			try {
 				transpiler.addMavenDependency(dep);
 			} catch (Exception e) {
-				System.err.println(e);
+				transpiler.diagnostics.errorEveryTime(e.toString());
 				hasError = true;
 			}
 		}
@@ -78,13 +78,12 @@ public class Main implements Runnable {
 		transpiler.analyze();
 
 		System.out.printf("==> Generating '%s' crates...\n", transpiler.crates.size());
-		for (RustJar jar : transpiler.crates) {
+		for (RustJar jar : transpiler.crates)
 			System.out.printf("\t%s\n", jar.name);
-			try {
-				jar.generate(output.toPath());
-			} catch (IOException e) {
-				System.err.printf("\tFailed to write: %s\n", e.getLocalizedMessage());
-			}
+		try {
+			transpiler.generate(output.toPath());
+		} catch (IOException e) {
+			transpiler.diagnostics.errorEveryTime("\tFailed to write: %s".formatted(e.getLocalizedMessage()));
 		}
 
 		System.out.println("==> Done!");

@@ -49,7 +49,7 @@ public class RustTyParams {
 				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
 			} catch (Throwable e) {
-				System.err.println(e);
+				transpiler.diagnostics.error(e.toString());
 				params.add(new Pair<>(param.getName(), "/* %s */".formatted(e.getMessage())));
 			}
 		}

@@ -1,10 +1,5 @@
 # Next Tasks
 
-## Diagnostics are persisted with generated sources
-
-Ensure all errors go through Diagnostics and output an `stderr.log` along the `generated` folder with the result from
-these diagnostics.
-
 ## Don't try to transpile the JDK
 
 We are assuming that a `java` crate that mirrors the JDK will eventually be available so we don't translate eg. `List`

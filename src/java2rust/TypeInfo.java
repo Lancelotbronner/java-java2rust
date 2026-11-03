@@ -214,7 +214,7 @@ public class TypeInfo {
 		try {
 			analyzeImpls(item, item.resolved.asClass().getAllInterfaces(), transpiler);
 		} catch (Throwable e) {
-			System.err.printf("In RustImpl analysis: %s\n", e.getLocalizedMessage());
+			transpiler.diagnostics.errorEveryTime("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
 		}
 	}
 
@@ -246,7 +246,7 @@ public class TypeInfo {
 					item.name,
 					typarams.toImpl()));
 			} catch (Throwable e) {
-				System.err.printf("In RustImpl analysis: %s\n", e.getLocalizedMessage());
+				transpiler.diagnostics.errorEveryTime("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
 				implProblems.add("%s".formatted(e.getMessage()));
 			}
 		}
@@ -269,7 +269,7 @@ public class TypeInfo {
 				RustItem supertrait = transpiler.registry.item(ref.getId());
 				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeMapper.typeName(ref));
 			} catch (Throwable e) {
-				System.err.println(e);
+				transpiler.diagnostics.error(e.toString());
 				supertraits.add("/* %s */".formatted(e.getMessage()));
 			}
 		}
@@ -289,7 +289,7 @@ public class TypeInfo {
 				sb.append(bounds);
 				typeParams.add(sb.toString());
 			} catch (Throwable e) {
-				System.err.println(e);
+				transpiler.diagnostics.error(e.toString());
 				typeParams.add("/* %s */ %s".formatted(e.getMessage(), param.getName()));
 			}
 		}
