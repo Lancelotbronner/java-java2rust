@@ -88,8 +88,24 @@ public class Java2Rust {
 		"abstract", "become", "box", "do", "final", "macro", "override",
 		"priv", "typeof", "unsized", "virtual", "yield", "try");
 
-	/// Escapes a name that collides with a Rust keyword by appending a trailing
-	/// underscore (`loop` -> `loop_`); other names are returned unchanged.
+	/// Normalizes a Java package or source-file name into a valid Rust module
+	/// identifier: snake_case, then every character that cannot appear in a Rust
+	/// identifier (`package-info.java` -> `package_info`) becomes an underscore,
+	/// and a leading digit is prefixed. Keyword collisions are handled by
+	/// {@link escapeKeyword} at the print sites, because the module's file on disk
+	/// keeps the unescaped name (`mod r#type;` reads `type.rs`).
+	public static String moduleName(String java) {
+		String name = camelCaseToSnakeCase(java);
+		StringBuilder sb = new StringBuilder();
+		for (char c : name.toCharArray())
+			sb.append(Character.isLetterOrDigit(c) || c == '_' ? c : '_');
+		if (sb.isEmpty() || Character.isDigit(sb.charAt(0)))
+			sb.insert(0, '_');
+		return sb.toString();
+	}
+
+	/// Escapes a name that collides with a Rust keyword by prefixing a raw
+	/// identifier marker (`type` -> `r#type`); other names are returned unchanged.
 	public static String escapeKeyword(String name) {
 		if (RUST_KEYWORDS.contains(name))
 			return "r#" + name;

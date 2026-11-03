@@ -36,7 +36,7 @@ Notes:
 | `InnerClassTest.java` | 3 | inner / member classes, anonymous class expressions (incl. ctor args) |
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
-| `ImportPackageTest.java` | 1 | `package` / `import` statements |
+| `ImportPackageTest.java` | 2 | `package` / `import` statements, module identifier sanitization |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
@@ -132,7 +132,8 @@ Notes:
 | String literal | 1.0 | `StringTest`: canConvertStringLiteralToRust | Pass |
 | Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Pass |
 | snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Pass |
-| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Pass |
+| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Failing (stale pin: JDK aliases cleared, see NEXT.md "Don't try to transpile the JDK") |
+| Module identifier sanitization (`package-info.java` → `package_info`) | 1.0 | `ImportPackageTest`: canSanitizePackageInfoModuleIdentifier | Pass |
 | Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |
 

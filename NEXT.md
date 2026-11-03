@@ -1,10 +1,5 @@
 # Next Tasks
 
-## Module identifier sanitization
-
-Rust module names need to be valid, `package-info` is invalid. Add a test to validate that Java package info get turned
-into a `pub mod package_info;` and `package_info.rs` output.
-
 ## Diagnostics are persisted with generated sources
 
 Ensure all errors go through Diagnostics and output an `stderr.log` along the `generated` folder with the result from

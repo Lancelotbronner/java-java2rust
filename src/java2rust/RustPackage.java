@@ -126,14 +126,15 @@ public final class RustPackage extends RustItem {
 
 	/// Creates and returns a directory new submodule.
 	public RustPackage submodule(String name, RustVisibility visibility) {
+		String module = Java2Rust.moduleName(name);
 		Optional<RustPackage> existing = subpackages
 			.stream()
-			.filter(m -> Objects.equals(m.name, name))
+			.filter(m -> Objects.equals(m.name, module))
 			.findFirst();
 		if (existing.isPresent())
 			return existing.get();
 		RustPackage mod = new RustPackage(
-			Java2Rust.camelCaseToSnakeCase(name),
+			module,
 			this,
 			visibility,
 			crate);
@@ -144,7 +145,7 @@ public final class RustPackage extends RustItem {
 	/// Creates and returns a local module.
 	public RustPackage mod(String name, RustVisibility visibility) {
 		RustPackage mod = new RustPackage(
-			Java2Rust.camelCaseToSnakeCase(name),
+			Java2Rust.moduleName(name),
 			this,
 			visibility,
 			crate);
