@@ -66,7 +66,7 @@ public final class NameRegistry {
 		MethodInfo method = RustData.method(decl);
 		if (method == null) {
 			method = new MethodInfo(null, decl, decl.resolve());
-			RustData.method(decl, method);
+			decl.setData(RustData.METHOD, method);
 			methods.put(method.id, method);
 		}
 		return method;

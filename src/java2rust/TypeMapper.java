@@ -5,44 +5,14 @@ import com.github.javaparser.resolution.declarations.ResolvedInterfaceDeclaratio
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
 import com.github.javaparser.resolution.types.ResolvedReferenceType;
 import com.github.javaparser.resolution.types.ResolvedType;
-import com.github.javaparser.resolution.types.ResolvedWildcard;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
-import java.util.Map;
 import java.util.function.Supplier;
 
 /// Maps Java types to their printed Rust names: the primitive table, the
 /// built-in JDK alias table, and lookup through the {@link NameRegistry}.
-public final class TypeMapper {
-	/// Built-in mapping from common JDK types to their Rust equivalents.
-	/// Consulted in describeViaId before the /* Java */ fallback so that
-	/// params and locals agree on how JDK types are rendered.
-	private static final Map<String, String> JDK_TYPES = Map.ofEntries(
-		Map.entry("java.lang.String", "String"),
-		Map.entry("java.lang.Integer", "i32"),
-		Map.entry("java.lang.Long", "i64"),
-		Map.entry("java.lang.Double", "f64"),
-		Map.entry("java.lang.Float", "f32"),
-		Map.entry("java.lang.Boolean", "bool"),
-		Map.entry("java.lang.Byte", "i8"),
-		Map.entry("java.lang.Short", "i16"),
-		Map.entry("java.lang.Character", "u16"),
-		Map.entry("java.lang.Object", "()"),
-		Map.entry("java.util.List", "Vec"),
-		Map.entry("java.util.Map", "HashMap"),
-		Map.entry("java.util.Set", "HashSet")
-	);
-
-	public final NameRegistry registry;
-	public final Diagnostics diagnostics;
-
-	public TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
-		this.registry = registry;
-		this.diagnostics = diagnostics;
-	}
-
+public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 	public String describe(Type type) {
 		if (type.isVoidType())
 			return "()";
@@ -76,10 +46,6 @@ public final class TypeMapper {
 			String id = ref.getId();
 			if (registry.nameOf(id) instanceof String name)
 				return name;
-			// D1: JDK aliases are printed bare WITH their type arguments
-			// (java.util.List<String> → Vec<String>).
-			if (JDK_TYPES.get(id) instanceof String mapped)
-				return withTypeArgs(mapped, ref);
 			return this.describeViaId(id, ref.describe());
 		}
 		if (ty.isTypeVariable())
@@ -92,8 +58,6 @@ public final class TypeMapper {
 	/// bare simple name (`java.util.Optional` → `Optional`). Type arguments
 	/// are added by the caller.
 	public String typeName(@NonNull ResolvedReferenceType ref) {
-		if (JDK_TYPES.get(ref.getId()) instanceof String mapped)
-			return mapped;
 		String qualified = ref.getQualifiedName();
 		return qualified.substring(qualified.lastIndexOf('.') + 1);
 	}
@@ -132,38 +96,7 @@ public final class TypeMapper {
 	/// passed by value, so they do not need a reference; custom class
 	/// reference types do.
 	public boolean needsRef(@NonNull ResolvedType ty) {
-		if (!ty.isReferenceType())
-			return false;
-		String id = ty.asReferenceType().getId();
-		return !JDK_TYPES.containsKey(id);
-	}
-
-	private String withTypeArgs(String name, ResolvedReferenceType ref) {
-		List<ResolvedType> args = ref.typeParametersValues();
-		if (args.isEmpty())
-			return name;
-		StringBuilder sb = new StringBuilder(name).append('<');
-		for (int i = 0; i < args.size(); i++) {
-			if (i > 0)
-				sb.append(", ");
-			sb.append(describeTypeArg(args.get(i)));
-		}
-		return sb.append('>').toString();
-	}
-
-	private String describeTypeArg(ResolvedType arg) {
-		if (arg.isWildcard()) {
-			// D1: wildcards drop to their bound (`? extends T`, `? super T` → `T`)
-			ResolvedWildcard w = arg.asWildcard();
-			if (w.isBounded())
-				return describe(w.getBoundedType());
-			return "?";
-		}
-		try {
-			return describe(arg);
-		} catch (Throwable t) {
-			return "/* Java */";
-		}
+		return ty.isReferenceType();
 	}
 
 	public String describe(@NonNull ResolvedReferenceTypeDeclaration ty) {
@@ -177,8 +110,6 @@ public final class TypeMapper {
 	private String describeViaId(@NonNull String id, Supplier<String> insert) {
 		if (registry.nameOf(id) instanceof String name)
 			return name;
-		if (JDK_TYPES.get(id) instanceof String mapped)
-			return mapped;
 		diagnostics.error("Unknown identifier (not related to type solving) '%s'".formatted(id));
 		//		String name = insert.get().replace(".", "::");
 		//		return names.put(id, name);

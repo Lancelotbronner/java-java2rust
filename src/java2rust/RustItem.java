@@ -86,7 +86,7 @@ public class RustItem {
 		FieldInfo field = RustData.field(java);
 		if (field == null) {
 			field = new FieldInfo(java);
-			RustData.field(java, field);
+			java.setData(RustData.FIELD, field);
 			fields.add(field);
 		}
 		return field;
@@ -98,7 +98,7 @@ public class RustItem {
 		StaticInfo info = RustData.staticField(declarator);
 		if (info == null) {
 			info = new StaticInfo(field, declarator);
-			RustData.staticField(declarator, info);
+			declarator.setData(RustData.STATIC, info);
 			statics.add(info);
 		}
 		return info;
@@ -108,7 +108,7 @@ public class RustItem {
 		MethodInfo method = RustData.method(java);
 		if (method == null) {
 			method = new MethodInfo(this, java, java.resolve());
-			RustData.method(java, method);
+			java.setData(RustData.METHOD, method);
 			methods.add(method);
 		}
 		return method;
@@ -118,7 +118,7 @@ public class RustItem {
 		ConstructorInfo method = RustData.constructor(java);
 		if (method == null) {
 			method = new ConstructorInfo(this, java, java.resolve());
-			RustData.constructor(java, method);
+			java.setData(RustData.CONSTRUCTOR, method);
 			methods.add(method);
 		}
 		return method;
@@ -128,7 +128,7 @@ public class RustItem {
 		InitInfo method = RustData.initializer(java);
 		if (method == null) {
 			method = new InitInfo(this, java);
-			RustData.initializer(java, method);
+			java.setData(RustData.INITIALIZER, method);
 			methods.add(method);
 		}
 		return method;

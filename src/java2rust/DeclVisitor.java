@@ -331,7 +331,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			item = new RustItem(anonName(), module, RustVisibility.INFERRED, null, n, null);
 			module.items().add(item);
 			transpiler.registry.register(item);
-			RustData.anonName(n, item.name);
+			n.setData(RustData.ANON_NAME, item.name);
 		}
 		items.push(item);
 		super.visit(n, arg);
