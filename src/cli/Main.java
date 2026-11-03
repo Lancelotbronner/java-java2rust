@@ -98,23 +98,36 @@ public class Main implements Runnable {
 
 		int passed = 0, failed = 0;
 		for (TestParser.Test test : parser.tests) {
-			System.out.printf("=== %s.%s.%d ===%n", test.suite(), test.name(), test.ordinal());
+			System.out.printf("=== %s ===%n", test.where().describe());
 
 			// Validate the input Java: parse it and report any problems.
-			ParseResult<CompilationUnit> javaResult = parser.parse(test.java());
+			ParseResult<CompilationUnit> javaResult = parser.parse(test.java().text());
 			if (!javaResult.isSuccessful()) {
+				System.err.printf(
+					"%s: invalid Java snippet at line %d, column %d (problem positions are snippet-relative)%n",
+					test.where().file(),
+					test.java().line(),
+					test.java().column());
 				for (Problem p : javaResult.getProblems())
 					System.err.printf("%s%n", p);
 			}
 
 			// rustfmt will report invalid syntax, this is critical to ensure our tests expect valid Rust.
-			String expected = rustfmt(test.rust(), test);
+			String expected = rustfmt(test.rust().text(), test);
 
 			if (expected == null || !javaResult.isSuccessful()) {
-				System.out.println("--- Java ---");
-				System.out.println(test.java());
-				System.out.println("--- Rust ---");
-				System.out.println(test.rust());
+				System.out.printf(
+					"--- Java at %s line %d, column %d ---%n",
+					test.where().file(),
+					test.java().line(),
+					test.java().column());
+				System.out.println(test.java().text());
+				System.out.printf(
+					"--- Rust at %s line %d, column %d ---%n",
+					test.where().file(),
+					test.rust().line(),
+					test.rust().column());
+				System.out.println(test.rust().text());
 				failed++;
 				continue;
 			}
@@ -151,10 +164,10 @@ public class Main implements Runnable {
 			if (e instanceof InterruptedException)
 				Thread.currentThread().interrupt();
 			System.err.printf(
-				"RUSTFMT %s.%s.%d: %s%n",
-				test.suite(),
-				test.name(),
-				test.ordinal(),
+				"RUSTFMT %s (Rust snippet at line %d, column %d; positions are snippet-relative): %s%n",
+				test.where().describe(),
+				test.rust().line(),
+				test.rust().column(),
 				e);
 			return null;
 		}
