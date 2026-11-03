@@ -11,6 +11,10 @@ public class RustCalls {
 	public final Set<FunctionInfo> callers = new HashSet<>();
 	public final Set<FunctionInfo> callees = new HashSet<>();
 	private final Set<ResolvedMethodDeclaration> unresolvedCalls = new HashSet<>();
+	/// The calls made on this instance: an implied or explicit `this` receiver, or a
+	/// field owned by the enclosing class. A `&mut self` callee reached through one
+	/// forces `&mut self` on the caller — see {@link JavaTranspiler.propagateSelfMut}.
+	public final Set<ResolvedMethodDeclaration> selfCalls = new HashSet<>();
 
 	public void analyze(JavaTranspiler transpiler) {
 		callees.clear();
@@ -27,8 +31,11 @@ public class RustCalls {
 		callers.add(caller);
 	}
 
-	public void addCallee(MethodCallExpr expr) {
-		//TODO: propagate mut self from method call to scope (target)
-		unresolvedCalls.add(expr.resolve());
+	/// {@code onSelf}: whether the call's receiver is the enclosing instance.
+		public void addCallee(MethodCallExpr expr, boolean onSelf) {
+		final ResolvedMethodDeclaration resolved = expr.resolve();
+		unresolvedCalls.add(resolved);
+		if (onSelf)
+			selfCalls.add(resolved);
 	}
 }

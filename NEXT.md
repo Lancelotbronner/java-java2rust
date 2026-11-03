@@ -1,10 +1,5 @@
 # Next Tasks
 
-## Bug: Some functions are missing their `self` parameter
-
-Some functions are missing their `self`/`&self`/`&mut self` parameter. Example the
-`org.apache.commons.lang3.RandomStringUtils.random` function.
-
 ## Bug: Full type paths need a crate reference
 
 In the following example, we have a `commons_lang3` crate which contains the modules and `SystemProperties` struct

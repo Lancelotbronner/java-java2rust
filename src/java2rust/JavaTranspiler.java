@@ -5,6 +5,7 @@ import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.Name;
 import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.JarTypeSolver;
@@ -147,9 +148,35 @@ public final class JavaTranspiler {
 	}
 
 	public void analyze() {
+		// D-MUT: `&mut self` must be settled before any signature is rendered.
+		propagateSelfMut();
 		for (RustJar jar : crates)
 			jar.analyze(this);
 		//TODO: infer dependencies between crates?
+	}
+
+	/// D-MUT: a method that calls a `&mut self` method through `this` — an implied
+	/// or explicit `this` receiver, or one of the class's own fields — must itself
+	/// take `&mut self`. Each pass follows one call edge, so repeat until nothing
+	/// changes; that also makes the result independent of declaration order and
+	/// covers indirect mutation (see {@link RustCalls.selfCalls}).
+	private void propagateSelfMut() {
+		boolean changed = true;
+		while (changed) {
+			changed = false;
+			for (FunctionInfo method : registry.allMethods()) {
+				if (method.params().isMutSelf())
+					continue;
+				for (ResolvedMethodDeclaration call : method.calls().selfCalls) {
+					FunctionInfo callee = registry.method(call);
+					if (callee != null && callee.params().isMutSelf()) {
+						method.params().mutateSelf();
+						changed = true;
+						break;
+					}
+				}
+			}
+		}
 	}
 
 	public void generate(Path output) throws IOException {

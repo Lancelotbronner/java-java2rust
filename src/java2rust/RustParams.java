@@ -43,6 +43,8 @@ public class RustParams {
 	public void mutateSelf() {
 		if (self == null) return;
 		self = self.mut().get();
+		// The rendered parameter list has to pick the new `self` up.
+		cache = null;
 	}
 
 	public RustParam java(String name) {

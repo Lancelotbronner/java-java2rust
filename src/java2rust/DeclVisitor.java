@@ -15,8 +15,10 @@ import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
+import java.util.ListIterator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
@@ -235,11 +237,69 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 						n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")));
 			return;
 		}
-		FunctionInfo function = functions.peek();
+		FunctionInfo function = owner();
 		if (function == null)
 			return; //TODO: handle lambdas
-		function.calls().addCallee(n);
+		try {
+			function.calls().addCallee(n, onSelf(n));
+		} catch (Throwable e) {
+			// An unresolvable call must not abort the body: its field writes
+			// would never mark `&mut self`.
+			transpiler.diagnostics.errorEveryTime("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
+		}
 		super.visit(n, arg);
+	}
+
+	/// The method a call or a `this`-based write belongs to: the innermost
+	/// method frame, looking through lambda frames — a closure captures the
+	/// enclosing `this`, so writing through it mutates that instance.
+	private @Nullable FunctionInfo owner() {
+		ListIterator<FunctionInfo> frames = functions.listIterator(functions.size());
+		while (frames.hasPrevious()) {
+			FunctionInfo info = frames.previous();
+			if (info != null)
+				return info;
+		}
+		return null;
+	}
+
+	/// Marks the enclosing instance mutated (`&self` → `&mut self`).
+	private void mutateInstance() {
+		FunctionInfo info = owner();
+		if (info == null)
+			return;
+		info.params().mutateSelf();
+	}
+
+	/// D-MUT: whether a method call's receiver is this instance: an implied `this`,
+	/// an explicit `this`, or a field owned by the enclosing class — a Rust field is
+	/// stored by value, so mutating through it mutates `self`. A bare name that
+	/// resolves to a local or a parameter is not `self`.
+	private boolean onSelf(MethodCallExpr n) {
+		Expression scope = n.getScope().orElse(null);
+		if (scope == null)
+			return true; // an implied `this`
+		while (scope != null) {
+			if (scope instanceof ThisExpr)
+				return true;
+			if (scope instanceof NameExpr name)
+				return instanceField(name);
+			if (!(scope instanceof FieldAccessExpr access))
+				return false;
+			scope = access.getScope();
+		}
+		return false;
+	}
+
+	/// Whether a bare name resolves to a field of the enclosing class.
+	private boolean instanceField(NameExpr n) {
+		try {
+			ResolvedValueDeclaration resolved = n.resolve();
+			return resolved.isField()
+				&& Objects.equals(items.peek().id(), resolved.asField().declaringType().getId());
+		} catch (Throwable _) {
+			return false;
+		}
 	}
 
 	@Override
@@ -281,13 +341,14 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		try {
 			ResolvedValueDeclaration resolved = n.resolve();
 			if (resolved.isParameter()) {
-				RustParam param = functions.peek().params().java(n.getNameAsString());
+				FunctionInfo inner = functions.peek();
+				RustParam param = inner == null ? null : inner.params().java(n.getNameAsString());
 				if (param != null)
 					param.isMutable = true;
 			}
 			if (resolved.isField())
 				if (Objects.equals(items.peek().id(), resolved.asField().declaringType().getId()))
-					functions.peek().params().mutateSelf();
+					mutateInstance();
 		} catch (UnsolvedSymbolException _) {
 			//TODO: This name is a type name, like Optional in Optional.map
 		}
@@ -299,7 +360,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		if (!isMutableScope)
 			return;
 		//TODO: handle type name
-		functions.peek().params().mutateSelf();
+		mutateInstance();
 		super.visit(n, arg);
 	}
 

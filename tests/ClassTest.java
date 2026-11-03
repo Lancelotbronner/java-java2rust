@@ -229,4 +229,167 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java7, expected7);
 	}
+
+	@Test
+	public void mutSelfPropagatesThroughCallsOnThis() {
+		// A call made on `this` (written or implied) forwards the callee's `&mut self` to the
+		// caller; the callee's position in the class must not matter (see D-MUT).
+		String java = """
+			class A { void m() { k(); } void k() { n = 1; } int n; }
+			""";
+		String expected = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				fn m(&mut self) {
+					self.k();
+				}
+
+				fn k(&mut self) {
+					self.n = 1;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+
+		// An explicit `this` receiver counts the same as an implied one.
+		String java2 = """
+			class A { int n; void m() { this.k(); } void k() { n = 1; } }
+			""";
+		String expected2 = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				fn m(&mut self) {
+					self.k();
+				}
+
+				fn k(&mut self) {
+					self.n = 1;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java2, expected2);
+
+		// Indirect mutation: the whole chain has to take `&mut self`.
+		String java3 = """
+			class A { int n; void m() { j(); } void j() { k(); } void k() { n = 1; } }
+			""";
+		String expected3 = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				fn m(&mut self) {
+					self.j();
+				}
+
+				fn j(&mut self) {
+					self.k();
+				}
+
+				fn k(&mut self) {
+					self.n = 1;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java3, expected3);
+
+		// A call that mutates nothing keeps `&self`.
+		String java4 = """
+			class A { int n; void m() { k(); } int k() { return n; } }
+			""";
+		String expected4 = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				fn m(&self) {
+					self.k();
+				}
+
+				fn k(&self) -> i32 {
+					return self.n;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java4, expected4);
+
+		// A field of the class is owned by `self`, so mutating through it mutates `self`.
+		String java5 = """
+			class B { int n; void k() { n = 1; } } class A { B b; void m() { b.k(); } }
+			""";
+		String expected5 = """
+			struct B {
+				n: i32,
+			}
+
+			impl B {
+				fn k(&mut self) {
+					self.n = 1;
+				}
+			}
+
+			struct A {
+				b: crate::B,
+			}
+
+			impl A {
+				fn m(&mut self) {
+					self.b.k();
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java5, expected5);
+
+		// A parameter receiver is not `self`.
+		String java6 = """
+			class B { int n; void k() { n = 1; } } class A { void m(B b) { b.k(); } }
+			""";
+		String expected6 = """
+			struct B {
+				n: i32,
+			}
+
+			impl B {
+				fn k(&mut self) {
+					self.n = 1;
+				}
+			}
+
+			struct A;
+
+			impl A {
+				fn m(&self, b: &crate::B) {
+					b.k();
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java6, expected6);
+
+		// A closure that writes the enclosing instance's field mutates `self`.
+		String java7 = """
+			class A { int n; void m() { Runnable x = () -> { n = 1; }; } }
+			""";
+		String expected7 = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				fn m(&mut self) {
+					let x: Runnable = || {
+						self.n = 1;
+					};
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java7, expected7);
+	}
 }

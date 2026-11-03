@@ -5,6 +5,7 @@ import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -58,6 +59,12 @@ public final class NameRegistry {
 
 	public @Nullable FunctionInfo method(@NonNull ResolvedMethodDeclaration resolved) {
 		return methods.get(resolved.getQualifiedSignature());
+	}
+
+	/// Every registered method info, for passes that walk the whole call graph
+	/// (see {@link JavaTranspiler.propagateSelfMut}).
+	@NonNull public Collection<FunctionInfo> allMethods() {
+		return methods.values();
 	}
 
 	/// The info for a method declaration, created (and stored on the node)

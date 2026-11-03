@@ -65,7 +65,7 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 mvn -q test
 ```
 
-> **Current state (2026-11-03, `mvn test`): 131 run, 108 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-11-03, `mvn test`): 132 run, 109 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -80,7 +80,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 - **`src/java2rust/TranspilerTypeSolver.java`** — feedback loop: resolves already-transpiled types back into the symbol solver so later analysis sees the Rust names.
 - **`src/javaparser/SourceZipTypeSolver.java`** — type solver over a Maven `-sources.jar`.
 - **`src/java2rust/IdTracker.java` / `IdTrackerVisitor.java`** — tracks Java element ids for import/name resolution.
-- **`src/java2rust/RustCalls.java`** — call-graph tracking of thrown exceptions (analysis exists; generated error-propagation code is still partial).
+- **`src/java2rust/RustCalls.java`** — per-function call graph: thrown exceptions (analysis exists; generated error-propagation code is still partial) plus `selfCalls`, the calls made on the enclosing instance, which `JavaTranspiler.propagateSelfMut` uses to settle `&mut self`.
 - **`src/java2rust/Java2Rust.java`** — test harness: `test(String java)` runs the full pipeline on a single source string, `assertConversion(java, rust)` asserts trimmed equality; plus the snake_case helpers used for naming.
 - **`tests/`** — 32 JUnit test classes, one per language construct (class, blocks, if/else, for, switch, enum, lambda, arrays, expressions, exceptions, generics, records, comments, strings, modifiers, snake_case, …), plus `TestParserTest.java` for the `tests` subcommand's snippet extraction and `DiagnosticsTest.java` for the generated `stderr.log`. `tests/Coverage.md` is the canonical coverage map (kept current); `tests/Test Results.xml` is a stale captured IntelliJ run (not a live artifact).
 - **`generated/`** — output of the transpiler on this project + commons-lang3 + javaparser-core (the "transpiled project itself", used to compare output between changes); currently populated with `java_java2rust/`, `commons_lang3/`, `javaparser_core/`. Regenerate with the CLI command above (needs the `-sources.jar`s in `~/.m2`).
@@ -91,6 +91,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 - The JDK is never transpiled (D-JDK): a `java` crate mirroring it is assumed, so a JDK binary name already is the path into that crate — `List` → `java::util::List`, `java.util.Map.Entry` → `java::util::Map::Entry`, `String` → `&java::lang::String` as a parameter — rather than being translated to `Vec`/`String` aliases (`TypeMapper.isJdk`).
 - Static fields (D-CONST): a Java `static final` whose initializer is a compile-time constant prints as a Rust `const` inside the `impl` block; any other static prints as a module-level `static` after the item, because Rust has no `static` inside `impl` (`StaticInfo.promotable` / `constant`).
 - Methods take `&mut self` if any field is mutated (directly or indirectly), `&self` otherwise; parameters are by-value for primitives, by-reference for classes.
+- D-MUT: that indirect mutation follows calls, too — a method that invokes a `&mut self` method through an implied or explicit `this`, or through one of its own fields, takes `&mut self` as well (`DeclVisitor.onSelf` classifies the receiver, `JavaTranspiler.propagateSelfMut` runs the fixpoint over `RustCalls.selfCalls` before anything renders). A call on a parameter or an unrelated receiver never mutates `self`; constructors are outside this (they should print a struct literal, not `self`).
 - Unhandled/unresolvable constructs are emitted as `/* Java */ ...` comments (or `/* <error> */`) rather than aborting — a flood of "Unknown identifier" / "Unsolved symbol" stderr noise during runs is expected, not fatal.
 - Roadmap items (README): assign `RustPackage` to its `RustJar` for import tracking, generate a Cargo workspace, ensure printed types use full paths.
 
