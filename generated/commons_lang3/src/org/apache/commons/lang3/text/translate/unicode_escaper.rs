@@ -12,7 +12,7 @@ pub trait UnicodeEscaper: org::apache::commons::lang3::text::translate::code_poi
 	/// a Unicode code point.
 	/// @return the hexadecimal string for the given code point.
 	/// @since 3.2
-	fn to_utf16_escape(&self, code_point: i32) -> String;
+	fn to_utf16_escape(&self, code_point: i32) -> java::lang::String;
 }
 
 pub struct UnicodeEscaper {
@@ -23,7 +23,7 @@ pub struct UnicodeEscaper {
 
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for UnicodeEscaper {
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.between {
 			if code_point < self.below || code_point > self.above {
 				return false;
@@ -44,7 +44,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return true;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.between {
 			if code_point < self.below || code_point > self.above {
 				return false;
@@ -65,7 +65,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return true;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.between {
 			if code_point < self.below || code_point > self.above {
 				return false;
@@ -102,7 +102,7 @@ impl org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscap
 	/// a Unicode code point.
 	/// @return the hexadecimal string for the given code point.
 	/// @since 3.2
-	fn to_utf16_escape(&self, code_point: i32) -> String { format!("\\u{a0 = org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::hex(code_point)}") }
+	fn to_utf16_escape(&self, code_point: i32) -> java::lang::String { format!("\\u{a0 = org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::hex(code_point)}") }
 }
 
 impl UnicodeEscaper {

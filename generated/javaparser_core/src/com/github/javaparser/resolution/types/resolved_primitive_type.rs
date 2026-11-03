@@ -17,7 +17,7 @@ pub enum ResolvedPrimitiveType {
 }
 
 impl ResolvedPrimitiveType {
-	pub fn name(self) -> String {
+	pub fn name(self) -> java::lang::String {
 		match self {
 			ResolvedPrimitiveType::Byte => "byte",
 			ResolvedPrimitiveType::Short => "short",
@@ -30,20 +30,20 @@ impl ResolvedPrimitiveType {
 		}
 	}
 
-	pub fn box_type_class(self) -> /* Java */ java::lang::Class /**/ {
+	pub fn box_type_class(self) -> java::lang::Class {
 		match self {
-			ResolvedPrimitiveType::Byte => i8.class,
-			ResolvedPrimitiveType::Short => i16.class,
-			ResolvedPrimitiveType::Char => u16.class,
-			ResolvedPrimitiveType::Int => i32.class,
-			ResolvedPrimitiveType::Long => i64.class,
-			ResolvedPrimitiveType::Boolean => bool.class,
-			ResolvedPrimitiveType::Float => f32.class,
-			ResolvedPrimitiveType::Double => f64.class,
+			ResolvedPrimitiveType::Byte => Byte.class,
+			ResolvedPrimitiveType::Short => Short.class,
+			ResolvedPrimitiveType::Char => Character.class,
+			ResolvedPrimitiveType::Int => Integer.class,
+			ResolvedPrimitiveType::Long => Long.class,
+			ResolvedPrimitiveType::Boolean => Boolean.class,
+			ResolvedPrimitiveType::Float => Float.class,
+			ResolvedPrimitiveType::Double => Double.class,
 		}
 	}
 
-	pub fn promotion_types(self) -> Vec<ResolvedPrimitiveType> {
+	pub fn promotion_types(self) -> java::util::List {
 		match self {
 			ResolvedPrimitiveType::Byte => Collections::emptyList(),
 			ResolvedPrimitiveType::Short => Collections::singletonList(ResolvedPrimitiveType::Byte),
@@ -58,7 +58,7 @@ impl ResolvedPrimitiveType {
 
 	// /
 	// / Fields
-	pub fn by_name(mut name: String) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn by_name(name: &mut java::lang::String) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		name = name.toLowerCase();
 		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.describe().equals(name) {
@@ -71,11 +71,11 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Returns true if the specified type is a boxed type of a primitive type.
 	     */
-	pub fn is_box_type(type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if !type_.is_reference_type() {
+	pub fn is_box_type(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+		if !r#type.is_reference_type() {
 			return false;
 		}
-		let q_name: String = type_.as_reference_type()?.get_qualified_name();
+		let q_name: String = r#type.as_reference_type()?.get_qualified_name();
 		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.get_box_type_q_name().equals(q_name) {
 				return true;
@@ -87,7 +87,7 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Returns the primitive type corresponding to the specified boxed type canonical name.
 	     */
-	pub fn by_box_type_q_name(q_name: String) -> /* Java */ java::util::Optional /**/ {
+	pub fn by_box_type_q_name(q_name: &java::lang::String) -> java::util::Optional {
 		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.get_box_type_q_name().equals(q_name) {
 				return Optional::of(ptu);
@@ -103,7 +103,7 @@ impl ResolvedPrimitiveType {
 		return : [Option<ResolvedPrimitiveType>; ] = [None; ];
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("PrimitiveTypeUsage{name='{a0 = self.name}{a1 = '\''}{a2 = '}'}");
 	}
 
@@ -123,7 +123,7 @@ impl ResolvedPrimitiveType {
 		return false;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return self.name;
 	}
 
@@ -149,14 +149,14 @@ impl ResolvedPrimitiveType {
 		return other.is_constraint() && self.is_assignable_by(&other.as_constraint_type()?.get_bound())?;
 	}
 
-	pub fn get_box_type_q_name(&self) -> String {
+	pub fn get_box_type_q_name(&self) -> java::lang::String {
 		return self.box_type_class.getCanonicalName();
 	}
 
 	/*
 	     * Returns the boxed class of the primitive type.
 	     */
-	pub fn get_box_type_class(&self) -> /* Java */ java::lang::Class /**/ {
+	pub fn get_box_type_class(&self) -> java::lang::Class {
 		return self.box_type_class;
 	}
 
@@ -192,32 +192,32 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Unary primitive promotion (see https://docs.oracle.com/javase/specs/jls/se9/html/jls-5.html#jls-5.6.1)
 	     */
-	pub fn unp(type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let is_unboxable: bool = type_.is_reference_type() && type_.as_reference_type()?.is_unboxable();
+	pub fn unp(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		let is_unboxable: bool = r#type.is_reference_type() && r#type.as_reference_type()?.is_unboxable();
 		// conversion (§5.1.1).
-		if is_unboxable && type_.as_reference_type()?.to_unboxed_type().get().in_(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {
+		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {
 			return ResolvedPrimitiveType::INT;
 		}
 		// conversion (§5.1.8).
-		if is_unboxable && type_.as_reference_type()?.to_unboxed_type().get().in_(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {
-			return type_.as_reference_type()?.to_unboxed_type().get();
+		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {
+			return r#type.as_reference_type()?.to_unboxed_type().get();
 		}
 		// by a widening primitive conversion (§5.1.2).
-		if type_.is_primitive() && type_.as_primitive()?.in_(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {
+		if r#type.is_primitive() && r#type.as_primitive()?.r#in(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {
 			return ResolvedPrimitiveType::INT;
 		}
 		// Otherwise, a unary numeric operand remains as is and is not converted.
-		return type_;
+		return r#type;
 	}
 
 	/*
 	     * Verify if the ResolvedPrimitiveType is in the list of ResolvedPrimitiveType
 	     */
-	pub fn in_(&self, types: &[ResolvedPrimitiveType]) -> bool {
-		return Arrays::stream(types).anyMatch(|type_| self == type_);
+	pub fn r#in(&self, types: &[ResolvedPrimitiveType]) -> bool {
+		return Arrays::stream(types).anyMatch(|r#type| self == r#type);
 	}
 
-	pub fn to_descriptor(&self) -> String {
+	pub fn to_descriptor(&self) -> java::lang::String {
 		return TypeUtils::get_primitive_type_descriptor(self.box_type_class);
 	}
 }

@@ -22,7 +22,7 @@ use java::util::function::Consumer;
 pub trait AnnotationDeclaration: com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn add_field(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+	fn add_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 }
 
 pub struct AnnotationDeclaration;
@@ -64,10 +64,10 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -141,7 +141,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
 	fn remove(&self, node: null)nullnull
-	fn replace(&self, node: null, replacement_node: null)nullnull
+	fn replace(&mut self, node: null, replacement_node: null)nullnull
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -150,7 +150,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -161,7 +161,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
 	fn remove(&self, node: null)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.accept(CloneVisitor::new(), null) as AnnotationDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel { JavaParserMetaModel::annotationDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -169,7 +169,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: null, replacement_node: null)nullnull
+	fn replace(&mut self, node: null, replacement_node: null)nullnull
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self)nullnull
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
@@ -262,7 +262,7 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for A
 	fn as_method_declaration(&self)nullnull
 	fn is_type_declaration(&self)nullnull
 	fn as_type_declaration(&self)nullnull
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_annotation_member_declaration(&self, action: null)nullnull
 	fn if_callable_declaration(&self, action: null)nullnull
 	fn if_class_or_interface_declaration(&self, action: null)nullnull
@@ -275,7 +275,7 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for A
 	fn if_type_declaration(&self, action: null)nullnull
 	fn if_record_declaration(&self, action: null)nullnull
 	fn if_compact_constructor_declaration(&self, action: null)nullnull
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_annotation_member_declaration(&self)nullnull
 	fn to_callable_declaration(&self)nullnull
 	fn to_class_or_interface_declaration(&self)nullnull
@@ -325,7 +325,7 @@ impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for A
 impl com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration for AnnotationDeclaration {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn add_field(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return Err(IllegalStateException::new("Cannot add a field to an annotation declaration."));
 	}
 }
@@ -335,7 +335,7 @@ impl AnnotationDeclaration {
 		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
 	}
 
@@ -355,7 +355,7 @@ impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for AnnotationDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for AnnotationDeclaration {}
+impl java::lang::Cloneable for AnnotationDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for AnnotationDeclaration {}
 

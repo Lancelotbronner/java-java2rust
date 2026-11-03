@@ -7,7 +7,7 @@ use crate::com::github::javaparser::printer::lexicalpreservation::LexicalDiffere
 use java::util;
 
 struct DifferenceElementCalculator {
-	cache: HashMap<String, Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>>,
+	cache: java::util::Map,
 }
 
 impl DifferenceElementCalculator {
@@ -61,7 +61,7 @@ impl DifferenceElementCalculator {
 
 	/// Remove from the difference all the elements related to indentation.
 	/// This is mainly intended for test purposes.
-	fn remove_indentation_elements(elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>) {
+	fn remove_indentation_elements(elements: &java::util::List) {
 		elements.removeIf(|el| el.get_element() instanceof CsmIndent || el.get_element() instanceof CsmUnindent);
 	}
 
@@ -98,8 +98,8 @@ impl DifferenceElementCalculator {
 	}
 
 	/// Find the positions of all the given children.
-	fn find_children_positions(&self, calculated_syntax_model: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::ChildPositionInfo> {
-		let positions: Vec<ChildPositionInfo> = ArrayList::new();
+	fn find_children_positions(&self, calculated_syntax_model: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
+		let positions: List<ChildPositionInfo> = ArrayList::new();
 		for i in 0..calculated_syntax_model.elements.size() {
 			let element: CsmElement = calculated_syntax_model.elements.get(i);
 			if element instanceof CsmChild {
@@ -111,7 +111,7 @@ impl DifferenceElementCalculator {
 
 	/// Calculate the Difference between two CalculatedSyntaxModel elements, determining which elements were kept,
 	/// which were added and which were removed.
-	fn calculate(&self, original: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement> {
+	fn calculate(&self, original: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
 		// For performance reasons we use the positions of matching children
 		// to guide the calculation of the difference
 		//
@@ -123,11 +123,11 @@ impl DifferenceElementCalculator {
 		//
 		// We would calculate the Difference between "qwerty" and "qwer" then we know the A is kept, and then we
 		// would calculate the difference between "uiop" and "uiop"
-		let children_in_original: Vec<ChildPositionInfo> = self.find_children_positions(original);
-		let children_in_after: Vec<ChildPositionInfo> = self.find_children_positions(after);
-		let common_children: Vec<ChildPositionInfo> = ArrayList::new(children_in_original);
+		let children_in_original: List<ChildPositionInfo> = self.find_children_positions(original);
+		let children_in_after: List<ChildPositionInfo> = self.find_children_positions(after);
+		let common_children: List<ChildPositionInfo> = ArrayList::new(children_in_original);
 		common_children.retainAll(children_in_after);
-		let elements: Vec<DifferenceElement> = LinkedList::new();
+		let elements: List<DifferenceElement> = LinkedList::new();
 		let mut original_index: i32 = 0;
 		let mut after_index: i32 = 0;
 		let mut common_children_index: i32 = 0;
@@ -170,7 +170,7 @@ impl DifferenceElementCalculator {
 		return elements;
 	}
 
-	fn consider_removal(&self, node_text_for_child: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn consider_removal(&self, node_text_for_child: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, elements: &java::util::List) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for el in node_text_for_child.get_elements() {
 			if el instanceof ChildTextElement {
 				let cte: ChildTextElement = el as ChildTextElement;
@@ -184,7 +184,7 @@ impl DifferenceElementCalculator {
 		}
 	}
 
-	fn consider_removal(&self, removed_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, mut original_index: i32, elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>) -> i32 {
+	fn consider_removal(&self, removed_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, mut original_index: i32, elements: &java::util::List) -> i32 {
 		let mut dealt_with: bool = false;
 		if removed_element instanceof CsmChild {
 			let removed_child: CsmChild = removed_element as CsmChild;
@@ -202,19 +202,19 @@ impl DifferenceElementCalculator {
 		return original_index;
 	}
 
-	fn calculate_impl(&self, original: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement> {
+	fn calculate_impl(&self, original: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
 		let key: String = format!("{a0 = original.hash_code()}-{a1 = after.hash_code()}");
 		if self.cache.containsKey(key) {
 			return self.cache.get(key);
 		}
-		let result: Vec<DifferenceElement> = self.calculate_impl2(original, after);
+		let result: List<DifferenceElement> = self.calculate_impl2(original, after);
 		self.cache.put(key, result);
 		return result;
 	}
 
-	fn calculate_impl2(&self, original: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement> {
+	fn calculate_impl2(&self, original: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
 		// This list will hold the final differences between the two models.
-		let elements: Vec<DifferenceElement> = LinkedList::new();
+		let elements: List<DifferenceElement> = LinkedList::new();
 		// Pointers to traverse both sequences (before and after).
 		let mut original_index: i32 = 0;
 		let mut after_index: i32 = 0;
@@ -256,10 +256,10 @@ impl DifferenceElementCalculator {
 				} else {
 					// We can try to remove the element or add it and look which one leads to the lower difference
 					// Try hypothesis A: treat "nextAfter" as an addition
-					let adding_elements: Vec<DifferenceElement> = self.calculate(&original.from(original_index), &after.from(after_index + 1));
+					let adding_elements: List<DifferenceElement> = self.calculate(&original.from(original_index), &after.from(after_index + 1));
 					let cost_adding_elements: i64 = self.cost(adding_elements);
 					// Try hypothesis B: treat "nextOriginal" as a removal
-					let mut removing_elements: Vec<DifferenceElement> = null;
+					let mut removing_elements: List<DifferenceElement> = null;
 					if cost_adding_elements > 0 {
 						removing_elements = self.calculate(&original.from(original_index + 1), &after.from(after_index));
 					}
@@ -280,7 +280,7 @@ impl DifferenceElementCalculator {
 		return elements;
 	}
 
-	fn cost(&self, elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>) -> i64 {
+	fn cost(&self, elements: &java::util::List) -> i64 {
 		return elements.stream().filter(|e| !(e instanceof Kept)).count();
 	}
 }
@@ -288,16 +288,16 @@ impl DifferenceElementCalculator {
 // internally keep track of a node position in a List<CsmElement>
 pub struct ChildPositionInfo {
 	node: com::github::javaparser::ast::node::Node,
-	position: i32,
+	position: java::lang::Integer,
 }
 
 impl ChildPositionInfo {
-	fn new(node: &com::github::javaparser::ast::node::Node, position: i32) -> com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::ChildPositionInfo {
+	fn new(node: &com::github::javaparser::ast::node::Node, position: &java::lang::Integer) -> com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::ChildPositionInfo {
 		self.node = node;
 		self.position = position;
 	}
 
-	pub fn equals(&self, other: ()) -> bool {
+	pub fn equals(&self, other: &java::lang::Object) -> bool {
 		if other == null || !(other instanceof ChildPositionInfo) {
 			return false;
 		}

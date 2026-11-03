@@ -44,18 +44,18 @@ use crate::org::apache::commons::lang3::tuple::ImmutablePair;
 /// @see DurationUtils#of(FailableConsumer)
 /// @since 2.0
 pub struct StopWatch {
-	message: String,
+	message: java::lang::String,
 	running_state: State = State::UNSTARTED,
 	split_state: SplitState = SplitState::UNSPLIT,
 	start_time_nanos: i64,
-	start_instant: /* Java */ java::time::Instant /**/,
-	stop_instant: /* Java */ java::time::Instant /**/,
+	start_instant: java::time::Instant,
+	stop_instant: java::time::Instant,
 	stop_time_nanos: i64,
-	splits: Vec<org::apache::commons::lang3::time::stop_watch::Split>,
+	splits: java::util::List,
 }
 
 impl StopWatch {
-	static NANO_2_MILLIS: i64 = 1_000_000;
+	const NANO_2_MILLIS: i64 = 1_000_000;
 
 	/// Creates a StopWatch.
 	/// @return StopWatch a StopWatch.
@@ -77,21 +77,21 @@ impl StopWatch {
 		this(null);
 	}
 
-	pub fn new(message: String) -> org::apache::commons::lang3::time::stop_watch::StopWatch {
+	pub fn new(message: &java::lang::String) -> org::apache::commons::lang3::time::stop_watch::StopWatch {
 		self.message = message;
 	}
 
 	/// Formats the split time with {@link DurationFormatUtils#formatDurationHMS}.
 	/// @return the split time formatted by {@link DurationFormatUtils#formatDurationHMS}.
 	/// @since 3.10
-	pub fn format_split_time(&self) -> String {
+	pub fn format_split_time(&self) -> java::lang::String {
 		return DurationFormatUtils::format_duration_h_m_s(&self.get_split_duration().toMillis());
 	}
 
 	/// Formats the time formatted with {@link DurationFormatUtils#formatDurationHMS}.
 	/// @return the time formatted by {@link DurationFormatUtils#formatDurationHMS}.
 	/// @since 3.10
-	pub fn format_time(&self) -> String {
+	pub fn format_time(&self) -> java::lang::String {
 		return DurationFormatUtils::format_duration_h_m_s(&self.get_time());
 	}
 
@@ -100,7 +100,7 @@ impl StopWatch {
 	/// @param supplier The supplier to {@link Supplier#get()}.
 	/// @return a result from the given Supplier.
 	/// @since 3.18.0
-	pub fn get<T>(&self, supplier: &/* Java */ java::util::function::Supplier /**/) -> T {
+	pub fn get<T>(&mut self, supplier: &java::util::function::Supplier) -> T {
 		self.start_resume();
 		let r0 = 'try0: {
 			return supplier.get();
@@ -124,21 +124,21 @@ impl StopWatch {
 	/// </p>
 	/// @return the Duration.
 	/// @since 3.16.0
-	pub fn get_duration(&self) -> /* Java */ java::time::Duration /**/ {
+	pub fn get_duration(&self) -> java::time::Duration {
 		return Duration::ofNanos(&self.get_nano_time()?);
 	}
 
 	/// Gets the message for string presentation.
 	/// @return the message for string presentation.
 	/// @since 3.10
-	pub fn get_message(&self) -> String {
+	pub fn get_message(&self) -> java::lang::String {
 		return self.message;
 	}
 
 	/// Gets the split list.
 	/// @return the list of splits.
 	/// @since 3.20.0
-	pub fn get_splits(&self) -> Vec<org::apache::commons::lang3::time::stop_watch::Split> {
+	pub fn get_splits(&self) -> java::util::List {
 		return Collections::unmodifiableList(self.splits);
 	}
 
@@ -169,7 +169,7 @@ impl StopWatch {
 	/// @return the split Duration.
 	/// @throws IllegalStateException if this StopWatch has not yet been split.
 	/// @since 3.16.0
-	pub fn get_split_duration(&self) -> /* Java */ java::time::Duration /**/ {
+	pub fn get_split_duration(&self) -> java::time::Duration {
 		return Duration::ofNanos(&self.get_split_nano_time()?);
 	}
 
@@ -203,7 +203,7 @@ impl StopWatch {
 	/// @return the Instant this StopWatch was started, between the current time and midnight, January 1, 1970 UTC.
 	/// @throws IllegalStateException if this StopWatch has not been started.
 	/// @since 3.16.0
-	pub fn get_start_instant(&self) -> /* Java */ java::time::Instant /**/ {
+	pub fn get_start_instant(&self) -> java::time::Instant {
 		if self.running_state == State::UNSTARTED {
 			return Err(IllegalStateException::new("Stopwatch has not been started"));
 		}
@@ -223,7 +223,7 @@ impl StopWatch {
 	/// @return the Instant this StopWatch was stopped in milliseconds, between the current time and midnight, January 1, 1970 UTC.
 	/// @throws IllegalStateException if this StopWatch has not been started.
 	/// @since 3.16.0
-	pub fn get_stop_instant(&self) -> /* Java */ java::time::Instant /**/ {
+	pub fn get_stop_instant(&self) -> java::time::Instant {
 		if self.running_state == State::UNSTARTED {
 			return Err(IllegalStateException::new("Stopwatch has not been started"));
 		}
@@ -247,7 +247,7 @@ impl StopWatch {
 	/// @return a result from the given Supplier.
 	/// @throws Throwable if the supplier fails.
 	/// @since 3.18.0
-	pub fn get_t<T, E: /* Java */ java::lang::Throwable /**/>(&self, supplier: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier) -> T {
+	pub fn get_t<T, E: java::lang::Throwable>(&mut self, supplier: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier) -> T {
 		self.start_resume();
 		let r0 = 'try0: {
 			return match supplier.get() {
@@ -290,7 +290,7 @@ impl StopWatch {
 	/// @param timeUnit the unit of time, not null.
 	/// @return the time in the specified TimeUnit, rounded down.
 	/// @since 3.5
-	pub fn get_time(&self, time_unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> i64 {
+	pub fn get_time(&self, time_unit: &java::util::concurrent::TimeUnit) -> i64 {
 		return time_unit.convert(&self.get_nano_time()?, TimeUnit::NANOSECONDS);
 	}
 
@@ -348,7 +348,7 @@ impl StopWatch {
 	/// Delegates to {@link Runnable#run()} while recording the duration of the call.
 	/// @param runnable The runnable to {@link Runnable#run()}.
 	/// @since 3.18.0
-	pub fn run(&self, runnable: &/* Java */ java::lang::Runnable /**/) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn run(&mut self, runnable: &java::lang::Runnable) /* thrown(java.lang.IllegalStateException) */ {
 		self.start_resume();
 		let r0 = 'try0: {
 			runnable.run();
@@ -369,7 +369,7 @@ impl StopWatch {
 	/// @param runnable The runnable to {@link FailableRunnable#run()}.
 	/// @throws Throwable Thrown by {@link FailableRunnable#run()}.
 	/// @since 3.18.0
-	pub fn run_t<E: /* Java */ java::lang::Throwable /**/>(&self, runnable: &org::apache::commons::lang3::function::failable_runnable::FailableRunnable) /* thrown(E | java.lang.IllegalStateException | java.lang.Throwable) */ {
+	pub fn run_t<E: java::lang::Throwable>(&mut self, runnable: &org::apache::commons::lang3::function::failable_runnable::FailableRunnable) /* thrown(E | java.lang.IllegalStateException | java.lang.Throwable) */ {
 		self.start_resume();
 		let r0 = 'try0: {
 			if let Err(e) = runnable.run() {
@@ -410,7 +410,7 @@ impl StopWatch {
 	/// @param label A message for string presentation.
 	/// @throws IllegalStateException if the StopWatch is not running.
 	/// @since 3.20.0
-	pub fn split(&mut self, label: String) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn split(&mut self, label: &java::lang::String) /* thrown(java.lang.IllegalStateException) */ {
 		if self.running_state != State::RUNNING {
 			return Err(IllegalStateException::new("Stopwatch is not running."));
 		}
@@ -438,7 +438,7 @@ impl StopWatch {
 	}
 
 	/// Starts or resumes this StopWatch.
-	fn start_resume(&self) /* thrown(java.lang.IllegalStateException) */ {
+	fn start_resume(&mut self) /* thrown(java.lang.IllegalStateException) */ {
 		if self.is_stopped() {
 			self.start()?;
 		} else if self.is_suspended() {
@@ -483,7 +483,7 @@ impl StopWatch {
 	/// @return the split time as a String.
 	/// @since 2.1
 	/// @since 3.10 Returns the prefix {@code "message "} if the message is set.
-	pub fn to_split_string(&self) -> String {
+	pub fn to_split_string(&self) -> java::lang::String {
 		/* final */ let msg_str: String = Objects::toString(self.message, StringUtils::EMPTY);
 		/* final */ let formatted_time: String = self.format_split_time();
 		return if msg_str.isEmpty() { formatted_time } else { msg_str + StringUtils::SPACE + formatted_time };
@@ -495,7 +495,7 @@ impl StopWatch {
 	/// </p>
 	/// @return the time as a String.
 	/// @since 3.10 Returns the prefix {@code "message "} if the message is set.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		/* final */ let msg_str: String = Objects::toString(self.message, StringUtils::EMPTY);
 		/* final */ let formatted_time: String = self.format_time();
 		return if msg_str.isEmpty() { formatted_time } else { msg_str + StringUtils::SPACE + formatted_time };
@@ -534,31 +534,31 @@ enum State {
 pub struct Split;
 
 impl Split {
-	pub fn new(label: String, duration: &/* Java */ java::time::Duration /**/) -> org::apache::commons::lang3::time::stop_watch::Split {
+	pub fn new(label: &java::lang::String, duration: &java::time::Duration) -> org::apache::commons::lang3::time::stop_watch::Split {
 		super(label, duration);
 	}
 
 	/// Gets the label of this split.
 	/// @return The label of this split.
-	pub fn get_label(&self) -> String {
+	pub fn get_label(&self) -> java::lang::String {
 		return self.get_left();
 	}
 
 	/// Gets the duration of this split.
 	/// @return The duration of this split..
-	pub fn get_duration(&self) -> /* Java */ java::time::Duration /**/ {
+	pub fn get_duration(&self) -> java::time::Duration {
 		return self.get_right();
 	}
 
 	/// Converts this instance to a string.
 	/// @return this instance to a string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::format("Split [%s, %s])", &self.get_label(), &self.get_duration());
 	}
 }
 
-impl /* Java */ java::util::Map::Entry /**/ for Split {}
+impl java::util::Map::Entry for Split {}
 
-impl /* Java */ java::lang::Comparable /**/ for Split {}
+impl java::lang::Comparable for Split {}
 
-impl /* Java */ java::io::Serializable /**/ for Split {}
+impl java::io::Serializable for Split {}

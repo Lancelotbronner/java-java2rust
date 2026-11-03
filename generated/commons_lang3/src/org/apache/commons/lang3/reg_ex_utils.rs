@@ -8,13 +8,11 @@ use java::util::regex::Pattern;
 pub struct RegExUtils;
 
 impl RegExUtils {
-	static VERSION_SPLIT_PATTERN: /* Java */ java::util::regex::Pattern /**/ = Pattern::compile("\\.");
-
 	/// Compiles the given regular expression into a pattern with the {@link Pattern#DOTALL} flag.
 	/// @param regex The expression to be compiled.
 	/// @return the given regular expression compiled into a pattern with the {@link Pattern#DOTALL} flag.
 	/// @since 3.13.0
-	pub fn dot_all(regex: String) -> /* Java */ java::util::regex::Pattern /**/ {
+	pub fn dot_all(regex: &java::lang::String) -> java::util::regex::Pattern {
 		return Pattern::compile(regex, Pattern::DOTALL);
 	}
 
@@ -24,7 +22,7 @@ impl RegExUtils {
 	/// @param text  The character sequence to be matched.
 	/// @return A new matcher for this pattern.
 	/// @since 3.18.0
-	pub fn dot_all_matcher(regex: String, text: &/* Java */ java::lang::CharSequence /**/) -> /* Java */ java::util::regex::Matcher /**/ {
+	pub fn dot_all_matcher(regex: &java::lang::String, text: &java::lang::CharSequence) -> java::util::regex::Matcher {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::dot_all(regex).matcher(text);
 	}
 
@@ -35,7 +33,7 @@ impl RegExUtils {
 	/// @return A new matcher for this pattern.
 	/// @since 3.13.0
 	/// @deprecated Use {@link #dotAllMatcher(String, CharSequence)}.
-	pub fn dot_all_matcher(regex: String, text: String) -> /* Java */ java::util::regex::Matcher /**/ {
+	pub fn dot_all_matcher(regex: &java::lang::String, text: &java::lang::String) -> java::util::regex::Matcher {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::dot_all(regex).matcher(text);
 	}
 
@@ -65,7 +63,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceAll(String)
 	/// @see java.util.regex.Pattern
 	/// @since 3.18.0
-	pub fn remove_all(text: &/* Java */ java::lang::CharSequence /**/, regex: &/* Java */ java::util::regex::Pattern /**/) -> String {
+	pub fn remove_all(text: &java::lang::CharSequence, regex: &java::util::regex::Pattern) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text, regex, StringUtils::EMPTY);
 	}
 
@@ -95,7 +93,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceAll(String)
 	/// @see java.util.regex.Pattern
 	/// @deprecated Use {@link #removeAll(CharSequence, Pattern)}.
-	pub fn remove_all(text: String, regex: &/* Java */ java::util::regex::Pattern /**/) -> String {
+	pub fn remove_all(text: &java::lang::String, regex: &java::util::regex::Pattern) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text as CharSequence, regex, StringUtils::EMPTY);
 	}
 
@@ -132,7 +130,7 @@ impl RegExUtils {
 	/// @see String#replaceAll(String, String)
 	/// @see java.util.regex.Pattern
 	/// @see java.util.regex.Pattern#DOTALL
-	pub fn remove_all(text: String, regex: String) -> String {
+	pub fn remove_all(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text, regex, StringUtils::EMPTY);
 	}
 
@@ -162,7 +160,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceFirst(String)
 	/// @see java.util.regex.Pattern
 	/// @since 3.18.0
-	pub fn remove_first(text: &/* Java */ java::lang::CharSequence /**/, regex: &/* Java */ java::util::regex::Pattern /**/) -> String {
+	pub fn remove_first(text: &java::lang::CharSequence, regex: &java::util::regex::Pattern) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, StringUtils::EMPTY);
 	}
 
@@ -192,7 +190,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceFirst(String)
 	/// @see java.util.regex.Pattern
 	/// @deprecated Use {@link #removeFirst(CharSequence, Pattern)}.
-	pub fn remove_first(text: String, regex: &/* Java */ java::util::regex::Pattern /**/) -> String {
+	pub fn remove_first(text: &java::lang::String, regex: &java::util::regex::Pattern) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, StringUtils::EMPTY);
 	}
 
@@ -228,7 +226,7 @@ impl RegExUtils {
 	/// @see String#replaceFirst(String, String)
 	/// @see java.util.regex.Pattern
 	/// @see java.util.regex.Pattern#DOTALL
-	pub fn remove_first(text: String, regex: String) -> String {
+	pub fn remove_first(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, StringUtils::EMPTY);
 	}
 
@@ -254,7 +252,7 @@ impl RegExUtils {
 	/// @see String#replaceAll(String, String)
 	/// @see Pattern#DOTALL
 	/// @since 3.18.0
-	pub fn remove_pattern(text: &/* Java */ java::lang::CharSequence /**/, regex: String) -> String {
+	pub fn remove_pattern(text: &java::lang::CharSequence, regex: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text, regex, StringUtils::EMPTY);
 	}
 
@@ -280,7 +278,7 @@ impl RegExUtils {
 	/// @see String#replaceAll(String, String)
 	/// @see Pattern#DOTALL
 	/// @deprecated Use {@link #removePattern(CharSequence, String)}.
-	pub fn remove_pattern(text: String, regex: String) -> String {
+	pub fn remove_pattern(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text as CharSequence, regex, StringUtils::EMPTY);
 	}
 
@@ -313,7 +311,7 @@ impl RegExUtils {
 	/// {@code null} if null String input.
 	/// @see java.util.regex.Matcher#replaceAll(String)
 	/// @see java.util.regex.Pattern
-	pub fn replace_all(text: &/* Java */ java::lang::CharSequence /**/, regex: &/* Java */ java::util::regex::Pattern /**/, replacement: String) -> String {
+	pub fn replace_all(text: &java::lang::CharSequence, regex: &java::util::regex::Pattern, replacement: &java::lang::String) -> java::lang::String {
 		if ObjectUtils::any_null(text, regex, replacement) {
 			return org::apache::commons::lang3::reg_ex_utils::RegExUtils::to_string_or_null(text);
 		}
@@ -350,7 +348,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceAll(String)
 	/// @see java.util.regex.Pattern
 	/// @deprecated Use {@link #replaceAll(CharSequence, Pattern, String)}.
-	pub fn replace_all(text: String, regex: &/* Java */ java::util::regex::Pattern /**/, replacement: String) -> String {
+	pub fn replace_all(text: &java::lang::String, regex: &java::util::regex::Pattern, replacement: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text as CharSequence, regex, replacement);
 	}
 
@@ -392,7 +390,7 @@ impl RegExUtils {
 	/// @see String#replaceAll(String, String)
 	/// @see java.util.regex.Pattern
 	/// @see java.util.regex.Pattern#DOTALL
-	pub fn replace_all(text: String, regex: String, replacement: String) -> String {
+	pub fn replace_all(text: &java::lang::String, regex: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
 		if ObjectUtils::any_null(text, regex, replacement) {
 			return text;
 		}
@@ -429,7 +427,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceFirst(String)
 	/// @see java.util.regex.Pattern
 	/// @since 3.18.0
-	pub fn replace_first(text: &/* Java */ java::lang::CharSequence /**/, regex: &/* Java */ java::util::regex::Pattern /**/, replacement: String) -> String {
+	pub fn replace_first(text: &java::lang::CharSequence, regex: &java::util::regex::Pattern, replacement: &java::lang::String) -> java::lang::String {
 		if text == null || regex == null || replacement == null {
 			return org::apache::commons::lang3::reg_ex_utils::RegExUtils::to_string_or_null(text);
 		}
@@ -466,7 +464,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Matcher#replaceFirst(String)
 	/// @see java.util.regex.Pattern
 	/// @deprecated Use {@link #replaceFirst(CharSequence, Pattern, String)}.
-	pub fn replace_first(text: String, regex: &/* Java */ java::util::regex::Pattern /**/, replacement: String) -> String {
+	pub fn replace_first(text: &java::lang::String, regex: &java::util::regex::Pattern, replacement: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text as CharSequence, regex, replacement);
 	}
 
@@ -506,7 +504,7 @@ impl RegExUtils {
 	/// @see String#replaceFirst(String, String)
 	/// @see java.util.regex.Pattern
 	/// @see java.util.regex.Pattern#DOTALL
-	pub fn replace_first(text: String, regex: String, replacement: String) -> String {
+	pub fn replace_first(text: &java::lang::String, regex: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
 		if text == null || regex == null || replacement == null {
 			return text;
 		}
@@ -545,7 +543,7 @@ impl RegExUtils {
 	/// @see String#replaceAll(String, String)
 	/// @see Pattern#DOTALL
 	/// @since 3.18.0
-	pub fn replace_pattern(text: &/* Java */ java::lang::CharSequence /**/, regex: String, replacement: String) -> String {
+	pub fn replace_pattern(text: &java::lang::CharSequence, regex: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
 		if ObjectUtils::any_null(text, regex, replacement) {
 			return org::apache::commons::lang3::reg_ex_utils::RegExUtils::to_string_or_null(text);
 		}
@@ -584,14 +582,16 @@ impl RegExUtils {
 	/// @see String#replaceAll(String, String)
 	/// @see Pattern#DOTALL
 	/// @deprecated Use {@link #replacePattern(CharSequence, String, String)}.
-	pub fn replace_pattern(text: String, regex: String, replacement: String) -> String {
+	pub fn replace_pattern(text: &java::lang::String, regex: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text as CharSequence, regex, replacement);
 	}
 
-	fn to_string_or_null(text: &/* Java */ java::lang::CharSequence /**/) -> String {
+	fn to_string_or_null(text: &java::lang::CharSequence) -> java::lang::String {
 		return Objects::toString(text, null);
 	}
 
 	pub fn new() -> org::apache::commons::lang3::reg_ex_utils::RegExUtils {// empty
 	}
 }
+
+static VERSION_SPLIT_PATTERN: java::util::regex::Pattern = Pattern::compile("\\.");

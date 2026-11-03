@@ -8,7 +8,7 @@ use java::util::List;
 
 /// A post processor that will call a collection of post processors.
 pub struct PostProcessors {
-	post_processors: Vec<com::github::javaparser::processor::Processor>,
+	post_processors: java::util::List,
 }
 
 impl PostProcessors {
@@ -16,7 +16,7 @@ impl PostProcessors {
 		self.postProcessors.addAll(&Arrays::asList(post_processors));
 	}
 
-	pub fn get_post_processors(&self) -> Vec<com::github::javaparser::processor::Processor> {
+	pub fn get_post_processors(&self) -> java::util::List {
 		return self.post_processors;
 	}
 

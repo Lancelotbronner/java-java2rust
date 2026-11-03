@@ -21,7 +21,7 @@ impl CsmChar {
 		printer.print("'");
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), &self.get_property());
 	}
 }

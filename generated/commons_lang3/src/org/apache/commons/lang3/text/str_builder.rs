@@ -63,14 +63,14 @@ use crate::org::apache::commons::lang3::builder::Builder;
 pub struct StrBuilder {
 	buffer: &[u16],
 	size: i32,
-	new_line: String,
-	null_text: String,
+	new_line: java::lang::String,
+	null_text: java::lang::String,
 }
 
 impl StrBuilder {
-	static CAPACITY: i32 = 32;
+	const CAPACITY: i32 = 32;
 
-	static serialVersionUID: i64 = 7628716375283629643;
+	const serialVersionUID: i64 = 7628716375283629643;
 
 	pub fn new() -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		this(self.CAPACITY);
@@ -83,7 +83,7 @@ impl StrBuilder {
 		self.buffer = : [Option<char>; initial_capacity] = [None; initial_capacity];
 	}
 
-	pub fn new(str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn new(str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			self.buffer = : [Option<char>; self.CAPACITY] = [None; self.CAPACITY];
 		} else {
@@ -173,7 +173,7 @@ impl StrBuilder {
 	/// @param buf  the char buffer to append
 	/// @return this, to enable chaining
 	/// @since 3.4
-	pub fn append(&mut self, buf: &/* Java */ java::nio::CharBuffer /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, buf: &java::nio::CharBuffer) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if buf == null {
 			return self.append_null();
 		}
@@ -196,7 +196,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 3.4
-	pub fn append(&mut self, buf: &/* Java */ java::nio::CharBuffer /**/, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, buf: &java::nio::CharBuffer, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if buf == null {
 			return self.append_null();
 		}
@@ -223,7 +223,7 @@ impl StrBuilder {
 	/// @param seq  the CharSequence to append
 	/// @return this, to enable chaining
 	/// @since 3.0
-	pub fn append(&self, seq: &/* Java */ java::lang::CharSequence /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, seq: &java::lang::CharSequence) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if seq == null {
 			return self.append_null();
 		}
@@ -249,7 +249,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 3.0
-	pub fn append(&self, seq: &/* Java */ java::lang::CharSequence /**/, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, seq: &java::lang::CharSequence, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if seq == null {
 			return self.append_null();
 		}
@@ -259,28 +259,28 @@ impl StrBuilder {
 	/// Appends a double value to the string builder using {@code String.valueOf}.
 	/// @param value  the value to append
 	/// @return this, to enable chaining
-	pub fn append(&self, value: f64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, value: f64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(&String::valueOf(value));
 	}
 
 	/// Appends a float value to the string builder using {@code String.valueOf}.
 	/// @param value  the value to append
 	/// @return this, to enable chaining
-	pub fn append(&self, value: f32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, value: f32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(&String::valueOf(value));
 	}
 
 	/// Appends an int value to the string builder using {@code String.valueOf}.
 	/// @param value  the value to append
 	/// @return this, to enable chaining
-	pub fn append(&self, value: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, value: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(&String::valueOf(value));
 	}
 
 	/// Appends a long value to the string builder using {@code String.valueOf}.
 	/// @param value  the value to append
 	/// @return this, to enable chaining
-	pub fn append(&self, value: i64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, value: i64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(&String::valueOf(value));
 	}
 
@@ -288,7 +288,7 @@ impl StrBuilder {
 	/// Appending null will call {@link #appendNull()}.
 	/// @param obj  the object to append
 	/// @return this, to enable chaining
-	pub fn append(&self, obj: ()) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, obj: &java::lang::Object) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if obj == null {
 			return self.append_null();
 		}
@@ -345,7 +345,7 @@ impl StrBuilder {
 	/// Appending null will call {@link #appendNull()}.
 	/// @param str  the string to append
 	/// @return this, to enable chaining
-	pub fn append(&mut self, str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			return self.append_null();
 		}
@@ -365,7 +365,7 @@ impl StrBuilder {
 	/// @param startIndex  the start index, inclusive, must be valid
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
-	pub fn append(&mut self, str: String, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, str: &java::lang::String, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			return self.append_null();
 		}
@@ -390,7 +390,7 @@ impl StrBuilder {
 	/// @return {@code this} to enable chaining
 	/// @see String#format(String, Object...)
 	/// @since 3.2
-	pub fn append(&self, format: String, objs: &[()]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, format: &java::lang::String, objs: &[java::lang::Object]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(&String::format(format, objs));
 	}
 
@@ -398,7 +398,7 @@ impl StrBuilder {
 	/// Appending null will call {@link #appendNull()}.
 	/// @param str  the string buffer to append
 	/// @return this, to enable chaining
-	pub fn append(&mut self, str: &/* Java */ java::lang::StringBuffer /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, str: &java::lang::StringBuffer) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			return self.append_null();
 		}
@@ -418,7 +418,7 @@ impl StrBuilder {
 	/// @param startIndex  the start index, inclusive, must be valid
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
-	pub fn append(&mut self, str: &/* Java */ java::lang::StringBuffer /**/, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, str: &java::lang::StringBuffer, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			return self.append_null();
 		}
@@ -442,7 +442,7 @@ impl StrBuilder {
 	/// @param str the StringBuilder to append
 	/// @return this, to enable chaining
 	/// @since 3.2
-	pub fn append(&mut self, str: &/* Java */ java::lang::StringBuilder /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, str: &java::lang::StringBuilder) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			return self.append_null();
 		}
@@ -463,7 +463,7 @@ impl StrBuilder {
 	/// @param length the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 3.2
-	pub fn append(&mut self, str: &/* Java */ java::lang::StringBuilder /**/, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append(&mut self, str: &java::lang::StringBuilder, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
 			return self.append_null();
 		}
@@ -488,7 +488,7 @@ impl StrBuilder {
 	/// @param iterable  the iterable to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_all(&self, iterable: &/* Java */ java::lang::Iterable /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_all(&self, iterable: &java::lang::Iterable) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if iterable != null {
 			iterable.forEach(self::append);
 		}
@@ -501,7 +501,7 @@ impl StrBuilder {
 	/// @param it  the iterator to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_all(&self, it: &/* Java */ java::util::Iterator /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_all(&self, it: &java::util::Iterator) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if it != null {
 			it.forEachRemaining(self::append);
 		}
@@ -515,7 +515,7 @@ impl StrBuilder {
 	/// @param array  the array to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_all<T>(&self, array: &[T]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_all<T>(&mut self, array: &[T]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* 
 	         * @SuppressWarnings used to hide warning about vararg usage. We cannot
 	         * use @SafeVarargs, since this method is not final. Using @SuppressWarnings
@@ -537,7 +537,7 @@ impl StrBuilder {
 	/// @param width  the fixed field width, zero or negative has no effect
 	/// @param padChar  the pad character to use
 	/// @return this, to enable chaining
-	pub fn append_fixed_width_pad_left(&self, value: i32, width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_fixed_width_pad_left(&mut self, value: i32, width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append_fixed_width_pad_left(&String::valueOf(value), width, pad_char);
 	}
 
@@ -549,7 +549,7 @@ impl StrBuilder {
 	/// @param width  the fixed field width, zero or negative has no effect
 	/// @param padChar  the pad character to use
 	/// @return this, to enable chaining
-	pub fn append_fixed_width_pad_left(&mut self, obj: (), width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_fixed_width_pad_left(&mut self, obj: &java::lang::Object, width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if width > 0 {
 			self.ensure_capacity(self.size + width);
 			let mut str: String = ObjectUtils::to_string(obj, self::getNullText);
@@ -577,7 +577,7 @@ impl StrBuilder {
 	/// @param width  the fixed field width, zero or negative has no effect
 	/// @param padChar  the pad character to use
 	/// @return this, to enable chaining
-	pub fn append_fixed_width_pad_right(&self, value: i32, width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_fixed_width_pad_right(&mut self, value: i32, width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append_fixed_width_pad_right(&String::valueOf(value), width, pad_char);
 	}
 
@@ -589,7 +589,7 @@ impl StrBuilder {
 	/// @param width  the fixed field width, zero or negative has no effect
 	/// @param padChar  the pad character to use
 	/// @return this, to enable chaining
-	pub fn append_fixed_width_pad_right(&mut self, obj: (), width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_fixed_width_pad_right(&mut self, obj: &java::lang::Object, width: i32, pad_char: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if width > 0 {
 			self.ensure_capacity(self.size + width);
 			let mut str: String = ObjectUtils::to_string(obj, self::getNullText);
@@ -613,7 +613,7 @@ impl StrBuilder {
 	/// @param value  the value to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, value: bool) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, value: bool) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(value).append_new_line();
 	}
 
@@ -621,7 +621,7 @@ impl StrBuilder {
 	/// @param ch  the value to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, ch: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, ch: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(ch).append_new_line();
 	}
 
@@ -630,7 +630,7 @@ impl StrBuilder {
 	/// @param chars  the char array to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, chars: &[u16]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, chars: &[u16]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(chars).append_new_line();
 	}
 
@@ -641,7 +641,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, chars: &[u16], start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, chars: &[u16], start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(chars, start_index, length)?.append_new_line();
 	}
 
@@ -649,7 +649,7 @@ impl StrBuilder {
 	/// @param value  the value to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, value: f64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, value: f64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(value).append_new_line();
 	}
 
@@ -657,7 +657,7 @@ impl StrBuilder {
 	/// @param value  the value to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, value: f32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, value: f32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(value).append_new_line();
 	}
 
@@ -665,7 +665,7 @@ impl StrBuilder {
 	/// @param value  the value to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, value: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, value: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(value).append_new_line();
 	}
 
@@ -673,7 +673,7 @@ impl StrBuilder {
 	/// @param value  the value to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, value: i64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, value: i64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(value).append_new_line();
 	}
 
@@ -682,7 +682,7 @@ impl StrBuilder {
 	/// @param obj  the object to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, obj: ()) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, obj: &java::lang::Object) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(obj).append_new_line();
 	}
 
@@ -691,7 +691,7 @@ impl StrBuilder {
 	/// @param str  the string builder to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, str: &org::apache::commons::lang3::text::str_builder::StrBuilder) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &org::apache::commons::lang3::text::str_builder::StrBuilder) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str).append_new_line();
 	}
 
@@ -702,7 +702,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, str: &org::apache::commons::lang3::text::str_builder::StrBuilder, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &org::apache::commons::lang3::text::str_builder::StrBuilder, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str, start_index, length)?.append_new_line();
 	}
 
@@ -711,7 +711,7 @@ impl StrBuilder {
 	/// @param str  the string to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str).append_new_line();
 	}
 
@@ -722,7 +722,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, str: String, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &java::lang::String, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str, start_index, length)?.append_new_line();
 	}
 
@@ -732,7 +732,7 @@ impl StrBuilder {
 	/// @return {@code this} to enable chaining
 	/// @see String#format(String, Object...)
 	/// @since 3.2
-	pub fn appendln(&self, format: String, objs: &[()]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, format: &java::lang::String, objs: &[java::lang::Object]) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(format, objs).append_new_line();
 	}
 
@@ -741,7 +741,7 @@ impl StrBuilder {
 	/// @param str  the string buffer to append
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, str: &/* Java */ java::lang::StringBuffer /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &java::lang::StringBuffer) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str).append_new_line();
 	}
 
@@ -752,7 +752,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn appendln(&self, str: &/* Java */ java::lang::StringBuffer /**/, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &java::lang::StringBuffer, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str, start_index, length)?.append_new_line();
 	}
 
@@ -761,7 +761,7 @@ impl StrBuilder {
 	/// @param str  the string builder to append
 	/// @return this, to enable chaining
 	/// @since 3.2
-	pub fn appendln(&self, str: &/* Java */ java::lang::StringBuilder /**/) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &java::lang::StringBuilder) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str).append_new_line();
 	}
 
@@ -772,7 +772,7 @@ impl StrBuilder {
 	/// @param length  the length to append, must be valid
 	/// @return this, to enable chaining
 	/// @since 3.2
-	pub fn appendln(&self, str: &/* Java */ java::lang::StringBuilder /**/, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn appendln(&mut self, str: &java::lang::StringBuilder, start_index: i32, length: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append(str, start_index, length)?.append_new_line();
 	}
 
@@ -787,7 +787,7 @@ impl StrBuilder {
 	/// @return {@code this} instance.
 	/// @see #getNewLineText()
 	/// @see #setNewLineText(String)
-	pub fn append_new_line(&self) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_new_line(&mut self) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if self.new_line == null {
 			self.append(&System::lineSeparator());
 			return self;
@@ -797,7 +797,7 @@ impl StrBuilder {
 
 	/// Appends the text representing {@code null} to this string builder.
 	/// @return this, to enable chaining
-	pub fn append_null(&self) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_null(&mut self) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if self.null_text == null {
 			return self;
 		}
@@ -835,7 +835,7 @@ impl StrBuilder {
 	/// @param separator  the separator to use
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_separator(&self, separator: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_separator(&mut self, separator: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if self.is_not_empty() {
 			self.append(separator);
 		}
@@ -850,7 +850,7 @@ impl StrBuilder {
 	/// @param defaultIfEmpty the separator if builder is empty
 	/// @return this, to enable chaining
 	/// @since 2.5
-	pub fn append_separator(&self, standard: u16, default_if_empty: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_separator(&mut self, standard: u16, default_if_empty: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if self.is_not_empty() {
 			self.append(standard);
 		} else {
@@ -878,7 +878,7 @@ impl StrBuilder {
 	/// @param loopIndex  the loop index
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_separator(&self, separator: u16, loop_index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_separator(&mut self, separator: u16, loop_index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if loop_index > 0 {
 			self.append(separator);
 		}
@@ -905,7 +905,7 @@ impl StrBuilder {
 	/// @param separator  the separator to use, null means no separator
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_separator(&self, separator: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_separator(&mut self, separator: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.append_separator(separator, null);
 	}
 
@@ -928,7 +928,7 @@ impl StrBuilder {
 	/// @param loopIndex  the loop index
 	/// @return this, to enable chaining
 	/// @since 2.3
-	pub fn append_separator(&self, separator: String, loop_index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_separator(&mut self, separator: &java::lang::String, loop_index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if separator != null && loop_index > 0 {
 			self.append(separator);
 		}
@@ -959,7 +959,7 @@ impl StrBuilder {
 	/// @param defaultIfEmpty the separator if builder is empty, null means no separator
 	/// @return this, to enable chaining
 	/// @since 2.5
-	pub fn append_separator(&self, standard: String, default_if_empty: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_separator(&mut self, standard: &java::lang::String, default_if_empty: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* final */ let str: String = if self.is_empty() { default_if_empty } else { standard };
 		if str != null {
 			self.append(str);
@@ -976,7 +976,7 @@ impl StrBuilder {
 	/// @throws IOException  if an I/O error occurs
 	/// @since 3.4
 	/// @see #readFrom(Readable)
-	pub fn append_to(&self, appendable: &/* Java */ java::lang::Appendable /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, appendable: &java::lang::Appendable) /* thrown(java.io.IOException) */ {
 		if appendable instanceof Writer {
 			(appendable as Writer).write(self.buffer, 0, self.size);
 		} else if appendable instanceof StringBuilder {
@@ -997,7 +997,7 @@ impl StrBuilder {
 	/// @param iterable  the iterable to append
 	/// @param separator  the separator to use, null means no separator
 	/// @return this, to enable chaining
-	pub fn append_with_separators(&self, iterable: &/* Java */ java::lang::Iterable /**/, separator: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_with_separators(&mut self, iterable: &java::lang::Iterable, separator: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if iterable != null {
 			/* final */ let sep: String = Objects::toString(separator, "");
 			/* final */ let it: Iterator<?> = iterable.iterator();
@@ -1018,7 +1018,7 @@ impl StrBuilder {
 	/// @param it  the iterator to append
 	/// @param separator  the separator to use, null means no separator
 	/// @return this, to enable chaining
-	pub fn append_with_separators(&self, it: &/* Java */ java::util::Iterator /**/, separator: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_with_separators(&mut self, it: &java::util::Iterator, separator: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if it != null {
 			/* final */ let sep: String = Objects::toString(separator, "");
 			while it.hasNext() {
@@ -1038,7 +1038,7 @@ impl StrBuilder {
 	/// @param array  the array to append
 	/// @param separator  the separator to use, null means no separator
 	/// @return this, to enable chaining
-	pub fn append_with_separators(&self, array: &[()], separator: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn append_with_separators(&mut self, array: &[java::lang::Object], separator: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if array != null && array.length > 0 {
 			/* final */ let sep: String = Objects::toString(separator, "");
 			self.append(array[0]);
@@ -1070,7 +1070,7 @@ impl StrBuilder {
 	/// The returned reader supports marking, and ignores the flush method.
 	/// </p>
 	/// @return a reader that reads from this builder
-	pub fn as_reader(&self) -> /* Java */ java::io::Reader /**/ {
+	pub fn as_reader(&self) -> java::io::Reader {
 		return StrBuilderReader::new();
 	}
 
@@ -1133,7 +1133,7 @@ impl StrBuilder {
 	/// The returned writer ignores the close and flush methods.
 	/// </p>
 	/// @return a writer that populates this builder
-	pub fn as_writer(&self) -> /* Java */ java::io::Writer /**/ {
+	pub fn as_writer(&self) -> java::io::Writer {
 		return StrBuilderWriter::new();
 	}
 
@@ -1141,7 +1141,7 @@ impl StrBuilder {
 	/// @return the builder as a String
 	/// @since 3.2
 	/// @see #toString()
-	pub fn build(&self) -> String {
+	pub fn build(&self) -> java::lang::String {
 		return self.to_string();
 	}
 
@@ -1195,7 +1195,7 @@ impl StrBuilder {
 	/// Checks if the string builder contains the specified string.
 	/// @param str  the string to find
 	/// @return true if the builder contains the string
-	pub fn contains(&self, str: String) -> bool {
+	pub fn contains(&self, str: &java::lang::String) -> bool {
 		return self.index_of(str, 0) >= 0;
 	}
 
@@ -1218,7 +1218,7 @@ impl StrBuilder {
 	/// that if too large it is treated as end of string
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn delete(&self, start_index: i32, mut end_index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete(&mut self, start_index: i32, mut end_index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		end_index = self.validate_range(start_index, end_index)?;
 		/* final */ let len: i32 = end_index - start_index;
 		if len > 0 {
@@ -1230,7 +1230,7 @@ impl StrBuilder {
 	/// Deletes the character wherever it occurs in the builder.
 	/// @param ch  the character to delete
 	/// @return this, to enable chaining
-	pub fn delete_all(&self, ch: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_all(&mut self, ch: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		for i in 0..self.size {
 			if self.buffer[i] == ch {
 				/* final */ let start: i32 = i;
@@ -1250,7 +1250,7 @@ impl StrBuilder {
 	/// Deletes the string wherever it occurs in the builder.
 	/// @param str  the string to delete, null causes no action
 	/// @return this, to enable chaining
-	pub fn delete_all(&self, str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_all(&mut self, str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* final */ let len: i32 = StringUtils::length(str);
 		if len > 0 {
 			let mut index: i32 = self.index_of(str, 0);
@@ -1270,7 +1270,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param matcher  the matcher to use to find the deletion, null causes no action
 	/// @return this, to enable chaining
-	pub fn delete_all(&self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_all(&mut self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.replace(matcher, null, 0, self.size, -1);
 	}
 
@@ -1280,7 +1280,7 @@ impl StrBuilder {
 	/// @param index  the index to delete
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn delete_char_at(&self, index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_char_at(&mut self, index: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if index < 0 || index >= self.size {
 			return Err(StringIndexOutOfBoundsException::new(index));
 		}
@@ -1291,7 +1291,7 @@ impl StrBuilder {
 	/// Deletes the character wherever it occurs in the builder.
 	/// @param ch  the character to delete
 	/// @return this, to enable chaining
-	pub fn delete_first(&self, ch: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_first(&mut self, ch: u16) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		for i in 0..self.size {
 			if self.buffer[i] == ch {
 				self.delete_impl(i, i + 1, 1);
@@ -1304,7 +1304,7 @@ impl StrBuilder {
 	/// Deletes the string wherever it occurs in the builder.
 	/// @param str  the string to delete, null causes no action
 	/// @return this, to enable chaining
-	pub fn delete_first(&self, str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_first(&mut self, str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* final */ let len: i32 = StringUtils::length(str);
 		if len > 0 {
 			/* final */ let index: i32 = self.index_of(str, 0);
@@ -1323,7 +1323,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param matcher  the matcher to use to find the deletion, null causes no action
 	/// @return this, to enable chaining
-	pub fn delete_first(&self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn delete_first(&mut self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.replace(matcher, null, 0, self.size, 1);
 	}
 
@@ -1343,7 +1343,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param str  the string to search for, null returns false
 	/// @return true if the builder ends with the string
-	pub fn ends_with(&self, str: String) -> bool {
+	pub fn ends_with(&self, str: &java::lang::String) -> bool {
 		if str == null {
 			return false;
 		}
@@ -1382,7 +1382,7 @@ impl StrBuilder {
 	/// contain the same character content.
 	/// @param obj  the object to check, null returns false
 	/// @return true if the builders contain the same characters in the same order
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj instanceof StrBuilder && self.equals(obj as StrBuilder);
 	}
 
@@ -1474,13 +1474,13 @@ impl StrBuilder {
 
 	/// Gets the text to be appended when a {@link #appendNewLine() new line} is added.
 	/// @return The new line text, {@code null} means use the system default from {@link System#lineSeparator()}.
-	pub fn get_new_line_text(&self) -> String {
+	pub fn get_new_line_text(&self) -> java::lang::String {
 		return self.new_line;
 	}
 
 	/// Gets the text to be appended when null is added.
 	/// @return the null text, null means no append
-	pub fn get_null_text(&self) -> String {
+	pub fn get_null_text(&self) -> java::lang::String {
 		return self.null_text;
 	}
 
@@ -1530,7 +1530,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param str  the string to find, null returns -1
 	/// @return the first index of the string, or -1 if not found
-	pub fn index_of(&self, str: String) -> i32 {
+	pub fn index_of(&self, str: &java::lang::String) -> i32 {
 		return self.index_of(str, 0);
 	}
 
@@ -1542,7 +1542,7 @@ impl StrBuilder {
 	/// @param str  the string to find, null returns -1
 	/// @param startIndex  the index to start at, invalid index rounded to edge
 	/// @return the first index of the string, or -1 if not found
-	pub fn index_of(&self, str: String, start_index: i32) -> i32 {
+	pub fn index_of(&self, str: &java::lang::String, start_index: i32) -> i32 {
 		return Strings::org::apache::commons::lang3::strings::Strings::CS.index_of(self, str, start_index);
 	}
 
@@ -1679,7 +1679,7 @@ impl StrBuilder {
 	/// @param value  the value to insert
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn insert(&self, index: i32, value: f64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn insert(&mut self, index: i32, value: f64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.insert(index, &String::valueOf(value));
 	}
 
@@ -1688,7 +1688,7 @@ impl StrBuilder {
 	/// @param value  the value to insert
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn insert(&self, index: i32, value: f32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn insert(&mut self, index: i32, value: f32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.insert(index, &String::valueOf(value));
 	}
 
@@ -1697,7 +1697,7 @@ impl StrBuilder {
 	/// @param value  the value to insert
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn insert(&self, index: i32, value: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn insert(&mut self, index: i32, value: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.insert(index, &String::valueOf(value));
 	}
 
@@ -1706,7 +1706,7 @@ impl StrBuilder {
 	/// @param value  the value to insert
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn insert(&self, index: i32, value: i64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn insert(&mut self, index: i32, value: i64) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.insert(index, &String::valueOf(value));
 	}
 
@@ -1716,7 +1716,7 @@ impl StrBuilder {
 	/// @param obj  the object to insert
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn insert(&self, index: i32, obj: ()) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn insert(&mut self, index: i32, obj: &java::lang::Object) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if obj == null {
 			return self.insert(index, self.null_text);
 		}
@@ -1729,7 +1729,7 @@ impl StrBuilder {
 	/// @param str  the string to insert
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn insert(&mut self, index: i32, mut str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn insert(&mut self, index: i32, str: &mut java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		self.validate_index(index)?;
 		if str == null {
 			str = self.null_text;
@@ -1802,7 +1802,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param str  the string to find, null returns -1
 	/// @return the last index of the string, or -1 if not found
-	pub fn last_index_of(&self, str: String) -> i32 {
+	pub fn last_index_of(&self, str: &java::lang::String) -> i32 {
 		return self.last_index_of(str, self.size - 1);
 	}
 
@@ -1814,7 +1814,7 @@ impl StrBuilder {
 	/// @param str  the string to find, null returns -1
 	/// @param startIndex  the index to start at, invalid index rounded to edge
 	/// @return the last index of the string, or -1 if not found
-	pub fn last_index_of(&self, str: String, start_index: i32) -> i32 {
+	pub fn last_index_of(&self, str: &java::lang::String, start_index: i32) -> i32 {
 		return Strings::org::apache::commons::lang3::strings::Strings::CS.last_index_of(self, str, start_index);
 	}
 
@@ -1869,7 +1869,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param length  the number of characters to extract, negative returns empty string
 	/// @return the new string
-	pub fn left_string(&self, length: i32) -> String {
+	pub fn left_string(&self, length: i32) -> java::lang::String {
 		if length <= 0 {
 			return StringUtils::EMPTY;
 		}
@@ -1899,7 +1899,7 @@ impl StrBuilder {
 	/// @param index  the index to start at, negative means zero
 	/// @param length  the number of characters to extract, negative returns empty string
 	/// @return the new string
-	pub fn mid_string(&self, mut index: i32, length: i32) -> String {
+	pub fn mid_string(&self, mut index: i32, length: i32) -> java::lang::String {
 		if index < 0 {
 			index = 0;
 		}
@@ -1928,7 +1928,7 @@ impl StrBuilder {
 	/// @throws IOException if an I/O error occurs.
 	/// @since 3.4
 	/// @see #appendTo(Appendable)
-	pub fn read_from(&mut self, readable: &/* Java */ java::lang::Readable /**/) -> i32 {
+	pub fn read_from(&mut self, readable: &java::lang::Readable) -> i32 {
 		/* final */ let old_size: i32 = self.size;
 		if readable instanceof Reader {
 			/* final */ let r: Reader = readable as Reader;
@@ -1966,7 +1966,7 @@ impl StrBuilder {
 	/// @param replaceStr  the string to replace with, null means delete range
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn replace(&self, start_index: i32, mut end_index: i32, replace_str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn replace(&mut self, start_index: i32, mut end_index: i32, replace_str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		end_index = self.validate_range(start_index, end_index)?;
 		/* final */ let insert_len: i32 = StringUtils::length(replace_str);
 		self.replace_impl(start_index, end_index, end_index - start_index, replace_str, insert_len);
@@ -1987,7 +1987,7 @@ impl StrBuilder {
 	/// @param replaceCount  the number of times to replace, -1 for replace all
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if start index is invalid
-	pub fn replace(&self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: String, start_index: i32, mut end_index: i32, replace_count: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn replace(&mut self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: &java::lang::String, start_index: i32, mut end_index: i32, replace_count: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		end_index = self.validate_range(start_index, end_index)?;
 		return self.replace_impl(matcher, replace_str, start_index, end_index, replace_count);
 	}
@@ -2012,7 +2012,7 @@ impl StrBuilder {
 	/// @param searchStr  the search string, null causes no action to occur
 	/// @param replaceStr  the replace string, null is equivalent to an empty string
 	/// @return this, to enable chaining
-	pub fn replace_all(&self, search_str: String, replace_str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn replace_all(&mut self, search_str: &java::lang::String, replace_str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* final */ let search_len: i32 = StringUtils::length(search_str);
 		if search_len > 0 {
 			/* final */ let replace_len: i32 = StringUtils::length(replace_str);
@@ -2034,7 +2034,7 @@ impl StrBuilder {
 	/// @param matcher  the matcher to use to find the deletion, null causes no action
 	/// @param replaceStr  the replace string, null is equivalent to an empty string
 	/// @return this, to enable chaining
-	pub fn replace_all(&self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn replace_all(&mut self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.replace(matcher, replace_str, 0, self.size, -1)?;
 	}
 
@@ -2059,7 +2059,7 @@ impl StrBuilder {
 	/// @param searchStr  the search string, null causes no action to occur
 	/// @param replaceStr  the replace string, null is equivalent to an empty string
 	/// @return this, to enable chaining
-	pub fn replace_first(&self, search_str: String, replace_str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn replace_first(&mut self, search_str: &java::lang::String, replace_str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* final */ let search_len: i32 = StringUtils::length(search_str);
 		if search_len > 0 {
 			/* final */ let index: i32 = self.index_of(search_str, 0);
@@ -2080,7 +2080,7 @@ impl StrBuilder {
 	/// @param matcher  the matcher to use to find the deletion, null causes no action
 	/// @param replaceStr  the replace string, null is equivalent to an empty string
 	/// @return this, to enable chaining
-	pub fn replace_first(&self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn replace_first(&mut self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		return self.replace(matcher, replace_str, 0, self.size, 1)?;
 	}
 
@@ -2091,7 +2091,7 @@ impl StrBuilder {
 	/// @param insertStr  the string to replace with, null means delete range
 	/// @param insertLen  the length of the insert string, must be valid
 	/// @throws IndexOutOfBoundsException if any index is invalid
-	fn replace_impl(&mut self, start_index: i32, end_index: i32, remove_len: i32, insert_str: String, insert_len: i32) {
+	fn replace_impl(&mut self, start_index: i32, end_index: i32, remove_len: i32, insert_str: &java::lang::String, insert_len: i32) {
 		/* final */ let new_size: i32 = self.size - remove_len + insert_len;
 		if insert_len != remove_len {
 			self.ensure_capacity(new_size);
@@ -2116,7 +2116,7 @@ impl StrBuilder {
 	/// @param replaceCount  the number of times to replace, -1 for replace all
 	/// @return this, to enable chaining
 	/// @throws IndexOutOfBoundsException if any index is invalid
-	fn replace_impl(&self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: String, from: i32, mut to: i32, mut replace_count: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	fn replace_impl(&mut self, matcher: &org::apache::commons::lang3::text::str_matcher::StrMatcher, replace_str: &java::lang::String, from: i32, mut to: i32, mut replace_count: i32) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if matcher == null || self.size == 0 {
 			return self;
 		}
@@ -2172,7 +2172,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param length  the number of characters to extract, negative returns empty string
 	/// @return the new string
-	pub fn right_string(&self, length: i32) -> String {
+	pub fn right_string(&self, length: i32) -> java::lang::String {
 		if length <= 0 {
 			return StringUtils::EMPTY;
 		}
@@ -2219,7 +2219,7 @@ impl StrBuilder {
 	/// Sets the text to be appended when {@link #appendNewLine() new line} is called.
 	/// @param newLine the new line text, {@code null} means use the system default from {@link System#lineSeparator()}.
 	/// @return {@code this} instance.
-	pub fn set_new_line_text(&mut self, new_line: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn set_new_line_text(&mut self, new_line: &java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		self.newLine = new_line;
 		return self;
 	}
@@ -2227,7 +2227,7 @@ impl StrBuilder {
 	/// Sets the text to be appended when null is added.
 	/// @param nullText  the null text, null means no append
 	/// @return this, to enable chaining
-	pub fn set_null_text(&mut self, mut null_text: String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn set_null_text(&mut self, null_text: &mut java::lang::String) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if StringUtils::is_empty(null_text) {
 			null_text = null;
 		}
@@ -2251,7 +2251,7 @@ impl StrBuilder {
 	/// </p>
 	/// @param str  the string to search for, null returns false
 	/// @return true if the builder starts with the string
-	pub fn starts_with(&self, str: String) -> bool {
+	pub fn starts_with(&self, str: &java::lang::String) -> bool {
 		if str == null {
 			return false;
 		}
@@ -2272,7 +2272,7 @@ impl StrBuilder {
 
 	/// {@inheritDoc}
 	/// @since 3.0
-	pub fn sub_sequence(&self, start_index: i32, end_index: i32) -> /* Java */ java::lang::CharSequence /**/ {
+	pub fn sub_sequence(&self, start_index: i32, end_index: i32) -> java::lang::CharSequence {
 		if start_index < 0 {
 			return Err(StringIndexOutOfBoundsException::new(start_index));
 		}
@@ -2289,7 +2289,7 @@ impl StrBuilder {
 	/// @param start  the start index, inclusive, must be valid
 	/// @return the new string
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn substring(&self, start: i32) -> String {
+	pub fn substring(&self, start: i32) -> java::lang::String {
 		return self.substring(start, self.size);
 	}
 
@@ -2304,7 +2304,7 @@ impl StrBuilder {
 	/// that if too large it is treated as end of string
 	/// @return the new string
 	/// @throws IndexOutOfBoundsException if the index is invalid
-	pub fn substring(&self, start_index: i32, mut end_index: i32) -> String {
+	pub fn substring(&self, start_index: i32, mut end_index: i32) -> java::lang::String {
 		end_index = self.validate_range(start_index, end_index)?;
 		return String::new(self.buffer, start_index, end_index - start_index);
 	}
@@ -2341,14 +2341,14 @@ impl StrBuilder {
 	/// independent of the string builder.
 	/// </p>
 	/// @return the builder as a String
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::new(self.buffer, 0, self.size);
 	}
 
 	/// Gets a StringBuffer version of the string builder, creating a
 	/// new instance each time the method is called.
 	/// @return the builder as a StringBuffer
-	pub fn to_string_buffer(&self) -> /* Java */ java::lang::StringBuffer /**/ {
+	pub fn to_string_buffer(&self) -> java::lang::StringBuffer {
 		return StringBuffer::new(self.size).append(self.buffer, 0, self.size);
 	}
 
@@ -2356,14 +2356,14 @@ impl StrBuilder {
 	/// new instance each time the method is called.
 	/// @return the builder as a StringBuilder
 	/// @since 3.2
-	pub fn to_string_builder(&self) -> /* Java */ java::lang::StringBuilder /**/ {
+	pub fn to_string_builder(&self) -> java::lang::StringBuilder {
 		return StringBuilder::new(self.size).append(self.buffer, 0, self.size);
 	}
 
 	/// Trims the builder by removing characters less than or equal to a space
 	/// from the beginning and end.
 	/// @return this, to enable chaining
-	pub fn trim(&self) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
+	pub fn trim(&mut self) -> org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if self.size == 0 {
 			return self;
 		}
@@ -2414,11 +2414,11 @@ impl StrBuilder {
 	}
 }
 
-impl /* Java */ java::lang::CharSequence /**/ for StrBuilder {}
+impl java::lang::CharSequence for StrBuilder {}
 
-impl /* Java */ java::lang::Appendable /**/ for StrBuilder {}
+impl java::lang::Appendable for StrBuilder {}
 
-impl /* Java */ java::io::Serializable /**/ for StrBuilder {}
+impl java::io::Serializable for StrBuilder {}
 
 impl org::apache::commons::lang3::builder::builder::Builder for StrBuilder {}
 
@@ -2495,11 +2495,11 @@ impl StrBuilderReader {
 	}
 }
 
-impl /* Java */ java::lang::Readable /**/ for StrBuilderReader {}
+impl java::lang::Readable for StrBuilderReader {}
 
-impl /* Java */ java::io::Closeable /**/ for StrBuilderReader {}
+impl java::io::Closeable for StrBuilderReader {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for StrBuilderReader {}
+impl java::lang::AutoCloseable for StrBuilderReader {}
 
 /// Inner class to allow StrBuilder to operate as a tokenizer.
 struct StrBuilderTokenizer;
@@ -2508,7 +2508,7 @@ impl StrBuilderTokenizer {
 	fn new() -> org::apache::commons::lang3::text::str_builder::StrBuilderTokenizer {}
 
 	/// {@inheritDoc}
-	pub fn get_content(&self) -> String {
+	pub fn get_content(&self) -> java::lang::String {
 		/* final */ let str: String = super.get_content();
 		if str == null {
 			return StrBuilder.to_string();
@@ -2517,7 +2517,7 @@ impl StrBuilderTokenizer {
 	}
 
 	/// {@inheritDoc}
-	fn tokenize(&self, chars: &[u16], offset: i32, count: i32) -> Vec<String> {
+	fn tokenize(&self, chars: &[u16], offset: i32, count: i32) -> java::util::List {
 		if chars == null {
 			return super.tokenize(StrBuilder.buffer, 0, &StrBuilder.size());
 		}
@@ -2525,11 +2525,11 @@ impl StrBuilderTokenizer {
 	}
 }
 
-impl /* Java */ java::util::ListIterator /**/ for StrBuilderTokenizer {}
+impl java::util::ListIterator for StrBuilderTokenizer {}
 
-impl /* Java */ java::util::Iterator /**/ for StrBuilderTokenizer {}
+impl java::util::Iterator for StrBuilderTokenizer {}
 
-impl /* Java */ java::lang::Cloneable /**/ for StrBuilderTokenizer {}
+impl java::lang::Cloneable for StrBuilderTokenizer {}
 
 /// Inner class to allow StrBuilder to operate as a writer.
 struct StrBuilderWriter;
@@ -2546,35 +2546,35 @@ impl StrBuilderWriter {
 	}
 
 	/// {@inheritDoc}
-	pub fn write(&self, cbuf: &[u16]) {
+	pub fn write(&mut self, cbuf: &[u16]) {
 		StrBuilder.append(cbuf);
 	}
 
 	/// {@inheritDoc}
-	pub fn write(&self, cbuf: &[u16], off: i32, len: i32) /* thrown(java.lang.StringIndexOutOfBoundsException) */ {
+	pub fn write(&mut self, cbuf: &[u16], off: i32, len: i32) /* thrown(java.lang.StringIndexOutOfBoundsException) */ {
 		StrBuilder.append(cbuf, off, len)?;
 	}
 
 	/// {@inheritDoc}
-	pub fn write(&self, c: i32) {
+	pub fn write(&mut self, c: i32) {
 		StrBuilder.append(c as char);
 	}
 
 	/// {@inheritDoc}
-	pub fn write(&self, str: String) {
+	pub fn write(&mut self, str: &java::lang::String) {
 		StrBuilder.append(str);
 	}
 
 	/// {@inheritDoc}
-	pub fn write(&self, str: String, off: i32, len: i32) /* thrown(java.lang.StringIndexOutOfBoundsException) */ {
+	pub fn write(&mut self, str: &java::lang::String, off: i32, len: i32) /* thrown(java.lang.StringIndexOutOfBoundsException) */ {
 		StrBuilder.append(str, off, len)?;
 	}
 }
 
-impl /* Java */ java::lang::Appendable /**/ for StrBuilderWriter {}
+impl java::lang::Appendable for StrBuilderWriter {}
 
-impl /* Java */ java::io::Closeable /**/ for StrBuilderWriter {}
+impl java::io::Closeable for StrBuilderWriter {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for StrBuilderWriter {}
+impl java::lang::AutoCloseable for StrBuilderWriter {}
 
-impl /* Java */ java::io::Flushable /**/ for StrBuilderWriter {}
+impl java::io::Flushable for StrBuilderWriter {}

@@ -53,4 +53,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for CommonVal
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for CommonValidators {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for CommonValidators {}
+impl java::util::function::BiConsumer for CommonValidators {}

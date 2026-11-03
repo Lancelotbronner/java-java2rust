@@ -34,27 +34,27 @@ use java::util::function::Consumer;
 pub trait MethodDeclaration: com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_body(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_body(&self) -> java::util::Optional;
 	/// Sets the body
 	/// @param body the body, can be null
 	/// @return this, the MethodDeclaration
 	fn set_body(&mut self, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	/// The declaration returned has this schema:
 	/// <p>
 	/// [accessSpecifier] [static] [abstract] [final] [native]
 	/// [synchronized] returnType methodName ([paramType [paramName]])
 	/// [throws exceptionsList]
 	/// @return method declaration as String
-	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> String;
+	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> java::lang::String;
 	/*
 	     * Returns the method descriptor (https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-4.html#jvms-4.3.3)
 	     * The method descriptor for the method: {@code Object m(int i, double d, Thread t) {...}}
 	     * is {@code (IDLjava/lang/Thread;)Ljava/lang/Object;}
 	     * Note that the internal forms of the binary names of Thread and Object are used.
 	     */
-	fn to_descriptor(&self) -> String;
+	fn to_descriptor(&self) -> java::lang::String;
 	/*
 	     * A method in the body of an interface may be declared public or private
 	     * (§6.6). If no access modifier is given, the method is implicitly public.
@@ -74,7 +74,7 @@ pub trait MethodDeclaration: com::github::javaparser::ast::body::callable_declar
 	fn set_native(&self, set: bool) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn set_synchronized(&self, set: bool) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn set_default(&self, set: bool) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
-	fn remove_body(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn remove_body(&mut self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 }
 
@@ -86,7 +86,7 @@ pub struct MethodDeclaration {
 	parameters: com::github::javaparser::ast::node_list::NodeList,
 	thrown_exceptions: com::github::javaparser::ast::node_list::NodeList,
 	receiver_parameter: com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter,
-	type_: com::github::javaparser::ast::type::type::Type,
+	r#type: com::github::javaparser::ast::type::type::Type,
 	body: com::github::javaparser::ast::stmt::block_stmt::BlockStmt,
 }
 
@@ -127,10 +127,10 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -203,7 +203,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -215,7 +215,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -225,7 +225,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 				return true;
 			}
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -239,7 +239,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -249,7 +249,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -261,7 +261,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.accept(CloneVisitor::new(), null) as MethodDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::method_declaration_meta_model::MethodDeclarationMetaModel { JavaParserMetaModel::methodDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -269,7 +269,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -279,7 +279,7 @@ impl com::github::javaparser::ast::node::Node for MethodDeclaration {
 				return true;
 			}
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -409,36 +409,36 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for M
 	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_type_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn to_type_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_field_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_method_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_type_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_record_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_callable_declaration(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_initializer_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_declaration(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_type_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn is_record_declaration(&self) -> bool { false }
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
 impl com::github::javaparser::ast::body::callable_declaration::CallableDeclaration for MethodDeclaration {
@@ -455,7 +455,7 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 	fn set_thrown_exceptions(&self, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_thrown_exceptions(thrown_exceptions)? }
 	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList { self.type_parameters }
 	fn set_type_parameters(&self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_type_parameters(type_parameters)? }
-	fn append_throws_if_requested(&self, including_throws: bool) -> String {
+	fn append_throws_if_requested(&self, including_throws: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if including_throws {
 			let mut first_throw: bool = true;
@@ -471,18 +471,18 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		}
 		return sb.toString();
 	}
-	fn get_signature(&self) -> com::github::javaparser::ast::body::callable_declaration::Signature { Signature::new(&self.get_name().get_identifier(), &self.get_parameters().stream().map(self::getTypeWithVarargsAsArray).map(self::stripGenerics).map(self::stripAnnotations).collect(&/* Java */ java::util::stream::Collectors /**/::toList())) }
-	fn strip_annotations(&self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type {
-		if type_ instanceof NodeWithAnnotations {
-			(type_ as NodeWithAnnotations).set_annotations(NodeList::new());
+	fn get_signature(&self) -> com::github::javaparser::ast::body::callable_declaration::Signature { Signature::new(&self.get_name().get_identifier(), &self.get_parameters().stream().map(self::getTypeWithVarargsAsArray).map(self::stripGenerics).map(self::stripAnnotations).collect(&java::util::stream::Collectors::toList())) }
+	fn strip_annotations(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type {
+		if r#type instanceof NodeWithAnnotations {
+			(r#type as NodeWithAnnotations).set_annotations(NodeList::new());
 		}
-		return type_;
+		return r#type;
 	}
-	fn strip_generics(&self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type {
-		if type_ instanceof NodeWithTypeArguments {
-			(type_ as NodeWithTypeArguments).set_type_arguments(null as NodeList<Type>);
+	fn strip_generics(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type {
+		if r#type instanceof NodeWithTypeArguments {
+			(r#type as NodeWithTypeArguments).set_type_arguments(null as NodeList<Type>);
 		}
-		return type_;
+		return r#type;
 	}
 	fn get_type_with_varargs_as_array(&self, p: &com::github::javaparser::ast::body::parameter::Parameter) -> com::github::javaparser::ast::type::type::Type {
 		/*  A signature includes the varargs ellipsis.
@@ -494,7 +494,7 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		}
 		return t;
 	}
-	fn get_receiver_parameter(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.receiver_parameter) }
+	fn get_receiver_parameter(&self) -> java::util::Optional { Optional::ofNullable(self.receiver_parameter) }
 	fn set_receiver_parameter(&mut self, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> T {
 		if receiver_parameter == self.receiverParameter {
 			return self as T;
@@ -507,7 +507,7 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		self.set_as_parent_node_of(receiver_parameter);
 		return self as T;
 	}
-	fn remove_receiver_parameter(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self.set_receiver_parameter(null as ReceiverParameter) }
+	fn remove_receiver_parameter(&mut self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self.set_receiver_parameter(null as ReceiverParameter) }
 	/*
 	     * Returns true if the method has a variable number of arguments
 	     */
@@ -521,7 +521,7 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 impl com::github::javaparser::ast::body::method_declaration::MethodDeclaration for MethodDeclaration {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_body(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.body) }
+	fn get_body(&self) -> java::util::Optional { Optional::ofNullable(self.body) }
 	/// Sets the body
 	/// @param body the body, can be null
 	/// @return this, the MethodDeclaration
@@ -537,18 +537,18 @@ impl com::github::javaparser::ast::body::method_declaration::MethodDeclaration f
 		self.set_as_parent_node_of(body);
 		return self;
 	}
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.type_ }
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_)?;
-		if type_ == self.type {
+	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, type_);
+		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
-		self.type = type_;
-		self.set_as_parent_node_of(type_);
+		self.type = r#type;
+		self.set_as_parent_node_of(r#type);
 		return self;
 	}
 	/// The declaration returned has this schema:
@@ -557,7 +557,7 @@ impl com::github::javaparser::ast::body::method_declaration::MethodDeclaration f
 	/// [synchronized] returnType methodName ([paramType [paramName]])
 	/// [throws exceptionsList]
 	/// @return method declaration as String
-	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> String {
+	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if including_modifiers {
 			let access_specifier: AccessSpecifier = self.get_access_specifier();
@@ -608,7 +608,7 @@ impl com::github::javaparser::ast::body::method_declaration::MethodDeclaration f
 	     * is {@code (IDLjava/lang/Thread;)Ljava/lang/Object;}
 	     * Note that the internal forms of the binary names of Thread and Object are used.
 	     */
-	fn to_descriptor(&self) -> String {
+	fn to_descriptor(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append("(");
 		for i in 0..self.get_parameters().size() {
@@ -637,7 +637,7 @@ impl com::github::javaparser::ast::body::method_declaration::MethodDeclaration f
 	fn set_native(&self, set: bool) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Modifier::Keyword::NATIVE, set) }
 	fn set_synchronized(&self, set: bool) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Modifier::Keyword::SYNCHRONIZED, set) }
 	fn set_default(&self, set: bool) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Modifier::Keyword::DEFAULT, set) }
-	fn remove_body(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_body(null as BlockStmt) }
+	fn remove_body(&mut self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_body(null as BlockStmt) }
 	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedMethodDeclaration.class) }
 }
 
@@ -646,25 +646,25 @@ impl MethodDeclaration {
 		this(null, NodeList::new(), NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new(), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, NodeList::new(), NodeList::new(), type_, SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		this(null, modifiers, NodeList::new(), NodeList::new(), r#type, SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: String, type_: &com::github::javaparser::ast::type::type::Type, parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, NodeList::new(), NodeList::new(), type_, SimpleName::new(name), parameters, NodeList::new(), BlockStmt::new(), null);
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String, r#type: &com::github::javaparser::ast::type::type::Type, parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		this(null, modifiers, NodeList::new(), NodeList::new(), r#type, SimpleName::new(name), parameters, NodeList::new(), BlockStmt::new(), null);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, annotations, type_parameters, type_, name, parameters, thrown_exceptions, body, null);
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		this(null, modifiers, annotations, type_parameters, r#type, name, parameters, thrown_exceptions, body, null);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, annotations, type_parameters, type_, name, parameters, thrown_exceptions, body, receiver_parameter);
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		this(null, modifiers, annotations, type_parameters, r#type, name, parameters, thrown_exceptions, body, receiver_parameter);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, body: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		super(token_range, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
-		self.set_type(type_);
+		self.set_type(r#type);
 		self.set_body(body);
 		self.custom_initialization();
 	}
@@ -718,7 +718,7 @@ impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for MethodDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for MethodDeclaration {}
+impl java::lang::Cloneable for MethodDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for MethodDeclaration {}
 

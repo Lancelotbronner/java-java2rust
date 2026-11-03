@@ -17,7 +17,7 @@ pub enum LineSeparator {
 }
 
 impl LineSeparator {
-	pub fn text(self) -> String {
+	pub fn text(self) -> java::lang::String {
 		match self {
 			LineSeparator::Cr => "\r",
 			LineSeparator::Lf => "\n",
@@ -30,7 +30,7 @@ impl LineSeparator {
 		}
 	}
 
-	pub fn description(self) -> String {
+	pub fn description(self) -> java::lang::String {
 		match self {
 			LineSeparator::Cr => "CR (\\r)",
 			LineSeparator::Lf => "LF (\\n)",

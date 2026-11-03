@@ -34,7 +34,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	/// In this case the ancestor is Comparable&lt;String&gt;
 	/// @return The list of resolved ancestors.
 	/// @throws UnsolvedSymbolException if some ancestor could not be resolved.
-	fn get_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
+	fn get_ancestors(&self) -> java::util::List {
 		return self.get_ancestors(false);
 	}
 
@@ -50,14 +50,14 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	/// @return The list of resolved ancestors.
 	/// @throws UnsolvedSymbolException if some ancestor could not be resolved and {@code acceptIncompleteList} is set to
 	/// {@code false}.
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType>;
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List;
 
 	/// The list of all the ancestors of the current declaration, direct and indirect.
 	/// This list does not contains duplicates with the exact same type parameters.
 	/// For example
 	/// if A inherits from B, and B inherits from C and implements D, and C inherits from E
 	/// By default the traversal is depth first
-	fn get_all_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
+	fn get_all_ancestors(&self) -> java::util::List {
 		return self.get_all_ancestors(self.depth_first_func);
 	}
 
@@ -66,7 +66,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	/// For example
 	/// if A inherits from B, and B inherits from C and implements D, and C inherits from E
 	/// Apply the specified traversal
-	fn get_all_ancestors(&self, traverser: &/* Java */ java::util::function::Function /**/) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
+	fn get_all_ancestors(&self, traverser: &java::util::function::Function) -> java::util::List {
 		return traverser.apply(self);
 	}
 
@@ -82,7 +82,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	/// <p>
 	/// When calling getField("field") on Foo I should get a FieldDeclaration with type E, while calling it on
 	/// Bar I should get a FieldDeclaration with type String.
-	fn get_field(&self, name: String) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	fn get_field(&self, name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
 		let field: Optional<ResolvedFieldDeclaration> = self.get_all_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
 		if field.isPresent() {
 			return field.get();
@@ -91,7 +91,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	}
 
 	/// Consider only field or inherited field which is not private.
-	fn get_visible_field(&self, name: String) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	fn get_visible_field(&self, name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
 		let field: Optional<ResolvedFieldDeclaration> = self.get_visible_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
 		if field.isPresent() {
 			return field.get();
@@ -100,35 +100,35 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	}
 
 	/// Has this type a field with the given name?
-	fn has_field(&self, name: String) -> bool {
+	fn has_field(&self, name: &java::lang::String) -> bool {
 		return self.get_all_fields().stream().anyMatch(|f| f.get_name().equals(name));
 	}
 
 	/// Either a declared field or inherited field which is not private.
-	fn has_visible_field(&self, name: String) -> bool {
+	fn has_visible_field(&self, name: &java::lang::String) -> bool {
 		return self.get_visible_fields().stream().anyMatch(|f| f.get_name().equals(name));
 	}
 
 	/// Return a list of all fields, either declared in this declaration or inherited.
-	fn get_all_fields(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration>;
+	fn get_all_fields(&self) -> java::util::List;
 
 	/// Return a list of all fields declared and the inherited ones which are not private.
-	fn get_visible_fields(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {
+	fn get_visible_fields(&self) -> java::util::List {
 		return self.get_all_fields().stream().filter(|f| f.declaring_type().equals(self) || f.access_specifier() != AccessSpecifier::PRIVATE).collect(&Collectors::toList());
 	}
 
 	/// Return a list of all the non static fields, either declared or inherited.
-	fn get_all_non_static_fields(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {
+	fn get_all_non_static_fields(&self) -> java::util::List {
 		return self.get_all_fields().stream().filter(|it| !it.is_static()).collect(&Collectors::toList());
 	}
 
 	/// Return a list of all the static fields, either declared or inherited.
-	fn get_all_static_fields(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {
+	fn get_all_static_fields(&self) -> java::util::List {
 		return self.get_all_fields().stream().filter(|it| it.is_static()).collect(&Collectors::toList());
 	}
 
 	/// Return a list of all the fields declared in this type.
-	fn get_declared_fields(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {
+	fn get_declared_fields(&self) -> java::util::List {
 		return self.get_all_fields().stream().filter(|it| it.declaring_type().get_qualified_name().equals(&self.get_qualified_name())).collect(&Collectors::toList());
 	}
 
@@ -136,18 +136,18 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	// / Methods
 	// /
 	/// Return a list of all the methods declared in this type declaration.
-	fn get_declared_methods(&self) -> HashSet<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration>;
+	fn get_declared_methods(&self) -> java::util::Set;
 
 	/// Return a list of all the methods declared of this type declaration, either declared or inherited.
 	/// Note that it should not include overridden methods.
-	fn get_all_methods(&self) -> HashSet<com::github::javaparser::resolution::method_usage::MethodUsage>;
+	fn get_all_methods(&self) -> java::util::Set;
 
 	// /
 	// / Assignability
 	// /
 	/// Can we assign instances of the given type to variables having the type defined
 	/// by this declaration?
-	fn is_assignable_by(&self, type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
+	fn is_assignable_by(&self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
 
 	/// Can we assign instances of the type defined by this declaration to variables having the type defined
 	/// by the given type?
@@ -163,12 +163,12 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	// / Annotations
 	// /
 	/// Has the type at least one annotation declared having the specified qualified name?
-	fn has_directly_annotation(&self, qualified_name: String) -> bool;
+	fn has_directly_annotation(&self, qualified_name: &java::lang::String) -> bool;
 
 	/// Has the type at least one annotation declared or inherited having the specified qualified name?
 	/// By default, the subclasses do not inherit the annotation declared on the parent class.
 	/// However, there is a way to propagate particular annotations throughout the class hierarchy using the @Inherited annotation.
-	fn has_annotation(&self, qualified_name: String) -> bool {
+	fn has_annotation(&self, qualified_name: &java::lang::String) -> bool {
 		if self.has_directly_annotation(qualified_name) {
 			return true;
 		}
@@ -176,18 +176,18 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	}
 
 	/// Returns true if the specified annotation is inheritable.
-	fn is_inherited_annotation(&self, name: String) -> bool {
+	fn is_inherited_annotation(&self, name: &java::lang::String) -> bool {
 		let declaration: Optional<ResolvedAnnotationDeclaration> = self.get_declared_annotation(name);
 		return declaration.isPresent() && declaration.get().is_inheritable();
 	}
 
 	/// Returns the resolved annotation corresponding to the specified name and declared in this type declaration.
-	fn get_declared_annotation(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	fn get_declared_annotation(&self, name: &java::lang::String) -> java::util::Optional {
 		return self.get_declared_annotations()?.stream().filter(|annotation| annotation.get_qualified_name().endsWith(name)).findFirst();
 	}
 
 	/// Return a collection of all annotations declared in this type declaration.
-	fn get_declared_annotations(&self) -> HashSet<com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration> {
+	fn get_declared_annotations(&self) -> java::util::Set {
 		return Err(UnsupportedOperationException::new(format!("Getting declared annotation is not supproted on this type {a0 = self.get_name()}")));
 	}
 
@@ -198,7 +198,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	// /
 	// / Type parameters
 	// /
-	fn find_type_parameter(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	fn find_type_parameter(&self, name: &java::lang::String) -> java::util::Optional {
 		for tp in self.get_type_parameters() {
 			if tp.get_name().equals(name) {
 				return Optional::of(tp);
@@ -210,7 +210,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 		return Optional::empty();
 	}
 
-	fn get_constructors(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration>;
+	fn get_constructors(&self) -> java::util::List;
 
 	/// We don't make this _ex_plicit in the data representation because that would affect codegen
 	/// and make everything generate like {@code <T extends Object>} instead of {@code <T>}

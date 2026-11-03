@@ -37,7 +37,7 @@ pub trait NodeWithStatements<N: com::github::javaparser::ast::node::Node> {
 	}
 
 	/// It will use {@link JavaParser#parseStatement(String)} inside, so it should end with a semicolon
-	fn add_statement(&self, statement: String) -> N {
+	fn add_statement(&self, statement: &java::lang::String) -> N {
 		return self.add_statement(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_statement(statement));
 	}
 
@@ -61,7 +61,7 @@ pub trait NodeWithStatements<N: com::github::javaparser::ast::node::Node> {
 		return self.add_and_get_statement(statement);
 	}
 
-	fn add_and_get_statement(&self, statement: String) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+	fn add_and_get_statement(&self, statement: &java::lang::String) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
 		return self.add_and_get_statement(NameExpr::new(statement));
 	}
 

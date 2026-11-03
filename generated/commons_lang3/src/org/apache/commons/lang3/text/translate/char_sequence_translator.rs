@@ -16,13 +16,11 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 pub struct CharSequenceTranslator;
 
 impl CharSequenceTranslator {
-	static HEX_DIGITS: &[u16] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
-
 	/// Returns an upper case hexadecimal {@link String} for the given
 	/// character.
 	/// @param codePoint The code point to convert.
 	/// @return An upper case hexadecimal {@link String}.
-	pub fn hex(code_point: i32) -> String {
+	pub fn hex(code_point: i32) -> java::lang::String {
 		return Integer::toHexString(code_point).toUpperCase(Locale::ENGLISH);
 	}
 
@@ -32,7 +30,7 @@ impl CharSequenceTranslator {
 	/// Helper for non-Writer usage.
 	/// @param input CharSequence to be translated.
 	/// @return String output of translation.
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/) -> String {
+	pub fn translate(&self, input: &java::lang::CharSequence) -> java::lang::String {
 		if input == null {
 			unimplemented!();
 		}
@@ -63,14 +61,14 @@ impl CharSequenceTranslator {
 	/// @param out Writer to translate the text to.
 	/// @return int count of code points consumed.
 	/// @throws IOException if and only if the Writer produces an IOException.
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {}
+	pub fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {}
 
 	/// Translate an input onto a Writer. This is intentionally final as its algorithm is
 	/// tightly coupled with the abstract method of this class.
 	/// @param input CharSequence that is being translated.
 	/// @param writer Writer to translate the text to.
 	/// @throws IOException if and only if the Writer produces an IOException.
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, writer: &/* Java */ java::io::Writer /**/) /* thrown(java.io.IOException) */ {
+	pub fn translate(&self, input: &java::lang::CharSequence, writer: &java::io::Writer) /* thrown(java.io.IOException) */ {
 		Objects::requireNonNull(writer, "writer");
 		if input == null {
 			return;
@@ -111,3 +109,5 @@ impl CharSequenceTranslator {
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
 	}
 }
+
+static HEX_DIGITS: &[u16] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];

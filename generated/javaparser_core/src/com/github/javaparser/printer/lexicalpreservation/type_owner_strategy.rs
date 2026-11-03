@@ -24,14 +24,14 @@ use java::util::Optional;
 struct TypeOwnerStrategy;
 
 impl TypeOwnerStrategy {
-	pub fn detect(&self, node: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	pub fn detect(&self, node: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Check if this strategy applies
-		let type_: Type = self.find_type_node(node);
-		if type_ == null {
+		let r#type: Type = self.find_type_node(node);
+		if r#type == null {
 			return Optional::empty();
 		}
 		// Find the owner
-		let owner: Node = self.find_type_owner(type_);
+		let owner: Node = self.find_type_owner(r#type);
 		return Optional::ofNullable(owner);
 	}
 
@@ -64,8 +64,8 @@ impl TypeOwnerStrategy {
 	/// declaration.
 	/// @param type the type node (never null)
 	/// @return the token owner, or the type itself if no owner found
-	fn find_type_owner(&self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::node::Node {
-		let mut current: Node = type_;
+	fn find_type_owner(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::node::Node {
+		let mut current: Node = r#type;
 		while current != null {
 			let parent: Node = current.get_parent_node().orElse(null);
 			if parent == null {
@@ -80,7 +80,7 @@ impl TypeOwnerStrategy {
 			current = parent;
 		}
 		// Fallback: type owns its own tokens
-		return type_;
+		return r#type;
 	}
 
 	// ========================================================================
@@ -91,7 +91,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_variable_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn check_variable_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Local variable declaration
 		if parent instanceof VariableDeclarationExpr {
 			return Optional::of(parent);
@@ -111,7 +111,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_parameter_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn check_parameter_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Method/constructor parameter
 		if parent instanceof Parameter {
 			return Optional::of(parent);
@@ -127,7 +127,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_method_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn check_method_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Method return type
 		if parent instanceof MethodDeclaration {
 			let method: MethodDeclaration = parent as MethodDeclaration;
@@ -154,7 +154,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_class_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn check_class_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Class or interface declaration
 		if parent instanceof ClassOrInterfaceDeclaration {
 			let class_decl: ClassOrInterfaceDeclaration = parent as ClassOrInterfaceDeclaration;
@@ -194,7 +194,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_expression_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn check_expression_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Cast expression: (String) obj
 		if parent instanceof CastExpr {
 			let cast: CastExpr = parent as CastExpr;
@@ -227,7 +227,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_statement_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn check_statement_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Explicit constructor invocation: this(...), super(...)
 		if parent instanceof ExplicitConstructorInvocationStmt {
 			return Optional::of(parent);
@@ -242,9 +242,9 @@ impl TypeOwnerStrategy {
 	/// @param types the list of types to check
 	/// @param node the node to search for
 	/// @return true if node is in the list or is a descendant of a type in the list
-	fn is_in_type_list(&self, types: Vec<com::github::javaparser::ast::type::type::Type>, node: &com::github::javaparser::ast::node::Node) -> bool {
-		for type_ in types {
-			if type_.equals(node) || self.is_ancestor_of(type_, node) {
+	fn is_in_type_list(&self, types: &java::util::List, node: &com::github::javaparser::ast::node::Node) -> bool {
+		for r#type in types {
+			if r#type.equals(node) || self.is_ancestor_of(r#type, node) {
 				return true;
 			}
 		}

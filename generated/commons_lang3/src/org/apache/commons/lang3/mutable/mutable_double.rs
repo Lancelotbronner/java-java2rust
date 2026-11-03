@@ -17,7 +17,7 @@ pub struct MutableDouble {
 }
 
 impl MutableDouble {
-	static serialVersionUID: i64 = 1587163916;
+	const serialVersionUID: i64 = 1587163916;
 
 	pub fn new() -> org::apache::commons::lang3::mutable::mutable_double::MutableDouble {}
 
@@ -25,11 +25,11 @@ impl MutableDouble {
 		self.value = value;
 	}
 
-	pub fn new(value: &/* Java */ java::lang::Number /**/) -> org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
+	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
 		self.value = value.doubleValue();
 	}
 
-	pub fn new(value: String) -> org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
+	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
 		self.value = Double::parseDouble(value);
 	}
 
@@ -44,7 +44,7 @@ impl MutableDouble {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn add(&mut self, operand: &java::lang::Number) {
 		self.value += operand.doubleValue();
 	}
 
@@ -64,7 +64,7 @@ impl MutableDouble {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &/* Java */ java::lang::Number /**/) -> f64 {
+	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> f64 {
 		self.value += operand.doubleValue();
 		return self.value;
 	}
@@ -119,7 +119,7 @@ impl MutableDouble {
 	/// </ul>
 	/// @param obj the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj instanceof MutableDouble && Double::doubleToLongBits((obj as MutableDouble).value) == Double::doubleToLongBits(self.value);
 	}
 
@@ -146,7 +146,7 @@ impl MutableDouble {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &/* Java */ java::lang::Number /**/) -> f64 {
+	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> f64 {
 		/* final */ let last: f64 = self.value;
 		self.value += operand.doubleValue();
 		return last;
@@ -175,7 +175,7 @@ impl MutableDouble {
 	/// Gets the value as a Double instance.
 	/// @return the value as a Double, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> f64 {
+	pub fn get_value(&self) -> java::lang::Double {
 		return Double::valueOf(self.value);
 	}
 
@@ -235,7 +235,7 @@ impl MutableDouble {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &/* Java */ java::lang::Number /**/) {
+	pub fn set_value(&mut self, value: &java::lang::Number) {
 		self.value = value.doubleValue();
 	}
 
@@ -250,27 +250,27 @@ impl MutableDouble {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn subtract(&mut self, operand: &java::lang::Number) {
 		self.value -= operand.doubleValue();
 	}
 
 	/// Gets this mutable as an instance of Double.
 	/// @return a Double instance containing the value from this mutable, never null.
-	pub fn to_double(&self) -> f64 {
+	pub fn to_double(&self) -> java::lang::Double {
 		return Double::valueOf(&self.double_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl /* Java */ java::lang::Comparable /**/ for MutableDouble {}
+impl java::lang::Comparable for MutableDouble {}
 
 impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableDouble {}
 
-impl /* Java */ java::util::function::Supplier /**/ for MutableDouble {}
+impl java::util::function::Supplier for MutableDouble {}
 
-impl /* Java */ java::io::Serializable /**/ for MutableDouble {}
+impl java::io::Serializable for MutableDouble {}

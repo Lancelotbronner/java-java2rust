@@ -10,7 +10,7 @@ use crate::com::github::javaparser::utils::LineSeparator;
 
 pub struct CsmToken {
 	token_type: i32,
-	content: String,
+	content: java::lang::String,
 }
 
 impl CsmToken {
@@ -18,7 +18,7 @@ impl CsmToken {
 		return self.token_type;
 	}
 
-	pub fn get_content(&self) -> String {
+	pub fn get_content(&self) -> java::lang::String {
 		return self.content;
 	}
 
@@ -37,7 +37,7 @@ impl CsmToken {
 		}
 	}
 
-	pub fn new(token_type: i32, content: String) -> com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
+	pub fn new(token_type: i32, content: &java::lang::String) -> com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
 		self.tokenType = token_type;
 		self.content = content;
 	}
@@ -50,11 +50,11 @@ impl CsmToken {
 		}
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), self.content);
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}

@@ -122,10 +122,10 @@ impl com::github::javaparser::ast::node::Node for FieldDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -242,7 +242,7 @@ impl com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -270,7 +270,7 @@ impl com::github::javaparser::ast::node::Node for FieldDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.accept(CloneVisitor::new(), null) as FieldDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::field_declaration_meta_model::FieldDeclarationMetaModel { JavaParserMetaModel::fieldDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -422,36 +422,36 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for F
 	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_type_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_type_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_field_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_method_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_type_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_record_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_callable_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_declaration(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_initializer_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_type_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn is_record_declaration(&self) -> bool { false }
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
 impl com::github::javaparser::ast::body::field_declaration::FieldDeclaration for FieldDeclaration {
@@ -589,8 +589,8 @@ impl FieldDeclaration {
 		self.custom_initialization();
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: String) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		this(&com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?, VariableDeclarator::new(type_, &com::github::javaparser::utils::utils::Utils::assert_not_null(name)?));
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		this(&com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?, VariableDeclarator::new(r#type, &com::github::javaparser::utils::utils::Utils::assert_not_null(name)?));
 	}
 }
 
@@ -622,7 +622,7 @@ impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for FieldDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for FieldDeclaration {}
+impl java::lang::Cloneable for FieldDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for FieldDeclaration {}
 

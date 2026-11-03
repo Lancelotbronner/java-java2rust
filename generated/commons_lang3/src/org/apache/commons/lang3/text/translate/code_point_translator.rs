@@ -14,21 +14,21 @@ pub struct CodePointTranslator;
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for CodePointTranslator {
 	/// Implements translate to map onto the abstract translate(int, Writer) method.
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let code_point: i32 = Character::codePointAt(input, index);
 		/* final */ let consumed: bool = self.translate(code_point, out);
 		return if consumed { 1 } else { 0 };
 	}
 	/// Implements translate to map onto the abstract translate(int, Writer) method.
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let code_point: i32 = Character::codePointAt(input, index);
 		/* final */ let consumed: bool = self.translate(code_point, out);
 		return if consumed { 1 } else { 0 };
 	}
 	/// Implements translate to map onto the abstract translate(int, Writer) method.
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let code_point: i32 = Character::codePointAt(input, index);
 		/* final */ let consumed: bool = self.translate(code_point, out);
 		return if consumed { 1 } else { 0 };

@@ -5,7 +5,7 @@ use java::util::List;
 
 /// A validator that will call a collection of validators.
 pub struct Validators {
-	validators: Vec<com::github::javaparser::ast::validator::validator::Validator>,
+	validators: java::util::List,
 }
 
 impl Validators {
@@ -13,7 +13,7 @@ impl Validators {
 		self.validators.addAll(&Arrays::asList(validators));
 	}
 
-	pub fn get_validators(&self) -> Vec<com::github::javaparser::ast::validator::validator::Validator> {
+	pub fn get_validators(&self) -> java::util::List {
 		return self.validators;
 	}
 
@@ -44,4 +44,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Validator
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Validators {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Validators {}
+impl java::util::function::BiConsumer for Validators {}

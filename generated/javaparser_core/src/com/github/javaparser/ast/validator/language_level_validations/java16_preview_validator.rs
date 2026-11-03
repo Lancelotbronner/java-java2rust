@@ -24,4 +24,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java16Pre
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java16PreviewValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java16PreviewValidator {}
+impl java::util::function::BiConsumer for Java16PreviewValidator {}

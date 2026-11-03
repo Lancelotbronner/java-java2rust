@@ -73,7 +73,7 @@ impl CompareToBuilder {
 	/// @param builder  {@link CompareToBuilder} to append to
 	/// @param useTransients  whether to compare transient fields
 	/// @param excludeFields  fields to exclude
-	fn reflection_append(lhs: (), rhs: (), clazz: &/* Java */ java::lang::Class /**/, builder: &org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder, use_transients: bool, exclude_fields: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn reflection_append(lhs: &java::lang::Object, rhs: &java::lang::Object, clazz: &java::lang::Class, builder: &org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder, use_transients: bool, exclude_fields: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let fields: [Field; _] = clazz.getDeclaredFields();
 		AccessibleObject::setAccessible(fields, true);
 		{
@@ -110,7 +110,7 @@ impl CompareToBuilder {
 	/// {@code null}
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn reflection_compare(lhs: (), rhs: ()) -> i32 {
+	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object) -> i32 {
 		return org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, false, null)?;
 	}
 
@@ -136,7 +136,7 @@ impl CompareToBuilder {
 	/// (but not both) is {@code null}
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn reflection_compare(lhs: (), rhs: (), compare_transients: bool) -> i32 {
+	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, compare_transients: bool) -> i32 {
 		return org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, compare_transients, null)?;
 	}
 
@@ -166,7 +166,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.2 (2.0 as {@code reflectionCompare(Object, Object, boolean, Class)})
-	pub fn reflection_compare(lhs: (), rhs: (), compare_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, exclude_fields: &[String]) -> i32 {
+	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, compare_transients: bool, reflect_up_to_class: &java::lang::Class, exclude_fields: &[java::lang::String]) -> i32 {
 		if lhs == rhs {
 			return 0;
 		}
@@ -208,7 +208,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.2
-	pub fn reflection_compare(lhs: (), rhs: (), exclude_fields: &/* Java */ java::util::Collection /**/) -> i32 {
+	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &java::util::Collection) -> i32 {
 		return org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
@@ -235,7 +235,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.2
-	pub fn reflection_compare(lhs: (), rhs: (), exclude_fields: &[String]) -> i32 {
+	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &[java::lang::String]) -> i32 {
 		return org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, false, null, exclude_fields)?;
 	}
 
@@ -641,7 +641,7 @@ impl CompareToBuilder {
 	/// @return {@code this} instance.
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn append(&self, lhs: (), rhs: ()) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
 		return self.append(lhs, rhs, null);
 	}
 
@@ -665,7 +665,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.0
-	pub fn append(&mut self, lhs: (), rhs: (), comparator: &/* Java */ java::util::Comparator /**/) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object, comparator: &java::util::Comparator) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -685,10 +685,10 @@ impl CompareToBuilder {
 			self.append_array(lhs, rhs, comparator);
 		} else // the simple case, not an array, just test the element
 		if comparator == null {
-			/* final */ let comparable: Comparable<()> = lhs as Comparable<()>;
+			/* final */ let comparable: Comparable<Object> = lhs as Comparable<Object>;
 			self.comparison = comparable.compareTo(rhs);
 		} else {
-			/* final */ let comparator2: Comparator<()> = comparator as Comparator<()>;
+			/* final */ let comparator2: Comparator<Object> = comparator as Comparator<Object>;
 			self.comparison = comparator2.compare(lhs, rhs);
 		}
 		return self;
@@ -709,7 +709,7 @@ impl CompareToBuilder {
 	/// @return {@code this} instance.
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn append(&self, lhs: &[()], rhs: &[()]) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[java::lang::Object], rhs: &[java::lang::Object]) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
 		return self.append(lhs, rhs, null);
 	}
 
@@ -731,7 +731,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.0
-	pub fn append(&mut self, lhs: &[()], rhs: &[()], comparator: &/* Java */ java::util::Comparator /**/) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[java::lang::Object], rhs: &[java::lang::Object], comparator: &java::util::Comparator) -> org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -813,14 +813,14 @@ impl CompareToBuilder {
 		return self;
 	}
 
-	fn append_array(&self, lhs: (), rhs: (), comparator: &/* Java */ java::util::Comparator /**/) {
+	fn append_array(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object, comparator: &java::util::Comparator) {
 		// throws a ClassCastException if rhs is not the correct array type
 		if lhs instanceof [i64; _] {
-			.append(lhs as [i64; _], rhs as [i64; _]);
+			self.append(lhs as [i64; _], rhs as [i64; _]);
 		} else if lhs instanceof [i32; _] {
-			self.append(lhs as [i32; _], rhs as [i32; _]);
+			.append(lhs as [i32; _], rhs as [i32; _]);
 		} else if lhs instanceof [i16; _] {
-			.append(lhs as [i16; _], rhs as [i16; _]);
+			self.append(lhs as [i16; _], rhs as [i16; _]);
 		} else if lhs instanceof [char; _] {
 			.append(lhs as [char; _], rhs as [char; _]);
 		} else if lhs instanceof [i8; _] {
@@ -828,13 +828,13 @@ impl CompareToBuilder {
 		} else if lhs instanceof [f64; _] {
 			self.append(lhs as [f64; _], rhs as [f64; _]);
 		} else if lhs instanceof [f32; _] {
-			.append(lhs as [f32; _], rhs as [f32; _]);
+			self.append(lhs as [f32; _], rhs as [f32; _]);
 		} else if lhs instanceof [bool; _] {
 			self.append(lhs as [bool; _], rhs as [bool; _]);
 		} else {
 			// not an array of primitives
 			// throws a ClassCastException if rhs is not an array
-			self.append(lhs as [(); _], rhs as [(); _], comparator);
+			self.append(lhs as [Object; _], rhs as [Object; _], comparator);
 		}
 	}
 
@@ -858,7 +858,7 @@ impl CompareToBuilder {
 	/// @return final comparison result as an Integer
 	/// @see #toComparison()
 	/// @since 3.0
-	pub fn build(&self) -> i32 {
+	pub fn build(&self) -> java::lang::Integer {
 		return Integer::valueOf(&self.to_comparison());
 	}
 

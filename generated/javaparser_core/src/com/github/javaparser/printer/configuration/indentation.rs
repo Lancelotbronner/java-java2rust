@@ -1,21 +1,21 @@
 /// This class defines the characteristics of an indentation: the type (space, tabs..) and the size (How many characters must be used to indent the code).
 pub struct Indentation {
-	type_: IndentType,
+	r#type: IndentType,
 	size: i32,
-	formatted_indentation: String = "",
+	formatted_indentation: java::lang::String = "",
 }
 
 impl Indentation {
-	static DEFAULT_SIZE: i32 = 4;
+	const DEFAULT_SIZE: i32 = 4;
 
-	pub fn new(type_: &IndentType, size: i32) -> com::github::javaparser::printer::configuration::indentation::Indentation {
-		self.type = type_;
+	pub fn new(r#type: &IndentType, size: i32) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+		self.type = r#type;
 		self.size = size;
 		self.format();
 	}
 
-	pub fn new(type_: &IndentType) -> com::github::javaparser::printer::configuration::indentation::Indentation {
-		this(type_, self.DEFAULT_SIZE);
+	pub fn new(r#type: &IndentType) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+		this(r#type, self.DEFAULT_SIZE);
 	}
 
 	/*
@@ -34,35 +34,35 @@ impl Indentation {
 	/*
 	     * set the type of the indentation (spaces, tabs...)
 	     */
-	pub fn set_type(&mut self, type_: &IndentType) -> com::github::javaparser::printer::configuration::indentation::Indentation {
-		self.type = type_;
+	pub fn set_type(&mut self, r#type: &IndentType) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+		self.type = r#type;
 		self.format();
 		return self;
 	}
 
 	pub fn get_type(&self) -> IndentType {
-		return self.type_;
+		return self.r#type;
 	}
 
 	/*
 	     * returns the formatted string that represents the identification
 	     */
-	pub fn get_indent(&self) -> String {
+	pub fn get_indent(&self) -> java::lang::String {
 		return self.formatted_indentation;
 	}
 
 	// format the indentation string
 	fn format(&mut self) {
 		let indent_string: StringBuilder = StringBuilder::new();
-		let indent_char: char = self.type_.car;
+		let indent_char: char = self.r#type.car;
 		for i in 0..self.size {
 			indent_string.append(indent_char);
 		}
 		self.formatted_indentation = indent_string.toString();
 	}
 
-	pub fn to_string(&self) -> String {
-		return format!("{a0 = self.type_.name()} size={a1 = self.size}");
+	pub fn to_string(&self) -> java::lang::String {
+		return format!("{a0 = self.r#type.name()} size={a1 = self.size}");
 	}
 }
 
@@ -73,7 +73,7 @@ pub enum IndentType {
 }
 
 impl IndentType {
-	pub fn car(self) -> u16 {
+	pub fn car(self) -> java::lang::Character {
 		match self {
 			IndentType::Spaces => ' ',
 			IndentType::Tabs => '\t',
@@ -89,7 +89,7 @@ impl IndentType {
 		}
 	}
 
-	pub fn get_car(&self) -> u16 {
+	pub fn get_car(&self) -> java::lang::Character {
 		return self.car;
 	}
 

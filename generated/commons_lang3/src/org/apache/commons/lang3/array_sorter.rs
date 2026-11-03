@@ -103,7 +103,7 @@ impl ArraySorter {
 	/// {@link Comparable natural ordering}.
 	/// @return the given array.
 	/// @see Arrays#sort(Object[])
-	pub fn sort<T>(array: &[T], comparator: &/* Java */ java::util::Comparator /**/) -> &[T] {
+	pub fn sort<T>(array: &[T], comparator: &java::util::Comparator) -> &[T] {
 		if array != null {
 			Arrays::sort(array, comparator);
 		}

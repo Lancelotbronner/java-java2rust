@@ -13,11 +13,11 @@ use crate::org::apache::commons::lang3::tuple::Pair;
 pub trait Diff: org::apache::commons::lang3::tuple::pair::Pair {
 	/// Gets the name of the field.
 	/// @return the field name.
-	fn get_field_name(&self) -> String;
+	fn get_field_name(&self) -> java::lang::String;
 	/// Gets the type of the field.
 	/// @return the field type.
 	/// @deprecated Unused, will be removed in 4.0.0.
-	fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/;
+	fn get_type(&self) -> java::lang::reflect::Type;
 	/// Throws {@link UnsupportedOperationException}.
 	/// @param value
 	/// ignored.
@@ -26,8 +26,8 @@ pub trait Diff: org::apache::commons::lang3::tuple::pair::Pair {
 }
 
 pub struct Diff<T> {
-	type_: /* Java */ java::lang::reflect::Type /**/,
-	field_name: String,
+	r#type: java::lang::reflect::Type,
+	field_name: java::lang::String,
 }
 
 impl org::apache::commons::lang3::tuple::pair::Pair for Diff {
@@ -84,24 +84,24 @@ impl org::apache::commons::lang3::tuple::pair::Pair for Diff {
 	/// [fieldname: left-value, right-value]
 	/// </pre>
 	/// @return the string representation.
-	fn to_string(&self) -> String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
+	fn to_string(&self) -> java::lang::String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
 	/// Returns a {@link String} representation of the {@link Diff}, with the
 	/// following format:
 	/// <pre>
 	/// [fieldname: left-value, right-value]
 	/// </pre>
 	/// @return the string representation.
-	fn to_string(&self) -> String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
+	fn to_string(&self) -> java::lang::String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
 }
 
 impl org::apache::commons::lang3::builder::diff::Diff for Diff {
 	/// Gets the name of the field.
 	/// @return the field name.
-	fn get_field_name(&self) -> String { self.field_name }
+	fn get_field_name(&self) -> java::lang::String { self.field_name }
 	/// Gets the type of the field.
 	/// @return the field type.
 	/// @deprecated Unused, will be removed in 4.0.0.
-	fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/ { self.type_ }
+	fn get_type(&self) -> java::lang::reflect::Type { self.r#type }
 	/// Throws {@link UnsupportedOperationException}.
 	/// @param value
 	/// ignored.
@@ -112,21 +112,21 @@ impl org::apache::commons::lang3::builder::diff::Diff for Diff {
 }
 
 impl<T> Diff {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
-	fn new(field_name: String) -> org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: &java::lang::String) -> org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), Diff.class).get(Diff.class.getTypeParameters()[0]), ().class);
+		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), Diff.class).get(Diff.class.getTypeParameters()[0]), Object.class);
 	}
 
-	fn new(field_name: String, type_: &/* Java */ java::lang::reflect::Type /**/) -> org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: &java::lang::String, r#type: &java::lang::reflect::Type) -> org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = Objects::requireNonNull(type_);
+		self.type = Objects::requireNonNull(r#type);
 	}
 }
 
-impl<T> /* Java */ java::util::Map::Entry /**/ for Diff<T> {}
+impl<T> java::util::Map::Entry for Diff<T> {}
 
-impl<T> /* Java */ java::lang::Comparable /**/ for Diff<T> {}
+impl<T> java::lang::Comparable for Diff<T> {}
 
-impl<T> /* Java */ java::io::Serializable /**/ for Diff<T> {}
+impl<T> java::io::Serializable for Diff<T> {}

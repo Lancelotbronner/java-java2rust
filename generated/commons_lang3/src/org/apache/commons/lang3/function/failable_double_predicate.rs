@@ -4,18 +4,18 @@ use java::util::function::DoublePredicate;
 /// A functional interface like {@link DoublePredicate} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableDoublePredicate<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableDoublePredicate<E: java::lang::Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_double_predicate::FailableDoublePredicate {
+	fn false_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_double_predicate::FailableDoublePredicate {
 		return self.FALSE;
 	}
 
 	/// Gets the TRUE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_double_predicate::FailableDoublePredicate {
+	fn true_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_double_predicate::FailableDoublePredicate {
 		return self.TRUE;
 	}
 

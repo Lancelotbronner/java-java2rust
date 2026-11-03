@@ -52,19 +52,17 @@ use crate::org::apache::commons::lang3::Validate;
 /// @param <T> the type
 /// @since 3.2
 pub struct TypeLiteral<T> {
-	value: /* Java */ java::lang::reflect::Type /**/,
-	to_string: String,
+	value: java::lang::reflect::Type,
+	to_string: java::lang::String,
 }
 
 impl<T> TypeLiteral {
-	static T: /* Java */ java::lang::reflect::TypeVariable /**/ = TypeLiteral.class.getTypeParameters()[0];
-
 	fn new() /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::reflect::type_literal::TypeLiteral {
 		self.value = Validate::not_null(&TypeUtils::get_type_arguments(&self.getClass(), TypeLiteral.class).get(self.T), "%s does not assign type parameter %s", &self.getClass(), &TypeUtils::to_long_string(self.T));
 		self.toString = String::format("%s<%s>", &TypeLiteral.class.getSimpleName(), &TypeUtils::to_string(self.value)?);
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -75,7 +73,7 @@ impl<T> TypeLiteral {
 		return TypeUtils::equals(self.value, other.value);
 	}
 
-	pub fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/ {
+	pub fn get_type(&self) -> java::lang::reflect::Type {
 		return self.value;
 	}
 
@@ -83,9 +81,11 @@ impl<T> TypeLiteral {
 		return 37 << 4 | self.value.hashCode();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.to_string;
 	}
 }
 
 impl<T> org::apache::commons::lang3::reflect::typed::Typed for TypeLiteral<T> {}
+
+static T: java::lang::reflect::TypeVariable = TypeLiteral.class.getTypeParameters()[0];

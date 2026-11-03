@@ -17,7 +17,7 @@ pub struct MutableBoolean {
 }
 
 impl MutableBoolean {
-	static serialVersionUID: i64 = -4830728138360036487;
+	const serialVersionUID: i64 = -4830728138360036487;
 
 	pub fn new() -> org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {}
 
@@ -25,7 +25,7 @@ impl MutableBoolean {
 		self.value = value;
 	}
 
-	pub fn new(value: bool) -> org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
+	pub fn new(value: &java::lang::Boolean) -> org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
 		self.value = value.booleanValue();
 	}
 
@@ -48,7 +48,7 @@ impl MutableBoolean {
 	/// {@code boolean} value as this object.
 	/// @param obj  the object to compare with, null returns false
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj instanceof MutableBoolean {
 			return self.value == (obj as MutableBoolean).boolean_value();
 		}
@@ -58,7 +58,7 @@ impl MutableBoolean {
 	/// Gets the value as a Boolean instance.
 	/// @return the value as a Boolean, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> bool {
+	pub fn get_value(&self) -> java::lang::Boolean {
 		return Boolean::valueOf(self.value);
 	}
 
@@ -103,28 +103,28 @@ impl MutableBoolean {
 	/// Sets the value from any Boolean instance.
 	/// @param value  the value to set, not null
 	/// @throws NullPointerException if the object is null
-	pub fn set_value(&mut self, value: bool) {
+	pub fn set_value(&mut self, value: &java::lang::Boolean) {
 		self.value = value.booleanValue();
 	}
 
 	/// Gets this mutable as an instance of Boolean.
 	/// @return a Boolean instance containing the value from this mutable, never null
 	/// @since 2.5
-	pub fn to_boolean(&self) -> bool {
+	pub fn to_boolean(&self) -> java::lang::Boolean {
 		return Boolean::valueOf(&self.boolean_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::valueOf(self.value);
 	}
 }
 
 impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableBoolean {}
 
-impl /* Java */ java::util::function::Supplier /**/ for MutableBoolean {}
+impl java::util::function::Supplier for MutableBoolean {}
 
-impl /* Java */ java::io::Serializable /**/ for MutableBoolean {}
+impl java::io::Serializable for MutableBoolean {}
 
-impl /* Java */ java::lang::Comparable /**/ for MutableBoolean {}
+impl java::lang::Comparable for MutableBoolean {}

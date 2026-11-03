@@ -5,8 +5,6 @@ use crate::com::github::javaparser::resolution::types::ResolvedType;
 pub struct NullType;
 
 impl NullType {
-	pub static INSTANCE: com::github::javaparser::resolution::model::typesystem::null_type::NullType = NullType::new();
-
 	fn new() -> com::github::javaparser::resolution::model::typesystem::null_type::NullType {// prevent instantiation
 	}
 
@@ -22,7 +20,7 @@ impl NullType {
 		return false;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return "null";
 	}
 
@@ -36,3 +34,5 @@ impl NullType {
 }
 
 impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for NullType {}
+
+pub static INSTANCE: com::github::javaparser::resolution::model::typesystem::null_type::NullType = NullType::new();

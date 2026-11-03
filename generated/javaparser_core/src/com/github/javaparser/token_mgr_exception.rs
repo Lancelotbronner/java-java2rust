@@ -25,22 +25,22 @@ pub struct TokenMgrException {
 }
 
 impl TokenMgrException {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
-	pub static LEXICAL_ERROR: i32 = 0;
+	pub const LEXICAL_ERROR: i32 = 0;
 
-	pub static STATIC_LEXER_ERROR: i32 = 1;
+	pub const STATIC_LEXER_ERROR: i32 = 1;
 
-	pub static INVALID_LEXICAL_STATE: i32 = 2;
+	pub const INVALID_LEXICAL_STATE: i32 = 2;
 
-	pub static LOOP_DETECTED: i32 = 3;
+	pub const LOOP_DETECTED: i32 = 3;
 
 	/*
 	   * Ordinals for various reasons why an Error of this type can be thrown.
 	   */
 	/// Replaces unprintable characters by their escaped (or unicode escaped)
 	/// equivalents in the given string
-	fn add_escapes(str: String) -> String {
+	fn add_escapes(str: &java::lang::String) -> java::lang::String {
 		let retval: StringBuilder = StringBuilder::new();
 		for i in 0..str.length() {
 			/* final */ let ch: char = str.charAt(i);
@@ -101,7 +101,7 @@ impl TokenMgrException {
 	/// errorAfter  : prefix that was seen before this error occurred
 	/// curchar     : the offending character
 	/// Note: You can customize the lexical error message by modifying this method.
-	fn lexical_err(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: String, cur_char: i32) -> String {
+	fn lexical_err(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32) -> java::lang::String {
 		let cur_char1: char = cur_char as char;
 		return (format!("Lexical error at line {error_line}, column {error_column}.  Encountered: {a0 = (if e_o_f_seen { "<EOF> " } else { format!("{a0 = (format!("\"{a0 = com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(&String::valueOf(cur_char1))}\""))} ({cur_char}), ") })}after : \"{a1 = com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(error_after)}\""));
 	}
@@ -111,20 +111,20 @@ impl TokenMgrException {
 	/// of end-users concern, so you can return something like :
 	/// "Internal Error : Please file a bug report .... "
 	/// from this method for such cases in the release version of your parser.
-	pub fn get_message(&self) -> String {
+	pub fn get_message(&self) -> java::lang::String {
 		return super.getMessage();
 	}
 
 	pub fn new() -> com::github::javaparser::token_mgr_exception::TokenMgrException {}
 
-	pub fn new(message: String, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
+	pub fn new(message: &java::lang::String, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
 		super(message);
 		self.error_code = reason;
 	}
 
-	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: String, cur_char: i32, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
+	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
 		this(&com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for TokenMgrException {}
+impl java::io::Serializable for TokenMgrException {}

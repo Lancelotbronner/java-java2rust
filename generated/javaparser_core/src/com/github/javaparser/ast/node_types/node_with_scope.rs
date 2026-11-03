@@ -8,7 +8,7 @@ pub trait NodeWithScope: com::github::javaparser::ast::node_types::node_with_tra
 
 	fn set_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> N;
 
-	fn traverse_scope(&self) -> /* Java */ java::util::Optional /**/ {
+	fn traverse_scope(&self) -> java::util::Optional {
 		return Optional::of(&self.get_scope());
 	}
 }

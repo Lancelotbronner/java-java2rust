@@ -15,7 +15,7 @@ pub struct MutableLong {
 }
 
 impl MutableLong {
-	static serialVersionUID: i64 = 62986528375;
+	const serialVersionUID: i64 = 62986528375;
 
 	pub fn new() -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {}
 
@@ -23,11 +23,11 @@ impl MutableLong {
 		self.value = value;
 	}
 
-	pub fn new(value: &/* Java */ java::lang::Number /**/) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
 		self.value = value.longValue();
 	}
 
-	pub fn new(value: String) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
 		self.value = Long::parseLong(value);
 	}
 
@@ -42,7 +42,7 @@ impl MutableLong {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn add(&mut self, operand: &java::lang::Number) {
 		self.value += operand.longValue();
 	}
 
@@ -62,7 +62,7 @@ impl MutableLong {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &/* Java */ java::lang::Number /**/) -> i64 {
+	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> i64 {
 		self.value += operand.longValue();
 		return self.value;
 	}
@@ -100,7 +100,7 @@ impl MutableLong {
 	/// value as this object.
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj instanceof MutableLong {
 			return self.value == (obj as MutableLong).long_value();
 		}
@@ -130,7 +130,7 @@ impl MutableLong {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &/* Java */ java::lang::Number /**/) -> i64 {
+	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> i64 {
 		/* final */ let last: i64 = self.value;
 		self.value += operand.longValue();
 		return last;
@@ -159,7 +159,7 @@ impl MutableLong {
 	/// Gets the value as a Long instance.
 	/// @return the value as a Long, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> i64 {
+	pub fn get_value(&self) -> java::lang::Long {
 		return Long::valueOf(self.value);
 	}
 
@@ -206,7 +206,7 @@ impl MutableLong {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &/* Java */ java::lang::Number /**/) {
+	pub fn set_value(&mut self, value: &java::lang::Number) {
 		self.value = value.longValue();
 	}
 
@@ -221,27 +221,27 @@ impl MutableLong {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn subtract(&mut self, operand: &java::lang::Number) {
 		self.value -= operand.longValue();
 	}
 
 	/// Gets this mutable as an instance of Long.
 	/// @return a Long instance containing the value from this mutable, never null.
-	pub fn to_long(&self) -> i64 {
+	pub fn to_long(&self) -> java::lang::Long {
 		return Long::valueOf(&self.long_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl /* Java */ java::lang::Comparable /**/ for MutableLong {}
+impl java::lang::Comparable for MutableLong {}
 
 impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableLong {}
 
-impl /* Java */ java::util::function::Supplier /**/ for MutableLong {}
+impl java::util::function::Supplier for MutableLong {}
 
-impl /* Java */ java::io::Serializable /**/ for MutableLong {}
+impl java::io::Serializable for MutableLong {}

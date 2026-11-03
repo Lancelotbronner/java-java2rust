@@ -75,4 +75,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java5Vali
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java5Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java5Validator {}
+impl java::util::function::BiConsumer for Java5Validator {}

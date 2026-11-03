@@ -34,7 +34,7 @@ use java::util::Optional;
 pub trait VariableDeclarator: com::github::javaparser::ast::node::Node {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_initializer(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_initializer(&self) -> java::util::Optional;
 	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
 	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 	/// Sets the initializer expression
@@ -44,17 +44,17 @@ pub trait VariableDeclarator: com::github::javaparser::ast::node::Node {
 	/// Will create a {@link NameExpr} with the initializer param
 	/// @param init the initializer expression, can be null
 	/// @return this, the VariableDeclarator
-	fn set_initializer(&self, init: String) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+	fn set_initializer(&mut self, init: &java::lang::String) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-	fn remove_initializer(&self) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+	fn remove_initializer(&mut self) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 }
 
 pub struct VariableDeclarator {
 	name: com::github::javaparser::ast::expr::simple_name::SimpleName,
 	initializer: com::github::javaparser::ast::expr::expression::Expression,
-	type_: com::github::javaparser::ast::type::type::Type,
+	r#type: com::github::javaparser::ast::type::type::Type,
 }
 
 impl com::github::javaparser::ast::node::Node for VariableDeclarator {
@@ -91,10 +91,10 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -167,7 +167,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -179,7 +179,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -193,7 +193,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 			self.set_name(replacement_node as SimpleName)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -207,7 +207,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -217,7 +217,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -229,7 +229,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator { self.accept(CloneVisitor::new(), null) as VariableDeclarator }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::variable_declarator_meta_model::VariableDeclaratorMetaModel { JavaParserMetaModel::variableDeclaratorMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -237,7 +237,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -251,7 +251,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 			self.set_name(replacement_node as SimpleName)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -325,7 +325,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarator {
 impl com::github::javaparser::ast::body::variable_declarator::VariableDeclarator for VariableDeclarator {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_initializer(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.initializer) }
+	fn get_initializer(&self) -> java::util::Optional { Optional::ofNullable(self.initializer) }
 	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
 	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
@@ -370,21 +370,21 @@ impl com::github::javaparser::ast::body::variable_declarator::VariableDeclarator
 		self.set_as_parent_node_of(initializer);
 		return self;
 	}
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.type_ }
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_)?;
-		if type_ == self.type {
+	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, type_);
+		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
-		self.type = type_;
-		self.set_as_parent_node_of(type_);
+		self.type = r#type;
+		self.set_as_parent_node_of(r#type);
 		return self;
 	}
-	fn remove_initializer(&self) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator { self.set_initializer(null as Expression) }
+	fn remove_initializer(&mut self) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator { self.set_initializer(null as Expression) }
 	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedValueDeclaration.class) }
 }
 
@@ -393,25 +393,25 @@ impl VariableDeclarator {
 		this(null, ClassOrInterfaceType::new(), SimpleName::new(), null);
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, variable_name: String) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, type_, SimpleName::new(variable_name), null);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, variable_name: &java::lang::String) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+		this(null, r#type, SimpleName::new(variable_name), null);
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, type_, name, null);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+		this(null, r#type, name, null);
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, variable_name: String, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, type_, SimpleName::new(variable_name), initializer);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, variable_name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+		this(null, r#type, SimpleName::new(variable_name), initializer);
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, type_, name, initializer);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+		this(null, r#type, name, initializer);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		super(token_range);
-		self.set_type(type_);
+		self.set_type(r#type);
 		self.set_name(name);
 		self.set_initializer(initializer);
 		self.custom_initialization();
@@ -424,7 +424,7 @@ impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for VariableDeclarator {}
 
-impl /* Java */ java::lang::Cloneable /**/ for VariableDeclarator {}
+impl java::lang::Cloneable for VariableDeclarator {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for VariableDeclarator {}
 
@@ -439,14 +439,14 @@ impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTo
 struct Anon;
 
 impl Anon {
-	pub fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ()) {
+	pub fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {
 		if property == ObservableProperty::TYPE {
 			let vd: VariableDeclarator = VariableDeclarator;
 			if vd.get_parent_node().isPresent() && vd.get_parent_node().get() instanceof NodeWithVariables {
 				let node_with_variables: NodeWithVariables<?> = vd.get_parent_node().get() as NodeWithVariables<?>;
 				// We calculate the value the property will assume after the change will be completed
 				let current_max_common_type: Optional<Type> = node_with_variables.get_maximum_common_type();
-				let types: Vec<Type> = LinkedList::new();
+				let types: List<Type> = LinkedList::new();
 				let index: i32 = node_with_variables.get_variables().index_of(vd);
 				for i in 0..node_with_variables.get_variables().size() {
 					if i == index {

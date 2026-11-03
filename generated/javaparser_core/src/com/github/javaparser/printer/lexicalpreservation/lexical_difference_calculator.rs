@@ -19,7 +19,7 @@ use java::util;
 struct LexicalDifferenceCalculator;
 
 impl LexicalDifferenceCalculator {
-	fn calculate_list_removal_difference(&self, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement> {
+	fn calculate_list_removal_difference(&self, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32) -> java::util::List {
 		let container: Node = node_list.get_parent_node_for_children();
 		let element: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
 		let original: CalculatedSyntaxModel = self.calculated_syntax_model_for_node(element, container);
@@ -27,12 +27,12 @@ impl LexicalDifferenceCalculator {
 		return DifferenceElementCalculator::new().calculate(original, after);
 	}
 
-	fn calculate_list_addition_difference(&self, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, node_added: &com::github::javaparser::ast::node::Node) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement> {
+	fn calculate_list_addition_difference(&self, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, node_added: &com::github::javaparser::ast::node::Node) -> java::util::List {
 		let container: Node = node_list.get_parent_node_for_children();
 		let element: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
 		let original: CalculatedSyntaxModel = self.calculated_syntax_model_for_node(element, container);
 		let after: CalculatedSyntaxModel = self.calculated_syntax_model_after_list_addition(element, observable_property, node_list, index, node_added);
-		let difference_elements: Vec<DifferenceElement> = DifferenceElementCalculator::new().calculate(original, after);
+		let difference_elements: List<DifferenceElement> = DifferenceElementCalculator::new().calculate(original, after);
 		// Set the line separator character tokens
 		let line_separator: LineSeparator = container.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 		self.replace_eol_tokens(difference_elements, line_separator);
@@ -42,7 +42,7 @@ impl LexicalDifferenceCalculator {
 	/*
 	     * Replace EOL token in the list of {@code DifferenceElement} by the specified line separator
 	     */
-	fn replace_eol_tokens(&self, difference_elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>, line_separator: &LineSeparator) {
+	fn replace_eol_tokens(&self, difference_elements: &java::util::List, line_separator: &LineSeparator) {
 		let eol: CsmElement = self.get_new_line_token(line_separator);
 		for i in 0..difference_elements.size() {
 			let difference_element: DifferenceElement = difference_elements.get(i);
@@ -57,7 +57,7 @@ impl LexicalDifferenceCalculator {
 		return CsmElement::newline(line_separator)?;
 	}
 
-	fn calculate_list_replacement_difference(&self, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, new_value: &com::github::javaparser::ast::node::Node) -> Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement> {
+	fn calculate_list_replacement_difference(&self, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, new_value: &com::github::javaparser::ast::node::Node) -> java::util::List {
 		let container: Node = node_list.get_parent_node_for_children();
 		let element: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
 		let original: CalculatedSyntaxModel = self.calculated_syntax_model_for_node(element, container);
@@ -65,21 +65,21 @@ impl LexicalDifferenceCalculator {
 		return DifferenceElementCalculator::new().calculate(original, after);
 	}
 
-	fn calculate_property_change(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ()) /* thrown(java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {
+	fn calculate_property_change(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {
 		if node_text == null {
 			return Err(NullPointerException::new());
 		}
 		let element: CsmElement = ConcreteSyntaxModel::for_class(&observed_node.getClass())?;
 		let original: CalculatedSyntaxModel = self.calculated_syntax_model_for_node(element, observed_node);
 		let after: CalculatedSyntaxModel = self.calculated_syntax_model_after_property_change(element, observed_node, property, old_value, new_value);
-		let difference_elements: Vec<DifferenceElement> = DifferenceElementCalculator::new().calculate(original, after);
+		let difference_elements: List<DifferenceElement> = DifferenceElementCalculator::new().calculate(original, after);
 		let difference: Difference = Difference::new(difference_elements, node_text, observed_node);
 		difference.apply()?;
 	}
 
 	// Visible for testing
 	fn calculated_syntax_model_for_node(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
-		let elements: Vec<CsmElement> = LinkedList::new();
+		let elements: List<CsmElement> = LinkedList::new();
 		self.calculated_syntax_model_for_node(csm, node, elements, NoChange::new())?;
 		return CalculatedSyntaxModel::new(elements);
 	}
@@ -88,7 +88,7 @@ impl LexicalDifferenceCalculator {
 		return self.calculated_syntax_model_for_node(&ConcreteSyntaxModel::for_class(&node.getClass())?, node)?;
 	}
 
-	fn calculated_syntax_model_for_node(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node: &com::github::javaparser::ast::node::Node, elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>, change: &com::github::javaparser::printer::lexicalpreservation::changes::change::Change) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
+	fn calculated_syntax_model_for_node(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node: &com::github::javaparser::ast::node::Node, elements: &java::util::List, change: &com::github::javaparser::printer::lexicalpreservation::changes::change::Change) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
 		if csm instanceof CsmSequence {
 			let csm_sequence: CsmSequence = csm as CsmSequence;
 			csm_sequence.get_elements().forEach(|e| self.calculated_syntax_model_for_node(e, node, elements, change)?);
@@ -115,7 +115,7 @@ impl LexicalDifferenceCalculator {
 		} else if csm instanceof CsmList {
 			let csm_list: CsmList = csm as CsmList;
 			if csm_list.get_property().is_about_nodes() {
-				let raw_value: () = change.get_value(&csm_list.get_property(), node);
+				let raw_value: Object = change.get_value(&csm_list.get_property(), node);
 				let mut node_list: NodeList<?>;
 				if raw_value instanceof Optional {
 					let optional: Optional<?> = raw_value as Optional<?>;
@@ -157,7 +157,7 @@ impl LexicalDifferenceCalculator {
 							if !first {
 								self.calculated_syntax_model_for_node(&csm_list.get_separator_pre(), node, elements, change)?;
 							}
-							let value: () = it.next();
+							let value: Object = it.next();
 							if value instanceof Modifier {
 								let modifier: Modifier = value as Modifier;
 								elements.add(CsmToken::new(&com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::LexicalDifferenceCalculator::to_token(modifier)?));
@@ -187,7 +187,7 @@ impl LexicalDifferenceCalculator {
 			elements.add(csm);
 		} else if csm instanceof CsmAttribute {
 			let csm_attribute: CsmAttribute = csm as CsmAttribute;
-			let value: () = change.get_value(&csm_attribute.get_property(), node);
+			let value: Object = change.get_value(&csm_attribute.get_property(), node);
 			let mut text: String = value.toString();
 			if value instanceof Stringable {
 				text = (value as Stringable).as_string();
@@ -218,7 +218,7 @@ impl LexicalDifferenceCalculator {
 			}
 		} else if csm instanceof CsmMix {
 			let csm_mix: CsmMix = csm as CsmMix;
-			let mix_elements: Vec<CsmElement> = LinkedList::new();
+			let mix_elements: List<CsmElement> = LinkedList::new();
 			csm_mix.get_elements().forEach(|e| self.calculated_syntax_model_for_node(e, node, mix_elements, change)?);
 			elements.add(CsmMix::new(mix_elements));
 		} else if csm instanceof CsmChild {
@@ -252,20 +252,20 @@ impl LexicalDifferenceCalculator {
 	// / Methods that calculate CalculatedSyntaxModel
 	// /
 	// Visible for testing
-	fn calculated_syntax_model_after_property_change(&self, node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ()) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
+	fn calculated_syntax_model_after_property_change(&self, node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
 		return self.calculated_syntax_model_after_property_change(&ConcreteSyntaxModel::for_class(&node.getClass())?, node, property, old_value, new_value);
 	}
 
 	// Visible for testing
-	fn calculated_syntax_model_after_property_change(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ()) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
-		let elements: Vec<CsmElement> = LinkedList::new();
+	fn calculated_syntax_model_after_property_change(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
+		let elements: List<CsmElement> = LinkedList::new();
 		self.calculated_syntax_model_for_node(csm, node, elements, PropertyChange::new(property, old_value, new_value))?;
 		return CalculatedSyntaxModel::new(elements);
 	}
 
 	// Visible for testing
 	fn calculated_syntax_model_after_list_removal(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
-		let elements: Vec<CsmElement> = LinkedList::new();
+		let elements: List<CsmElement> = LinkedList::new();
 		let container: Node = node_list.get_parent_node_for_children();
 		self.calculated_syntax_model_for_node(csm, container, elements, ListRemovalChange::new(observable_property, index))?;
 		return CalculatedSyntaxModel::new(elements);
@@ -273,7 +273,7 @@ impl LexicalDifferenceCalculator {
 
 	// Visible for testing
 	fn calculated_syntax_model_after_list_addition(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, node_added: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
-		let elements: Vec<CsmElement> = LinkedList::new();
+		let elements: List<CsmElement> = LinkedList::new();
 		let container: Node = node_list.get_parent_node_for_children();
 		self.calculated_syntax_model_for_node(csm, container, elements, ListAdditionChange::new(observable_property, index, node_added))?;
 		return CalculatedSyntaxModel::new(elements);
@@ -282,7 +282,7 @@ impl LexicalDifferenceCalculator {
 	// Visible for testing
 	fn calculated_syntax_model_after_list_addition(&self, container: &com::github::javaparser::ast::node::Node, observable_property: &ObservableProperty, index: i32, node_added: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
 		let csm: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
-		let raw_value: () = observable_property.get_raw_value(container)?;
+		let raw_value: Object = observable_property.get_raw_value(container)?;
 		if !(raw_value instanceof NodeList) {
 			return Err(IllegalStateException::new(format!("Expected NodeList, found {a0 = raw_value.getClass().getCanonicalName()}")));
 		}
@@ -293,7 +293,7 @@ impl LexicalDifferenceCalculator {
 	// Visible for testing
 	fn calculated_syntax_model_after_list_removal(&self, container: &com::github::javaparser::ast::node::Node, observable_property: &ObservableProperty, index: i32) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
 		let csm: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
-		let raw_value: () = observable_property.get_raw_value(container)?;
+		let raw_value: Object = observable_property.get_raw_value(container)?;
 		if !(raw_value instanceof NodeList) {
 			return Err(IllegalStateException::new(format!("Expected NodeList, found {a0 = raw_value.getClass().getCanonicalName()}")));
 		}
@@ -303,7 +303,7 @@ impl LexicalDifferenceCalculator {
 
 	// Visible for testing
 	fn calculated_syntax_model_after_list_replacement(&self, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, observable_property: &ObservableProperty, node_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, new_value: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
-		let elements: Vec<CsmElement> = LinkedList::new();
+		let elements: List<CsmElement> = LinkedList::new();
 		let container: Node = node_list.get_parent_node_for_children();
 		self.calculated_syntax_model_for_node(csm, container, elements, ListReplacementChange::new(observable_property, index, new_value))?;
 		return CalculatedSyntaxModel::new(elements);
@@ -313,11 +313,11 @@ impl LexicalDifferenceCalculator {
 /// The ConcreteSyntaxModel represents the general format. This model is a calculated version of the ConcreteSyntaxModel,
 /// with no condition, no lists, just tokens and node children.
 struct CalculatedSyntaxModel {
-	elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>,
+	elements: java::util::List,
 }
 
 impl CalculatedSyntaxModel {
-	fn new(elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
+	fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
 		self.elements = elements;
 	}
 
@@ -325,7 +325,7 @@ impl CalculatedSyntaxModel {
 		return CalculatedSyntaxModel::new(ArrayList::new(&self.elements.subList(index, &self.elements.size())));
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("CalculatedSyntaxModel{elements={a0 = self.elements}{a1 = '}'}");
 	}
 
@@ -341,7 +341,7 @@ impl CalculatedSyntaxModel {
 		return self.elements.hashCode();
 	}
 
-	pub fn equals(&self, other: ()) -> bool {
+	pub fn equals(&self, other: &java::lang::Object) -> bool {
 		if other == null {
 			return false;
 		}
@@ -376,11 +376,11 @@ impl CsmChild {
 		return (text_element instanceof ChildTextElement) && (text_element as ChildTextElement).get_child() == self.get_child();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("child({a0 = self.child.getClass().getSimpleName()})");
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}

@@ -4,12 +4,12 @@ use java::util::function::ToLongFunction;
 /// @param <T> the type of the first argument to the function
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableToLongFunction<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableToLongFunction<T, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_to_long_function::FailableToLongFunction {
+	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_long_function::FailableToLongFunction {
 		return self.NOP;
 	}
 

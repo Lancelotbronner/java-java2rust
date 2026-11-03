@@ -5,11 +5,11 @@ use java::util::function::Function;
 
 pub struct LazyType {
 	concrete: com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	provider: /* Java */ java::util::function::Function /**/,
+	provider: java::util::function::Function,
 }
 
 impl LazyType {
-	pub fn new(provider: &/* Java */ java::util::function::Function /**/) -> com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType {
+	pub fn new(provider: &java::util::function::Function) -> com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType {
 		self.provider = provider;
 	}
 
@@ -20,79 +20,79 @@ impl LazyType {
 		return self.concrete;
 	}
 
-	pub fn is_array(&self) -> bool {
+	pub fn is_array(&mut self) -> bool {
 		return self.get_type().is_array();
 	}
 
-	pub fn array_level(&self) -> i32 {
+	pub fn array_level(&mut self) -> i32 {
 		return self.get_type().array_level();
 	}
 
-	pub fn is_primitive(&self) -> bool {
+	pub fn is_primitive(&mut self) -> bool {
 		return self.get_type().is_primitive();
 	}
 
-	pub fn is_null(&self) -> bool {
+	pub fn is_null(&mut self) -> bool {
 		return self.get_type().is_null();
 	}
 
-	pub fn is_reference(&self) -> bool {
+	pub fn is_reference(&mut self) -> bool {
 		return self.get_type().is_reference();
 	}
 
-	pub fn is_reference_type(&self) -> bool {
+	pub fn is_reference_type(&mut self) -> bool {
 		return self.get_type().is_reference_type();
 	}
 
-	pub fn is_void(&self) -> bool {
+	pub fn is_void(&mut self) -> bool {
 		return self.get_type().is_void();
 	}
 
-	pub fn is_type_variable(&self) -> bool {
+	pub fn is_type_variable(&mut self) -> bool {
 		return self.get_type().is_type_variable();
 	}
 
-	pub fn is_wildcard(&self) -> bool {
+	pub fn is_wildcard(&mut self) -> bool {
 		return self.get_type().is_wildcard();
 	}
 
-	pub fn as_array_type(&self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
+	pub fn as_array_type(&mut self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
 		return self.get_type().as_array_type()?;
 	}
 
-	pub fn as_reference_type(&self) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn as_reference_type(&mut self) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		return self.get_type().as_reference_type()?;
 	}
 
-	pub fn as_type_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	pub fn as_type_parameter(&mut self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
 		return self.get_type().as_type_parameter()?;
 	}
 
-	pub fn as_type_variable(&self) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
+	pub fn as_type_variable(&mut self) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
 		return self.get_type().as_type_variable()?;
 	}
 
-	pub fn as_primitive(&self) -> ResolvedPrimitiveType {
+	pub fn as_primitive(&mut self) -> ResolvedPrimitiveType {
 		return self.get_type().as_primitive()?;
 	}
 
-	pub fn as_wildcard(&self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	pub fn as_wildcard(&mut self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
 		return self.get_type().as_wildcard()?;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&mut self) -> java::lang::String {
 		return self.get_type().describe();
 	}
 
-	pub fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&mut self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.get_type().replace_type_variables(tp, replaced, inferred_types);
 	}
 
-	pub fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&mut self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.get_type().replace_type_variables(tp, replaced);
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&mut self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		return self.get_type().is_assignable_by(other);
 	}
 }

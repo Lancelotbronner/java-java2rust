@@ -3,11 +3,9 @@
 pub struct ResolvedVoidType;
 
 impl ResolvedVoidType {
-	pub static INSTANCE: com::github::javaparser::resolution::types::resolved_type::ResolvedType = ResolvedVoidType::new();
-
 	fn new() -> com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType {}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return "void";
 	}
 
@@ -20,9 +18,11 @@ impl ResolvedVoidType {
 		return true;
 	}
 
-	pub fn to_descriptor(&self) -> String {
+	pub fn to_descriptor(&self) -> java::lang::String {
 		return "V";
 	}
 }
 
 impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedVoidType {}
+
+pub static INSTANCE: com::github::javaparser::resolution::types::resolved_type::ResolvedType = ResolvedVoidType::new();

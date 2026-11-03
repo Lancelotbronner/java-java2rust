@@ -29,7 +29,7 @@ pub trait ModuleDeclaration: com::github::javaparser::ast::node::Node {
 	fn get_directives(&self) -> com::github::javaparser::ast::node_list::NodeList;
 	fn set_directives(&mut self, directives: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	/// Add a directive to the module, like "exports R.S to T1.U1, T2.U2;"
-	fn add_directive(&self, directive: String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn add_directive(&self, directive: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	fn add_directive(&self, directive: &com::github::javaparser::ast::modules::module_directive::ModuleDirective) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 }
 
@@ -77,10 +77,10 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -171,7 +171,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -201,7 +201,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -229,7 +229,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.accept(CloneVisitor::new(), null) as ModuleDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel { JavaParserMetaModel::moduleDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -237,7 +237,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -379,9 +379,9 @@ impl com::github::javaparser::ast::modules::module_declaration::ModuleDeclaratio
 		return self;
 	}
 	/// Add a directive to the module, like "exports R.S to T1.U1, T2.U2;"
-	fn add_directive(&self, directive: String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
+	fn add_directive(&self, directive: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
 	/// Add a directive to the module, like "exports R.S to T1.U1, T2.U2;"
-	fn add_directive(&self, directive: String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
+	fn add_directive(&self, directive: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
 }
 
 impl ModuleDeclaration {
@@ -411,7 +411,7 @@ impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for 
 
 impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ModuleDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ModuleDeclaration {}
+impl java::lang::Cloneable for ModuleDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ModuleDeclaration {}
 

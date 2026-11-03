@@ -15,9 +15,9 @@ use java::util::stream::Collectors;
 pub struct ConstructorResolutionLogic;
 
 impl ConstructorResolutionLogic {
-	fn group_variadic_param_values(arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, start_variadic: i32, variadic_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
-		let res: Vec<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
-		let variadic_values: Vec<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
+	fn group_variadic_param_values(arguments_types: &java::util::List, start_variadic: i32, variadic_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
+		let res: List<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
+		let variadic_values: List<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
 		if variadic_values.isEmpty() {
 			// TODO if there are no variadic values we should default to the bound of the formal type
 			res.add(variadic_type);
@@ -28,7 +28,7 @@ impl ConstructorResolutionLogic {
 		return res;
 	}
 
-	fn find_common_type(variadic_values: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn find_common_type(variadic_values: &java::util::List) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if variadic_values.isEmpty() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -36,11 +36,11 @@ impl ConstructorResolutionLogic {
 		return variadic_values.get(0);
 	}
 
-	pub fn is_applicable(constructor: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
+	pub fn is_applicable(constructor: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
 		return com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(constructor, arguments_types, type_solver, false);
 	}
 
-	fn is_applicable(constructor: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, mut arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, with_wildcard_tolerance: bool) -> bool {
+	fn is_applicable(constructor: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: &mut java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, with_wildcard_tolerance: bool) -> bool {
 		if constructor.has_variadic_parameter() {
 			let pos: i32 = constructor.get_number_of_params() - 1;
 			if constructor.get_number_of_params() == arguments_types.size() {
@@ -70,7 +70,7 @@ impl ConstructorResolutionLogic {
 		if constructor.get_number_of_params() != arguments_types.size() {
 			return false;
 		}
-		let matched_parameters: HashMap<String, ResolvedType> = HashMap::new();
+		let matched_parameters: Map<String, ResolvedType> = HashMap::new();
 		let mut need_for_wild_card_tolerance: bool = false;
 		for i in 0..constructor.get_number_of_params() {
 			let mut expected_type: ResolvedType = constructor.get_param(i).get_type();
@@ -111,7 +111,7 @@ impl ConstructorResolutionLogic {
 	/// @param argumentsTypes
 	/// @param typeSolver
 	/// @return
-	pub fn find_most_applicable(constructors: Vec<com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration>, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let res: SymbolReference<ResolvedConstructorDeclaration> = com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_most_applicable(constructors, arguments_types, type_solver, false)?;
 		if res.is_solved() {
 			return res;
@@ -119,8 +119,8 @@ impl ConstructorResolutionLogic {
 		return com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_most_applicable(constructors, arguments_types, type_solver, true)?;
 	}
 
-	pub fn find_most_applicable(constructors: Vec<com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration>, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let applicable_constructors: Vec<ResolvedConstructorDeclaration> = constructors.stream().filter(|m| com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(m, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
+	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+		let applicable_constructors: List<ResolvedConstructorDeclaration> = constructors.stream().filter(|m| com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(m, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
 		if applicable_constructors.isEmpty() {
 			return SymbolReference::unsolved();
 		}

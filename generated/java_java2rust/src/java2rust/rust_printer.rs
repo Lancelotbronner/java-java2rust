@@ -3,16 +3,16 @@ use java::util::List;
 use java::util::Objects;
 
 pub struct RustPrinter {
-	indentation: String,
-	buf: /* Java */ java::lang::StringBuilder /**/,
-	marks: Vec<i32>,
+	indentation: java::lang::String,
+	buf: java::lang::StringBuilder,
+	marks: java::util::List,
 	level: i32 = 0,
 	indented: bool = false,
 	is_within_comment: bool = false,
 }
 
 impl RustPrinter {
-	pub fn new(indentation: String) -> java2rust::rust_printer::RustPrinter {
+	pub fn new(indentation: &java::lang::String) -> java2rust::rust_printer::RustPrinter {
 		self.indentation = indentation;
 	}
 
@@ -24,12 +24,12 @@ impl RustPrinter {
 		self.level -= 1;
 	}
 
-	pub fn println(&self, arg: String) {
+	pub fn println(&mut self, arg: &java::lang::String) {
 		self.print(arg);
 		self.println();
 	}
 
-	pub fn print(&mut self, arg: String) {
+	pub fn print(&mut self, arg: &java::lang::String) {
 		if !self.indented {
 			self.make_indent();
 			self.indented = true;
@@ -58,7 +58,7 @@ impl RustPrinter {
 		self.print("/* ");
 	}
 
-	pub fn comment(&self, arg: String) {
+	pub fn comment(&mut self, arg: &java::lang::String) {
 		self.start_comment();
 		self.print(arg);
 	}
@@ -80,7 +80,7 @@ impl RustPrinter {
 		self.marks.set(mark - 1, &self.buf.length());
 	}
 
-	pub fn get_mark(&self, mark: i32) -> String {
+	pub fn get_mark(&self, mark: i32) -> java::lang::String {
 		return self.buf.substring(&self.marks.get(mark - 1));
 	}
 
@@ -93,11 +93,11 @@ impl RustPrinter {
 		self.marks.removeLast();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.get_source();
 	}
 
-	pub fn get_source(&self) -> String {
+	pub fn get_source(&self) -> java::lang::String {
 		return self.buf.toString();
 	}
 }

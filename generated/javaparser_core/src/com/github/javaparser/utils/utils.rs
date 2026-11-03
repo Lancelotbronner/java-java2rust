@@ -11,7 +11,7 @@ use java::util::function::Function;
 pub struct Utils;
 
 impl Utils {
-	pub fn is_null_or_empty<E>(collection: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn is_null_or_empty<E>(collection: &java::util::Collection) -> bool {
 		return collection == null || collection.isEmpty();
 	}
 
@@ -22,21 +22,21 @@ impl Utils {
 		return o;
 	}
 
-	pub fn assert_non_empty(string: String) -> String {
+	pub fn assert_non_empty(string: &java::lang::String) -> java::lang::String {
 		if string == null || string.isEmpty() {
 			return Err(AssertionError::new("A string was unexpectedly empty."));
 		}
 		return string;
 	}
 
-	pub fn assert_non_negative<T: /* Java */ java::lang::Number /**/>(number: T) -> T {
+	pub fn assert_non_negative<T: java::lang::Number>(number: T) -> T {
 		if number.longValue() < 0 {
 			return Err(AssertionError::new("A number was unexpectedly negative."));
 		}
 		return number;
 	}
 
-	pub fn assert_positive<T: /* Java */ java::lang::Number /**/>(number: T) -> T {
+	pub fn assert_positive<T: java::lang::Number>(number: T) -> T {
 		if number.longValue() <= 0 {
 			return Err(AssertionError::new("A number was unexpectedly non-positive."));
 		}
@@ -44,7 +44,7 @@ impl Utils {
 	}
 
 	/// @return string with ASCII characters 10 and 13 replaced by the text "\n" and "\r".
-	pub fn escape_end_of_lines(string: String) -> String {
+	pub fn escape_end_of_lines(string: &java::lang::String) -> java::lang::String {
 		let escaped_string: StringBuilder = StringBuilder::new();
 		for c in string.toCharArray() {
 			match c {
@@ -60,7 +60,7 @@ impl Utils {
 		return escaped_string.toString();
 	}
 
-	pub fn reader_to_string(reader: &/* Java */ java::io::Reader /**/) -> String {
+	pub fn reader_to_string(reader: &java::io::Reader) -> java::lang::String {
 		/* final */ let result: StringBuilder = StringBuilder::new();
 		/* final */ let buffer: [Option<char>; 8 * 1024] = [None; 8 * 1024];
 		let mut num_chars: i32;
@@ -71,14 +71,14 @@ impl Utils {
 	}
 
 	/// @deprecated use screamingToCamelCase
-	pub fn to_camel_case(original: String) -> String {
+	pub fn to_camel_case(original: &java::lang::String) -> java::lang::String {
 		return com::github::javaparser::utils::utils::Utils::screaming_to_camel_case(original);
 	}
 
 	/// Transform a string to the camel case conversion.
 	/// <p>
 	/// For example "ABC_DEF" becomes "abcDef"
-	pub fn screaming_to_camel_case(original: String) -> String {
+	pub fn screaming_to_camel_case(original: &java::lang::String) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		let parts: [String; _] = original.toLowerCase().split("_");
 		for i in 0..parts.length {
@@ -89,7 +89,7 @@ impl Utils {
 
 	/// @param input "aCamelCaseString"
 	/// @return "A_CAMEL_CASE_STRING"
-	pub fn camel_case_to_screaming(input: String) -> String {
+	pub fn camel_case_to_screaming(input: &java::lang::String) -> java::lang::String {
 		if input.isEmpty() {
 			return "";
 		}
@@ -104,7 +104,7 @@ impl Utils {
 	}
 
 	/// Return the next word of the string, in other words it stops when a space is encountered.
-	pub fn next_word(string: String) -> String {
+	pub fn next_word(string: &java::lang::String) -> java::lang::String {
 		let mut index: i32 = 0;
 		while index < string.length() && !Character::isWhitespace(&string.charAt(index)) {
 			index += 1;
@@ -113,7 +113,7 @@ impl Utils {
 	}
 
 	/// Make an indent by appending indentLevel tab characters to the builder.
-	pub fn indent(builder: &/* Java */ java::lang::StringBuilder /**/, indent_level: i32) -> /* Java */ java::lang::StringBuilder /**/ {
+	pub fn indent(builder: &java::lang::StringBuilder, indent_level: i32) -> java::lang::StringBuilder {
 		for i in 0..indent_level {
 			builder.append("\t");
 		}
@@ -121,16 +121,16 @@ impl Utils {
 	}
 
 	/// Capitalizes the first character in the string.
-	pub fn capitalize(s: String) -> String {
+	pub fn capitalize(s: &java::lang::String) -> java::lang::String {
 		return com::github::javaparser::utils::utils::Utils::string_transformer(s, "capitalize", String::toUpperCase)?;
 	}
 
 	/// Lower-cases the first character in the string.
-	pub fn decapitalize(s: String) -> String {
+	pub fn decapitalize(s: &java::lang::String) -> java::lang::String {
 		return com::github::javaparser::utils::utils::Utils::string_transformer(s, "decapitalize", String::toLowerCase)?;
 	}
 
-	fn string_transformer(s: String, operation_description: String, transformation: &/* Java */ java::util::function::Function /**/) -> String {
+	fn string_transformer(s: &java::lang::String, operation_description: &java::lang::String, transformation: &java::util::function::Function) -> java::lang::String {
 		if s.isEmpty() {
 			return Err(IllegalArgumentException::new(&String::format("You cannot %s an empty string", operation_description)));
 		}
@@ -138,7 +138,7 @@ impl Utils {
 	}
 
 	/// @return true if the value is null, an empty Optional, or an empty String.
-	pub fn value_is_null_or_empty(mut value: ()) -> bool {
+	pub fn value_is_null_or_empty(value: &mut java::lang::Object) -> bool {
 		if value == null {
 			return true;
 		}
@@ -157,7 +157,7 @@ impl Utils {
 		return false;
 	}
 
-	pub fn value_is_null_or_empty_string_or_optional(value: ()) -> bool {
+	pub fn value_is_null_or_empty_string_or_optional(value: &java::lang::Object) -> bool {
 		// is null?
 		if value == null {
 			return true;
@@ -167,7 +167,7 @@ impl Utils {
 	}
 
 	/// Like {@link List#set(int, Object)} at {@link List#indexOf(Object)}, but using ==, not equals.
-	pub fn replace_element_by_object_identity<E>(list: Vec<E>, old_object: E, new_object: E) {
+	pub fn replace_element_by_object_identity<E>(list: &java::util::List, old_object: E, new_object: E) {
 		let index: i32 = com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, old_object);
 		if index == -1 {
 			return;
@@ -176,7 +176,7 @@ impl Utils {
 	}
 
 	/// Like {@link List#remove(Object)}, but using ==, not equals.
-	pub fn remove_element_by_object_identity<E>(list: Vec<E>, o: E) {
+	pub fn remove_element_by_object_identity<E>(list: &java::util::List, o: E) {
 		let index: i32 = com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, o);
 		if index == -1 {
 			return;
@@ -185,9 +185,9 @@ impl Utils {
 	}
 
 	/// Like {@link List#indexOf(Object)}, but using ==, not equals.
-	pub fn index_of_element_by_object_identity<E>(list: Vec<E>, o: E) -> i32 {
+	pub fn index_of_element_by_object_identity<E>(list: &java::util::List, o: E) -> i32 {
 		for i in 0..list.size() {
-			let list_o: () = list.get(i);
+			let list_o: Object = list.get(i);
 			if o == list_o {
 				return i;
 			}
@@ -196,22 +196,22 @@ impl Utils {
 	}
 
 	/// @return a set of the items.
-	pub fn set<T>(items: &[T]) -> HashSet<T> {
-		return HashSet::new(&/* Java */ java::util::Arrays /**/::asList(items));
+	pub fn set<T>(items: &[T]) -> java::util::Set {
+		return HashSet::new(&java::util::Arrays::asList(items));
 	}
 
 	/// @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
-	pub fn normalize_eol_in_text_block(content: String, desired_end_of_line_character: String) -> String {
+	pub fn normalize_eol_in_text_block(content: &java::lang::String, desired_end_of_line_character: &java::lang::String) -> java::lang::String {
 		return content.replaceAll("\\R", desired_end_of_line_character);
 	}
 
 	/// @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
-	pub fn normalize_eol_in_text_block(content: String, desired_end_of_line_character: &LineSeparator) -> String {
+	pub fn normalize_eol_in_text_block(content: &java::lang::String, desired_end_of_line_character: &LineSeparator) -> java::lang::String {
 		return com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(content, &desired_end_of_line_character.as_raw_string());
 	}
 
 	/// @return the filename with the last "." and everything following it removed.
-	pub fn remove_file_extension(filename: String) -> String {
+	pub fn remove_file_extension(filename: &java::lang::String) -> java::lang::String {
 		let extension_index: i32 = filename.lastIndexOf(".");
 		if extension_index == -1 {
 			return filename;
@@ -220,7 +220,7 @@ impl Utils {
 	}
 
 	/// Like {@link String#trim()}, but only the trailing spaces.
-	pub fn trim_trailing_spaces(mut line: String) -> String {
+	pub fn trim_trailing_spaces(line: &mut java::lang::String) -> java::lang::String {
 		while line.length() > 0 && line.charAt(line.length() - 1) <= 0x20 {
 			line = line.substring(0, line.length() - 1);
 		}

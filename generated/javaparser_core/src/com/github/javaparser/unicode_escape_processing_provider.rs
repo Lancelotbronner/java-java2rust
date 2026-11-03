@@ -16,13 +16,13 @@ pub struct UnicodeEscapeProcessingProvider {
 }
 
 impl UnicodeEscapeProcessingProvider {
-	static LF: u16 = '\n';
+	const LF: u16 = '\n';
 
-	static CR: u16 = '\r';
+	const CR: u16 = '\r';
 
-	static BACKSLASH: u16 = '\\';
+	const BACKSLASH: u16 = '\\';
 
-	static EOF: i32 = -1;
+	const EOF: i32 = -1;
 
 	pub fn new(input: &com::github::javaparser::provider::Provider) -> com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
 		this(2048, input);
@@ -43,7 +43,7 @@ impl UnicodeEscapeProcessingProvider {
 		return self._outputLine;
 	}
 
-	pub fn read(&self, buffer: &[u16], offset: i32, len: i32) -> i32 {
+	pub fn read(&mut self, buffer: &[u16], offset: i32, len: i32) -> i32 {
 		let mut pos: i32 = offset;
 		let stop: i32 = offset + len;
 		while pos < stop {
@@ -67,7 +67,7 @@ impl UnicodeEscapeProcessingProvider {
 
 	/// Produces the next un-escaped character to be written to the output.
 	/// @return The next character or {@code -1} if no more characters are available.
-	fn next_output_char(&self) -> i32 {
+	fn next_output_char(&mut self) -> i32 {
 		let next: i32 = self.next_input_char();
 		match next {
 			self.EOF => self.EOF,
@@ -99,7 +99,7 @@ impl UnicodeEscapeProcessingProvider {
 		}
 	}
 
-	fn unicode_start_seen(&self) -> i32 {
+	fn unicode_start_seen(&mut self) -> i32 {
 		let mut u_cnt: i32 = 1;
 		while true {
 			let next: i32 = self.next_input_char();
@@ -117,7 +117,7 @@ impl UnicodeEscapeProcessingProvider {
 		}
 	}
 
-	fn read_digits(&self, u_cnt: i32, next3: i32) -> i32 {
+	fn read_digits(&mut self, u_cnt: i32, next3: i32) -> i32 {
 		let digit3: i32 = com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next3);
 		if digit3 < 0 {
 			self.push_back(next3);
@@ -155,7 +155,7 @@ impl UnicodeEscapeProcessingProvider {
 		return self.clear_back_slash_seen(ch);
 	}
 
-	fn push_back_us(&self, cnt: i32) {
+	fn push_back_us(&mut self, cnt: i32) {
 		for n in 0..cnt {
 			self.push_back('u');
 		}
@@ -176,7 +176,7 @@ impl UnicodeEscapeProcessingProvider {
 
 	/// Processes column/line information from the input file.
 	/// @return The next character or {@code -1} if no more input is available.
-	fn next_input_char(&self) -> i32 {
+	fn next_input_char(&mut self) -> i32 {
 		let result: i32 = self.next_buffered_char();
 		return self._inputLine.process(result);
 	}
@@ -240,13 +240,13 @@ impl UnicodeEscapeProcessingProvider {
 
 impl com::github::javaparser::provider::Provider for UnicodeEscapeProcessingProvider {}
 
-impl /* Java */ java::io::Closeable /**/ for UnicodeEscapeProcessingProvider {}
+impl java::io::Closeable for UnicodeEscapeProcessingProvider {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for UnicodeEscapeProcessingProvider {}
+impl java::lang::AutoCloseable for UnicodeEscapeProcessingProvider {}
 
 /// An algorithm mapping {@link Position} form two corresponding files.
 pub struct PositionMapping {
-	_deltas: Vec<com::github::javaparser::unicode_escape_processing_provider::DeltaInfo>,
+	_deltas: java::util::List,
 }
 
 impl PositionMapping {
@@ -335,14 +335,14 @@ impl DeltaInfo {
 		return source_column + self._columnDelta;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("({line}, {column}: {a0 = self._lineDelta}, {a1 = self._columnDelta})");
 	}
 }
 
 impl com::github::javaparser::unicode_escape_processing_provider::PositionUpdate for DeltaInfo {}
 
-impl /* Java */ java::lang::Comparable /**/ for DeltaInfo {}
+impl java::lang::Comparable for DeltaInfo {}
 
 struct PositionMappingBuilder {
 	_left: com::github::javaparser::unicode_escape_processing_provider::LineCounter,

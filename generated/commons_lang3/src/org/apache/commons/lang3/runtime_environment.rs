@@ -9,7 +9,7 @@ use java::util::Arrays;
 pub struct RuntimeEnvironment;
 
 impl RuntimeEnvironment {
-	fn file_exists(path: String) -> bool {
+	fn file_exists(path: &java::lang::String) -> bool {
 		return Files::exists(&Paths::get(path));
 	}
 
@@ -41,7 +41,7 @@ impl RuntimeEnvironment {
 	/// </ol>
 	/// @return whether we are running in a container like Docker or Podman. Never null.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
-	pub fn in_container() -> bool {
+	pub fn in_container() -> java::lang::Boolean {
 		return org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::in_container(StringUtils::EMPTY);
 	}
 
@@ -73,7 +73,7 @@ impl RuntimeEnvironment {
 	/// </ol>
 	/// @return Whether we are running in a container like Docker or Podman.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
-	fn in_container(dir_prefix: String) -> bool {
+	fn in_container(dir_prefix: &java::lang::String) -> bool {
 		/* final */ let value: String = org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::read_file(format!("{dir_prefix}/proc/1/environ"), "container");
 		if value != null {
 			return !value.isEmpty();
@@ -85,7 +85,7 @@ impl RuntimeEnvironment {
 	/// @param envVarFile The path to a /proc/N/environ file.
 	/// @param key        The env var key to find.
 	/// @return value The env var value or null.
-	fn read_file(env_var_file: String, key: String) -> String {
+	fn read_file(env_var_file: &java::lang::String, key: &java::lang::String) -> java::lang::String {
 		let r0 = 'try0: {
 			/* final */ let bytes: [i8; _] = Files::readAllBytes(&Paths::get(env_var_file));
 			/* final */ let content: String = String::new(bytes, &Charset::defaultCharset());

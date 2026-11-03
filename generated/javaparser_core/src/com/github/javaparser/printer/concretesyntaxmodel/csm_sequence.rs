@@ -5,11 +5,11 @@ use java::util::Objects;
 use java::util::stream::Collectors;
 
 pub struct CsmSequence {
-	elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>,
+	elements: java::util::List,
 }
 
 impl CsmSequence {
-	pub fn new(elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_sequence::CsmSequence {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_sequence::CsmSequence {
 		if elements == null {
 			return Err(NullPointerException::new());
 		}
@@ -19,7 +19,7 @@ impl CsmSequence {
 		self.elements = elements;
 	}
 
-	pub fn get_elements(&self) -> Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement> {
+	pub fn get_elements(&self) -> java::util::List {
 		return self.elements;
 	}
 
@@ -27,7 +27,7 @@ impl CsmSequence {
 		self.elements.forEach(|e| e.pretty_print(node, printer));
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.elements.stream().map(|e| e.toString()).collect(&Collectors::joining(",", "CsmSequence[", "]"));
 	}
 }

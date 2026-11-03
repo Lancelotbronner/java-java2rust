@@ -4,12 +4,12 @@ use java::util::function::ObjIntConsumer;
 /// @param <T> the type of the object argument to the operation.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableObjIntConsumer<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableObjIntConsumer<T, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the object argument to the operation.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_obj_int_consumer::FailableObjIntConsumer {
+	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_obj_int_consumer::FailableObjIntConsumer {
 		return self.NOP;
 	}
 

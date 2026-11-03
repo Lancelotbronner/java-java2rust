@@ -7,4 +7,4 @@ pub mod mutable_int;
 pub mod mutable_long;
 pub mod mutable_object;
 pub mod mutable_short;
-pub mod package-info;
+pub mod package_info;

@@ -7,5 +7,5 @@ pub trait NodeWithTraversableScope {
 	/// @return the scope of this node, regardless of optionality.
 	/// An optional scope is returned directly.
 	/// A required scope is returned in an "Optional", but will never be empty.
-	fn traverse_scope(&self) -> /* Java */ java::util::Optional /**/;
+	fn traverse_scope(&self) -> java::util::Optional;
 }

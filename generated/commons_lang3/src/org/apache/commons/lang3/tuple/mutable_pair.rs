@@ -17,7 +17,7 @@ pub trait MutablePair: org::apache::commons::lang3::tuple::pair::Pair {
 	/// This sets the right element of the pair.
 	/// @param value  the right value to set, not null.
 	/// @return the old value for the right element.
-	fn set_value(&self, value: R) -> R;
+	fn set_value(&mut self, value: R) -> R;
 }
 
 pub struct MutablePair<L, R> {
@@ -88,7 +88,7 @@ impl org::apache::commons::lang3::tuple::mutable_pair::MutablePair for MutablePa
 	/// This sets the right element of the pair.
 	/// @param value  the right value to set, not null.
 	/// @return the old value for the right element.
-	fn set_value(&self, value: R) -> R {
+	fn set_value(&mut self, value: R) -> R {
 		/* final */ let result: R = self.get_right();
 		self.set_right(value);
 		return result;
@@ -96,9 +96,7 @@ impl org::apache::commons::lang3::tuple::mutable_pair::MutablePair for MutablePa
 }
 
 impl<L, R> MutablePair {
-	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::mutable_pair::MutablePair] = ;
-
-	static serialVersionUID: i64 = 4954918890077093841;
+	const serialVersionUID: i64 = 4954918890077093841;
 
 	/// Returns the empty array singleton that can be assigned without compiler warning.
 	/// @param <L> the left element type.
@@ -124,7 +122,7 @@ impl<L, R> MutablePair {
 	/// @param <R> the right element type.
 	/// @param pair the existing map entry.
 	/// @return a mutable pair formed from the map entry.
-	pub fn of<L, R>(pair: &/* Java */ java::util::Map::Entry /**/) -> org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+	pub fn of<L, R>(pair: &java::util::Map::Entry) -> org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
 		/* final */ let mut left: L;
 		/* final */ let mut right: R;
 		if pair != null {
@@ -156,7 +154,7 @@ impl<L, R> MutablePair {
 	/// @return a mutable pair formed from the map entry
 	/// @throws NullPointerException if the pair is null.
 	/// @since 3.20
-	pub fn of_non_null<L, R>(pair: &/* Java */ java::util::Map::Entry /**/) -> org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+	pub fn of_non_null<L, R>(pair: &java::util::Map::Entry) -> org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
 		return org::apache::commons::lang3::tuple::mutable_pair::MutablePair::of(&Objects::requireNonNull(pair, "pair"));
 	}
 
@@ -168,8 +166,10 @@ impl<L, R> MutablePair {
 	}
 }
 
-impl<L, R> /* Java */ java::util::Map::Entry /**/ for MutablePair<L, R> {}
+impl<L, R> java::util::Map::Entry for MutablePair<L, R> {}
 
-impl<L, R> /* Java */ java::lang::Comparable /**/ for MutablePair<L, R> {}
+impl<L, R> java::lang::Comparable for MutablePair<L, R> {}
 
-impl<L, R> /* Java */ java::io::Serializable /**/ for MutablePair<L, R> {}
+impl<L, R> java::io::Serializable for MutablePair<L, R> {}
+
+pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::mutable_pair::MutablePair] = ;

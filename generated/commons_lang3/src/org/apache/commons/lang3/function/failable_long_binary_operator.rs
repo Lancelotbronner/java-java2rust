@@ -3,7 +3,7 @@ use java::util::function::LongBinaryOperator;
 /// A functional interface like {@link LongBinaryOperator} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableLongBinaryOperator<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableLongBinaryOperator<E: java::lang::Throwable> {
 	/// Applies this operator to the given operands.
 	/// @param left the first operand
 	/// @param right the second operand

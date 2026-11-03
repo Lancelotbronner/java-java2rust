@@ -61,14 +61,12 @@ pub struct EqualsBuilder {
 	is_equals: bool = true,
 	test_transients: bool,
 	test_recursive: bool,
-	bypass_reflection_classes: Vec</* Java */ java::lang::Class /**/>,
-	reflect_up_to_class: /* Java */ java::lang::Class /**/,
-	exclude_fields: &[String],
+	bypass_reflection_classes: java::util::List,
+	reflect_up_to_class: java::lang::Class,
+	exclude_fields: &[java::lang::String],
 }
 
 impl EqualsBuilder {
-	static REGISTRY: /* Java */ java::lang::ThreadLocal /**/ = ThreadLocal::withInitial(HashSet::new);
-
 	/*
 	     * NOTE: we cannot store the actual objects in a HashSet, as that would use the very hashCode()
 	     * we are in the process of calculating.
@@ -89,7 +87,7 @@ impl EqualsBuilder {
 	/// @param lhs {@code this} object
 	/// @param rhs the other object
 	/// @return the pair
-	fn get_register_pair(lhs: (), rhs: ()) -> org::apache::commons::lang3::tuple::pair::Pair {
+	fn get_register_pair(lhs: &java::lang::Object, rhs: &java::lang::Object) -> org::apache::commons::lang3::tuple::pair::Pair {
 		return Pair::of(IDKey::new(lhs), IDKey::new(rhs));
 	}
 
@@ -97,7 +95,7 @@ impl EqualsBuilder {
 	/// methods in the current thread.
 	/// @return Set the registry of objects being traversed
 	/// @since 3.0
-	fn get_registry() -> HashSet<org::apache::commons::lang3::tuple::pair::Pair> {
+	fn get_registry() -> java::util::Set {
 		return self.REGISTRY.get();
 	}
 
@@ -111,8 +109,8 @@ impl EqualsBuilder {
 	/// @param rhs the other object to lookup on registry
 	/// @return boolean {@code true} if the registry contains the given object.
 	/// @since 3.0
-	fn is_registered(lhs: (), rhs: ()) -> bool {
-		/* final */ let registry: HashSet<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
+	fn is_registered(lhs: &java::lang::Object, rhs: &java::lang::Object) -> bool {
+		/* final */ let registry: Set<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		/* final */ let pair: Pair<IDKey, IDKey> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs);
 		/* final */ let swapped_pair: Pair<IDKey, IDKey> = Pair::of(&pair.get_right(), &pair.get_left());
 		return registry != null && (registry.contains(pair) || registry.contains(swapped_pair));
@@ -134,7 +132,7 @@ impl EqualsBuilder {
 	/// @param testTransients  whether to include transient fields
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
-	pub fn reflection_equals(lhs: (), rhs: (), test_transients: bool) -> bool {
+	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, test_transients: bool) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, test_transients, null);
 	}
 
@@ -166,7 +164,7 @@ impl EqualsBuilder {
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
 	/// @since 3.6
-	pub fn reflection_equals(lhs: (), rhs: (), test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, test_recursive: bool, exclude_fields: &[String]) -> bool {
+	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, test_transients: bool, reflect_up_to_class: &java::lang::Class, test_recursive: bool, exclude_fields: &[java::lang::String]) -> bool {
 		if lhs == rhs {
 			return true;
 		}
@@ -200,7 +198,7 @@ impl EqualsBuilder {
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
 	/// @since 2.0
-	pub fn reflection_equals(lhs: (), rhs: (), test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, exclude_fields: &[String]) -> bool {
+	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, test_transients: bool, reflect_up_to_class: &java::lang::Class, exclude_fields: &[java::lang::String]) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, test_transients, reflect_up_to_class, false, exclude_fields);
 	}
 
@@ -219,7 +217,7 @@ impl EqualsBuilder {
 	/// @param excludeFields  Collection of String field names to exclude from testing
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
-	pub fn reflection_equals(lhs: (), rhs: (), exclude_fields: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &java::util::Collection) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
@@ -238,7 +236,7 @@ impl EqualsBuilder {
 	/// @param excludeFields  array of field names to exclude from testing
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
-	pub fn reflection_equals(lhs: (), rhs: (), exclude_fields: &[String]) -> bool {
+	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &[java::lang::String]) -> bool {
 		return org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, false, null, exclude_fields);
 	}
 
@@ -246,7 +244,7 @@ impl EqualsBuilder {
 	/// Used by the reflection methods to avoid infinite loops.
 	/// @param lhs {@code this} object to register
 	/// @param rhs the other object to register
-	fn register(lhs: (), rhs: ()) {
+	fn register(lhs: &java::lang::Object, rhs: &java::lang::Object) {
 		org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry().add(&org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
 	}
 
@@ -257,8 +255,8 @@ impl EqualsBuilder {
 	/// @param lhs {@code this} object to unregister
 	/// @param rhs the other object to unregister
 	/// @since 3.0
-	fn unregister(lhs: (), rhs: ()) {
-		/* final */ let registry: HashSet<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
+	fn unregister(lhs: &java::lang::Object, rhs: &java::lang::Object) {
+		/* final */ let registry: Set<Pair<IDKey, IDKey>> = org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		registry.remove(&org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
 		if registry.isEmpty() {
 			self.REGISTRY.remove();
@@ -290,7 +288,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code boolean[]}
 	/// @param rhs  the right-hand side {@code boolean[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[bool], rhs: &[bool]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[bool], rhs: &[bool]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -332,7 +330,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code byte[]}
 	/// @param rhs  the right-hand side {@code byte[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[i8], rhs: &[i8]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i8], rhs: &[i8]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -374,7 +372,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code char[]}
 	/// @param rhs  the right-hand side {@code char[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[u16], rhs: &[u16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[u16], rhs: &[u16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -407,7 +405,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code double}
 	/// @param rhs  the right-hand side {@code double}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: f64, rhs: f64) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: f64, rhs: f64) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			return self.append(&Double::doubleToLongBits(lhs), &Double::doubleToLongBits(rhs));
 		}
@@ -420,7 +418,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code double[]}
 	/// @param rhs  the right-hand side {@code double[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[f64], rhs: &[f64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[f64], rhs: &[f64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -453,7 +451,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code float}
 	/// @param rhs  the right-hand side {@code float}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: f32, rhs: f32) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: f32, rhs: f32) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if self.is_equals {
 			return self.append(&Float::floatToIntBits(lhs), &Float::floatToIntBits(rhs));
 		}
@@ -466,7 +464,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code float[]}
 	/// @param rhs  the right-hand side {@code float[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[f32], rhs: &[f32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[f32], rhs: &[f32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -508,7 +506,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code int[]}
 	/// @param rhs  the right-hand side {@code int[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[i32], rhs: &[i32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i32], rhs: &[i32]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -552,7 +550,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code long[]}
 	/// @param rhs  the right-hand side {@code long[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[i64], rhs: &[i64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i64], rhs: &[i64]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -585,7 +583,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side object
 	/// @param rhs  the right-hand side object
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: (), rhs: ()) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -618,7 +616,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code Object[]}
 	/// @param rhs  the right-hand side {@code Object[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[()], rhs: &[()]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[java::lang::Object], rhs: &[java::lang::Object]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -660,7 +658,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code short[]}
 	/// @param rhs  the right-hand side {@code short[]}
 	/// @return {@code this} instance.
-	pub fn append(&self, lhs: &[i16], rhs: &[i16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i16], rhs: &[i16]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -688,29 +686,29 @@ impl EqualsBuilder {
 	/// Test if an {@link Object} is equal to an array.
 	/// @param lhs  the left-hand side object, an array
 	/// @param rhs  the right-hand side object
-	fn append_array(&self, lhs: (), rhs: ()) {
+	fn append_array(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) {
 		// This handles multidimensional arrays of the same depth
 		if lhs.getClass() != rhs.getClass() {
 			self.set_equals(false);
 		} else if lhs instanceof [i64; _] {
-			.append(lhs as [i64; _], rhs as [i64; _]);
+			self.append(lhs as [i64; _], rhs as [i64; _]);
 		} else if lhs instanceof [i32; _] {
 			self.append(lhs as [i32; _], rhs as [i32; _]);
 		} else if lhs instanceof [i16; _] {
-			self.append(lhs as [i16; _], rhs as [i16; _]);
+			.append(lhs as [i16; _], rhs as [i16; _]);
 		} else if lhs instanceof [char; _] {
-			.append(lhs as [char; _], rhs as [char; _]);
+			self.append(lhs as [char; _], rhs as [char; _]);
 		} else if lhs instanceof [i8; _] {
 			.append(lhs as [i8; _], rhs as [i8; _]);
 		} else if lhs instanceof [f64; _] {
 			self.append(lhs as [f64; _], rhs as [f64; _]);
 		} else if lhs instanceof [f32; _] {
-			.append(lhs as [f32; _], rhs as [f32; _]);
+			self.append(lhs as [f32; _], rhs as [f32; _]);
 		} else if lhs instanceof [bool; _] {
 			self.append(lhs as [bool; _], rhs as [bool; _]);
 		} else {
 			// Not an array of primitives
-			self.append(lhs as [(); _], rhs as [(); _]);
+			self.append(lhs as [Object; _], rhs as [Object; _]);
 		}
 	}
 
@@ -731,7 +729,7 @@ impl EqualsBuilder {
 	/// @return {@code true} if all of the fields that have been checked
 	/// are equal, {@code false} otherwise.
 	/// @since 3.0
-	pub fn build(&self) -> bool {
+	pub fn build(&self) -> java::lang::Boolean {
 		return Boolean::valueOf(&self.is_equals());
 	}
 
@@ -761,7 +759,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side object
 	/// @param rhs  the right-hand side object
 	/// @return {@code this} instance.
-	pub fn reflection_append(&mut self, lhs: (), rhs: ()) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn reflection_append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -831,7 +829,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side object
 	/// @param rhs  the right-hand side object
 	/// @param clazz  the class to append details of
-	fn reflection_append(&self, lhs: (), rhs: (), clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn reflection_append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object, clazz: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */ {
 		if org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::is_registered(lhs, rhs) {
 			return;
 		}
@@ -881,7 +879,7 @@ impl EqualsBuilder {
 	/// @return {@code this} instance.
 	/// @see #setTestRecursive(boolean)
 	/// @since 3.8
-	pub fn set_bypass_reflection_classes(&mut self, bypass_reflection_classes: Vec</* Java */ java::lang::Class /**/>) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_bypass_reflection_classes(&mut self, bypass_reflection_classes: &java::util::List) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.bypassReflectionClasses = bypass_reflection_classes;
 		return self;
 	}
@@ -897,7 +895,7 @@ impl EqualsBuilder {
 	/// @param excludeFields the fields to exclude
 	/// @return {@code this} instance.
 	/// @since 3.6
-	pub fn set_exclude_fields(&mut self, exclude_fields: &[String]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_exclude_fields(&mut self, exclude_fields: &[java::lang::String]) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.excludeFields = exclude_fields;
 		return self;
 	}
@@ -906,7 +904,7 @@ impl EqualsBuilder {
 	/// @param reflectUpToClass the super class to reflect up to
 	/// @return {@code this} instance.
 	/// @since 3.6
-	pub fn set_reflect_up_to_class(&mut self, reflect_up_to_class: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_reflect_up_to_class(&mut self, reflect_up_to_class: &java::lang::Class) -> org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
 		self.reflectUpToClass = reflect_up_to_class;
 		return self;
 	}
@@ -934,3 +932,5 @@ impl EqualsBuilder {
 }
 
 impl org::apache::commons::lang3::builder::builder::Builder for EqualsBuilder {}
+
+static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(HashSet::new);

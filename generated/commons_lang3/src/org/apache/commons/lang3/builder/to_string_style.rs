@@ -42,42 +42,26 @@ pub struct ToStringStyle {
 	use_class_name: bool = true,
 	use_short_class_name: bool,
 	use_identity_hash_code: bool = true,
-	content_start: String = "[",
-	content_end: String = "]",
-	field_name_value_separator: String = "=",
+	content_start: java::lang::String = "[",
+	content_end: java::lang::String = "]",
+	field_name_value_separator: java::lang::String = "=",
 	field_separator_at_start: bool,
 	field_separator_at_end: bool,
-	field_separator: String = ",",
-	array_start: String = "{",
-	array_separator: String = ",",
+	field_separator: java::lang::String = ",",
+	array_start: java::lang::String = "{",
+	array_separator: java::lang::String = ",",
 	array_content_detail: bool = true,
-	array_end: String = "}",
+	array_end: java::lang::String = "}",
 	default_full_detail: bool = true,
-	null_text: String = "<null>",
-	size_start_text: String = "<size=",
-	size_end_text: String = ">",
-	summary_object_start_text: String = "<",
-	summary_object_end_text: String = ">",
+	null_text: java::lang::String = "<null>",
+	size_start_text: java::lang::String = "<size=",
+	size_end_text: java::lang::String = ">",
+	summary_object_start_text: java::lang::String = "<",
+	summary_object_end_text: java::lang::String = ">",
 }
 
 impl ToStringStyle {
-	static serialVersionUID: i64 = -2587890625525655916;
-
-	pub static DEFAULT_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = DefaultToStringStyle::new();
-
-	pub static MULTI_LINE_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = MultiLineToStringStyle::new();
-
-	pub static NO_FIELD_NAMES_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoFieldNameToStringStyle::new();
-
-	pub static SHORT_PREFIX_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = ShortPrefixToStringStyle::new();
-
-	pub static SIMPLE_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = SimpleToStringStyle::new();
-
-	pub static NO_CLASS_NAME_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoClassNameToStringStyle::new();
-
-	pub static JSON_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = JsonToStringStyle::new();
-
-	static REGISTRY: /* Java */ java::lang::ThreadLocal /**/ = ThreadLocal::withInitial(WeakHashMap::new);
+	const serialVersionUID: i64 = -2587890625525655916;
 
 	/*
 	     * Note that objects of this class are generally shared between threads, so an instance variable would not be suitable here.
@@ -88,20 +72,20 @@ impl ToStringStyle {
 	     */
 	/// Gets the registry of objects being traversed by the {@code reflectionToString} methods in the current thread.
 	/// @return Set the registry of objects being traversed.
-	pub fn get_registry() -> HashMap<(), ()> {
+	pub fn get_registry() -> java::util::Map {
 		return self.REGISTRY.get();
 	}
 
 	/// Tests whether the registry contains the given object. Used by the reflection methods to avoid infinite loops.
 	/// @param value The object to lookup in the registry.
 	/// @return boolean {@code true} if the registry contains the given object.
-	fn is_registered(value: ()) -> bool {
+	fn is_registered(value: &java::lang::Object) -> bool {
 		return org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry().containsKey(value);
 	}
 
 	/// Registers the given object. Used by the reflection methods to avoid infinite loops.
 	/// @param value The object to register.
-	fn register(value: ()) {
+	fn register(value: &java::lang::Object) {
 		if value != null {
 			org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry().put(value, null);
 		}
@@ -112,9 +96,9 @@ impl ToStringStyle {
 	/// Used by the reflection methods to avoid infinite loops.
 	/// </p>
 	/// @param value The object to unregister.
-	fn unregister(value: ()) {
+	fn unregister(value: &java::lang::Object) {
 		if value != null {
-			/* final */ let m: HashMap<(), ()> = org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
+			/* final */ let m: Map<Object, Object> = org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
 			m.remove(value);
 			if m.isEmpty() {
 				self.REGISTRY.remove();
@@ -128,7 +112,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -139,7 +123,7 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the toString.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
@@ -155,7 +139,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i8) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i8) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -166,12 +150,12 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the {@code toString}.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i8], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i8], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			self.append_detail(buffer, field_name, array);
+			.append_detail(buffer, field_name, array);
 		} else {
 			.append_summary(buffer, field_name, array);
 		}
@@ -182,7 +166,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: u16) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: u16) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -193,14 +177,14 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the {@code toString}.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[u16], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[u16], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
 			.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -209,7 +193,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: f64) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: f64) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -220,7 +204,7 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the toString.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f64], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f64], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
@@ -236,7 +220,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: f32) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: f32) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -247,14 +231,14 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the toString.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f32], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f32], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
 			.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -263,7 +247,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i32) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i32) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -274,7 +258,7 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the {@code toString}.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i32], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i32], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
@@ -290,7 +274,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i64) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i64) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -301,12 +285,12 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the {@code toString}.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i64], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i64], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			self.append_detail(buffer, field_name, array);
+			.append_detail(buffer, field_name, array);
 		} else {
 			self.append_summary(buffer, field_name, array);
 		}
@@ -318,7 +302,7 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param value      the value to add to the {@code toString}.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: (), full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if value == null {
 			self.append_null_text(buffer, field_name);
@@ -333,7 +317,7 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the toString.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[()], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[java::lang::Object], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
@@ -349,7 +333,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i16) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i16) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -360,14 +344,14 @@ impl ToStringStyle {
 	/// @param fieldName  the field name.
 	/// @param array      the array to add to the {@code toString}.
 	/// @param fullDetail {@code true} for detail, {@code false} for summary info, {@code null} for style decides.
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i16], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i16], full_detail: &java::lang::Boolean) {
 		self.append_field_start(buffer, field_name);
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -375,7 +359,7 @@ impl ToStringStyle {
 	/// Appends to the {@code toString} the class name.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} whose name to output.
-	fn append_class_name(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, object: ()) {
+	fn append_class_name(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if self.is_use_class_name() && object != null {
 			org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
 			if self.is_use_short_class_name() {
@@ -388,13 +372,13 @@ impl ToStringStyle {
 
 	/// Appends to the {@code toString} the content end.
 	/// @param buffer the {@link StringBuffer} to populate.
-	fn append_content_end(&self, buffer: &/* Java */ java::lang::StringBuffer /**/) {
+	fn append_content_end(&self, buffer: &java::lang::StringBuffer) {
 		buffer.append(&self.get_content_end());
 	}
 
 	/// Appends to the {@code toString} the content start.
 	/// @param buffer the {@link StringBuffer} to populate.
-	fn append_content_start(&self, buffer: &/* Java */ java::lang::StringBuffer /**/) {
+	fn append_content_start(&self, buffer: &java::lang::StringBuffer) {
 		buffer.append(&self.get_content_start());
 	}
 
@@ -404,7 +388,7 @@ impl ToStringStyle {
 	/// @param fieldName the field name, typically not used as already appended
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @since 2.2
-	fn append_cyclic_object(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: ()) {
+	fn append_cyclic_object(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object) {
 		ObjectUtils::identity_to_string(buffer, value);
 	}
 
@@ -412,7 +396,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: bool) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		buffer.append(value);
 	}
 
@@ -420,7 +404,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -435,7 +419,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i8) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i8) {
 		buffer.append(value);
 	}
 
@@ -443,7 +427,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i8]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i8]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -458,7 +442,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: u16) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: u16) {
 		buffer.append(value);
 	}
 
@@ -466,7 +450,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[u16]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[u16]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -481,7 +465,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param coll      the {@link Collection} to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		buffer.append(coll);
 	}
 
@@ -489,7 +473,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: f64) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: f64) {
 		buffer.append(value);
 	}
 
@@ -497,7 +481,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f64]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f64]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -512,7 +496,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: f32) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: f32) {
 		buffer.append(value);
 	}
 
@@ -520,7 +504,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f32]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f32]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -535,7 +519,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i32) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i32) {
 		buffer.append(value);
 	}
 
@@ -545,7 +529,7 @@ impl ToStringStyle {
 	/// @param i         the array item index to add.
 	/// @param item      the array item to add.
 	/// @since 3.11
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, i: i32, item: ()) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, i: i32, item: &java::lang::Object) {
 		if i > 0 {
 			buffer.append(&self.get_array_separator());
 		}
@@ -560,7 +544,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i32]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i32]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -575,7 +559,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i64) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i64) {
 		buffer.append(value);
 	}
 
@@ -583,7 +567,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i64]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i64]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -598,7 +582,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param map       the {@link Map} to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, map: HashMap<?, ?>) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, map: &java::util::Map) {
 		buffer.append(map);
 	}
 
@@ -606,7 +590,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: ()) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object) {
 		buffer.append(value);
 	}
 
@@ -614,7 +598,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[()]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[java::lang::Object]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			self.append_detail(buffer, field_name, i, array[i]);
@@ -626,7 +610,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: i16) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: i16) {
 		buffer.append(value);
 	}
 
@@ -634,7 +618,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i16]) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i16]) {
 		buffer.append(&self.get_array_start());
 		for i in 0..array.length {
 			if i > 0 {
@@ -648,7 +632,7 @@ impl ToStringStyle {
 	/// Appends to the {@code toString} the end of data indicator.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} to build a {@code toString} for.
-	pub fn append_end(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, object: ()) {
+	pub fn append_end(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if !self.is_field_separator_at_end() {
 			self.remove_last_field_separator(buffer);
 		}
@@ -659,20 +643,20 @@ impl ToStringStyle {
 	/// Appends to the {@code toString} the field end.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
-	fn append_field_end(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String) {
+	fn append_field_end(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) {
 		self.append_field_separator(buffer);
 	}
 
 	/// Appends to the {@code toString} the field separator.
 	/// @param buffer the {@link StringBuffer} to populate.
-	fn append_field_separator(&self, buffer: &/* Java */ java::lang::StringBuffer /**/) {
+	fn append_field_separator(&self, buffer: &java::lang::StringBuffer) {
 		buffer.append(&self.get_field_separator());
 	}
 
 	/// Appends to the {@code toString} the field start.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
-	fn append_field_start(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String) {
+	fn append_field_start(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) {
 		if self.is_use_field_names() && field_name != null {
 			buffer.append(field_name);
 			buffer.append(&self.get_field_name_value_separator());
@@ -682,7 +666,7 @@ impl ToStringStyle {
 	/// Appends the {@link System#identityHashCode(java.lang.Object)}.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} whose id to output.
-	fn append_identity_hash_code(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, object: ()) {
+	fn append_identity_hash_code(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if self.is_use_identity_hash_code() && object != null {
 			org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
 			buffer.append('@');
@@ -705,8 +689,8 @@ impl ToStringStyle {
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @param detail    output detail or not.
-	fn append_internal(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: (), detail: bool) {
-		if org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(value instanceof Number || value instanceof bool || value instanceof u16) {
+	fn append_internal(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, detail: bool) {
+		if org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(value instanceof Number || value instanceof Boolean || value instanceof Character) {
 			self.append_cyclic_object(buffer, field_name, value);
 			return;
 		}
@@ -718,11 +702,11 @@ impl ToStringStyle {
 				} else {
 					self.append_summary_size(buffer, field_name, &(value as Collection<?>).size());
 				}
-			} else if value instanceof HashMap<?, ?> {
+			} else if value instanceof Map<?, ?> {
 				if detail {
-					self.append_detail(buffer, field_name, value as HashMap<?, ?>);
+					self.append_detail(buffer, field_name, value as Map<?, ?>);
 				} else {
-					self.append_summary_size(buffer, field_name, &(value as HashMap<?, ?>).size());
+					self.append_summary_size(buffer, field_name, &(value as Map<?, ?>).size());
 				}
 			} else if value instanceof [i64; _] {
 				if detail {
@@ -732,7 +716,7 @@ impl ToStringStyle {
 				}
 			} else if value instanceof [i32; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [i32; _]);
+					.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
 					.append_summary(buffer, field_name, value as [i32; _]);
 				}
@@ -744,15 +728,15 @@ impl ToStringStyle {
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i8; _]);
+					self.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
 					.append_summary(buffer, field_name, value as [i8; _]);
 				}
 			} else if value instanceof [char; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [char; _]);
+					self.append_detail(buffer, field_name, value as [char; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [char; _]);
+					.append_summary(buffer, field_name, value as [char; _]);
 				}
 			} else if value instanceof [f64; _] {
 				if detail {
@@ -762,7 +746,7 @@ impl ToStringStyle {
 				}
 			} else if value instanceof [f32; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [f32; _]);
+					self.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [f32; _]);
 				}
@@ -774,9 +758,9 @@ impl ToStringStyle {
 				}
 			} else if ObjectUtils::is_array(value) {
 				if detail {
-					self.append_detail(buffer, field_name, value as [(); _]);
+					self.append_detail(buffer, field_name, value as [Object; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [(); _]);
+					self.append_summary(buffer, field_name, value as [Object; _]);
 				}
 			} else if detail {
 				self.append_detail(buffer, field_name, value);
@@ -799,14 +783,14 @@ impl ToStringStyle {
 	/// </p>
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
-	fn append_null_text(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String) {
+	fn append_null_text(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) {
 		buffer.append(&self.get_null_text());
 	}
 
 	/// Appends to the {@code toString} the start of data indicator.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} to build a {@code toString} for.
-	pub fn append_start(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, object: ()) {
+	pub fn append_start(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if object != null {
 			self.append_class_name(buffer, object);
 			self.append_identity_hash_code(buffer, object);
@@ -821,7 +805,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -829,7 +813,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i8]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i8]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -837,7 +821,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[u16]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[u16]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -845,7 +829,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate
 	/// @param fieldName the field name, typically not used as already appended
 	/// @param array     the array to add to the {@code toString}, not {@code null}
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f64]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f64]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -853,7 +837,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f32]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f32]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -861,7 +845,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i32]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i32]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -869,7 +853,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i64]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i64]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -877,7 +861,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: ()) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object) {
 		buffer.append(&self.get_summary_object_start_text());
 		buffer.append(&self.get_short_class_name(&value.getClass()));
 		buffer.append(&self.get_summary_object_end_text());
@@ -887,7 +871,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[()]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[java::lang::Object]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -895,7 +879,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i16]) {
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i16]) {
 		self.append_summary_size(buffer, field_name, array.length);
 	}
 
@@ -912,7 +896,7 @@ impl ToStringStyle {
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param size      the size to append.
-	fn append_summary_size(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, size: i32) {
+	fn append_summary_size(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, size: i32) {
 		buffer.append(&self.get_size_start_text());
 		buffer.append(size);
 		buffer.append(&self.get_size_end_text());
@@ -928,7 +912,7 @@ impl ToStringStyle {
 	/// @param buffer        the {@link StringBuffer} to populate.
 	/// @param superToString the {@code super.toString()}.
 	/// @since 2.0
-	pub fn append_super(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, super_to_string: String) {
+	pub fn append_super(&self, buffer: &java::lang::StringBuffer, super_to_string: &java::lang::String) {
 		self.append_to_string(buffer, super_to_string);
 	}
 
@@ -942,7 +926,7 @@ impl ToStringStyle {
 	/// @param buffer   the {@link StringBuffer} to populate.
 	/// @param toString the additional {@code toString}.
 	/// @since 2.0
-	pub fn append_to_string(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, to_string: String) {
+	pub fn append_to_string(&self, buffer: &java::lang::StringBuffer, to_string: &java::lang::String) {
 		if to_string != null {
 			/* final */ let pos1: i32 = to_string.indexOf(&self.get_content_start()) + self.get_content_start().length();
 			/* final */ let pos2: i32 = to_string.lastIndexOf(&self.get_content_end());
@@ -958,49 +942,49 @@ impl ToStringStyle {
 
 	/// Gets the array end text.
 	/// @return the current array end text.
-	fn get_array_end(&self) -> String {
+	fn get_array_end(&self) -> java::lang::String {
 		return self.array_end;
 	}
 
 	/// Gets the array separator text.
 	/// @return the current array separator text.
-	fn get_array_separator(&self) -> String {
+	fn get_array_separator(&self) -> java::lang::String {
 		return self.array_separator;
 	}
 
 	/// Gets the array start text.
 	/// @return the current array start text.
-	fn get_array_start(&self) -> String {
+	fn get_array_start(&self) -> java::lang::String {
 		return self.array_start;
 	}
 
 	/// Gets the content end text.
 	/// @return the current content end text.
-	fn get_content_end(&self) -> String {
+	fn get_content_end(&self) -> java::lang::String {
 		return self.content_end;
 	}
 
 	/// Gets the content start text.
 	/// @return the current content start text.
-	fn get_content_start(&self) -> String {
+	fn get_content_start(&self) -> java::lang::String {
 		return self.content_start;
 	}
 
 	/// Gets the field name value separator text.
 	/// @return the current field name value separator text.
-	fn get_field_name_value_separator(&self) -> String {
+	fn get_field_name_value_separator(&self) -> java::lang::String {
 		return self.field_name_value_separator;
 	}
 
 	/// Gets the field separator text.
 	/// @return the current field separator text.
-	fn get_field_separator(&self) -> String {
+	fn get_field_separator(&self) -> java::lang::String {
 		return self.field_separator;
 	}
 
 	/// Gets the text to output when {@code null} found.
 	/// @return the current text to output when null found.
-	fn get_null_text(&self) -> String {
+	fn get_null_text(&self) -> java::lang::String {
 		return self.null_text;
 	}
 
@@ -1010,7 +994,7 @@ impl ToStringStyle {
 	/// </p>
 	/// @param cls the {@link Class} to get the short name of.
 	/// @return the short name.
-	fn get_short_class_name(&self, cls: &/* Java */ java::lang::Class /**/) -> String {
+	fn get_short_class_name(&self, cls: &java::lang::Class) -> java::lang::String {
 		return ClassUtils::get_short_class_name(cls);
 	}
 
@@ -1019,7 +1003,7 @@ impl ToStringStyle {
 	/// This is output after the size value.
 	/// </p>
 	/// @return the current end of size text.
-	fn get_size_end_text(&self) -> String {
+	fn get_size_end_text(&self) -> java::lang::String {
 		return self.size_end_text;
 	}
 
@@ -1028,7 +1012,7 @@ impl ToStringStyle {
 	/// This is output before the size value.
 	/// </p>
 	/// @return the current start of size text.
-	fn get_size_start_text(&self) -> String {
+	fn get_size_start_text(&self) -> java::lang::String {
 		return self.size_start_text;
 	}
 
@@ -1037,7 +1021,7 @@ impl ToStringStyle {
 	/// This is output after the size value.
 	/// </p>
 	/// @return the current end of summary text.
-	fn get_summary_object_end_text(&self) -> String {
+	fn get_summary_object_end_text(&self) -> java::lang::String {
 		return self.summary_object_end_text;
 	}
 
@@ -1046,7 +1030,7 @@ impl ToStringStyle {
 	/// This is output before the size value.
 	/// </p>
 	/// @return the current start of summary text.
-	fn get_summary_object_start_text(&self) -> String {
+	fn get_summary_object_start_text(&self) -> java::lang::String {
 		return self.summary_object_start_text;
 	}
 
@@ -1084,7 +1068,7 @@ impl ToStringStyle {
 	/// </p>
 	/// @param fullDetailRequest the detail level requested.
 	/// @return whether full detail is to be shown.
-	fn is_full_detail(&self, full_detail_request: bool) -> bool {
+	fn is_full_detail(&self, full_detail_request: &java::lang::Boolean) -> bool {
 		if full_detail_request == null {
 			return self.is_default_full_detail();
 		}
@@ -1124,7 +1108,7 @@ impl ToStringStyle {
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
 	/// @since 2.0
-	fn reflection_append_array_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: ()) {
+	fn reflection_append_array_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &java::lang::Object) {
 		buffer.append(&self.get_array_start());
 		/* final */ let length: i32 = Array::getLength(array);
 		for i in 0..length {
@@ -1136,7 +1120,7 @@ impl ToStringStyle {
 	/// Remove the last field separator from the buffer.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
-	fn remove_last_field_separator(&self, buffer: &/* Java */ java::lang::StringBuffer /**/) {
+	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
 		if Strings::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}
@@ -1153,7 +1137,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param arrayEnd the new array end text.
-	fn set_array_end(&mut self, array_end: String) {
+	fn set_array_end(&mut self, array_end: &java::lang::String) {
 		self.arrayEnd = ObjectUtils::to_string(array_end);
 	}
 
@@ -1162,7 +1146,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param arraySeparator the new array separator text.
-	fn set_array_separator(&mut self, array_separator: String) {
+	fn set_array_separator(&mut self, array_separator: &java::lang::String) {
 		self.arraySeparator = ObjectUtils::to_string(array_separator);
 	}
 
@@ -1171,7 +1155,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param arrayStart the new array start text.
-	fn set_array_start(&mut self, array_start: String) {
+	fn set_array_start(&mut self, array_start: &java::lang::String) {
 		self.arrayStart = ObjectUtils::to_string(array_start);
 	}
 
@@ -1180,7 +1164,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param contentEnd the new content end text.
-	fn set_content_end(&mut self, content_end: String) {
+	fn set_content_end(&mut self, content_end: &java::lang::String) {
 		self.contentEnd = ObjectUtils::to_string(content_end);
 	}
 
@@ -1189,7 +1173,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param contentStart the new content start text.
-	fn set_content_start(&mut self, content_start: String) {
+	fn set_content_start(&mut self, content_start: &java::lang::String) {
 		self.contentStart = ObjectUtils::to_string(content_start);
 	}
 
@@ -1204,7 +1188,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param fieldNameValueSeparator the new field name value separator text.
-	fn set_field_name_value_separator(&mut self, field_name_value_separator: String) {
+	fn set_field_name_value_separator(&mut self, field_name_value_separator: &java::lang::String) {
 		self.fieldNameValueSeparator = ObjectUtils::to_string(field_name_value_separator);
 	}
 
@@ -1213,7 +1197,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param fieldSeparator the new field separator text.
-	fn set_field_separator(&mut self, field_separator: String) {
+	fn set_field_separator(&mut self, field_separator: &java::lang::String) {
 		self.fieldSeparator = ObjectUtils::to_string(field_separator);
 	}
 
@@ -1236,7 +1220,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param nullText the new text to output when null found.
-	fn set_null_text(&mut self, null_text: String) {
+	fn set_null_text(&mut self, null_text: &java::lang::String) {
 		self.nullText = ObjectUtils::to_string(null_text);
 	}
 
@@ -1248,7 +1232,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param sizeEndText the new end of size text.
-	fn set_size_end_text(&mut self, size_end_text: String) {
+	fn set_size_end_text(&mut self, size_end_text: &java::lang::String) {
 		self.sizeEndText = ObjectUtils::to_string(size_end_text);
 	}
 
@@ -1260,7 +1244,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param sizeStartText the new start of size text.
-	fn set_size_start_text(&mut self, size_start_text: String) {
+	fn set_size_start_text(&mut self, size_start_text: &java::lang::String) {
 		self.sizeStartText = ObjectUtils::to_string(size_start_text);
 	}
 
@@ -1272,7 +1256,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param summaryObjectEndText the new end of summary text.
-	fn set_summary_object_end_text(&mut self, summary_object_end_text: String) {
+	fn set_summary_object_end_text(&mut self, summary_object_end_text: &java::lang::String) {
 		self.summaryObjectEndText = ObjectUtils::to_string(summary_object_end_text);
 	}
 
@@ -1284,7 +1268,7 @@ impl ToStringStyle {
 	/// {@code null} is accepted, but will be converted to an empty String.
 	/// </p>
 	/// @param summaryObjectStartText the new start of summary text.
-	fn set_summary_object_start_text(&mut self, summary_object_start_text: String) {
+	fn set_summary_object_start_text(&mut self, summary_object_start_text: &java::lang::String) {
 		self.summaryObjectStartText = ObjectUtils::to_string(summary_object_start_text);
 	}
 
@@ -1314,7 +1298,23 @@ impl ToStringStyle {
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for ToStringStyle {}
+impl java::io::Serializable for ToStringStyle {}
+
+pub static DEFAULT_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = DefaultToStringStyle::new();
+
+pub static MULTI_LINE_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = MultiLineToStringStyle::new();
+
+pub static NO_FIELD_NAMES_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoFieldNameToStringStyle::new();
+
+pub static SHORT_PREFIX_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = ShortPrefixToStringStyle::new();
+
+pub static SIMPLE_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = SimpleToStringStyle::new();
+
+pub static NO_CLASS_NAME_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoClassNameToStringStyle::new();
+
+pub static JSON_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = JsonToStringStyle::new();
+
+static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(WeakHashMap::new);
 
 /// Default {@link ToStringStyle}.
 /// <p>
@@ -1323,18 +1323,18 @@ impl /* Java */ java::io::Serializable /**/ for ToStringStyle {}
 struct DefaultToStringStyle;
 
 impl DefaultToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::DefaultToStringStyle {}
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return DEFAULT_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for DefaultToStringStyle {}
+impl java::io::Serializable for DefaultToStringStyle {}
 
 /// {@link ToStringStyle} that outputs with JSON format.
 /// <p>
@@ -1345,9 +1345,9 @@ impl /* Java */ java::io::Serializable /**/ for DefaultToStringStyle {}
 struct JsonToStringStyle;
 
 impl JsonToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
-	static FIELD_NAME_QUOTE: String = "\"";
+	const FIELD_NAME_QUOTE: java::lang::String = "\"";
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::JsonToStringStyle {
 		self.set_use_class_name(false);
@@ -1365,61 +1365,61 @@ impl JsonToStringStyle {
 		self.set_size_end_text(">\"");
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i8], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i8], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[u16], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[u16], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f64], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f64], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[f32], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f32], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i32], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i32], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i64], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i64], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: (), full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, value, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[()], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[java::lang::Object], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	pub fn append(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[i16], full_detail: bool) {
+	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i16], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
 		super.append(buffer, field_name, array, full_detail);
 	}
 
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: u16) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: u16) {
 		self.append_value_as_string(buffer, &String::valueOf(value));
 	}
 
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		if coll != null && !coll.isEmpty() {
 			buffer.append(&self.get_array_start());
 			let mut i: i32 = 0;
@@ -1432,7 +1432,7 @@ impl JsonToStringStyle {
 		buffer.append(coll);
 	}
 
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, map: HashMap<?, ?>) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, map: &java::util::Map) {
 		if map != null && !map.isEmpty() {
 			buffer.append(&self.get_content_start());
 			let mut first_item: bool = true;
@@ -1445,7 +1445,7 @@ impl JsonToStringStyle {
 						self.append_field_end(buffer, key_str);
 					}
 					self.append_field_start(buffer, key_str);
-					/* final */ let value: () = entry.getValue();
+					/* final */ let value: Object = entry.getValue();
 					if value == null {
 						self.append_null_text(buffer, key_str);
 					} else {
@@ -1459,16 +1459,16 @@ impl JsonToStringStyle {
 		buffer.append(map);
 	}
 
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, value: ()) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object) {
 		if value == null {
 			self.append_null_text(buffer, field_name);
 			return;
 		}
-		if value instanceof String || value instanceof u16 {
+		if value instanceof String || value instanceof Character {
 			self.append_value_as_string(buffer, &value.toString());
 			return;
 		}
-		if value instanceof Number || value instanceof bool {
+		if value instanceof Number || value instanceof Boolean {
 			buffer.append(value);
 			return;
 		}
@@ -1480,7 +1480,7 @@ impl JsonToStringStyle {
 		self.append_detail(buffer, field_name, value_as_string);
 	}
 
-	fn append_field_start(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String) /* thrown(java.io.UncheckedIOException | java.lang.UnsupportedOperationException) */ {
+	fn append_field_start(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) /* thrown(java.io.UncheckedIOException | java.lang.UnsupportedOperationException) */ {
 		self.check_field_name(field_name)?;
 		super.append_field_start(buffer, self.FIELD_NAME_QUOTE + StringEscapeUtils::escape_json(field_name)? + self.FIELD_NAME_QUOTE);
 	}
@@ -1488,43 +1488,43 @@ impl JsonToStringStyle {
 	/// Appends the given String enclosed in double-quotes to the given StringBuffer.
 	/// @param buffer the StringBuffer to append the value to.
 	/// @param value  the value to append.
-	fn append_value_as_string(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, value: String) /* thrown(java.io.UncheckedIOException) */ {
+	fn append_value_as_string(&self, buffer: &java::lang::StringBuffer, value: &java::lang::String) /* thrown(java.io.UncheckedIOException) */ {
 		buffer.append('"').append(&StringEscapeUtils::escape_json(value)?).append('"');
 	}
 
-	fn check_append_input(&self, field_name: String, full_detail: bool) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn check_append_input(&self, field_name: &java::lang::String, full_detail: &java::lang::Boolean) /* thrown(java.lang.UnsupportedOperationException) */ {
 		self.check_field_name(field_name)?;
 		self.check_is_full_detail(full_detail)?;
 	}
 
-	fn check_field_name(&self, field_name: String) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn check_field_name(&self, field_name: &java::lang::String) /* thrown(java.lang.UnsupportedOperationException) */ {
 		if field_name == null {
 			return Err(UnsupportedOperationException::new("Field names are mandatory when using JsonToStringStyle"));
 		}
 	}
 
-	fn check_is_full_detail(&self, full_detail: bool) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn check_is_full_detail(&self, full_detail: &java::lang::Boolean) /* thrown(java.lang.UnsupportedOperationException) */ {
 		if !self.is_full_detail(full_detail) {
 			return Err(UnsupportedOperationException::new("FullDetail must be true when using JsonToStringStyle"));
 		}
 	}
 
-	fn is_json_array(&self, value_as_string: String) -> bool {
+	fn is_json_array(&self, value_as_string: &java::lang::String) -> bool {
 		return value_as_string.startsWith(&self.get_array_start()) && value_as_string.endsWith(&self.get_array_end());
 	}
 
-	fn is_json_object(&self, value_as_string: String) -> bool {
+	fn is_json_object(&self, value_as_string: &java::lang::String) -> bool {
 		return value_as_string.startsWith(&self.get_content_start()) && value_as_string.endsWith(&self.get_content_end());
 	}
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return JSON_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for JsonToStringStyle {}
+impl java::io::Serializable for JsonToStringStyle {}
 
 /// {@link ToStringStyle} that outputs on multiple lines.
 /// <p>
@@ -1533,7 +1533,7 @@ impl /* Java */ java::io::Serializable /**/ for JsonToStringStyle {}
 struct MultiLineToStringStyle;
 
 impl MultiLineToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::MultiLineToStringStyle {
 		self.set_content_start("[");
@@ -1544,12 +1544,12 @@ impl MultiLineToStringStyle {
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return MULTI_LINE_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for MultiLineToStringStyle {}
+impl java::io::Serializable for MultiLineToStringStyle {}
 
 /// {@link ToStringStyle} that does not print out the class name and identity hash code but prints content start and field names.
 /// <p>
@@ -1558,7 +1558,7 @@ impl /* Java */ java::io::Serializable /**/ for MultiLineToStringStyle {}
 struct NoClassNameToStringStyle;
 
 impl NoClassNameToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::NoClassNameToStringStyle {
 		self.set_use_class_name(false);
@@ -1567,12 +1567,12 @@ impl NoClassNameToStringStyle {
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return NO_CLASS_NAME_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for NoClassNameToStringStyle {}
+impl java::io::Serializable for NoClassNameToStringStyle {}
 
 /// {@link ToStringStyle} that does not print out the field names.
 /// <p>
@@ -1581,7 +1581,7 @@ impl /* Java */ java::io::Serializable /**/ for NoClassNameToStringStyle {}
 struct NoFieldNameToStringStyle;
 
 impl NoFieldNameToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::NoFieldNameToStringStyle {
 		self.set_use_field_names(false);
@@ -1589,12 +1589,12 @@ impl NoFieldNameToStringStyle {
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return NO_FIELD_NAMES_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for NoFieldNameToStringStyle {}
+impl java::io::Serializable for NoFieldNameToStringStyle {}
 
 /// {@link ToStringStyle} that prints out the short class name and no identity hash code.
 /// <p>
@@ -1603,7 +1603,7 @@ impl /* Java */ java::io::Serializable /**/ for NoFieldNameToStringStyle {}
 struct ShortPrefixToStringStyle;
 
 impl ShortPrefixToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::ShortPrefixToStringStyle {
 		self.set_use_short_class_name(true);
@@ -1612,12 +1612,12 @@ impl ShortPrefixToStringStyle {
 
 	/// Ensure {@code Singleton} after serialization.
 	/// @return the singleton.
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return SHORT_PREFIX_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for ShortPrefixToStringStyle {}
+impl java::io::Serializable for ShortPrefixToStringStyle {}
 
 /// {@link ToStringStyle} that does not print out the class name, identity hash code, content start or field name.
 /// <p>
@@ -1626,7 +1626,7 @@ impl /* Java */ java::io::Serializable /**/ for ShortPrefixToStringStyle {}
 struct SimpleToStringStyle;
 
 impl SimpleToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	fn new() -> org::apache::commons::lang3::builder::to_string_style::SimpleToStringStyle {
 		self.set_use_class_name(false);
@@ -1638,9 +1638,9 @@ impl SimpleToStringStyle {
 
 	/// Ensure <code>Singleton</ode> after serialization.
 	/// @return the singleton
-	fn read_resolve(&self) -> () {
+	fn read_resolve(&self) -> java::lang::Object {
 		return SIMPLE_STYLE;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for SimpleToStringStyle {}
+impl java::io::Serializable for SimpleToStringStyle {}

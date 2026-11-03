@@ -3,6 +3,7 @@ use javaparser_core::com::github::javaparser::StaticJavaParser;
 use javaparser_core::com::github::javaparser::ast::expr::Expression;
 use javaparser_core::com::github::javaparser::ast::expr::Name;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
 use javaparser_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
 use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::CombinedTypeSolver;
 use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::JarTypeSolver;
@@ -21,12 +22,12 @@ use java::util;
 pub struct JavaTranspiler {
 	diagnostics: java2rust::diagnostics::Diagnostics,
 	registry: java2rust::name_registry::NameRegistry,
-	type_mapper: java2rust::type_mapper::TypeMapper,
-	crates: Vec<java2rust::rust_jar::RustJar>,
+	type_mapper: /* Java */ java2rust::TypeMapper /**/,
+	crates: java::util::List,
 	solver: /* Unsolved symbol : JavaSymbolSolver */ JavaSymbolSolver,
 	external_type_solver: java2rust::transpiler_type_solver::TranspilerTypeSolver,
 	solvers: /* Unsolved symbol : CombinedTypeSolver */ CombinedTypeSolver,
-	directories: HashSet</* Java */ java::io::File /**/>,
+	directories: java::util::Set,
 }
 
 impl JavaTranspiler {
@@ -40,9 +41,9 @@ impl JavaTranspiler {
 
 	pub fn locate(&self, name: &mut com::github::javaparser::ast::expr::name::Name) -> java2rust::rust_package::RustPackage {
 		while true {
-			for crate_ in self.crates {
+			for r#crate in self.crates {
 				let path: String = name.as_string();
-				let pkg: RustPackage = crate_.lib.locate(path);
+				let pkg: RustPackage = r#crate.lib.locate(path);
 				if pkg != null {
 					return pkg;
 				}
@@ -55,7 +56,7 @@ impl JavaTranspiler {
 		}
 	}
 
-	pub fn add_maven_dependency(&self, maven: String) /* thrown(java.lang.Exception) */ {
+	pub fn add_maven_dependency(&self, maven: &java::lang::String) /* thrown(java.lang.Exception) */ {
 		let components: [String; _] = maven.split(":", 4);
 		if components.length != 3 {
 			return Err(Exception::new(format!("Invalid maven dependency string '{maven}'")));
@@ -76,7 +77,7 @@ impl JavaTranspiler {
 		self.solvers.add(JarTypeSolver::new(jar));
 	}
 
-	pub fn add_source_zip(&self, id: String, name: String, path: &/* Java */ java::nio::file::Path /**/) /* thrown(java.io.IOException) */ {
+	pub fn add_source_zip(&self, id: &java::lang::String, name: &java::lang::String, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.RuntimeException) */ {
 		let zip: SourceZip = SourceZip::new(path, &StaticJavaParser::get_parser_configuration());
 		let solver: SourceZipTypeSolver = SourceZipTypeSolver::new(zip);
 		self.solvers.add(solver);
@@ -87,7 +88,7 @@ impl JavaTranspiler {
 		}
 		System::out.printf("\tParsed %s source files%n", &solver.paths.size());
 		System::out.printf("\tRegistered %s types%n", &solver.types.size());
-		let jar: RustJar = RustJar::sources(id, name, zip);
+		let jar: RustJar = RustJar::sources(id, name, zip, self.diagnostics);
 		self.add_jar(jar);
 	}
 
@@ -96,9 +97,9 @@ impl JavaTranspiler {
 		self.crates.add(jar);
 	}
 
-	pub fn add_source_directory(&self, input: &/* Java */ java::io::File /**/) {
+	pub fn add_source_directory(&self, input: &java::io::File) {
 		let src: File = input.toPath().resolve("src").toFile();
-		let jar: RustJar = RustJar::new(&input.getAbsolutePath(), &FilenameUtils.remove_extension(&input.getName()), &src.toPath());
+		let jar: RustJar = RustJar::new(&input.getAbsolutePath(), &FilenameUtils.remove_extension(&input.getName()), &src.toPath(), self.diagnostics);
 		self.add_jar(jar);
 		if self.directories.contains(src) {
 			return;
@@ -109,17 +110,17 @@ impl JavaTranspiler {
 		System::out.printf("\tParsed %s source files%n", &jar.units.size());
 	}
 
-	pub fn add_source_code(&self, filename: String, code: String) {
+	pub fn add_source_code(&self, filename: &java::lang::String, code: &java::lang::String) {
 		if self.crates.isEmpty() {
-			self.crates.add(RustJar::new("test", "test", &Path::of("test")));
+			self.crates.add(RustJar::new("test", "test", &Path::of("test"), self.diagnostics));
 		}
 		let jar: RustJar = self.crates.getFirst();
 		jar.add_source_code(&Path::of(filename), jar.lib, code);
 	}
 
-	pub fn add_script(&self, filename: String, code: String) {
+	pub fn add_script(&self, filename: &java::lang::String, code: &java::lang::String) {
 		if self.crates.isEmpty() {
-			self.crates.add(RustJar::new("test", "test", &Path::of("test")));
+			self.crates.add(RustJar::new("test", "test", &Path::of("test"), self.diagnostics));
 		}
 		let jar: RustJar = self.crates.getFirst();
 		jar.add_source_code(&Path::of(filename), jar.lib, code);
@@ -138,23 +139,58 @@ impl JavaTranspiler {
 	}
 
 	pub fn analyze(&self) {
+		// D-MUT: `&mut self` must be settled before any signature is rendered.
+		self.propagate_self_mut();
 		for jar in self.crates {
 			jar.analyze(self);
 		}
 	//TODO: infer dependencies between crates?
 	}
 
-	pub fn generate(&self, output: &/* Java */ java::nio::file::Path /**/) /* thrown(java.io.IOException) */ {
+	/// /// D-MUT: a method that calls a `&mut self` method through `this` — an implied
+	/// /// or explicit `this` receiver, or one of the class's own fields — must itself
+	/// /// take `&mut self`. Each pass follows one call edge, so repeat until nothing
+	/// /// changes; that also makes the result independent of declaration order and
+	/// /// covers indirect mutation (see {@link RustCalls.selfCalls}).
+	fn propagate_self_mut(&self) {
+		let mut changed: bool = true;
+		while changed {
+			changed = false;
+			for method in self.registry.all_methods() {
+				if method.params().is_mut_self() {
+					continue;
+				}
+				for call in method.calls().selfCalls {
+					let callee: FunctionInfo = self.registry.method(call);
+					if callee != null && callee.params().is_mut_self() {
+						method.params().mutate_self();
+						changed = true;
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	pub fn generate(&self, output: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
 		for jar in self.crates {
 			jar.generate(output);
 		}
+		self.write_diagnostics(output);
+	}
+
+	/// /// Writes the collected diagnostics into `stderr.log`, beside the generated
+	/// /// crates, so a run's errors can be reviewed after its stderr is gone.
+	pub fn write_diagnostics(&self, output: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+		Files::createDirectories(output);
+		Files::writeString(&output.resolve(Diagnostics::LOG_FILE), &self.diagnostics.log());
 	}
 
 	/// /// Runs the full pipeline (preanalyze + analyze) on a single Java source
 	/// /// string and returns the generated Rust. Shared by the JUnit test harness
 	/// /// and the `tests` CLI subcommand so there is one implementation of the
 	/// /// "transpile one snippet" path.
-	pub fn transpile(java: String, language_level: &LanguageLevel) -> String {
+	pub fn transpile(java: &java::lang::String, language_level: &LanguageLevel) -> java::lang::String {
 		let transpiler: JavaTranspiler = JavaTranspiler::new();
 		let config: ParserConfiguration = ParserConfiguration::new();
 		config.set_language_level(language_level);
@@ -164,9 +200,9 @@ impl JavaTranspiler {
 		transpiler.preanalyze();
 		transpiler.analyze();
 		let sb: StringBuilder = StringBuilder::new();
-		let crate_: RustJar = transpiler.crates.getFirst();
-		for unit in crate_.units {
-			if crate_.units.size() > 1 {
+		let r#crate: RustJar = transpiler.crates.getFirst();
+		for unit in r#crate.units {
+			if r#crate.units.size() > 1 {
 				sb.append("// ");
 				sb.append(unit.path);
 			}
@@ -177,7 +213,7 @@ impl JavaTranspiler {
 		return sb.toString().trim();
 	}
 
-	pub fn describe(&self, expr: &com::github::javaparser::ast::expr::expression::Expression) -> String {
+	pub fn describe(&self, expr: &com::github::javaparser::ast::expr::expression::Expression) -> java::lang::String {
 		if expr == null {
 			return "";
 		}
@@ -186,7 +222,7 @@ impl JavaTranspiler {
 		return visitor.to_string();
 	}
 
-	pub fn describe(&self, stmt: &com::github::javaparser::ast::stmt::statement::Statement, method: &java2rust::function_info::FunctionInfo) -> String {
+	pub fn describe(&self, stmt: &com::github::javaparser::ast::stmt::statement::Statement, method: &java2rust::function_info::FunctionInfo) -> java::lang::String {
 		if stmt == null {
 			return "";
 		}
@@ -199,7 +235,7 @@ impl JavaTranspiler {
 		return visitor.to_string();
 	}
 
-	fn add_sub_item(&self, input: &/* Java */ java::io::File /**/, root: &/* Java */ java::io::File /**/, jar: &java2rust::rust_jar::RustJar, parent_module: &java2rust::rust_package::RustPackage) -> bool {
+	fn add_sub_item(&self, input: &java::io::File, root: &java::io::File, jar: &java2rust::rust_jar::RustJar, parent_module: &java2rust::rust_package::RustPackage) -> bool {
 		let module_name: String = FilenameUtils.remove_extension(&input.getName());
 		let module: RustPackage = parent_module.submodule(module_name, RustVisibility::java2rust::rust_visibility::RustVisibility::PUB);
 		let added: bool = self.add_item(input, root, jar, module);
@@ -209,7 +245,7 @@ impl JavaTranspiler {
 		return added;
 	}
 
-	fn add_item(&self, input: &/* Java */ java::io::File /**/, root: &/* Java */ java::io::File /**/, jar: &java2rust::rust_jar::RustJar, module: &java2rust::rust_package::RustPackage) -> bool {
+	fn add_item(&self, input: &java::io::File, root: &java::io::File, jar: &java2rust::rust_jar::RustJar, module: &java2rust::rust_package::RustPackage) -> bool {
 		let children: [File; _] = input.listFiles();
 		if children == null {
 			if input.getPath().endsWith(".java") {
@@ -219,7 +255,7 @@ impl JavaTranspiler {
 				};
 				match r0 {
 					Err(e @ IOException) => {
-						System::err.printf("Couldn't add unit to jar: %s\n", e);
+						self.diagnostics.error_every_time(&"Couldn't add unit to jar: %s".formatted(e));
 					},
 					Err(_) => (),
 					Ok(_) => (),

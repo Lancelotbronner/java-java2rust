@@ -8,14 +8,14 @@ use java::util::function::Function;
 /// @param <R> Return type.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableBiFunction<T, U, R, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableBiFunction<T, U, R, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> Consumed type 1.
 	/// @param <U> Consumed type 2.
 	/// @param <R> Return type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, R, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
+	fn nop<T, U, R, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
 		return self.NOP;
 	}
 

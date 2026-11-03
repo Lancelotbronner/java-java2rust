@@ -20,7 +20,7 @@ pub trait Cache<K, V> {
 	/// or empty if there is no cached value for {@code key}.
 	/// @param key The key to look for.
 	/// @return The value stored in cache if present.
-	fn get(&self, key: K) -> /* Java */ java::util::Optional /**/;
+	fn get(&self, key: K) -> java::util::Optional;
 
 	/// Discards any cached value for this key.
 	/// @param key The key to be discarded.

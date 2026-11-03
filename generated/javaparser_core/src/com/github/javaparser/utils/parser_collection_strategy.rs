@@ -28,7 +28,7 @@ impl ParserCollectionStrategy {
 		return self.parser_configuration;
 	}
 
-	pub fn collect(&self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn collect(&self, path: &java::nio::file::Path) -> com::github::javaparser::utils::project_root::ProjectRoot {
 		let project_root: ProjectRoot = ProjectRoot::new(path, self.parser_configuration);
 		let r0 = 'try0: {
 			Files::walkFileTree(path, Anon::new());
@@ -50,7 +50,7 @@ impl com::github::javaparser::utils::collection_strategy::CollectionStrategy for
 struct Anon;
 
 impl Anon {
-	pub fn visit_file(&self, file: &/* Java */ java::nio::file::Path /**/, attrs: &/* Java */ java::nio::file::attribute::BasicFileAttributes /**/) -> /* Java */ java::nio::file::FileVisitResult /**/ {
+	pub fn visit_file(&self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
 		if "module-info.java".equals(&file.getFileName().toString()) {
 			// directory.
 			return Continue
@@ -64,14 +64,14 @@ impl Anon {
 		return Continue
 	}
 
-	pub fn pre_visit_directory(&self, dir: &/* Java */ java::nio::file::Path /**/, attrs: &/* Java */ java::nio::file::attribute::BasicFileAttributes /**/) -> /* Java */ java::nio::file::FileVisitResult /**/ {
+	pub fn pre_visit_directory(&self, dir: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
 		if Files::isHidden(dir) || (current_root != null && dir.startsWith(current_root)) {
 			return SkipSubtree
 		}
 		return Continue
 	}
 
-	pub fn post_visit_directory(&self, dir: &/* Java */ java::nio::file::Path /**/, e: &/* Java */ java::io::IOException /**/) -> /* Java */ java::nio::file::FileVisitResult /**/ {
+	pub fn post_visit_directory(&self, dir: &java::nio::file::Path, e: &java::io::IOException) -> java::nio::file::FileVisitResult {
 		if current_root != null && Files::isSameFile(dir, current_root) {
 			project_root.add_source_root(dir);
 			current_root = null;

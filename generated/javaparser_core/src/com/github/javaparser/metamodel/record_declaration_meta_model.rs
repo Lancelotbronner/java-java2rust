@@ -9,13 +9,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct RecordDeclarationMetaModel {
-	super_node_meta_model: /* Java */ java::util::Optional /**/,
-	declared_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	derived_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	constructor_parameters: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	type_: /* Java */ java::lang::Class /**/,
-	name: String,
-	package_name: String,
+	super_node_meta_model: java::util::Optional,
+	declared_property_meta_models: java::util::List,
+	derived_property_meta_models: java::util::List,
+	constructor_parameters: java::util::List,
+	r#type: java::lang::Class,
+	name: java::lang::String,
+	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
 	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
@@ -27,7 +27,7 @@ pub struct RecordDeclarationMetaModel {
 }
 
 impl RecordDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::record_declaration_meta_model::RecordDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::record_declaration_meta_model::RecordDeclarationMetaModel {
 		super(super_base_node_meta_model, RecordDeclaration.class, "RecordDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

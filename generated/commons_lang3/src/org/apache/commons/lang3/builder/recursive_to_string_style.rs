@@ -29,7 +29,7 @@ pub trait RecursiveToStringStyle: org::apache::commons::lang3::builder::to_strin
 	/// @param clazz
 	/// The class to test.
 	/// @return Whether or not to recursively format the given {@link Class}.
-	fn accept(&self, clazz: &/* Java */ java::lang::Class /**/) -> bool;
+	fn accept(&self, clazz: &java::lang::Class) -> bool;
 }
 
 pub struct RecursiveToStringStyle;
@@ -142,107 +142,107 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for Re
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @since 2.2
 	fn append_cyclic_object(&self, buffer: null, field_name: null, value: null)nullnull
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
 	}
-	fn append_detail(&self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, coll: &/* Java */ java::util::Collection /**/) {
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, coll: &java::util::Collection) {
 		self.append_class_name(buffer, coll);
 		self.append_identity_hash_code(buffer, coll);
 		self.append_detail(buffer, field_name, &coll.toArray());
@@ -603,13 +603,13 @@ impl org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveT
 	/// @param clazz
 	/// The class to test.
 	/// @return Whether or not to recursively format the given {@link Class}.
-	fn accept(&self, clazz: &/* Java */ java::lang::Class /**/) -> bool { true }
+	fn accept(&self, clazz: &java::lang::Class) -> bool { true }
 }
 
 impl RecursiveToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {}
 }
 
-impl /* Java */ java::io::Serializable /**/ for RecursiveToStringStyle {}
+impl java::io::Serializable for RecursiveToStringStyle {}

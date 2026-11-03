@@ -12,5 +12,5 @@ pub trait FormatFactory {
 	/// {@link java.text.MessageFormat}.
 	/// @param locale    The locale, may be null.
 	/// @return The format instance.
-	fn get_format(&self, name: String, arguments: String, locale: &/* Java */ java::util::Locale /**/) -> /* Java */ java::text::Format /**/;
+	fn get_format(&self, name: &java::lang::String, arguments: &java::lang::String, locale: &java::util::Locale) -> java::text::Format;
 }

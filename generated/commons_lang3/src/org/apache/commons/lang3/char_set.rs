@@ -11,23 +11,11 @@ use java::util::stream::Stream;
 /// <p>#ThreadSafe#</p>
 /// @since 1.0
 pub struct CharSet {
-	set: HashSet<org::apache::commons::lang3::char_range::CharRange>,
+	set: java::util::Set,
 }
 
 impl CharSet {
-	static serialVersionUID: i64 = 5947847346149275958;
-
-	pub static EMPTY: org::apache::commons::lang3::char_set::CharSet = CharSet::new(null as String);
-
-	pub static ASCII_ALPHA: org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-zA-Z");
-
-	pub static ASCII_ALPHA_LOWER: org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-z");
-
-	pub static ASCII_ALPHA_UPPER: org::apache::commons::lang3::char_set::CharSet = CharSet::new("A-Z");
-
-	pub static ASCII_NUMERIC: org::apache::commons::lang3::char_set::CharSet = CharSet::new("0-9");
-
-	static COMMON: HashMap<String, org::apache::commons::lang3::char_set::CharSet> = Collections::synchronizedMap(HashMap::new());
+	const serialVersionUID: i64 = 5947847346149275958;
 
 	init {
 	    COMMON.put(null, EMPTY);
@@ -88,7 +76,7 @@ impl CharSet {
 	/// @param setStrs  Strings to merge into the set, may be null
 	/// @return a CharSet instance
 	/// @since 2.4
-	pub fn get_instance(set_strs: &[String]) -> org::apache::commons::lang3::char_set::CharSet {
+	pub fn get_instance(set_strs: &[java::lang::String]) -> org::apache::commons::lang3::char_set::CharSet {
 		if set_strs == null {
 			unimplemented!();
 		}
@@ -101,13 +89,13 @@ impl CharSet {
 		return CharSet::new(set_strs);
 	}
 
-	fn new(set: &[String]) -> org::apache::commons::lang3::char_set::CharSet {
+	fn new(set: &[java::lang::String]) -> org::apache::commons::lang3::char_set::CharSet {
 		Stream::of(set).forEach(self::add);
 	}
 
 	/// Add a set definition string to the {@link CharSet}.
 	/// @param str  set definition string
-	fn add(&self, str: String) {
+	fn add(&self, str: &java::lang::String) {
 		if str == null {
 			return;
 		}
@@ -153,7 +141,7 @@ impl CharSet {
 	/// @param obj  the object to compare to
 	/// @return true if equal
 	/// @since 2.0
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -183,9 +171,21 @@ impl CharSet {
 
 	/// Gets a string representation of the set.
 	/// @return string representation of the set
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.set.toString();
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for CharSet {}
+impl java::io::Serializable for CharSet {}
+
+pub static EMPTY: org::apache::commons::lang3::char_set::CharSet = CharSet::new(null as String);
+
+pub static ASCII_ALPHA: org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-zA-Z");
+
+pub static ASCII_ALPHA_LOWER: org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-z");
+
+pub static ASCII_ALPHA_UPPER: org::apache::commons::lang3::char_set::CharSet = CharSet::new("A-Z");
+
+pub static ASCII_NUMERIC: org::apache::commons::lang3::char_set::CharSet = CharSet::new("0-9");
+
+static COMMON: java::util::Map = Collections::synchronizedMap(HashMap::new());

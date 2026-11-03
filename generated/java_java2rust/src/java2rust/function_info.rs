@@ -9,19 +9,19 @@ use java::util::Set;
 /// /// {@link RustData}) so every renderer shares a single analyzed instance.
 pub struct FunctionInfo {
 	item: java2rust::rust_item::RustItem,
-	id: String,
-	name: String,
+	id: java::lang::String,
+	name: java::lang::String,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
 	typarams: java2rust::rust_ty_params::RustTyParams,
 	params: java2rust::rust_params::RustParams,
-	thrown: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	thrown: java::util::Set,
 	calls: java2rust::rust_calls::RustCalls,
-	return_type: String,
-	body: String,
+	return_type: java::lang::String,
+	body: java::lang::String,
 }
 
 impl FunctionInfo {
-	fn new(item: &java2rust::rust_item::RustItem, id: String, name: String, visibility: &/* Java */ java2rust::RustVisibility /**/, params: &java2rust::rust_params::RustParams) -> java2rust::function_info::FunctionInfo {
+	fn new(item: &java2rust::rust_item::RustItem, id: &java::lang::String, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/, params: &java2rust::rust_params::RustParams) -> java2rust::function_info::FunctionInfo {
 		self.item = item;
 		self.id = id;
 		self.name = name;
@@ -61,7 +61,7 @@ impl FunctionInfo {
 		return self.calls;
 	}
 
-	pub fn thrown(&self) -> HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	pub fn thrown(&self) -> java::util::Set {
 		return self.thrown;
 	}
 }

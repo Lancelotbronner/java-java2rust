@@ -6,12 +6,12 @@ use java::util::concurrent::atomic::AtomicReference;
 /// @param <T> the type of the value monitored by this circuit breaker
 /// @since 3.5
 pub struct AbstractCircuitBreaker<T> {
-	state: /* Java */ java::util::concurrent::atomic::AtomicReference /**/,
-	change_support: /* Java */ java::beans::PropertyChangeSupport /**/,
+	state: java::util::concurrent::atomic::AtomicReference,
+	change_support: java::beans::PropertyChangeSupport,
 }
 
 impl<T> AbstractCircuitBreaker {
-	pub static PROPERTY_NAME: String = "open";
+	pub const PROPERTY_NAME: java::lang::String = "open";
 
 	/// Converts the given state value to a boolean <em>open</em> property.
 	/// @param state the state to be converted
@@ -28,7 +28,7 @@ impl<T> AbstractCircuitBreaker {
 	/// the state of this circuit breaker changes. If the listener is
 	/// <strong>null</strong>, it is silently ignored.
 	/// @param listener the listener to be added
-	pub fn add_change_listener(&self, listener: &/* Java */ java::beans::PropertyChangeListener /**/) {
+	pub fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) {
 		self.change_support.addPropertyChangeListener(listener);
 	}
 
@@ -69,7 +69,7 @@ impl<T> AbstractCircuitBreaker {
 
 	/// Removes the specified change listener from this circuit breaker.
 	/// @param listener the listener to be removed
-	pub fn remove_change_listener(&self, listener: &/* Java */ java::beans::PropertyChangeListener /**/) {
+	pub fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) {
 		self.change_support.removePropertyChangeListener(listener);
 	}
 }

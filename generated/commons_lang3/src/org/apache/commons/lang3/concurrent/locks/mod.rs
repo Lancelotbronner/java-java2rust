@@ -1,2 +1,2 @@
 pub mod locking_visitors;
-pub mod package-info;
+pub mod package_info;

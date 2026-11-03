@@ -63,4 +63,4 @@ impl RecordDeclarationValidator {
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for RecordDeclarationValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for RecordDeclarationValidator {}
+impl java::util::function::BiConsumer for RecordDeclarationValidator {}

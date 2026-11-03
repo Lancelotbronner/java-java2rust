@@ -4,12 +4,12 @@ use crate::com::github::javaparser::ast::observer::ObservableProperty;
 /// The change in value of a property.
 pub struct PropertyChange {
 	property: ObservableProperty,
-	old_value: (),
-	new_value: (),
+	old_value: java::lang::Object,
+	new_value: java::lang::Object,
 }
 
 impl PropertyChange {
-	pub fn new(property: &ObservableProperty, old_value: (), new_value: ()) -> com::github::javaparser::printer::lexicalpreservation::changes::property_change::PropertyChange {
+	pub fn new(property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) -> com::github::javaparser::printer::lexicalpreservation::changes::property_change::PropertyChange {
 		self.property = property;
 		self.oldValue = old_value;
 		self.newValue = new_value;
@@ -19,15 +19,15 @@ impl PropertyChange {
 		return self.property;
 	}
 
-	pub fn get_old_value(&self) -> () {
+	pub fn get_old_value(&self) -> java::lang::Object {
 		return self.old_value;
 	}
 
-	pub fn get_new_value(&self) -> () {
+	pub fn get_new_value(&self) -> java::lang::Object {
 		return self.new_value;
 	}
 
-	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> () {
+	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		if property == self.property {
 			return self.new_value;
 		}

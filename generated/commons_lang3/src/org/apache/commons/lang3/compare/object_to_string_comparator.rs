@@ -7,14 +7,12 @@ use java::util::Comparator;
 pub struct ObjectToStringComparator;
 
 impl ObjectToStringComparator {
-	pub static INSTANCE: org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator = ObjectToStringComparator::new();
-
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {// empty
 	}
 
-	pub fn compare(&self, o1: (), o2: ()) -> i32 {
+	pub fn compare(&self, o1: &java::lang::Object, o2: &java::lang::Object) -> i32 {
 		if o1 == o2 {
 			return 0;
 		}
@@ -40,6 +38,8 @@ impl ObjectToStringComparator {
 	}
 }
 
-impl /* Java */ java::util::Comparator /**/ for ObjectToStringComparator {}
+impl java::util::Comparator for ObjectToStringComparator {}
 
-impl /* Java */ java::io::Serializable /**/ for ObjectToStringComparator {}
+impl java::io::Serializable for ObjectToStringComparator {}
+
+pub static INSTANCE: org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator = ObjectToStringComparator::new();

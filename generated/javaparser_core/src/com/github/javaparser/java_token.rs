@@ -11,23 +11,21 @@ use java::util::Optional;
 pub struct JavaToken {
 	range: com::github::javaparser::range::Range,
 	kind: i32,
-	text: String,
+	text: java::lang::String,
 	previous_token: com::github::javaparser::java_token::JavaToken = null,
 	next_token: com::github::javaparser::java_token::JavaToken = null,
 }
 
 impl JavaToken {
-	pub static INVALID: com::github::javaparser::java_token::JavaToken = JavaToken::new();
-
 	fn new() -> com::github::javaparser::java_token::JavaToken {
 		this(null, 0, "INVALID", null, null);
 	}
 
-	pub fn new(kind: i32, text: String) -> com::github::javaparser::java_token::JavaToken {
+	pub fn new(kind: i32, text: &java::lang::String) -> com::github::javaparser::java_token::JavaToken {
 		this(null, kind, text, null, null);
 	}
 
-	fn new(token: &com::github::javaparser::token::Token, tokens: Vec<com::github::javaparser::java_token::JavaToken>) -> com::github::javaparser::java_token::JavaToken {
+	fn new(token: &com::github::javaparser::token::Token, tokens: &java::util::List) -> com::github::javaparser::java_token::JavaToken {
 		// You could be puzzled by the following lines
 		//
 		// The reason why these lines are necessary is the fact that Java is ambiguous. There are cases where the
@@ -94,7 +92,7 @@ impl JavaToken {
 		self.text = content;
 	}
 
-	pub fn new(range: &com::github::javaparser::range::Range, kind: i32, text: String, previous_token: &com::github::javaparser::java_token::JavaToken, next_token: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::java_token::JavaToken {
+	pub fn new(range: &com::github::javaparser::range::Range, kind: i32, text: &java::lang::String, previous_token: &com::github::javaparser::java_token::JavaToken, next_token: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::java_token::JavaToken {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(text)?;
 		self.range = range;
 		self.kind = kind;
@@ -103,7 +101,7 @@ impl JavaToken {
 		self.next_token = next_token;
 	}
 
-	pub fn get_range(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_range(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.range);
 	}
 
@@ -122,15 +120,15 @@ impl JavaToken {
 		self.kind = kind;
 	}
 
-	pub fn get_text(&self) -> String {
+	pub fn get_text(&self) -> java::lang::String {
 		return self.text;
 	}
 
-	pub fn get_next_token(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_next_token(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.next_token);
 	}
 
-	pub fn get_previous_token(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_previous_token(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.previous_token);
 	}
 
@@ -138,11 +136,11 @@ impl JavaToken {
 		self.range = range;
 	}
 
-	pub fn set_text(&mut self, text: String) {
+	pub fn set_text(&mut self, text: &java::lang::String) {
 		self.text = text;
 	}
 
-	pub fn as_string(&self) -> String {
+	pub fn as_string(&self) -> java::lang::String {
 		return self.text;
 	}
 
@@ -151,7 +149,7 @@ impl JavaToken {
 		return TokenRange::new(&self.find_first_token(), &self.find_last_token());
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		let text: String = self.get_text().replace("\n", "\\n").replace("\r", "\\r").replace("\r\n", "\\r\\n").replace("\t", "\\t");
 		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("\"%s\"   <%s>   %s", text, &self.get_kind(), &self.get_range().map(Range::toString).orElse("(?)-(?)"));
 	}
@@ -171,7 +169,7 @@ impl JavaToken {
 	}
 
 	/// Inserts newToken into the token list just before this token.
-	pub fn insert(&self, new_token: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+	pub fn insert(&mut self, new_token: &mut com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_previous_token().ifPresent(|p| {
 			p.next_token = new_token;
@@ -182,7 +180,7 @@ impl JavaToken {
 	}
 
 	/// Inserts newToken into the token list just after this token.
-	pub fn insert_after(&self, new_token: &mut com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+	pub fn insert_after(&mut self, new_token: &mut com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_next_token().ifPresent(|n| {
 			n.previous_token = new_token;
@@ -201,7 +199,7 @@ impl JavaToken {
 	}
 
 	/// Replaces the current token with newToken.
-	pub fn replace_token(&self, new_token: &mut com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+	pub fn replace_token(&self, new_token: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_previous_token().ifPresent(|p| {
 			p.next_token = new_token;
@@ -214,7 +212,7 @@ impl JavaToken {
 	}
 
 	/// @return the last token in the token list.
-	pub fn find_last_token(&mut self) -> com::github::javaparser::java_token::JavaToken {
+	pub fn find_last_token(&self) -> com::github::javaparser::java_token::JavaToken {
 		let mut current: JavaToken = self;
 		while current.get_next_token().isPresent() {
 			current = current.get_next_token().get();
@@ -237,7 +235,7 @@ impl JavaToken {
 		return result;
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -254,6 +252,8 @@ impl JavaToken {
 		return true;
 	}
 }
+
+pub static INVALID: com::github::javaparser::java_token::JavaToken = JavaToken::new();
 
 pub enum Category {
 	WhitespaceNoEol,

@@ -4,18 +4,18 @@ use java::util::function::LongPredicate;
 /// A functional interface like {@link LongPredicate} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableLongPredicate<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableLongPredicate<E: java::lang::Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn false_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		return self.FALSE;
 	}
 
 	/// Gets the TRUE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn true_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		return self.TRUE;
 	}
 

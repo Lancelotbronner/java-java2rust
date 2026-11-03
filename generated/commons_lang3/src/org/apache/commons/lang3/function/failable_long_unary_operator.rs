@@ -4,18 +4,18 @@ use java::util::function::LongUnaryOperator;
 /// A functional interface like {@link LongUnaryOperator} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableLongUnaryOperator<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableLongUnaryOperator<E: java::lang::Throwable> {
 	/// Returns a unary operator that always returns its input argument.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return a unary operator that always returns its input argument
-	fn identity<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
+	fn identity<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
 		return |t| t;
 	}
 
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
+	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
 		return self.NOP;
 	}
 

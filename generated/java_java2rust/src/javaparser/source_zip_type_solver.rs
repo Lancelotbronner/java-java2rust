@@ -16,14 +16,14 @@ use java::util;
 /// @author Christophe Bronner
 pub struct SourceZipTypeSolver {
 	sources: com::github::javaparser::utils::source_zip::SourceZip,
-	paths: Vec</* Java */ java::nio::file::Path /**/>,
-	types: /* Java */ java::util::HashMap /**/,
-	common_prefix: String = "",
+	paths: java::util::List,
+	types: java::util::HashMap,
+	common_prefix: java::lang::String = "",
 	parent: com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
 impl SourceZipTypeSolver {
-	static CACHE_SIZE_UNSET: i32 = -1;
+	const CACHE_SIZE_UNSET: i32 = -1;
 
 	pub fn new(sources: &com::github::javaparser::utils::source_zip::SourceZip) -> javaparser::source_zip_type_solver::SourceZipTypeSolver {
 		this(sources, self.CACHE_SIZE_UNSET);
@@ -34,7 +34,7 @@ impl SourceZipTypeSolver {
 		self.parse_if_necessary()?;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("SourceZipTypeSolver{zipPath={a0 = self.sources.get_zip_path()}, parent={a1 = self.parent}{a2 = '}'}");
 	}
 
@@ -53,7 +53,7 @@ impl SourceZipTypeSolver {
 		self.parent = parent;
 	}
 
-	pub fn try_to_solve_type(&self, name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		if !name.startsWith(self.common_prefix) {
 			return SymbolReference::unsolved();
 		}
@@ -64,7 +64,7 @@ impl SourceZipTypeSolver {
 		return SymbolReference.solved(&JavaParserFacade.get(self).get_type_declaration(td));
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: String, simple_type_name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		return self.try_to_solve_type(format!("{qualified_module_name}.{simple_type_name}"));
 	}
 

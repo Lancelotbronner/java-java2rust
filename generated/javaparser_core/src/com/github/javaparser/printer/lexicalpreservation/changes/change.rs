@@ -7,7 +7,7 @@ use crate::com::github::javaparser::utils::Utils;
 pub trait Change {
 	fn evaluate(&self, csm_conditional: &com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional, node: &com::github::javaparser::ast::node::Node) -> bool {
 		match csm_conditional.get_condition() {
-			Condition::Flag => csm_conditional.get_properties().stream().anyMatch(|p| self.get_value(p, node) as bool),
+			Condition::Flag => csm_conditional.get_properties().stream().anyMatch(|p| self.get_value(p, node) as Boolean),
 			Condition::IsNotEmpty => !Utils::value_is_null_or_empty(&self.get_value(&csm_conditional.get_property()?, node)),
 			Condition::IsEmpty => Utils::value_is_null_or_empty(&self.get_value(&csm_conditional.get_property()?, node)),
 			Condition::IsPresent => !Utils::value_is_null_or_empty_string_or_optional(&self.get_value(&csm_conditional.get_property()?, node)) && !self.is_evaluated_on_derived_property(&csm_conditional.get_property()?),
@@ -80,5 +80,5 @@ pub trait Change {
 	     */
 	fn get_property(&self) -> ObservableProperty;
 
-	fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> ();
+	fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object;
 }

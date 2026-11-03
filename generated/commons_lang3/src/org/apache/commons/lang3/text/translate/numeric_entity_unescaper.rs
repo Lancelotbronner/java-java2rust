@@ -19,12 +19,12 @@ pub trait NumericEntityUnescaper: org::apache::commons::lang3::text::translate::
 }
 
 pub struct NumericEntityUnescaper {
-	options: /* Java */ java::util::EnumSet /**/,
+	options: java::util::EnumSet,
 }
 
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for NumericEntityUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
 		// Uses -2 to ensure there is something after the &#
 		if input.charAt(index) == '&' && index < seq_end - 2 && input.charAt(index + 1) == '#' {
@@ -83,7 +83,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
 		// Uses -2 to ensure there is something after the &#
 		if input.charAt(index) == '&' && index < seq_end - 2 && input.charAt(index + 1) == '#' {
@@ -142,7 +142,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
 		// Uses -2 to ensure there is something after the &#
 		if input.charAt(index) == '&' && index < seq_end - 2 && input.charAt(index + 1) == '#' {

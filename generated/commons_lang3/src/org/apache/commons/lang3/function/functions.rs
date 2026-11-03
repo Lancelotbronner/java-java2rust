@@ -14,7 +14,7 @@ impl Functions {
 	/// @param <R>      the type of the result the function returns.
 	/// @return the value the function returns if the function is not {@code null}; {@code null} otherwise.
 	/// @since 3.15.0
-	pub fn apply<T, R>(function: &/* Java */ java::util::function::Function /**/, object: T) -> R {
+	pub fn apply<T, R>(function: &java::util::function::Function, object: T) -> R {
 		return if function != null { function.apply(object) } else { null };
 	}
 
@@ -37,7 +37,7 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function, Function)
 	/// @see #applyNonNull(Object, Function, Function, Function)
 	/// @since 3.19.0
-	pub fn apply_non_null<T, R>(value: T, mapper: &/* Java */ java::util::function::Function /**/) -> R {
+	pub fn apply_non_null<T, R>(value: T, mapper: &java::util::function::Function) -> R {
 		return if value != null { Objects::requireNonNull(mapper, "mapper").apply(value) } else { null };
 	}
 
@@ -63,7 +63,7 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function)
 	/// @see #applyNonNull(Object, Function, Function, Function)
 	/// @since 3.19.0
-	pub fn apply_non_null<T, U, R>(value1: T, mapper1: &/* Java */ java::util::function::Function /**/, mapper2: &/* Java */ java::util::function::Function /**/) -> R {
+	pub fn apply_non_null<T, U, R>(value1: T, mapper1: &java::util::function::Function, mapper2: &java::util::function::Function) -> R {
 		return org::apache::commons::lang3::function::functions::Functions::apply_non_null(&org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2);
 	}
 
@@ -92,7 +92,7 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function)
 	/// @see #applyNonNull(Object, Function, Function)
 	/// @since 3.19.0
-	pub fn apply_non_null<T, U, V, R>(value1: T, mapper1: &/* Java */ java::util::function::Function /**/, mapper2: &/* Java */ java::util::function::Function /**/, mapper3: &/* Java */ java::util::function::Function /**/) -> R {
+	pub fn apply_non_null<T, U, V, R>(value1: T, mapper1: &java::util::function::Function, mapper2: &java::util::function::Function, mapper3: &java::util::function::Function) -> R {
 		return org::apache::commons::lang3::function::functions::Functions::apply_non_null(&org::apache::commons::lang3::function::functions::Functions::apply_non_null(&org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2), mapper3);
 	}
 
@@ -101,7 +101,7 @@ impl Functions {
 	/// @param <R>      Return type.
 	/// @param function the argument to return.
 	/// @return the argument
-	pub fn function<T, R>(function: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::function::Function /**/ {
+	pub fn function<T, R>(function: &java::util::function::Function) -> java::util::function::Function {
 		return function;
 	}
 

@@ -14,7 +14,7 @@ pub struct ArrayTypeMetaModel {
 }
 
 impl ArrayTypeMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel {
 		super(super_base_node_meta_model, ArrayType.class, "ArrayType", "com.github.javaparser.ast.type", false, false);
 	}
 }

@@ -7,7 +7,7 @@ impl ResolvedLambdaConstraintType {
 		self.bound = bound;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return format!("? super {a0 = self.bound.describe()}");
 	}
 
@@ -31,7 +31,7 @@ impl ResolvedLambdaConstraintType {
 		return self.bound.is_assignable_by(other);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("LambdaConstraintType{bound={a0 = self.bound}{a1 = '}'}");
 	}
 }

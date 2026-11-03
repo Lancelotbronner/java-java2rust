@@ -5,13 +5,13 @@ use java::util::function::ToIntBiFunction;
 /// @param <U> the type of the second argument to the function
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableToIntBiFunction<T, U, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableToIntBiFunction<T, U, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the first argument to the function
 	/// @param <U> the type of the second argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_to_int_bi_function::FailableToIntBiFunction {
+	fn nop<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_int_bi_function::FailableToIntBiFunction {
 		return self.NOP;
 	}
 

@@ -12,46 +12,46 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 pub struct IterableStringTokenizer;
 
 impl IterableStringTokenizer {
-	pub fn new(str: String) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
+	pub fn new(str: &java::lang::String) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
 		super(str);
 	}
 
-	pub fn new(str: String, delim: String) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
+	pub fn new(str: &java::lang::String, delim: &java::lang::String) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
 		super(str, delim);
 	}
 
-	pub fn new(str: String, delim: String, return_delims: bool) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
+	pub fn new(str: &java::lang::String, delim: &java::lang::String, return_delims: bool) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
 		super(str, delim, return_delims);
 	}
 
-	pub fn iterator(&self) -> /* Java */ java::util::Iterator /**/ {
+	pub fn iterator(&self) -> java::util::Iterator {
 		return Anon::new();
 	}
 
 	/// Returns a new {@code String[]} containing the tokenizer elements.
 	/// @return a new {@code String[]}.
-	pub fn to_array(&self) -> &[String] {
+	pub fn to_array(&self) -> &[java::lang::String] {
 		return self.to_list().toArray(ArrayUtils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Returns a new {@link List} containing the tokenizer elements.
 	/// @return a new {@link List}.
-	pub fn to_list(&self) -> Vec<String> {
-		/* final */ let list: Vec<String> = ArrayList::new();
+	pub fn to_list(&self) -> java::util::List {
+		/* final */ let list: List<String> = ArrayList::new();
 		self.forEach(list::add);
 		return list;
 	}
 
 	/// Returns a sequential stream on this Iterable instance.
 	/// @return a sequential stream on this Iterable instance.
-	pub fn to_stream(&self) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn to_stream(&self) -> java::util::stream::Stream {
 		return StreamSupport::stream(&self.spliterator(), false);
 	}
 }
 
-impl /* Java */ java::lang::Iterable /**/ for IterableStringTokenizer {}
+impl java::lang::Iterable for IterableStringTokenizer {}
 
-impl /* Java */ java::util::Enumeration /**/ for IterableStringTokenizer {}
+impl java::util::Enumeration for IterableStringTokenizer {}
 
 struct Anon;
 
@@ -60,7 +60,7 @@ impl Anon {
 		return self.hasMoreElements();
 	}
 
-	pub fn next(&self) -> String {
+	pub fn next(&self) -> java::lang::String {
 		return Objects::toString(&self.nextElement(), null);
 	}
 }

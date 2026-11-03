@@ -26,10 +26,6 @@ use java::util::stream::Collectors;
 pub struct ConcreteSyntaxModel;
 
 impl ConcreteSyntaxModel {
-	static concreteSyntaxModelByClass: HashMap</* Java */ java::lang::Class /**/, com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement> = HashMap::new();
-
-	static initializationError: /* Java */ java::util::Optional /**/;
-
 	fn modifiers() -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::list(ObservableProperty::MODIFIERS, &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::none(), &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::space());
 	}
@@ -192,13 +188,13 @@ impl ConcreteSyntaxModel {
 		com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel::for_class(&node.getClass())?.pretty_print(node, printer);
 	}
 
-	pub fn generic_pretty_print(node: &com::github::javaparser::ast::node::Node) -> String {
+	pub fn generic_pretty_print(node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
 		let source_printer: SourcePrinter = SourcePrinter::new();
 		com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel::for_class(&node.getClass())?.pretty_print(node, source_printer);
 		return source_printer.to_string();
 	}
 
-	pub fn for_class(node_clazz: &/* Java */ java::lang::Class /**/) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn for_class(node_clazz: &java::lang::Class) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		self.initialization_error.ifPresent(|s| {
 			return Err(IllegalStateException::new(s));
 		});
@@ -208,3 +204,7 @@ impl ConcreteSyntaxModel {
 		return self.concrete_syntax_model_by_class.get(node_clazz);
 	}
 }
+
+static concreteSyntaxModelByClass: java::util::Map = HashMap::new();
+
+static initializationError: java::util::Optional;

@@ -126,7 +126,7 @@ impl org::apache::commons::lang3::double_range::DoubleRange for DoubleRange {
 }
 
 impl DoubleRange {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
 	/// <p>
@@ -153,13 +153,13 @@ impl DoubleRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: f64, to_inclusive: f64) -> org::apache::commons::lang3::double_range::DoubleRange {
+	pub fn of(from_inclusive: &java::lang::Double, to_inclusive: &java::lang::Double) -> org::apache::commons::lang3::double_range::DoubleRange {
 		return DoubleRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: f64, number2: f64) -> org::apache::commons::lang3::double_range::DoubleRange {
+	fn new(number1: &java::lang::Double, number2: &java::lang::Double) -> org::apache::commons::lang3::double_range::DoubleRange {
 		super(number1, number2, null);
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for DoubleRange {}
+impl java::io::Serializable for DoubleRange {}

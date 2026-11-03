@@ -70,7 +70,7 @@ impl JavaVersion {
 		}
 	}
 
-	pub fn name(self) -> String {
+	pub fn name(self) -> java::lang::String {
 		match self {
 			JavaVersion::Java09 => "0.9",
 			JavaVersion::Java11 => "1.1",

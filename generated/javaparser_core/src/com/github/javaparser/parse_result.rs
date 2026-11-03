@@ -8,13 +8,13 @@ use java::util::function::Consumer;
 /// The results given when parsing with an instance of JavaParser.
 pub struct ParseResult<T> {
 	result: T,
-	problems: Vec<com::github::javaparser::problem::Problem>,
+	problems: java::util::List,
 	comments_collection: com::github::javaparser::ast::comments::comments_collection::CommentsCollection,
-	source_path: /* Java */ java::nio::file::Path /**/,
+	source_path: java::nio::file::Path,
 }
 
 impl<T> ParseResult {
-	pub fn new(result: T, problems: Vec<com::github::javaparser::problem::Problem>, comments_collection: &com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn new(result: T, problems: &java::util::List, comments_collection: &com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> com::github::javaparser::parse_result::ParseResult {
 		self.commentsCollection = comments_collection;
 		self.result = result;
 		self.problems = problems;
@@ -26,7 +26,7 @@ impl<T> ParseResult {
 	}
 
 	/// Calls the consumer with the result if parsing was succesful.
-	pub fn if_successful(&self, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn if_successful(&self, consumer: &java::util::function::Consumer) {
 		if self.is_successful() {
 			consumer.accept(self.result);
 		}
@@ -38,13 +38,13 @@ impl<T> ParseResult {
 	/// - Intended for use by infrastructure (e.g., {@code SourceRoot}) to publish the originating file path.
 	/// - Should be called immediately after parsing and not modified afterwards to avoid surprises in concurrent contexts.
 	/// - The provided path is expected to be absolute.
-	pub fn set_source_path(&mut self, source_path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn set_source_path(&mut self, source_path: &java::nio::file::Path) -> com::github::javaparser::parse_result::ParseResult {
 		self.sourcePath = source_path;
 		return self;
 	}
 
 	/// @return the list of encountered parsing problems. Empty when no problems were encountered.
-	pub fn get_problems(&self) -> Vec<com::github::javaparser::problem::Problem> {
+	pub fn get_problems(&self) -> java::util::List {
 		return self.problems;
 	}
 
@@ -54,21 +54,21 @@ impl<T> ParseResult {
 	}
 
 	/// @return the complete collection of comments encountered while parsing.
-	pub fn get_comments_collection(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_comments_collection(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.comments_collection);
 	}
 
 	/// @return the AST of the parsed source code, or empty if parsing failed completely.
-	pub fn get_result(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_result(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.result);
 	}
 
 	/// @return the absolute path to the source file this parse result originates from, or empty if no file parsing.
-	pub fn get_source_path(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_source_path(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.sourcePath);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		if self.is_successful() {
 			return "Parsing successful";
 		}

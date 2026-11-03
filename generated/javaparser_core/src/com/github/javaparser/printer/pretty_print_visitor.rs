@@ -31,8 +31,6 @@ pub struct PrettyPrintVisitor {
 }
 
 impl PrettyPrintVisitor {
-	static RTRIM: /* Java */ java::util::regex::Pattern /**/ = Pattern::compile("\\s+$");
-
 	pub fn new(pretty_printer_configuration: &com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> com::github::javaparser::printer::pretty_print_visitor::PrettyPrintVisitor {
 		self.configuration = pretty_printer_configuration;
 		self.printer = SourcePrinter::new(self.configuration);
@@ -43,21 +41,21 @@ impl PrettyPrintVisitor {
 	}
 
 	/// @deprecated use toString()
-	pub fn get_source(&self) -> String {
+	pub fn get_source(&self) -> java::lang::String {
 		return self.printer.to_string();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.printer.to_string();
 	}
 
-	fn print_modifiers(&self, modifiers: &com::github::javaparser::ast::node_list::NodeList) {
+	fn print_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) {
 		if modifiers.size() > 0 {
-			self.printer.print(format!("{a0 = modifiers.stream().map(Modifier::getKeyword).map(Keyword::asString).collect(&/* Java */ java::util::stream::Collectors /**/::joining(" "))} "));
+			self.printer.print(format!("{a0 = modifiers.stream().map(Modifier::getKeyword).map(Keyword::asString).collect(&java::util::stream::Collectors::joining(" "))} "));
 		}
 	}
 
-	fn print_members(&self, members: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_members(&mut self, members: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
 		for /* final */ member in members {
 			self.printer.println();
 			member.accept(self, arg);
@@ -65,7 +63,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	fn print_member_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_member_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
 		if annotations.is_empty() {
 			return;
 		}
@@ -75,7 +73,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	fn print_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList, prefix_with_a_space: bool, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList, prefix_with_a_space: bool, arg: &java::lang::Void) {
 		if annotations.is_empty() {
 			return;
 		}
@@ -88,7 +86,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	fn print_type_args(&self, node_with_type_arguments: &com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_type_args(&mut self, node_with_type_arguments: &com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments, arg: &java::lang::Void) {
 		let type_arguments: NodeList<Type> = node_with_type_arguments.get_type_arguments().orElse(null);
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(type_arguments) {
 			self.printer.print("<");
@@ -106,7 +104,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	fn print_type_parameters(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_type_parameters(&mut self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			self.printer.print("<");
 			{
@@ -123,7 +121,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	fn print_arguments<T>(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.IllegalStateException) */ {
+	fn print_arguments<T>(&mut self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) /* thrown(java.lang.IllegalStateException) */ {
 		self.printer.print("(");
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			let column_align_parameters: bool = (args.size() > 1) && self.configuration.is_column_align_parameters();
@@ -152,7 +150,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(")");
 	}
 
-	fn print_pre_post_fix_optional_list(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/, prefix: String, separator: String, postfix: String) {
+	fn print_pre_post_fix_optional_list(&mut self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void, prefix: &java::lang::String, separator: &java::lang::String, postfix: &java::lang::String) {
 		if !args.is_empty() {
 			self.printer.print(prefix);
 			{
@@ -169,7 +167,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	fn print_pre_post_fix_required_list(&self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/, prefix: String, separator: String, postfix: String) {
+	fn print_pre_post_fix_required_list(&mut self, args: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void, prefix: &java::lang::String, separator: &java::lang::String, postfix: &java::lang::String) {
 		self.printer.print(prefix);
 		if !args.is_empty() {
 			{
@@ -186,11 +184,11 @@ impl PrettyPrintVisitor {
 		self.printer.print(postfix);
 	}
 
-	fn print_comment(&self, comment: &/* Java */ java::util::Optional /**/, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_comment(&self, comment: &java::util::Optional, arg: &java::lang::Void) {
 		comment.ifPresent(|c| c.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_parsed() == Parsedness::Unparsable {
@@ -218,7 +216,7 @@ impl PrettyPrintVisitor {
 		self.print_orphan_comments_ending(n);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::package_declaration::PackageDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::package_declaration::PackageDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -229,14 +227,14 @@ impl PrettyPrintVisitor {
 		self.print_orphan_comments_ending(n);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::name_expr::NameExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&self, n: &com::github::javaparser::ast::expr::name_expr::NameExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_name().accept(self, arg);
 		self.print_orphan_comments_ending(n);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::name::Name, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_qualifier().isPresent() {
@@ -247,11 +245,11 @@ impl PrettyPrintVisitor {
 		self.print_orphan_comments_ending(n);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::simple_name::SimpleName, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::simple_name::SimpleName, arg: &java::lang::Void) {
 		self.printer.print(&n.get_identifier());
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if !n.is_compact() {
@@ -322,7 +320,7 @@ impl PrettyPrintVisitor {
 
 	/// Print a list of compact class members. This is similar to {@see printMembers} with the exception that the
 	/// empty lines preceding the first member and following the last member are not printed.
-	fn print_compact_class_members(&self, members: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_compact_class_members(&mut self, members: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
 		let mut member: BodyDeclaration<?>;
 		let size: i32 = members.size();
 		for i in 0..size {
@@ -339,7 +337,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::record_declaration::RecordDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::record_declaration::RecordDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -384,13 +382,13 @@ impl PrettyPrintVisitor {
 		self.printer.print("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		if self.configuration.is_print_comments() && self.configuration.is_print_javadoc() {
 			self.printer.println(&n.get_header());
 			/* final */ let comment_content: String = com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.configuration.get_end_of_line_character());
 			let lines: [String; _] = comment_content.split("\\R");
-			let stripped_lines: Vec<String> = ArrayList::new();
+			let stripped_lines: List<String> = ArrayList::new();
 			for line in lines {
 				/* final */ let trimmed_line: String = line.trim();
 				if trimmed_line.startsWith("*") {
@@ -424,7 +422,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_scope().isPresent() {
@@ -440,7 +438,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -460,29 +458,29 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), true, arg);
 		self.printer.print(&n.get_type().as_string());
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::array_type::ArrayType, arg: &/* Java */ java::lang::Void /**/) {
-		/* final */ let array_type_buffer: Vec<ArrayType> = LinkedList::new();
-		let mut type_: Type = n;
-		while type_ instanceof ArrayType {
-			/* final */ let array_type: ArrayType = type_ as ArrayType;
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Void) {
+		/* final */ let array_type_buffer: List<ArrayType> = LinkedList::new();
+		let mut r#type: Type = n;
+		while r#type instanceof ArrayType {
+			/* final */ let array_type: ArrayType = r#type as ArrayType;
 			array_type_buffer.add(array_type);
-			type_ = array_type.get_component_type();
+			r#type = array_type.get_component_type();
 		}
-		type_.accept(self, arg);
+		r#type.accept(self, arg);
 		for array_type in array_type_buffer {
 			self.print_annotations(&array_type.get_annotations(), true, arg);
 			self.printer.print("[]");
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::array_creation_level::ArrayCreationLevel, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::array_creation_level::ArrayCreationLevel, arg: &java::lang::Void) {
 		self.print_annotations(&n.get_annotations(), true, arg);
 		self.printer.print("[");
 		if n.get_dimension().isPresent() {
@@ -491,7 +489,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("]");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -506,7 +504,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::union_type::UnionType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), true, arg);
@@ -521,7 +519,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -536,10 +534,10 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &/* Java */ java::lang::Void /**/) {// Nothing to print
+	pub fn visit(&self, n: &com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Void) {// Nothing to print
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -565,16 +563,16 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_name().accept(self, arg);
 		n.find_ancestor(NodeWithVariables.class).if_present(|ancestor| (ancestor as NodeWithVariables<?>).get_maximum_common_type().ifPresent(|common_type| {
-			/* final */ let type_: Type = n.get_type();
+			/* final */ let r#type: Type = n.get_type();
 			let mut array_type: ArrayType = null;
-			for i in common_type.get_array_level()..type_.get_array_level() {
+			for i in common_type.get_array_level()..r#type.get_array_level() {
 				if array_type == null {
-					array_type = type_ as ArrayType;
+					array_type = r#type as ArrayType;
 				} else {
 					array_type = array_type.get_component_type() as ArrayType;
 				}
@@ -588,7 +586,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("{");
@@ -610,26 +608,26 @@ impl PrettyPrintVisitor {
 		self.printer.print("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::void_type::VoidType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
 		self.printer.print("void");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::var_type::VarType, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
 		self.printer.print("var");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modifier::Modifier, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modifier::Modifier, arg: &java::lang::Void) {
 		self.printer.print(&n.get_keyword().as_string());
 		self.printer.print(" ");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_name().accept(self, arg);
@@ -638,7 +636,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("]");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("new ");
@@ -652,7 +650,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_target().accept(self, arg);
@@ -667,7 +665,7 @@ impl PrettyPrintVisitor {
 	}
 
 	/// work in progress for issue-545
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_left().accept(self, arg);
@@ -681,7 +679,7 @@ impl PrettyPrintVisitor {
 		n.get_right().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::cast_expr::CastExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::cast_expr::CastExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("(");
@@ -690,14 +688,14 @@ impl PrettyPrintVisitor {
 		n.get_expression().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::class_expr::ClassExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::class_expr::ClassExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_type().accept(self, arg);
 		self.printer.print(".class");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_condition().accept(self, arg);
@@ -707,7 +705,7 @@ impl PrettyPrintVisitor {
 		n.get_else_expr().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("(");
@@ -715,7 +713,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(")");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_scope().accept(self, arg);
@@ -723,7 +721,7 @@ impl PrettyPrintVisitor {
 		n.get_name().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_expression().accept(self, arg);
@@ -735,27 +733,27 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, arg: &java::lang::Void) {
 		self.print_modifiers(&n.get_modifiers());
 		n.get_type().accept(self, arg);
 		self.printer.print(" ");
 		n.get_name().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_type()?.accept(self, arg);
 		self.print_arguments(&n.get_pattern_list(), arg)?;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(MatchAllPatternExpr::UNNAMED_PLACEHOLDER);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("'");
@@ -763,25 +761,25 @@ impl PrettyPrintVisitor {
 		self.printer.print("'");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(&n.get_value());
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(&n.get_value());
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(&n.get_value());
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("\"");
@@ -789,7 +787,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("\"");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("\"\"\"");
@@ -802,19 +800,19 @@ impl PrettyPrintVisitor {
 		self.printer.unindent()?;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(&String::valueOf(&n.get_value()));
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("null");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::this_expr::ThisExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::this_expr::ThisExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_type_name().isPresent() {
@@ -824,7 +822,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("this");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::super_expr::SuperExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::super_expr::SuperExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_type_name().isPresent() {
@@ -834,7 +832,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("super");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		// determine whether we do reindenting for aligmnent at all
@@ -918,7 +916,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.has_scope() {
@@ -941,7 +939,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::unary_expr::UnaryExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::unary_expr::UnaryExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_operator().is_prefix() {
@@ -953,7 +951,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -994,7 +992,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -1021,7 +1019,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -1074,7 +1072,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::parameter::Parameter, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::parameter::Parameter, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -1090,7 +1088,7 @@ impl PrettyPrintVisitor {
 		n.get_name().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -1099,7 +1097,7 @@ impl PrettyPrintVisitor {
 		n.get_name().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.is_this() {
@@ -1117,7 +1115,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_parent_node().map(ExpressionStmt.class::isInstance).orElse(false) {
@@ -1142,19 +1140,19 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_class_declaration().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_record_declaration().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::assert_stmt::AssertStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::assert_stmt::AssertStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("assert ");
@@ -1166,7 +1164,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.println("{");
@@ -1182,7 +1180,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_label().accept(self, arg);
@@ -1190,30 +1188,30 @@ impl PrettyPrintVisitor {
 		n.get_statement().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_expression().accept(self, arg);
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_switch_node(n, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_switch_node(n, arg);
 	}
 
-	fn print_switch_node(&self, n: &com::github::javaparser::ast::node_types::switch_node::SwitchNode, arg: &/* Java */ java::lang::Void /**/) {
+	fn print_switch_node(&mut self, n: &com::github::javaparser::ast::node_types::switch_node::SwitchNode, arg: &java::lang::Void) {
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("switch(");
 		n.get_selector().accept(self, arg);
@@ -1228,7 +1226,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		// old/new switch
@@ -1268,7 +1266,7 @@ impl PrettyPrintVisitor {
 		self.printer.unindent()?;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::break_stmt::BreakStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::break_stmt::BreakStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("break");
@@ -1276,7 +1274,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::yield_stmt::YieldStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::yield_stmt::YieldStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("yield ");
@@ -1284,7 +1282,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::return_stmt::ReturnStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::return_stmt::ReturnStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("return");
@@ -1295,7 +1293,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -1348,7 +1346,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -1365,7 +1363,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.is_static() {
@@ -1374,7 +1372,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::if_stmt::IfStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::if_stmt::IfStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("if (");
@@ -1414,7 +1412,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::while_stmt::WhileStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::while_stmt::WhileStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("while (");
@@ -1423,7 +1421,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("continue");
@@ -1431,7 +1429,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::do_stmt::DoStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::do_stmt::DoStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("do ");
@@ -1441,7 +1439,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(");");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("for (");
@@ -1452,7 +1450,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::for_stmt::ForStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::for_stmt::ForStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("for (");
@@ -1489,7 +1487,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("throw ");
@@ -1497,7 +1495,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("synchronized (");
@@ -1506,7 +1504,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::try_stmt::TryStmt, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::try_stmt::TryStmt, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("try ");
@@ -1540,7 +1538,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::catch_clause::CatchClause, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::catch_clause::CatchClause, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print(" catch (");
@@ -1549,7 +1547,7 @@ impl PrettyPrintVisitor {
 		n.get_body().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -1565,7 +1563,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_member_annotations(&n.get_annotations(), arg);
@@ -1581,14 +1579,14 @@ impl PrettyPrintVisitor {
 		self.printer.print(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("@");
 		n.get_name().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("@");
@@ -1598,7 +1596,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(")");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("@");
@@ -1619,7 +1617,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(")");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::member_value_pair::MemberValuePair, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::member_value_pair::MemberValuePair, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_name().accept(self, arg);
@@ -1627,14 +1625,14 @@ impl PrettyPrintVisitor {
 		n.get_value().accept(self, arg);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::line_comment::LineComment, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::comments::line_comment::LineComment, arg: &java::lang::Void) {
 		if self.configuration.is_ignore_comments() {
 			return;
 		}
 		self.printer.print(&n.get_header()).println(&com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&self.RTRIM.matcher(&n.get_content()).replaceAll(""), ""));
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::block_comment::BlockComment, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::comments::block_comment::BlockComment, arg: &java::lang::Void) {
 		if self.configuration.is_ignore_comments() {
 			return;
 		}
@@ -1653,7 +1651,7 @@ impl PrettyPrintVisitor {
 		self.printer.println(&n.get_footer());
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::markdown_comment::MarkdownComment, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::comments::markdown_comment::MarkdownComment, arg: &java::lang::Void) {
 		if self.configuration.is_ignore_comments() {
 			return;
 		}
@@ -1671,7 +1669,7 @@ impl PrettyPrintVisitor {
 		self.printer.println(lines[lines.length - 1]);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		/* final */ let parameters: NodeList<Parameter> = n.get_parameters();
@@ -1702,7 +1700,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		let scope: Expression = n.get_scope();
@@ -1717,7 +1715,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_expr::TypeExpr, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_expr::TypeExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_type() != null {
@@ -1725,11 +1723,11 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::node_list::NodeList, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&self, n: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
 		if self.configuration.is_order_imports() && n.size() > 0 && n.get(0) instanceof ImportDeclaration {
 			// noinspection unchecked
 			let modifiable_list: NodeList<ImportDeclaration> = NodeList::new(n);
-			modifiable_list.sort(&/* Java */ java::util::Comparator /**/::comparingInt(|i: &ImportDeclaration| if i.is_static() { 0 } else { 1 }).thenComparing(NodeWithName::getNameAsString));
+			modifiable_list.sort(&java::util::Comparator::comparingInt(|i: &ImportDeclaration| if i.is_static() { 0 } else { 1 }).thenComparing(NodeWithName::getNameAsString));
 			for node in modifiable_list {
 				(node as Node).accept(self, arg);
 			}
@@ -1740,7 +1738,7 @@ impl PrettyPrintVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::import_declaration::ImportDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::import_declaration::ImportDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("import ");
@@ -1758,7 +1756,7 @@ impl PrettyPrintVisitor {
 		self.print_orphan_comments_ending(n);
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration, arg: &/* Java */ java::lang::Void /**/) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException) */ {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException) */ {
 		self.print_member_annotations(&n.get_annotations(), arg);
 		if n.is_open() {
 			self.printer.print("open ");
@@ -1770,41 +1768,41 @@ impl PrettyPrintVisitor {
 		self.printer.unindent()?.println("}");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective, arg: &java::lang::Void) {
 		self.printer.print("requires ");
 		self.print_modifiers(&n.get_modifiers());
 		n.get_name().accept(self, arg);
 		self.printer.println(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective, arg: &java::lang::Void) {
 		self.printer.print("exports ");
 		n.get_name().accept(self, arg);
 		self.print_pre_post_fix_optional_list(&n.get_module_names(), arg, " to ", ", ", "");
 		self.printer.println(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective, arg: &java::lang::Void) {
 		self.printer.print("provides ");
 		n.get_name().accept(self, arg);
 		self.print_pre_post_fix_required_list(&n.get_with(), arg, " with ", ", ", "");
 		self.printer.println(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective, arg: &java::lang::Void) {
 		self.printer.print("uses ");
 		n.get_name().accept(self, arg);
 		self.printer.println(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective, arg: &java::lang::Void) {
 		self.printer.print("opens ");
 		n.get_name().accept(self, arg);
 		self.print_pre_post_fix_optional_list(&n.get_module_names(), arg, " to ", ", ", "");
 		self.printer.println(";");
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt, arg: &/* Java */ java::lang::Void /**/) {
+	pub fn visit(&mut self, n: &com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt, arg: &java::lang::Void) {
 		self.printer.print("???;");
 	}
 
@@ -1819,7 +1817,7 @@ impl PrettyPrintVisitor {
 		if parent == null {
 			return;
 		}
-		let everything: Vec<Node> = ArrayList::new(&parent.get_child_nodes());
+		let everything: List<Node> = ArrayList::new(&parent.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		let mut position_of_the_child: i32 = -1;
 		for i in 0..everything.size() {
@@ -1856,7 +1854,7 @@ impl PrettyPrintVisitor {
 			return;
 		}
 		// extract all nodes for which the position/range is indicated to avoid to skip orphan comments
-		let everything: Vec<Node> = node.get_child_nodes().stream().filter(|n| n.has_range()).collect(&Collectors::toList());
+		let everything: List<Node> = node.get_child_nodes().stream().filter(|n| n.has_range()).collect(&Collectors::toList());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;
@@ -1889,3 +1887,5 @@ impl PrettyPrintVisitor {
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for PrettyPrintVisitor {}
+
+static RTRIM: java::util::regex::Pattern = Pattern::compile("\\s+$");

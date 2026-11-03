@@ -26,7 +26,7 @@ pub trait ReceiverParameter: com::github::javaparser::ast::node::Node {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
 	/// @return the list returned could be immutable (in that case it will be empty)
 	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
 	/// @param annotations a null value is currently treated as an empty list. This behavior could change in the future,
@@ -37,7 +37,7 @@ pub trait ReceiverParameter: com::github::javaparser::ast::node::Node {
 }
 
 pub struct ReceiverParameter {
-	type_: com::github::javaparser::ast::type::type::Type,
+	r#type: com::github::javaparser::ast::type::type::Type,
 	annotations: com::github::javaparser::ast::node_list::NodeList,
 	name: com::github::javaparser::ast::expr::name::Name,
 }
@@ -79,10 +79,10 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -167,7 +167,7 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -181,7 +181,7 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 			self.set_name(replacement_node as Name)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -195,7 +195,7 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -217,7 +217,7 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter { self.accept(CloneVisitor::new(), null) as ReceiverParameter }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::receiver_parameter_meta_model::ReceiverParameterMetaModel { JavaParserMetaModel::receiverParameterMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -225,7 +225,7 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -239,7 +239,7 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 			self.set_name(replacement_node as Name)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -313,18 +313,18 @@ impl com::github::javaparser::ast::node::Node for ReceiverParameter {
 impl com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter for ReceiverParameter {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.type_ }
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_)?;
-		if type_ == self.type {
+	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, type_);
+		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
-		self.type = type_;
-		self.set_as_parent_node_of(type_);
+		self.type = r#type;
+		self.set_as_parent_node_of(r#type);
 		return self;
 	}
 	/// @return the list returned could be immutable (in that case it will be empty)
@@ -365,22 +365,22 @@ impl ReceiverParameter {
 		this(null, NodeList::new(), ClassOrInterfaceType::new(), Name::new());
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, NodeList::new(), type_, name);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+		this(null, NodeList::new(), r#type, name);
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, NodeList::new(), type_, Name::new(name));
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+		this(null, NodeList::new(), r#type, Name::new(name));
 	}
 
-	pub fn new(annotations: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, annotations, type_, name);
+	pub fn new(annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+		this(null, annotations, r#type, name);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, annotations: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
 		super(token_range);
 		self.set_annotations(annotations);
-		self.set_type(type_);
+		self.set_type(r#type);
 		self.set_name(name);
 		self.custom_initialization();
 	}
@@ -392,7 +392,7 @@ impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAn
 
 impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ReceiverParameter {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ReceiverParameter {}
+impl java::lang::Cloneable for ReceiverParameter {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ReceiverParameter {}
 

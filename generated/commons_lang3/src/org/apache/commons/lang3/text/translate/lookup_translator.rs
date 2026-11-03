@@ -11,15 +11,15 @@ use java::util::HashSet;
 pub trait LookupTranslator: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
 pub struct LookupTranslator {
-	lookup_map: /* Java */ java::util::HashMap /**/,
-	prefix_set: /* Java */ java::util::HashSet /**/,
+	lookup_map: java::util::HashMap,
+	prefix_set: java::util::HashSet,
 	shortest: i32,
 	longest: i32,
 }
 
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for LookupTranslator {
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// check if translation exists for the input at position index
 		if self.prefix_set.contains(&input.charAt(index)) {
 			let mut max: i32 = self.longest;
@@ -43,7 +43,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// check if translation exists for the input at position index
 		if self.prefix_set.contains(&input.charAt(index)) {
 			let mut max: i32 = self.longest;
@@ -67,7 +67,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// check if translation exists for the input at position index
 		if self.prefix_set.contains(&input.charAt(index)) {
 			let mut max: i32 = self.longest;
@@ -106,7 +106,7 @@ impl org::apache::commons::lang3::text::translate::lookup_translator::LookupTran
 }
 
 impl LookupTranslator {
-	pub fn new(lookup: &[&[/* Java */ java::lang::CharSequence /**/]]) -> org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
+	pub fn new(lookup: &[&[java::lang::CharSequence]]) -> org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
 		self.lookup_map = HashMap::new();
 		self.prefix_set = HashSet::new();
 		let mut tmp_shortest: i32 = Integer::MAX_VALUE;

@@ -23,8 +23,6 @@ use java::util::Optional;
 struct TokenOwnerDetector;
 
 impl TokenOwnerDetector {
-	static STRATEGIES: Vec<com::github::javaparser::printer::lexicalpreservation::token_owner_detector::DetectionStrategy> = Arrays::asList(TypeOwnerStrategy::new());
-
 	/// Finds the node that owns the tokens for the given node.
 	/// <p>Algorithm:
 	/// <ol>
@@ -122,6 +120,8 @@ impl TokenOwnerDetector {
 	}
 }
 
+static STRATEGIES: java::util::List = Arrays::asList(TypeOwnerStrategy::new());
+
 /// Strategy interface for detecting token owners.
 /// <p>Each strategy implementation checks if it applies to the given node,
 /// then searches for the token owner by walking up the AST.
@@ -129,5 +129,5 @@ trait DetectionStrategy {
 	/// Attempts to find the token owner for the given node.
 	/// @param node the node to analyze
 	/// @return the token owner if this strategy applies, empty otherwise
-	fn detect(&self, node: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/;
+	fn detect(&self, node: &com::github::javaparser::ast::node::Node) -> java::util::Optional;
 }

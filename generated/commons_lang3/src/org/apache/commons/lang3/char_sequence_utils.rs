@@ -5,11 +5,11 @@
 pub struct CharSequenceUtils;
 
 impl CharSequenceUtils {
-	static NOT_FOUND: i32 = -1;
+	const NOT_FOUND: i32 = -1;
 
-	static TO_STRING_LIMIT: i32 = 16;
+	const TO_STRING_LIMIT: i32 = 16;
 
-	fn check_later_than1(cs: &/* Java */ java::lang::CharSequence /**/, search_char: &/* Java */ java::lang::CharSequence /**/, len2: i32, start1: i32) -> bool {
+	fn check_later_than1(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, len2: i32, start1: i32) -> bool {
 		{
 			let mut i: i32 = 1;
 			let mut j: i32 = len2 - 1;
@@ -29,7 +29,7 @@ impl CharSequenceUtils {
 	/// @param searchChar the {@link CharSequence} to be searched for
 	/// @param start      the start index
 	/// @return the index where the search sequence was found, or {@code -1} if there is no such occurrence.
-	fn index_of(cs: &/* Java */ java::lang::CharSequence /**/, search_char: &/* Java */ java::lang::CharSequence /**/, start: i32) -> i32 {
+	fn index_of(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, start: i32) -> i32 {
 		if cs == null || search_char == null {
 			return StringUtils::INDEX_NOT_FOUND;
 		}
@@ -85,7 +85,7 @@ impl CharSequenceUtils {
 	/// @param start      the start index, negative starts at the string start
 	/// @return the index where the search char was found, -1 if not found
 	/// @since 3.6 updated to behave more like {@link String}
-	fn index_of(cs: &/* Java */ java::lang::CharSequence /**/, search_char: i32, mut start: i32) -> i32 {
+	fn index_of(cs: &java::lang::CharSequence, search_char: i32, mut start: i32) -> i32 {
 		if cs instanceof String {
 			return (cs as String).indexOf(search_char, start);
 		}
@@ -120,7 +120,7 @@ impl CharSequenceUtils {
 	/// @param searchChar the {@link CharSequence} to find
 	/// @param start the start index
 	/// @return the index where the search sequence was found
-	fn last_index_of(cs: &/* Java */ java::lang::CharSequence /**/, search_char: &/* Java */ java::lang::CharSequence /**/, mut start: i32) -> i32 {
+	fn last_index_of(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, mut start: i32) -> i32 {
 		if search_char == null || cs == null {
 			return self.NOT_FOUND;
 		}
@@ -202,7 +202,7 @@ impl CharSequenceUtils {
 	/// @param start      the start index, negative returns -1, beyond length starts at end.
 	/// @return the index where the search char was found, -1 if not found.
 	/// @since 3.6 updated to behave more like {@link String}
-	fn last_index_of(cs: &/* Java */ java::lang::CharSequence /**/, search_char: i32, mut start: i32) -> i32 {
+	fn last_index_of(cs: &java::lang::CharSequence, search_char: i32, mut start: i32) -> i32 {
 		if cs instanceof String {
 			return (cs as String).lastIndexOf(search_char, start);
 		}
@@ -256,7 +256,7 @@ impl CharSequenceUtils {
 	/// @param length character length of the region
 	/// @return whether the region matched
 	/// @see String#regionMatches(boolean, int, String, int, int)
-	fn region_matches(cs: &/* Java */ java::lang::CharSequence /**/, ignore_case: bool, this_start: i32, substring: &/* Java */ java::lang::CharSequence /**/, start: i32, length: i32) -> bool {
+	fn region_matches(cs: &java::lang::CharSequence, ignore_case: bool, this_start: i32, substring: &java::lang::CharSequence, start: i32, length: i32) -> bool {
 		if cs instanceof String && substring instanceof String {
 			return (cs as String).regionMatches(ignore_case, this_start, substring as String, start, length);
 		}
@@ -303,7 +303,7 @@ impl CharSequenceUtils {
 	/// @return a new subsequence, may be null
 	/// @throws IndexOutOfBoundsException if {@code start} is negative or if
 	/// {@code start} is greater than {@code length()}
-	pub fn sub_sequence(cs: &/* Java */ java::lang::CharSequence /**/, start: i32) -> /* Java */ java::lang::CharSequence /**/ {
+	pub fn sub_sequence(cs: &java::lang::CharSequence, start: i32) -> java::lang::CharSequence {
 		return if cs == null { null } else { cs.subSequence(start, &cs.length()) };
 	}
 
@@ -311,7 +311,7 @@ impl CharSequenceUtils {
 	/// @param source the {@link CharSequence} to be processed.
 	/// @return the resulting char array, never null.
 	/// @since 3.11
-	pub fn to_char_array(source: &/* Java */ java::lang::CharSequence /**/) -> &[u16] {
+	pub fn to_char_array(source: &java::lang::CharSequence) -> &[u16] {
 		/* final */ let len: i32 = StringUtils::length(source);
 		if len == 0 {
 			return ArrayUtils::EMPTY_CHAR_ARRAY;

@@ -18,4 +18,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java10Pre
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java10PreviewValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java10PreviewValidator {}
+impl java::util::function::BiConsumer for Java10PreviewValidator {}

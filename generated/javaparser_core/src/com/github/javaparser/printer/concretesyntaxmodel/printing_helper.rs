@@ -3,7 +3,7 @@ use crate::com::github::javaparser::printer::Stringable;
 struct PrintingHelper;
 
 impl PrintingHelper {
-	fn print_to_string(value: ()) -> String {
+	fn print_to_string(value: &java::lang::Object) -> java::lang::String {
 		if value instanceof Stringable {
 			return (value as Stringable).as_string();
 		}

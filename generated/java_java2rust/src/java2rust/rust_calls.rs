@@ -5,9 +5,10 @@ use java::util::Objects;
 use java::util::Set;
 
 pub struct RustCalls {
-	callers: HashSet<java2rust::function_info::FunctionInfo>,
-	callees: HashSet<java2rust::function_info::FunctionInfo>,
-	unresolved_calls: HashSet<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration>,
+	callers: java::util::Set,
+	callees: java::util::Set,
+	unresolved_calls: java::util::Set,
+	self_calls: java::util::Set,
 }
 
 impl RustCalls {
@@ -22,8 +23,12 @@ impl RustCalls {
 		self.callers.add(caller);
 	}
 
-	pub fn add_callee(&self, expr: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) {
-		//TODO: propagate mut self from method call to scope (target)
-		self.unresolved_calls.add(&expr.resolve());
+	/// /// {@code onSelf}: whether the call's receiver is the enclosing instance.
+	pub fn add_callee(&self, expr: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, on_self: bool) {
+		/* final */ let resolved: ResolvedMethodDeclaration = expr.resolve();
+		self.unresolved_calls.add(resolved);
+		if on_self {
+			self.self_calls.add(resolved);
+		}
 	}
 }

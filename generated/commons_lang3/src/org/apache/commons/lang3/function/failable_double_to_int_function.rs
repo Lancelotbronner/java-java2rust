@@ -3,11 +3,11 @@ use java::util::function::DoubleToIntFunction;
 /// A functional interface like {@link DoubleToIntFunction} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableDoubleToIntFunction<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableDoubleToIntFunction<E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_double_to_int_function::FailableDoubleToIntFunction {
+	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_double_to_int_function::FailableDoubleToIntFunction {
 		return self.NOP;
 	}
 

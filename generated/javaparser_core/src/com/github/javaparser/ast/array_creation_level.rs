@@ -23,10 +23,10 @@ pub trait ArrayCreationLevel: com::github::javaparser::ast::node::Node {
 	/// @param dimension the dimension, can be null
 	/// @return this, the ArrayCreationLevel
 	fn set_dimension(&mut self, dimension: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
-	fn get_dimension(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_dimension(&self) -> java::util::Optional;
 	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
 	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
-	fn remove_dimension(&self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
+	fn remove_dimension(&mut self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
 }
 
 pub struct ArrayCreationLevel {
@@ -71,10 +71,10 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -147,7 +147,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -165,7 +165,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -191,7 +191,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -201,7 +201,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -219,7 +219,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.accept(CloneVisitor::new(), null) as ArrayCreationLevel }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel { JavaParserMetaModel::arrayCreationLevelMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -227,7 +227,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -328,7 +328,7 @@ impl com::github::javaparser::ast::array_creation_level::ArrayCreationLevel for 
 		self.set_as_parent_node_of(dimension);
 		return self;
 	}
-	fn get_dimension(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.dimension) }
+	fn get_dimension(&self) -> java::util::Optional { Optional::ofNullable(self.dimension) }
 	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
 	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
@@ -343,7 +343,7 @@ impl com::github::javaparser::ast::array_creation_level::ArrayCreationLevel for 
 		self.set_as_parent_node_of(annotations);
 		return self;
 	}
-	fn remove_dimension(&self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.set_dimension(null as Expression) }
+	fn remove_dimension(&mut self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.set_dimension(null as Expression) }
 }
 
 impl ArrayCreationLevel {
@@ -373,7 +373,7 @@ impl ArrayCreationLevel {
 
 impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ArrayCreationLevel {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ArrayCreationLevel {}
+impl java::lang::Cloneable for ArrayCreationLevel {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ArrayCreationLevel {}
 

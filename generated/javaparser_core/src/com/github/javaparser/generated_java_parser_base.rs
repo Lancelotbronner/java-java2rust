@@ -16,7 +16,7 @@ use crate::com::github::javaparser::utils::Utils::assertNotNull;
 
 /// Base class for {@link GeneratedJavaParser}
 struct GeneratedJavaParserBase {
-	problems: Vec<com::github::javaparser::problem::Problem>,
+	problems: java::util::List,
 	store_tokens: bool,
 }
 
@@ -43,7 +43,7 @@ impl GeneratedJavaParserBase {
 
 	/// Return the list of JavaParser specific tokens that have been encountered while parsing code using this parser.
 	/// @return a list of tokens
-	pub fn get_tokens(&self) -> Vec<com::github::javaparser::java_token::JavaToken> {
+	pub fn get_tokens(&self) -> java::util::List {
 		return self.get_token_source().get_tokens();
 	}
 
@@ -53,7 +53,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/* Reports a problem to the user */
-	fn add_problem(&self, message: String) {
+	fn add_problem(&self, message: &java::lang::String) {
 		// TODO tokenRange only takes the final token. Need all the tokens.
 		self.problems.add(Problem::new(message, &self.token_range(), null));
 	}
@@ -228,7 +228,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Add obj to list
-	fn add<T>(&self, mut list: Vec<T>, obj: T) -> Vec<T> {
+	fn add<T>(&self, list: &mut java::util::List, obj: T) -> java::util::List {
 		if list == null {
 			list = LinkedList::new();
 		}
@@ -277,24 +277,24 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Throws together an ArrayCreationExpr from a lot of pieces
-	fn juggle_array_creation(&self, range: &com::github::javaparser::token_range::TokenRange, level_ranges: Vec<com::github::javaparser::token_range::TokenRange>, type_: &com::github::javaparser::ast::type::type::Type, dimensions: &com::github::javaparser::ast::node_list::NodeList, array_annotations: Vec<com::github::javaparser::ast::node_list::NodeList>, array_initializer_expr: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn juggle_array_creation(&self, range: &com::github::javaparser::token_range::TokenRange, level_ranges: &java::util::List, r#type: &com::github::javaparser::ast::type::type::Type, dimensions: &com::github::javaparser::ast::node_list::NodeList, array_annotations: &java::util::List, array_initializer_expr: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		let levels: NodeList<ArrayCreationLevel> = NodeList::new();
 		for i in 0..array_annotations.size() {
 			levels.add(ArrayCreationLevel::new(&level_ranges.get(i), &dimensions.get(i), &array_annotations.get(i)));
 		}
-		return ArrayCreationExpr::new(range, type_, levels, array_initializer_expr);
+		return ArrayCreationExpr::new(range, r#type, levels, array_initializer_expr);
 	}
 
 	/// Throws together a Type, taking care of all the array brackets
-	fn juggle_array_type(&self, partial_type: &com::github::javaparser::ast::type::type::Type, additional_brackets: Vec<com::github::javaparser::ast::type::array_type::ArrayBracketPair>) -> com::github::javaparser::ast::type::type::Type {
-		let partial_parts: Pair<Type, Vec<ArrayBracketPair>> = com::github::javaparser::ast::type::array_type::ArrayType::unwrap_array_types(partial_type);
+	fn juggle_array_type(&self, partial_type: &com::github::javaparser::ast::type::type::Type, additional_brackets: &java::util::List) -> com::github::javaparser::ast::type::type::Type {
+		let partial_parts: Pair<Type, List<ArrayBracketPair>> = com::github::javaparser::ast::type::array_type::ArrayType::unwrap_array_types(partial_type);
 		let element_type: Type = partial_parts.a;
-		let left_most_brackets: Vec<ArrayBracketPair> = partial_parts.b;
+		let left_most_brackets: List<ArrayBracketPair> = partial_parts.b;
 		return com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
 	}
 
 	/// This is the code from ParseException.initialise, modified to be more horizontal.
-	fn make_message_for_parse_exception(&self, exception: &com::github::javaparser::parse_exception::ParseException) -> String {
+	fn make_message_for_parse_exception(&self, exception: &com::github::javaparser::parse_exception::ParseException) -> java::lang::String {
 		/* final */ let sb: StringBuilder = StringBuilder::new("Parse error. Found ");
 		/* final */ let expected: StringBuilder = StringBuilder::new();
 		let mut max_expected_token_sequence_length: i32 = 0;
@@ -350,11 +350,11 @@ impl GeneratedJavaParserBase {
 		return Err(IllegalStateException::new(format!("Unexpected expression type: {a0 = scope.getClass().getSimpleName()}")));
 	}
 
-	fn unquote(&self, s: String) -> String {
+	fn unquote(&self, s: &java::lang::String) -> java::lang::String {
 		return s.substring(1, s.length() - 1);
 	}
 
-	fn un_triple_quote(&self, s: String) -> String {
+	fn un_triple_quote(&self, s: &java::lang::String) -> java::lang::String {
 		let mut start: i32 = 3;
 		// Skip over the first end of line too:
 		if s.charAt(start) == '\r' {

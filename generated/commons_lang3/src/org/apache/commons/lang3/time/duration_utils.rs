@@ -18,15 +18,13 @@ use crate::org::apache::commons::lang3::math::NumberUtils;
 pub struct DurationUtils;
 
 impl DurationUtils {
-	static LONG_TO_INT_RANGE: org::apache::commons::lang3::long_range::LongRange = LongRange::of(NumberUtils::LONG_INT_MIN_VALUE, NumberUtils::LONG_INT_MAX_VALUE);
-
 	/// Accepts the function with the duration as a long milliseconds and int nanoseconds.
 	/// @param <T> The function exception.
 	/// @param consumer Accepting function.
 	/// @param duration The duration to pick apart.
 	/// @throws T See the function signature.
 	/// @see StopWatch
-	pub fn accept<T: /* Java */ java::lang::Throwable /**/>(consumer: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, duration: &/* Java */ java::time::Duration /**/) /* thrown(E | T) */ {
+	pub fn accept<T: java::lang::Throwable>(consumer: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, duration: &java::time::Duration) /* thrown(E | T) */ {
 		if consumer != null && duration != null {
 			consumer.accept(&duration.toMillis(), &org::apache::commons::lang3::time::duration_utils::DurationUtils::get_nanos_of_milli(duration))?;
 		}
@@ -38,11 +36,11 @@ impl DurationUtils {
 	/// @param def  The default value in the given unit.
 	/// @return a Duration of seconds.
 	/// @since 3.19.0
-	pub fn get(key: String, unit: &/* Java */ java::time::temporal::TemporalUnit /**/, def: i64) -> /* Java */ java::time::Duration /**/ {
+	pub fn get(key: &java::lang::String, unit: &java::time::temporal::TemporalUnit, def: i64) -> java::time::Duration {
 		return Duration::of(&org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def), unit);
 	}
 
-	fn get_long(key: String, def: i64) -> i64 {
+	fn get_long(key: &java::lang::String, def: i64) -> i64 {
 		return if StringUtils::is_empty(key) { def } else { Long::getLong(key, def) };
 	}
 
@@ -51,7 +49,7 @@ impl DurationUtils {
 	/// @param def The default value in milliseconds.
 	/// @return a Duration of milliseconds.
 	/// @since 3.19.0
-	pub fn get_millis(key: String, def: i64) -> /* Java */ java::time::Duration /**/ {
+	pub fn get_millis(key: &java::lang::String, def: i64) -> java::time::Duration {
 		return Duration::ofMillis(&org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def));
 	}
 
@@ -66,7 +64,7 @@ impl DurationUtils {
 	/// @param duration The duration to query.
 	/// @return nanoseconds between 0 and 999,999.
 	/// @deprecated Use {@link #getNanosOfMilli(Duration)}.
-	pub fn get_nanos_of_miili(duration: &/* Java */ java::time::Duration /**/) -> i32 {
+	pub fn get_nanos_of_miili(duration: &java::time::Duration) -> i32 {
 		return org::apache::commons::lang3::time::duration_utils::DurationUtils::get_nanos_of_milli(duration);
 	}
 
@@ -81,7 +79,7 @@ impl DurationUtils {
 	/// @param duration The duration to query.
 	/// @return nanoseconds between 0 and 999,999.
 	/// @since 3.13.0
-	pub fn get_nanos_of_milli(duration: &/* Java */ java::time::Duration /**/) -> i32 {
+	pub fn get_nanos_of_milli(duration: &java::time::Duration) -> i32 {
 		return org::apache::commons::lang3::time::duration_utils::DurationUtils::zero_if_null(duration).getNano() % 1_000_000;
 	}
 
@@ -90,18 +88,18 @@ impl DurationUtils {
 	/// @param def The default value in seconds.
 	/// @return a Duration of seconds.
 	/// @since 3.19.0
-	pub fn get_seconds(key: String, def: i64) -> /* Java */ java::time::Duration /**/ {
+	pub fn get_seconds(key: &java::lang::String, def: i64) -> java::time::Duration {
 		return Duration::ofSeconds(&org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def));
 	}
 
 	/// Tests whether the given Duration is positive (duration &gt; 0).
 	/// @param duration the value to test
 	/// @return whether the given Duration is positive (duration &gt; 0).
-	pub fn is_positive(duration: &/* Java */ java::time::Duration /**/) -> bool {
+	pub fn is_positive(duration: &java::time::Duration) -> bool {
 		return !duration.isNegative() && !duration.isZero();
 	}
 
-	fn now<E: /* Java */ java::lang::Throwable /**/>(now_consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> /* Java */ java::time::Instant /**/ {
+	fn now<E: java::lang::Throwable>(now_consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> java::time::Instant {
 		/* final */ let start: Instant = Instant::now();
 		now_consumer.accept(start)?;
 		return start;
@@ -114,7 +112,7 @@ impl DurationUtils {
 	/// @throws E thrown by the lambda.
 	/// @see StopWatch
 	/// @since 3.13.0
-	pub fn of<E: /* Java */ java::lang::Throwable /**/>(consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> /* Java */ java::time::Duration /**/ {
+	pub fn of<E: java::lang::Throwable>(consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> java::time::Duration {
 		return org::apache::commons::lang3::time::duration_utils::DurationUtils::since(&org::apache::commons::lang3::time::duration_utils::DurationUtils::now(consumer::accept)?);
 	}
 
@@ -125,7 +123,7 @@ impl DurationUtils {
 	/// @throws E thrown by the lambda.
 	/// @see StopWatch
 	/// @since 3.13.0
-	pub fn of<E: /* Java */ java::lang::Throwable /**/>(runnable: &org::apache::commons::lang3::function::failable_runnable::FailableRunnable) -> /* Java */ java::time::Duration /**/ {
+	pub fn of<E: java::lang::Throwable>(runnable: &org::apache::commons::lang3::function::failable_runnable::FailableRunnable) -> java::time::Duration {
 		return org::apache::commons::lang3::time::duration_utils::DurationUtils::of(|start| runnable.run()?)?;
 	}
 
@@ -133,14 +131,14 @@ impl DurationUtils {
 	/// @param startInclusive the start instant, inclusive, not null.
 	/// @return a {@link Duration}, not null.
 	/// @since 3.13.0
-	pub fn since(start_inclusive: &/* Java */ java::time::temporal::Temporal /**/) -> /* Java */ java::time::Duration /**/ {
+	pub fn since(start_inclusive: &java::time::temporal::Temporal) -> java::time::Duration {
 		return Duration::between(start_inclusive, &Instant::now());
 	}
 
 	/// Converts a {@link TimeUnit} to a {@link ChronoUnit}.
 	/// @param timeUnit A non-null TimeUnit.
 	/// @return The corresponding ChronoUnit.
-	fn to_chrono_unit(time_unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> /* Java */ java::time::temporal::ChronoUnit /**/ {
+	fn to_chrono_unit(time_unit: &java::util::concurrent::TimeUnit) -> java::time::temporal::ChronoUnit {
 		// TODO when using Java >= 9: Use TimeUnit.toChronoUnit().
 		match Objects::requireNonNull(time_unit) {
 			Nanoseconds => ChronoUnit::NANOS,
@@ -160,7 +158,7 @@ impl DurationUtils {
 	/// @param amount   the amount of the duration, measured in terms of the unit, positive or negative
 	/// @param timeUnit the unit that the duration is measured in, must have an exact duration, not null
 	/// @return a Duration.
-	pub fn to_duration(amount: i64, time_unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> /* Java */ java::time::Duration /**/ {
+	pub fn to_duration(amount: i64, time_unit: &java::util::concurrent::TimeUnit) -> java::time::Duration {
 		return Duration::of(amount, &org::apache::commons::lang3::time::duration_utils::DurationUtils::to_chrono_unit(time_unit)?);
 	}
 
@@ -176,7 +174,7 @@ impl DurationUtils {
 	/// </ul>
 	/// @param duration The duration to convert, not null.
 	/// @return int milliseconds.
-	pub fn to_millis_int(duration: &/* Java */ java::time::Duration /**/) -> i32 {
+	pub fn to_millis_int(duration: &java::time::Duration) -> i32 {
 		Objects::requireNonNull(duration, "duration");
 		// intValue() does not do a narrowing conversion here
 		return self.LONG_TO_INT_RANGE.fit(&Long::valueOf(&duration.toMillis())).intValue();
@@ -185,10 +183,12 @@ impl DurationUtils {
 	/// Returns the given non-null value or {@link Duration#ZERO} if null.
 	/// @param duration The duration to test.
 	/// @return The given duration or {@link Duration#ZERO}.
-	pub fn zero_if_null(duration: &/* Java */ java::time::Duration /**/) -> /* Java */ java::time::Duration /**/ {
+	pub fn zero_if_null(duration: &java::time::Duration) -> java::time::Duration {
 		return ObjectUtils::get_if_null(duration, Duration::ZERO);
 	}
 
 	pub fn new() -> org::apache::commons::lang3::time::duration_utils::DurationUtils {// empty
 	}
 }
+
+static LONG_TO_INT_RANGE: org::apache::commons::lang3::long_range::LongRange = LongRange::of(NumberUtils::LONG_INT_MIN_VALUE, NumberUtils::LONG_INT_MAX_VALUE);

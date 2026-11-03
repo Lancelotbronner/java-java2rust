@@ -17,24 +17,24 @@ pub trait NodeWithType<N: com::github::javaparser::ast::node::Node, T: com::gith
 	/// Sets the type
 	/// @param type the type
 	/// @return this
-	fn set_type(&self, type_: T) -> N;
+	fn set_type(&self, r#type: T) -> N;
 
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/);
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
 	/// Sets this type to this class and try to import it to the {@link CompilationUnit} if needed
 	/// @param typeClass the type
 	/// @return this
-	fn set_type(&self, type_class: &/* Java */ java::lang::Class /**/) -> N {
+	fn set_type(&self, type_class: &java::lang::Class) -> N {
 		self.try_add_import_to_parent_compilation_unit(type_class);
 		return self.set_type(com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&type_class.getSimpleName()) as T);
 	}
 
-	fn set_type(&self, type_string: String) -> N {
+	fn set_type(&self, type_string: &java::lang::String) -> N {
 		com::github::javaparser::utils::utils::Utils::assert_non_empty(type_string)?;
 		return self.set_type(com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(type_string) as T);
 	}
 
-	fn get_type_as_string(&self) -> String {
+	fn get_type_as_string(&self) -> java::lang::String {
 		return self.get_type().as_string();
 	}
 }

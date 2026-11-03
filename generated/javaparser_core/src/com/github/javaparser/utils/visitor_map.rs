@@ -11,7 +11,7 @@ use java::util::stream::Collectors;
 /// A map that overrides the equals and hashcode calculation of the added nodes
 /// by using another equals and hashcode visitor for those methods.
 pub struct VisitorMap<N, V> {
-	inner_map: HashMap<com::github::javaparser::utils::visitor_map::EqualsHashcodeOverridingFacade, V>,
+	inner_map: java::util::Map,
 	hashcode_visitor: com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 	equals_visitor: com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 }
@@ -30,15 +30,15 @@ impl<N, V> VisitorMap {
 		return self.inner_map.isEmpty();
 	}
 
-	pub fn contains_key(&self, key: ()) -> bool {
+	pub fn contains_key(&self, key: &java::lang::Object) -> bool {
 		return self.inner_map.containsKey(EqualsHashcodeOverridingFacade::new(key as N));
 	}
 
-	pub fn contains_value(&self, value: ()) -> bool {
+	pub fn contains_value(&self, value: &java::lang::Object) -> bool {
 		return self.inner_map.containsValue(value);
 	}
 
-	pub fn get(&self, key: ()) -> V {
+	pub fn get(&self, key: &java::lang::Object) -> V {
 		return self.inner_map.get(EqualsHashcodeOverridingFacade::new(key as N));
 	}
 
@@ -46,11 +46,11 @@ impl<N, V> VisitorMap {
 		return self.inner_map.put(EqualsHashcodeOverridingFacade::new(key), value);
 	}
 
-	pub fn remove(&self, key: ()) -> V {
+	pub fn remove(&self, key: &java::lang::Object) -> V {
 		return self.inner_map.remove(EqualsHashcodeOverridingFacade::new(key as N));
 	}
 
-	pub fn put_all(&self, m: HashMap<N, V>) {
+	pub fn put_all(&self, m: &java::util::Map) {
 		m.forEach(self::put);
 	}
 
@@ -58,20 +58,20 @@ impl<N, V> VisitorMap {
 		self.inner_map.clear();
 	}
 
-	pub fn key_set(&self) -> HashSet<N> {
+	pub fn key_set(&self) -> java::util::Set {
 		return self.inner_map.keySet().stream().map(|k| k.overridden).collect(&Collectors::toSet());
 	}
 
-	pub fn values(&self) -> /* Java */ java::util::Collection /**/ {
+	pub fn values(&self) -> java::util::Collection {
 		return self.inner_map.values();
 	}
 
-	pub fn entry_set(&self) -> HashSet</* Java */ java::util::Map::Entry /**/> {
+	pub fn entry_set(&self) -> java::util::Set {
 		return self.inner_map.entrySet().stream().map(|e| HashMap.SimpleEntry<>::new(e.getKey().overridden, &e.getValue())).collect(&Collectors::toSet());
 	}
 }
 
-impl<N, V> HashMap<N, V> for VisitorMap<N, V> {}
+impl<N, V> java::util::Map for VisitorMap<N, V> {}
 
 struct EqualsHashcodeOverridingFacade {
 	overridden: N,
@@ -94,7 +94,7 @@ impl EqualsHashcodeOverridingFacade {
 		return self.overridden.accept(hashcode_visitor, null);
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == null || !(obj instanceof EqualsHashcodeOverridingFacade) {
 			return false;
 		}

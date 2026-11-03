@@ -6,7 +6,7 @@ use crate::com::github::javaparser::utils::Utils;
  */
 pub struct DefaultConfigurationOption {
 	config_option: ConfigOption,
-	current_value: (),
+	current_value: java::lang::Object,
 }
 
 impl DefaultConfigurationOption {
@@ -14,14 +14,14 @@ impl DefaultConfigurationOption {
 		this(config_option, null);
 	}
 
-	pub fn new(config_option: &ConfigOption, value: ()) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
 		self.configOption = config_option;
 		if value != null {
 			self.value(value)?;
 		}
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if o == null || !(o instanceof DefaultConfigurationOption) {
 			return false;
 		}
@@ -34,7 +34,7 @@ impl DefaultConfigurationOption {
 	}
 
 	/// Set a currentValue to an option
-	pub fn value(&mut self, value: ()) -> com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption {
+	pub fn value(&mut self, value: &java::lang::Object) -> com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption {
 		Utils::assert_not_null(value)?;
 		self.currentValue = value;
 		// verify the currentValue's type
@@ -50,25 +50,25 @@ impl DefaultConfigurationOption {
 	}
 
 	/// returns the currentValue as an Integer
-	pub fn as_integer(&self) -> i32 {
+	pub fn as_integer(&self) -> java::lang::Integer {
 		return self.cast()?;
 	}
 
 	/// returns the currentValue as a String
-	pub fn as_string(&self) -> String {
+	pub fn as_string(&self) -> java::lang::String {
 		return self.cast()?;
 	}
 
 	/// returns the currentValue as a Boolean
-	pub fn as_boolean(&self) -> bool {
+	pub fn as_boolean(&self) -> java::lang::Boolean {
 		return self.cast()?;
 	}
 
-	pub fn as_value<T: ()>(&self) -> T {
+	pub fn as_value<T: java::lang::Object>(&self) -> T {
 		return self.cast()?;
 	}
 
-	fn cast<T: ()>(&self) -> T {
+	fn cast<T: java::lang::Object>(&self) -> T {
 		if !self.has_value() {
 			return Err(IllegalArgumentException::new(&String::format("The option %s has no currentValue", &self.config_option.name())));
 		}

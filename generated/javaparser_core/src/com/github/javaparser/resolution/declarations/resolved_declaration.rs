@@ -7,7 +7,7 @@ pub trait ResolvedDeclaration: com::github::javaparser::resolution::declarations
 	}
 
 	/// Should return the name or return null if the name is not available.
-	fn get_name(&self) -> String;
+	fn get_name(&self) -> java::lang::String;
 
 	/// Does this declaration represents a class field?
 	fn is_field(&self) -> bool {

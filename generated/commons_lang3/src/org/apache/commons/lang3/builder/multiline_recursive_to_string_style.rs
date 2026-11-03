@@ -37,11 +37,11 @@ use crate::org::apache::commons::lang3::StringUtils;
 pub trait MultilineRecursiveToStringStyle: org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {
 	/// Resets the fields responsible for the line breaks and indenting.
 	/// Must be invoked after changing the {@link #spaces} value.
-	fn reset_indent(&self);
+	fn reset_indent(&mut self);
 	/// Creates a StringBuilder responsible for the indenting.
 	/// @param spaces how far to indent
 	/// @return a StringBuilder with {spaces} leading space characters.
-	fn spacer(&self, spaces: i32) -> String;
+	fn spacer(&self, spaces: i32) -> java::lang::String;
 }
 
 pub struct MultilineRecursiveToStringStyle {
@@ -156,147 +156,147 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for Mu
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @since 2.2
 	fn append_cyclic_object(&self, buffer: null, field_name: null, value: null)nullnull
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
 		self.spaces -= self.INDENT;
 		self.reset_indent();
 	}
-	fn append_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: &[bool]) {
+	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.append_detail(buffer, field_name, array);
@@ -529,7 +529,7 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for Mu
 	/// @return the current useShortClassName flag.
 	/// @since 2.0
 	fn is_use_short_class_name(&self)nullnull
-	fn reflection_append_array_detail(&mut self, buffer: &/* Java */ java::lang::StringBuffer /**/, field_name: String, array: ()) {
+	fn reflection_append_array_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &java::lang::Object) {
 		self.spaces += self.INDENT;
 		self.reset_indent();
 		super.reflection_append_array_detail(buffer, field_name, array);
@@ -666,7 +666,7 @@ impl org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveT
 impl org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle for MultilineRecursiveToStringStyle {
 	/// Resets the fields responsible for the line breaks and indenting.
 	/// Must be invoked after changing the {@link #spaces} value.
-	fn reset_indent(&self) {
+	fn reset_indent(&mut self) {
 		self.set_array_start(format!("{{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces)}"));
 		self.set_array_separator(format!(",{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces)}"));
 		self.set_array_end(format!("{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces - self.INDENT)}}"));
@@ -677,17 +677,17 @@ impl org::apache::commons::lang3::builder::multiline_recursive_to_string_style::
 	/// Creates a StringBuilder responsible for the indenting.
 	/// @param spaces how far to indent
 	/// @return a StringBuilder with {spaces} leading space characters.
-	fn spacer(&self, spaces: i32) -> String { StringUtils::repeat(' ', spaces) }
+	fn spacer(&self, spaces: i32) -> java::lang::String { StringUtils::repeat(' ', spaces) }
 }
 
 impl MultilineRecursiveToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
-	static INDENT: i32 = 2;
+	const INDENT: i32 = 2;
 
 	pub fn new() -> org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle {
 		self.reset_indent();
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for MultilineRecursiveToStringStyle {}
+impl java::io::Serializable for MultilineRecursiveToStringStyle {}

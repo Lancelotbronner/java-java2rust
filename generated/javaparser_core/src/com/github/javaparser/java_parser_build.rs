@@ -2,9 +2,9 @@
 pub struct JavaParserBuild;
 
 impl JavaParserBuild {
-	pub static PROJECT_VERSION: String = "3.28.2";
+	pub const PROJECT_VERSION: java::lang::String = "3.28.2";
 
-	pub static PROJECT_NAME: String = "com.github.javaparser:javaparser-core";
+	pub const PROJECT_NAME: java::lang::String = "com.github.javaparser:javaparser-core";
 
-	pub static PROJECT_BUILD_FINAL_NAME: String = "javaparser-core-3.28.2";
+	pub const PROJECT_BUILD_FINAL_NAME: java::lang::String = "javaparser-core-3.28.2";
 }

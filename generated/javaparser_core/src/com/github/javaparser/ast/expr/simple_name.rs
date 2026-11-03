@@ -18,13 +18,13 @@ use crate::com::github::javaparser::metamodel::SimpleNameMetaModel;
 pub trait SimpleName: com::github::javaparser::ast::node::Node {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_identifier(&self) -> String;
-	fn set_identifier(&mut self, identifier: String) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn as_string(&self) -> String;
+	fn get_identifier(&self) -> java::lang::String;
+	fn set_identifier(&mut self, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn as_string(&self) -> java::lang::String;
 }
 
 pub struct SimpleName {
-	identifier: String,
+	identifier: java::lang::String,
 }
 
 impl com::github::javaparser::ast::node::Node for SimpleName {
@@ -64,10 +64,10 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -143,11 +143,11 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
+	fn remove(&mut self)nullnull
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -156,7 +156,7 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -169,8 +169,8 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.accept(CloneVisitor::new(), null) as SimpleName }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::simple_name_meta_model::SimpleNameMetaModel { JavaParserMetaModel::simpleNameMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -181,7 +181,7 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self)nullnull
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
@@ -250,8 +250,8 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 impl com::github::javaparser::ast::expr::simple_name::SimpleName for SimpleName {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_identifier(&self) -> String { self.identifier }
-	fn set_identifier(&mut self, identifier: String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	fn get_identifier(&self) -> java::lang::String { self.identifier }
+	fn set_identifier(&mut self, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
 		com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
 		if identifier.equals(self.identifier) {
 			return self;
@@ -260,7 +260,7 @@ impl com::github::javaparser::ast::expr::simple_name::SimpleName for SimpleName 
 		self.identifier = identifier;
 		return self;
 	}
-	fn as_string(&self) -> String { self.identifier }
+	fn as_string(&self) -> java::lang::String { self.identifier }
 }
 
 impl SimpleName {
@@ -268,11 +268,11 @@ impl SimpleName {
 		this(null, "empty");
 	}
 
-	pub fn new(identifier: String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	pub fn new(identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
 		this(null, identifier);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, identifier: String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
 		super(token_range);
 		self.set_identifier(identifier);
 		self.custom_initialization();
@@ -281,7 +281,7 @@ impl SimpleName {
 
 impl com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier for SimpleName {}
 
-impl /* Java */ java::lang::Cloneable /**/ for SimpleName {}
+impl java::lang::Cloneable for SimpleName {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for SimpleName {}
 

@@ -1,7 +1,7 @@
 use java::io::StringWriter;
 
 pub struct LexicalPreservingVisitor {
-	writer: /* Java */ java::io::StringWriter /**/,
+	writer: java::io::StringWriter,
 }
 
 impl LexicalPreservingVisitor {
@@ -9,7 +9,7 @@ impl LexicalPreservingVisitor {
 		this(StringWriter::new());
 	}
 
-	pub fn new(writer: &/* Java */ java::io::StringWriter /**/) -> com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
+	pub fn new(writer: &java::io::StringWriter) -> com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
 		self.writer = writer;
 	}
 
@@ -21,7 +21,7 @@ impl LexicalPreservingVisitor {
 		self.writer.append(&token.get_text());
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.writer.toString();
 	}
 }

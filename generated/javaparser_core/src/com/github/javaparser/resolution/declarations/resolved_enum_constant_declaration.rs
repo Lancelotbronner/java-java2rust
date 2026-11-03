@@ -1,6 +1,6 @@
 /// @author Federico Tomassetti
 pub trait ResolvedEnumConstantDeclaration: com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
-	fn get_name(&self) -> String;
+	fn get_name(&self) -> java::lang::String;
 
 	fn is_enum_constant(&self) -> bool {
 		return true;

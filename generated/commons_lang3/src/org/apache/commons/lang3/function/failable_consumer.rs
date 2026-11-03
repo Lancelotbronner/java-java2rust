@@ -9,12 +9,12 @@ use java::util::function::Function;
 /// @param <T> the type of the input to the operation
 /// @param <E> Thrown exception type.
 /// @since 3.11
-pub trait FailableConsumer<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableConsumer<T, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> Consumed type 1.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_consumer::FailableConsumer {
+	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_consumer::FailableConsumer {
 		return self.NOP;
 	}
 

@@ -24,10 +24,6 @@ use crate::org::apache::commons::lang3::SystemProperties;
 pub struct StrLookup<V>;
 
 impl<V> StrLookup {
-	static NONE_LOOKUP: org::apache::commons::lang3::text::str_lookup::StrLookup = MapStrLookup::new(null);
-
-	static SYSTEM_PROPERTIES_LOOKUP: org::apache::commons::lang3::text::str_lookup::StrLookup = SystemPropertiesStrLookup::new();
-
 	/// Returns a lookup which looks up values using a map.
 	/// <p>
 	/// If the map is null, then null will be returned from every lookup.
@@ -36,7 +32,7 @@ impl<V> StrLookup {
 	/// @param <V> the type of the values supported by the lookup.
 	/// @param map  the map of keys to values, may be null.
 	/// @return a lookup using the map, not null.
-	pub fn map_lookup<V>(map: HashMap<String, V>) -> org::apache::commons::lang3::text::str_lookup::StrLookup {
+	pub fn map_lookup<V>(map: &java::util::Map) -> org::apache::commons::lang3::text::str_lookup::StrLookup {
 		return MapStrLookup::new(map);
 	}
 
@@ -86,17 +82,21 @@ impl<V> StrLookup {
 	/// }</pre>
 	/// @param key  the key to be looked up, may be null.
 	/// @return the matching value, null if no match.
-	pub fn lookup(&self, key: String) -> String {}
+	pub fn lookup(&self, key: &java::lang::String) -> java::lang::String {}
 }
+
+static NONE_LOOKUP: org::apache::commons::lang3::text::str_lookup::StrLookup = MapStrLookup::new(null);
+
+static SYSTEM_PROPERTIES_LOOKUP: org::apache::commons::lang3::text::str_lookup::StrLookup = SystemPropertiesStrLookup::new();
 
 /// Lookup implementation that uses a Map.
 /// @param <V> the type of mapped values.
 struct MapStrLookup<V> {
-	map: HashMap<String, V>,
+	map: java::util::Map,
 }
 
 impl<V> MapStrLookup {
-	fn new(map: HashMap<String, V>) -> org::apache::commons::lang3::text::str_lookup::MapStrLookup {
+	fn new(map: &java::util::Map) -> org::apache::commons::lang3::text::str_lookup::MapStrLookup {
 		self.map = map;
 	}
 
@@ -107,7 +107,7 @@ impl<V> MapStrLookup {
 	/// </p>
 	/// @param key  the key to be looked up, may be null.
 	/// @return the matching value, null if no match.
-	pub fn lookup(&self, key: String) -> String {
+	pub fn lookup(&self, key: &java::lang::String) -> java::lang::String {
 		if self.map == null {
 			unimplemented!();
 		}
@@ -120,7 +120,7 @@ struct SystemPropertiesStrLookup;
 
 impl SystemPropertiesStrLookup {
 	/// {@inheritDoc} This implementation directly accesses system properties.
-	pub fn lookup(&self, key: String) -> String {
+	pub fn lookup(&self, key: &java::lang::String) -> java::lang::String {
 		return SystemProperties::get_property(key);
 	}
 }

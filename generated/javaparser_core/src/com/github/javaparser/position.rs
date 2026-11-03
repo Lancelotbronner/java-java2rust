@@ -8,15 +8,13 @@ pub struct Position {
 }
 
 impl Position {
-	pub static FIRST_LINE: i32 = 1;
+	pub const FIRST_LINE: i32 = 1;
 
-	pub static FIRST_COLUMN: i32 = 1;
+	pub const FIRST_COLUMN: i32 = 1;
 
-	pub static HOME: com::github::javaparser::position::Position = Position::new(FIRST_LINE, FIRST_COLUMN);
+	pub const ABSOLUTE_BEGIN_LINE: i32 = -1;
 
-	pub static ABSOLUTE_BEGIN_LINE: i32 = -1;
-
-	pub static ABSOLUTE_END_LINE: i32 = -2;
+	pub const ABSOLUTE_END_LINE: i32 = -2;
 
 	pub fn new(line: i32, column: i32) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::position::Position {
 		if line < Position::ABSOLUTE_END_LINE {
@@ -120,7 +118,7 @@ impl Position {
 		return 0;
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -135,9 +133,11 @@ impl Position {
 		return Objects::hash(self.line, self.column);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("(line {a0 = self.line},col {a1 = self.column})");
 	}
 }
 
-impl /* Java */ java::lang::Comparable /**/ for Position {}
+impl java::lang::Comparable for Position {}
+
+pub static HOME: com::github::javaparser::position::Position = Position::new(FIRST_LINE, FIRST_COLUMN);

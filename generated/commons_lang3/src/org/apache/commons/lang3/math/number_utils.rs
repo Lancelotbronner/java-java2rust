@@ -12,48 +12,6 @@ use crate::org::apache::commons::lang3::Validate;
 pub struct NumberUtils;
 
 impl NumberUtils {
-	pub static LONG_ZERO: i64 = Long::valueOf(0);
-
-	pub static LONG_ONE: i64 = Long::valueOf(1);
-
-	pub static LONG_MINUS_ONE: i64 = Long::valueOf(-1);
-
-	pub static INTEGER_ZERO: i32 = Integer::valueOf(0);
-
-	pub static INTEGER_ONE: i32 = Integer::valueOf(1);
-
-	pub static INTEGER_TWO: i32 = Integer::valueOf(2);
-
-	pub static INTEGER_MINUS_ONE: i32 = Integer::valueOf(-1);
-
-	pub static SHORT_ZERO: i16 = Short::valueOf(0 as i16);
-
-	pub static SHORT_ONE: i16 = Short::valueOf(1 as i16);
-
-	pub static SHORT_MINUS_ONE: i16 = Short::valueOf(-1 as i16);
-
-	pub static BYTE_ZERO: i8 = Byte::valueOf(0 as i8);
-
-	pub static BYTE_ONE: i8 = Byte::valueOf(1 as i8);
-
-	pub static BYTE_MINUS_ONE: i8 = Byte::valueOf(-1 as i8);
-
-	pub static DOUBLE_ZERO: f64 = Double::valueOf(0.0);
-
-	pub static DOUBLE_ONE: f64 = Double::valueOf(1.0);
-
-	pub static DOUBLE_MINUS_ONE: f64 = Double::valueOf(-1.0);
-
-	pub static FLOAT_ZERO: f32 = Float::valueOf(0.0f);
-
-	pub static FLOAT_ONE: f32 = Float::valueOf(1.0f);
-
-	pub static FLOAT_MINUS_ONE: f32 = Float::valueOf(-1.0f);
-
-	pub static LONG_INT_MAX_VALUE: i64 = Long::valueOf(Integer::MAX_VALUE);
-
-	pub static LONG_INT_MIN_VALUE: i64 = Long::valueOf(Integer::MIN_VALUE);
-
 	/// Compares two {@code byte} values numerically. This is the same functionality as provided in Java 7.
 	/// @param x the first {@code byte} to compare.
 	/// @param y the second {@code byte} to compare.
@@ -101,7 +59,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link BigDecimal} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_big_decimal(str: String) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn create_big_decimal(str: &java::lang::String) -> java::math::BigDecimal {
 		if str == null {
 			unimplemented!();
 		}
@@ -121,7 +79,7 @@ impl NumberUtils {
 	/// @return converted {@link BigInteger} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
 	/// @since 3.2
-	pub fn create_big_integer(str: String) -> /* Java */ java::math::BigInteger /**/ {
+	pub fn create_big_integer(str: &java::lang::String) -> java::math::BigInteger {
 		if str == null {
 			unimplemented!();
 		}
@@ -165,7 +123,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link Double} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_double(str: String) -> f64 {
+	pub fn create_double(str: &java::lang::String) -> java::lang::Double {
 		if str == null {
 			unimplemented!();
 		}
@@ -179,7 +137,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link Float} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_float(str: String) -> f32 {
+	pub fn create_float(str: &java::lang::String) -> java::lang::Float {
 		if str == null {
 			unimplemented!();
 		}
@@ -194,7 +152,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link Integer} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_integer(str: String) -> i32 {
+	pub fn create_integer(str: &java::lang::String) -> java::lang::Integer {
 		if str == null {
 			unimplemented!();
 		}
@@ -211,7 +169,7 @@ impl NumberUtils {
 	/// @return converted {@link Long} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
 	/// @since 3.1
-	pub fn create_long(str: String) -> i64 {
+	pub fn create_long(str: &java::lang::String) -> java::lang::Long {
 		if str == null {
 			unimplemented!();
 		}
@@ -243,7 +201,7 @@ impl NumberUtils {
 	/// @param str String containing a number, may be null.
 	/// @return Number created from the string (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_number(str: String) -> /* Java */ java::lang::Number /**/ {
+	pub fn create_number(str: &java::lang::String) -> java::lang::Number {
 		if str == null {
 			unimplemented!();
 		}
@@ -357,7 +315,7 @@ impl NumberUtils {
 				},
 				'F' => {
 					let r0 = 'try0: {
-						/* final */ let f: f32 = org::apache::commons::lang3::math::number_utils::NumberUtils::create_float(str);
+						/* final */ let f: Float = org::apache::commons::lang3::math::number_utils::NumberUtils::create_float(str);
 						if !(f.isInfinite() || f.floatValue() == 0.0F && !org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) {
 							// has non-zeros in it, then float does not have the precision we want
 							return f;
@@ -376,7 +334,7 @@ impl NumberUtils {
 				},
 				'D' => {
 					let r1 = 'try1: {
-						/* final */ let d: f64 = org::apache::commons::lang3::math::number_utils::NumberUtils::create_double(str);
+						/* final */ let d: Double = org::apache::commons::lang3::math::number_utils::NumberUtils::create_double(str);
 						if !(d.isInfinite() || d.doubleValue() == 0.0 && !org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) {
 							return d;
 						}
@@ -452,8 +410,8 @@ impl NumberUtils {
 		}
 		// Must be a Float, Double, BigDecimal
 		let r4 = 'try4: {
-			/* final */ let f: f32 = org::apache::commons::lang3::math::number_utils::NumberUtils::create_float(str);
-			/* final */ let d: f64 = org::apache::commons::lang3::math::number_utils::NumberUtils::create_double(str);
+			/* final */ let f: Float = org::apache::commons::lang3::math::number_utils::NumberUtils::create_float(str);
+			/* final */ let d: Double = org::apache::commons::lang3::math::number_utils::NumberUtils::create_double(str);
 			if !f.isInfinite() && !(f.floatValue() == 0.0F && !org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) && f.toString().equals(&d.toString()) {
 				return f;
 			}
@@ -489,7 +447,7 @@ impl NumberUtils {
 	/// @param stopPos the position of the exponent or decimal point.
 	/// @return mantissa of the given number.
 	/// @throws NumberFormatException if no mantissa can be retrieved.
-	fn get_mantissa(str: String, stop_pos: i32) -> String {
+	fn get_mantissa(str: &java::lang::String, stop_pos: i32) -> java::lang::String {
 		/* final */ let first_char: char = str.charAt(0);
 		/* final */ let has_sign: bool = org::apache::commons::lang3::math::number_utils::NumberUtils::is_sign(first_char);
 		/* final */ let length: i32 = str.length();
@@ -505,7 +463,7 @@ impl NumberUtils {
 	/// </p>
 	/// @param str the String to check.
 	/// @return if it is all zeros or {@code null}.
-	fn is_all_zeros(str: String) -> bool {
+	fn is_all_zeros(str: &java::lang::String) -> bool {
 		if str == null {
 			return true;
 		}
@@ -539,7 +497,7 @@ impl NumberUtils {
 	/// @param str the {@link String} to check.
 	/// @return {@code true} if the string is a correctly formatted number.
 	/// @since 3.5
-	pub fn is_creatable(str: String) -> bool {
+	pub fn is_creatable(str: &java::lang::String) -> bool {
 		if StringUtils::is_empty(str) {
 			return false;
 		}
@@ -660,7 +618,7 @@ impl NumberUtils {
 	/// </p>
 	/// @param str the {@link String} to check
 	/// @return {@code true} if str contains only Unicode numeric
-	pub fn is_digits(str: String) -> bool {
+	pub fn is_digits(str: &java::lang::String) -> bool {
 		return StringUtils::is_numeric(str);
 	}
 
@@ -683,7 +641,7 @@ impl NumberUtils {
 	/// @return {@code true} if the string is a correctly formatted number.
 	/// @since 3.3 the code supports hexadecimal {@code 0Xhhh} an octal {@code 0ddd} validation.
 	/// @deprecated This feature will be removed in Lang 4, use {@link NumberUtils#isCreatable(String)} instead.
-	pub fn is_number(str: String) -> bool {
+	pub fn is_number(str: &java::lang::String) -> bool {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::is_creatable(str);
 	}
 
@@ -701,7 +659,7 @@ impl NumberUtils {
 	/// @param str the String to check.
 	/// @return {@code true} if the string is a parsable number.
 	/// @since 3.4
-	pub fn is_parsable(str: String) -> bool {
+	pub fn is_parsable(str: &java::lang::String) -> bool {
 		if StringUtils::is_empty(str) {
 			return false;
 		}
@@ -744,7 +702,7 @@ impl NumberUtils {
 	/// @param mant the mantissa decimal digits before the decimal point (sign must be removed; never null).
 	/// @param dec  the decimal digits after the decimal point (exponent and type specifier removed; can be null)
 	/// @return true if the magnitude is zero.
-	fn is_zero(mant: String, dec: String) -> bool {
+	fn is_zero(mant: &java::lang::String, dec: &java::lang::String) -> bool {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::is_all_zeros(mant) && org::apache::commons::lang3::math::number_utils::NumberUtils::is_all_zeros(dec);
 	}
 
@@ -1212,7 +1170,7 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the byte represented by the string, or {@code zero} if conversion fails.
 	/// @since 2.5
-	pub fn to_byte(str: String) -> i8 {
+	pub fn to_byte(str: &java::lang::String) -> i8 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_byte(str, 0 as i8);
 	}
 
@@ -1229,7 +1187,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the byte represented by the string, or the default if conversion fails.
 	/// @since 2.5
-	pub fn to_byte(str: String, default_value: i8) -> i8 {
+	pub fn to_byte(str: &java::lang::String, default_value: i8) -> i8 {
 		let r0 = 'try0: {
 			return Byte::parseByte(str);
 			break 'try0 Ok(());
@@ -1258,7 +1216,7 @@ impl NumberUtils {
 	/// @param value the {@link BigDecimal} to convert, may be {@code null}.
 	/// @return the double represented by the {@link BigDecimal} or {@code 0.0d} if the {@link BigDecimal} is {@code null}.
 	/// @since 3.8
-	pub fn to_double(value: &/* Java */ java::math::BigDecimal /**/) -> f64 {
+	pub fn to_double(value: &java::math::BigDecimal) -> f64 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_double(value, 0.0);
 	}
 
@@ -1274,7 +1232,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the double represented by the {@link BigDecimal} or the defaultValue if the {@link BigDecimal} is {@code null}.
 	/// @since 3.8
-	pub fn to_double(value: &/* Java */ java::math::BigDecimal /**/, default_value: f64) -> f64 {
+	pub fn to_double(value: &java::math::BigDecimal, default_value: f64) -> f64 {
 		return if value == null { default_value } else { value.doubleValue() };
 	}
 
@@ -1290,7 +1248,7 @@ impl NumberUtils {
 	/// @param str the string to convert, may be {@code null}.
 	/// @return the double represented by the string, or {@code 0.0d} if conversion fails.
 	/// @since 2.1
-	pub fn to_double(str: String) -> f64 {
+	pub fn to_double(str: &java::lang::String) -> f64 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_double(str, 0.0);
 	}
 
@@ -1307,7 +1265,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the double represented by the string, or defaultValue if conversion fails.
 	/// @since 2.1
-	pub fn to_double(str: String, default_value: f64) -> f64 {
+	pub fn to_double(str: &java::lang::String, default_value: f64) -> f64 {
 		let r0 = 'try0: {
 			return Double::parseDouble(str);
 			break 'try0 Ok(());
@@ -1337,7 +1295,7 @@ impl NumberUtils {
 	/// @param str the string to convert, may be {@code null}.
 	/// @return the float represented by the string, or {@code 0.0f} if conversion fails.
 	/// @since 2.1
-	pub fn to_float(str: String) -> f32 {
+	pub fn to_float(str: &java::lang::String) -> f32 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_float(str, 0.0f);
 	}
 
@@ -1354,7 +1312,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the float represented by the string, or defaultValue if conversion fails.
 	/// @since 2.1
-	pub fn to_float(str: String, default_value: f32) -> f32 {
+	pub fn to_float(str: &java::lang::String, default_value: f32) -> f32 {
 		let r0 = 'try0: {
 			return Float::parseFloat(str);
 			break 'try0 Ok(());
@@ -1384,7 +1342,7 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the int represented by the string, or {@code zero} if conversion fails.
 	/// @since 2.1
-	pub fn to_int(str: String) -> i32 {
+	pub fn to_int(str: &java::lang::String) -> i32 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_int(str, 0);
 	}
 
@@ -1401,7 +1359,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the int represented by the string, or the default if conversion fails.
 	/// @since 2.1
-	pub fn to_int(str: String, default_value: i32) -> i32 {
+	pub fn to_int(str: &java::lang::String, default_value: i32) -> i32 {
 		let r0 = 'try0: {
 			return Integer::parseInt(str);
 			break 'try0 Ok(());
@@ -1431,7 +1389,7 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the long represented by the string, or {@code 0} if conversion fails.
 	/// @since 2.1
-	pub fn to_long(str: String) -> i64 {
+	pub fn to_long(str: &java::lang::String) -> i64 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_long(str, 0);
 	}
 
@@ -1448,7 +1406,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the long represented by the string, or the default if conver sion fails.
 	/// @since 2.1
-	pub fn to_long(str: String, default_value: i64) -> i64 {
+	pub fn to_long(str: &java::lang::String, default_value: i64) -> i64 {
 		let r0 = 'try0: {
 			return Long::parseLong(str);
 			break 'try0 Ok(());
@@ -1474,7 +1432,7 @@ impl NumberUtils {
 	/// @param value the {@link BigDecimal} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &/* Java */ java::math::BigDecimal /**/) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::math::BigDecimal) -> java::math::BigDecimal {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
@@ -1485,7 +1443,7 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &/* Java */ java::math::BigDecimal /**/, scale: i32, rounding_mode: &/* Java */ java::math::RoundingMode /**/) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::math::BigDecimal, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
@@ -1500,7 +1458,7 @@ impl NumberUtils {
 	/// @param value the {@link Double} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: f64) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::lang::Double) -> java::math::BigDecimal {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
@@ -1511,7 +1469,7 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: f64, scale: i32, rounding_mode: &/* Java */ java::math::RoundingMode /**/) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::lang::Double, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
@@ -1526,7 +1484,7 @@ impl NumberUtils {
 	/// @param value the {@link Float} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: f32) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::lang::Float) -> java::math::BigDecimal {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
@@ -1537,7 +1495,7 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: f32, scale: i32, rounding_mode: &/* Java */ java::math::RoundingMode /**/) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::lang::Float, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
@@ -1552,7 +1510,7 @@ impl NumberUtils {
 	/// @param value the {@link String} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: String) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::lang::String) -> java::math::BigDecimal {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
@@ -1563,7 +1521,7 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: String, scale: i32, rounding_mode: &/* Java */ java::math::RoundingMode /**/) -> /* Java */ java::math::BigDecimal /**/ {
+	pub fn to_scaled_big_decimal(value: &java::lang::String, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
@@ -1582,7 +1540,7 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the short represented by the string, or {@code zero} if conversion fails.
 	/// @since 2.5
-	pub fn to_short(str: String) -> i16 {
+	pub fn to_short(str: &java::lang::String) -> i16 {
 		return org::apache::commons::lang3::math::number_utils::NumberUtils::to_short(str, 0 as i16);
 	}
 
@@ -1599,7 +1557,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the short represented by the string, or the default if conversion fails.
 	/// @since 2.5
-	pub fn to_short(str: String, default_value: i16) -> i16 {
+	pub fn to_short(str: &java::lang::String, default_value: i16) -> i16 {
 		let r0 = 'try0: {
 			return Short::parseShort(str);
 			break 'try0 Ok(());
@@ -1621,12 +1579,12 @@ impl NumberUtils {
 	/// @param array the array to check.
 	/// @throws IllegalArgumentException if {@code array} is empty.
 	/// @throws NullPointerException     if {@code array} is {@code null}.
-	fn validate_array(array: ()) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn validate_array(array: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(array, "array");
 		Validate::is_true(Array::getLength(array) != 0, "Array cannot be empty.")?;
 	}
 
-	fn with_decimals_parsing(str: String, begin_idx: i32) -> bool {
+	fn with_decimals_parsing(str: &java::lang::String, begin_idx: i32) -> bool {
 		let mut decimal_points: i32 = 0;
 		for i in begin_idx..str.length() {
 			/* final */ let ch: char = str.charAt(i);
@@ -1647,3 +1605,45 @@ impl NumberUtils {
 	pub fn new() -> org::apache::commons::lang3::math::number_utils::NumberUtils {// empty
 	}
 }
+
+pub static LONG_ZERO: java::lang::Long = Long::valueOf(0);
+
+pub static LONG_ONE: java::lang::Long = Long::valueOf(1);
+
+pub static LONG_MINUS_ONE: java::lang::Long = Long::valueOf(-1);
+
+pub static INTEGER_ZERO: java::lang::Integer = Integer::valueOf(0);
+
+pub static INTEGER_ONE: java::lang::Integer = Integer::valueOf(1);
+
+pub static INTEGER_TWO: java::lang::Integer = Integer::valueOf(2);
+
+pub static INTEGER_MINUS_ONE: java::lang::Integer = Integer::valueOf(-1);
+
+pub static SHORT_ZERO: java::lang::Short = Short::valueOf(0 as i16);
+
+pub static SHORT_ONE: java::lang::Short = Short::valueOf(1 as i16);
+
+pub static SHORT_MINUS_ONE: java::lang::Short = Short::valueOf(-1 as i16);
+
+pub static BYTE_ZERO: java::lang::Byte = Byte::valueOf(0 as i8);
+
+pub static BYTE_ONE: java::lang::Byte = Byte::valueOf(1 as i8);
+
+pub static BYTE_MINUS_ONE: java::lang::Byte = Byte::valueOf(-1 as i8);
+
+pub static DOUBLE_ZERO: java::lang::Double = Double::valueOf(0.0);
+
+pub static DOUBLE_ONE: java::lang::Double = Double::valueOf(1.0);
+
+pub static DOUBLE_MINUS_ONE: java::lang::Double = Double::valueOf(-1.0);
+
+pub static FLOAT_ZERO: java::lang::Float = Float::valueOf(0.0f);
+
+pub static FLOAT_ONE: java::lang::Float = Float::valueOf(1.0f);
+
+pub static FLOAT_MINUS_ONE: java::lang::Float = Float::valueOf(-1.0f);
+
+pub static LONG_INT_MAX_VALUE: java::lang::Long = Long::valueOf(Integer::MAX_VALUE);
+
+pub static LONG_INT_MIN_VALUE: java::lang::Long = Long::valueOf(Integer::MIN_VALUE);

@@ -4,12 +4,12 @@ use java::util::function::ObjDoubleConsumer;
 /// @param <T> the type of the object argument to the operation.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableObjDoubleConsumer<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableObjDoubleConsumer<T, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the object argument to the operation.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_obj_double_consumer::FailableObjDoubleConsumer {
+	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_obj_double_consumer::FailableObjDoubleConsumer {
 		return self.NOP;
 	}
 

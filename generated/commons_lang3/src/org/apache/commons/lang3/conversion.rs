@@ -35,38 +35,6 @@ use java::util::UUID;
 pub struct Conversion;
 
 impl Conversion {
-	static TTTT: &[bool] = [true, true, true, true];
-
-	static FTTT: &[bool] = [false, true, true, true];
-
-	static TFTT: &[bool] = [true, false, true, true];
-
-	static FFTT: &[bool] = [false, false, true, true];
-
-	static TTFT: &[bool] = [true, true, false, true];
-
-	static FTFT: &[bool] = [false, true, false, true];
-
-	static TFFT: &[bool] = [true, false, false, true];
-
-	static FFFT: &[bool] = [false, false, false, true];
-
-	static TTTF: &[bool] = [true, true, true, false];
-
-	static FTTF: &[bool] = [false, true, true, false];
-
-	static TFTF: &[bool] = [true, false, true, false];
-
-	static FFTF: &[bool] = [false, false, true, false];
-
-	static TTFF: &[bool] = [true, true, false, false];
-
-	static FTFF: &[bool] = [false, true, false, false];
-
-	static TFFF: &[bool] = [true, false, false, false];
-
-	static FFFF: &[bool] = [false, false, false, false];
-
 	/// Converts the first 4 bits of a binary (represented as boolean array) in big-endian MSB0 bit ordering to a hexadecimal digit.
 	/// <p>
 	/// (1, 0, 0, 0) is converted as follow: '8' (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0) is converted to '4'.
@@ -420,7 +388,7 @@ impl Conversion {
 	/// @return a UUID.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	/// @throws IllegalArgumentException if array does not contain at least 16 bytes beginning with {@code srcPos}.
-	pub fn byte_array_to_uuid(src: &[i8], src_pos: i32) -> /* Java */ java::util::UUID /**/ {
+	pub fn byte_array_to_uuid(src: &[i8], src_pos: i32) -> java::util::UUID {
 		if src.length - src_pos < 16 {
 			return Err(IllegalArgumentException::new("Need at least 16 bytes for UUID"));
 		}
@@ -460,7 +428,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 8}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn byte_to_hex(src: i8, src_pos: i32, dst_init: String, dst_pos: i32, n_hexs: i32) -> String {
+	pub fn byte_to_hex(src: i8, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -652,7 +620,7 @@ impl Conversion {
 	/// @param nHex    the number of Chars to convert.
 	/// @return a byte containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHex-1)*4+dstPos >= 8}.
-	pub fn hex_to_byte(src: String, src_pos: i32, dst_init: i8, dst_pos: i32, n_hex: i32) -> i8 {
+	pub fn hex_to_byte(src: &java::lang::String, src_pos: i32, dst_init: i8, dst_pos: i32, n_hex: i32) -> i8 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -677,7 +645,7 @@ impl Conversion {
 	/// @param nHex    the number of chars to convert.
 	/// @return an int containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHexs - 1) * 4 + dstPos >= 32}.
-	pub fn hex_to_int(src: String, src_pos: i32, dst_init: i32, dst_pos: i32, n_hex: i32) -> i32 {
+	pub fn hex_to_int(src: &java::lang::String, src_pos: i32, dst_init: i32, dst_pos: i32, n_hex: i32) -> i32 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -702,7 +670,7 @@ impl Conversion {
 	/// @param nHex    the number of chars to convert.
 	/// @return a long containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHexs - 1) * 4 + dstPos >= 64}.
-	pub fn hex_to_long(src: String, src_pos: i32, dst_init: i64, dst_pos: i32, n_hex: i32) -> i64 {
+	pub fn hex_to_long(src: &java::lang::String, src_pos: i32, dst_init: i64, dst_pos: i32, n_hex: i32) -> i64 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -727,7 +695,7 @@ impl Conversion {
 	/// @param nHex    the number of chars to convert.
 	/// @return a short containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHexs - 1) * 4 + dstPos >= 16}.
-	pub fn hex_to_short(src: String, src_pos: i32, dst_init: i16, dst_pos: i32, n_hex: i32) -> i16 {
+	pub fn hex_to_short(src: &java::lang::String, src_pos: i32, dst_init: i16, dst_pos: i32, n_hex: i32) -> i16 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -828,7 +796,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 32}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn int_to_hex(src: i32, src_pos: i32, dst_init: String, dst_pos: i32, n_hexs: i32) -> String {
+	pub fn int_to_hex(src: i32, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -989,7 +957,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 64}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn long_to_hex(src: i64, src_pos: i32, dst_init: String, dst_pos: i32, n_hexs: i32) -> String {
+	pub fn long_to_hex(src: i64, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -1171,7 +1139,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 16}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn short_to_hex(src: i16, src_pos: i32, dst_init: String, dst_pos: i32, n_hexs: i32) -> String {
+	pub fn short_to_hex(src: i16, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -1202,7 +1170,7 @@ impl Conversion {
 	/// @throws NullPointerException           if {@code dst} is {@code null}.
 	/// @throws IllegalArgumentException       if {@code nBytes > 16}.
 	/// @throws ArrayIndexOutOfBoundsException if {@code dstPos + nBytes > dst.length}.
-	pub fn uuid_to_byte_array(src: &/* Java */ java::util::UUID /**/, dst: &[i8], dst_pos: i32, n_bytes: i32) -> &[i8] {
+	pub fn uuid_to_byte_array(src: &java::util::UUID, dst: &[i8], dst_pos: i32, n_bytes: i32) -> &[i8] {
 		if 0 == n_bytes {
 			return dst;
 		}
@@ -1219,3 +1187,35 @@ impl Conversion {
 	pub fn new() -> org::apache::commons::lang3::conversion::Conversion {// empty
 	}
 }
+
+static TTTT: &[bool] = [true, true, true, true];
+
+static FTTT: &[bool] = [false, true, true, true];
+
+static TFTT: &[bool] = [true, false, true, true];
+
+static FFTT: &[bool] = [false, false, true, true];
+
+static TTFT: &[bool] = [true, true, false, true];
+
+static FTFT: &[bool] = [false, true, false, true];
+
+static TFFT: &[bool] = [true, false, false, true];
+
+static FFFT: &[bool] = [false, false, false, true];
+
+static TTTF: &[bool] = [true, true, true, false];
+
+static FTTF: &[bool] = [false, true, true, false];
+
+static TFTF: &[bool] = [true, false, true, false];
+
+static FFTF: &[bool] = [false, false, true, false];
+
+static TTFF: &[bool] = [true, true, false, false];
+
+static FTFF: &[bool] = [false, true, false, false];
+
+static TFFF: &[bool] = [true, false, false, false];
+
+static FFFF: &[bool] = [false, false, false, false];

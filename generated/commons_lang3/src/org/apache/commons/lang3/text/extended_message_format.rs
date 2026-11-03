@@ -45,39 +45,39 @@ use crate::org::apache::commons::lang3::Validate;
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/ExtendedMessageFormat.html">
 /// ExtendedMessageFormat</a>.
 pub struct ExtendedMessageFormat {
-	to_pattern: String,
-	registry: HashMap<String, org::apache::commons::lang3::text::format_factory::FormatFactory>,
+	to_pattern: java::lang::String,
+	registry: java::util::Map,
 }
 
 impl ExtendedMessageFormat {
-	static serialVersionUID: i64 = -2362048321261811743;
+	const serialVersionUID: i64 = -2362048321261811743;
 
-	static EMPTY_PATTERN: String = StringUtils::EMPTY;
+	const EMPTY_PATTERN: java::lang::String = StringUtils::EMPTY;
 
-	static START_FMT: u16 = ',';
+	const START_FMT: u16 = ',';
 
-	static END_FE: u16 = '}';
+	const END_FE: u16 = '}';
 
-	static START_FE: u16 = '{';
+	const START_FE: u16 = '{';
 
-	static QUOTE: u16 = '\'';
+	const QUOTE: u16 = '\'';
 
-	pub fn new(pattern: String) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		this(pattern, &Locale::getDefault());
 	}
 
-	pub fn new(pattern: String, locale: &/* Java */ java::util::Locale /**/) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		this(pattern, locale, null);
 	}
 
-	pub fn new(pattern: String, locale: &/* Java */ java::util::Locale /**/, registry: HashMap<String, org::apache::commons::lang3::text::format_factory::FormatFactory>) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale, registry: &java::util::Map) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		super(self.EMPTY_PATTERN);
 		self.setLocale(&LocaleUtils::to_locale(locale));
 		self.registry = registry;
 		self.apply_pattern(pattern)?;
 	}
 
-	pub fn new(pattern: String, registry: HashMap<String, org::apache::commons::lang3::text::format_factory::FormatFactory>) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String, registry: &java::util::Map) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		this(pattern, &Locale::getDefault(), registry);
 	}
 
@@ -87,7 +87,7 @@ impl ExtendedMessageFormat {
 	/// @param pos current parse position
 	/// @param appendTo optional StringBuilder to append
 	/// @return {@code appendTo}
-	fn append_quoted_string(&self, pattern: String, pos: &/* Java */ java::text::ParsePosition /**/, append_to: &/* Java */ java::lang::StringBuilder /**/) -> /* Java */ java::lang::StringBuilder /**/ {
+	fn append_quoted_string(&self, pattern: &java::lang::String, pos: &java::text::ParsePosition, append_to: &java::lang::StringBuilder) -> java::lang::StringBuilder {
 		assert!(pattern.toCharArray()[pos.getIndex()] == self.QUOTE, "Quoted string must start with quote character");
 		// handle quote character at the beginning of the string
 		if append_to != null {
@@ -108,7 +108,7 @@ impl ExtendedMessageFormat {
 
 	/// Apply the specified pattern.
 	/// @param pattern String
-	pub fn apply_pattern(&mut self, pattern: String) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn apply_pattern(&mut self, pattern: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		if self.registry == null {
 			super.applyPattern(pattern);
 			self.to_pattern = super.toPattern();
@@ -176,14 +176,14 @@ impl ExtendedMessageFormat {
 	/// Learn whether the specified Collection contains non-null elements.
 	/// @param coll to check
 	/// @return {@code true} if some Object was found, {@code false} otherwise.
-	fn contains_elements(&self, coll: &/* Java */ java::util::Collection /**/) -> bool {
+	fn contains_elements(&self, coll: &java::util::Collection) -> bool {
 		if coll == null || coll.isEmpty() {
 			return false;
 		}
 		return coll.stream().anyMatch(Objects::nonNull);
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -200,7 +200,7 @@ impl ExtendedMessageFormat {
 	/// Gets a custom format from a format description.
 	/// @param desc String
 	/// @return Format
-	fn get_format(&self, desc: String) -> /* Java */ java::text::Format /**/ {
+	fn get_format(&self, desc: &java::lang::String) -> java::text::Format {
 		if self.registry != null {
 			let mut name: String = desc;
 			let mut args: String = null;
@@ -220,7 +220,7 @@ impl ExtendedMessageFormat {
 	/// Consume quoted string only
 	/// @param pattern pattern to parse
 	/// @param pos current parse position
-	fn get_quoted_string(&self, pattern: String, pos: &/* Java */ java::text::ParsePosition /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn get_quoted_string(&self, pattern: &java::lang::String, pos: &java::text::ParsePosition) /* thrown(java.lang.IllegalArgumentException) */ {
 		self.append_quoted_string(pattern, pos, null)?;
 	}
 
@@ -234,7 +234,7 @@ impl ExtendedMessageFormat {
 	/// @param pattern source
 	/// @param customPatterns The custom patterns to re-insert, if any
 	/// @return full pattern
-	fn insert_formats(&self, pattern: String, custom_patterns: &/* Java */ java::util::ArrayList /**/) -> String {
+	fn insert_formats(&self, pattern: &java::lang::String, custom_patterns: &java::util::ArrayList) -> java::lang::String {
 		if !self.contains_elements(custom_patterns) {
 			return pattern;
 		}
@@ -274,7 +274,7 @@ impl ExtendedMessageFormat {
 	/// Convenience method to advance parse position by 1
 	/// @param pos ParsePosition
 	/// @return {@code pos}
-	fn next(&self, pos: &/* Java */ java::text::ParsePosition /**/) -> /* Java */ java::text::ParsePosition /**/ {
+	fn next(&self, pos: &java::text::ParsePosition) -> java::text::ParsePosition {
 		pos.setIndex(pos.getIndex() + 1);
 		return pos;
 	}
@@ -283,7 +283,7 @@ impl ExtendedMessageFormat {
 	/// @param pattern string to parse
 	/// @param pos current parse position
 	/// @return Format description String
-	fn parse_format_description(&self, pattern: String, pos: &/* Java */ java::text::ParsePosition /**/) -> String {
+	fn parse_format_description(&self, pattern: &java::lang::String, pos: &java::text::ParsePosition) -> java::lang::String {
 		/* final */ let start: i32 = pos.getIndex();
 		self.seek_non_ws(pattern, pos);
 		/* final */ let text: i32 = pos.getIndex();
@@ -316,7 +316,7 @@ impl ExtendedMessageFormat {
 	/// @param pattern pattern to parse
 	/// @param pos current parse position
 	/// @return argument index
-	fn read_argument_index(&self, pattern: String, pos: &/* Java */ java::text::ParsePosition /**/) -> i32 {
+	fn read_argument_index(&self, pattern: &java::lang::String, pos: &java::text::ParsePosition) -> i32 {
 		/* final */ let start: i32 = pos.getIndex();
 		self.seek_non_ws(pattern, pos);
 		/* final */ let result: StringBuilder = StringBuilder::new();
@@ -361,7 +361,7 @@ impl ExtendedMessageFormat {
 	/// Consume whitespace from the current parse position.
 	/// @param pattern String to read
 	/// @param pos current position
-	fn seek_non_ws(&self, pattern: String, pos: &/* Java */ java::text::ParsePosition /**/) {
+	fn seek_non_ws(&self, pattern: &java::lang::String, pos: &java::text::ParsePosition) {
 		let mut len: i32;
 		/* final */ let buffer: [char; _] = pattern.toCharArray();
 		loop {
@@ -377,7 +377,7 @@ impl ExtendedMessageFormat {
 	/// @param formatElementIndex format element index
 	/// @param newFormat the new format
 	/// @throws UnsupportedOperationException always thrown since this isn't supported by ExtendMessageFormat
-	pub fn set_format(&self, format_element_index: i32, new_format: &/* Java */ java::text::Format /**/) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn set_format(&self, format_element_index: i32, new_format: &java::text::Format) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new());
 	}
 
@@ -385,30 +385,30 @@ impl ExtendedMessageFormat {
 	/// @param argumentIndex argument index
 	/// @param newFormat the new format
 	/// @throws UnsupportedOperationException always thrown since this isn't supported by ExtendMessageFormat
-	pub fn set_format_by_argument_index(&self, argument_index: i32, new_format: &/* Java */ java::text::Format /**/) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn set_format_by_argument_index(&self, argument_index: i32, new_format: &java::text::Format) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	/// Throws UnsupportedOperationException - see class Javadoc for details.
 	/// @param newFormats new formats
 	/// @throws UnsupportedOperationException always thrown since this isn't supported by ExtendMessageFormat
-	pub fn set_formats(&self, new_formats: &[/* Java */ java::text::Format /**/]) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn set_formats(&self, new_formats: &[java::text::Format]) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	/// Throws UnsupportedOperationException - see class Javadoc for details.
 	/// @param newFormats new formats
 	/// @throws UnsupportedOperationException always thrown since this isn't supported by ExtendMessageFormat
-	pub fn set_formats_by_argument_index(&self, new_formats: &[/* Java */ java::text::Format /**/]) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn set_formats_by_argument_index(&self, new_formats: &[java::text::Format]) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	/// {@inheritDoc}
-	pub fn to_pattern(&self) -> String {
+	pub fn to_pattern(&self) -> java::lang::String {
 		return self.to_pattern;
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for ExtendedMessageFormat {}
+impl java::io::Serializable for ExtendedMessageFormat {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ExtendedMessageFormat {}
+impl java::lang::Cloneable for ExtendedMessageFormat {}

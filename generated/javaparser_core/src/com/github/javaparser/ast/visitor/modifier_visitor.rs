@@ -49,16 +49,16 @@ impl<A> ModifierVisitor {
 		let modifiers: NodeList<Modifier> = self.modify_list(&n.get_modifiers(), arg);
 		let default_value: Expression = n.get_default_value().map(|s| s.accept(self, arg) as Expression).orElse(null);
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if name == null || type_ == null {
+		if name == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_annotations(annotations)?;
 		n.set_modifiers(modifiers)?;
 		n.set_default_value(default_value);
 		n.set_name(name)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -165,13 +165,13 @@ impl<A> ModifierVisitor {
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::cast_expr::CastExpr, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = n.get_expression().accept(self, arg) as Expression;
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if expression == null || type_ == null {
+		if expression == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_expression(expression)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -196,12 +196,12 @@ impl<A> ModifierVisitor {
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::class_expr::ClassExpr, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if type_ == null {
+		if r#type == null {
 			unimplemented!();
 		}
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -546,14 +546,14 @@ impl<A> ModifierVisitor {
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = n.get_expression().accept(self, arg) as Expression;
 		let pattern: PatternExpr = n.get_pattern().map(|s| s.accept(self, arg) as PatternExpr).orElse(null);
-		let type_: ReferenceType = n.get_type().accept(self, arg) as ReferenceType;
+		let r#type: ReferenceType = n.get_type().accept(self, arg) as ReferenceType;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if expression == null || type_ == null {
+		if expression == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_expression(expression)?;
 		n.set_pattern(pattern);
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -634,20 +634,20 @@ impl<A> ModifierVisitor {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let modifiers: NodeList<Modifier> = self.modify_list(&n.get_modifiers(), arg);
 		let body: BlockStmt = n.get_body().map(|s| s.accept(self, arg) as BlockStmt).orElse(null);
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
 		let parameters: NodeList<Parameter> = self.modify_list(&n.get_parameters(), arg);
 		let receiver_parameter: ReceiverParameter = n.get_receiver_parameter().map(|s| s.accept(self, arg) as ReceiverParameter).orElse(null);
 		let thrown_exceptions: NodeList<ReferenceType> = self.modify_list(&n.get_thrown_exceptions(), arg);
 		let type_parameters: NodeList<TypeParameter> = self.modify_list(&n.get_type_parameters(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if type_ == null || name == null {
+		if r#type == null || name == null {
 			unimplemented!();
 		}
 		n.set_annotations(annotations)?;
 		n.set_modifiers(modifiers)?;
 		n.set_body(body);
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_name(name)?;
 		n.set_parameters(parameters)?;
 		n.set_receiver_parameter(receiver_parameter);
@@ -691,16 +691,16 @@ impl<A> ModifierVisitor {
 		let anonymous_class_body: NodeList<BodyDeclaration<?>> = self.modify_list(&n.get_anonymous_class_body(), arg);
 		let arguments: NodeList<Expression> = self.modify_list(&n.get_arguments(), arg);
 		let scope: Expression = n.get_scope().map(|s| s.accept(self, arg) as Expression).orElse(null);
-		let type_: ClassOrInterfaceType = n.get_type().accept(self, arg) as ClassOrInterfaceType;
+		let r#type: ClassOrInterfaceType = n.get_type().accept(self, arg) as ClassOrInterfaceType;
 		let type_arguments: NodeList<Type> = self.modify_list(&n.get_type_arguments(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if type_ == null {
+		if r#type == null {
 			unimplemented!();
 		}
 		n.set_anonymous_class_body(anonymous_class_body);
 		n.set_arguments(arguments)?;
 		n.set_scope(scope);
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_type_arguments(type_arguments);
 		n.set_comment(comment)?;
 		return n;
@@ -723,16 +723,16 @@ impl<A> ModifierVisitor {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let modifiers: NodeList<Modifier> = self.modify_list(&n.get_modifiers(), arg);
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let var_args_annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_var_args_annotations(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if name == null || type_ == null {
+		if name == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_annotations(annotations)?;
 		n.set_modifiers(modifiers)?;
 		n.set_name(name)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_var_args_annotations(var_args_annotations)?;
 		n.set_comment(comment)?;
 		return n;
@@ -992,14 +992,14 @@ impl<A> ModifierVisitor {
 	pub fn visit(&self, n: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
 		let initializer: Expression = n.get_initializer().map(|s| s.accept(self, arg) as Expression).orElse(null);
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if name == null || type_ == null {
+		if name == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_initializer(initializer);
 		n.set_name(name)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -1064,12 +1064,12 @@ impl<A> ModifierVisitor {
 	}
 
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_expr::TypeExpr, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if type_ == null {
+		if r#type == null {
 			unimplemented!();
 		}
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -1078,8 +1078,8 @@ impl<A> ModifierVisitor {
 		if n.is_empty() {
 			return n;
 		}
-		/* final */ let change_list: Vec<Pair<Node, Node>> = ArrayList::new();
-		/* final */ let list_copy: Vec<Node> = ArrayList::new(n);
+		/* final */ let change_list: List<Pair<Node, Node>> = ArrayList::new();
+		/* final */ let list_copy: List<Node> = ArrayList::new(n);
 		for node in list_copy {
 			/* final */ let new_node: Node = node.accept(self, arg) as Node;
 			change_list.add(Pair::new(node, new_node));
@@ -1121,7 +1121,7 @@ impl<A> ModifierVisitor {
 		return list.accept(self, arg) as NodeList<N>;
 	}
 
-	fn modify_list<N>(&self, list: &/* Java */ java::util::Optional /**/, arg: A) -> com::github::javaparser::ast::node_list::NodeList {
+	fn modify_list<N>(&self, list: &java::util::Optional, arg: A) -> com::github::javaparser::ast::node_list::NodeList {
 		return list.map(|ns| .modify_list(ns, arg)).or_else(null);
 	}
 
@@ -1212,14 +1212,14 @@ impl<A> ModifierVisitor {
 	pub fn visit(&self, n: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let name: Name = n.get_name().accept(self, arg) as Name;
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if name == null || type_ == null {
+		if name == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_annotations(annotations)?;
 		n.set_name(name)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -1271,14 +1271,14 @@ impl<A> ModifierVisitor {
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.modify_list(&n.get_modifiers(), arg);
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
-		let type_: Type = n.get_type().accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if name == null || type_ == null {
+		if name == null || r#type == null {
 			unimplemented!();
 		}
 		n.set_modifiers(modifiers)?;
 		n.set_name(name)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}
@@ -1286,14 +1286,14 @@ impl<A> ModifierVisitor {
 	pub fn visit(&self, n: &com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: A) -> com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.modify_list(&n.get_modifiers(), arg);
 		let pattern_list: NodeList<ComponentPatternExpr> = self.modify_list(&n.get_pattern_list(), arg);
-		let type_: Type = n.get_type()?.accept(self, arg) as Type;
+		let r#type: Type = n.get_type()?.accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
-		if type_ == null {
+		if r#type == null {
 			unimplemented!();
 		}
 		n.set_modifiers(modifiers)?;
 		n.set_pattern_list(pattern_list)?;
-		n.set_type(type_)?;
+		n.set_type(r#type)?;
 		n.set_comment(comment)?;
 		return n;
 	}

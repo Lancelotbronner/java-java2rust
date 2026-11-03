@@ -360,28 +360,28 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for St
 	fn append_to_string(&self, buffer: null, to_string: null)nullnull
 	/// Gets the array end text.
 	/// @return the current array end text
-	fn get_array_end(&self) -> String { super.get_array_end() }
+	fn get_array_end(&self) -> java::lang::String { super.get_array_end() }
 	/// Gets the array separator text.
 	/// @return the current array separator text
-	fn get_array_separator(&self) -> String { super.get_array_separator() }
+	fn get_array_separator(&self) -> java::lang::String { super.get_array_separator() }
 	/// Gets the array start text.
 	/// @return the current array start text
-	fn get_array_start(&self) -> String { super.get_array_start() }
+	fn get_array_start(&self) -> java::lang::String { super.get_array_start() }
 	/// Gets the content end text.
 	/// @return the current content end text
-	fn get_content_end(&self) -> String { super.get_content_end() }
+	fn get_content_end(&self) -> java::lang::String { super.get_content_end() }
 	/// Gets the content start text.
 	/// @return the current content start text
-	fn get_content_start(&self) -> String { super.get_content_start() }
+	fn get_content_start(&self) -> java::lang::String { super.get_content_start() }
 	/// Gets the field name value separator text.
 	/// @return the current field name value separator text
-	fn get_field_name_value_separator(&self) -> String { super.get_field_name_value_separator() }
+	fn get_field_name_value_separator(&self) -> java::lang::String { super.get_field_name_value_separator() }
 	/// Gets the field separator text.
 	/// @return the current field separator text
-	fn get_field_separator(&self) -> String { super.get_field_separator() }
+	fn get_field_separator(&self) -> java::lang::String { super.get_field_separator() }
 	/// Gets the text to output when {@code null} found.
 	/// @return the current text to output when {@code null} found
-	fn get_null_text(&self) -> String { super.get_null_text() }
+	fn get_null_text(&self) -> java::lang::String { super.get_null_text() }
 	/// Gets the short class name for a class.
 	/// <p>
 	/// The short class name is the class name excluding the package name.
@@ -393,22 +393,22 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for St
 	/// {@link Map} or {@link Array} size is output.
 	/// <p>This is output after the size value.</p>
 	/// @return the current end of size text
-	fn get_size_end_text(&self) -> String { super.get_size_end_text() }
+	fn get_size_end_text(&self) -> java::lang::String { super.get_size_end_text() }
 	/// Gets the text to output when a {@link Collection},
 	/// {@link Map} or {@link Array} size is output.
 	/// <p>This is output before the size value.</p>
 	/// @return the current start of size text
-	fn get_size_start_text(&self) -> String { super.get_size_start_text() }
+	fn get_size_start_text(&self) -> java::lang::String { super.get_size_start_text() }
 	/// Gets the end text to output when an {@link Object} is
 	/// output in summary mode.
 	/// <p>This is output after the size value.</p>
 	/// @return the current end of summary text
-	fn get_summary_object_end_text(&self) -> String { super.get_summary_object_end_text() }
+	fn get_summary_object_end_text(&self) -> java::lang::String { super.get_summary_object_end_text() }
 	/// Gets the start text to output when an {@link Object} is
 	/// output in summary mode.
 	/// <p>This is output before the size value.</p>
 	/// @return the current start of summary text
-	fn get_summary_object_start_text(&self) -> String { super.get_summary_object_start_text() }
+	fn get_summary_object_start_text(&self) -> java::lang::String { super.get_summary_object_start_text() }
 	/// Gets whether to output array content detail.
 	/// @return the current array content detail setting
 	fn is_array_content_detail(&self) -> bool { super.is_array_content_detail() }
@@ -465,27 +465,27 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for St
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param arrayEnd  the new array end text
-	fn set_array_end(&self, array_end: String) { super.set_array_end(array_end) }
+	fn set_array_end(&self, array_end: &java::lang::String) { super.set_array_end(array_end) }
 	/// Sets the array separator text.
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param arraySeparator  the new array separator text
-	fn set_array_separator(&self, array_separator: String) { super.set_array_separator(array_separator) }
+	fn set_array_separator(&self, array_separator: &java::lang::String) { super.set_array_separator(array_separator) }
 	/// Sets the array start text.
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param arrayStart  the new array start text
-	fn set_array_start(&self, array_start: String) { super.set_array_start(array_start) }
+	fn set_array_start(&self, array_start: &java::lang::String) { super.set_array_start(array_start) }
 	/// Sets the content end text.
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param contentEnd  the new content end text
-	fn set_content_end(&self, content_end: String) { super.set_content_end(content_end) }
+	fn set_content_end(&self, content_end: &java::lang::String) { super.set_content_end(content_end) }
 	/// Sets the content start text.
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param contentStart  the new content start text
-	fn set_content_start(&self, content_start: String) { super.set_content_start(content_start) }
+	fn set_content_start(&self, content_start: &java::lang::String) { super.set_content_start(content_start) }
 	/// Sets whether to use full detail when the caller doesn't
 	/// specify.
 	/// @param defaultFullDetail  the new defaultFullDetail flag
@@ -494,12 +494,12 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for St
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param fieldNameValueSeparator  the new field name value separator text
-	fn set_field_name_value_separator(&self, field_name_value_separator: String) { super.set_field_name_value_separator(field_name_value_separator) }
+	fn set_field_name_value_separator(&self, field_name_value_separator: &java::lang::String) { super.set_field_name_value_separator(field_name_value_separator) }
 	/// Sets the field separator text.
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param fieldSeparator  the new field separator text
-	fn set_field_separator(&self, field_separator: String) { super.set_field_separator(field_separator) }
+	fn set_field_separator(&self, field_separator: &java::lang::String) { super.set_field_separator(field_separator) }
 	/// Sets whether the field separator should be added at the end
 	/// of each buffer.
 	/// @param fieldSeparatorAtEnd  the fieldSeparatorAtEnd flag
@@ -514,35 +514,35 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for St
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param nullText  the new text to output when {@code null} found
-	fn set_null_text(&self, null_text: String) { super.set_null_text(null_text) }
+	fn set_null_text(&self, null_text: &java::lang::String) { super.set_null_text(null_text) }
 	/// Sets the end text to output when a {@link Collection},
 	/// {@link Map} or {@link Array} size is output.
 	/// <p>This is output after the size value.</p>
 	/// <p>{@code null} is accepted, but will be converted
 	/// to an empty String.</p>
 	/// @param sizeEndText  the new end of size text
-	fn set_size_end_text(&self, size_end_text: String) { super.set_size_end_text(size_end_text) }
+	fn set_size_end_text(&self, size_end_text: &java::lang::String) { super.set_size_end_text(size_end_text) }
 	/// Sets the start text to output when a {@link Collection},
 	/// {@link Map} or {@link Array} size is output.
 	/// <p>This is output before the size value.</p>
 	/// <p>{@code null} is accepted, but will be converted to
 	/// an empty String.</p>
 	/// @param sizeStartText  the new start of size text
-	fn set_size_start_text(&self, size_start_text: String) { super.set_size_start_text(size_start_text) }
+	fn set_size_start_text(&self, size_start_text: &java::lang::String) { super.set_size_start_text(size_start_text) }
 	/// Sets the end text to output when an {@link Object} is
 	/// output in summary mode.
 	/// <p>This is output after the size value.</p>
 	/// <p>{@code null} is accepted, but will be converted to
 	/// an empty String.</p>
 	/// @param summaryObjectEndText  the new end of summary text
-	fn set_summary_object_end_text(&self, summary_object_end_text: String) { super.set_summary_object_end_text(summary_object_end_text) }
+	fn set_summary_object_end_text(&self, summary_object_end_text: &java::lang::String) { super.set_summary_object_end_text(summary_object_end_text) }
 	/// Sets the start text to output when an {@link Object} is
 	/// output in summary mode.
 	/// <p>This is output before the size value.</p>
 	/// <p>{@code null} is accepted, but will be converted to
 	/// an empty String.</p>
 	/// @param summaryObjectStartText  the new start of summary text
-	fn set_summary_object_start_text(&self, summary_object_start_text: String) { super.set_summary_object_start_text(summary_object_start_text) }
+	fn set_summary_object_start_text(&self, summary_object_start_text: &java::lang::String) { super.set_summary_object_start_text(summary_object_start_text) }
 	/// Sets whether to use the class name.
 	/// @param useClassName  the new useClassName flag
 	fn set_use_class_name(&self, use_class_name: bool) { super.set_use_class_name(use_class_name) }
@@ -563,9 +563,9 @@ impl org::apache::commons::lang3::builder::standard_to_string_style::StandardToS
 }
 
 impl StandardToStringStyle {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle {}
 }
 
-impl /* Java */ java::io::Serializable /**/ for StandardToStringStyle {}
+impl java::io::Serializable for StandardToStringStyle {}

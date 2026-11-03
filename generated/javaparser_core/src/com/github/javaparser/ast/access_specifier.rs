@@ -10,7 +10,7 @@ pub enum AccessSpecifier {
 }
 
 impl AccessSpecifier {
-	pub fn code_represenation(self) -> String {
+	pub fn code_represenation(self) -> java::lang::String {
 		match self {
 			AccessSpecifier::Public => "public",
 			AccessSpecifier::Private => "private",
@@ -19,7 +19,7 @@ impl AccessSpecifier {
 		}
 	}
 
-	pub fn as_string(&self) -> String {
+	pub fn as_string(&self) -> java::lang::String {
 		return self.codeRepresenation;
 	}
 }

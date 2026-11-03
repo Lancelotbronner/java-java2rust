@@ -8,13 +8,11 @@ struct CharRange {
 	start: u16,
 	end: u16,
 	negated: bool,
-	i_to_string: String,
+	i_to_string: java::lang::String,
 }
 
 impl CharRange {
-	static serialVersionUID: i64 = 8270183163158333422;
-
-	static EMPTY_ARRAY: &[org::apache::commons::lang3::char_range::CharRange] = ;
+	const serialVersionUID: i64 = 8270183163158333422;
 
 	/// Constructs a {@link CharRange} over a single character.
 	/// @param ch  only character in this range
@@ -101,7 +99,7 @@ impl CharRange {
 	/// exactly the same range of characters defined in the same way.
 	/// @param obj  the object to compare to
 	/// @return true if equal
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -143,13 +141,13 @@ impl CharRange {
 	/// <p>#NotThreadSafe# the iterator is not thread-safe</p>
 	/// @return an iterator to the chars represented by this range
 	/// @since 2.5
-	pub fn iterator(&self) -> /* Java */ java::util::Iterator /**/ {
+	pub fn iterator(&self) -> java::util::Iterator {
 		return CharacterIterator::new(self);
 	}
 
 	/// Gets a string representation of the character range.
 	/// @return string representation of this range
-	pub fn to_string(&mut self) -> String {
+	pub fn to_string(&mut self) -> java::lang::String {
 		if self.i_to_string == null {
 			/* final */ let buf: StringBuilder = StringBuilder::new(4);
 			if self.is_negated() {
@@ -166,9 +164,11 @@ impl CharRange {
 	}
 }
 
-impl /* Java */ java::lang::Iterable /**/ for CharRange {}
+impl java::lang::Iterable for CharRange {}
 
-impl /* Java */ java::io::Serializable /**/ for CharRange {}
+impl java::io::Serializable for CharRange {}
+
+static EMPTY_ARRAY: &[org::apache::commons::lang3::char_range::CharRange] = ;
 
 /// Character {@link Iterator}.
 /// <p>#NotThreadSafe#</p>
@@ -206,7 +206,7 @@ impl CharacterIterator {
 
 	/// Returns the next character in the iteration
 	/// @return {@link Character} for the next character
-	pub fn next(&self) -> u16 {
+	pub fn next(&mut self) -> java::lang::Character {
 		if !self.has_next {
 			return Err(NoSuchElementException::new());
 		}
@@ -244,4 +244,4 @@ impl CharacterIterator {
 	}
 }
 
-impl /* Java */ java::util::Iterator /**/ for CharacterIterator {}
+impl java::util::Iterator for CharacterIterator {}

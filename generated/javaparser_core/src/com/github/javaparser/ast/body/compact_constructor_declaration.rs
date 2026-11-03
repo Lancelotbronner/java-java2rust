@@ -57,8 +57,8 @@ pub trait CompactConstructorDeclaration: com::github::javaparser::ast::body::bod
 	/// The declaration returned has this schema:
 	/// <p>
 	/// [accessSpecifier] className [throws exceptionsList]
-	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> String;
-	fn append_throws_if_requested(&self, including_throws: bool) -> String;
+	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> java::lang::String;
+	fn append_throws_if_requested(&self, including_throws: bool) -> java::lang::String;
 	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration;
 }
 
@@ -108,10 +108,10 @@ impl com::github::javaparser::ast::node::Node for CompactConstructorDeclaration 
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -208,7 +208,7 @@ impl com::github::javaparser::ast::node::Node for CompactConstructorDeclaration 
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -248,7 +248,7 @@ impl com::github::javaparser::ast::node::Node for CompactConstructorDeclaration 
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -282,7 +282,7 @@ impl com::github::javaparser::ast::node::Node for CompactConstructorDeclaration 
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration { self.accept(CloneVisitor::new(), null) as CompactConstructorDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::compact_constructor_declaration_meta_model::CompactConstructorDeclarationMetaModel { JavaParserMetaModel::compactConstructorDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -290,7 +290,7 @@ impl com::github::javaparser::ast::node::Node for CompactConstructorDeclaration 
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -448,36 +448,36 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for C
 	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_type_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_type_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_field_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_method_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_type_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_record_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_callable_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_initializer_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_type_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn is_record_declaration(&self) -> bool { false }
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::of(self) }
 }
 
 impl com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration for CompactConstructorDeclaration {
@@ -559,7 +559,7 @@ impl com::github::javaparser::ast::body::compact_constructor_declaration::Compac
 	/// The declaration returned has this schema:
 	/// <p>
 	/// [accessSpecifier] className [throws exceptionsList]
-	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> String {
+	fn get_declaration_as_string(&self, including_modifiers: bool, including_throws: bool, including_parameter_name: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if including_modifiers {
 			let access_specifier: AccessSpecifier = self.get_access_specifier();
@@ -572,7 +572,7 @@ impl com::github::javaparser::ast::body::compact_constructor_declaration::Compac
 		sb.append(&self.append_throws_if_requested(including_throws));
 		return sb.toString();
 	}
-	fn append_throws_if_requested(&self, including_throws: bool) -> String {
+	fn append_throws_if_requested(&self, including_throws: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if including_throws {
 			let mut first_throw: bool = true;
@@ -596,11 +596,11 @@ impl CompactConstructorDeclaration {
 		this(null, NodeList::new(), NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), BlockStmt::new());
 	}
 
-	pub fn new(name: String) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+	pub fn new(name: &java::lang::String) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
 		this(null, NodeList::new(Modifier::new()), NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), BlockStmt::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: String) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
 		this(null, modifiers, NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), BlockStmt::new());
 	}
 
@@ -651,7 +651,7 @@ impl com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for CompactConstructorDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for CompactConstructorDeclaration {}
+impl java::lang::Cloneable for CompactConstructorDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for CompactConstructorDeclaration {}
 

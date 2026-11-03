@@ -47,34 +47,10 @@ use crate::org::apache::commons::lang3::exception::UncheckedException;
 /// @see RandomStringUtils
 /// @since 3.3
 pub struct RandomUtils {
-	random: /* Java */ java::util::function::Supplier /**/,
+	random: java::util::function::Supplier,
 }
 
 impl RandomUtils {
-	static INSECURE: org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(ThreadLocalRandom::current);
-
-	static SECURE: org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SecureRandom::new);
-
-	static SECURE_STRONG_SUPPLIER: /* Java */ java::util::function::Supplier /**/ = || RandomUtils::SECURE_RANDOM_STRONG.get();
-
-	static SECURE_STRONG: org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SECURE_STRONG_SUPPLIER);
-
-	static SECURE_RANDOM_STRONG: /* Java */ java::lang::ThreadLocal /**/ = ThreadLocal::withInitial(|| {
-		let r0 = 'try0: {
-			return SecureRandom::getInstanceStrong();
-			break 'try0 Ok(());
-		};
-		match r0 {
-			Err(e @ NoSuchAlgorithmException) => {
-				break 'try0 Err(UncheckedException::new(e));
-			},
-			Err(_) => (),
-			Ok(_) => {
-				return SecureRandom::getInstanceStrong();
-			}
-		}
-	});
-
 	/// Gets the singleton instance based on {@link ThreadLocalRandom#current()}; <b>which is not cryptographically
 	/// secure</b>; use {@link #secure()} to use an algorithms/providers specified in the
 	/// {@code securerandom.strongAlgorithms} {@link Security} property.
@@ -194,7 +170,7 @@ impl RandomUtils {
 		return self.SECURE;
 	}
 
-	fn secure_random() -> /* Java */ java::security::SecureRandom /**/ {
+	fn secure_random() -> java::security::SecureRandom {
 		return self.SECURE_RANDOM_STRONG.get();
 	}
 
@@ -214,11 +190,11 @@ impl RandomUtils {
 		this(self.SECURE_STRONG_SUPPLIER);
 	}
 
-	fn new(random: &/* Java */ java::util::function::Supplier /**/) -> org::apache::commons::lang3::random_utils::RandomUtils {
+	fn new(random: &java::util::function::Supplier) -> org::apache::commons::lang3::random_utils::RandomUtils {
 		self.random = random;
 	}
 
-	fn random(&self) -> /* Java */ java::util::Random /**/ {
+	fn random(&self) -> java::util::Random {
 		return self.random.get();
 	}
 
@@ -349,7 +325,31 @@ impl RandomUtils {
 		return start_inclusive + self.random_long(end_exclusive - start_inclusive);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("RandomUtils [random={a0 = self.random()}]");
 	}
 }
+
+static INSECURE: org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(ThreadLocalRandom::current);
+
+static SECURE: org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SecureRandom::new);
+
+static SECURE_STRONG_SUPPLIER: java::util::function::Supplier = || RandomUtils::SECURE_RANDOM_STRONG.get();
+
+static SECURE_STRONG: org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SECURE_STRONG_SUPPLIER);
+
+static SECURE_RANDOM_STRONG: java::lang::ThreadLocal = ThreadLocal::withInitial(|| {
+	let r0 = 'try0: {
+		return SecureRandom::getInstanceStrong();
+		break 'try0 Ok(());
+	};
+	match r0 {
+		Err(e @ NoSuchAlgorithmException) => {
+			break 'try0 Err(UncheckedException::new(e));
+		},
+		Err(_) => (),
+		Ok(_) => {
+			return SecureRandom::getInstanceStrong();
+		}
+	}
+});

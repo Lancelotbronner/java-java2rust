@@ -238,7 +238,7 @@ impl com::github::javaparser::abstract_char_stream::AbstractCharStream for Simpl
 			self.bufpos += self.bufsize;
 		}
 	}
-	fn get_image(&self) -> String {
+	fn get_image(&self) -> java::lang::String {
 		if self.bufpos >= self.token_begin {
 			// from tokenBegin to bufpos
 			return String::new(self.buffer, self.token_begin, self.bufpos - self.token_begin + 1);

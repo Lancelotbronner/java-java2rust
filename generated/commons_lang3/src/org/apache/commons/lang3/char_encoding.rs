@@ -16,18 +16,6 @@ use java::nio::charset::StandardCharsets;
 pub struct CharEncoding;
 
 impl CharEncoding {
-	pub static ISO_8859_1: String = StandardCharsets::ISO_8859_1.name();
-
-	pub static US_ASCII: String = StandardCharsets::US_ASCII.name();
-
-	pub static UTF_16: String = StandardCharsets::UTF_16.name();
-
-	pub static UTF_16BE: String = StandardCharsets::UTF_16BE.name();
-
-	pub static UTF_16LE: String = StandardCharsets::UTF_16LE.name();
-
-	pub static UTF_8: String = StandardCharsets::UTF_8.name();
-
 	/// Tests whether the named charset is supported.
 	/// <p>This is similar to <a
 	/// href="https://docs.oracle.com/javase/8/docs/api/java/nio/charset/Charset.html#isSupported%28java.lang.String%29">
@@ -36,7 +24,7 @@ impl CharEncoding {
 	/// @return {@code true} if the charset is available in the current Java virtual machine
 	/// @deprecated Please use {@link Charset#isSupported(String)} instead, although be aware that {@code null}
 	/// values are not accepted by that method and an {@link IllegalCharsetNameException} may be thrown.
-	pub fn is_supported(name: String) -> bool {
+	pub fn is_supported(name: &java::lang::String) -> bool {
 		if name == null {
 			return false;
 		}
@@ -60,3 +48,15 @@ impl CharEncoding {
 	pub fn new() -> org::apache::commons::lang3::char_encoding::CharEncoding {// empty
 	}
 }
+
+pub static ISO_8859_1: java::lang::String = StandardCharsets::ISO_8859_1.name();
+
+pub static US_ASCII: java::lang::String = StandardCharsets::US_ASCII.name();
+
+pub static UTF_16: java::lang::String = StandardCharsets::UTF_16.name();
+
+pub static UTF_16BE: java::lang::String = StandardCharsets::UTF_16BE.name();
+
+pub static UTF_16LE: java::lang::String = StandardCharsets::UTF_16LE.name();
+
+pub static UTF_8: java::lang::String = StandardCharsets::UTF_8.name();

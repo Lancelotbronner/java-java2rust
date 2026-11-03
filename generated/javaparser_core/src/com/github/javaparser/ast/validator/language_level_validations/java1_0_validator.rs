@@ -91,4 +91,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java1_0Va
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java1_0Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java1_0Validator {}
+impl java::util::function::BiConsumer for Java1_0Validator {}

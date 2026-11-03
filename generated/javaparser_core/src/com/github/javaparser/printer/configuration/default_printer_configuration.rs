@@ -8,7 +8,7 @@ use java::util::Set;
 
 /// Configuration options for the {@link Printer}.
 pub struct DefaultPrinterConfiguration {
-	default_options: HashSet<com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption>,
+	default_options: java::util::Set,
 }
 
 impl DefaultPrinterConfiguration {
@@ -42,12 +42,12 @@ impl DefaultPrinterConfiguration {
 	/*
 	     * returns the specified option
 	     */
-	pub fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> /* Java */ java::util::Optional /**/ {
+	pub fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional {
 		return self.default_options.stream().filter(|o| o.equals(option)).findFirst();
 	}
 
 	/// returns all options configured
-	pub fn get(&self) -> HashSet<com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption> {
+	pub fn get(&self) -> java::util::Set {
 		return self.default_options;
 	}
 }
@@ -70,24 +70,24 @@ pub enum ConfigOption {
 }
 
 impl ConfigOption {
-	pub fn default_value(self) -> () {
+	pub fn default_value(self) -> java::lang::Object {
 		match self {
-			ConfigOption::OrderImports => bool.class,
+			ConfigOption::OrderImports => Boolean.class,
 			ConfigOption::SortImportsStrategy => ImportOrderingStrategy.class,
-			ConfigOption::PrintComments => bool.class,
-			ConfigOption::PrintJavadoc => bool.class,
-			ConfigOption::SpaceAroundOperators => bool.class,
-			ConfigOption::ColumnAlignParameters => bool.class,
-			ConfigOption::ColumnAlignFirstMethodChain => bool.class,
-			ConfigOption::IndentCaseInSwitch => bool.class,
-			ConfigOption::MaxEnumConstantsToAlignHorizontally => i32.class,
+			ConfigOption::PrintComments => Boolean.class,
+			ConfigOption::PrintJavadoc => Boolean.class,
+			ConfigOption::SpaceAroundOperators => Boolean.class,
+			ConfigOption::ColumnAlignParameters => Boolean.class,
+			ConfigOption::ColumnAlignFirstMethodChain => Boolean.class,
+			ConfigOption::IndentCaseInSwitch => Boolean.class,
+			ConfigOption::MaxEnumConstantsToAlignHorizontally => Integer.class,
 			ConfigOption::EndOfLineCharacter => String.class,
 			ConfigOption::Indentation => Indentation.class,
-			ConfigOption::IndentPrintArraysOfAnnotations => bool.class,
+			ConfigOption::IndentPrintArraysOfAnnotations => Boolean.class,
 		}
 	}
 
-	pub fn type_(self) -> /* Java */ java::lang::Class /**/ {
+	pub fn r#type(self) -> java::lang::Class {
 		match self {
 			ConfigOption::OrderImports => (),
 			ConfigOption::SortImportsStrategy => (),

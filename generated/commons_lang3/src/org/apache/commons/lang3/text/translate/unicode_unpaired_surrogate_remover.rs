@@ -12,13 +12,13 @@ pub struct UnicodeUnpairedSurrogateRemover;
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for UnicodeUnpairedSurrogateRemover {
 	/// Implements translate that throws out unpaired surrogates.
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool { code_point >= Character::MIN_SURROGATE && code_point <= Character::MAX_SURROGATE }
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool { code_point >= Character::MIN_SURROGATE && code_point <= Character::MAX_SURROGATE }
 	/// Implements translate that throws out unpaired surrogates.
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool { code_point >= Character::MIN_SURROGATE && code_point <= Character::MAX_SURROGATE }
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool { code_point >= Character::MIN_SURROGATE && code_point <= Character::MAX_SURROGATE }
 	/// Implements translate that throws out unpaired surrogates.
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool { code_point >= Character::MIN_SURROGATE && code_point <= Character::MAX_SURROGATE }
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool { code_point >= Character::MIN_SURROGATE && code_point <= Character::MAX_SURROGATE }
 	/// Helper method to create a merger of this translator with another set of
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.

@@ -15,7 +15,7 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 		return self.get_parameters().get(i);
 	}
 
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/);
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
 	fn set_parameter(&self, i: i32, parameter: &com::github::javaparser::ast::body::parameter::Parameter) -> N {
 		self.get_parameters().set(i, parameter)?;
@@ -24,11 +24,11 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 
 	fn set_parameters(&self, parameters: &com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn add_parameter(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String) -> N {
-		return self.add_parameter(Parameter::new(type_, name));
+	fn add_parameter(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> N {
+		return self.add_parameter(Parameter::new(r#type, name));
 	}
 
-	fn add_parameter(&self, param_class: &/* Java */ java::lang::Class /**/, name: String) -> N {
+	fn add_parameter(&self, param_class: &java::lang::Class, name: &java::lang::String) -> N {
 		self.try_add_import_to_parent_compilation_unit(param_class);
 		return self.add_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&param_class.getSimpleName()), name);
 	}
@@ -36,7 +36,7 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 	/// Remember to import the class in the compilation unit yourself
 	/// @param className the name of the class, ex : org.test.Foo or Foo if you added manually the import
 	/// @param name      the name of the parameter
-	fn add_parameter(&self, class_name: String, name: String) -> N {
+	fn add_parameter(&self, class_name: &java::lang::String, name: &java::lang::String) -> N {
 		return self.add_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(class_name), name);
 	}
 
@@ -45,11 +45,11 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 		return self as N;
 	}
 
-	fn add_and_get_parameter(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::parameter::Parameter {
-		return self.add_and_get_parameter(Parameter::new(type_, name));
+	fn add_and_get_parameter(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
+		return self.add_and_get_parameter(Parameter::new(r#type, name));
 	}
 
-	fn add_and_get_parameter(&self, param_class: &/* Java */ java::lang::Class /**/, name: String) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn add_and_get_parameter(&self, param_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
 		self.try_add_import_to_parent_compilation_unit(param_class);
 		return self.add_and_get_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&param_class.getSimpleName()), name);
 	}
@@ -58,7 +58,7 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 	/// @param className the name of the class, ex : org.test.Foo or Foo if you added manually the import
 	/// @param name      the name of the parameter
 	/// @return the {@link Parameter} created
-	fn add_and_get_parameter(&self, class_name: String, name: String) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn add_and_get_parameter(&self, class_name: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
 		return self.add_and_get_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(class_name), name);
 	}
 
@@ -70,22 +70,22 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 	/// Try to find a {@link Parameter} by its name
 	/// @param name the name of the param
 	/// @return null if not found, the param found otherwise
-	fn get_parameter_by_name(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	fn get_parameter_by_name(&self, name: &java::lang::String) -> java::util::Optional {
 		return self.get_parameters().stream().filter(|p| p.get_name_as_string().equals(name)).findFirst();
 	}
 
 	/// Try to find a {@link Parameter} by its type
 	/// @param type the type of the param
 	/// @return null if not found, the param found otherwise
-	fn get_parameter_by_type(&self, type_: String) -> /* Java */ java::util::Optional /**/ {
-		return self.get_parameters().stream().filter(|p| p.get_type().to_string().equals(type_)).findFirst();
+	fn get_parameter_by_type(&self, r#type: &java::lang::String) -> java::util::Optional {
+		return self.get_parameters().stream().filter(|p| p.get_type().to_string()?.equals(r#type)).findFirst();
 	}
 
 	/// Try to find a {@link Parameter} by its type
 	/// @param type the type of the param <b>take care about generics, it wont work</b>
 	/// @return null if not found, the param found otherwise
-	fn get_parameter_by_type(&self, type_: &/* Java */ java::lang::Class /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.get_parameters().stream().filter(|p| p.get_type().to_string().equals(&type_.getSimpleName())).findFirst();
+	fn get_parameter_by_type(&self, r#type: &java::lang::Class) -> java::util::Optional {
+		return self.get_parameters().stream().filter(|p| p.get_type().to_string()?.equals(&r#type.getSimpleName())).findFirst();
 	}
 
 	/// Check if the parameters have certain types. The given parameter types must <i>literally</i> match the declared
@@ -100,8 +100,8 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 	/// @param paramTypes the types of parameters like {@code "Map&lt;Integer,String&gt;", "int"} to match
 	/// {@code void foo(Map&lt;Integer,String&gt; myMap, int number)}.
 	/// @return {@code true} if all parameters match one by one, in the given order.
-	fn has_parameters_of_type(&self, param_types: &[String]) -> bool {
-		return self.get_parameters().stream().map(|p| p.get_type().as_string()).collect(&/* Java */ java::util::stream::Collectors /**/::toList()).equals(&Arrays::asList(param_types));
+	fn has_parameters_of_type(&self, param_types: &[java::lang::String]) -> bool {
+		return self.get_parameters().stream().map(|p| p.get_type().as_string()).collect(&java::util::stream::Collectors::toList()).equals(&Arrays::asList(param_types));
 	}
 
 	/// Check if the parameters have certain types. Note that this is a match in SimpleName, so {@code java.awt.List} and
@@ -113,8 +113,8 @@ pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
 	/// @param paramTypes the types of parameters like {@code Map.class, int.class} to match
 	/// {@code void foo(Map&lt;Integer,String&gt; myMap, int number)}.
 	/// @return {@code true} if all parameters match one by one, in the given order.
-	fn has_parameters_of_type(&self, param_types: &[/* Java */ java::lang::Class /**/]) -> bool {
+	fn has_parameters_of_type(&self, param_types: &[java::lang::Class]) -> bool {
 		return // is "List<String>", we want to consider it as "List", so we need to call getName()
-		self.get_parameters().stream().map(|p| p.get_type().to_class_or_interface_type().map(NodeWithSimpleName::getNameAsString).orElseGet(|| p.get_type().as_string())).collect(&/* Java */ java::util::stream::Collectors /**/::toList()).equals(&Stream::of(param_types).map(Class::getSimpleName).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+		self.get_parameters().stream().map(|p| p.get_type().to_class_or_interface_type().map(NodeWithSimpleName::getNameAsString).orElseGet(|| p.get_type().as_string())).collect(&java::util::stream::Collectors::toList()).equals(&Stream::of(param_types).map(Class::getSimpleName).collect(&java::util::stream::Collectors::toList()));
 	}
 }

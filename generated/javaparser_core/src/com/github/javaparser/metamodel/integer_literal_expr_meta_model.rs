@@ -9,19 +9,19 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct IntegerLiteralExprMetaModel {
-	super_node_meta_model: /* Java */ java::util::Optional /**/,
-	declared_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	derived_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	constructor_parameters: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	type_: /* Java */ java::lang::Class /**/,
-	name: String,
-	package_name: String,
+	super_node_meta_model: java::util::Optional,
+	declared_property_meta_models: java::util::List,
+	derived_property_meta_models: java::util::List,
+	constructor_parameters: java::util::List,
+	r#type: java::lang::Class,
+	name: java::lang::String,
+	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
 }
 
 impl IntegerLiteralExprMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel {
 		super(super_base_node_meta_model, IntegerLiteralExpr.class, "IntegerLiteralExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -10,7 +10,7 @@ pub trait IntegerRange {
 	/// {@code 1}.
 	/// @return a sequential {@code IntStream} for the range of {@code int} elements
 	/// @since 3.18.0
-	fn to_int_stream(&self) -> /* Java */ java::util::stream::IntStream /**/;
+	fn to_int_stream(&self) -> java::util::stream::IntStream;
 }
 
 pub struct IntegerRange;
@@ -134,11 +134,11 @@ impl org::apache::commons::lang3::integer_range::IntegerRange for IntegerRange {
 	/// {@code 1}.
 	/// @return a sequential {@code IntStream} for the range of {@code int} elements
 	/// @since 3.18.0
-	fn to_int_stream(&self) -> /* Java */ java::util::stream::IntStream /**/ { IntStream::rangeClosed(&self.get_minimum(), &self.get_maximum()) }
+	fn to_int_stream(&self) -> java::util::stream::IntStream { IntStream::rangeClosed(&self.get_minimum(), &self.get_maximum()) }
 }
 
 impl IntegerRange {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	/// Creates a closed range with the specified minimum and maximum values (both inclusive).
 	/// <p>
@@ -165,13 +165,13 @@ impl IntegerRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: i32, to_inclusive: i32) -> org::apache::commons::lang3::integer_range::IntegerRange {
+	pub fn of(from_inclusive: &java::lang::Integer, to_inclusive: &java::lang::Integer) -> org::apache::commons::lang3::integer_range::IntegerRange {
 		return IntegerRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: i32, number2: i32) -> org::apache::commons::lang3::integer_range::IntegerRange {
+	fn new(number1: &java::lang::Integer, number2: &java::lang::Integer) -> org::apache::commons::lang3::integer_range::IntegerRange {
 		super(number1, number2, null);
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for IntegerRange {}
+impl java::io::Serializable for IntegerRange {}

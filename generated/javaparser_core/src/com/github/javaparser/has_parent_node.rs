@@ -11,7 +11,7 @@ pub trait HasParentNode: com::github::javaparser::ast::observer::observable::Obs
 	}
 
 	/// Returns the parent node, or {@code Optional.empty} if no parent is set.
-	fn get_parent_node(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_parent_node(&self) -> java::util::Optional;
 
 	/// Sets the parent node.
 	/// @param parentNode the parent node, or {@code null} to set no parent.
@@ -27,7 +27,7 @@ pub trait HasParentNode: com::github::javaparser::ast::observer::observable::Obs
 
 	/// Walks the parents of this node and returns the first node of type {@code type}, or {@code empty()} if none is
 	/// found. The given type may also be an interface type, such as one of the {@code NodeWith...} interface types.
-	fn find_ancestor<N>(&self, types: &[/* Java */ java::lang::Class /**/]) -> /* Java */ java::util::Optional /**/ {
+	fn find_ancestor<N>(&self, types: &[java::lang::Class]) -> java::util::Optional {
 		return self.find_ancestor(|x| true, types);
 	}
 
@@ -37,22 +37,22 @@ pub trait HasParentNode: com::github::javaparser::ast::observer::observable::Obs
 	/// @deprecated
 	/// This method is no longer acceptable to find ancestor.
 	/// <p> Use {@link findAncestor(Predicate, Class)} instead.
-	fn find_ancestor<N>(&self, type_: &/* Java */ java::lang::Class /**/, predicate: &/* Java */ java::util::function::Predicate /**/) -> /* Java */ java::util::Optional /**/ {
-		return self.find_ancestor(predicate, type_);
+	fn find_ancestor<N>(&self, r#type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::Optional {
+		return self.find_ancestor(predicate, r#type);
 	}
 
 	/// Walks the parents of this node and returns the first node that matches one of types {@code types}, or
 	/// {@code empty()} if none is found. The given type may also be an interface type, such as one of the
 	/// {@code NodeWith...} interface types.
 	/// @param <N>
-	fn find_ancestor<N>(&self, predicate: &/* Java */ java::util::function::Predicate /**/, types: &[/* Java */ java::lang::Class /**/]) -> /* Java */ java::util::Optional /**/ {
+	fn find_ancestor<N>(&self, predicate: &java::util::function::Predicate, types: &[java::lang::Class]) -> java::util::Optional {
 		if !self.has_parent_node() {
 			return Optional::empty();
 		}
 		let parent: Node = self.get_parent_node().get();
-		for type_ in types {
-			if type_.isAssignableFrom(&parent.getClass()) && predicate.test(&type_.cast(parent)) {
-				return Optional::of(&type_.cast(parent));
+		for r#type in types {
+			if r#type.isAssignableFrom(&parent.getClass()) && predicate.test(&r#type.cast(parent)) {
+				return Optional::of(&r#type.cast(parent));
 			}
 		}
 		return parent.find_ancestor(predicate, types);

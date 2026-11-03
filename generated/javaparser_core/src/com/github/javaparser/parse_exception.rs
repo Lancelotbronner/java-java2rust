@@ -28,19 +28,19 @@
 pub struct ParseException {
 	current_token: com::github::javaparser::token::Token,
 	expected_token_sequences: &[&[i32]],
-	token_image: &[String],
+	token_image: &[java::lang::String],
 }
 
 impl ParseException {
-	static INDENT: String = "    ";
+	const INDENT: java::lang::String = "    ";
 
-	static EOL: String = "\n";
+	const EOL: java::lang::String = "\n";
 
-	pub fn new(current_token_val: &com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[String]) -> com::github::javaparser::parse_exception::ParseException {
+	pub fn new(current_token_val: &com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> com::github::javaparser::parse_exception::ParseException {
 		this(current_token_val, expected_token_sequences_val, token_image_val, null);
 	}
 
-	pub fn new(current_token_val: &com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[String], lexical_state_name: String) -> com::github::javaparser::parse_exception::ParseException {
+	pub fn new(current_token_val: &com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> com::github::javaparser::parse_exception::ParseException {
 		super(&com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name));
 		self.current_token = current_token_val;
 		self.expected_token_sequences = expected_token_sequences_val;
@@ -51,7 +51,7 @@ impl ParseException {
 		super();
 	}
 
-	pub fn new(message: String) -> com::github::javaparser::parse_exception::ParseException {
+	pub fn new(message: &java::lang::String) -> com::github::javaparser::parse_exception::ParseException {
 		super(message);
 	}
 
@@ -67,7 +67,7 @@ impl ParseException {
 	/// due to a parse error, and you do not catch it (it gets thrown
 	/// from the parser) the correct error message
 	/// gets displayed.
-	fn _initialise(current_token: &com::github::javaparser::token::Token, expected_token_sequences: &[&[i32]], token_image: &[String], lexical_state_name: String) -> String {
+	fn _initialise(current_token: &com::github::javaparser::token::Token, expected_token_sequences: &[&[i32]], token_image: &[java::lang::String], lexical_state_name: &java::lang::String) -> java::lang::String {
 		let expected: StringBuilder = StringBuilder::new();
 		let mut max_size: i32 = 0;
 		let sorted_options: TreeSet<String> = TreeSet<String>::new();
@@ -113,7 +113,7 @@ impl ParseException {
 	/// Used to convert raw characters to their escaped version
 	/// when these raw version cannot be used as part of an ASCII
 	/// string literal.
-	fn add_escapes(str: String) -> String {
+	fn add_escapes(str: &java::lang::String) -> java::lang::String {
 		let retval: StringBuilder = StringBuilder::new();
 		for i in 0..str.length() {
 			/* final */ let ch: char = str.charAt(i);
@@ -165,4 +165,4 @@ impl ParseException {
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for ParseException {}
+impl java::io::Serializable for ParseException {}

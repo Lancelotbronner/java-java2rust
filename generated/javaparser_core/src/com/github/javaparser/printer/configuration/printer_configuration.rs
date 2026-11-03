@@ -22,10 +22,10 @@ pub trait PrinterConfiguration {
 	/*
 	     * returns the specified option
 	     */
-	fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> /* Java */ java::util::Optional /**/;
+	fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional;
 
 	/*
 	     * returns all activated options
 	     */
-	fn get(&self) -> HashSet<com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption>;
+	fn get(&self) -> java::util::Set;
 }

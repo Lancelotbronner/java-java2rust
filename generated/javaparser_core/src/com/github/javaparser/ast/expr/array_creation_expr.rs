@@ -23,7 +23,7 @@ use java::util::function::Consumer;
 pub trait ArrayCreationExpr: com::github::javaparser::ast::expr::expression::Expression {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_initializer(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_initializer(&self) -> java::util::Optional;
 	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type;
 	/// Sets the initializer
 	/// @param initializer the initializer, can be null
@@ -37,9 +37,9 @@ pub trait ArrayCreationExpr: com::github::javaparser::ast::expr::expression::Exp
 	/// Sets this type to this class and try to import it to the {@link CompilationUnit} if needed
 	/// @param typeClass the type
 	/// @return this
-	fn set_element_type(&self, type_class: &/* Java */ java::lang::Class /**/) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
-	fn set_element_type(&self, type_: String) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
-	fn remove_initializer(&self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn set_element_type(&mut self, type_class: &java::lang::Class) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn set_element_type(&mut self, r#type: &java::lang::String) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn remove_initializer(&mut self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 }
 
 pub struct ArrayCreationExpr {
@@ -85,10 +85,10 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -161,7 +161,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -179,7 +179,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -209,7 +209,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -219,7 +219,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -237,7 +237,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.accept(CloneVisitor::new(), null) as ArrayCreationExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel { JavaParserMetaModel::arrayCreationExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -245,7 +245,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -403,7 +403,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayCreatio
 	fn as_variable_declaration_expr(&self)nullnull
 	fn if_annotation_expr(&self, action: null)nullnull
 	fn if_array_access_expr(&self, action: null)nullnull
-	fn if_array_creation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_array_creation_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_array_initializer_expr(&self, action: null)nullnull
 	fn if_assign_expr(&self, action: null)nullnull
 	fn if_binary_expr(&self, action: null)nullnull
@@ -439,7 +439,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayCreatio
 	fn calculate_resolved_type(&self)nullnull
 	fn to_annotation_expr(&self)nullnull
 	fn to_array_access_expr(&self)nullnull
-	fn to_array_creation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_array_creation_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_array_initializer_expr(&self)nullnull
 	fn to_assign_expr(&self)nullnull
 	fn to_binary_expr(&self)nullnull
@@ -545,7 +545,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayCreatio
 impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr for ArrayCreationExpr {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_initializer(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.initializer) }
+	fn get_initializer(&self) -> java::util::Optional { Optional::ofNullable(self.initializer) }
 	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type { self.element_type }
 	/// Sets the initializer
 	/// @param initializer the initializer, can be null
@@ -623,7 +623,7 @@ impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr 
 		self.set_as_parent_node_of(element_type);
 		return self;
 	}
-	fn remove_initializer(&self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.set_initializer(null as ArrayInitializerExpr) }
+	fn remove_initializer(&mut self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.set_initializer(null as ArrayInitializerExpr) }
 }
 
 impl ArrayCreationExpr {
@@ -648,7 +648,7 @@ impl ArrayCreationExpr {
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for ArrayCreationExpr {}
+impl java::lang::Cloneable for ArrayCreationExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ArrayCreationExpr {}
 

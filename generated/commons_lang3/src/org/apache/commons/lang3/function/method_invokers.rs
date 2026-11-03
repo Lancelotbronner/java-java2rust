@@ -52,7 +52,7 @@ impl MethodInvokers {
 	/// @param <U> the type of the second argument to the operation: The type of the method argument.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_bi_consumer<T, U>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::BiConsumer /**/ {
+	pub fn as_bi_consumer<T, U>(method: &java::lang::reflect::Method) -> java::util::function::BiConsumer {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(BiConsumer.class, method);
 	}
 
@@ -72,7 +72,7 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_bi_function<T, U, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::BiFunction /**/ {
+	pub fn as_bi_function<T, U, R>(method: &java::lang::reflect::Method) -> java::util::function::BiFunction {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(BiFunction.class, method);
 	}
 
@@ -83,7 +83,7 @@ impl MethodInvokers {
 	/// @param <U> the type of the second argument to the operation: The type of the method argument.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_bi_consumer<T, U>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
+	pub fn as_failable_bi_consumer<T, U>(method: &java::lang::reflect::Method) -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableBiConsumer.class, method);
 	}
 
@@ -95,7 +95,7 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_bi_function<T, U, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
+	pub fn as_failable_bi_function<T, U, R>(method: &java::lang::reflect::Method) -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableBiFunction.class, method);
 	}
 
@@ -105,7 +105,7 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_function<T, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	pub fn as_failable_function<T, R>(method: &java::lang::reflect::Method) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableFunction.class, method);
 	}
 
@@ -117,7 +117,7 @@ impl MethodInvokers {
 	/// @param <R> The Method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_supplier<R>(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
+	pub fn as_failable_supplier<R>(method: &java::lang::reflect::Method) -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(FailableSupplier.class, method);
 	}
 
@@ -135,7 +135,7 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_function<T, R>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::Function /**/ {
+	pub fn as_function<T, R>(method: &java::lang::reflect::Method) -> java::util::function::Function {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(Function.class, method);
 	}
 
@@ -148,7 +148,7 @@ impl MethodInvokers {
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
 	/// @see MethodHandleProxies#asInterfaceInstance(Class, MethodHandle)
-	pub fn as_interface_instance<T>(interface_class: &/* Java */ java::lang::Class /**/, method: &/* Java */ java::lang::reflect::Method /**/) -> T {
+	pub fn as_interface_instance<T>(interface_class: &java::lang::Class, method: &java::lang::reflect::Method) -> T {
 		return MethodHandleProxies::asInterfaceInstance(&Objects::requireNonNull(interface_class, "interfaceClass"), &org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect_unchecked(method)?);
 	}
 
@@ -160,7 +160,7 @@ impl MethodInvokers {
 	/// @param <R> The Method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_supplier<R>(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::util::function::Supplier /**/ {
+	pub fn as_supplier<R>(method: &java::lang::reflect::Method) -> java::util::function::Supplier {
 		return org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(Supplier.class, method)?;
 	}
 
@@ -168,15 +168,15 @@ impl MethodInvokers {
 	/// @param method The method to test.
 	/// @return The given method.
 	/// @throws NullPointerException if {@code method} is {@code null}.
-	fn require_method(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::reflect::Method /**/ {
+	fn require_method(method: &java::lang::reflect::Method) -> java::lang::reflect::Method {
 		return Objects::requireNonNull(method, "method");
 	}
 
-	fn unreflect(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::invoke::MethodHandle /**/ {
+	fn unreflect(method: &java::lang::reflect::Method) -> java::lang::invoke::MethodHandle {
 		return MethodHandles::lookup().unreflect(&org::apache::commons::lang3::function::method_invokers::MethodInvokers::require_method(method));
 	}
 
-	fn unreflect_unchecked(method: &/* Java */ java::lang::reflect::Method /**/) -> /* Java */ java::lang::invoke::MethodHandle /**/ {
+	fn unreflect_unchecked(method: &java::lang::reflect::Method) -> java::lang::invoke::MethodHandle {
 		let r0 = 'try0: {
 			return match org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect(method) {
 				Err(e) => break 'try0 Err(e),

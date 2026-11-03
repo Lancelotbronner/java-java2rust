@@ -22,8 +22,8 @@ use crate::org::apache::commons::lang3::exception::ExceptionUtils;
 /// @param <O> the type of the output of the calculation
 /// @since 3.6
 pub struct Memoizer<I, O> {
-	cache: /* Java */ java::util::concurrent::ConcurrentMap /**/,
-	mapping_function: /* Java */ java::util::function::Function /**/,
+	cache: java::util::concurrent::ConcurrentMap,
+	mapping_function: java::util::function::Function,
 	recalculate: bool,
 }
 
@@ -32,16 +32,16 @@ impl<I, O> Memoizer {
 		this(computable, false);
 	}
 
-	pub fn new(computable: &org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(computable: &org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		self.recalculate = recalculate;
 		self.mappingFunction = |k| FutureTasks::run(|| computable.compute(k)?);
 	}
 
-	pub fn new(function: &/* Java */ java::util::function::Function /**/) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(function: &java::util::function::Function) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		this(function, false);
 	}
 
-	pub fn new(function: &/* Java */ java::util::function::Function /**/, recalculate: bool) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(function: &java::util::function::Function, recalculate: bool) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		self.recalculate = recalculate;
 		self.mappingFunction = |k| FutureTasks::run(|| function.apply(k));
 	}
@@ -84,7 +84,7 @@ impl<I, O> Memoizer {
 	/// IllegalStateException.
 	/// @param throwable the throwable to laundered
 	/// @return a RuntimeException, Error or an IllegalStateException
-	fn launder_exception(&self, throwable: &/* Java */ java::lang::Throwable /**/) -> /* Java */ java::lang::RuntimeException /**/ {
+	fn launder_exception(&self, throwable: &java::lang::Throwable) -> java::lang::RuntimeException {
 		return Err(IllegalStateException::new("Unchecked exception", &ExceptionUtils::throw_unchecked(throwable)?));
 	}
 }

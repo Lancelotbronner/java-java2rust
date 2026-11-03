@@ -11,7 +11,7 @@ pub trait NodeWithExtends<N: com::github::javaparser::ast::node::Node> {
 	/// If you want the implicitly extended types, you will need a resolved reference.
 	fn get_extended_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
 
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/);
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
 	fn get_extended_types(&self, i: i32) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		return self.get_extended_types().get(i);
@@ -30,19 +30,19 @@ pub trait NodeWithExtends<N: com::github::javaparser::ast::node::Node> {
 	}
 
 	/// @deprecated use addExtendedType
-	fn add_extends(&self, clazz: &/* Java */ java::lang::Class /**/) -> N {
+	fn add_extends(&self, clazz: &java::lang::Class) -> N {
 		return self.add_extended_type(clazz);
 	}
 
 	/// @deprecated use addExtendedType
-	fn add_extends(&self, name: String) -> N {
+	fn add_extends(&self, name: &java::lang::String) -> N {
 		return self.add_extended_type(name);
 	}
 
 	/// Add an "extends" to this and automatically add the import
 	/// @param clazz the class to extend from
 	/// @return this
-	fn add_extended_type(&self, clazz: &/* Java */ java::lang::Class /**/) -> N {
+	fn add_extended_type(&self, clazz: &java::lang::Class) -> N {
 		self.try_add_import_to_parent_compilation_unit(clazz);
 		return self.add_extended_type(&clazz.getSimpleName());
 	}
@@ -50,7 +50,7 @@ pub trait NodeWithExtends<N: com::github::javaparser::ast::node::Node> {
 	/// Add an "extends" to this
 	/// @param name the name of the type to extends from
 	/// @return this
-	fn add_extended_type(&self, name: String) -> N {
+	fn add_extended_type(&self, name: &java::lang::String) -> N {
 		self.get_extended_types().add(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_class_or_interface_type(name));
 		return self as N;
 	}

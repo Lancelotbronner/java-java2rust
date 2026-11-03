@@ -18,7 +18,7 @@ impl PositionUtils {
 	fn new() -> com::github::javaparser::utils::position_utils::PositionUtils {// prevent instantiation
 	}
 
-	pub fn sort_by_begin_position<T>(nodes: Vec<T>) {
+	pub fn sort_by_begin_position<T>(nodes: &java::util::List) {
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(nodes, false);
 	}
 
@@ -26,7 +26,7 @@ impl PositionUtils {
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(nodes, false);
 	}
 
-	pub fn sort_by_begin_position<T>(nodes: Vec<T>, ignoring_annotations: bool) {
+	pub fn sort_by_begin_position<T>(nodes: &java::util::List, ignoring_annotations: bool) {
 		nodes.sort(|o1, o2| PositionUtils::compare(o1, o2, ignoring_annotations));
 	}
 
@@ -49,17 +49,17 @@ impl PositionUtils {
 			return 0;
 		}
 		if ignoring_annotations {
-			let sign_line: i32 = i32::signum(com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(a) - com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(b));
+			let sign_line: i32 = java::lang::Integer::signum(com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(a) - com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(b));
 			if sign_line == 0 {
-				return i32::signum(com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(a) - com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(b));
+				return java::lang::Integer::signum(com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(a) - com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(b));
 			}
 			return sign_line;
 		}
 		let a_begin: Position = a.get_begin().get();
 		let b_begin: Position = b.get_begin().get();
-		let sign_line: i32 = i32::signum(a_begin.line - b_begin.line);
+		let sign_line: i32 = java::lang::Integer::signum(a_begin.line - b_begin.line);
 		if sign_line == 0 {
-			return i32::signum(a_begin.column - b_begin.column);
+			return java::lang::Integer::signum(a_begin.column - b_begin.column);
 		}
 		return sign_line;
 	}

@@ -3,13 +3,13 @@
 /// @since 3.6
 pub struct Processor {
 	arch: Arch,
-	type_: Type,
+	r#type: Type,
 }
 
 impl Processor {
-	pub fn new(arch: &Arch, type_: &Type) -> org::apache::commons::lang3::arch::processor::Processor {
+	pub fn new(arch: &Arch, r#type: &Type) -> org::apache::commons::lang3::arch::processor::Processor {
 		self.arch = arch;
-		self.type = type_;
+		self.type = r#type;
 	}
 
 	/// Gets the processor architecture as an {@link Arch} enum.
@@ -25,7 +25,7 @@ impl Processor {
 	/// an x86 or PPA.
 	/// @return A {@link Type} enum.
 	pub fn get_type(&self) -> Type {
-		return self.type_;
+		return self.r#type;
 	}
 
 	/// Tests if {@link Processor} is 32 bit.
@@ -44,37 +44,37 @@ impl Processor {
 	/// @return {@code true}, if {@link Processor} is {@link Type#AARCH_64}, else {@code false}.
 	/// @since 3.13.0
 	pub fn is_aarch64(&self) -> bool {
-		return Type::AARCH_64 == self.type_;
+		return Type::AARCH_64 == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of Intel Itanium.
 	/// @return {@code true}. if {@link Processor} is {@link Type#IA_64}, else {@code false}.
 	pub fn is_i_a64(&self) -> bool {
-		return Type::IA_64 == self.type_;
+		return Type::IA_64 == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of Power PC.
 	/// @return {@code true}. if {@link Processor} is {@link Type#PPC}, else {@code false}.
 	pub fn is_p_p_c(&self) -> bool {
-		return Type::PPC == self.type_;
+		return Type::PPC == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of RISC-V.
 	/// @return {@code true}. if {@link Processor} is {@link Type#RISC_V}, else {@code false}.
 	/// @since 3.14.0
 	pub fn is_r_i_s_c_v(&self) -> bool {
-		return Type::RISC_V == self.type_;
+		return Type::RISC_V == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of x86.
 	/// @return {@code true}, if {@link Processor} is {@link Type#X86}, else {@code false}.
 	pub fn is_x86(&self) -> bool {
-		return Type::X86 == self.type_;
+		return Type::X86 == self.r#type;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		/* final */ let builder: StringBuilder = StringBuilder::new();
-		builder.append(&self.type_.get_label()).append(' ').append(&self.arch.get_label());
+		builder.append(&self.r#type.get_label()).append(' ').append(&self.arch.get_label());
 		return builder.toString();
 	}
 }
@@ -95,7 +95,7 @@ pub enum Arch {
 }
 
 impl Arch {
-	pub fn label(self) -> String {
+	pub fn label(self) -> java::lang::String {
 		match self {
 			Arch::Bit32 => "32-bit",
 			Arch::Bit64 => "64-bit",
@@ -105,7 +105,7 @@ impl Arch {
 
 	/// Gets the label suitable for display.
 	/// @return the label.
-	pub fn get_label(&self) -> String {
+	pub fn get_label(&self) -> java::lang::String {
 		return self.label;
 	}
 }
@@ -130,7 +130,7 @@ pub enum Type {
 }
 
 impl Type {
-	pub fn label(self) -> String {
+	pub fn label(self) -> java::lang::String {
 		match self {
 			Type::Aarch64 => "AArch64",
 			Type::X86 => "x86",
@@ -144,7 +144,7 @@ impl Type {
 	/// Gets the label suitable for display.
 	/// @return the label.
 	/// @since 3.13.0
-	pub fn get_label(&self) -> String {
+	pub fn get_label(&self) -> java::lang::String {
 		return self.label;
 	}
 }

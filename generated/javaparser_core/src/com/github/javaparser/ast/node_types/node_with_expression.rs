@@ -8,7 +8,7 @@ pub trait NodeWithExpression<N: com::github::javaparser::ast::node::Node> {
 
 	fn set_expression(&self, expression: &com::github::javaparser::ast::expr::expression::Expression) -> N;
 
-	fn set_expression(&self, expression: String) -> N {
+	fn set_expression(&self, expression: &java::lang::String) -> N {
 		return self.set_expression(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_expression(expression));
 	}
 }

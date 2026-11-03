@@ -27,7 +27,7 @@ pub trait NodeWithTypeParameters<N: com::github::javaparser::ast::node::Node> {
 	}
 
 	/// Adds a type parameter like {@code X extends Serializable}
-	fn add_type_parameter(&self, type_parameter: String) -> N {
+	fn add_type_parameter(&self, type_parameter: &java::lang::String) -> N {
 		return self.add_type_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type_parameter(type_parameter));
 	}
 

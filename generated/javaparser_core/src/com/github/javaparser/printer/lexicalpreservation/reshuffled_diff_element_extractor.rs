@@ -16,7 +16,7 @@ impl ReshuffledDiffElementExtractor {
 		self.nodeText = node_text;
 	}
 
-	pub fn extract(&self, diff_elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>) /* thrown(java.util.NoSuchElementException) */ {
+	pub fn extract(&self, diff_elements: &java::util::List) /* thrown(java.util.NoSuchElementException) */ {
 		let iterator: IndexTrackingIterator<DifferenceElement> = IndexTrackingIterator::new(diff_elements);
 		while iterator.has_next() {
 			let diff_element: DifferenceElement = iterator.next();
@@ -26,22 +26,22 @@ impl ReshuffledDiffElementExtractor {
 				let elements_from_previous_order: CsmMix = reshuffled.get_previous_order();
 				let elements_from_next_order: CsmMix = reshuffled.get_next_order();
 				// This contains indexes from elementsFromNextOrder to indexes from elementsFromPreviousOrder
-				let correspondance_between_next_order_and_previous_order: HashMap<i32, i32> = self.get_correspondance_between_next_order_and_previous_order(elements_from_previous_order, elements_from_next_order);
+				let correspondance_between_next_order_and_previous_order: Map<Integer, Integer> = self.get_correspondance_between_next_order_and_previous_order(elements_from_previous_order, elements_from_next_order);
 				// We now find out which Node Text elements corresponds to the elements in the original CSM
-				let node_text_index_of_previous_elements: Vec<i32> = self.find_index_of_corresponding_node_text_element(&elements_from_previous_order.get_elements(), self.node_text);
-				let node_text_index_of_previous_elements_iterator: PeekingIterator<i32> = PeekingIterator::new(node_text_index_of_previous_elements);
-				let node_text_index_to_previous_c_s_m_index: HashMap<i32, i32> = HashMap::new();
+				let node_text_index_of_previous_elements: List<Integer> = self.find_index_of_corresponding_node_text_element(&elements_from_previous_order.get_elements(), self.node_text);
+				let node_text_index_of_previous_elements_iterator: PeekingIterator<Integer> = PeekingIterator::new(node_text_index_of_previous_elements);
+				let node_text_index_to_previous_c_s_m_index: Map<Integer, Integer> = HashMap::new();
 				while node_text_index_of_previous_elements_iterator.has_next() {
 					let value: i32 = node_text_index_of_previous_elements_iterator.next()?;
 					if value != -1 {
 						node_text_index_to_previous_c_s_m_index.put(value, &node_text_index_of_previous_elements_iterator.current_index());
 					}
 				}
-				let last_node_text_index: i32 = node_text_index_of_previous_elements.stream().max(i32::compareTo).orElse(-1);
+				let last_node_text_index: i32 = node_text_index_of_previous_elements.stream().max(Integer::compareTo).orElse(-1);
 				// Elements to be added at the end
-				let elements_to_be_added_at_the_end: Vec<CsmElement> = LinkedList::new();
-				let next_order_elements: Vec<CsmElement> = elements_from_next_order.get_elements();
-				let elements_to_add_before_given_original_c_s_m_element: HashMap<i32, Vec<CsmElement>> = HashMap::new();
+				let elements_to_be_added_at_the_end: List<CsmElement> = LinkedList::new();
+				let next_order_elements: List<CsmElement> = elements_from_next_order.get_elements();
+				let elements_to_add_before_given_original_c_s_m_element: Map<Integer, List<CsmElement>> = HashMap::new();
 				for ni in 0..next_order_elements.size() {
 					// If it has a mapping, then it is kept
 					if !correspondance_between_next_order_and_previous_order.containsKey(ni) {
@@ -121,8 +121,8 @@ impl ReshuffledDiffElementExtractor {
 	     * case the search for the next element of the list L1 must start from the
 	     * position of the last element kept {@code syncNextIndex}.
 	     */
-	fn get_correspondance_between_next_order_and_previous_order(&self, elements_from_previous_order: &com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, elements_from_next_order: &com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> HashMap<i32, i32> {
-		let correspondance_between_next_order_and_previous_order: HashMap<i32, i32> = HashMap::new();
+	fn get_correspondance_between_next_order_and_previous_order(&self, elements_from_previous_order: &com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, elements_from_next_order: &com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> java::util::Map {
+		let correspondance_between_next_order_and_previous_order: Map<Integer, Integer> = HashMap::new();
 		let previous_order_elements_iterator: IndexTrackingIterator<CsmElement> = IndexTrackingIterator::new(&elements_from_previous_order.get_elements());
 		let mut sync_next_index: i32 = 0;
 		while previous_order_elements_iterator.has_next() {
@@ -141,14 +141,14 @@ impl ReshuffledDiffElementExtractor {
 		return correspondance_between_next_order_and_previous_order;
 	}
 
-	fn find_index_of_corresponding_node_text_element(&self, elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> Vec<i32> {
-		let corresponding_indices: Vec<i32> = ArrayList::new();
+	fn find_index_of_corresponding_node_text_element(&self, elements: &java::util::List, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+		let corresponding_indices: List<Integer> = ArrayList::new();
 		let csm_element_list_iterator: PeekingIterator<CsmElement> = PeekingIterator::new(elements);
 		while csm_element_list_iterator.has_next() {
 			let is_first_iteration_on_csm_elements: bool = !csm_element_list_iterator.has_previous();
 			let previous_csm_element_index: i32 = csm_element_list_iterator.previous_index();
 			let csm_element: CsmElement = csm_element_list_iterator.next()?;
-			let potential_matches: HashMap<MatchClassification, i32> = EnumMap::new(MatchClassification.class);
+			let potential_matches: Map<MatchClassification, Integer> = EnumMap::new(MatchClassification.class);
 			let node_text_list_iterator: PeekingIterator<TextElement> = PeekingIterator::new(&node_text.get_elements());
 			while node_text_list_iterator.has_next() {
 				let is_first_iteration_on_node_text_elements: bool = !node_text_list_iterator.has_previous();

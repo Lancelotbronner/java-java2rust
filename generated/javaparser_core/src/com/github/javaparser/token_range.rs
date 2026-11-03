@@ -9,8 +9,6 @@ pub struct TokenRange {
 }
 
 impl TokenRange {
-	pub static INVALID: com::github::javaparser::token_range::TokenRange = TokenRange::new(JavaToken::com::github::javaparser::java_token::JavaToken::INVALID, JavaToken::com::github::javaparser::java_token::JavaToken::INVALID);
-
 	pub fn new(begin: &com::github::javaparser::java_token::JavaToken, end: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::token_range::TokenRange {
 		self.begin = com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?;
 		self.end = com::github::javaparser::utils::utils::Utils::assert_not_null(end)?;
@@ -24,7 +22,7 @@ impl TokenRange {
 		return self.end;
 	}
 
-	pub fn to_range(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn to_range(&self) -> java::util::Optional {
 		if self.begin.has_range() && self.end.has_range() {
 			return Optional::of(Range::new(self.begin.get_range().get().begin, self.end.get_range().get().end));
 		}
@@ -39,7 +37,7 @@ impl TokenRange {
 		return TokenRange::new(self.begin, &com::github::javaparser::utils::utils::Utils::assert_not_null(end)?);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		let result: StringBuilder = StringBuilder::new();
 		for t in self {
 			result.append(&t.get_text());
@@ -47,12 +45,14 @@ impl TokenRange {
 		return result.toString();
 	}
 
-	pub fn iterator(&self) -> /* Java */ java::util::Iterator /**/ {
+	pub fn iterator(&self) -> java::util::Iterator {
 		return Anon::new();
 	}
 }
 
-impl /* Java */ java::lang::Iterable /**/ for TokenRange {}
+impl java::lang::Iterable for TokenRange {}
+
+pub static INVALID: com::github::javaparser::token_range::TokenRange = TokenRange::new(JavaToken::com::github::javaparser::java_token::JavaToken::INVALID, JavaToken::com::github::javaparser::java_token::JavaToken::INVALID);
 
 struct Anon;
 

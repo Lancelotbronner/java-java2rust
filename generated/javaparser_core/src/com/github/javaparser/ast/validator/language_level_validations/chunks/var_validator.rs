@@ -93,4 +93,4 @@ impl VarValidator {
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for VarValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for VarValidator {}
+impl java::util::function::BiConsumer for VarValidator {}

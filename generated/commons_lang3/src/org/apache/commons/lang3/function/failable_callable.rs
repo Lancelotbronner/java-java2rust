@@ -2,7 +2,7 @@
 /// @param <R> Return type.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableCallable<R, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableCallable<R, E: java::lang::Throwable> {
 	/// Calls the callable.
 	/// @return The value returned from the callable
 	/// @throws E if the callable fails

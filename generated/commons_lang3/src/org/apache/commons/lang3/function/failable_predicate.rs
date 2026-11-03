@@ -5,12 +5,12 @@ use java::util::function::Predicate;
 /// @param <T> Predicate type.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailablePredicate<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailablePredicate<T, E: java::lang::Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <T> Predicate type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn false_predicate<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
 		return self.FALSE;
 	}
 
@@ -18,7 +18,7 @@ pub trait FailablePredicate<T, E: /* Java */ java::lang::Throwable /**/> {
 	/// @param <T> Predicate type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn true_predicate<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
 		return self.TRUE;
 	}
 

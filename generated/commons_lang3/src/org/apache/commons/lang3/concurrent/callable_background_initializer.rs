@@ -45,16 +45,16 @@ pub trait CallableBackgroundInitializer: org::apache::commons::lang3::concurrent
 	/// Tests the passed in {@link Callable} and throws an exception if it is undefined.
 	/// @param callable the object to check.
 	/// @throws IllegalArgumentException if the {@link Callable} is <strong>null</strong>.
-	fn check_callable(&self, callable: &/* Java */ java::util::concurrent::Callable /**/);
+	fn check_callable(&self, callable: &java::util::concurrent::Callable);
 }
 
 pub struct CallableBackgroundInitializer<T> {
 	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
-	external_executor: /* Java */ java::util::concurrent::ExecutorService /**/,
-	executor: /* Java */ java::util::concurrent::ExecutorService /**/,
-	future: /* Java */ java::util::concurrent::Future /**/,
-	callable: /* Java */ java::util::concurrent::Callable /**/,
+	external_executor: java::util::concurrent::ExecutorService,
+	executor: java::util::concurrent::ExecutorService,
+	future: java::util::concurrent::Future,
+	callable: java::util::concurrent::Callable,
 }
 
 impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for CallableBackgroundInitializer {
@@ -78,7 +78,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 		}
 	}
 	/// {@inheritDoc}
-	fn get_typed_exception(&self, e: &/* Java */ java::lang::Exception /**/) -> /* Java */ java::lang::Exception /**/ { Exception::new(e) }
+	fn get_typed_exception(&self, e: &java::lang::Exception) -> java::lang::Exception { Exception::new(e) }
 	/// Performs initialization in a background thread. This implementation delegates to the {@link Callable} passed at construction time of this object.
 	/// @return the result of the initialization.
 	/// @throws Exception if an error occurs.
@@ -118,7 +118,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// Creates the {@link ExecutorService} to be used. This method is called if
 	/// no {@link ExecutorService} was provided at construction time.
 	/// @return the {@link ExecutorService} to be used.
-	fn create_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/ { Executors::newFixedThreadPool(&self.get_task_count()) }
+	fn create_executor(&self) -> java::util::concurrent::ExecutorService { Executors::newFixedThreadPool(&self.get_task_count()) }
 	/// Creates a task for the background initialization. The {@link Callable}
 	/// object returned by this method is passed to the {@link ExecutorService}.
 	/// This implementation returns a task that invokes the {@link #initialize()}
@@ -127,7 +127,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// @param execDestroy the {@link ExecutorService} to be destroyed by the
 	/// task.
 	/// @return a task for the background initialization.
-	fn create_task(&self, exec_destroy: &/* Java */ java::util::concurrent::ExecutorService /**/) -> /* Java */ java::util::concurrent::Callable /**/ { InitializationTask::new(exec_destroy) }
+	fn create_task(&self, exec_destroy: &java::util::concurrent::ExecutorService) -> java::util::concurrent::Callable { InitializationTask::new(exec_destroy) }
 	/// Gets the result of the background initialization. This method blocks
 	/// until initialization is complete. If the background processing caused a
 	/// runtime exception, it is directly thrown by this method. Checked
@@ -172,16 +172,16 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// was set, this is also the active executor. Otherwise this method returns
 	/// the temporary executor that was created by this object.
 	/// @return the {@link ExecutorService} for executing the background task.
-	fn get_active_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/ { self.executor }
+	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService { self.executor }
 	/// Gets the external {@link ExecutorService} to be used by this class.
 	/// @return the {@link ExecutorService}.
-	fn get_external_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/ { self.external_executor }
+	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService { self.external_executor }
 	/// Gets the {@link Future} object that was created when {@link #start()}
 	/// was called. Therefore this method can only be called after {@code
 	/// start()}.
 	/// @return the {@link Future} object wrapped by this initializer.
 	/// @throws IllegalStateException if {@link #start()} has not been called.
-	fn get_future(&self) -> /* Java */ java::util::concurrent::Future /**/ {
+	fn get_future(&self) -> java::util::concurrent::Future {
 		if self.future == null {
 			return Err(IllegalStateException::new("start() must be called first!"));
 		}
@@ -212,7 +212,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @throws IllegalStateException if this initializer has already been
 	/// started.
-	fn set_external_executor(&mut self, external_executor: &/* Java */ java::util::concurrent::ExecutorService /**/) /* thrown(java.lang.IllegalStateException) */ {
+	fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ {
 		if self.is_started() {
 			return Err(IllegalStateException::new("Cannot set ExecutorService after start()!"));
 		}
@@ -247,16 +247,16 @@ impl org::apache::commons::lang3::concurrent::callable_background_initializer::C
 	/// Tests the passed in {@link Callable} and throws an exception if it is undefined.
 	/// @param callable the object to check.
 	/// @throws IllegalArgumentException if the {@link Callable} is <strong>null</strong>.
-	fn check_callable(&self, callable: &/* Java */ java::util::concurrent::Callable /**/) { Objects::requireNonNull(callable, "callable") }
+	fn check_callable(&self, callable: &java::util::concurrent::Callable) { Objects::requireNonNull(callable, "callable") }
 }
 
 impl<T> CallableBackgroundInitializer {
-	pub fn new(call: &/* Java */ java::util::concurrent::Callable /**/) -> org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
+	pub fn new(call: &java::util::concurrent::Callable) -> org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
 		self.check_callable(call);
 		self.callable = call;
 	}
 
-	pub fn new(call: &/* Java */ java::util::concurrent::Callable /**/, exec: &/* Java */ java::util::concurrent::ExecutorService /**/) -> org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
+	pub fn new(call: &java::util::concurrent::Callable, exec: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
 		super(exec);
 		self.check_callable(call);
 		self.callable = call;

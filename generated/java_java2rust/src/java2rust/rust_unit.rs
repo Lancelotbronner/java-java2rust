@@ -11,19 +11,19 @@ use java::util::StringJoiner;
 
 pub struct RustUnit {
 	jar: java2rust::rust_jar::RustJar,
-	path: /* Java */ java::nio::file::Path /**/,
+	path: java::nio::file::Path,
 	pkg: java2rust::rust_package::RustPackage,
 	java: com::github::javaparser::parse_result::ParseResult,
-	source: String,
+	source: java::lang::String,
 }
 
 impl RustUnit {
-	pub fn new(jar: &java2rust::rust_jar::RustJar, pkg: &java2rust::rust_package::RustPackage, path: &/* Java */ java::nio::file::Path /**/) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &java2rust::rust_jar::RustJar, pkg: &java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> java2rust::rust_unit::RustUnit {
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
 		this(jar, path, pkg, &parser.parse(path)?);
 	}
 
-	pub fn new(jar: &java2rust::rust_jar::RustJar, path: &/* Java */ java::nio::file::Path /**/, pkg: &java2rust::rust_package::RustPackage, java: &com::github::javaparser::parse_result::ParseResult) -> java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &java2rust::rust_jar::RustJar, path: &java::nio::file::Path, pkg: &java2rust::rust_package::RustPackage, java: &com::github::javaparser::parse_result::ParseResult) -> java2rust::rust_unit::RustUnit {
 		self.jar = jar;
 		self.path = path;
 		self.pkg = pkg;
@@ -59,7 +59,7 @@ impl RustUnit {
 		return !self.java.is_successful();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		let problems: StringJoiner = StringJoiner::new("\n");
 		for problem in self.java.get_problems() {
 			problems.add(&"// FIXME: %s".formatted(&problem.get_verbose_message()));

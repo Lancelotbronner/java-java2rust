@@ -37,14 +37,14 @@ pub trait TypeDeclaration: com::github::javaparser::ast::body::body_declaration:
 	/// @return is this type's parent a CompilationUnit?
 	fn is_top_level_type(&self) -> bool;
 	/// @return methods or constructors whose signatures match the passed signature.
-	fn get_callables_with_signature(&self, signature: &com::github::javaparser::ast::body::callable_declaration::Signature) -> Vec<com::github::javaparser::ast::body::callable_declaration::CallableDeclaration>;
+	fn get_callables_with_signature(&self, signature: &com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List;
 	/// Returns the fully qualified name of this type, derived only from information available in this compilation unit. (So no symbol solving happens.)
 	/// If the declared type is a local class declaration, it will return Optional.empty().
 	/// If the declared type is a local record declaration, it will return Optional.empty().
 	/// If the declared type is not contained in a compilation unit, it will return Optional.empty().
 	/// @see com.github.javaparser.ast.stmt.LocalClassDeclarationStmt
 	/// @see com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt
-	fn get_fully_qualified_name(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_fully_qualified_name(&self) -> java::util::Optional;
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_nested_type(&self) -> bool;
@@ -95,10 +95,10 @@ impl com::github::javaparser::ast::node::Node for TypeDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -189,7 +189,7 @@ impl com::github::javaparser::ast::node::Node for TypeDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -219,7 +219,7 @@ impl com::github::javaparser::ast::node::Node for TypeDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -247,7 +247,7 @@ impl com::github::javaparser::ast::node::Node for TypeDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration { self.accept(CloneVisitor::new(), null) as TypeDeclaration<?> }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel { JavaParserMetaModel::typeDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -255,7 +255,7 @@ impl com::github::javaparser::ast::node::Node for TypeDeclaration {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -403,36 +403,36 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for T
 	}
 	fn is_type_declaration(&self) -> bool { true }
 	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration { self }
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_type_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_type_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_field_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_method_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_type_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_record_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_callable_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_initializer_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_type_declaration(&self) -> java::util::Optional { Optional::of(self) }
 	fn is_record_declaration(&self) -> bool { false }
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
 impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for TypeDeclaration {
@@ -491,14 +491,14 @@ impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for T
 	/// @return is this type's parent a CompilationUnit?
 	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof CompilationUnit).orElse(false) }
 	/// @return methods or constructors whose signatures match the passed signature.
-	fn get_callables_with_signature(&self, signature: &com::github::javaparser::ast::body::callable_declaration::Signature) -> Vec<com::github::javaparser::ast::body::callable_declaration::CallableDeclaration> { self.get_members().stream().filter(|m| m instanceof CallableDeclaration).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&/* Java */ java::util::stream::Collectors /**/::toList()) }
+	fn get_callables_with_signature(&self, signature: &com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| m instanceof CallableDeclaration).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
 	/// Returns the fully qualified name of this type, derived only from information available in this compilation unit. (So no symbol solving happens.)
 	/// If the declared type is a local class declaration, it will return Optional.empty().
 	/// If the declared type is a local record declaration, it will return Optional.empty().
 	/// If the declared type is not contained in a compilation unit, it will return Optional.empty().
 	/// @see com.github.javaparser.ast.stmt.LocalClassDeclarationStmt
 	/// @see com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt
-	fn get_fully_qualified_name(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_fully_qualified_name(&self) -> java::util::Optional {
 		if self.is_top_level_type() {
 			return self.find_compilation_unit().map(|cu| cu.get_package_declaration().map(|pd| pd.get_name_as_string()).map(|pkg| format!("{pkg}.{a0 = self.get_name_as_string()}")).orElseGet(|| self.get_name_as_string()));
 		}
@@ -515,7 +515,7 @@ impl<T> TypeDeclaration {
 		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: String) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
 	}
 
@@ -562,7 +562,7 @@ impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_
 
 impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for TypeDeclaration<T> {}
 
-impl<T> /* Java */ java::lang::Cloneable /**/ for TypeDeclaration<T> {}
+impl<T> java::lang::Cloneable for TypeDeclaration<T> {}
 
 impl<T> com::github::javaparser::has_parent_node::HasParentNode for TypeDeclaration<T> {}
 

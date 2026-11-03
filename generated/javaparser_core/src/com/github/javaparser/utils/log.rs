@@ -10,21 +10,19 @@ use java::util::function::Supplier;
 pub struct Log;
 
 impl Log {
-	static CURRENT_ADAPTER: com::github::javaparser::utils::log::Adapter = SilentAdapter::new();
-
 	/// Change how logging is handled. You can set your own implementation that forwards to your logging library.
 	pub fn set_adapter(adapter: &com::github::javaparser::utils::log::Adapter) {
 		self.CURRENT_ADAPTER = adapter;
 	}
 
 	/// For logging information that may help solving a problem.
-	pub fn trace(format: String, args: &[/* Java */ java::util::function::Supplier /**/]) {
+	pub fn trace(format: &java::lang::String, args: &[java::util::function::Supplier]) {
 		self.CURRENT_ADAPTER.trace(&com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 
-	fn make_formatting_supplier(format: String, args: &[/* Java */ java::util::function::Supplier /**/]) -> /* Java */ java::util::function::Supplier /**/ {
+	fn make_formatting_supplier(format: &java::lang::String, args: &[java::util::function::Supplier]) -> java::util::function::Supplier {
 		return || {
-			let objects: [Option<()>; args.length] = [None; args.length];
+			let objects: [Option<Object>; args.length] = [None; args.length];
 			for i in 0..args.length {
 				objects[i] = args[i].get();
 			}
@@ -33,39 +31,41 @@ impl Log {
 	}
 
 	/// For logging things that are nice to see scrolling by.
-	pub fn info(format: String, args: &[/* Java */ java::util::function::Supplier /**/]) {
+	pub fn info(format: &java::lang::String, args: &[java::util::function::Supplier]) {
 		self.CURRENT_ADAPTER.info(&com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 
 	/// For drawing attention to an error.
-	pub fn error(throwable: &/* Java */ java::lang::Throwable /**/) {
+	pub fn error(throwable: &java::lang::Throwable) {
 		self.CURRENT_ADAPTER.error(|| throwable, || null);
 	}
 
 	/// For drawing attention to an error that you don't have an exception for.
-	pub fn error(throwable: &/* Java */ java::lang::Throwable /**/, format: String, args: &[/* Java */ java::util::function::Supplier /**/]) {
+	pub fn error(throwable: &java::lang::Throwable, format: &java::lang::String, args: &[java::util::function::Supplier]) {
 		self.CURRENT_ADAPTER.error(|| throwable, &com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 
 	/// For drawing attention to an error that you don't have an exception for.
-	pub fn error(format: String, args: &[/* Java */ java::util::function::Supplier /**/]) {
+	pub fn error(format: &java::lang::String, args: &[java::util::function::Supplier]) {
 		self.CURRENT_ADAPTER.error(|| null, &com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 }
+
+static CURRENT_ADAPTER: com::github::javaparser::utils::log::Adapter = SilentAdapter::new();
 
 /// This adapter logs to standard out and standard error.
 pub struct StandardOutStandardErrorAdapter;
 
 impl StandardOutStandardErrorAdapter {
-	pub fn info(&self, message_supplier: &/* Java */ java::util::function::Supplier /**/) {
+	pub fn info(&self, message_supplier: &java::util::function::Supplier) {
 		System::out.println(&message_supplier.get());
 	}
 
-	pub fn trace(&self, message_supplier: &/* Java */ java::util::function::Supplier /**/) {
+	pub fn trace(&self, message_supplier: &java::util::function::Supplier) {
 		System::out.println(&message_supplier.get());
 	}
 
-	pub fn error(&self, throwable_supplier: &/* Java */ java::util::function::Supplier /**/, message_supplier: &/* Java */ java::util::function::Supplier /**/) /* thrown(java.lang.AssertionError) */ {
+	pub fn error(&self, throwable_supplier: &java::util::function::Supplier, message_supplier: &java::util::function::Supplier) /* thrown(java.lang.AssertionError) */ {
 		let throwable: Throwable = throwable_supplier.get();
 		let message: String = message_supplier.get();
 		if message == null {
@@ -79,7 +79,7 @@ impl StandardOutStandardErrorAdapter {
 		}
 	}
 
-	fn print_stack_trace(&self, throwable: &/* Java */ java::lang::Throwable /**/) /* thrown(java.lang.AssertionError) */ {
+	fn print_stack_trace(&self, throwable: &java::lang::Throwable) /* thrown(java.lang.AssertionError) */ {
 		let r0 = 'try0: {
 			{ let sw: StringWriter = StringWriter::new();
 			let pw: PrintWriter = PrintWriter::new(sw); throwable.printStackTrace(pw);
@@ -102,20 +102,20 @@ impl com::github::javaparser::utils::log::Adapter for StandardOutStandardErrorAd
 pub struct SilentAdapter;
 
 impl SilentAdapter {
-	pub fn info(&self, message_supplier: &/* Java */ java::util::function::Supplier /**/) {}
+	pub fn info(&self, message_supplier: &java::util::function::Supplier) {}
 
-	pub fn trace(&self, message_supplier: &/* Java */ java::util::function::Supplier /**/) {}
+	pub fn trace(&self, message_supplier: &java::util::function::Supplier) {}
 
-	pub fn error(&self, throwable_supplier: &/* Java */ java::util::function::Supplier /**/, message_supplier: &/* Java */ java::util::function::Supplier /**/) {}
+	pub fn error(&self, throwable_supplier: &java::util::function::Supplier, message_supplier: &java::util::function::Supplier) {}
 }
 
 impl com::github::javaparser::utils::log::Adapter for SilentAdapter {}
 
 pub trait Adapter {
-	fn info(&self, message: &/* Java */ java::util::function::Supplier /**/);
+	fn info(&self, message: &java::util::function::Supplier);
 
-	fn trace(&self, message: &/* Java */ java::util::function::Supplier /**/);
+	fn trace(&self, message: &java::util::function::Supplier);
 
 	/// Both can supply a null.
-	fn error(&self, throwable_supplier: &/* Java */ java::util::function::Supplier /**/, message_supplier: &/* Java */ java::util::function::Supplier /**/);
+	fn error(&self, throwable_supplier: &java::util::function::Supplier, message_supplier: &java::util::function::Supplier);
 }

@@ -22,4 +22,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for TreeVisit
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for TreeVisitorValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for TreeVisitorValidator {}
+impl java::util::function::BiConsumer for TreeVisitorValidator {}

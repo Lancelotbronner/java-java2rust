@@ -58,4 +58,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java24Val
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java24Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java24Validator {}
+impl java::util::function::BiConsumer for Java24Validator {}

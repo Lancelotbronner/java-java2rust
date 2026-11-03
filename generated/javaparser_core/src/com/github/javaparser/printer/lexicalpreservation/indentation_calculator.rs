@@ -27,14 +27,14 @@ impl IndentationCalculator {
 	/// This method is used when we need to match existing indentation in the source code.
 	/// @param precedingElements elements before the current position
 	/// @return list of indentation elements (spaces/tabs) after the last newline, or empty list if no newline found
-	pub fn compute_from_preceding_elements(preceding_elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	pub fn compute_from_preceding_elements(preceding_elements: &java::util::List) -> java::util::List {
 		let eol_index: i32 = com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator::find_last_newline_index(preceding_elements);
 		// No newline found, return empty indentation
 		if eol_index < 0 {
 			return Collections::emptyList();
 		}
 		// Extract whitespace elements after the newline
-		let result: Vec<TextElement> = ArrayList::new();
+		let result: List<TextElement> = ArrayList::new();
 		for i in eol_index + 1..preceding_elements.size() {
 			let element: TextElement = preceding_elements.get(i);
 			if element.is_space_or_tab() {
@@ -55,8 +55,8 @@ impl IndentationCalculator {
 	/// extract just the indentation part.
 	/// @param precedingTokens tokens that precede the position
 	/// @return list of indentation elements (leading whitespace only)
-	pub fn extract_indentation_from_tokens(preceding_tokens: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
-		let indentation: Vec<TextElement> = ArrayList::new();
+	pub fn extract_indentation_from_tokens(preceding_tokens: &java::util::List) -> java::util::List {
+		let indentation: List<TextElement> = ArrayList::new();
 		for element in preceding_tokens {
 			if element.is_space_or_tab() {
 				indentation.add(element);
@@ -71,8 +71,8 @@ impl IndentationCalculator {
 	/// Creates a single indentation block of STANDARD_INDENTATION_SIZE spaces.
 	/// This is used when we need to add one level of indentation temporarily.
 	/// @return list containing STANDARD_INDENTATION_SIZE space elements
-	pub fn create_indentation_block() -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
-		let block: Vec<TextElement> = ArrayList::new(STANDARD_INDENTATION_SIZE);
+	pub fn create_indentation_block() -> java::util::List {
+		let block: List<TextElement> = ArrayList::new(STANDARD_INDENTATION_SIZE);
 		for i in 0..STANDARD_INDENTATION_SIZE {
 			block.add(TokenTextElement::new(GeneratedJavaParserConstants.SPACE, " "));
 		}
@@ -213,7 +213,7 @@ impl IndentationCalculator {
 	/// Finds the index of the last newline element in the list.
 	/// @param elements list to search
 	/// @return index of last newline, or -1 if not found
-	fn find_last_newline_index(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> i32 {
+	fn find_last_newline_index(elements: &java::util::List) -> i32 {
 		{
 			let mut i: i32 = elements.size() - 1;
 			while i >= 0 {
@@ -259,11 +259,11 @@ impl EnforcingContext {
 		return self.extra_characters > 0;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("EnforcingContext{startIndex={a0 = self.start_index}, extraCharacters={a1 = self.extra_characters}}");
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}

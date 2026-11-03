@@ -14,13 +14,13 @@ use java::util::stream::Collectors;
 pub struct InferenceVariableType {
 	id: i32,
 	corresponding_tp: com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration,
-	equivalent_types: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	equivalent_types: java::util::Set,
 	type_solver: com::github::javaparser::resolution::type_solver::TypeSolver,
-	super_types: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	super_types: java::util::Set,
 }
 
 impl InferenceVariableType {
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("InferenceVariableType{id={a0 = self.id}{a1 = '}'}");
 	}
 
@@ -28,11 +28,11 @@ impl InferenceVariableType {
 		self.correspondingTp = corresponding_tp;
 	}
 
-	pub fn register_equivalent_type(&self, type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) {
-		self.equivalentTypes.add(type_);
+	pub fn register_equivalent_type(&self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) {
+		self.equivalentTypes.add(r#type);
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -52,7 +52,7 @@ impl InferenceVariableType {
 		self.typeSolver = type_solver;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return format!("InferenceVariable_{a0 = self.id}");
 	}
 
@@ -60,9 +60,9 @@ impl InferenceVariableType {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn concrete_equivalent_types_also_indirectly(&self, considered: HashSet<com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType>, inference_variable_type: &com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType) -> HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	fn concrete_equivalent_types_also_indirectly(&self, considered: &java::util::Set, inference_variable_type: &com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType) -> java::util::Set {
 		considered.add(inference_variable_type);
-		let result: HashSet<ResolvedType> = HashSet::new();
+		let result: Set<ResolvedType> = HashSet::new();
 		result.addAll(&inference_variable_type.equivalentTypes.stream().filter(|t| !t.is_type_variable() && !(t instanceof InferenceVariableType)).collect(&Collectors::toSet()));
 		inference_variable_type.equivalentTypes.stream().filter(|t| t instanceof InferenceVariableType).forEach(|t| {
 			let ivt: InferenceVariableType = t as InferenceVariableType;
@@ -74,7 +74,7 @@ impl InferenceVariableType {
 	}
 
 	pub fn equivalent_type(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let concrete_equivalent: HashSet<ResolvedType> = self.concrete_equivalent_types_also_indirectly(HashSet::new(), self);
+		let concrete_equivalent: Set<ResolvedType> = self.concrete_equivalent_types_also_indirectly(HashSet::new(), self);
 		if concrete_equivalent.isEmpty() {
 			if self.corresponding_tp == null {
 				return ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object());
@@ -84,7 +84,7 @@ impl InferenceVariableType {
 		if concrete_equivalent.size() == 1 {
 			return concrete_equivalent.iterator().next();
 		}
-		let not_type_variables: HashSet<ResolvedType> = self.equivalent_types.stream().filter(|t| !t.is_type_variable() && !self.has_inference_variables(t)).collect(&Collectors::toSet());
+		let not_type_variables: Set<ResolvedType> = self.equivalent_types.stream().filter(|t| !t.is_type_variable() && !self.has_inference_variables(t)).collect(&Collectors::toSet());
 		if not_type_variables.size() == 1 {
 			return not_type_variables.iterator().next();
 		}
@@ -97,12 +97,12 @@ impl InferenceVariableType {
 		return Err(IllegalStateException::new(format!("Equivalent types are: {a0 = self.equivalent_types}")));
 	}
 
-	fn has_inference_variables(&self, type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if type_ instanceof InferenceVariableType {
+	fn has_inference_variables(&self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+		if r#type instanceof InferenceVariableType {
 			return true;
 		}
-		if type_.is_reference_type() {
-			let ref_type: ResolvedReferenceType = type_.as_reference_type()?;
+		if r#type.is_reference_type() {
+			let ref_type: ResolvedReferenceType = r#type.as_reference_type()?;
 			for t in ref_type.type_parameters_values() {
 				if self.has_inference_variables(t)? {
 					return true;
@@ -110,8 +110,8 @@ impl InferenceVariableType {
 			}
 			return false;
 		}
-		if type_.is_wildcard() {
-			let wildcard_type: ResolvedWildcard = type_.as_wildcard()?;
+		if r#type.is_wildcard() {
+			let wildcard_type: ResolvedWildcard = r#type.as_wildcard()?;
 			return self.has_inference_variables(&wildcard_type.get_bounded_type()?)?;
 		}
 		return false;

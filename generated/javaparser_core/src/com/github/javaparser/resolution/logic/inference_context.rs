@@ -11,8 +11,8 @@ use java::util::stream::Stream;
 pub struct InferenceContext {
 	next_inference_variable_id: i32 = 0,
 	type_solver: com::github::javaparser::resolution::type_solver::TypeSolver,
-	inference_variable_types: Vec<com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType>,
-	inference_variable_type_map: HashMap<String, com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType>,
+	inference_variable_types: java::util::List,
+	inference_variable_type_map: java::util::Map,
 }
 
 impl InferenceContext {
@@ -31,14 +31,14 @@ impl InferenceContext {
 	}
 
 	/// @return the actual with the inference variable inserted
-	pub fn add_pair(&self, target: &mut com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &mut com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn add_pair(&mut self, target: &mut com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &mut com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		target = self.place_inference_variables(target)?;
 		actual = self.place_inference_variables(actual)?;
 		self.register_correspondance(target, actual)?;
 		return target;
 	}
 
-	pub fn add_single(&self, actual: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn add_single(&mut self, actual: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.place_inference_variables(actual)?;
 	}
 
@@ -47,16 +47,16 @@ impl InferenceContext {
 			let formal_type_as_reference: ResolvedReferenceType = formal_type.as_reference_type()?;
 			let mut actual_type_as_reference: ResolvedReferenceType = actual_type.as_reference_type()?;
 			if !formal_type_as_reference.get_qualified_name().equals(&actual_type_as_reference.get_qualified_name()) {
-				let mut ancestors: Vec<ResolvedReferenceType> = actual_type_as_reference.get_all_ancestors();
+				let mut ancestors: List<ResolvedReferenceType> = actual_type_as_reference.get_all_ancestors();
 				/* final */ let formal_param_type_q_name: String = formal_type_as_reference.get_qualified_name();
 				// Interfaces do not extend the class Object,
 				// which means that if the formal parameter is of type Object,
 				// all types can match including the actual type.
-				let mut corresponding_formal_type: Vec<ResolvedType> = if "java.lang.Object".equals(formal_param_type_q_name) { Stream::concat(&ArrayList<ResolvedType>::new(&Arrays::asList(actual_type)).stream(), &ancestors.stream().map(|ancestor| ancestor.as_reference_type()).collect(&Collectors::toList()).stream()).collect(&Collectors::toList()) } else { ancestors.stream().filter(|a| a.get_qualified_name().equals(formal_param_type_q_name)).collect(&Collectors::toList()) };
+				let mut corresponding_formal_type: List<ResolvedType> = if "java.lang.Object".equals(formal_param_type_q_name) { Stream::concat(&ArrayList<ResolvedType>::new(&Arrays::asList(actual_type)).stream(), &ancestors.stream().map(|ancestor| ancestor.as_reference_type()).collect(&Collectors::toList()).stream()).collect(&Collectors::toList()) } else { ancestors.stream().filter(|a| a.get_qualified_name().equals(formal_param_type_q_name)).collect(&Collectors::toList()) };
 				if corresponding_formal_type.isEmpty() {
 					ancestors = formal_type_as_reference.get_all_ancestors();
 					/* final */ let actual_param_type_qname: String = actual_type_as_reference.get_qualified_name();
-					let corresponding_actual_type: Vec<ResolvedType> = ancestors.stream().filter(|a| a.get_qualified_name().equals(actual_param_type_qname)).collect(&Collectors::toList());
+					let corresponding_actual_type: List<ResolvedType> = ancestors.stream().filter(|a| a.get_qualified_name().equals(actual_param_type_qname)).collect(&Collectors::toList());
 					if corresponding_actual_type.isEmpty() {
 						return Err(ConflictingGenericTypesException::new(formal_type, actual_type));
 					}
@@ -146,60 +146,60 @@ impl InferenceContext {
 		}
 	}
 
-	fn place_inference_variables(&self, type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if type_.is_wildcard() {
-			if type_.as_wildcard()?.is_extends() {
-				return ResolvedWildcard::extends_bound(&self.place_inference_variables(&type_.as_wildcard()?.get_bounded_type()?)?);
+	fn place_inference_variables(&mut self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		if r#type.is_wildcard() {
+			if r#type.as_wildcard()?.is_extends() {
+				return ResolvedWildcard::extends_bound(&self.place_inference_variables(&r#type.as_wildcard()?.get_bounded_type()?)?);
 			}
-			if type_.as_wildcard()?.is_super() {
-				return ResolvedWildcard::super_bound(&self.place_inference_variables(&type_.as_wildcard()?.get_bounded_type()?)?);
+			if r#type.as_wildcard()?.is_super() {
+				return ResolvedWildcard::super_bound(&self.place_inference_variables(&r#type.as_wildcard()?.get_bounded_type()?)?);
 			}
-			return type_;
+			return r#type;
 		}
-		if type_.is_type_variable() {
-			return self.inference_variable_type_for_tp(&type_.as_type_parameter()?);
+		if r#type.is_type_variable() {
+			return self.inference_variable_type_for_tp(&r#type.as_type_parameter()?);
 		}
-		if type_.is_reference_type() {
-			return type_.as_reference_type()?.transform_type_parameters(|tp| self.place_inference_variables(tp)?);
+		if r#type.is_reference_type() {
+			return r#type.as_reference_type()?.transform_type_parameters(|tp| self.place_inference_variables(tp)?);
 		}
-		if type_.is_array() {
-			return ResolvedArrayType::new(&self.place_inference_variables(&type_.as_array_type()?.get_component_type())?);
+		if r#type.is_array() {
+			return ResolvedArrayType::new(&self.place_inference_variables(&r#type.as_array_type()?.get_component_type())?);
 		}
-		if type_.is_null() || type_.is_primitive() || type_.is_void() {
-			return type_;
+		if r#type.is_null() || r#type.is_primitive() || r#type.is_void() {
+			return r#type;
 		}
-		if type_.is_constraint() {
-			return ResolvedLambdaConstraintType::bound(&self.place_inference_variables(&type_.as_constraint_type()?.get_bound())?);
+		if r#type.is_constraint() {
+			return ResolvedLambdaConstraintType::bound(&self.place_inference_variables(&r#type.as_constraint_type()?.get_bound())?);
 		}
-		if type_ instanceof InferenceVariableType {
-			return type_;
+		if r#type instanceof InferenceVariableType {
+			return r#type;
 		}
-		return Err(UnsupportedOperationException::new(&type_.describe()));
+		return Err(UnsupportedOperationException::new(&r#type.describe()));
 	}
 
-	pub fn resolve(&self, type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if type_ instanceof InferenceVariableType {
-			let inference_variable_type: InferenceVariableType = type_ as InferenceVariableType;
+	pub fn resolve(&self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		if r#type instanceof InferenceVariableType {
+			let inference_variable_type: InferenceVariableType = r#type as InferenceVariableType;
 			return inference_variable_type.equivalent_type()?;
 		}
-		if type_.is_reference_type() {
-			return type_.as_reference_type()?.transform_type_parameters(|tp| self.resolve(tp)?);
+		if r#type.is_reference_type() {
+			return r#type.as_reference_type()?.transform_type_parameters(|tp| self.resolve(tp)?);
 		}
-		if type_.is_null() || type_.is_primitive() || type_.is_void() {
-			return type_;
+		if r#type.is_null() || r#type.is_primitive() || r#type.is_void() {
+			return r#type;
 		}
-		if type_.is_array() {
-			return ResolvedArrayType::new(&self.resolve(&type_.as_array_type()?.get_component_type())?);
+		if r#type.is_array() {
+			return ResolvedArrayType::new(&self.resolve(&r#type.as_array_type()?.get_component_type())?);
 		}
-		if type_.is_wildcard() {
-			if type_.as_wildcard()?.is_extends() {
-				return ResolvedWildcard::extends_bound(&self.resolve(&type_.as_wildcard()?.get_bounded_type()?)?);
+		if r#type.is_wildcard() {
+			if r#type.as_wildcard()?.is_extends() {
+				return ResolvedWildcard::extends_bound(&self.resolve(&r#type.as_wildcard()?.get_bounded_type()?)?);
 			}
-			if type_.as_wildcard()?.is_super() {
-				return ResolvedWildcard::super_bound(&self.resolve(&type_.as_wildcard()?.get_bounded_type()?)?);
+			if r#type.as_wildcard()?.is_super() {
+				return ResolvedWildcard::super_bound(&self.resolve(&r#type.as_wildcard()?.get_bounded_type()?)?);
 			}
-			return type_;
+			return r#type;
 		}
-		return Err(UnsupportedOperationException::new(&type_.describe()));
+		return Err(UnsupportedOperationException::new(&r#type.describe()));
 	}
 }

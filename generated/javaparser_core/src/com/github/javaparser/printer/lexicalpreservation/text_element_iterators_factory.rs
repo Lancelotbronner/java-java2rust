@@ -5,7 +5,7 @@ use java::util::List;
 struct TextElementIteratorsFactory;
 
 impl TextElementIteratorsFactory {
-	fn reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) -> /* Java */ java::util::Iterator /**/ {
+	fn reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) -> java::util::Iterator {
 		let text_element: TextElement = node_text.get_text_element(index);
 		if text_element instanceof TokenTextElement {
 			return Anon::new(text_element as TokenTextElement);
@@ -18,12 +18,12 @@ impl TextElementIteratorsFactory {
 		return Err(IllegalArgumentException::new());
 	}
 
-	pub fn reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> /* Java */ java::util::Iterator /**/ {
+	pub fn reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::Iterator {
 		return com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::partial_reverse_iterator(node_text, node_text.number_of_elements() - 1);
 	}
 
-	pub fn partial_reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, from_index: i32) -> /* Java */ java::util::Iterator /**/ {
-		let elements: Vec<Iterator<TokenTextElement>> = LinkedList::new();
+	pub fn partial_reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, from_index: i32) -> java::util::Iterator {
+		let elements: List<Iterator<TokenTextElement>> = LinkedList::new();
 		{
 			let mut i: i32 = from_index;
 			while i >= 0 {
@@ -37,14 +37,14 @@ impl TextElementIteratorsFactory {
 
 struct CascadingIterator<E> {
 	next_provider: com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider,
-	current: /* Java */ java::util::Iterator /**/,
-	next: /* Java */ java::util::Iterator /**/,
+	current: java::util::Iterator,
+	next: java::util::Iterator,
 	last_returned_from_current: bool = false,
 	last_returned_from_next: bool = false,
 }
 
 impl<E> CascadingIterator {
-	pub fn new(current: &/* Java */ java::util::Iterator /**/, next_provider: &com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::CascadingIterator {
+	pub fn new(current: &java::util::Iterator, next_provider: &com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::CascadingIterator {
 		self.nextProvider = next_provider;
 		self.current = current;
 	}
@@ -86,10 +86,10 @@ impl<E> CascadingIterator {
 	}
 }
 
-impl<E> /* Java */ java::util::Iterator /**/ for CascadingIterator<E> {}
+impl<E> java::util::Iterator for CascadingIterator<E> {}
 
 trait Provider<E> {
-	fn provide(&self) -> /* Java */ java::util::Iterator /**/;
+	fn provide(&self) -> java::util::Iterator;
 }
 
 struct EmptyIterator<E>;
@@ -104,7 +104,7 @@ impl<E> EmptyIterator {
 	}
 }
 
-impl<E> /* Java */ java::util::Iterator /**/ for EmptyIterator<E> {}
+impl<E> java::util::Iterator for EmptyIterator<E> {}
 
 struct SingleElementIterator<E> {
 	element: E,
@@ -128,15 +128,15 @@ impl<E> SingleElementIterator {
 	pub fn remove(&self) {}
 }
 
-impl<E> /* Java */ java::util::Iterator /**/ for SingleElementIterator<E> {}
+impl<E> java::util::Iterator for SingleElementIterator<E> {}
 
 struct ComposedIterator<E> {
-	elements: Vec</* Java */ java::util::Iterator /**/>,
+	elements: java::util::List,
 	curr_index: i32,
 }
 
 impl<E> ComposedIterator {
-	fn new(elements: Vec</* Java */ java::util::Iterator /**/>) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::ComposedIterator {
+	fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::ComposedIterator {
 		self.elements = elements;
 		self.curr_index = 0;
 	}
@@ -152,7 +152,7 @@ impl<E> ComposedIterator {
 		return self.has_next();
 	}
 
-	pub fn next(&self) -> E {
+	pub fn next(&mut self) -> E {
 		if !self.has_next() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -164,7 +164,7 @@ impl<E> ComposedIterator {
 	}
 }
 
-impl<E> /* Java */ java::util::Iterator /**/ for ComposedIterator<E> {}
+impl<E> java::util::Iterator for ComposedIterator<E> {}
 
 struct Anon;
 

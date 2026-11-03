@@ -10,7 +10,7 @@ impl Reflection {
 	/// @param obj   The argument of the get call.
 	/// @return The result of the get call.
 	/// @throws IllegalArgumentException Thrown after catching {@link IllegalAccessException}.
-	fn get_unchecked(field: &/* Java */ java::lang::reflect::Field /**/, obj: ()) -> () {
+	fn get_unchecked(field: &java::lang::reflect::Field, obj: &java::lang::Object) -> java::lang::Object {
 		let r0 = 'try0: {
 			return Objects::requireNonNull(field, "field").get(obj);
 			break 'try0 Ok(());

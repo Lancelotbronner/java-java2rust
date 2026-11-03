@@ -38,7 +38,7 @@ pub struct AbstractCharStream {
 }
 
 impl AbstractCharStream {
-	pub static DEFAULT_BUF_SIZE: i32 = 4096;
+	pub const DEFAULT_BUF_SIZE: i32 = 4096;
 
 	fn hexval(c: u16) -> i32 {
 		match c {
@@ -322,7 +322,7 @@ impl AbstractCharStream {
 		}
 	}
 
-	pub fn get_image(&self) -> String {
+	pub fn get_image(&self) -> java::lang::String {
 		if self.bufpos >= self.token_begin {
 			// from tokenBegin to bufpos
 			return String::new(self.buffer, self.token_begin, self.bufpos - self.token_begin + 1);

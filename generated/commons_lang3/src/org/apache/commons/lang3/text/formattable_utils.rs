@@ -16,7 +16,7 @@ use crate::org::apache::commons::lang3::Validate;
 pub struct FormattableUtils;
 
 impl FormattableUtils {
-	static SIMPLEST_FORMAT: String = "%s";
+	const SIMPLEST_FORMAT: java::lang::String = "%s";
 
 	/// Handles the common {@link Formattable} operations of truncate-pad-append,
 	/// with no ellipsis on precision overflow, and padding width underflow with
@@ -27,7 +27,7 @@ impl FormattableUtils {
 	/// @param width  the width of the output, see {@link Formattable}.
 	/// @param precision  the precision of the output, see {@link Formattable}.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &/* Java */ java::lang::CharSequence /**/, formatter: &/* Java */ java::util::Formatter /**/, flags: i32, width: i32, precision: i32) -> /* Java */ java::util::Formatter /**/ {
+	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32) -> java::util::Formatter {
 		return org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', null);
 	}
 
@@ -40,7 +40,7 @@ impl FormattableUtils {
 	/// @param precision  the precision of the output, see {@link Formattable}.
 	/// @param padChar  the pad character to use.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &/* Java */ java::lang::CharSequence /**/, formatter: &/* Java */ java::util::Formatter /**/, flags: i32, width: i32, precision: i32, pad_char: u16) -> /* Java */ java::util::Formatter /**/ {
+	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, pad_char: u16) -> java::util::Formatter {
 		return org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, pad_char, null);
 	}
 
@@ -54,7 +54,7 @@ impl FormattableUtils {
 	/// @param ellipsis  the ellipsis to use when precision dictates truncation, null or
 	/// empty causes a hard truncation.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &/* Java */ java::lang::CharSequence /**/, formatter: &/* Java */ java::util::Formatter /**/, flags: i32, width: i32, precision: i32, pad_char: u16, ellipsis: &/* Java */ java::lang::CharSequence /**/) -> /* Java */ java::util::Formatter /**/ {
+	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, pad_char: u16, ellipsis: &java::lang::CharSequence) -> java::util::Formatter {
 		Validate::is_true(ellipsis == null || precision < 0 || ellipsis.length() <= precision, "Specified ellipsis '%1$s' exceeds precision of %2$s", ellipsis, &Integer::valueOf(precision))?;
 		/* final */ let buf: StringBuilder = StringBuilder::new(seq);
 		if precision >= 0 && precision < seq.length() {
@@ -79,7 +79,7 @@ impl FormattableUtils {
 	/// @param ellipsis  the ellipsis to use when precision dictates truncation, null or
 	/// empty causes a hard truncation.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &/* Java */ java::lang::CharSequence /**/, formatter: &/* Java */ java::util::Formatter /**/, flags: i32, width: i32, precision: i32, ellipsis: &/* Java */ java::lang::CharSequence /**/) -> /* Java */ java::util::Formatter /**/ {
+	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, ellipsis: &java::lang::CharSequence) -> java::util::Formatter {
 		return org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', ellipsis)?;
 	}
 
@@ -87,7 +87,7 @@ impl FormattableUtils {
 	/// {@link Formattable}.
 	/// @param formattable  the instance to convert to a string, not null.
 	/// @return the resulting string, not null.
-	pub fn to_string(formattable: &/* Java */ java::util::Formattable /**/) -> String {
+	pub fn to_string(formattable: &java::util::Formattable) -> java::lang::String {
 		return String::format(self.SIMPLEST_FORMAT, formattable);
 	}
 

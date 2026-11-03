@@ -10,13 +10,13 @@ pub struct LineEndingProcessingProvider {
 	_data: &[u16],
 	_len: i32 = 0,
 	_pos: i32 = 0,
-	eol_counts: HashMap<LineSeparator, i32>,
+	eol_counts: java::util::Map,
 }
 
 impl LineEndingProcessingProvider {
-	static EOF: i32 = -1;
+	const EOF: i32 = -1;
 
-	static DEFAULT_BUFFER_SIZE: i32 = 2048;
+	const DEFAULT_BUFFER_SIZE: i32 = 2048;
 
 	pub fn new(input: &com::github::javaparser::provider::Provider) -> com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
 		this(self.DEFAULT_BUFFER_SIZE, input);
@@ -60,7 +60,7 @@ impl LineEndingProcessingProvider {
 		return self._data[self._pos += 1 /* check: UnaryExpr */];
 	}
 
-	pub fn read(&self, buffer: &[u16], offset: i32, len: i32) -> i32 {
+	pub fn read(&mut self, buffer: &[u16], offset: i32, len: i32) -> i32 {
 		let mut pos: i32 = offset;
 		let stop: i32 = offset + len;
 		let mut previous_line_separator: LineSeparator = null;
@@ -102,6 +102,6 @@ impl LineEndingProcessingProvider {
 
 impl com::github::javaparser::provider::Provider for LineEndingProcessingProvider {}
 
-impl /* Java */ java::io::Closeable /**/ for LineEndingProcessingProvider {}
+impl java::io::Closeable for LineEndingProcessingProvider {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for LineEndingProcessingProvider {}
+impl java::lang::AutoCloseable for LineEndingProcessingProvider {}

@@ -59,4 +59,4 @@ pub mod suppliers;
 pub mod to_boolean_bi_function;
 pub mod tri_consumer;
 pub mod tri_function;
-pub mod package-info;
+pub mod package_info;

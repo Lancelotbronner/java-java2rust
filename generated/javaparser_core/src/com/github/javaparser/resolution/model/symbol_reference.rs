@@ -25,7 +25,7 @@ impl<S: com::github::javaparser::resolution::declarations::resolved_declaration:
 
 	/// Create an unsolved reference specifying the type of the value expected.
 	/// @deprecated Consider using {@link #unsolved()} instead.
-	pub fn unsolved<S: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, S2: S>(clazz: &/* Java */ java::lang::Class /**/) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn unsolved<S: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, S2: S>(clazz: &java::lang::Class) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		return com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
 	}
 
@@ -35,8 +35,8 @@ impl<S: com::github::javaparser::resolution::declarations::resolved_declaration:
 	/// @return The adapted symbol reference.
 	/// @param <I> The Symbol Reference before adapting.
 	/// @param <O> The Symbol Reference after adapting.
-	pub fn adapt<I: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, O: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration>(ref_: &com::github::javaparser::resolution::model::symbol_reference::SymbolReference, clazz: &/* Java */ java::lang::Class /**/) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let declaration: Optional<I> = ref_.get_declaration();
+	pub fn adapt<I: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, O: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration>(r#ref: &com::github::javaparser::resolution::model::symbol_reference::SymbolReference, clazz: &java::lang::Class) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+		let declaration: Optional<I> = r#ref.get_declaration();
 		if declaration.isPresent() {
 			let symbol: I = declaration.get();
 			if clazz.isInstance(symbol) {
@@ -52,7 +52,7 @@ impl<S: com::github::javaparser::resolution::declarations::resolved_declaration:
 
 	/// Get the declaration associated with the Symbol.
 	/// @return an {@link Optional} with a present value if the symbol is solved, otherwise an empty {@link Optional}.
-	pub fn get_declaration(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_declaration(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.corresponding_declaration);
 	}
 
@@ -66,7 +66,7 @@ impl<S: com::github::javaparser::resolution::declarations::resolved_declaration:
 		return self.get_declaration().isPresent();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("SymbolReference{{a0 = self.corresponding_declaration}}");
 	}
 }

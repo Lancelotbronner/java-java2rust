@@ -57,10 +57,10 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	fn set_comment(&self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -133,11 +133,11 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self)nullnull
+	fn remove(&mut self)nullnull
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -146,7 +146,7 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -156,8 +156,8 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::comments::block_comment::BlockComment { self.accept(CloneVisitor::new(), null) as BlockComment }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel { JavaParserMetaModel::blockCommentMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -168,7 +168,7 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	fn find_root_node(&self)nullnull
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self)nullnull
@@ -252,14 +252,14 @@ impl com::github::javaparser::ast::comments::comment::Comment for BlockComment {
 	fn as_block_comment(&self) -> com::github::javaparser::ast::comments::block_comment::BlockComment { self }
 	fn is_javadoc_comment(&self)nullnull
 	fn as_javadoc_comment(&self)nullnull
-	fn if_block_comment(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_block_comment(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_javadoc_comment(&self, action: null)nullnull
 	fn if_line_comment(&self, action: null)nullnull
-	fn to_block_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_block_comment(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_javadoc_comment(&self)nullnull
 	fn to_line_comment(&self)nullnull
-	fn get_header(&self) -> String { "/*" }
-	fn get_footer(&self) -> String { "*/" }
+	fn get_header(&self) -> java::lang::String { "/*" }
+	fn get_footer(&self) -> java::lang::String { "*/" }
 	/*
 	     * Returns the content of the comment with header and footer
 	     */
@@ -284,17 +284,17 @@ impl BlockComment {
 		this(null, "empty");
 	}
 
-	pub fn new(content: String) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
+	pub fn new(content: &java::lang::String) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
 		this(null, content);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, content: String) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
 		super(token_range, content);
 		self.custom_initialization();
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for BlockComment {}
+impl java::lang::Cloneable for BlockComment {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for BlockComment {}
 

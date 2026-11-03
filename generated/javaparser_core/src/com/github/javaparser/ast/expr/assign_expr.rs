@@ -74,10 +74,10 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -153,8 +153,8 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self)nullnull
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -176,7 +176,7 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -189,8 +189,8 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr { self.accept(CloneVisitor::new(), null) as AssignExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel { JavaParserMetaModel::assignExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -198,7 +198,7 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -350,7 +350,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
 	fn if_array_access_expr(&self, action: null)nullnull
 	fn if_array_creation_expr(&self, action: null)nullnull
 	fn if_array_initializer_expr(&self, action: null)nullnull
-	fn if_assign_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_assign_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_binary_expr(&self, action: null)nullnull
 	fn if_boolean_literal_expr(&self, action: null)nullnull
 	fn if_cast_expr(&self, action: null)nullnull
@@ -386,7 +386,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
 	fn to_array_access_expr(&self)nullnull
 	fn to_array_creation_expr(&self)nullnull
 	fn to_array_initializer_expr(&self)nullnull
-	fn to_assign_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_assign_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_binary_expr(&self)nullnull
 	fn to_boolean_literal_expr(&self)nullnull
 	fn to_cast_expr(&self)nullnull
@@ -548,7 +548,7 @@ impl AssignExpr {
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for AssignExpr {}
+impl java::lang::Cloneable for AssignExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for AssignExpr {}
 
@@ -576,7 +576,7 @@ pub enum Operator {
 }
 
 impl Operator {
-	pub fn code_representation(self) -> String {
+	pub fn code_representation(self) -> java::lang::String {
 		match self {
 			Operator::Assign => "=",
 			Operator::Plus => "+=",
@@ -593,11 +593,11 @@ impl Operator {
 		}
 	}
 
-	pub fn as_string(&self) -> String {
+	pub fn as_string(&self) -> java::lang::String {
 		return self.code_representation;
 	}
 
-	pub fn to_binary_operator(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn to_binary_operator(&self) -> java::util::Optional {
 		match self {
 			Operator::Plus => Optional::of(BinaryExpr::Operator::PLUS),
 			Operator::Minus => Optional::of(BinaryExpr::Operator::MINUS),

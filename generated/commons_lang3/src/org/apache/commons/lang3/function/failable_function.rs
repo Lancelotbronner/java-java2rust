@@ -6,7 +6,7 @@ use java::util::function::Function;
 /// @param <R> Return type.
 /// @param <E> The type of thrown exception or error.
 /// @since 3.11
-pub trait FailableFunction<T, R, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableFunction<T, R, E: java::lang::Throwable> {
 	/// Starts a fluent chain like {@code function(foo::bar).andThen(...).andThen(...).apply(...);}
 	/// @param <T> Input type.
 	/// @param <R> Return type.
@@ -14,7 +14,7 @@ pub trait FailableFunction<T, R, E: /* Java */ java::lang::Throwable /**/> {
 	/// @param function   the argument to return.
 	/// @return the argument
 	/// @since 3.14.0
-	fn function<T, R, E: /* Java */ java::lang::Throwable /**/>(function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn function<T, R, E: java::lang::Throwable>(function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return function;
 	}
 
@@ -22,7 +22,7 @@ pub trait FailableFunction<T, R, E: /* Java */ java::lang::Throwable /**/> {
 	/// @param <T> the type of the input and output objects to the function
 	/// @param <E> The type of thrown exception or error.
 	/// @return a function that always returns its input argument
-	fn identity<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn identity<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return |t| t;
 	}
 
@@ -31,7 +31,7 @@ pub trait FailableFunction<T, R, E: /* Java */ java::lang::Throwable /**/> {
 	/// @param <R> Return type.
 	/// @param <E> The type of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, R, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn nop<T, R, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return self.NOP;
 	}
 

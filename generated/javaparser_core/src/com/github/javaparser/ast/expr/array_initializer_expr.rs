@@ -66,10 +66,10 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -174,7 +174,7 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -196,7 +196,7 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr { self.accept(CloneVisitor::new(), null) as ArrayInitializerExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel { JavaParserMetaModel::arrayInitializerExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -353,7 +353,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayInitial
 	fn if_annotation_expr(&self, action: null)nullnull
 	fn if_array_access_expr(&self, action: null)nullnull
 	fn if_array_creation_expr(&self, action: null)nullnull
-	fn if_array_initializer_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_array_initializer_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_assign_expr(&self, action: null)nullnull
 	fn if_binary_expr(&self, action: null)nullnull
 	fn if_boolean_literal_expr(&self, action: null)nullnull
@@ -389,7 +389,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayInitial
 	fn to_annotation_expr(&self)nullnull
 	fn to_array_access_expr(&self)nullnull
 	fn to_array_creation_expr(&self)nullnull
-	fn to_array_initializer_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_array_initializer_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_assign_expr(&self)nullnull
 	fn to_binary_expr(&self)nullnull
 	fn to_boolean_literal_expr(&self)nullnull
@@ -526,7 +526,7 @@ impl ArrayInitializerExpr {
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for ArrayInitializerExpr {}
+impl java::lang::Cloneable for ArrayInitializerExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ArrayInitializerExpr {}
 

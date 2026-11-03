@@ -5,13 +5,11 @@ use java::util::function::Supplier;
 pub struct Suppliers;
 
 impl Suppliers {
-	static NUL: /* Java */ java::util::function::Supplier /**/ = || null;
-
 	/// Null-safe call to {@link Supplier#get()}.
 	/// @param <T> the type of results supplied by this supplier.
 	/// @param supplier the supplier or null.
 	/// @return Result of {@link Supplier#get()} or null.
-	pub fn get<T>(supplier: &/* Java */ java::util::function::Supplier /**/) -> T {
+	pub fn get<T>(supplier: &java::util::function::Supplier) -> T {
 		return if supplier == null { null } else { supplier.get() };
 	}
 
@@ -22,10 +20,12 @@ impl Suppliers {
 	/// @param <T> Supplied type.
 	/// @return The NUL singleton.
 	/// @since 3.14.0
-	pub fn nul<T>() -> /* Java */ java::util::function::Supplier /**/ {
+	pub fn nul<T>() -> java::util::function::Supplier {
 		return self.NUL;
 	}
 
 	pub fn new() -> org::apache::commons::lang3::function::suppliers::Suppliers {// empty
 	}
 }
+
+static NUL: java::util::function::Supplier = || null;

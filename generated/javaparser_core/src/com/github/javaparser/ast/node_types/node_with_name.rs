@@ -12,12 +12,12 @@ pub trait NodeWithName<N: com::github::javaparser::ast::node::Node> {
 
 	fn set_name(&self, name: &com::github::javaparser::ast::expr::name::Name) -> N;
 
-	fn set_name(&self, name: String) -> N {
+	fn set_name(&self, name: &java::lang::String) -> N {
 		com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
 		return self.set_name(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(name));
 	}
 
-	fn get_name_as_string(&self) -> String {
+	fn get_name_as_string(&self) -> java::lang::String {
 		return self.get_name().as_string();
 	}
 }

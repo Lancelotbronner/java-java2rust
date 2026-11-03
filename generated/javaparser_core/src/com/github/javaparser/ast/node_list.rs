@@ -20,9 +20,9 @@ use java::util::stream::Stream;
 /// This way, a NodeList does not create an extra level inside the AST.
 /// @param <N> the type of nodes contained.
 pub struct NodeList<N> {
-	inner_list: Vec<N>,
+	inner_list: java::util::List,
 	parent_node: com::github::javaparser::ast::node::Node,
-	observers: Vec<com::github::javaparser::ast::observer::ast_observer::AstObserver>,
+	observers: java::util::List,
 }
 
 impl<N> NodeList {
@@ -30,7 +30,7 @@ impl<N> NodeList {
 		self.parent_node = null;
 	}
 
-	pub fn new(n: &/* Java */ java::util::Collection /**/) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn new(n: &java::util::Collection) -> com::github::javaparser::ast::node_list::NodeList {
 		self.add_all(n);
 	}
 
@@ -74,7 +74,7 @@ impl<N> NodeList {
 		return node_list;
 	}
 
-	pub fn node_list<X>(nodes: &/* Java */ java::util::Collection /**/) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn node_list<X>(nodes: &java::util::Collection) -> com::github::javaparser::ast::node_list::NodeList {
 		/* final */ let node_list: NodeList<X> = NodeList::new();
 		node_list.add_all(nodes);
 		return node_list;
@@ -98,7 +98,7 @@ impl<N> NodeList {
 		return self.inner_list.get(i);
 	}
 
-	pub fn iterator(&self) -> /* Java */ java::util::Iterator /**/ {
+	pub fn iterator(&self) -> java::util::Iterator {
 		// Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
 		return NodeListIterator::new(self.inner_list);
 	}
@@ -129,7 +129,7 @@ impl<N> NodeList {
 		return self.inner_list.isEmpty();
 	}
 
-	pub fn sort(&self, comparator: &/* Java */ java::util::Comparator /**/) {
+	pub fn sort(&self, comparator: &java::util::Comparator) {
 		self.inner_list.sort(comparator);
 	}
 
@@ -180,7 +180,7 @@ impl<N> NodeList {
 	}
 
 	/// @return the first node, or empty if the list is empty.
-	pub fn get_first(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_first(&self) -> java::util::Optional {
 		if self.is_empty() {
 			return Optional::empty();
 		}
@@ -188,14 +188,14 @@ impl<N> NodeList {
 	}
 
 	/// @return the last node, or empty if the list is empty.
-	pub fn get_last(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_last(&self) -> java::util::Optional {
 		if self.is_empty() {
 			return Optional::empty();
 		}
 		return Optional::of(&self.get(self.size() - 1));
 	}
 
-	pub fn get_parent_node(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_parent_node(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.parent_node);
 	}
 
@@ -221,17 +221,17 @@ impl<N> NodeList {
 	}
 
 	/// @see java.lang.Iterable#forEach(java.util.function.Consumer)
-	pub fn for_each(&self, action: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn for_each(&self, action: &java::util::function::Consumer) {
 		self.inner_list.forEach(action);
 	}
 
 	/// @see java.util.List#contains(java.lang.Object)
-	pub fn contains(&self, o: ()) -> bool {
+	pub fn contains(&self, o: &java::lang::Object) -> bool {
 		return self.inner_list.contains(o);
 	}
 
 	/// @see java.util.List#toArray()
-	pub fn to_array(&self) -> &[()] {
+	pub fn to_array(&self) -> &[java::lang::Object] {
 		return self.inner_list.toArray();
 	}
 
@@ -241,7 +241,7 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#remove(java.lang.Object)
-	pub fn remove(&self, o: ()) -> bool {
+	pub fn remove(&self, o: &java::lang::Object) -> bool {
 		if o instanceof Node {
 			return self.remove(o as Node);
 		}
@@ -249,18 +249,18 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#containsAll(java.util.Collection)
-	pub fn contains_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn contains_all(&self, c: &java::util::Collection) -> bool {
 		return self.inner_list.containsAll(c);
 	}
 
 	/// @see java.util.List#addAll(java.util.Collection)
-	pub fn add_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn add_all(&self, c: &java::util::Collection) -> bool {
 		c.forEach(self::add);
 		return !c.isEmpty();
 	}
 
 	/// @see java.util.List#addAll(int, java.util.Collection)
-	pub fn add_all(&self, mut index: i32, c: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn add_all(&self, mut index: i32, c: &java::util::Collection) -> bool {
 		for e in c {
 			self.add(index += 1 /* check: UnaryExpr */, e);
 		}
@@ -268,7 +268,7 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#removeAll(java.util.Collection)
-	pub fn remove_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn remove_all(&self, c: &java::util::Collection) -> bool {
 		let mut changed: bool = false;
 		for e in c {
 			changed = self.remove(e) || changed;
@@ -277,7 +277,7 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#retainAll(java.util.Collection)
-	pub fn retain_all(&self, c: &/* Java */ java::util::Collection /**/) -> bool {
+	pub fn retain_all(&self, c: &java::util::Collection) -> bool {
 		let mut changed: bool = false;
 		for e in self.stream().filter(|it| !c.contains(it)).toArray() {
 			if !c.contains(e) {
@@ -288,14 +288,14 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#replaceAll(java.util.function.UnaryOperator)
-	pub fn replace_all(&self, operator: &/* Java */ java::util::function::UnaryOperator /**/) {
+	pub fn replace_all(&self, operator: &java::util::function::UnaryOperator) {
 		for i in 0..self.size() {
 			.set(i, &operator.apply(&self.get(i)));
 		}
 	}
 
 	/// @see java.util.Collection#removeIf(java.util.function.Predicate)
-	pub fn remove_if(&self, filter: &/* Java */ java::util::function::Predicate /**/) -> bool {
+	pub fn remove_if(&self, filter: &java::util::function::Predicate) -> bool {
 		let mut changed: bool = false;
 		for e in self.stream().filter(filter).toArray() {
 			changed = self.remove(e) || changed;
@@ -311,7 +311,7 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#equals(java.lang.Object)
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		return self.inner_list.equals(o);
 	}
 
@@ -321,39 +321,39 @@ impl<N> NodeList {
 	}
 
 	/// @see java.util.List#indexOf(java.lang.Object)
-	pub fn index_of(&self, o: ()) -> i32 {
+	pub fn index_of(&self, o: &java::lang::Object) -> i32 {
 		return self.inner_list.indexOf(o);
 	}
 
 	/// @see java.util.List#lastIndexOf(java.lang.Object)
-	pub fn last_index_of(&self, o: ()) -> i32 {
+	pub fn last_index_of(&self, o: &java::lang::Object) -> i32 {
 		return self.inner_list.lastIndexOf(o);
 	}
 
 	/// @see java.util.List#listIterator()
-	pub fn list_iterator(&self) -> /* Java */ java::util::ListIterator /**/ {
+	pub fn list_iterator(&self) -> java::util::ListIterator {
 		// Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
 		return NodeListIterator::new(self.inner_list);
 	}
 
 	/// @see java.util.List#listIterator(int)
-	pub fn list_iterator(&self, index: i32) -> /* Java */ java::util::ListIterator /**/ {
+	pub fn list_iterator(&self, index: i32) -> java::util::ListIterator {
 		// Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
 		return NodeListIterator::new(self.inner_list, index);
 	}
 
 	/// @see java.util.Collection#parallelStream()
-	pub fn parallel_stream(&self) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn parallel_stream(&self) -> java::util::stream::Stream {
 		return self.inner_list.parallelStream();
 	}
 
 	/// @see java.util.List#subList(int, int)
-	pub fn sub_list(&self, from_index: i32, to_index: i32) -> Vec<N> {
+	pub fn sub_list(&self, from_index: i32, to_index: i32) -> java::util::List {
 		return self.inner_list.subList(from_index, to_index);
 	}
 
 	/// @see java.util.List#spliterator()
-	pub fn spliterator(&self) -> /* Java */ java::util::Spliterator /**/ {
+	pub fn spliterator(&self) -> java::util::Spliterator {
 		return self.inner_list.spliterator();
 	}
 
@@ -399,20 +399,20 @@ impl<N> NodeList {
 		return !self.is_empty();
 	}
 
-	pub fn if_non_empty(&self, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn if_non_empty(&self, consumer: &java::util::function::Consumer) {
 		if self.is_non_empty() {
 			consumer.accept(self);
 		}
 	}
 
-	pub fn to_node_list<T>() -> /* Java */ java::util::stream::Collector /**/ {
+	pub fn to_node_list<T>() -> java::util::stream::Collector {
 		return Collector::of(NodeList::new, NodeList::add, |left, right| {
 			left.add_all(right);
 			return left;
 		});
 	}
 
-	fn set_as_parent_node_of(&self, child_nodes: Vec<com::github::javaparser::ast::node::Node>) {
+	fn set_as_parent_node_of(&self, child_nodes: &java::util::List) {
 		if child_nodes != null {
 			for current in child_nodes {
 				current.set_parent_node(&self.get_parent_node_for_children());
@@ -426,20 +426,20 @@ impl<N> NodeList {
 		}
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.inner_list.stream().map(Node::toString).collect(&Collectors::joining(", ", "[", "]"));
 	}
 }
 
-impl<N> Vec<N> for NodeList<N> {}
+impl<N> java::util::List for NodeList<N> {}
 
-impl<N> /* Java */ java::util::SequencedCollection /**/ for NodeList<N> {}
+impl<N> java::util::SequencedCollection for NodeList<N> {}
 
-impl<N> /* Java */ java::util::Collection /**/ for NodeList<N> {}
+impl<N> java::util::Collection for NodeList<N> {}
 
-impl<N> /* Java */ java::lang::Iterable /**/ for NodeList<N> {}
+impl<N> java::lang::Iterable for NodeList<N> {}
 
-impl<N> /* Java */ java::lang::Iterable /**/ for NodeList<N> {}
+impl<N> java::lang::Iterable for NodeList<N> {}
 
 impl<N> com::github::javaparser::has_parent_node::HasParentNode for NodeList<N> {}
 
@@ -450,16 +450,16 @@ impl<N> com::github::javaparser::ast::visitor::visitable::Visitable for NodeList
 impl<N> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
 
 struct NodeListIterator {
-	iterator: /* Java */ java::util::ListIterator /**/,
+	iterator: java::util::ListIterator,
 	current: N = null,
 }
 
 impl NodeListIterator {
-	pub fn new(list: Vec<N>) -> com::github::javaparser::ast::node_list::NodeListIterator {
+	pub fn new(list: &java::util::List) -> com::github::javaparser::ast::node_list::NodeListIterator {
 		self.iterator = list.listIterator();
 	}
 
-	pub fn new(list: Vec<N>, index: i32) -> com::github::javaparser::ast::node_list::NodeListIterator {
+	pub fn new(list: &java::util::List, index: i32) -> com::github::javaparser::ast::node_list::NodeListIterator {
 		self.iterator = list.listIterator(index);
 	}
 
@@ -489,7 +489,7 @@ impl NodeListIterator {
 		return self.iterator.previousIndex();
 	}
 
-	pub fn remove(&self) {
+	pub fn remove(&mut self) {
 		let index: i32 = inner_list.indexOf(self.current);
 		if index != -1 {
 			self.notify_element_removed(index, self.current);
@@ -517,11 +517,11 @@ impl NodeListIterator {
 		self.iterator.add(n);
 	}
 
-	pub fn for_each_remaining(&self, action: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn for_each_remaining(&self, action: &java::util::function::Consumer) {
 		self.iterator.forEachRemaining(action);
 	}
 }
 
-impl /* Java */ java::util::ListIterator /**/ for NodeListIterator {}
+impl java::util::ListIterator for NodeListIterator {}
 
-impl /* Java */ java::util::Iterator /**/ for NodeListIterator {}
+impl java::util::Iterator for NodeListIterator {}

@@ -118,7 +118,7 @@ impl ArrayFill {
 	/// @throws E Thrown by the given {@code generator}.
 	/// @see Arrays#setAll(Object[], IntFunction)
 	/// @since 3.18.0
-	pub fn fill<T, E: /* Java */ java::lang::Throwable /**/>(array: &mut [T], generator: &org::apache::commons::lang3::function::failable_int_function::FailableIntFunction) -> &[T] {
+	pub fn fill<T, E: java::lang::Throwable>(array: &mut [T], generator: &org::apache::commons::lang3::function::failable_int_function::FailableIntFunction) -> &[T] {
 		if array != null && generator != null {
 			for i in 0..array.length {
 				array[i] = generator.apply(i);

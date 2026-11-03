@@ -6,20 +6,20 @@ use java::util::stream::Collectors;
 
 /// /// Info for a `ConstructorDeclaration`, stored on the node (see {@link RustData}).
 pub trait ConstructorInfo: java2rust::function_info::FunctionInfo {
-	fn to_string(&self) -> String;
+	fn to_string(&self) -> java::lang::String;
 }
 
 pub struct ConstructorInfo {
 	item: java2rust::rust_item::RustItem,
-	id: String,
-	name: String,
+	id: java::lang::String,
+	name: java::lang::String,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
 	typarams: java2rust::rust_ty_params::RustTyParams,
 	params: java2rust::rust_params::RustParams,
-	thrown: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	thrown: java::util::Set,
 	calls: java2rust::rust_calls::RustCalls,
-	return_type: String,
-	body: String,
+	return_type: java::lang::String,
+	body: java::lang::String,
 	java: com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration,
 	resolved: com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration,
 }
@@ -65,12 +65,12 @@ impl java2rust::function_info::FunctionInfo for ConstructorInfo {
 }
 
 impl java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
-	fn to_string(&self) -> String { format!("{visibility}fn {name}{typarams}{params}{return_type}{body}") }
+	fn to_string(&self) -> java::lang::String { format!("{visibility}fn {name}{typarams}{params}{return_type}{body}") }
 }
 
 impl ConstructorInfo {
 	pub fn new(item: &java2rust::rust_item::RustItem, java: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, resolved: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration) -> java2rust::constructor_info::ConstructorInfo {
-		super(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), "new", &RustVisibility::pub_(&java.is_public()), RustParams::new(null, &java.get_parameters()));
+		super(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), "new", &RustVisibility::r#pub(&java.is_public()), RustParams::new(null, &java.get_parameters()));
 		self.java = java;
 		self.resolved = if resolved == null { java.resolve() } else { resolved };
 	}

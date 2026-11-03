@@ -16,24 +16,6 @@ use crate::org::apache::commons::lang3::StringUtils;
 pub struct StrMatcher;
 
 impl StrMatcher {
-	static COMMA_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new(',');
-
-	static TAB_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new('\t');
-
-	static SPACE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new(' ');
-
-	static SPLIT_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharSetMatcher::new(&" \t\n\r\f".toCharArray());
-
-	static TRIM_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = TrimMatcher::new();
-
-	static SINGLE_QUOTE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new('\'');
-
-	static DOUBLE_QUOTE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new('"');
-
-	static QUOTE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharSetMatcher::new(&"'\"".toCharArray());
-
-	static NONE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = NoMatcher::new();
-
 	/// Creates a matcher from a character.
 	/// @param ch  the character to match, must not be null.
 	/// @return a new Matcher for the given char.
@@ -57,7 +39,7 @@ impl StrMatcher {
 	/// Creates a matcher from a string representing a set of characters.
 	/// @param chars  the characters to match, null or empty matches nothing.
 	/// @return a new Matcher for the given characters.
-	pub fn char_set_matcher(chars: String) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	pub fn char_set_matcher(chars: &java::lang::String) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if StringUtils::is_empty(chars) {
 			return self.NONE_MATCHER;
 		}
@@ -113,7 +95,7 @@ impl StrMatcher {
 	/// Creates a matcher for a string.
 	/// @param str  the string to match, null or empty matches nothing.
 	/// @return a new Matcher for the given String.
-	pub fn string_matcher(str: String) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	pub fn string_matcher(str: &java::lang::String) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if StringUtils::is_empty(str) {
 			return self.NONE_MATCHER;
 		}
@@ -187,6 +169,24 @@ impl StrMatcher {
 	pub fn is_match(&self, buffer: &[u16], pos: i32, buffer_start: i32, buffer_end: i32) -> i32 {}
 }
 
+static COMMA_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new(',');
+
+static TAB_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new('\t');
+
+static SPACE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new(' ');
+
+static SPLIT_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharSetMatcher::new(&" \t\n\r\f".toCharArray());
+
+static TRIM_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = TrimMatcher::new();
+
+static SINGLE_QUOTE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new('\'');
+
+static DOUBLE_QUOTE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharMatcher::new('"');
+
+static QUOTE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = CharSetMatcher::new(&"'\"".toCharArray());
+
+static NONE_MATCHER: org::apache::commons::lang3::text::str_matcher::StrMatcher = NoMatcher::new();
+
 /// Class used to define a character for matching purposes.
 struct CharMatcher {
 	ch: u16,
@@ -252,7 +252,7 @@ struct StringMatcher {
 }
 
 impl StringMatcher {
-	fn new(str: String) -> org::apache::commons::lang3::text::str_matcher::StringMatcher {
+	fn new(str: &java::lang::String) -> org::apache::commons::lang3::text::str_matcher::StringMatcher {
 		self.chars = str.toCharArray();
 	}
 
@@ -280,7 +280,7 @@ impl StringMatcher {
 		return len;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return super.toString() + ' ' + Arrays::toString(self.chars);
 	}
 }

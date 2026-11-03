@@ -78,9 +78,9 @@ pub trait RecordDeclaration: com::github::javaparser::ast::body::type_declaratio
 	/// @see <a href="https://openjdk.java.net/jeps/359">https://openjdk.java.net/jeps/359</a>
 	fn get_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList;
 	fn set_parameters(&mut self, parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
-	fn get_receiver_parameter(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_receiver_parameter(&self) -> java::util::Optional;
 	fn set_receiver_parameter(&mut self, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
-	fn remove_receiver_parameter(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+	fn remove_receiver_parameter(&mut self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 	/// Records are implicitly final, even without the explicit modifier.
 	/// https://openjdk.java.net/jeps/359#Restrictions-on-records
 	/// If wanting to find out if the keyword {@code final} is explicitly added to this parameter,
@@ -93,7 +93,7 @@ pub trait RecordDeclaration: com::github::javaparser::ast::body::type_declaratio
 	fn is_static(&self) -> bool;
 	/// @return Only the "compact" constructors within this record,
 	/// not "normal" constructors (which are obtainable via {@link #getConstructors()}).
-	fn get_compact_constructors(&self) -> Vec<com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration>;
+	fn get_compact_constructors(&self) -> java::util::List;
 }
 
 pub struct RecordDeclaration {
@@ -141,10 +141,10 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -217,7 +217,7 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -247,7 +247,7 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -285,7 +285,7 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -295,7 +295,7 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -325,7 +325,7 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration { self.accept(CloneVisitor::new(), null) as RecordDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::record_declaration_meta_model::RecordDeclarationMetaModel { JavaParserMetaModel::recordDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -333,7 +333,7 @@ impl com::github::javaparser::ast::node::Node for RecordDeclaration {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -489,34 +489,34 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for R
 	}
 	fn is_type_declaration(&self)nullnull
 	fn as_type_declaration(&self)nullnull
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_field_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_method_declaration(&self, action: &java::util::function::Consumer) {}
 	fn if_type_declaration(&self, action: null)nullnull
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn if_record_declaration(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_callable_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_initializer_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_type_declaration(&self)nullnull
 	fn is_record_declaration(&self) -> bool { true }
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration { self }
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_record_declaration(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
 impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for RecordDeclaration {
@@ -537,7 +537,7 @@ impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for R
 	/// @return methods or constructors whose signatures match the passed signature.
 	fn get_callables_with_signature(&self, signature: null)nullnull
 	// TODO document and remove duplication between here and com.github.javaparser.ast.body.ClassOrInterfaceDeclaration
-	fn get_fully_qualified_name(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_fully_qualified_name(&self) -> java::util::Optional {
 		if self.is_local_record_declaration() {
 			return Optional::empty();
 		}
@@ -602,7 +602,7 @@ impl com::github::javaparser::ast::body::record_declaration::RecordDeclaration f
 		self.set_as_parent_node_of(parameters);
 		return self;
 	}
-	fn get_receiver_parameter(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.receiver_parameter) }
+	fn get_receiver_parameter(&self) -> java::util::Optional { Optional::ofNullable(self.receiver_parameter) }
 	fn set_receiver_parameter(&mut self, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		if receiver_parameter == self.receiverParameter {
 			return self;
@@ -615,7 +615,7 @@ impl com::github::javaparser::ast::body::record_declaration::RecordDeclaration f
 		self.set_as_parent_node_of(receiver_parameter);
 		return self;
 	}
-	fn remove_receiver_parameter(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration { self.set_receiver_parameter(null as ReceiverParameter) }
+	fn remove_receiver_parameter(&mut self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration { self.set_receiver_parameter(null as ReceiverParameter) }
 	/// Records are implicitly final, even without the explicit modifier.
 	/// https://openjdk.java.net/jeps/359#Restrictions-on-records
 	/// If wanting to find out if the keyword {@code final} is explicitly added to this parameter,
@@ -637,7 +637,7 @@ impl com::github::javaparser::ast::body::record_declaration::RecordDeclaration f
 	}
 	/// @return Only the "compact" constructors within this record,
 	/// not "normal" constructors (which are obtainable via {@link #getConstructors()}).
-	fn get_compact_constructors(&self) -> Vec<com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration> { /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof CompactConstructorDeclaration).map(|m| m as CompactConstructorDeclaration).collect(&/* Java */ java::util::stream::Collectors /**/::toList())) }
+	fn get_compact_constructors(&self) -> java::util::List { java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof CompactConstructorDeclaration).map(|m| m as CompactConstructorDeclaration).collect(&java::util::stream::Collectors::toList())) }
 }
 
 impl RecordDeclaration {
@@ -645,7 +645,7 @@ impl RecordDeclaration {
 		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), null);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: String) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), null);
 	}
 
@@ -675,7 +675,7 @@ impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for RecordDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for RecordDeclaration {}
+impl java::lang::Cloneable for RecordDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for RecordDeclaration {}
 

@@ -16,11 +16,11 @@ use java::util::TimeZone;
 pub trait DateParser {
 	/// Gets the locale used by this parser.
 	/// @return the locale
-	fn get_locale(&self) -> /* Java */ java::util::Locale /**/;
+	fn get_locale(&self) -> java::util::Locale;
 
 	/// Gets the pattern used by this parser.
 	/// @return the pattern, {@link java.text.SimpleDateFormat} compatible.
-	fn get_pattern(&self) -> String;
+	fn get_pattern(&self) -> java::lang::String;
 
 	/// Gets the time zone used by this parser.
 	/// <p>
@@ -28,14 +28,14 @@ pub trait DateParser {
 	/// the format pattern.
 	/// </p>
 	/// @return the time zone
-	fn get_time_zone(&self) -> /* Java */ java::util::TimeZone /**/;
+	fn get_time_zone(&self) -> java::util::TimeZone;
 
 	/// Equivalent to DateFormat.parse(String).
 	/// See {@link java.text.DateFormat#parse(String)} for more information.
 	/// @param source A {@link String} whose beginning should be parsed.
 	/// @return A {@link Date} parsed from the string.
 	/// @throws ParseException if the beginning of the specified string cannot be parsed.
-	fn parse(&self, source: String) -> /* Java */ java::util::Date /**/;
+	fn parse(&self, source: &java::lang::String) -> java::util::Date;
 
 	/// Equivalent to DateFormat.parse(String, ParsePosition).
 	/// See {@link java.text.DateFormat#parse(String, ParsePosition)} for more information.
@@ -44,7 +44,7 @@ pub trait DateParser {
 	/// as described above.
 	/// @return A {@link Date} parsed from the string. In case of error, returns null.
 	/// @throws NullPointerException if text or pos is null.
-	fn parse(&self, source: String, pos: &/* Java */ java::text::ParsePosition /**/) -> /* Java */ java::util::Date /**/;
+	fn parse(&self, source: &java::lang::String, pos: &java::text::ParsePosition) -> java::util::Date;
 
 	/// Parses a formatted date string according to the format.  Updates the Calendar with parsed fields.
 	/// Upon success, the ParsePosition index is updated to indicate how much of the source text was consumed.
@@ -57,19 +57,19 @@ pub trait DateParser {
 	/// @throws IllegalArgumentException when Calendar has been set to be not lenient, and a parsed field is
 	/// out of range.
 	/// @since 3.5
-	fn parse(&self, source: String, pos: &/* Java */ java::text::ParsePosition /**/, calendar: &/* Java */ java::util::Calendar /**/) -> bool;
+	fn parse(&self, source: &java::lang::String, pos: &java::text::ParsePosition, calendar: &java::util::Calendar) -> bool;
 
 	/// Parses text from a string to produce a Date.
 	/// @param source A {@link String} whose beginning should be parsed.
 	/// @return a {@link java.util.Date} object.
 	/// @throws ParseException if the beginning of the specified string cannot be parsed.
 	/// @see java.text.DateFormat#parseObject(String)
-	fn parse_object(&self, source: String) -> ();
+	fn parse_object(&self, source: &java::lang::String) -> java::lang::Object;
 
 	/// Parses a date/time string according to the given parse position.
 	/// @param source A {@link String} whose beginning should be parsed.
 	/// @param pos the parse position.
 	/// @return a {@link java.util.Date} object.
 	/// @see java.text.DateFormat#parseObject(String, ParsePosition)
-	fn parse_object(&self, source: String, pos: &/* Java */ java::text::ParsePosition /**/) -> ();
+	fn parse_object(&self, source: &java::lang::String, pos: &java::text::ParsePosition) -> java::lang::Object;
 }

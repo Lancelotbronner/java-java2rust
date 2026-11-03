@@ -10,7 +10,7 @@ pub trait ResolvedAnnotationDeclaration: com::github::javaparser::resolution::de
 		return self;
 	}
 
-	fn get_annotation_members(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration>;
+	fn get_annotation_members(&self) -> java::util::List;
 
 	fn is_inheritable(&self) -> bool;
 }

@@ -25,45 +25,45 @@ use java::util::regex::Pattern;
 pub struct Validate;
 
 impl Validate {
-	static DEFAULT_NOT_NAN_EX_MESSAGE: String = "The validated value is not a number";
+	const DEFAULT_NOT_NAN_EX_MESSAGE: java::lang::String = "The validated value is not a number";
 
-	static DEFAULT_FINITE_EX_MESSAGE: String = "The value is invalid: %f";
+	const DEFAULT_FINITE_EX_MESSAGE: java::lang::String = "The value is invalid: %f";
 
-	static DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE: String = "The value %s is not in the specified exclusive range of %s to %s";
+	const DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE: java::lang::String = "The value %s is not in the specified exclusive range of %s to %s";
 
-	static DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE: String = "The value %s is not in the specified inclusive range of %s to %s";
+	const DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE: java::lang::String = "The value %s is not in the specified inclusive range of %s to %s";
 
-	static DEFAULT_MATCHES_PATTERN_EX: String = "The string %s does not match the pattern %s";
+	const DEFAULT_MATCHES_PATTERN_EX: java::lang::String = "The string %s does not match the pattern %s";
 
-	static DEFAULT_IS_NULL_EX_MESSAGE: String = "The validated object is null";
+	const DEFAULT_IS_NULL_EX_MESSAGE: java::lang::String = "The validated object is null";
 
-	static DEFAULT_IS_TRUE_EX_MESSAGE: String = "The validated expression is false";
+	const DEFAULT_IS_TRUE_EX_MESSAGE: java::lang::String = "The validated expression is false";
 
-	static DEFAULT_NO_NULL_ELEMENTS_ARRAY_EX_MESSAGE: String = "The validated array contains null element at index: %d";
+	const DEFAULT_NO_NULL_ELEMENTS_ARRAY_EX_MESSAGE: java::lang::String = "The validated array contains null element at index: %d";
 
-	static DEFAULT_NO_NULL_ELEMENTS_COLLECTION_EX_MESSAGE: String = "The validated collection contains null element at index: %d";
+	const DEFAULT_NO_NULL_ELEMENTS_COLLECTION_EX_MESSAGE: java::lang::String = "The validated collection contains null element at index: %d";
 
-	static DEFAULT_NOT_BLANK_EX_MESSAGE: String = "The validated character sequence is blank";
+	const DEFAULT_NOT_BLANK_EX_MESSAGE: java::lang::String = "The validated character sequence is blank";
 
-	static DEFAULT_NOT_EMPTY_ARRAY_EX_MESSAGE: String = "The validated array is empty";
+	const DEFAULT_NOT_EMPTY_ARRAY_EX_MESSAGE: java::lang::String = "The validated array is empty";
 
-	static DEFAULT_NOT_EMPTY_CHAR_SEQUENCE_EX_MESSAGE: String = "The validated character sequence is empty";
+	const DEFAULT_NOT_EMPTY_CHAR_SEQUENCE_EX_MESSAGE: java::lang::String = "The validated character sequence is empty";
 
-	static DEFAULT_NOT_EMPTY_COLLECTION_EX_MESSAGE: String = "The validated collection is empty";
+	const DEFAULT_NOT_EMPTY_COLLECTION_EX_MESSAGE: java::lang::String = "The validated collection is empty";
 
-	static DEFAULT_NOT_EMPTY_MAP_EX_MESSAGE: String = "The validated map is empty";
+	const DEFAULT_NOT_EMPTY_MAP_EX_MESSAGE: java::lang::String = "The validated map is empty";
 
-	static DEFAULT_VALID_INDEX_ARRAY_EX_MESSAGE: String = "The validated array index is invalid: %d";
+	const DEFAULT_VALID_INDEX_ARRAY_EX_MESSAGE: java::lang::String = "The validated array index is invalid: %d";
 
-	static DEFAULT_VALID_INDEX_CHAR_SEQUENCE_EX_MESSAGE: String = "The validated character sequence index is invalid: %d";
+	const DEFAULT_VALID_INDEX_CHAR_SEQUENCE_EX_MESSAGE: java::lang::String = "The validated character sequence index is invalid: %d";
 
-	static DEFAULT_VALID_INDEX_COLLECTION_EX_MESSAGE: String = "The validated collection index is invalid: %d";
+	const DEFAULT_VALID_INDEX_COLLECTION_EX_MESSAGE: java::lang::String = "The validated collection index is invalid: %d";
 
-	static DEFAULT_VALID_STATE_EX_MESSAGE: String = "The validated state is false";
+	const DEFAULT_VALID_STATE_EX_MESSAGE: java::lang::String = "The validated state is false";
 
-	static DEFAULT_IS_ASSIGNABLE_EX_MESSAGE: String = "Cannot assign a %s to a %s";
+	const DEFAULT_IS_ASSIGNABLE_EX_MESSAGE: java::lang::String = "Cannot assign a %s to a %s";
 
-	static DEFAULT_IS_INSTANCE_OF_EX_MESSAGE: String = "Expected type: %s, actual: %s";
+	const DEFAULT_IS_INSTANCE_OF_EX_MESSAGE: java::lang::String = "Expected type: %s, actual: %s";
 
 	/// Validate that the specified primitive value falls between the two
 	/// exclusive values specified; otherwise, throws an exception.
@@ -90,7 +90,7 @@ impl Validate {
 	/// @param message the exception message if invalid, not null.
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @since 3.3
-	pub fn exclusive_between(start: f64, end: f64, value: f64, message: String) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn exclusive_between(start: f64, end: f64, value: f64, message: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value <= start || value >= end {
 			return Err(IllegalArgumentException::new(message));
@@ -122,7 +122,7 @@ impl Validate {
 	/// @param message the exception message if invalid, not null.
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @since 3.3
-	pub fn exclusive_between(start: i64, end: i64, value: i64, message: String) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn exclusive_between(start: i64, end: i64, value: i64, message: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value <= start || value >= end {
 			return Err(IllegalArgumentException::new(message));
@@ -139,7 +139,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @see #exclusiveBetween(Object, Object, Comparable, String, Object...)
 	/// @since 3.0
-	pub fn exclusive_between<T>(start: T, end: T, value: &/* Java */ java::lang::Comparable /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn exclusive_between<T>(start: T, end: T, value: &java::lang::Comparable) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value.compareTo(start) <= 0 || value.compareTo(end) >= 0 {
 			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
@@ -159,7 +159,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @see #exclusiveBetween(Object, Object, Comparable)
 	/// @since 3.0
-	pub fn exclusive_between<T>(start: T, end: T, value: &/* Java */ java::lang::Comparable /**/, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn exclusive_between<T>(start: T, end: T, value: &java::lang::Comparable, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value.compareTo(start) <= 0 || value.compareTo(end) >= 0 {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -187,7 +187,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the value is infinite or Not-a-Number (NaN).
 	/// @see #finite(double)
 	/// @since 3.5
-	pub fn finite(value: f64, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn finite(value: f64, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		if Double::isNaN(value) || Double::isInfinite(value) {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
 		}
@@ -200,7 +200,7 @@ impl Validate {
 	/// @param values  the optional values for the formatted message.
 	/// @return formatted message using {@link String#format(String, Object...) String.format(message, values)} if the values are not empty, otherwise return the
 	/// unformatted message.
-	fn get_message(message: String, values: &[()]) -> String {
+	fn get_message(message: &java::lang::String, values: &[java::lang::Object]) -> java::lang::String {
 		return if ArrayUtils::is_empty(values) { message } else { String::format(message, values) };
 	}
 
@@ -229,7 +229,7 @@ impl Validate {
 	/// @param message the exception message if invalid, not null.
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @since 3.3
-	pub fn inclusive_between(start: f64, end: f64, value: f64, message: String) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn inclusive_between(start: f64, end: f64, value: f64, message: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value < start || value > end {
 			return Err(IllegalArgumentException::new(message));
@@ -261,7 +261,7 @@ impl Validate {
 	/// @param message the exception message if invalid, not null.
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @since 3.3
-	pub fn inclusive_between(start: i64, end: i64, value: i64, message: String) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn inclusive_between(start: i64, end: i64, value: i64, message: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value < start || value > end {
 			return Err(IllegalArgumentException::new(message));
@@ -278,7 +278,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @see #inclusiveBetween(Object, Object, Comparable, String, Object...)
 	/// @since 3.0
-	pub fn inclusive_between<T>(start: T, end: T, value: &/* Java */ java::lang::Comparable /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn inclusive_between<T>(start: T, end: T, value: &java::lang::Comparable) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value.compareTo(start) < 0 || value.compareTo(end) > 0 {
 			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
@@ -298,7 +298,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the value falls outside the boundaries.
 	/// @see #inclusiveBetween(Object, Object, Comparable)
 	/// @since 3.0
-	pub fn inclusive_between<T>(start: T, end: T, value: &/* Java */ java::lang::Comparable /**/, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn inclusive_between<T>(start: T, end: T, value: &java::lang::Comparable, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value.compareTo(start) < 0 || value.compareTo(end) > 0 {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -314,10 +314,10 @@ impl Validate {
 	/// @throws IllegalArgumentException if type argument is not assignable to the specified superType.
 	/// @see #isAssignableFrom(Class, Class, String, Object...)
 	/// @since 3.0
-	pub fn is_assignable_from(super_type: &/* Java */ java::lang::Class /**/, type_: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_assignable_from(super_type: &java::lang::Class, r#type: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning type
-		if type_ == null || super_type == null || !super_type.isAssignableFrom(type_) {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_IS_ASSIGNABLE_EX_MESSAGE, &ClassUtils::get_name(type_, "null type"), &ClassUtils::get_name(super_type, "null type"))));
+		if r#type == null || super_type == null || !super_type.isAssignableFrom(r#type) {
+			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_IS_ASSIGNABLE_EX_MESSAGE, &ClassUtils::get_name(r#type, "null type"), &ClassUtils::get_name(super_type, "null type"))));
 		}
 	}
 
@@ -332,9 +332,9 @@ impl Validate {
 	/// @param values  the optional values for the formatted exception message, null array not recommended.
 	/// @throws IllegalArgumentException if argument cannot be converted to the specified class.
 	/// @see #isAssignableFrom(Class, Class)
-	pub fn is_assignable_from(super_type: &/* Java */ java::lang::Class /**/, type_: &/* Java */ java::lang::Class /**/, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_assignable_from(super_type: &java::lang::Class, r#type: &java::lang::Class, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning type
-		if !super_type.isAssignableFrom(type_) {
+		if !super_type.isAssignableFrom(r#type) {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
 		}
 	}
@@ -348,10 +348,10 @@ impl Validate {
 	/// @throws IllegalArgumentException if argument is not of specified class.
 	/// @see #isInstanceOf(Class, Object, String, Object...)
 	/// @since 3.0
-	pub fn is_instance_of(type_: &/* Java */ java::lang::Class /**/, obj: ()) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_instance_of(r#type: &java::lang::Class, obj: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning obj
-		if !type_.isInstance(obj) {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_IS_INSTANCE_OF_EX_MESSAGE, &type_.getName(), &ClassUtils::get_name(obj, "null"))));
+		if !r#type.isInstance(obj) {
+			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_IS_INSTANCE_OF_EX_MESSAGE, &r#type.getName(), &ClassUtils::get_name(obj, "null"))));
 		}
 	}
 
@@ -367,9 +367,9 @@ impl Validate {
 	/// @throws IllegalArgumentException if argument is not of specified class.
 	/// @see #isInstanceOf(Class, Object)
 	/// @since 3.0
-	pub fn is_instance_of(type_: &/* Java */ java::lang::Class /**/, obj: (), message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_instance_of(r#type: &java::lang::Class, obj: &java::lang::Object, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning obj
-		if !type_.isInstance(obj) {
+		if !r#type.isInstance(obj) {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
 		}
 	}
@@ -410,7 +410,7 @@ impl Validate {
 	/// @see #isTrue(boolean, String, long)
 	/// @see #isTrue(boolean, String, Object...)
 	/// @see #isTrue(boolean, Supplier)
-	pub fn is_true(expression: bool, message: String, value: f64) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_true(expression: bool, message: &java::lang::String, value: f64) /* thrown(java.lang.IllegalArgumentException) */ {
 		if !expression {
 			return Err(IllegalArgumentException::new(&String::format(message, &Double::valueOf(value))));
 		}
@@ -431,7 +431,7 @@ impl Validate {
 	/// @see #isTrue(boolean, String, double)
 	/// @see #isTrue(boolean, String, Object...)
 	/// @see #isTrue(boolean, Supplier)
-	pub fn is_true(expression: bool, message: String, value: i64) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_true(expression: bool, message: &java::lang::String, value: i64) /* thrown(java.lang.IllegalArgumentException) */ {
 		if !expression {
 			return Err(IllegalArgumentException::new(&String::format(message, &Long::valueOf(value))));
 		}
@@ -451,7 +451,7 @@ impl Validate {
 	/// @see #isTrue(boolean, String, long)
 	/// @see #isTrue(boolean, String, double)
 	/// @see #isTrue(boolean, Supplier)
-	pub fn is_true(expression: bool, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_true(expression: bool, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		if !expression {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
 		}
@@ -469,7 +469,7 @@ impl Validate {
 	/// @see #isTrue(boolean, String, long)
 	/// @see #isTrue(boolean, String, double)
 	/// @since 3.18.0
-	pub fn is_true(expression: bool, message_supplier: &/* Java */ java::util::function::Supplier /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn is_true(expression: bool, message_supplier: &java::util::function::Supplier) /* thrown(java.lang.IllegalArgumentException) */ {
 		if !expression {
 			return Err(IllegalArgumentException::new(&message_supplier.get()));
 		}
@@ -484,7 +484,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the character sequence does not match the pattern.
 	/// @see #matchesPattern(CharSequence, String, String, Object...)
 	/// @since 3.0
-	pub fn matches_pattern(input: &/* Java */ java::lang::CharSequence /**/, pattern: String) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn matches_pattern(input: &java::lang::CharSequence, pattern: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning input
 		if !Pattern::matches(pattern, input) {
 			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_MATCHES_PATTERN_EX, input, pattern)));
@@ -502,7 +502,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the character sequence does not match the pattern.
 	/// @see #matchesPattern(CharSequence, String)
 	/// @since 3.0
-	pub fn matches_pattern(input: &/* Java */ java::lang::CharSequence /**/, pattern: String, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn matches_pattern(input: &java::lang::CharSequence, pattern: &java::lang::String, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning input
 		if !Pattern::matches(pattern, input) {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -524,7 +524,7 @@ impl Validate {
 	/// @throws NullPointerException if the array is {@code null}.
 	/// @throws IllegalArgumentException if an element is {@code null}.
 	/// @see #noNullElements(Iterable, String, Object...)
-	pub fn no_null_elements<T: /* Java */ java::lang::Iterable /**/>(iterable: T) -> T {
+	pub fn no_null_elements<T: java::lang::Iterable>(iterable: T) -> T {
 		return org::apache::commons::lang3::validate::Validate::no_null_elements(iterable, self.DEFAULT_NO_NULL_ELEMENTS_COLLECTION_EX_MESSAGE);
 	}
 
@@ -545,7 +545,7 @@ impl Validate {
 	/// @throws NullPointerException if the array is {@code null}.
 	/// @throws IllegalArgumentException if an element is {@code null}.
 	/// @see #noNullElements(Iterable)
-	pub fn no_null_elements<T: /* Java */ java::lang::Iterable /**/>(iterable: T, message: String, values: &[()]) -> T {
+	pub fn no_null_elements<T: java::lang::Iterable>(iterable: T, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(iterable, "iterable");
 		/* final */ let ai: AtomicInteger = AtomicInteger::new();
 		iterable.forEach(|e| {
@@ -592,11 +592,11 @@ impl Validate {
 	/// @throws NullPointerException if the array is {@code null}.
 	/// @throws IllegalArgumentException if an element is {@code null}.
 	/// @see #noNullElements(Object[])
-	pub fn no_null_elements<T>(array: &[T], message: String, values: &[()]) -> &[T] {
+	pub fn no_null_elements<T>(array: &[T], message: &java::lang::String, values: &[java::lang::Object]) -> &[T] {
 		Objects::requireNonNull(array, "array");
 		for i in 0..array.length {
 			if array[i] == null {
-				/* final */ let values2: [(); _] = ArrayUtils::add(values, &Integer::valueOf(i))?;
+				/* final */ let values2: [Object; _] = ArrayUtils::add(values, &Integer::valueOf(i))?;
 				return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values2)));
 			}
 		}
@@ -616,7 +616,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the character sequence is blank.
 	/// @see #notBlank(CharSequence, String, Object...)
 	/// @since 3.0
-	pub fn not_blank<T: /* Java */ java::lang::CharSequence /**/>(chars: T) -> T {
+	pub fn not_blank<T: java::lang::CharSequence>(chars: T) -> T {
 		return org::apache::commons::lang3::validate::Validate::not_blank(chars, self.DEFAULT_NOT_BLANK_EX_MESSAGE)?;
 	}
 
@@ -635,7 +635,7 @@ impl Validate {
 	/// @see #notBlank(CharSequence)
 	/// @see StringUtils#isBlank(CharSequence)
 	/// @since 3.0
-	pub fn not_blank<T: /* Java */ java::lang::CharSequence /**/>(chars: T, message: String, values: &[()]) -> T {
+	pub fn not_blank<T: java::lang::CharSequence>(chars: T, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(chars, &org::apache::commons::lang3::validate::Validate::to_supplier(message, values));
 		if StringUtils::is_blank(chars) {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -654,7 +654,7 @@ impl Validate {
 	/// @throws NullPointerException if the collection is {@code null}.
 	/// @throws IllegalArgumentException if the collection is empty.
 	/// @see #notEmpty(Collection, String, Object...)
-	pub fn not_empty<T: /* Java */ java::util::Collection /**/>(collection: T) -> T {
+	pub fn not_empty<T: java::util::Collection>(collection: T) -> T {
 		return org::apache::commons::lang3::validate::Validate::not_empty(collection, self.DEFAULT_NOT_EMPTY_COLLECTION_EX_MESSAGE)?;
 	}
 
@@ -669,7 +669,7 @@ impl Validate {
 	/// @throws NullPointerException if the map is {@code null}.
 	/// @throws IllegalArgumentException if the map is empty.
 	/// @see #notEmpty(Map, String, Object...)
-	pub fn not_empty<T: HashMap<?, ?>>(map: T) -> T {
+	pub fn not_empty<T: java::util::Map>(map: T) -> T {
 		return org::apache::commons::lang3::validate::Validate::not_empty(map, self.DEFAULT_NOT_EMPTY_MAP_EX_MESSAGE)?;
 	}
 
@@ -685,7 +685,7 @@ impl Validate {
 	/// @throws NullPointerException if the character sequence is {@code null}.
 	/// @throws IllegalArgumentException if the character sequence is empty.
 	/// @see #notEmpty(CharSequence, String, Object...)
-	pub fn not_empty<T: /* Java */ java::lang::CharSequence /**/>(chars: T) -> T {
+	pub fn not_empty<T: java::lang::CharSequence>(chars: T) -> T {
 		return org::apache::commons::lang3::validate::Validate::not_empty(chars, self.DEFAULT_NOT_EMPTY_CHAR_SEQUENCE_EX_MESSAGE)?;
 	}
 
@@ -701,7 +701,7 @@ impl Validate {
 	/// @throws NullPointerException if the collection is {@code null}.
 	/// @throws IllegalArgumentException if the collection is empty.
 	/// @see #notEmpty(Object[])
-	pub fn not_empty<T: /* Java */ java::util::Collection /**/>(collection: T, message: String, values: &[()]) -> T {
+	pub fn not_empty<T: java::util::Collection>(collection: T, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(collection, &org::apache::commons::lang3::validate::Validate::to_supplier(message, values));
 		if collection.isEmpty() {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -721,7 +721,7 @@ impl Validate {
 	/// @throws NullPointerException if the map is {@code null}.
 	/// @throws IllegalArgumentException if the map is empty.
 	/// @see #notEmpty(Object[])
-	pub fn not_empty<T: HashMap<?, ?>>(map: T, message: String, values: &[()]) -> T {
+	pub fn not_empty<T: java::util::Map>(map: T, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(map, &org::apache::commons::lang3::validate::Validate::to_supplier(message, values));
 		if map.isEmpty() {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -741,7 +741,7 @@ impl Validate {
 	/// @throws NullPointerException if the character sequence is {@code null}.
 	/// @throws IllegalArgumentException if the character sequence is empty.
 	/// @see #notEmpty(CharSequence)
-	pub fn not_empty<T: /* Java */ java::lang::CharSequence /**/>(chars: T, message: String, values: &[()]) -> T {
+	pub fn not_empty<T: java::lang::CharSequence>(chars: T, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(chars, &org::apache::commons::lang3::validate::Validate::to_supplier(message, values));
 		if chars.length() == 0 {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -776,7 +776,7 @@ impl Validate {
 	/// @throws NullPointerException if the array is {@code null}
 	/// @throws IllegalArgumentException if the array is empty
 	/// @see #notEmpty(Object[])
-	pub fn not_empty<T>(array: &[T], message: String, values: &[()]) -> &[T] {
+	pub fn not_empty<T>(array: &[T], message: &java::lang::String, values: &[java::lang::Object]) -> &[T] {
 		Objects::requireNonNull(array, &org::apache::commons::lang3::validate::Validate::to_supplier(message, values));
 		if array.length == 0 {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -806,7 +806,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the value is not a number.
 	/// @see #notNaN(double)
 	/// @since 3.5
-	pub fn not_na_n(value: f64, message: String, values: &[()]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn not_na_n(value: f64, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalArgumentException) */ {
 		if Double::isNaN(value) {
 			return Err(IllegalArgumentException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
 		}
@@ -837,11 +837,11 @@ impl Validate {
 	/// @return the validated object (never {@code null} for method chaining).
 	/// @throws NullPointerException if the object is {@code null}.
 	/// @see Objects#requireNonNull(Object)
-	pub fn not_null<T>(object: T, message: String, values: &[()]) -> T {
+	pub fn not_null<T>(object: T, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		return Objects::requireNonNull(object, &org::apache::commons::lang3::validate::Validate::to_supplier(message, values));
 	}
 
-	fn to_supplier(message: String, values: &[()]) -> /* Java */ java::util::function::Supplier /**/ {
+	fn to_supplier(message: &java::lang::String, values: &[java::lang::Object]) -> java::util::function::Supplier {
 		return || org::apache::commons::lang3::validate::Validate::get_message(message, values);
 	}
 
@@ -859,7 +859,7 @@ impl Validate {
 	/// @throws IndexOutOfBoundsException if the index is invalid.
 	/// @see #validIndex(Collection, int, String, Object...)
 	/// @since 3.0
-	pub fn valid_index<T: /* Java */ java::util::Collection /**/>(collection: T, index: i32) -> T {
+	pub fn valid_index<T: java::util::Collection>(collection: T, index: i32) -> T {
 		return org::apache::commons::lang3::validate::Validate::valid_index(collection, index, self.DEFAULT_VALID_INDEX_COLLECTION_EX_MESSAGE, &Integer::valueOf(index))?;
 	}
 
@@ -880,7 +880,7 @@ impl Validate {
 	/// @throws IndexOutOfBoundsException if the index is invalid.
 	/// @see #validIndex(CharSequence, int, String, Object...)
 	/// @since 3.0
-	pub fn valid_index<T: /* Java */ java::lang::CharSequence /**/>(chars: T, index: i32) -> T {
+	pub fn valid_index<T: java::lang::CharSequence>(chars: T, index: i32) -> T {
 		return org::apache::commons::lang3::validate::Validate::valid_index(chars, index, self.DEFAULT_VALID_INDEX_CHAR_SEQUENCE_EX_MESSAGE, &Integer::valueOf(index))?;
 	}
 
@@ -899,7 +899,7 @@ impl Validate {
 	/// @throws IndexOutOfBoundsException if the index is invalid.
 	/// @see #validIndex(Collection, int)
 	/// @since 3.0
-	pub fn valid_index<T: /* Java */ java::util::Collection /**/>(collection: T, index: i32, message: String, values: &[()]) -> T {
+	pub fn valid_index<T: java::util::Collection>(collection: T, index: i32, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(collection, "collection");
 		if index < 0 || index >= collection.size() {
 			return Err(IndexOutOfBoundsException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -923,7 +923,7 @@ impl Validate {
 	/// @throws IndexOutOfBoundsException if the index is invalid.
 	/// @see #validIndex(CharSequence, int)
 	/// @since 3.0
-	pub fn valid_index<T: /* Java */ java::lang::CharSequence /**/>(chars: T, index: i32, message: String, values: &[()]) -> T {
+	pub fn valid_index<T: java::lang::CharSequence>(chars: T, index: i32, message: &java::lang::String, values: &[java::lang::Object]) -> T {
 		Objects::requireNonNull(chars, "chars");
 		if index < 0 || index >= chars.length() {
 			return Err(IndexOutOfBoundsException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -966,7 +966,7 @@ impl Validate {
 	/// @throws IndexOutOfBoundsException if the index is invalid.
 	/// @see #validIndex(Object[], int)
 	/// @since 3.0
-	pub fn valid_index<T>(array: &[T], index: i32, message: String, values: &[()]) -> &[T] {
+	pub fn valid_index<T>(array: &[T], index: i32, message: &java::lang::String, values: &[java::lang::Object]) -> &[T] {
 		Objects::requireNonNull(array, "array");
 		if index < 0 || index >= array.length {
 			return Err(IndexOutOfBoundsException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
@@ -1004,7 +1004,7 @@ impl Validate {
 	/// @throws IllegalStateException if expression is {@code false}.
 	/// @see #validState(boolean)
 	/// @since 3.0
-	pub fn valid_state(expression: bool, message: String, values: &[()]) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn valid_state(expression: bool, message: &java::lang::String, values: &[java::lang::Object]) /* thrown(java.lang.IllegalStateException) */ {
 		if !expression {
 			return Err(IllegalStateException::new(&org::apache::commons::lang3::validate::Validate::get_message(message, values)));
 		}

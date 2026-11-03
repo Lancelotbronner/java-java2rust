@@ -116,7 +116,7 @@ pub enum ObservableProperty {
 }
 
 impl ObservableProperty {
-	pub fn type_(self) -> Type {
+	pub fn r#type(self) -> Type {
 		match self {
 			ObservableProperty::Annotations => Type::MULTIPLE_REFERENCE,
 			ObservableProperty::AnonymousClassBody => Type::MULTIPLE_REFERENCE,

@@ -7,5 +7,5 @@ use java::lang::reflect::Type;
 pub trait Typed<T> {
 	/// Gets the {@link Type} represented by this entity.
 	/// @return Type
-	fn get_type(&self) -> /* Java */ java::lang::reflect::Type /**/;
+	fn get_type(&self) -> java::lang::reflect::Type;
 }

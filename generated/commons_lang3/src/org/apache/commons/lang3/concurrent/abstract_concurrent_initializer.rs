@@ -8,12 +8,12 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 /// @param <T> the type of the object managed by this initializer class.
 /// @param <E> The exception type thrown by {@link #initialize()}.
 /// @since 3.14.0
-pub struct AbstractConcurrentInitializer<T, E: /* Java */ java::lang::Exception /**/> {
+pub struct AbstractConcurrentInitializer<T, E: java::lang::Exception> {
 	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 }
 
-impl<T, E: /* Java */ java::lang::Exception /**/> AbstractConcurrentInitializer {
+impl<T, E: java::lang::Exception> AbstractConcurrentInitializer {
 	pub fn new() -> org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
 		this(&FailableSupplier::nul(), &FailableConsumer::nop());
 	}
@@ -46,7 +46,7 @@ impl<T, E: /* Java */ java::lang::Exception /**/> AbstractConcurrentInitializer 
 	/// Gets an Exception with a type of E as defined by a concrete subclass of this class.
 	/// @param e The actual exception that was thrown.
 	/// @return a new exception with the actual type of E, that wraps e.
-	fn get_typed_exception(&self, e: &/* Java */ java::lang::Exception /**/) -> E {}
+	fn get_typed_exception(&self, e: &java::lang::Exception) -> E {}
 
 	/// Creates and initializes the object managed by this {@code
 	/// ConcurrentInitializer}. This method is called by {@link #get()} when the object is accessed for the first time. An implementation can focus on the
@@ -92,21 +92,21 @@ impl<T, E: /* Java */ java::lang::Exception /**/> AbstractConcurrentInitializer 
 	fn is_initialized(&self) -> bool {}
 }
 
-impl<T, E: /* Java */ java::lang::Exception /**/> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for AbstractConcurrentInitializer<T, E> {}
+impl<T, E: java::lang::Exception> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for AbstractConcurrentInitializer<T, E> {}
 
-impl<T, E: /* Java */ java::lang::Exception /**/> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractConcurrentInitializer<T, E> {}
+impl<T, E: java::lang::Exception> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractConcurrentInitializer<T, E> {}
 
 /// Builds a new instance for subclasses.
 /// @param <I> The type of results supplied by this builder.
 /// @param <T> The type of the object managed by the initializer class.
 /// @param <B> The type of builder.
 /// @param <E> The exception type thrown by {@link #initialize()}.
-pub struct AbstractBuilder<I, T, B, E: /* Java */ java::lang::Exception /**/> {
+pub struct AbstractBuilder<I, T, B, E: java::lang::Exception> {
 	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 }
 
-impl<I, T, B, E: /* Java */ java::lang::Exception /**/> AbstractBuilder {
+impl<I, T, B, E: java::lang::Exception> AbstractBuilder {
 	pub fn new() -> org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder {// empty
 	}
 
@@ -139,4 +139,4 @@ impl<I, T, B, E: /* Java */ java::lang::Exception /**/> AbstractBuilder {
 	}
 }
 
-impl<I, T, B, E: /* Java */ java::lang::Exception /**/> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractBuilder<I, T, B, E> {}
+impl<I, T, B, E: java::lang::Exception> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractBuilder<I, T, B, E> {}

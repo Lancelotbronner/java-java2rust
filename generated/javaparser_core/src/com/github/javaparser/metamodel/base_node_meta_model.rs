@@ -11,21 +11,21 @@ use java::util::Optional;
 
 /// Meta-data about all classes in the AST. These are all Nodes, except NodeList.
 pub struct BaseNodeMetaModel {
-	super_node_meta_model: /* Java */ java::util::Optional /**/,
-	declared_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	derived_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	constructor_parameters: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	type_: /* Java */ java::lang::Class /**/,
-	name: String,
-	package_name: String,
+	super_node_meta_model: java::util::Optional,
+	declared_property_meta_models: java::util::List,
+	derived_property_meta_models: java::util::List,
+	constructor_parameters: java::util::List,
+	r#type: java::lang::Class,
+	name: java::lang::String,
+	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
 }
 
 impl BaseNodeMetaModel {
-	pub fn new(super_node_meta_model: &/* Java */ java::util::Optional /**/, type_: &/* Java */ java::lang::Class /**/, name: String, package_name: String, is_abstract: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
+	pub fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
 		self.superNodeMetaModel = super_node_meta_model;
-		self.type = type_;
+		self.type = r#type;
 		self.name = name;
 		self.packageName = package_name;
 		self.isAbstract = is_abstract;
@@ -33,41 +33,41 @@ impl BaseNodeMetaModel {
 	}
 
 	/// @return is this the meta model for this node class?
-	pub fn is(&self, c: &/* Java */ java::lang::Class /**/) -> bool {
-		return self.type_.equals(c);
+	pub fn is(&self, c: &java::lang::Class) -> bool {
+		return self.r#type.equals(c);
 	}
 
 	/// @return package name + class name
-	pub fn get_qualified_class_name(&self) -> String {
+	pub fn get_qualified_class_name(&self) -> java::lang::String {
 		return format!("{a0 = self.package_name}.{a1 = self.name}");
 	}
 
 	/// @return the meta model for the node that this node extends. Note that this is to be used to find properties
 	/// defined in superclasses of a Node.
-	pub fn get_super_node_meta_model(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_super_node_meta_model(&self) -> java::util::Optional {
 		return self.super_node_meta_model;
 	}
 
 	/// @return a list of all properties declared directly in this node (not its parent nodes.) These are also available
 	/// as fields.
-	pub fn get_declared_property_meta_models(&self) -> Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel> {
+	pub fn get_declared_property_meta_models(&self) -> java::util::List {
 		return self.declared_property_meta_models;
 	}
 
-	pub fn get_derived_property_meta_models(&self) -> Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel> {
+	pub fn get_derived_property_meta_models(&self) -> java::util::List {
 		return self.derived_property_meta_models;
 	}
 
 	/// @return a list of all properties that describe the parameters to the all-fields (but not "range" and "comment")
 	/// constructor, in the order of appearance in the constructor parameter list.
-	pub fn get_constructor_parameters(&self) -> Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel> {
+	pub fn get_constructor_parameters(&self) -> java::util::List {
 		return self.constructor_parameters;
 	}
 
 	/// @return a list of all properties in this node and its parents. Note that a new list is created every time this
 	/// method is called.
-	pub fn get_all_property_meta_models(&self) -> Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel> {
-		let all_property_meta_models: Vec<PropertyMetaModel> = ArrayList::new(&self.get_declared_property_meta_models());
+	pub fn get_all_property_meta_models(&self) -> java::util::List {
+		let all_property_meta_models: List<PropertyMetaModel> = ArrayList::new(&self.get_declared_property_meta_models());
 		let mut walk_node: BaseNodeMetaModel = self;
 		while walk_node.get_super_node_meta_model().isPresent() {
 			walk_node = walk_node.get_super_node_meta_model().get();
@@ -87,12 +87,12 @@ impl BaseNodeMetaModel {
 	}
 
 	/// @return the class for this AST node type.
-	pub fn get_type(&self) -> /* Java */ java::lang::Class /**/ {
-		return self.type_;
+	pub fn get_type(&self) -> java::lang::Class {
+		return self.r#type;
 	}
 
 	/// @return the package containing this AST node class.
-	pub fn get_package_name(&self) -> String {
+	pub fn get_package_name(&self) -> java::lang::String {
 		return self.package_name;
 	}
 
@@ -111,7 +111,7 @@ impl BaseNodeMetaModel {
 		return !self.super_node_meta_model.isPresent();
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -119,22 +119,22 @@ impl BaseNodeMetaModel {
 			return false;
 		}
 		let class_meta_model: BaseNodeMetaModel = o as BaseNodeMetaModel;
-		if !self.type_.equals(class_meta_model.type) {
+		if !self.r#type.equals(class_meta_model.type) {
 			return false;
 		}
 		return true;
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		return self.type_.hashCode();
+		return self.r#type.hashCode();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.name;
 	}
 
 	/// @return the type name, with generics.
-	pub fn get_type_name_generified(&self) -> String {
+	pub fn get_type_name_generified(&self) -> java::lang::String {
 		if self.has_wildcard {
 			return format!("{a0 = self.get_type_name()}<?>");
 		}
@@ -142,23 +142,23 @@ impl BaseNodeMetaModel {
 	}
 
 	/// @return the raw type name, so nothing but the name.
-	pub fn get_type_name(&self) -> String {
-		return self.type_.getSimpleName();
+	pub fn get_type_name(&self) -> java::lang::String {
+		return self.r#type.getSimpleName();
 	}
 
 	/// The name of the field in JavaParserMetaModel for this node meta model.
-	pub fn get_meta_model_field_name(&self) -> String {
+	pub fn get_meta_model_field_name(&self) -> java::lang::String {
 		return com::github::javaparser::utils::utils::Utils::decapitalize(&self.getClass().getSimpleName());
 	}
 
 	/// Creates a new node of this type.
 	/// @param parameters a map of propertyName -&gt; value.
 	/// This should at least contain a pair for every required property for this node.
-	pub fn construct(&self, parameters: HashMap<String, ()>) -> com::github::javaparser::ast::node::Node {
+	pub fn construct(&self, parameters: &java::util::Map) -> com::github::javaparser::ast::node::Node {
 		for constructor in self.get_type().getConstructors() {
 			if constructor.getAnnotation(AllFieldsConstructor.class) != null {
 				let r0 = 'try0: {
-					let param_array: [Option<()>; constructor.getParameterCount()] = [None; constructor.getParameterCount()];
+					let param_array: [Option<Object>; constructor.getParameterCount()] = [None; constructor.getParameterCount()];
 					let mut i: i32 = 0;
 					for constructor_parameter in self.get_constructor_parameters() {
 						param_array[i] = parameters.get(&constructor_parameter.get_name());

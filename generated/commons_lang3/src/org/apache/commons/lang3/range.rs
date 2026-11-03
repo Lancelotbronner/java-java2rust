@@ -9,15 +9,15 @@ use java::util::Objects;
 /// @param <T> The type of range values.
 /// @since 3.0
 pub struct Range<T> {
-	comparator: /* Java */ java::util::Comparator /**/,
+	comparator: java::util::Comparator,
 	hash_code: i32,
 	maximum: T,
 	minimum: T,
-	to_string: String,
+	to_string: java::lang::String,
 }
 
 impl<T> Range {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
 	/// <p>The range uses the natural ordering of the elements to determine where
@@ -32,7 +32,7 @@ impl<T> Range {
 	/// @throws NullPointerException when toInclusive is null.
 	/// @throws ClassCastException if the elements are not {@link Comparable}.
 	/// @deprecated Use {@link #of(Comparable, Comparable)}.
-	pub fn between<T: /* Java */ java::lang::Comparable /**/>(from_inclusive: T, to_inclusive: T) -> org::apache::commons::lang3::range::Range {
+	pub fn between<T: java::lang::Comparable>(from_inclusive: T, to_inclusive: T) -> org::apache::commons::lang3::range::Range {
 		return org::apache::commons::lang3::range::Range::of(from_inclusive, to_inclusive, null);
 	}
 
@@ -50,7 +50,7 @@ impl<T> Range {
 	/// @throws NullPointerException when toInclusive is null.
 	/// @throws ClassCastException if using natural ordering and the elements are not {@link Comparable}.
 	/// @deprecated Use {@link #of(Object, Object, Comparator)}.
-	pub fn between<T>(from_inclusive: T, to_inclusive: T, comparator: &/* Java */ java::util::Comparator /**/) -> org::apache::commons::lang3::range::Range {
+	pub fn between<T>(from_inclusive: T, to_inclusive: T, comparator: &java::util::Comparator) -> org::apache::commons::lang3::range::Range {
 		return Range::new(from_inclusive, to_inclusive, comparator);
 	}
 
@@ -63,7 +63,7 @@ impl<T> Range {
 	/// @return the range object, not null.
 	/// @throws NullPointerException if the element is null.
 	/// @throws ClassCastException if the element is not {@link Comparable}.
-	pub fn is<T: /* Java */ java::lang::Comparable /**/>(element: T) -> org::apache::commons::lang3::range::Range {
+	pub fn is<T: java::lang::Comparable>(element: T) -> org::apache::commons::lang3::range::Range {
 		return org::apache::commons::lang3::range::Range::of(element, element, null);
 	}
 
@@ -77,7 +77,7 @@ impl<T> Range {
 	/// @return the range object, not null.
 	/// @throws NullPointerException if the element is null.
 	/// @throws ClassCastException if using natural ordering and the elements are not {@link Comparable}.
-	pub fn is<T>(element: T, comparator: &/* Java */ java::util::Comparator /**/) -> org::apache::commons::lang3::range::Range {
+	pub fn is<T>(element: T, comparator: &java::util::Comparator) -> org::apache::commons::lang3::range::Range {
 		return org::apache::commons::lang3::range::Range::of(element, element, comparator);
 	}
 
@@ -93,7 +93,7 @@ impl<T> Range {
 	/// @throws NullPointerException if either element is null.
 	/// @throws ClassCastException if the elements are not {@link Comparable}.
 	/// @since 3.13.0
-	pub fn of<T: /* Java */ java::lang::Comparable /**/>(from_inclusive: T, to_inclusive: T) -> org::apache::commons::lang3::range::Range {
+	pub fn of<T: java::lang::Comparable>(from_inclusive: T, to_inclusive: T) -> org::apache::commons::lang3::range::Range {
 		return org::apache::commons::lang3::range::Range::of(from_inclusive, to_inclusive, null);
 	}
 
@@ -111,11 +111,11 @@ impl<T> Range {
 	/// @throws NullPointerException when toInclusive is null.
 	/// @throws ClassCastException if using natural ordering and the elements are not {@link Comparable}.
 	/// @since 3.13.0
-	pub fn of<T>(from_inclusive: T, to_inclusive: T, comparator: &/* Java */ java::util::Comparator /**/) -> org::apache::commons::lang3::range::Range {
+	pub fn of<T>(from_inclusive: T, to_inclusive: T, comparator: &java::util::Comparator) -> org::apache::commons::lang3::range::Range {
 		return Range::new(from_inclusive, to_inclusive, comparator);
 	}
 
-	fn new(element1: T, element2: T, comp: &/* Java */ java::util::Comparator /**/) -> org::apache::commons::lang3::range::Range {
+	fn new(element1: T, element2: T, comp: &java::util::Comparator) -> org::apache::commons::lang3::range::Range {
 		Objects::requireNonNull(element1, "element1");
 		Objects::requireNonNull(element2, "element2");
 		if comp == null {
@@ -178,7 +178,7 @@ impl<T> Range {
 	/// ignores any differences in the comparator.</p>
 	/// @param obj the reference object with which to compare.
 	/// @return true if this object is equal.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -223,7 +223,7 @@ impl<T> Range {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method never returns null. See {@link #isNaturalOrdering()}.</p>
 	/// @return the comparator being used, not null.
-	pub fn get_comparator(&self) -> /* Java */ java::util::Comparator /**/ {
+	pub fn get_comparator(&self) -> java::util::Comparator {
 		return self.comparator;
 	}
 
@@ -359,7 +359,7 @@ impl<T> Range {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	pub fn to_string(&mut self) -> String {
+	pub fn to_string(&mut self) -> java::lang::String {
 		if self.to_string == null {
 			self.to_string = format!("[{a0 = self.minimum}..{a1 = self.maximum}]");
 		}
@@ -374,12 +374,12 @@ impl<T> Range {
 	/// The default format used by {@code toString()} is {@code [%1$s..%2$s]}.</p>
 	/// @param format  the format string, optionally containing {@code %1$s}, {@code %2$s} and  {@code %3$s}, not null.
 	/// @return the formatted string, not null.
-	pub fn to_string(&self, format: String) -> String {
+	pub fn to_string(&self, format: &java::lang::String) -> java::lang::String {
 		return String::format(format, self.minimum, self.maximum, self.comparator);
 	}
 }
 
-impl<T> /* Java */ java::io::Serializable /**/ for Range<T> {}
+impl<T> java::io::Serializable for Range<T> {}
 
 enum ComparableComparator {
 	Instance
@@ -390,7 +390,7 @@ impl ComparableComparator {
 	/// @param obj1 left-hand side side of comparison.
 	/// @param obj2 right-hand side side of comparison.
 	/// @return negative, 0, positive comparison value.
-	pub fn compare(&self, obj1: (), obj2: ()) -> i32 {
+	pub fn compare(&self, obj1: &java::lang::Object, obj2: &java::lang::Object) -> i32 {
 		return (obj1 as Comparable).compareTo(obj2);
 	}
 }

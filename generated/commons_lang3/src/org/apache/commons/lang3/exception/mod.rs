@@ -8,4 +8,4 @@ pub mod unchecked_exception;
 pub mod unchecked_illegal_access_exception;
 pub mod unchecked_interrupted_exception;
 pub mod unchecked_reflective_operation_exception;
-pub mod package-info;
+pub mod package_info;

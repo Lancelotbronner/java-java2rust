@@ -1,22 +1,36 @@
 use javaparser_core::com::github::javaparser::ast::body::FieldDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::expr::BinaryExpr;
+use javaparser_core::com::github::javaparser::ast::expr::CastExpr;
+use javaparser_core::com::github::javaparser::ast::expr::Expression;
+use javaparser_core::com::github::javaparser::ast::expr::FieldAccessExpr;
+use javaparser_core::com::github::javaparser::ast::expr::LiteralExpr;
+use javaparser_core::com::github::javaparser::ast::expr::NameExpr;
+use javaparser_core::com::github::javaparser::ast::expr::UnaryExpr;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedFieldDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
+use commons_lang3::org::jspecify::annotations::NonNull;
+use commons_lang3::org::jspecify::annotations::Nullable;
 
 /// /// A static field, stored on its {@link VariableDeclarator} node.
 pub struct StaticInfo {
 	visibility: /* Java */ java2rust::RustVisibility /**/,
-	name: String,
-	id: String,
+	name: java::lang::String,
+	id: java::lang::String,
 	java: com::github::javaparser::ast::body::variable_declarator::VariableDeclarator,
 	resolved: com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration,
-	rust_type: String,
-	rust_initializer: String,
+	java_final: bool,
+	rust_type: java::lang::String,
+	rust_initializer: java::lang::String,
+	is_const: bool,
+	promoted: java::lang::Boolean,
 }
 
 impl StaticInfo {
 	fn new(field: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) /* thrown(java.lang.UnsupportedOperationException) */ -> java2rust::static_info::StaticInfo {
-		self.visibility = RustVisibility::pub_(&field.is_public());
+		self.visibility = RustVisibility::r#pub(&field.is_public());
 		self.name = declarator.get_name_as_string();
+		self.java_final = field.is_final();
 		//TODO: Pass other modifiers from FieldDeclaration
 		self.java = declarator;
 		self.resolved = declarator.resolve().as_field()?;
@@ -29,12 +43,100 @@ impl StaticInfo {
 		if self.java.get_initializer().isPresent() {
 			self.rustInitializer = transpiler.describe(&self.java.get_initializer().get());
 		}
+		self.isConst = self.promotable(transpiler);
 	}
 
-	pub fn to_string(&self) -> String {
+	/// /// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it
+	/// /// `final` and its initializer is a compile-time constant. The answer is cached; while
+	/// /// it is being computed this static counts as not constant, which breaks cycles between
+	/// /// initializers that refer to each other.
+	fn promotable(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> bool {
+		if self.promoted != null {
+			return self.promoted;
+		}
+		self.promoted = Boolean::FALSE;
+		/* final */ let initializer: Expression = self.java.get_initializer().orElse(null);
+		self.promoted = self.java_final && initializer != null && java2rust::static_info::StaticInfo::constant(initializer, transpiler);
+		return self.promoted;
+	}
+
+	/// /// D-CONST: whether an expression is a compile-time constant: literals combined by
+	/// /// operators and casts, plus references to another constant static — own code through
+	/// /// the {@link NameRegistry}, the JDK through D-JDK (the assumed `java` crate holds a
+	/// /// primitive static as a const, e.g. `Integer.MAX_VALUE`).
+	fn constant(expr: &com::github::javaparser::ast::expr::expression::Expression, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> bool {
+		if expr instanceof LiteralExpr {
+			return true;
+		}
+		if expr instanceof BinaryExpr {
+			return java2rust::static_info::StaticInfo::constant(&b.get_left(), transpiler) && java2rust::static_info::StaticInfo::constant(&b.get_right(), transpiler);
+		}
+		// ++/-- are side effects, so they cannot take part in a constant.
+		if expr instanceof UnaryExpr {
+			return (u.get_operator() == UnaryExpr::Operator::PLUS || u.get_operator() == UnaryExpr::Operator::MINUS || u.get_operator() == UnaryExpr::Operator::LOGICAL_COMPLEMENT || u.get_operator() == UnaryExpr::Operator::BITWISE_COMPLEMENT) && java2rust::static_info::StaticInfo::constant(&u.get_expression(), transpiler);
+		}
+		if expr instanceof CastExpr {
+			return java2rust::static_info::StaticInfo::constant(&c.get_expression(), transpiler);
+		}
+		/* final */ let field: ResolvedFieldDeclaration = java2rust::static_info::StaticInfo::field_declaration(expr);
+		if field == null {
+			return false;
+		}
+		/* final */ let declaring: String = field.declaring_type().get_id();
+		if transpiler.typeMapper.is_jdk(declaring) {
+			return field.get_type().is_primitive();
+		}
+		/* final */ let item: RustItem = transpiler.registry.item(declaring);
+		if item == null {
+			return false;
+		}
+		for other in item.statics {
+			if other.name.equals(&field.get_name()) {
+				return other.promotable(transpiler);
+			}
+		}
+		return false;
+	}
+
+	/// /// The field a {@link NameExpr} or {@link FieldAccessExpr} resolves to, null for anything
+	/// /// else (a local, an enum constant, an unsolved name).
+	fn field_declaration(expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+		let r0 = 'try0: {
+			let mut value: ResolvedValueDeclaration = null;
+			if expr instanceof FieldAccessExpr {
+				value = f.resolve();
+			}else if expr instanceof NameExpr {
+				value = n.resolve();
+			}
+			if value == null || !value.is_field() {
+				unimplemented!();
+			}
+			return match value.as_field() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			};
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ Throwable) => {
+				unimplemented!();
+			},
+			Err(_) => {
+				unimplemented!();
+			},
+			Ok(_) => {
+				return match value.as_field() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				};
+			}
+		}
+	}
+
+	pub fn to_string(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(self.visibility);
-		sb.append("static ");
+		sb.append(if self.is_const { "const " } else { "static " });
 		sb.append(self.name);
 		sb.append(": ");
 		sb.append(self.rust_type);

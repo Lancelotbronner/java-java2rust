@@ -15,7 +15,7 @@ pub struct MutableByte {
 }
 
 impl MutableByte {
-	static serialVersionUID: i64 = -1585823265;
+	const serialVersionUID: i64 = -1585823265;
 
 	pub fn new() -> org::apache::commons::lang3::mutable::mutable_byte::MutableByte {}
 
@@ -23,11 +23,11 @@ impl MutableByte {
 		self.value = value;
 	}
 
-	pub fn new(value: &/* Java */ java::lang::Number /**/) -> org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
 		self.value = value.byteValue();
 	}
 
-	pub fn new(value: String) -> org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
 		self.value = Byte::parseByte(value);
 	}
 
@@ -42,7 +42,7 @@ impl MutableByte {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn add(&mut self, operand: &java::lang::Number) {
 		self.value += operand.byteValue();
 	}
 
@@ -62,7 +62,7 @@ impl MutableByte {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &/* Java */ java::lang::Number /**/) -> i8 {
+	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> i8 {
 		self.value += operand.byteValue();
 		return self.value;
 	}
@@ -107,7 +107,7 @@ impl MutableByte {
 	/// as this object.
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj instanceof MutableByte {
 			return self.value == (obj as MutableByte).byte_value();
 		}
@@ -137,7 +137,7 @@ impl MutableByte {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &/* Java */ java::lang::Number /**/) -> i8 {
+	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> i8 {
 		/* final */ let last: i8 = self.value;
 		self.value += operand.byteValue();
 		return last;
@@ -166,7 +166,7 @@ impl MutableByte {
 	/// Gets the value as a Byte instance.
 	/// @return the value as a Byte, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> i8 {
+	pub fn get_value(&self) -> java::lang::Byte {
 		return Byte::valueOf(self.value);
 	}
 
@@ -212,7 +212,7 @@ impl MutableByte {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &/* Java */ java::lang::Number /**/) {
+	pub fn set_value(&mut self, value: &java::lang::Number) {
 		self.value = value.byteValue();
 	}
 
@@ -227,27 +227,27 @@ impl MutableByte {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn subtract(&mut self, operand: &java::lang::Number) {
 		self.value -= operand.byteValue();
 	}
 
 	/// Gets this mutable as an instance of Byte.
 	/// @return a Byte instance containing the value from this mutable.
-	pub fn to_byte(&self) -> i8 {
+	pub fn to_byte(&self) -> java::lang::Byte {
 		return Byte::valueOf(&self.byte_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl /* Java */ java::lang::Comparable /**/ for MutableByte {}
+impl java::lang::Comparable for MutableByte {}
 
 impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableByte {}
 
-impl /* Java */ java::util::function::Supplier /**/ for MutableByte {}
+impl java::util::function::Supplier for MutableByte {}
 
-impl /* Java */ java::io::Serializable /**/ for MutableByte {}
+impl java::io::Serializable for MutableByte {}

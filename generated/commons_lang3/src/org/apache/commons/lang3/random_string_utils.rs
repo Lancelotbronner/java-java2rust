@@ -58,33 +58,23 @@ use java::util::function::Supplier;
 /// @see RandomUtils
 /// @since 1.0
 pub struct RandomStringUtils {
-	random: /* Java */ java::util::function::Supplier /**/,
+	random: java::util::function::Supplier,
 }
 
 impl RandomStringUtils {
-	static SECURE_SUPPLIER: /* Java */ java::util::function::Supplier /**/ = RandomUtils::secure;
+	const ASCII_0: i32 = '0';
 
-	static INSECURE: org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(RandomUtils::insecure);
+	const ASCII_9: i32 = '9';
 
-	static SECURE: org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(SECURE_SUPPLIER);
+	const ASCII_A: i32 = 'A';
 
-	static SECURE_STRONG: org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(RandomUtils::secureStrong);
+	const ASCII_z: i32 = 'z';
 
-	static ALPHANUMERICAL_CHARS: &[u16] = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+	const CACHE_PADDING_BITS: i32 = 3;
 
-	static ASCII_0: i32 = '0';
+	const BITS_TO_BYTES_DIVISOR: i32 = 5;
 
-	static ASCII_9: i32 = '9';
-
-	static ASCII_A: i32 = 'A';
-
-	static ASCII_z: i32 = 'z';
-
-	static CACHE_PADDING_BITS: i32 = 3;
-
-	static BITS_TO_BYTES_DIVISOR: i32 = 5;
-
-	static BASE_CACHE_SIZE_PADDING: i32 = 10;
+	const BASE_CACHE_SIZE_PADDING: i32 = 10;
 
 	/// Gets the singleton instance based on {@link ThreadLocalRandom#current()}; <b>which is not cryptographically
 	/// secure</b>; use {@link #secure()} to use an algorithms/providers specified in the
@@ -108,7 +98,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #next(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random(count: i32) -> String {
+	pub fn random(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next(count);
 	}
 
@@ -122,7 +112,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #next(int, boolean, boolean)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random(count: i32, letters: bool, numbers: bool) -> String {
+	pub fn random(count: i32, letters: bool, numbers: bool) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next(count, letters, numbers);
 	}
 
@@ -135,7 +125,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #next(int, char...)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random(count: i32, chars: &[u16]) -> String {
+	pub fn random(count: i32, chars: &[u16]) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next(count, chars);
 	}
 
@@ -151,7 +141,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #next(int, int, int, boolean, boolean)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random(count: i32, start: i32, end: i32, letters: bool, numbers: bool) -> String {
+	pub fn random(count: i32, start: i32, end: i32, letters: bool, numbers: bool) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next(count, start, end, letters, numbers);
 	}
 
@@ -171,7 +161,7 @@ impl RandomStringUtils {
 	/// @throws ArrayIndexOutOfBoundsException if there are not {@code (end - start) + 1} characters in the set array.
 	/// @throws IllegalArgumentException       if {@code count} &lt; 0.
 	/// @deprecated Use {@link #next(int, int, int, boolean, boolean, char...)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random(count: i32, start: i32, end: i32, letters: bool, numbers: bool, chars: &[u16]) -> String {
+	pub fn random(count: i32, start: i32, end: i32, letters: bool, numbers: bool, chars: &[u16]) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next(count, start, end, letters, numbers, chars);
 	}
 
@@ -200,7 +190,7 @@ impl RandomStringUtils {
 	/// @throws ArrayIndexOutOfBoundsException if there are not {@code (end - start) + 1} characters in the set array.
 	/// @throws IllegalArgumentException       if {@code count} &lt; 0 or the provided chars array is empty.
 	/// @since 2.0
-	pub fn random(mut count: i32, mut start: i32, mut end: i32, letters: bool, numbers: bool, chars: &[u16], random: &/* Java */ java::util::Random /**/) -> String {
+	pub fn random(mut count: i32, mut start: i32, mut end: i32, letters: bool, numbers: bool, chars: &[u16], random: &java::util::Random) -> java::lang::String {
 		if count == 0 {
 			return StringUtils::EMPTY;
 		}
@@ -321,7 +311,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0 or the string is empty.
 	/// @deprecated Use {@link #next(int, String)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random(count: i32, chars: String) -> String {
+	pub fn random(count: i32, chars: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next(count, chars);
 	}
 
@@ -333,7 +323,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #nextAlphabetic(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_alphabetic(count: i32) -> String {
+	pub fn random_alphabetic(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_alphabetic(count);
 	}
 
@@ -346,7 +336,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @since 3.5
 	/// @deprecated Use {@link #nextAlphabetic(int, int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_alphabetic(min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn random_alphabetic(min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_alphabetic(min_length_inclusive, max_length_exclusive);
 	}
 
@@ -358,7 +348,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #nextAlphanumeric(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_alphanumeric(count: i32) -> String {
+	pub fn random_alphanumeric(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_alphanumeric(count);
 	}
 
@@ -371,7 +361,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @since 3.5
 	/// @deprecated Use {@link #nextAlphanumeric(int, int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_alphanumeric(min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn random_alphanumeric(min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_alphanumeric(min_length_inclusive, max_length_exclusive);
 	}
 
@@ -384,7 +374,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #nextAscii(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_ascii(count: i32) -> String {
+	pub fn random_ascii(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_ascii(count);
 	}
 
@@ -398,7 +388,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @since 3.5
 	/// @deprecated Use {@link #nextAscii(int, int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_ascii(min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn random_ascii(min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_ascii(min_length_inclusive, max_length_exclusive);
 	}
 
@@ -412,7 +402,7 @@ impl RandomStringUtils {
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.5
 	/// @deprecated Use {@link #nextGraph(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_graph(count: i32) -> String {
+	pub fn random_graph(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_graph(count);
 	}
 
@@ -425,7 +415,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @since 3.5
 	/// @deprecated Use {@link #nextGraph(int, int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_graph(min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn random_graph(min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_graph(min_length_inclusive, max_length_exclusive);
 	}
 
@@ -437,7 +427,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @deprecated Use {@link #nextNumeric(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_numeric(count: i32) -> String {
+	pub fn random_numeric(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_numeric(count);
 	}
 
@@ -450,7 +440,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @since 3.5
 	/// @deprecated Use {@link #nextNumeric(int, int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_numeric(min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn random_numeric(min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_numeric(min_length_inclusive, max_length_exclusive);
 	}
 
@@ -464,7 +454,7 @@ impl RandomStringUtils {
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.5
 	/// @deprecated Use {@link #randomPrint(int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_print(count: i32) -> String {
+	pub fn random_print(count: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_print(count);
 	}
 
@@ -477,7 +467,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @since 3.5
 	/// @deprecated Use {@link #randomPrint(int, int)} from {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
-	pub fn random_print(min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn random_print(min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::secure().next_print(min_length_inclusive, max_length_exclusive);
 	}
 
@@ -509,7 +499,7 @@ impl RandomStringUtils {
 		this(self.SECURE_SUPPLIER);
 	}
 
-	fn new(random: &/* Java */ java::util::function::Supplier /**/) -> org::apache::commons::lang3::random_string_utils::RandomStringUtils {
+	fn new(random: &java::util::function::Supplier) -> org::apache::commons::lang3::random_string_utils::RandomStringUtils {
 		self.random = random;
 	}
 
@@ -521,7 +511,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.16.0
-	pub fn next(&self, count: i32) -> String {
+	pub fn next(&self, count: i32) -> java::lang::String {
 		return self.next(count, false, false);
 	}
 
@@ -535,7 +525,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.16.0
-	pub fn next(&self, count: i32, letters: bool, numbers: bool) -> String {
+	pub fn next(&self, count: i32, letters: bool, numbers: bool) -> java::lang::String {
 		return self.next(count, 0, 0, letters, numbers);
 	}
 
@@ -548,7 +538,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.16.0
-	pub fn next(&self, count: i32, chars: &[u16]) -> String {
+	pub fn next(&self, count: i32, chars: &[u16]) -> java::lang::String {
 		if chars == null {
 			return org::apache::commons::lang3::random_string_utils::RandomStringUtils::random(count, 0, 0, false, false, null, &self.random())?;
 		}
@@ -567,7 +557,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.16.0
-	pub fn next(&self, count: i32, start: i32, end: i32, letters: bool, numbers: bool) -> String {
+	pub fn next(&self, count: i32, start: i32, end: i32, letters: bool, numbers: bool) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::random(count, start, end, letters, numbers, null, &self.random())?;
 	}
 
@@ -586,7 +576,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws ArrayIndexOutOfBoundsException if there are not {@code (end - start) + 1} characters in the set array.
 	/// @throws IllegalArgumentException       if {@code count} &lt; 0.
-	pub fn next(&self, count: i32, start: i32, end: i32, letters: bool, numbers: bool, chars: &[u16]) -> String {
+	pub fn next(&self, count: i32, start: i32, end: i32, letters: bool, numbers: bool, chars: &[u16]) -> java::lang::String {
 		return org::apache::commons::lang3::random_string_utils::RandomStringUtils::random(count, start, end, letters, numbers, chars, &self.random())?;
 	}
 
@@ -600,7 +590,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0 or the string is empty.
 	/// @since 3.16.0
-	pub fn next(&self, count: i32, chars: String) -> String {
+	pub fn next(&self, count: i32, chars: &java::lang::String) -> java::lang::String {
 		if chars == null {
 			return org::apache::commons::lang3::random_string_utils::RandomStringUtils::random(count, 0, 0, false, false, null, &self.random())?;
 		}
@@ -614,7 +604,7 @@ impl RandomStringUtils {
 	/// @param count the length of random string to create.
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
-	pub fn next_alphabetic(&self, count: i32) -> String {
+	pub fn next_alphabetic(&self, count: i32) -> java::lang::String {
 		return self.next(count, true, false);
 	}
 
@@ -626,7 +616,7 @@ impl RandomStringUtils {
 	/// @param maxLengthExclusive the exclusive maximum length of the string to generate.
 	/// @return the random string.
 	/// @since 3.5
-	pub fn next_alphabetic(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn next_alphabetic(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return self.next_alphabetic(&self.random_utils().random_int(min_length_inclusive, max_length_exclusive));
 	}
 
@@ -637,7 +627,7 @@ impl RandomStringUtils {
 	/// @param count the length of random string to create.
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
-	pub fn next_alphanumeric(&self, count: i32) -> String {
+	pub fn next_alphanumeric(&self, count: i32) -> java::lang::String {
 		return self.next(count, true, true);
 	}
 
@@ -649,7 +639,7 @@ impl RandomStringUtils {
 	/// @param maxLengthExclusive the exclusive maximum length of the string to generate.
 	/// @return the random string.
 	/// @since 3.5
-	pub fn next_alphanumeric(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn next_alphanumeric(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return self.next_alphanumeric(&self.random_utils().random_int(min_length_inclusive, max_length_exclusive));
 	}
 
@@ -661,7 +651,7 @@ impl RandomStringUtils {
 	/// @param count the length of random string to create.
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
-	pub fn next_ascii(&self, count: i32) -> String {
+	pub fn next_ascii(&self, count: i32) -> java::lang::String {
 		return self.next(count, 32, 127, false, false)?;
 	}
 
@@ -674,7 +664,7 @@ impl RandomStringUtils {
 	/// @param maxLengthExclusive the exclusive maximum length of the string to generate.
 	/// @return the random string.
 	/// @since 3.5
-	pub fn next_ascii(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn next_ascii(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return self.next_ascii(&self.random_utils().random_int(min_length_inclusive, max_length_exclusive))?;
 	}
 
@@ -687,7 +677,7 @@ impl RandomStringUtils {
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.5
-	pub fn next_graph(&self, count: i32) -> String {
+	pub fn next_graph(&self, count: i32) -> java::lang::String {
 		return self.next(count, 33, 126, false, false)?;
 	}
 
@@ -699,7 +689,7 @@ impl RandomStringUtils {
 	/// @param maxLengthExclusive the exclusive maximum length of the string to generate.
 	/// @return the random string.
 	/// @since 3.5
-	pub fn next_graph(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn next_graph(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return self.next_graph(&self.random_utils().random_int(min_length_inclusive, max_length_exclusive))?;
 	}
 
@@ -710,7 +700,7 @@ impl RandomStringUtils {
 	/// @param count the length of random string to create.
 	/// @return the random string.
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
-	pub fn next_numeric(&self, count: i32) -> String {
+	pub fn next_numeric(&self, count: i32) -> java::lang::String {
 		return self.next(count, false, true);
 	}
 
@@ -722,7 +712,7 @@ impl RandomStringUtils {
 	/// @param maxLengthExclusive the exclusive maximum length of the string to generate.
 	/// @return the random string.
 	/// @since 3.5
-	pub fn next_numeric(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn next_numeric(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return self.next_numeric(&self.random_utils().random_int(min_length_inclusive, max_length_exclusive));
 	}
 
@@ -736,7 +726,7 @@ impl RandomStringUtils {
 	/// @throws IllegalArgumentException if {@code count} &lt; 0.
 	/// @since 3.5
 	/// @since 3.16.0
-	pub fn next_print(&self, count: i32) -> String {
+	pub fn next_print(&self, count: i32) -> java::lang::String {
 		return self.next(count, 32, 126, false, false)?;
 	}
 
@@ -748,13 +738,13 @@ impl RandomStringUtils {
 	/// @param maxLengthExclusive the exclusive maximum length of the string to generate.
 	/// @return the random string.
 	/// @since 3.16.0
-	pub fn next_print(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> String {
+	pub fn next_print(&self, min_length_inclusive: i32, max_length_exclusive: i32) -> java::lang::String {
 		return self.next_print(&self.random_utils().random_int(min_length_inclusive, max_length_exclusive))?;
 	}
 
 	/// Gets the Random.
 	/// @return the Random.
-	fn random(&self) -> /* Java */ java::util::Random /**/ {
+	fn random(&self) -> java::util::Random {
 		return self.random_utils().random();
 	}
 
@@ -764,7 +754,17 @@ impl RandomStringUtils {
 		return self.random.get();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("RandomStringUtils [random={a0 = self.random()}]");
 	}
 }
+
+static SECURE_SUPPLIER: java::util::function::Supplier = RandomUtils::secure;
+
+static INSECURE: org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(RandomUtils::insecure);
+
+static SECURE: org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(SECURE_SUPPLIER);
+
+static SECURE_STRONG: org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(RandomUtils::secureStrong);
+
+static ALPHANUMERICAL_CHARS: &[u16] = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];

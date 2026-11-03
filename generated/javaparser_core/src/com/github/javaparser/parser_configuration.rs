@@ -31,8 +31,8 @@ pub struct ParserConfiguration {
 	symbol_resolver: com::github::javaparser::resolution::symbol_resolver::SymbolResolver = null,
 	tab_size: i32 = 1,
 	language_level: LanguageLevel = POPULAR,
-	character_encoding: /* Java */ java::nio::charset::Charset /**/ = Providers::UTF8,
-	processors: Vec</* Java */ java::util::function::Supplier /**/>,
+	character_encoding: java::nio::charset::Charset = Providers::UTF8,
+	processors: java::util::List,
 }
 
 impl ParserConfiguration {
@@ -110,7 +110,7 @@ impl ParserConfiguration {
 	}
 
 	/// Retrieve the SymbolResolver to be used while parsing, if any.
-	pub fn get_symbol_resolver(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_symbol_resolver(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.symbol_resolver);
 	}
 
@@ -120,7 +120,7 @@ impl ParserConfiguration {
 		return self;
 	}
 
-	pub fn get_processors(&self) -> Vec</* Java */ java::util::function::Supplier /**/> {
+	pub fn get_processors(&self) -> java::util::List {
 		return self.processors;
 	}
 
@@ -156,12 +156,12 @@ impl ParserConfiguration {
 		return self.detect_original_line_separator;
 	}
 
-	pub fn get_character_encoding(&self) -> /* Java */ java::nio::charset::Charset /**/ {
+	pub fn get_character_encoding(&self) -> java::nio::charset::Charset {
 		return self.character_encoding;
 	}
 
 	/// The character encoding used for reading input from files and streams. By default UTF8 is used.
-	pub fn set_character_encoding(&mut self, character_encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_character_encoding(&mut self, character_encoding: &java::nio::charset::Charset) -> com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.characterEncoding = character_encoding;
 		return self;
 	}
@@ -304,12 +304,12 @@ impl UnicodeEscapeProcessor {
 		return inner_provider;
 	}
 
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
 		if self.is_preprocess_unicode_escapes() {
 			result.get_result().ifPresent(|root| {
 				let mapping: PositionMapping = self._unicodeDecoder.get_position_mapping();
 				if !mapping.is_empty() {
-					root.walk(|node| node.get_range().ifPresent(|range| node.set_range(&mapping.transform(range))));
+					root.walk(|node| node.get_range().ifPresent(|range| node.set_range(&mapping.transform(range))))?;
 				}
 			});
 		}
@@ -346,7 +346,7 @@ impl LineEndingProcessor {
 struct Anon;
 
 impl Anon {
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
 		if configuration.is_attribute_comments() {
 			result.if_successful(|result_node| result.get_comments_collection().ifPresent(|comments| CommentsInserter::new(configuration).insert_comments(result_node, &comments.copy().get_comments())?));
 		}

@@ -18,38 +18,38 @@ use java::util::stream::Collectors;
 pub trait MethodInfo: java2rust::function_info::FunctionInfo {
 	/// /// For one-statement bodies, the statement's expression rendered bare
 	/// /// (no `return` keyword, no `;`) — used by impl-for entries.
-	fn inline_body(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> String;
-	fn comment_prefix(&self) -> String;
-	fn attributes_prefix(&self) -> String;
+	fn inline_body(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> java::lang::String;
+	fn comment_prefix(&self) -> java::lang::String;
+	fn attributes_prefix(&self) -> java::lang::String;
 	fn has_body(&self) -> bool;
-	fn to_string(&self) -> String;
+	fn to_string(&self) -> java::lang::String;
 	/// /// Renders this method as a trait method declaration (no `pub` visibility).
-	fn to_trait_method(&self) -> String;
+	fn to_trait_method(&self) -> java::lang::String;
 	/// /// Renders this method as a class-trait entry: the body is dropped even
 	/// /// when present (implementations live in the impl-for blocks).
-	fn to_class_trait_method(&self) -> String;
+	fn to_class_trait_method(&self) -> java::lang::String;
 	/// /// Renders this method as an impl-block entry: no `pub` visibility,
 	/// /// one-statement bodies inline, abstract methods get an empty body.
-	fn to_impl_method(&self) -> String;
+	fn to_impl_method(&self) -> java::lang::String;
 }
 
 pub struct MethodInfo {
 	item: java2rust::rust_item::RustItem,
-	id: String,
-	name: String,
+	id: java::lang::String,
+	name: java::lang::String,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
 	typarams: java2rust::rust_ty_params::RustTyParams,
 	params: java2rust::rust_params::RustParams,
-	thrown: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	thrown: java::util::Set,
 	calls: java2rust::rust_calls::RustCalls,
-	return_type: String,
-	body: String,
+	return_type: java::lang::String,
+	body: java::lang::String,
 	java: com::github::javaparser::ast::body::method_declaration::MethodDeclaration,
 	resolved: com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration,
-	orphans: Vec<com::github::javaparser::ast::comments::comment::Comment>,
-	attributes: Vec<String>,
+	orphans: java::util::List,
+	attributes: java::util::List,
 	is_gen: bool,
-	inline: String,
+	inline: java::lang::String,
 }
 
 impl java2rust::function_info::FunctionInfo for MethodInfo {
@@ -98,7 +98,7 @@ impl java2rust::function_info::FunctionInfo for MethodInfo {
 impl java2rust::method_info::MethodInfo for MethodInfo {
 	/// /// For one-statement bodies, the statement's expression rendered bare
 	/// /// (no `return` keyword, no `;`) — used by impl-for entries.
-	fn inline_body(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> String {
+	fn inline_body(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
 		let b: BlockStmt = self.java.get_body().get();
 		if b.get_statements().size() != 1 {
 			unimplemented!();
@@ -118,7 +118,7 @@ impl java2rust::method_info::MethodInfo for MethodInfo {
 		};
 		match r0 {
 			Err(e @ Throwable) => {
-				System::err.printf("In inlineBody: %s\n", &t.getLocalizedMessage());
+				transpiler.diagnostics.error_every_time(&"In inlineBody: %s".formatted(&t.getLocalizedMessage()));
 				unimplemented!();
 			},
 			Err(_) => {
@@ -129,7 +129,7 @@ impl java2rust::method_info::MethodInfo for MethodInfo {
 			}
 		}
 	}
-	fn comment_prefix(&self) -> String {
+	fn comment_prefix(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		for orphan in self.orphans {
 			let rendered: String = Java2Rust::render_comment(orphan);
@@ -143,7 +143,7 @@ impl java2rust::method_info::MethodInfo for MethodInfo {
 		}
 		return sb.toString();
 	}
-	fn attributes_prefix(&self) -> String {
+	fn attributes_prefix(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		for attr in self.attributes {
 			sb.append(attr).append('\n');
@@ -151,23 +151,23 @@ impl java2rust::method_info::MethodInfo for MethodInfo {
 		return sb.toString();
 	}
 	fn has_body(&self) -> bool { self.java.get_body().isPresent() }
-	fn to_string(&self) -> String { self.comment_prefix() + self.attributes_prefix() + visibility + (if self.is_gen { "gen fn " } else { "fn " }) + name + typarams + params + return_type + (if self.has_body() { body } else { " {}" }) }
+	fn to_string(&self) -> java::lang::String { self.comment_prefix() + self.attributes_prefix() + visibility + (if self.is_gen { "gen fn " } else { "fn " }) + name + typarams + params + return_type + (if self.has_body() { body } else { " {}" }) }
 	/// /// Renders this method as a trait method declaration (no `pub` visibility).
-	fn to_trait_method(&self) -> String { format!("{a0 = self.comment_prefix()}fn {name}{typarams}{params}{return_type}{a1 = (if self.has_body() { body } else { ";" })}") }
+	fn to_trait_method(&self) -> java::lang::String { format!("{a0 = self.comment_prefix()}fn {name}{typarams}{params}{return_type}{a1 = (if self.has_body() { body } else { ";" })}") }
 	/// /// Renders this method as a class-trait entry: the body is dropped even
 	/// /// when present (implementations live in the impl-for blocks).
-	fn to_class_trait_method(&self) -> String { format!("{a0 = self.comment_prefix()}fn {name}{typarams}{params}{return_type};") }
+	fn to_class_trait_method(&self) -> java::lang::String { format!("{a0 = self.comment_prefix()}fn {name}{typarams}{params}{return_type};") }
 	/// /// Renders this method as an impl-block entry: no `pub` visibility,
 	/// /// one-statement bodies inline, abstract methods get an empty body.
-	fn to_impl_method(&self) -> String {
+	fn to_impl_method(&self) -> java::lang::String {
 		let b: String = if self.inline != null { format!(" { {a0 = self.inline} }") } else { (if self.has_body() { body } else { " {}" }) };
 		return format!("{a0 = self.comment_prefix()}fn {name}{typarams}{params}{return_type}{b}");
 	}
 }
 
 impl MethodInfo {
-	pub fn new(item: &java2rust::rust_item::RustItem, java: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, resolved: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java2rust::method_info::MethodInfo {
-		super(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), &RustVisibility::pub_(&java.is_public()), // D9: static methods are associated functions — no `&self`.
+	pub fn new(item: &java2rust::rust_item::RustItem, java: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, resolved: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) /* thrown(java.lang.IllegalArgumentException) */ -> java2rust::method_info::MethodInfo {
+		super(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), &RustVisibility::r#pub(&java.is_public()), // D9: static methods are associated functions — no `&self`.
 		RustParams::new(if java.is_static() { null } else { RustSelf::java2rust::rust_self::RustSelf::REF }, &java.get_parameters()));
 		self.java = java;
 		self.resolved = if resolved == null { java.resolve() } else { resolved };
@@ -181,11 +181,11 @@ impl MethodInfo {
 		if self.attributes.contains("#[test]") {
 			params.self = null;
 		}
-		self.is_gen = java.get_body().isPresent() && !java.get_body().get().find_all(YieldStmt.class).isEmpty();
+		self.is_gen = java.get_body().isPresent() && !java.get_body().get().find_all(YieldStmt.class)?.isEmpty();
 	}
 
 	/// /// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.
-	fn to_rust_attribute(a: &com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr) -> String {
+	fn to_rust_attribute(a: &com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr) -> java::lang::String {
 		match a.get_name().get_identifier() {
 			"Test" => "#[test]",
 			_ => null,

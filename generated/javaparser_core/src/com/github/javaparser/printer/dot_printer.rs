@@ -18,7 +18,7 @@ impl DotPrinter {
 		self.outputNodeType = output_node_type;
 	}
 
-	pub fn output(&mut self, node: &com::github::javaparser::ast::node::Node) -> String {
+	pub fn output(&mut self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
 		self.node_count = 0;
 		let output: StringBuilder = StringBuilder::new();
 		output.append("digraph {");
@@ -27,13 +27,13 @@ impl DotPrinter {
 		return output.toString();
 	}
 
-	pub fn output(&self, node: &com::github::javaparser::ast::node::Node, parent_node_name: String, name: String, builder: &/* Java */ java::lang::StringBuilder /**/) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	pub fn output(&mut self, node: &com::github::javaparser::ast::node::Node, parent_node_name: &java::lang::String, name: &java::lang::String, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
-		let all_property_meta_models: Vec<PropertyMetaModel> = meta_model.get_all_property_meta_models();
-		let attributes: Vec<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
-		let sub_nodes: Vec<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
-		let sub_lists: Vec<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+		let all_property_meta_models: List<PropertyMetaModel> = meta_model.get_all_property_meta_models();
+		let attributes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_nodes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_lists: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		let nd_name: String = self.next_node_name();
 		if self.output_node_type {
 			builder.append(format!("{a0 = LineSeparator::SYSTEM}{nd_name} [label=\"{a1 = com::github::javaparser::printer::dot_printer::DotPrinter::escape(name)} ({a2 = meta_model.get_type_name()})\"];"));
@@ -67,11 +67,11 @@ impl DotPrinter {
 		}
 	}
 
-	fn next_node_name(&mut self) -> String {
+	fn next_node_name(&mut self) -> java::lang::String {
 		return format!("n{a0 = (self.node_count += 1 /* check: UnaryExpr */)}");
 	}
 
-	fn escape(value: String) -> String {
+	fn escape(value: &java::lang::String) -> java::lang::String {
 		return value.replace("\"", "\\\"");
 	}
 }

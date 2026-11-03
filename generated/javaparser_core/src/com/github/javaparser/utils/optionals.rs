@@ -26,7 +26,7 @@ impl Optionals {
 	/// @param <T> the type of the value
 	/// @param suppliers suppliers of Optionals to evaluate in order
 	/// @return the first present Optional, or empty if all are empty
-	pub fn or<T>(suppliers: &[/* Java */ java::util::function::Supplier /**/]) -> /* Java */ java::util::Optional /**/ {
+	pub fn or<T>(suppliers: &[java::util::function::Supplier]) -> java::util::Optional {
 		for supplier in suppliers {
 			let result: Optional<T> = supplier.get();
 			if result.isPresent() {

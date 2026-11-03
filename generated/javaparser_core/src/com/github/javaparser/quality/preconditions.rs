@@ -9,7 +9,7 @@ impl Preconditions {
 	/// @param message		the exception message to use if the check fails;
 	/// will be converted to a string using String.valueOf(Object)
 	/// @throws IllegalArgumentException if expression is false.
-	pub fn check_argument(expression: bool, message: ()) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn check_argument(expression: bool, message: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		if !expression {
 			return Err(IllegalArgumentException::new(&String::valueOf(message)));
 		}
@@ -27,14 +27,14 @@ impl Preconditions {
 	/// @param message		the exception message to use if the check fails;
 	/// will be converted to a string using String.valueOf(Object)
 	/// @throws IllegalArgumentException if reference is {@code null}.
-	pub fn check_not_null(reference: (), message: ()) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn check_not_null(reference: &java::lang::Object, message: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		com::github::javaparser::quality::preconditions::Preconditions::check_argument(reference != null, message)?;
 	}
 
 	/// Ensures that an object reference passed as a parameter to the calling method is not null.
 	/// @param reference 	an object reference.
 	/// @throws IllegalArgumentException if reference is {@code null}.
-	pub fn check_not_null(reference: ()) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn check_not_null(reference: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		com::github::javaparser::quality::preconditions::Preconditions::check_not_null(reference, "A null value is not allowed here.")?;
 	}
 }

@@ -4,12 +4,12 @@ use java::util::function::DoubleFunction;
 /// @param <R> Return type.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableDoubleFunction<R, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableDoubleFunction<R, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <R> Return type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<R, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_double_function::FailableDoubleFunction {
+	fn nop<R, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_double_function::FailableDoubleFunction {
 		return self.NOP;
 	}
 

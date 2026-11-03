@@ -21,7 +21,7 @@ impl CsmIndent {
 		return 1;
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj instanceof CsmIndent;
 	}
 }

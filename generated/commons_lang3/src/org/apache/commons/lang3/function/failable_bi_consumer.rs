@@ -6,13 +6,13 @@ use java::util::function::BiConsumer;
 /// @param <U> Consumed type 2.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableBiConsumer<T, U, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableBiConsumer<T, U, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> Consumed type 1.
 	/// @param <U> Consumed type 2.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
+	fn nop<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
 		return self.NOP;
 	}
 

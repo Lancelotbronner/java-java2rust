@@ -49,7 +49,7 @@ use crate::org::apache::commons::lang3::reflect::FieldUtils;
 /// @since 3.6
 pub struct ReflectionDiffBuilder<T> {
 	diff_builder: org::apache::commons::lang3::builder::diff_builder::DiffBuilder,
-	exclude_field_names: &[String],
+	exclude_field_names: &[java::lang::String],
 }
 
 impl<T> ReflectionDiffBuilder {
@@ -61,7 +61,7 @@ impl<T> ReflectionDiffBuilder {
 		return Builder::new();
 	}
 
-	fn to_exclude_field_names(exclude_field_names: &[String]) -> &[String] {
+	fn to_exclude_field_names(exclude_field_names: &[java::lang::String]) -> &[java::lang::String] {
 		if exclude_field_names == null {
 			return ArrayUtils::EMPTY_STRING_ARRAY;
 		}
@@ -69,7 +69,7 @@ impl<T> ReflectionDiffBuilder {
 		return ArraySorter::sort(&ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
 	}
 
-	fn new(diff_builder: &org::apache::commons::lang3::builder::diff_builder::DiffBuilder, exclude_field_names: &[String]) -> org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
+	fn new(diff_builder: &org::apache::commons::lang3::builder::diff_builder::DiffBuilder, exclude_field_names: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
 		self.diffBuilder = diff_builder;
 		self.excludeFieldNames = exclude_field_names;
 	}
@@ -78,7 +78,7 @@ impl<T> ReflectionDiffBuilder {
 		this(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null);
 	}
 
-	fn accept(&self, field: &/* Java */ java::lang::reflect::Field /**/) -> bool {
+	fn accept(&self, field: &java::lang::reflect::Field) -> bool {
 		if field.getName().indexOf(ClassUtils::INNER_CLASS_SEPARATOR_CHAR) != -1 {
 			return false;
 		}
@@ -98,7 +98,7 @@ impl<T> ReflectionDiffBuilder {
 	/// Appends fields using reflection.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	fn append_fields(&self, clazz: &/* Java */ java::lang::Class /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn append_fields(&self, clazz: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */ {
 		for /* final */ field in FieldUtils::get_all_fields(clazz) {
 			if self.accept(field) {
 				let r0 = 'try0: {
@@ -131,7 +131,7 @@ impl<T> ReflectionDiffBuilder {
 	/// Gets the field names that should be excluded from the diff.
 	/// @return the excludeFieldNames.
 	/// @since 3.13.0
-	pub fn get_exclude_field_names(&self) -> &[String] {
+	pub fn get_exclude_field_names(&self) -> &[java::lang::String] {
 		return self.excludeFieldNames.clone();
 	}
 
@@ -151,7 +151,7 @@ impl<T> ReflectionDiffBuilder {
 	/// @throws IllegalAccessException if the field is not made accessible.
 	/// @throws SecurityException      if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	fn read_field(&self, field: &/* Java */ java::lang::reflect::Field /**/, target: ()) -> () {
+	fn read_field(&self, field: &java::lang::reflect::Field, target: &java::lang::Object) -> java::lang::Object {
 		return FieldUtils::read_field(field, target, true);
 	}
 
@@ -160,7 +160,7 @@ impl<T> ReflectionDiffBuilder {
 	/// @return {@code this} instance.
 	/// @since 3.13.0
 	/// @deprecated Use {@link Builder#setExcludeFieldNames(String[])}.
-	pub fn set_exclude_field_names(&mut self, exclude_field_names: &[String]) -> org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
+	pub fn set_exclude_field_names(&mut self, exclude_field_names: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
 		self.excludeFieldNames = org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder::to_exclude_field_names(exclude_field_names);
 		return self;
 	}
@@ -172,7 +172,7 @@ impl<T> org::apache::commons::lang3::builder::builder::Builder for ReflectionDif
 /// @param <T> type of the left and right object.
 /// @since 3.15.0
 pub struct Builder<T> {
-	exclude_field_names: &[String] = ArrayUtils::EMPTY_STRING_ARRAY,
+	exclude_field_names: &[java::lang::String] = ArrayUtils::EMPTY_STRING_ARRAY,
 	diff_builder: org::apache::commons::lang3::builder::diff_builder::DiffBuilder,
 }
 
@@ -197,7 +197,7 @@ impl<T> Builder {
 	/// Sets field names to exclude from output. Intended for fields like {@code "password"} or {@code "lastModificationDate"}.
 	/// @param excludeFieldNames field names to exclude.
 	/// @return {@code this} instance.
-	pub fn set_exclude_field_names(&mut self, exclude_field_names: &[String]) -> org::apache::commons::lang3::builder::reflection_diff_builder::Builder {
+	pub fn set_exclude_field_names(&mut self, exclude_field_names: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_diff_builder::Builder {
 		self.excludeFieldNames = org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder::to_exclude_field_names(exclude_field_names);
 		return self;
 	}

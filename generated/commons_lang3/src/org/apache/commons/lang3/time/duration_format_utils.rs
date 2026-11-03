@@ -58,27 +58,27 @@ use crate::org::apache::commons::lang3::Validate;
 pub struct DurationFormatUtils;
 
 impl DurationFormatUtils {
-	static MINUTES_PER_HOUR: i32 = 60;
+	const MINUTES_PER_HOUR: i32 = 60;
 
-	static SECONDS_PER_MINUTES: i32 = 60;
+	const SECONDS_PER_MINUTES: i32 = 60;
 
-	static HOURS_PER_DAY: i32 = 24;
+	const HOURS_PER_DAY: i32 = 24;
 
-	pub static ISO_EXTENDED_FORMAT_PATTERN: String = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
+	pub const ISO_EXTENDED_FORMAT_PATTERN: java::lang::String = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
 
-	static y: String = "y";
+	const y: java::lang::String = "y";
 
-	static M: String = "M";
+	const M: java::lang::String = "M";
 
-	static d: String = "d";
+	const d: java::lang::String = "d";
 
-	static H: String = "H";
+	const H: java::lang::String = "H";
 
-	static m: String = "m";
+	const m: java::lang::String = "m";
 
-	static s: String = "s";
+	const s: java::lang::String = "s";
 
-	static S: String = "S";
+	const S: java::lang::String = "S";
 
 	/// The internal method to do the formatting.
 	/// @param tokens  the tokens
@@ -91,7 +91,7 @@ impl DurationFormatUtils {
 	/// @param milliseconds  the number of millis
 	/// @param padWithZeros  whether to pad
 	/// @return the formatted string
-	fn format(tokens: &[org::apache::commons::lang3::time::duration_format_utils::Token], years: i64, months: i64, days: i64, hours: i64, minutes: i64, seconds: i64, milliseconds: i64, pad_with_zeros: bool) -> String {
+	fn format(tokens: &[org::apache::commons::lang3::time::duration_format_utils::Token], years: i64, months: i64, days: i64, hours: i64, minutes: i64, seconds: i64, milliseconds: i64, pad_with_zeros: bool) -> java::lang::String {
 		/* final */ let buffer: StringBuilder = StringBuilder::new();
 		let mut last_output_seconds: bool = false;
 		let mut last_output_zero: bool = false;
@@ -100,7 +100,7 @@ impl DurationFormatUtils {
 		let mut optional_index: i32 = -1;
 		let mut in_optional: bool = false;
 		for /* final */ token in tokens {
-			/* final */ let value: () = token.get_value();
+			/* final */ let value: Object = token.get_value();
 			/* final */ let is_literal: bool = value instanceof StringBuilder;
 			/* final */ let count: i32 = token.get_count();
 			if optional_index != token.optionalIndex {
@@ -187,7 +187,7 @@ impl DurationFormatUtils {
 	/// @param format  the way in which to format the duration, not null
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration(duration_millis: i64, format: String) -> String {
+	pub fn format_duration(duration_millis: i64, format: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, format, true);
 	}
 
@@ -200,7 +200,7 @@ impl DurationFormatUtils {
 	/// @param padWithZeros  whether to pad the left-hand side side of numbers with 0's
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration(duration_millis: i64, format: String, pad_with_zeros: bool) -> String {
+	pub fn format_duration(duration_millis: i64, format: &java::lang::String, pad_with_zeros: bool) -> java::lang::String {
 		Validate::inclusive_between(0, Long::MAX_VALUE, duration_millis, "durationMillis must not be negative")?;
 		/* final */ let tokens: [Token; _] = org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::lexx(format)?;
 		let mut days: i64 = 0;
@@ -232,7 +232,7 @@ impl DurationFormatUtils {
 	/// @param durationMillis  the duration to format
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration_h_m_s(duration_millis: i64) -> String {
+	pub fn format_duration_h_m_s(duration_millis: i64) -> java::lang::String {
 		return org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, "HH:mm:ss.SSS");
 	}
 
@@ -243,7 +243,7 @@ impl DurationFormatUtils {
 	/// @param durationMillis  the duration to format
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration_i_s_o(duration_millis: i64) -> String {
+	pub fn format_duration_i_s_o(duration_millis: i64) -> java::lang::String {
 		return org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, self.ISO_EXTENDED_FORMAT_PATTERN, false)?;
 	}
 
@@ -255,7 +255,7 @@ impl DurationFormatUtils {
 	/// @param suppressTrailingZeroElements  suppresses trailing 0 elements
 	/// @return the formatted text in days/hours/minutes/seconds, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration_words(duration_millis: i64, suppress_leading_zero_elements: bool, suppress_trailing_zero_elements: bool) -> String {
+	pub fn format_duration_words(duration_millis: i64, suppress_leading_zero_elements: bool, suppress_trailing_zero_elements: bool) -> java::lang::String {
 		// This method is generally replaceable by the format method, but
 		// there are a series of tweaks and special cases that require
 		// trickery to replicate.
@@ -319,7 +319,7 @@ impl DurationFormatUtils {
 	/// @param format  the way in which to format the duration, not null
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if startMillis is greater than endMillis
-	pub fn format_period(start_millis: i64, end_millis: i64, format: String) -> String {
+	pub fn format_period(start_millis: i64, end_millis: i64, format: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_period(start_millis, end_millis, format, true, &TimeZone::getDefault());
 	}
 
@@ -342,7 +342,7 @@ impl DurationFormatUtils {
 	/// @param timezone  the millis are defined in
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if startMillis is greater than endMillis
-	pub fn format_period(start_millis: i64, end_millis: i64, format: String, pad_with_zeros: bool, timezone: &/* Java */ java::util::TimeZone /**/) -> String {
+	pub fn format_period(start_millis: i64, end_millis: i64, format: &java::lang::String, pad_with_zeros: bool, timezone: &java::util::TimeZone) -> java::lang::String {
 		Validate::is_true(start_millis <= end_millis, "startMillis must not be greater than endMillis")?;
 		// Used to optimize for differences under 28 days and
 		// called formatDuration(millis, format); however this did not work
@@ -451,14 +451,14 @@ impl DurationFormatUtils {
 	/// @param endMillis  the end of the duration to format
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if startMillis is greater than endMillis
-	pub fn format_period_i_s_o(start_millis: i64, end_millis: i64) -> String {
+	pub fn format_period_i_s_o(start_millis: i64, end_millis: i64) -> java::lang::String {
 		return org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_period(start_millis, end_millis, self.ISO_EXTENDED_FORMAT_PATTERN, false, &TimeZone::getDefault())?;
 	}
 
 	/// Parses a classic date format string into Tokens
 	/// @param format  the format to parse, not null
 	/// @return array of Token[]
-	fn lexx(format: String) -> &[org::apache::commons::lang3::time::duration_format_utils::Token] {
+	fn lexx(format: &java::lang::String) -> &[org::apache::commons::lang3::time::duration_format_utils::Token] {
 		/* final */ let list: ArrayList<Token> = ArrayList::new(&format.length());
 		let mut in_literal: bool = false;
 		// Although the buffer is stored in a Token, the Tokens are only
@@ -557,7 +557,7 @@ impl DurationFormatUtils {
 	/// @param padWithZeros whether to pad with zeroes
 	/// @param count the size to pad to (ignored if {@code padWithZeros} is false)
 	/// @return the string result
-	fn padded_value(value: i64, pad_with_zeros: bool, count: i32) -> String {
+	fn padded_value(value: i64, pad_with_zeros: bool, count: i32) -> java::lang::String {
 		/* final */ let long_string: String = Long::toString(value);
 		return if pad_with_zeros { StringUtils::left_pad(long_string, count, '0') } else { long_string };
 	}
@@ -568,23 +568,21 @@ impl DurationFormatUtils {
 
 /// Element that is parsed from the format pattern.
 struct Token {
-	value: /* Java */ java::lang::CharSequence /**/,
+	value: java::lang::CharSequence,
 	count: i32,
 	optional_index: i32 = -1,
 }
 
 impl Token {
-	static EMPTY_ARRAY: &[org::apache::commons::lang3::time::duration_format_utils::Token] = ;
-
 	/// Helper method to determine if a set of tokens contain a value
 	/// @param tokens set to look in
 	/// @param value to look for
 	/// @return boolean {@code true} if contained
-	fn contains_token_with_value(tokens: &[org::apache::commons::lang3::time::duration_format_utils::Token], value: ()) -> bool {
+	fn contains_token_with_value(tokens: &[org::apache::commons::lang3::time::duration_format_utils::Token], value: &java::lang::Object) -> bool {
 		return Stream::of(tokens).anyMatch(|token| token.get_value() == value);
 	}
 
-	fn new(value: &/* Java */ java::lang::CharSequence /**/, optional: bool, optional_index: i32) -> org::apache::commons::lang3::time::duration_format_utils::Token {
+	fn new(value: &java::lang::CharSequence, optional: bool, optional_index: i32) -> org::apache::commons::lang3::time::duration_format_utils::Token {
 		self.value = Objects::requireNonNull(value, "value");
 		self.count = 1;
 		if optional {
@@ -595,7 +593,7 @@ impl Token {
 	/// Supports equality of this Token to another Token.
 	/// @param obj2 Object to consider equality of
 	/// @return boolean {@code true} if equal
-	pub fn equals(&self, obj2: ()) -> bool {
+	pub fn equals(&self, obj2: &java::lang::Object) -> bool {
 		if obj2 instanceof Token {
 			/* final */ let tok2: Token = obj2 as Token;
 			if self.value.getClass() != tok2.value.getClass() {
@@ -623,7 +621,7 @@ impl Token {
 
 	/// Gets the particular value this token represents.
 	/// @return Object value, non-null.
-	fn get_value(&self) -> () {
+	fn get_value(&self) -> java::lang::Object {
 		return self.value;
 	}
 
@@ -642,7 +640,9 @@ impl Token {
 
 	/// Represents this token as a String.
 	/// @return String representation of the token
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return StringUtils::repeat(&self.value.toString(), self.count);
 	}
 }
+
+static EMPTY_ARRAY: &[org::apache::commons::lang3::time::duration_format_utils::Token] = ;

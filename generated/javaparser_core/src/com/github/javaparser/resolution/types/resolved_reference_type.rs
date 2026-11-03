@@ -23,17 +23,11 @@ pub struct ResolvedReferenceType {
 }
 
 impl ResolvedReferenceType {
-	static JAVA_LANG_ENUM: String = Enum.class.getCanonicalName();
-
-	static JAVA_LANG_OBJECT: String = ().class.getCanonicalName();
-
-	static JAVA_LANG_RECORD: String = "java.lang.Record";
-
 	pub fn new(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) /* thrown(java.lang.RuntimeException | java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		this(type_declaration, &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType::derive_params(type_declaration)?);
 	}
 
-	pub fn new(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn new(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		if type_declaration == null {
 			return Err(IllegalArgumentException::new("TypeDeclaration is not expected to be null"));
 		}
@@ -58,7 +52,7 @@ impl ResolvedReferenceType {
 	//
 	// Public Object methods
 	//
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -91,7 +85,7 @@ impl ResolvedReferenceType {
 		return result;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("ReferenceType{{a0 = self.get_qualified_name()}, typeParametersMap={a1 = self.type_parameters_map}{a2 = '}'}");
 	}
 
@@ -112,7 +106,7 @@ impl ResolvedReferenceType {
 	// /
 	// / Naming
 	// /
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if self.has_name() {
 			sb.append(&self.type_declaration.get_qualified_name());
@@ -133,7 +127,7 @@ impl ResolvedReferenceType {
 	/// Execute a transformation on all the type parameters of this element.
 	pub fn transform_type_parameters(&self, transformer: &com::github::javaparser::resolution::types::resolved_type_transformer::ResolvedTypeTransformer) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {}
 
-	pub fn replace_type_variables(&self, tp_to_replace: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_replace: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if replaced == null {
 			return Err(IllegalArgumentException::new());
 		}
@@ -147,13 +141,13 @@ impl ResolvedReferenceType {
 			}
 			// FIXME
 			if true {
-				let type_parameters_corrected: Vec<ResolvedType> = result.as_reference_type().type_parameters_values();
+				let type_parameters_corrected: List<ResolvedType> = result.as_reference_type().type_parameters_values();
 				type_parameters_corrected.set(i, transformed_tp);
 				result = self.create(self.type_declaration, type_parameters_corrected);
 			}
 			i += 1;
 		}
-		let values: Vec<ResolvedType> = result.type_parameters_values();
+		let values: List<ResolvedType> = result.type_parameters_values();
 		// FIXME
 		if values.contains(tp_to_replace) {
 			let index: i32 = values.indexOf(tp_to_replace);
@@ -186,23 +180,23 @@ impl ResolvedReferenceType {
 	/// <p>
 	/// a call to getAllAncestors on a reference to Bar having type parameter Boolean should include
 	/// Foo&lt;Boolean, String&gt;.
-	pub fn get_all_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {}
+	pub fn get_all_ancestors(&self) -> java::util::List {}
 
 	/// Return all ancestors, that means all superclasses and interfaces.
 	/// This list should always include Object (unless this is a reference to Object).
 	/// The type typeParametersValues should be expressed in terms of this type typeParametersValues.
-	pub fn get_all_ancestors(&self, traverser: &/* Java */ java::util::function::Function /**/) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {}
+	pub fn get_all_ancestors(&self, traverser: &java::util::function::Function) -> java::util::List {}
 
 	/// Return direct ancestors, that means the superclasses and interfaces implemented directly.
 	/// This list should include Object if the class has no other superclass or the interface is not extending another interface.
 	/// There is an exception for Object itself.
-	pub fn get_direct_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {}
+	pub fn get_direct_ancestors(&self) -> java::util::List {}
 
-	pub fn get_all_interfaces_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
+	pub fn get_all_interfaces_ancestors(&self) -> java::util::List {
 		return self.get_all_ancestors().stream().filter(|it| it.get_type_declaration().isPresent()).filter(|it| it.get_type_declaration().get().is_interface()).collect(&Collectors::toList());
 	}
 
-	pub fn get_all_classes_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
+	pub fn get_all_classes_ancestors(&self) -> java::util::List {
 		return self.get_all_ancestors().stream().filter(|it| it.get_type_declaration().isPresent()).filter(|it| it.get_type_declaration().get().is_class()).collect(&Collectors::toList());
 	}
 
@@ -211,7 +205,7 @@ impl ResolvedReferenceType {
 	// /
 	/// Get the type associated with the type parameter with the given name.
 	/// It returns Optional.empty unless the type declaration declares a type parameter with the given name.
-	pub fn get_generic_parameter_by_name(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_generic_parameter_by_name(&self, name: &java::lang::String) -> java::util::Optional {
 		for tp in self.type_declaration.get_type_parameters() {
 			if tp.get_name().equals(name) {
 				return Optional::of(&self.type_parameters_map().get_value(tp));
@@ -222,14 +216,14 @@ impl ResolvedReferenceType {
 
 	/// Get the values for all type parameters declared on this type.
 	/// The list can be empty for raw types.
-	pub fn type_parameters_values(&self) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	pub fn type_parameters_values(&self) -> java::util::List {
 		return if self.typeParametersMap.is_empty() { Collections::emptyList() } else { self.type_declaration.get_type_parameters().stream().map(|tp| self.type_parameters_map.get_value(tp)).collect(&Collectors::toList()) };
 	}
 
 	/// Get the values for all type parameters declared on this type.
 	/// In case of raw types the values correspond to TypeVariables.
-	pub fn get_type_parameters_map(&self) -> Vec<com::github::javaparser::utils::pair::Pair> {
-		let type_parameters_map: Vec<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ArrayList::new();
+	pub fn get_type_parameters_map(&self) -> java::util::List {
+		let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ArrayList::new();
 		if !self.is_raw_type() {
 			for i in 0..self.type_declaration.get_type_parameters().size() {
 				type_parameters_map.add(Pair::new(&self.type_declaration.get_type_parameters().get(i), &self.type_parameters_values().get(i)));
@@ -246,19 +240,19 @@ impl ResolvedReferenceType {
 	// / Other methods introduced by ReferenceType
 	// /
 	/// Corresponding TypeDeclaration
-	pub fn get_type_declaration(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_type_declaration(&self) -> java::util::Optional {
 		return Optional::of(self.type_declaration);
 	}
 
 	/// The type of the field could be different from the one in the corresponding FieldDeclaration because
 	/// type variables would be solved.
-	pub fn get_field_type(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_field_type(&self, name: &java::lang::String) -> java::util::Optional {
 		if !self.type_declaration.has_field(name) {
 			return Optional::empty();
 		}
-		let mut type_: ResolvedType = self.type_declaration.get_field(name)?.get_type();
-		type_ = self.use_this_type_parameters_on_the_given_type(type_)?;
-		return Optional::of(type_);
+		let mut r#type: ResolvedType = self.type_declaration.get_field(name)?.get_type();
+		r#type = self.use_this_type_parameters_on_the_given_type(r#type)?;
+		return Optional::of(r#type);
 	}
 
 	/// Has the TypeDeclaration a name? Anonymous classes do not have one.
@@ -267,20 +261,20 @@ impl ResolvedReferenceType {
 	}
 
 	/// Qualified name of the declaration.
-	pub fn get_qualified_name(&self) -> String {
+	pub fn get_qualified_name(&self) -> java::lang::String {
 		return self.type_declaration.get_qualified_name();
 	}
 
 	/// Id of the declaration. It corresponds to the qualified name, unless for local classes.
-	pub fn get_id(&self) -> String {
+	pub fn get_id(&self) -> java::lang::String {
 		return self.type_declaration.get_id();
 	}
 
 	/// Methods declared on this type.
-	pub fn get_declared_methods(&self) -> HashSet<com::github::javaparser::resolution::method_usage::MethodUsage> {}
+	pub fn get_declared_methods(&self) -> java::util::Set {}
 
 	/// Fields declared on this type.
-	pub fn get_declared_fields(&self) -> HashSet<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {}
+	pub fn get_declared_fields(&self) -> java::util::Set {}
 
 	/*
 	     * A class or interface whose declaration has one or more type parameters is a
@@ -299,7 +293,7 @@ impl ResolvedReferenceType {
 		return false;
 	}
 
-	pub fn type_param_value(&self, type_parameter_declaration: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> /* Java */ java::util::Optional /**/ {
+	pub fn type_param_value(&self, type_parameter_declaration: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> java::util::Optional {
 		if type_parameter_declaration.declared_on_method() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -325,13 +319,13 @@ impl ResolvedReferenceType {
 	/// Get a list of all the methods available on this type. This list includes methods declared in this type and
 	/// methods inherited. This list includes methods of all sort of visibility. However it does not include methods
 	/// that have been overwritten.
-	pub fn get_all_methods(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration> {
+	pub fn get_all_methods(&self) -> java::util::List {
 		if !self.get_type_declaration().isPresent() {
 			// empty list -- consider IllegalStateException or similar
 			return ArrayList::new();
 		}
 		// Get the methods declared directly on this.
-		let all_methods: Vec<ResolvedMethodDeclaration> = LinkedList::new(&self.get_type_declaration().get().get_declared_methods());
+		let all_methods: List<ResolvedMethodDeclaration> = LinkedList::new(&self.get_type_declaration().get().get_declared_methods());
 		// Also get methods inherited from ancestors.
 		self.get_direct_ancestors().forEach(|a| all_methods.addAll(&a.get_all_methods()));
 		return all_methods;
@@ -339,20 +333,20 @@ impl ResolvedReferenceType {
 
 	/// Fields which are visible to inheritors. They include all inherited fields which are visible to this
 	/// type plus all declared fields which are not private.
-	pub fn get_all_fields_visible_to_inheritors(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {
-		let res: Vec<ResolvedFieldDeclaration> = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != AccessSpecifier::PRIVATE).collect(&Collectors::toList()));
+	pub fn get_all_fields_visible_to_inheritors(&self) -> java::util::List {
+		let res: List<ResolvedFieldDeclaration> = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != AccessSpecifier::PRIVATE).collect(&Collectors::toList()));
 		self.get_direct_ancestors().forEach(|a| res.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return res;
 	}
 
-	pub fn get_all_methods_visible_to_inheritors(&self) -> Vec<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration> {
+	pub fn get_all_methods_visible_to_inheritors(&self) -> java::util::List {
 		return self.get_all_methods().stream().filter(|m| m.access_specifier() != AccessSpecifier::PRIVATE).collect(&Collectors::toList());
 	}
 
 	//
 	// Protected methods
 	//
-	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {}
+	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters: &java::util::List) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {}
 
 	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_map: &com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		return self.create(type_declaration, &type_declaration.get_type_parameters().stream().map(typeParametersMap::getValue).collect(&Collectors::toList()));
@@ -363,7 +357,7 @@ impl ResolvedReferenceType {
 	/*
 	     * Verify if the resolved type is a boxing type of a primitive
 	     */
-	fn is_corresponding_boxing_type(&self, type_name: String) -> bool {
+	fn is_corresponding_boxing_type(&self, type_name: &java::lang::String) -> bool {
 		let resolved_primitive_type: ResolvedPrimitiveType = ResolvedPrimitiveType::by_name(type_name)? as ResolvedPrimitiveType;
 		return self.get_qualified_name().equals(&resolved_primitive_type.get_box_type_q_name());
 	}
@@ -376,7 +370,7 @@ impl ResolvedReferenceType {
 			if self.is_raw_type() || other.is_raw_type() {
 				return true;
 			}
-			let type_parameters_values: Vec<ResolvedType> = self.type_parameters_values();
+			let type_parameters_values: List<ResolvedType> = self.type_parameters_values();
 			if type_parameters_values.size() != other.type_parameters_values().size() {
 				return Err(IllegalStateException::new());
 			}
@@ -398,8 +392,8 @@ impl ResolvedReferenceType {
 							// extends Comparable<K>}
 							// we have to compare the type of the erased bound (in this example the type @{code
 							// Comparable}).
-							let this_bounds: Vec<ResolvedType> = this_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|type_| type_.erasure()).collect(&Collectors::toList());
-							let other_bounds: Vec<ResolvedType> = other_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|type_| type_.erasure()).collect(&Collectors::toList());
+							let this_bounds: List<ResolvedType> = this_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
+							let other_bounds: List<ResolvedType> = other_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
 							return this_bounds.size() == other_bounds.size() && other_bounds.containsAll(this_bounds);
 						}
 						if !(this_param instanceof ResolvedTypeVariable) && other_param instanceof ResolvedTypeVariable {
@@ -424,7 +418,7 @@ impl ResolvedReferenceType {
 		// verify if the ResolvedTypeVariable has only one type variable and the bound is
 		// not a reference type with a bound parameter
 		// for example EnumSet<E> noneOf(Class<E> elementType)
-		let bounds: Vec<Bound> = type_variable.as_type_variable().as_type_parameter().get_bounds();
+		let bounds: List<Bound> = type_variable.as_type_variable().as_type_parameter().get_bounds();
 		if bounds.size() == 1 {
 			let bound_type: ResolvedType = bounds.get(0).get_type();
 			let has_type_parameter: bool = bound_type.is_reference_type() && !bound_type.as_reference_type()?.typeParametersMap.is_empty();
@@ -433,11 +427,11 @@ impl ResolvedReferenceType {
 		return false;
 	}
 
-	fn derive_params(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	fn derive_params(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java::util::List {
 		if type_declaration == null {
 			return Err(IllegalArgumentException::new("TypeDeclaration is not expected to be null"));
 		}
-		let type_parameters: Vec<ResolvedTypeParameterDeclaration> = type_declaration.get_type_parameters();
+		let type_parameters: List<ResolvedTypeParameterDeclaration> = type_declaration.get_type_parameters();
 		if type_parameters == null {
 			return Err(RuntimeException::new("Type parameters are not expected to be null"));
 		}
@@ -492,7 +486,7 @@ impl ResolvedReferenceType {
 	/*
 	     * Returns the optional corresponding primitive type
 	     */
-	pub fn to_unboxed_type(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn to_unboxed_type(&self) -> java::util::Optional {
 		return Arrays::stream(&ResolvedPrimitiveType::values()).filter(|pt| self.as_reference_type().get_qualified_name().equals(&pt.get_box_type_q_name())).findFirst();
 	}
 
@@ -507,7 +501,7 @@ impl ResolvedReferenceType {
 		return self.create(self.type_declaration, &self.erasure_of_paramaters(self.type_parameters_map));
 	}
 
-	fn erasure_of_paramaters(&self, type_parameters_map: &com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	fn erasure_of_paramaters(&self, type_parameters_map: &com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> java::util::List {
 		return ArrayList<ResolvedType>::new();
 	}
 
@@ -515,7 +509,7 @@ impl ResolvedReferenceType {
 		return rt != null && rt.is_reference_type() && rt.as_reference_type()?.is_java_lang_object();
 	}
 
-	pub fn to_descriptor(&self) -> String {
+	pub fn to_descriptor(&self) -> java::lang::String {
 		return String::format("L%s;", &self.get_qualified_name().replace(".", "/"));
 	}
 }
@@ -525,3 +519,9 @@ impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for
 impl com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized for ResolvedReferenceType {}
 
 impl com::github::javaparser::resolution::types::parametrization::resolved_type_parameter_value_provider::ResolvedTypeParameterValueProvider for ResolvedReferenceType {}
+
+static JAVA_LANG_ENUM: java::lang::String = Enum.class.getCanonicalName();
+
+static JAVA_LANG_OBJECT: java::lang::String = Object.class.getCanonicalName();
+
+static JAVA_LANG_RECORD: java::lang::String = "java.lang.Record";

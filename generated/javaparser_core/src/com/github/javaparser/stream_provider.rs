@@ -27,19 +27,19 @@ use java::io::Reader;
 
 /// NOTE : This generated class can be safely deleted if installing in a GWT installation (use StringProvider instead)
 pub struct StreamProvider {
-	m_a_reader: /* Java */ java::io::Reader /**/,
+	m_a_reader: java::io::Reader,
 }
 
 impl StreamProvider {
-	pub fn new(stream: &/* Java */ java::io::InputStream /**/, charset_name: String) /* thrown(java.io.IOException) */ -> com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(stream: &java::io::InputStream, charset_name: &java::lang::String) /* thrown(java.io.IOException) */ -> com::github::javaparser::stream_provider::StreamProvider {
 		this(BufferedReader::new(InputStreamReader::new(stream, charset_name)));
 	}
 
-	pub fn new(stream: &/* Java */ java::io::InputStream /**/, charset: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(stream: &java::io::InputStream, charset: &java::nio::charset::Charset) -> com::github::javaparser::stream_provider::StreamProvider {
 		this(BufferedReader::new(InputStreamReader::new(stream, charset)));
 	}
 
-	pub fn new(reader: &/* Java */ java::io::Reader /**/) -> com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(reader: &java::io::Reader) -> com::github::javaparser::stream_provider::StreamProvider {
 		self.m_a_reader = reader;
 	}
 
@@ -68,6 +68,6 @@ impl StreamProvider {
 
 impl com::github::javaparser::provider::Provider for StreamProvider {}
 
-impl /* Java */ java::io::Closeable /**/ for StreamProvider {}
+impl java::io::Closeable for StreamProvider {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for StreamProvider {}
+impl java::lang::AutoCloseable for StreamProvider {}

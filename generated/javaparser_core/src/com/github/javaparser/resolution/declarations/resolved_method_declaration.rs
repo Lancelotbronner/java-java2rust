@@ -24,7 +24,7 @@ pub trait ResolvedMethodDeclaration: com::github::javaparser::resolution::declar
 	     * is {@code (IDLjava/lang/Thread;)Ljava/lang/Object;}
 	     * Note that the internal forms of the binary names of Thread and Object are used.
 	     */
-	fn to_descriptor(&self) -> String;
+	fn to_descriptor(&self) -> java::lang::String;
 
 	/*
 	     * A method declaration d1 with return type R1 is return-type-substitutable

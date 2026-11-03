@@ -10,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct PatternExprMetaModel {
-	super_node_meta_model: /* Java */ java::util::Optional /**/,
-	declared_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	derived_property_meta_models: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	constructor_parameters: Vec<com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel>,
-	type_: /* Java */ java::lang::Class /**/,
-	name: String,
-	package_name: String,
+	super_node_meta_model: java::util::Optional,
+	declared_property_meta_models: java::util::List,
+	derived_property_meta_models: java::util::List,
+	constructor_parameters: java::util::List,
+	r#type: java::lang::Class,
+	name: java::lang::String,
+	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
 	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
@@ -24,11 +24,11 @@ pub struct PatternExprMetaModel {
 }
 
 impl PatternExprMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel {
 		super(super_base_node_meta_model, PatternExpr.class, "PatternExpr", "com.github.javaparser.ast.expr", true, false);
 	}
 
-	fn new(super_node_meta_model: &/* Java */ java::util::Optional /**/, type_: &/* Java */ java::lang::Class /**/, name: String, package_name: String, is_abstract: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel {
-		super(super_node_meta_model, type_, name, package_name, is_abstract, has_wildcard);
+	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel {
+		super(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
 	}
 }

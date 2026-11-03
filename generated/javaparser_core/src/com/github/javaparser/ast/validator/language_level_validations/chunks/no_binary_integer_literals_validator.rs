@@ -445,4 +445,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for NoBinaryI
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for NoBinaryIntegerLiteralsValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for NoBinaryIntegerLiteralsValidator {}
+impl java::util::function::BiConsumer for NoBinaryIntegerLiteralsValidator {}

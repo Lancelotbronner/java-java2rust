@@ -57,9 +57,9 @@ use crate::org::apache::commons::lang3::function::FailableBiConsumer;
 /// @see StringJoiner
 /// @since 3.15.0
 pub struct AppendableJoiner<T> {
-	prefix: /* Java */ java::lang::CharSequence /**/,
-	suffix: /* Java */ java::lang::CharSequence /**/,
-	delimiter: /* Java */ java::lang::CharSequence /**/,
+	prefix: java::lang::CharSequence,
+	suffix: java::lang::CharSequence,
+	delimiter: java::lang::CharSequence,
 	appender: org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer,
 }
 
@@ -72,11 +72,11 @@ impl<T> AppendableJoiner {
 	}
 
 	/// Could be public in the future, in some form.
-	fn join_a<A: /* Java */ java::lang::Appendable /**/, T>(appendable: A, prefix: &/* Java */ java::lang::CharSequence /**/, suffix: &/* Java */ java::lang::CharSequence /**/, delimiter: &/* Java */ java::lang::CharSequence /**/, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &[T]) -> A {
+	fn join_a<A: java::lang::Appendable, T>(appendable: A, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &[T]) -> A {
 		return org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_array(appendable, prefix, suffix, delimiter, appender, elements);
 	}
 
-	fn join_array<A: /* Java */ java::lang::Appendable /**/, T>(appendable: A, prefix: &/* Java */ java::lang::CharSequence /**/, suffix: &/* Java */ java::lang::CharSequence /**/, delimiter: &/* Java */ java::lang::CharSequence /**/, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &[T]) -> A {
+	fn join_array<A: java::lang::Appendable, T>(appendable: A, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &[T]) -> A {
 		appendable.append(prefix);
 		if elements != null {
 			if elements.length > 0 {
@@ -92,7 +92,7 @@ impl<T> AppendableJoiner {
 	}
 
 	/// Could be public in the future, in some form.
-	fn join_i<T>(string_builder: &/* Java */ java::lang::StringBuilder /**/, prefix: &/* Java */ java::lang::CharSequence /**/, suffix: &/* Java */ java::lang::CharSequence /**/, delimiter: &/* Java */ java::lang::CharSequence /**/, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &/* Java */ java::lang::Iterable /**/) -> /* Java */ java::lang::StringBuilder /**/ {
+	fn join_i<T>(string_builder: &java::lang::StringBuilder, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &java::lang::Iterable) -> java::lang::StringBuilder {
 		let r0 = 'try0: {
 			return org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_iterable(string_builder, prefix, suffix, delimiter, appender, elements);
 			break 'try0 Ok(());
@@ -109,7 +109,7 @@ impl<T> AppendableJoiner {
 		}
 	}
 
-	fn join_iterable<A: /* Java */ java::lang::Appendable /**/, T>(appendable: A, prefix: &/* Java */ java::lang::CharSequence /**/, suffix: &/* Java */ java::lang::CharSequence /**/, delimiter: &/* Java */ java::lang::CharSequence /**/, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &/* Java */ java::lang::Iterable /**/) -> A {
+	fn join_iterable<A: java::lang::Appendable, T>(appendable: A, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &java::lang::Iterable) -> A {
 		appendable.append(prefix);
 		if elements != null {
 			/* final */ let iterator: Iterator<T> = elements.iterator();
@@ -126,7 +126,7 @@ impl<T> AppendableJoiner {
 	}
 
 	/// Could be public in the future, in some form.
-	fn join_s_b<T>(string_builder: &/* Java */ java::lang::StringBuilder /**/, prefix: &/* Java */ java::lang::CharSequence /**/, suffix: &/* Java */ java::lang::CharSequence /**/, delimiter: &/* Java */ java::lang::CharSequence /**/, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &[T]) -> /* Java */ java::lang::StringBuilder /**/ {
+	fn join_s_b<T>(string_builder: &java::lang::StringBuilder, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &[T]) -> java::lang::StringBuilder {
 		let r0 = 'try0: {
 			return match org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_array(string_builder, prefix, suffix, delimiter, appender, elements) {
 				Err(e) => break 'try0 Err(e),
@@ -146,11 +146,11 @@ impl<T> AppendableJoiner {
 		}
 	}
 
-	fn non_null(value: &/* Java */ java::lang::CharSequence /**/) -> /* Java */ java::lang::CharSequence /**/ {
+	fn non_null(value: &java::lang::CharSequence) -> java::lang::CharSequence {
 		return if value != null { value } else { StringUtils::EMPTY };
 	}
 
-	fn new(prefix: &/* Java */ java::lang::CharSequence /**/, suffix: &/* Java */ java::lang::CharSequence /**/, delimiter: &/* Java */ java::lang::CharSequence /**/, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) -> org::apache::commons::lang3::appendable_joiner::AppendableJoiner {
+	fn new(prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) -> org::apache::commons::lang3::appendable_joiner::AppendableJoiner {
 		self.prefix = org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(prefix);
 		self.suffix = org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(suffix);
 		self.delimiter = org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(delimiter);
@@ -161,7 +161,7 @@ impl<T> AppendableJoiner {
 	/// @param stringBuilder The target.
 	/// @param elements      The source.
 	/// @return The given StringBuilder.
-	pub fn join(&self, string_builder: &/* Java */ java::lang::StringBuilder /**/, elements: &/* Java */ java::lang::Iterable /**/) -> /* Java */ java::lang::StringBuilder /**/ {
+	pub fn join(&self, string_builder: &java::lang::StringBuilder, elements: &java::lang::Iterable) -> java::lang::StringBuilder {
 		return org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_i(string_builder, self.prefix, self.suffix, self.delimiter, self.appender, elements)?;
 	}
 
@@ -169,7 +169,7 @@ impl<T> AppendableJoiner {
 	/// @param stringBuilder The target.
 	/// @param elements      The source.
 	/// @return the given target StringBuilder.
-	pub fn join(&self, string_builder: &/* Java */ java::lang::StringBuilder /**/, elements: &[T]) -> /* Java */ java::lang::StringBuilder /**/ {
+	pub fn join(&self, string_builder: &java::lang::StringBuilder, elements: &[T]) -> java::lang::StringBuilder {
 		return org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_s_b(string_builder, self.prefix, self.suffix, self.delimiter, self.appender, elements)?;
 	}
 
@@ -179,7 +179,7 @@ impl<T> AppendableJoiner {
 	/// @param elements   The source.
 	/// @return The given StringBuilder.
 	/// @throws IOException If an I/O error occurs
-	pub fn join_a<A: /* Java */ java::lang::Appendable /**/>(&self, appendable: A, elements: &/* Java */ java::lang::Iterable /**/) -> A {
+	pub fn join_a<A: java::lang::Appendable>(&self, appendable: A, elements: &java::lang::Iterable) -> A {
 		return org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_iterable(appendable, self.prefix, self.suffix, self.delimiter, self.appender, elements)?;
 	}
 
@@ -189,7 +189,7 @@ impl<T> AppendableJoiner {
 	/// @param elements   The source.
 	/// @return The given StringBuilder.
 	/// @throws IOException If an I/O error occurs
-	pub fn join_a<A: /* Java */ java::lang::Appendable /**/>(&self, appendable: A, elements: &[T]) -> A {
+	pub fn join_a<A: java::lang::Appendable>(&self, appendable: A, elements: &[T]) -> A {
 		return org::apache::commons::lang3::appendable_joiner::AppendableJoiner::join_a(appendable, self.prefix, self.suffix, self.delimiter, self.appender, elements)?;
 	}
 }
@@ -197,9 +197,9 @@ impl<T> AppendableJoiner {
 /// Builds instances of {@link AppendableJoiner}.
 /// @param <T> the type of elements to join.
 pub struct Builder<T> {
-	prefix: /* Java */ java::lang::CharSequence /**/,
-	suffix: /* Java */ java::lang::CharSequence /**/,
-	delimiter: /* Java */ java::lang::CharSequence /**/,
+	prefix: java::lang::CharSequence,
+	suffix: java::lang::CharSequence,
+	delimiter: java::lang::CharSequence,
 	appender: org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer,
 }
 
@@ -215,7 +215,7 @@ impl<T> Builder {
 	/// Sets the delimiter that separates each element.
 	/// @param delimiter The delimiter that separates each element.
 	/// @return {@code this} instance.
-	pub fn set_delimiter(&mut self, delimiter: &/* Java */ java::lang::CharSequence /**/) -> org::apache::commons::lang3::appendable_joiner::Builder {
+	pub fn set_delimiter(&mut self, delimiter: &java::lang::CharSequence) -> org::apache::commons::lang3::appendable_joiner::Builder {
 		self.delimiter = delimiter;
 		return self;
 	}
@@ -231,7 +231,7 @@ impl<T> Builder {
 	/// Sets the sequence of characters to be used at the beginning.
 	/// @param prefix The sequence of characters to be used at the beginning.
 	/// @return {@code this} instance.
-	pub fn set_prefix(&mut self, prefix: &/* Java */ java::lang::CharSequence /**/) -> org::apache::commons::lang3::appendable_joiner::Builder {
+	pub fn set_prefix(&mut self, prefix: &java::lang::CharSequence) -> org::apache::commons::lang3::appendable_joiner::Builder {
 		self.prefix = prefix;
 		return self;
 	}
@@ -239,10 +239,10 @@ impl<T> Builder {
 	/// Sets the sequence of characters to be used at the end.
 	/// @param suffix The sequence of characters to be used at the end.
 	/// @return {@code this} instance.
-	pub fn set_suffix(&mut self, suffix: &/* Java */ java::lang::CharSequence /**/) -> org::apache::commons::lang3::appendable_joiner::Builder {
+	pub fn set_suffix(&mut self, suffix: &java::lang::CharSequence) -> org::apache::commons::lang3::appendable_joiner::Builder {
 		self.suffix = suffix;
 		return self;
 	}
 }
 
-impl<T> /* Java */ java::util::function::Supplier /**/ for Builder<T> {}
+impl<T> java::util::function::Supplier for Builder<T> {}

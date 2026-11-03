@@ -8,12 +8,12 @@ use java::util::LinkedList;
 
 /// A support class for code that outputs formatted source code.
 pub struct SourcePrinter {
-	end_of_line_character: String,
+	end_of_line_character: java::lang::String,
 	indentation: com::github::javaparser::printer::configuration::indentation::Indentation,
-	indents: /* Java */ java::util::Deque /**/,
-	reindented_indents: /* Java */ java::util::Deque /**/,
-	last_printed_indent: String = "",
-	buf: /* Java */ java::lang::StringBuilder /**/,
+	indents: java::util::Deque,
+	reindented_indents: java::util::Deque,
+	last_printed_indent: java::lang::String = "",
+	buf: java::lang::StringBuilder,
 	cursor: com::github::javaparser::position::Position,
 	indented: bool = false,
 }
@@ -31,7 +31,7 @@ impl SourcePrinter {
 		this(&configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENTATION)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_string());
 	}
 
-	fn new(indentation: &com::github::javaparser::printer::configuration::indentation::Indentation, eol: String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(indentation: &com::github::javaparser::printer::configuration::indentation::Indentation, eol: &java::lang::String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.indentation = indentation;
 		self.endOfLineCharacter = eol;
 		self.indents.push("");
@@ -64,7 +64,7 @@ impl SourcePrinter {
 		return self;
 	}
 
-	fn calculate_indent_with_align_to(&self, column: i32) -> String {
+	fn calculate_indent_with_align_to(&self, column: i32) -> java::lang::String {
 		if column < self.last_printed_indent.length() {
 			return Err(IllegalStateException::new("Attempt to indent less than the previous indent."));
 		}
@@ -116,7 +116,7 @@ impl SourcePrinter {
 		return self;
 	}
 
-	fn append(&mut self, arg: String) {
+	fn append(&mut self, arg: &java::lang::String) {
 		self.buf.append(arg);
 		self.cursor = self.cursor.with_column(self.cursor.column + arg.length());
 	}
@@ -131,7 +131,7 @@ impl SourcePrinter {
 	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
 	/// @return this instance, for nesting calls to method as fluent interface
 	/// @see SourcePrinter#println(String)
-	pub fn print(&mut self, arg: String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn print(&mut self, arg: &java::lang::String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		if !self.indented {
 			self.last_printed_indent = self.indents.peek();
 			self.append(self.last_printed_indent);
@@ -149,7 +149,7 @@ impl SourcePrinter {
 	/// impredictably affect a correct computation of the current {@link #getCursor()} position.
 	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
 	/// @return this instance, for nesting calls to method as fluent interface
-	pub fn println(&self, arg: String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn println(&mut self, arg: &java::lang::String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.print(arg);
 		self.println();
 		return self;
@@ -178,17 +178,17 @@ impl SourcePrinter {
 
 	/// @return the currently printed source code.
 	/// @deprecated use toString()
-	pub fn get_source(&self) -> String {
+	pub fn get_source(&self) -> java::lang::String {
 		return self.to_string();
 	}
 
 	/// @return the currently printed source code.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.buf.toString();
 	}
 
 	/// Changes all EOL characters in "content" to the EOL character this SourcePrinter is using.
-	pub fn normalize_eol_in_text_block(&self, content: String) -> String {
+	pub fn normalize_eol_in_text_block(&self, content: &java::lang::String) -> java::lang::String {
 		return Utils::normalize_eol_in_text_block(content, self.end_of_line_character);
 	}
 

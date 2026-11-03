@@ -15,7 +15,7 @@ pub struct AssignExprMetaModel {
 }
 
 impl AssignExprMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel {
 		super(super_base_node_meta_model, AssignExpr.class, "AssignExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

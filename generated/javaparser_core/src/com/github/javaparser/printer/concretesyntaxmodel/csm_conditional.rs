@@ -7,7 +7,7 @@ use java::util::List;
 
 pub struct CsmConditional {
 	condition: Condition,
-	properties: Vec<ObservableProperty>,
+	properties: java::util::List,
 	then_element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 	else_element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 }
@@ -24,7 +24,7 @@ impl CsmConditional {
 		return self.properties.get(0);
 	}
 
-	pub fn get_properties(&self) -> Vec<ObservableProperty> {
+	pub fn get_properties(&self) -> java::util::List {
 		return self.properties;
 	}
 
@@ -43,7 +43,7 @@ impl CsmConditional {
 		self.elseElement = else_element;
 	}
 
-	pub fn new(properties: Vec<ObservableProperty>, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(properties: &java::util::List, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
 		if properties.size() < 1 {
 			return Err(IllegalArgumentException::new());
 		}

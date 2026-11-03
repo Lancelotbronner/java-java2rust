@@ -150,7 +150,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -186,7 +186,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -222,7 +222,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -258,7 +258,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -294,7 +294,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -330,7 +330,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -366,7 +366,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -402,7 +402,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -438,7 +438,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -474,7 +474,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -510,7 +510,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -546,7 +546,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -582,7 +582,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -618,7 +618,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -654,7 +654,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -690,7 +690,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -726,7 +726,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -762,7 +762,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -798,7 +798,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -834,7 +834,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -870,7 +870,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -906,7 +906,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -942,7 +942,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -978,7 +978,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1014,7 +1014,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1050,7 +1050,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1086,7 +1086,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1122,7 +1122,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1158,7 +1158,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1194,7 +1194,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1230,7 +1230,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1266,7 +1266,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1302,7 +1302,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1338,7 +1338,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1374,7 +1374,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1410,7 +1410,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1446,7 +1446,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1482,7 +1482,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1518,7 +1518,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1554,7 +1554,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1590,7 +1590,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1626,7 +1626,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1662,7 +1662,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1698,7 +1698,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1734,7 +1734,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1770,7 +1770,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1806,7 +1806,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1842,7 +1842,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1878,7 +1878,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1914,7 +1914,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1950,7 +1950,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -1986,7 +1986,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2022,7 +2022,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2058,7 +2058,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2094,7 +2094,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2130,7 +2130,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2166,7 +2166,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2202,7 +2202,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2238,7 +2238,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2274,7 +2274,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2310,7 +2310,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2346,7 +2346,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2382,7 +2382,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2418,7 +2418,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2454,7 +2454,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2490,7 +2490,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2526,7 +2526,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2562,7 +2562,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2598,7 +2598,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2634,7 +2634,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2670,7 +2670,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2706,7 +2706,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2742,7 +2742,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2778,7 +2778,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2814,7 +2814,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2850,7 +2850,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2886,7 +2886,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2922,7 +2922,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2958,7 +2958,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -2994,7 +2994,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3030,7 +3030,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3066,7 +3066,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3102,7 +3102,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3138,7 +3138,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3174,7 +3174,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3210,7 +3210,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3246,7 +3246,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3282,7 +3282,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3318,7 +3318,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3354,7 +3354,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3390,7 +3390,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3426,7 +3426,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3462,7 +3462,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3498,7 +3498,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3534,7 +3534,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3570,7 +3570,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3606,7 +3606,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3642,7 +3642,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3678,7 +3678,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3714,7 +3714,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3750,7 +3750,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3786,7 +3786,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3822,7 +3822,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 				return;
 			}
 		}
-		if self.fn_.apply(n, arg) {
+		if self.r#fn.apply(n, arg) {
 			self.selected_node = n;
 		}
 		return;
@@ -3838,15 +3838,15 @@ impl com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisit
 }
 
 impl NodeFinderVisitor {
-	pub static fConveringNode: /* Java */ java::util::function::BiFunction /**/ = |n: &Node, range: &Range| {
-		return n.has_range() && n.get_range().get().contains(range);
-	};
-
-	static fn: /* Java */ java::util::function::BiFunction /**/;
-
-	pub fn new(fn_: &/* Java */ java::util::function::BiFunction /**/) -> com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor {
-		self::fn = fn_;
+	pub fn new(r#fn: &java::util::function::BiFunction) -> com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor {
+		self::fn = r#fn;
 	}
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for NodeFinderVisitor {}
+
+pub static fConveringNode: java::util::function::BiFunction = |n: &Node, range: &Range| {
+	return n.has_range() && n.get_range().get().contains(range);
+};
+
+static fn: java::util::function::BiFunction;

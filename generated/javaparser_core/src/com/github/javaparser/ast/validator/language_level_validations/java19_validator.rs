@@ -20,4 +20,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java19Val
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java19Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java19Validator {}
+impl java::util::function::BiConsumer for Java19Validator {}

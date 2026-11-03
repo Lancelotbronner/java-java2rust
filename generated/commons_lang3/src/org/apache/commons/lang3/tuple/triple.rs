@@ -15,9 +15,7 @@ use crate::org::apache::commons::lang3::builder::CompareToBuilder;
 pub struct Triple<L, M, R>;
 
 impl<L, M, R> Triple {
-	static serialVersionUID: i64 = 1;
-
-	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::triple::Triple] = ;
+	const serialVersionUID: i64 = 1;
 
 	/// Returns the empty array singleton that can be assigned without compiler warning.
 	/// @param <L> the left element type.
@@ -70,7 +68,7 @@ impl<L, M, R> Triple {
 	/// Compares this triple to another based on the three elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the triple are equal.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -105,7 +103,7 @@ impl<L, M, R> Triple {
 
 	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
 	/// @return a string describing this object, not null.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("({a0 = self.get_left()},{a1 = self.get_middle()},{a2 = self.get_right()})");
 	}
 
@@ -116,11 +114,13 @@ impl<L, M, R> Triple {
 	/// The default format used by {@code toString()} is {@code (%1$s,%2$s,%3$s)}.</p>
 	/// @param format  the format string, optionally containing {@code %1$s}, {@code %2$s} and {@code %3$s}, not null.
 	/// @return the formatted string, not null.
-	pub fn to_string(&self, format: String) -> String {
+	pub fn to_string(&self, format: &java::lang::String) -> java::lang::String {
 		return String::format(format, &self.get_left(), &self.get_middle(), &self.get_right());
 	}
 }
 
-impl<L, M, R> /* Java */ java::lang::Comparable /**/ for Triple<L, M, R> {}
+impl<L, M, R> java::lang::Comparable for Triple<L, M, R> {}
 
-impl<L, M, R> /* Java */ java::io::Serializable /**/ for Triple<L, M, R> {}
+impl<L, M, R> java::io::Serializable for Triple<L, M, R> {}
+
+pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::triple::Triple] = ;

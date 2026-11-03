@@ -16,7 +16,7 @@ impl GeneratedJavaParserTokenManagerBase {
 		return token.kind == SINGLE_LINE_COMMENT && token.image.startsWith("///");
 	}
 
-	fn create_markdown_comment_from_token_list(tokens: &/* Java */ java::util::ArrayDeque /**/) -> com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
+	fn create_markdown_comment_from_token_list(tokens: &java::util::ArrayDeque) -> com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
 		if tokens.isEmpty() {
 			return Err(IllegalArgumentException::new("Cannot create markdown comment from empty token list"));
 		}

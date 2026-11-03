@@ -14,9 +14,9 @@ use java::util::Optional;
 pub trait CollectionStrategy {
 	fn get_parser_configuration(&self) -> com::github::javaparser::parser_configuration::ParserConfiguration;
 
-	fn collect(&self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::utils::project_root::ProjectRoot;
+	fn collect(&self, path: &java::nio::file::Path) -> com::github::javaparser::utils::project_root::ProjectRoot;
 
-	fn get_root(&self, file: &/* Java */ java::nio::file::Path /**/) -> /* Java */ java::util::Optional /**/ {
+	fn get_root(&self, file: &java::nio::file::Path) -> java::util::Optional {
 		let r0 = 'try0: {
 			/* final */ let java_parser: JavaParser = JavaParser::new(&self.get_parser_configuration());
 			/* final */ let parse_result: ParseResult<CompilationUnit> = match java_parser.parse(file) {
@@ -57,7 +57,7 @@ pub trait CollectionStrategy {
 		return Optional::empty();
 	}
 
-	fn get_path_matcher(&self, pattern: String) -> /* Java */ java::nio::file::PathMatcher /**/ {
+	fn get_path_matcher(&self, pattern: &java::lang::String) -> java::nio::file::PathMatcher {
 		return FileSystems::getDefault().getPathMatcher(pattern);
 	}
 }

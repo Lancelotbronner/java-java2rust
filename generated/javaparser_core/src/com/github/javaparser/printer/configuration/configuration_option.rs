@@ -2,7 +2,7 @@ pub trait ConfigurationOption {
 	/*
 	     * Set a currentValue to an option
 	     */
-	fn value(&self, value: ()) -> com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption;
+	fn value(&self, value: &java::lang::Object) -> com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption;
 
 	/*
 	     * returns True if the option has a currentValue
@@ -12,17 +12,17 @@ pub trait ConfigurationOption {
 	/*
 	     * returns the currentValue as an Integer
 	     */
-	fn as_integer(&self) -> i32;
+	fn as_integer(&self) -> java::lang::Integer;
 
 	/*
 	     * returns the currentValue as a String
 	     */
-	fn as_string(&self) -> String;
+	fn as_string(&self) -> java::lang::String;
 
 	/*
 	     * returns the currentValue as a Boolean
 	     */
-	fn as_boolean(&self) -> bool;
+	fn as_boolean(&self) -> java::lang::Boolean;
 
-	fn as_value<T: ()>(&self) -> T;
+	fn as_value<T: java::lang::Object>(&self) -> T;
 }

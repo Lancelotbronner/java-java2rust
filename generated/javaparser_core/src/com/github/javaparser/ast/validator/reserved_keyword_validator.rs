@@ -7,8 +7,8 @@ use crate::com::github::javaparser::ast::expr::SimpleName;
 pub trait ReservedKeywordValidator: com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
 
 pub struct ReservedKeywordValidator {
-	keyword: String,
-	error: String,
+	keyword: java::lang::String,
+	error: java::lang::String,
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for ReservedKeywordValidator {
@@ -641,7 +641,7 @@ impl com::github::javaparser::ast::validator::reserved_keyword_validator::Reserv
 }
 
 impl ReservedKeywordValidator {
-	pub fn new(keyword: String) -> com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator {
+	pub fn new(keyword: &java::lang::String) -> com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator {
 		self.keyword = keyword;
 		self.error = com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("'%s' cannot be used as an identifier as it is a keyword.", keyword);
 	}
@@ -653,4 +653,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for ReservedK
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for ReservedKeywordValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for ReservedKeywordValidator {}
+impl java::util::function::BiConsumer for ReservedKeywordValidator {}

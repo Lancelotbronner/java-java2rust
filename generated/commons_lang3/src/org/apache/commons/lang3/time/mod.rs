@@ -13,4 +13,4 @@ pub mod fast_time_zone;
 pub mod gmt_time_zone;
 pub mod stop_watch;
 pub mod time_zones;
-pub mod package-info;
+pub mod package_info;

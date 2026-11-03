@@ -18,7 +18,7 @@ impl EventUtils {
 	/// @param listener      the listener.
 	/// @param <L>           the event listener type.
 	/// @throws IllegalArgumentException if the object doesn't support the listener type.
-	pub fn add_event_listener<L>(event_source: (), listener_type: &/* Java */ java::lang::Class /**/, listener: L) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn add_event_listener<L>(event_source: &java::lang::Object, listener_type: &java::lang::Class, listener: L) /* thrown(java.lang.IllegalArgumentException) */ {
 		let r0 = 'try0: {
 			MethodUtils::invoke_method(event_source, format!("add{a0 = listener_type.getSimpleName()}"), listener);
 			break 'try0 Ok(());
@@ -40,7 +40,7 @@ impl EventUtils {
 	/// @param listenerType the listener interface (ActionListener.class, SelectionListener.class, etc.).
 	/// @param eventTypes   the event types (method names) from the listener interface (if none specified, all will be
 	/// supported).
-	pub fn bind_events_to_method<L>(target: (), method_name: String, event_source: (), listener_type: &/* Java */ java::lang::Class /**/, event_types: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn bind_events_to_method<L>(target: &java::lang::Object, method_name: &java::lang::String, event_source: &java::lang::Object, listener_type: &java::lang::Class, event_types: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let listener: L = listener_type.cast(&Proxy::newProxyInstance(&target.getClass().getClassLoader(), : [Option<Class>; ] = [None; ], EventBindingInvocationHandler::new(target, method_name, event_types)));
 		org::apache::commons::lang3::event::event_utils::EventUtils::add_event_listener(event_source, listener_type, listener)?;
 	}
@@ -50,13 +50,13 @@ impl EventUtils {
 }
 
 struct EventBindingInvocationHandler {
-	target: (),
-	method_name: String,
-	event_types: HashSet<String>,
+	target: java::lang::Object,
+	method_name: java::lang::String,
+	event_types: java::util::Set,
 }
 
 impl EventBindingInvocationHandler {
-	fn new(target: (), method_name: String, event_types: &[String]) -> org::apache::commons::lang3::event::event_utils::EventBindingInvocationHandler {
+	fn new(target: &java::lang::Object, method_name: &java::lang::String, event_types: &[java::lang::String]) -> org::apache::commons::lang3::event::event_utils::EventBindingInvocationHandler {
 		self.target = target;
 		self.methodName = method_name;
 		self.eventTypes = HashSet::new(&Arrays::asList(event_types));
@@ -65,7 +65,7 @@ impl EventBindingInvocationHandler {
 	/// Checks whether a method for the passed in parameters can be found.
 	/// @param method the listener method invoked.
 	/// @return a flag whether the parameters could be matched.
-	fn has_matching_parameters_method(&self, method: &/* Java */ java::lang::reflect::Method /**/) -> bool {
+	fn has_matching_parameters_method(&self, method: &java::lang::reflect::Method) -> bool {
 		return MethodUtils::get_accessible_method(&self.target.getClass(), self.method_name, &method.getParameterTypes()) != null;
 	}
 
@@ -77,7 +77,7 @@ impl EventBindingInvocationHandler {
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @throws Throwable if an error occurs
-	pub fn invoke(&self, proxy: (), method: &/* Java */ java::lang::reflect::Method /**/, parameters: &[()]) -> () {
+	pub fn invoke(&self, proxy: &java::lang::Object, method: &java::lang::reflect::Method, parameters: &[java::lang::Object]) -> java::lang::Object {
 		if self.event_types.isEmpty() || self.event_types.contains(&method.getName()) {
 			if self.has_matching_parameters_method(method) {
 				return MethodUtils::invoke_method(self.target, self.method_name, parameters);
@@ -88,4 +88,4 @@ impl EventBindingInvocationHandler {
 	}
 }
 
-impl /* Java */ java::lang::reflect::InvocationHandler /**/ for EventBindingInvocationHandler {}
+impl java::lang::reflect::InvocationHandler for EventBindingInvocationHandler {}

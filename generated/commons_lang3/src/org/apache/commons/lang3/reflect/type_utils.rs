@@ -27,39 +27,31 @@ use crate::org::apache::commons::lang3::builder::Builder;
 pub struct TypeUtils;
 
 impl TypeUtils {
-	static AMP_JOINER: org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<Type>::builder().set_delimiter(" & ").set_element_appender(|a, e| a.append(&.to_string(e))).get();
-
-	static CTJ_JOINER: org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<TypeVariable<Class<?>>>::builder().set_delimiter(", ").set_element_appender(|a, e| a.append(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
-
-	static GT_JOINER: org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner::builder().set_prefix("<").set_suffix(">").set_delimiter(", ").set_element_appender(|a, e| a.append(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
-
-	pub static WILDCARD_ALL: /* Java */ java::lang::reflect::WildcardType /**/ = org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type().with_upper_bounds(().class).build();
-
 	/// Ampersand sign joiner.
 	// @formatter:on
 	/// Method classToString joiner.
 	// @formatter:on
 	/// Greater than and lesser than sign joiner.
 	// @formatter:on
-	fn any_to_string<T>(object: T) -> String {
+	fn any_to_string<T>(object: T) -> java::lang::String {
 		return if object instanceof Type { org::apache::commons::lang3::reflect::type_utils::TypeUtils::to_string(object as Type)? } else { object.toString() };
 	}
 
-	fn append_recursive_types(builder: &/* Java */ java::lang::StringBuilder /**/, recursive_type_indexes: &[i32], argument_types: &[/* Java */ java::lang::reflect::Type /**/]) /* thrown(java.io.IOException | org.apache.commons.lang3.exception.UncheckedException) */ {
+	fn append_recursive_types(builder: &java::lang::StringBuilder, recursive_type_indexes: &[i32], argument_types: &[java::lang::reflect::Type]) /* thrown(java.io.IOException | java.lang.IndexOutOfBoundsException | org.apache.commons.lang3.exception.UncheckedException) */ {
 		for i in 0..recursive_type_indexes.length {
 			// toString() or SO
 			self.GT_JOINER.join(builder, &argument_types[i].toString())?;
 		}
-		/* final */ let arguments_filtered: [Type; _] = ArrayUtils::remove_all(argument_types, recursive_type_indexes);
+		/* final */ let arguments_filtered: [Type; _] = ArrayUtils::remove_all(argument_types, recursive_type_indexes)?;
 		if arguments_filtered.length > 0 {
-			self.GT_JOINER.join(builder, arguments_filtered as [(); _])?;
+			self.GT_JOINER.join(builder, arguments_filtered as [Object; _])?;
 		}
 	}
 
 	/// Formats a {@link Class} as a {@link String}.
 	/// @param cls {@link Class} to format.
 	/// @return String.
-	fn class_to_string<T>(cls: &/* Java */ java::lang::Class /**/) -> String {
+	fn class_to_string<T>(cls: &java::lang::Class) -> java::lang::String {
 		if cls.isArray() {
 			return format!("{a0 = org::apache::commons::lang3::reflect::type_utils::TypeUtils::to_string(&cls.getComponentType())?}[]");
 		}
@@ -82,32 +74,32 @@ impl TypeUtils {
 	/// @param type the type to check for type variables.
 	/// @return boolean.
 	/// @since 3.2
-	pub fn contains_type_variables(type_: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		if type_ instanceof TypeVariable<?> {
+	pub fn contains_type_variables(r#type: &java::lang::reflect::Type) -> bool {
+		if r#type instanceof TypeVariable<?> {
 			return true;
 		}
-		if type_ instanceof Class<?> {
-			return (type_ as Class<?>).getTypeParameters().length > 0;
+		if r#type instanceof Class<?> {
+			return (r#type as Class<?>).getTypeParameters().length > 0;
 		}
-		if type_ instanceof ParameterizedType {
-			for /* final */ arg in (type_ as ParameterizedType).getActualTypeArguments() {
+		if r#type instanceof ParameterizedType {
+			for /* final */ arg in (r#type as ParameterizedType).getActualTypeArguments() {
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(arg) {
 					return true;
 				}
 			}
 			return false;
 		}
-		if type_ instanceof WildcardType {
-			/* final */ let wild: WildcardType = type_ as WildcardType;
+		if r#type instanceof WildcardType {
+			/* final */ let wild: WildcardType = r#type as WildcardType;
 			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_lower_bounds(wild)[0]) || org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(wild)[0]);
 		}
-		if type_ instanceof GenericArrayType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(&(type_ as GenericArrayType).getGenericComponentType());
+		if r#type instanceof GenericArrayType {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(&(r#type as GenericArrayType).getGenericComponentType());
 		}
 		return false;
 	}
 
-	fn contains_variable_type_same_parametrized_type_bound(type_variable: &/* Java */ java::lang::reflect::TypeVariable /**/, parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/) -> bool {
+	fn contains_variable_type_same_parametrized_type_bound(type_variable: &java::lang::reflect::TypeVariable, parameterized_type: &java::lang::reflect::ParameterizedType) -> bool {
 		return ArrayUtils::contains(&type_variable.getBounds(), parameterized_type);
 	}
 
@@ -128,7 +120,7 @@ impl TypeUtils {
 	/// @return a {@link Map} of the type assignments that could be determined for the type variables in each type in the inheritance hierarchy from {@code type}
 	/// to {@code toClass} inclusive.
 	/// @throws NullPointerException if either {@code cls} or {@code superParameterizedType} is {@code null}.
-	pub fn determine_type_arguments(cls: &/* Java */ java::lang::Class /**/, super_parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/) -> HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/> {
+	pub fn determine_type_arguments(cls: &java::lang::Class, super_parameterized_type: &java::lang::reflect::ParameterizedType) -> java::util::Map {
 		Objects::requireNonNull(cls, "cls");
 		Objects::requireNonNull(super_parameterized_type, "superParameterizedType");
 		/* final */ let super_class: Class<?> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(super_parameterized_type)?;
@@ -149,7 +141,7 @@ impl TypeUtils {
 		/* final */ let mid_class: Class<?> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(mid_parameterized_type)?;
 		// get the type variables of the mid class that map to the type
 		// arguments of the super class
-		/* final */ let type_var_assigns: HashMap<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::determine_type_arguments(mid_class, super_parameterized_type)?;
+		/* final */ let type_var_assigns: Map<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::determine_type_arguments(mid_class, super_parameterized_type)?;
 		// map the arguments of the mid type to the class type variables
 		org::apache::commons::lang3::reflect::type_utils::TypeUtils::map_type_variables_to_arguments(cls, mid_parameterized_type, type_var_assigns);
 		return type_var_assigns;
@@ -159,17 +151,17 @@ impl TypeUtils {
 	/// @param genericArrayType LHS.
 	/// @param type             RHS.
 	/// @return boolean.
-	fn equals(generic_array_type: &/* Java */ java::lang::reflect::GenericArrayType /**/, type_: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		return type_ instanceof GenericArrayType && org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&generic_array_type.getGenericComponentType(), &(type_ as GenericArrayType).getGenericComponentType());
+	fn equals(generic_array_type: &java::lang::reflect::GenericArrayType, r#type: &java::lang::reflect::Type) -> bool {
+		return r#type instanceof GenericArrayType && org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&generic_array_type.getGenericComponentType(), &(r#type as GenericArrayType).getGenericComponentType());
 	}
 
 	/// Tests whether {@code t} equals {@code p}.
 	/// @param parameterizedType LHS.
 	/// @param type              RHS.
 	/// @return boolean.
-	fn equals(parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/, type_: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		if type_ instanceof ParameterizedType {
-			/* final */ let other: ParameterizedType = type_ as ParameterizedType;
+	fn equals(parameterized_type: &java::lang::reflect::ParameterizedType, r#type: &java::lang::reflect::Type) -> bool {
+		if r#type instanceof ParameterizedType {
+			/* final */ let other: ParameterizedType = r#type as ParameterizedType;
 			if org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&parameterized_type.getRawType(), &other.getRawType()) && org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&parameterized_type.getOwnerType(), &other.getOwnerType()) {
 				return org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&parameterized_type.getActualTypeArguments(), &other.getActualTypeArguments());
 			}
@@ -182,7 +174,7 @@ impl TypeUtils {
 	/// @param type2 the second type.
 	/// @return boolean.
 	/// @since 3.2
-	pub fn equals(type1: &/* Java */ java::lang::reflect::Type /**/, type2: &/* Java */ java::lang::reflect::Type /**/) -> bool {
+	pub fn equals(type1: &java::lang::reflect::Type, type2: &java::lang::reflect::Type) -> bool {
 		if Objects::equals(type1, type2) {
 			return true;
 		}
@@ -202,7 +194,7 @@ impl TypeUtils {
 	/// @param type1 LHS.
 	/// @param type2 RHS.
 	/// @return boolean.
-	fn equals(type1: &[/* Java */ java::lang::reflect::Type /**/], type2: &[/* Java */ java::lang::reflect::Type /**/]) -> bool {
+	fn equals(type1: &[java::lang::reflect::Type], type2: &[java::lang::reflect::Type]) -> bool {
 		if type1.length == type2.length {
 			for i in 0..type1.length {
 				if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(type1[i], type2[i]) {
@@ -218,9 +210,9 @@ impl TypeUtils {
 	/// @param wildcardType LHS.
 	/// @param type         RHS.
 	/// @return boolean.
-	fn equals(wildcard_type: &/* Java */ java::lang::reflect::WildcardType /**/, type_: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		if type_ instanceof WildcardType {
-			/* final */ let other: WildcardType = type_ as WildcardType;
+	fn equals(wildcard_type: &java::lang::reflect::WildcardType, r#type: &java::lang::reflect::Type) -> bool {
+		if r#type instanceof WildcardType {
+			/* final */ let other: WildcardType = r#type as WildcardType;
 			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_lower_bounds(wildcard_type), &org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_lower_bounds(other)) && org::apache::commons::lang3::reflect::type_utils::TypeUtils::equals(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(wildcard_type), &org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(other));
 		}
 		return false;
@@ -230,7 +222,7 @@ impl TypeUtils {
 	/// @param mappings  map containing the assignments.
 	/// @param variables expected map keys.
 	/// @return array of map values corresponding to specified keys.
-	fn extract_type_arguments_from(mappings: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>, variables: &[/* Java */ java::lang::reflect::TypeVariable /**/]) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	fn extract_type_arguments_from(mappings: &java::util::Map, variables: &[java::lang::reflect::TypeVariable]) -> &[java::lang::reflect::Type] {
 		/* final */ let result: [Option<Type>; variables.length] = [None; variables.length];
 		let mut index: i32 = 0;
 		for /* final */ var in variables {
@@ -240,7 +232,7 @@ impl TypeUtils {
 		return result;
 	}
 
-	fn find_recursive_types(parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/) -> &[i32] {
+	fn find_recursive_types(parameterized_type: &java::lang::reflect::ParameterizedType) -> &[i32] {
 		/* final */ let filtered_argument_types: [Type; _] = Arrays::copyOf(&parameterized_type.getActualTypeArguments(), parameterized_type.getActualTypeArguments().length);
 		let mut indexes_to_remove;
 		for i in 0..filtered_argument_types.length {
@@ -255,27 +247,27 @@ impl TypeUtils {
 	/// @param componentType the type of the elements of the array. For example the component type of {@code boolean[]} is {@code boolean}.
 	/// @return {@link GenericArrayType}.
 	/// @since 3.2
-	pub fn generic_array_type(component_type: &/* Java */ java::lang::reflect::Type /**/) -> /* Java */ java::lang::reflect::GenericArrayType /**/ {
+	pub fn generic_array_type(component_type: &java::lang::reflect::Type) -> java::lang::reflect::GenericArrayType {
 		return GenericArrayTypeImpl::new(&Objects::requireNonNull(component_type, "componentType"));
 	}
 
 	/// Formats a {@link GenericArrayType} as a {@link String}.
 	/// @param genericArrayType {@link GenericArrayType} to format.
 	/// @return String.
-	fn generic_array_type_to_string(generic_array_type: &/* Java */ java::lang::reflect::GenericArrayType /**/) -> String {
+	fn generic_array_type_to_string(generic_array_type: &java::lang::reflect::GenericArrayType) -> java::lang::String {
 		return String::format("%s[]", &org::apache::commons::lang3::reflect::type_utils::TypeUtils::to_string(&generic_array_type.getGenericComponentType())?);
 	}
 
 	/// Gets the array component type of {@code type}.
 	/// @param type the type to be checked.
 	/// @return component type or null if type is not an array type.
-	pub fn get_array_component_type(type_: &/* Java */ java::lang::reflect::Type /**/) -> /* Java */ java::lang::reflect::Type /**/ {
-		if type_ instanceof Class<?> {
-			/* final */ let cls: Class<?> = type_ as Class<?>;
+	pub fn get_array_component_type(r#type: &java::lang::reflect::Type) -> java::lang::reflect::Type {
+		if r#type instanceof Class<?> {
+			/* final */ let cls: Class<?> = r#type as Class<?>;
 			return if cls.isArray() { cls.getComponentType() } else { null };
 		}
-		if type_ instanceof GenericArrayType {
-			return (type_ as GenericArrayType).getGenericComponentType();
+		if r#type instanceof GenericArrayType {
+			return (r#type as GenericArrayType).getGenericComponentType();
 		}
 		unimplemented!();
 	}
@@ -284,7 +276,7 @@ impl TypeUtils {
 	/// @param cls        the class in question.
 	/// @param superClass the super class.
 	/// @return the closes parent type.
-	fn get_closest_parent_type(cls: &/* Java */ java::lang::Class /**/, super_class: &/* Java */ java::lang::Class /**/) -> /* Java */ java::lang::reflect::Type /**/ {
+	fn get_closest_parent_type(cls: &java::lang::Class, super_class: &java::lang::Class) -> java::lang::reflect::Type {
 		// only look at the interfaces if the super class is also an interface
 		if super_class.isInterface() {
 			// get the generic interfaces of the subject class
@@ -320,7 +312,7 @@ impl TypeUtils {
 	/// @param typeVariable the subject type variable, not {@code null}.
 	/// @return a non-empty array containing the bounds of the type variable, which could be {@link Object}.
 	/// @throws NullPointerException if {@code typeVariable} is {@code null}.
-	pub fn get_implicit_bounds(type_variable: &/* Java */ java::lang::reflect::TypeVariable /**/) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn get_implicit_bounds(type_variable: &java::lang::reflect::TypeVariable) -> &[java::lang::reflect::Type] {
 		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::normalize_upper_to_object(&Objects::requireNonNull(type_variable, "typeVariable").getBounds());
 	}
 
@@ -329,7 +321,7 @@ impl TypeUtils {
 	/// @param wildcardType the subject wildcard type, not {@code null}.
 	/// @return a non-empty array containing the lower bounds of the wildcard type, which could be null.
 	/// @throws NullPointerException if {@code wildcardType} is {@code null}.
-	pub fn get_implicit_lower_bounds(wildcard_type: &/* Java */ java::lang::reflect::WildcardType /**/) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn get_implicit_lower_bounds(wildcard_type: &java::lang::reflect::WildcardType) -> &[java::lang::reflect::Type] {
 		Objects::requireNonNull(wildcard_type, "wildcardType");
 		/* final */ let bounds: [Type; _] = wildcard_type.getLowerBounds();
 		return if bounds.length == 0 { : [Option<Type>; ] = [None; ] } else { bounds };
@@ -340,7 +332,7 @@ impl TypeUtils {
 	/// @param wildcardType the subject wildcard type, not {@code null}.
 	/// @return a non-empty array containing the upper bounds of the wildcard type.
 	/// @throws NullPointerException if {@code wildcardType} is {@code null}.
-	pub fn get_implicit_upper_bounds(wildcard_type: &/* Java */ java::lang::reflect::WildcardType /**/) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn get_implicit_upper_bounds(wildcard_type: &java::lang::reflect::WildcardType) -> &[java::lang::reflect::Type] {
 		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::normalize_upper_to_object(&Objects::requireNonNull(wildcard_type, "wildcardType").getUpperBounds());
 	}
 
@@ -348,7 +340,7 @@ impl TypeUtils {
 	/// @param parameterizedType the type to be converted.
 	/// @return the corresponding {@link Class} object.
 	/// @throws IllegalStateException if the conversion fails.
-	fn get_raw_type(parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/) -> /* Java */ java::lang::Class /**/ {
+	fn get_raw_type(parameterized_type: &java::lang::reflect::ParameterizedType) -> java::lang::Class {
 		/* final */ let raw_type: Type = parameterized_type.getRawType();
 		// rarely a bad idea.
 		if !(raw_type instanceof Class<?>) {
@@ -363,51 +355,51 @@ impl TypeUtils {
 	/// @param type          to resolve.
 	/// @param assigningType type to be resolved against.
 	/// @return the resolved {@link Class} object or {@code null} if the type could not be resolved.
-	pub fn get_raw_type(type_: &/* Java */ java::lang::reflect::Type /**/, assigning_type: &/* Java */ java::lang::reflect::Type /**/) -> /* Java */ java::lang::Class /**/ {
-		if type_ instanceof Class<?> {
+	pub fn get_raw_type(r#type: &java::lang::reflect::Type, assigning_type: &java::lang::reflect::Type) -> java::lang::Class {
+		if r#type instanceof Class<?> {
 			// it is raw, no problem
-			return type_ as Class<?>;
+			return r#type as Class<?>;
 		}
-		if type_ instanceof ParameterizedType {
+		if r#type instanceof ParameterizedType {
 			// simple enough to get the raw type of a ParameterizedType
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(type_ as ParameterizedType)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(r#type as ParameterizedType)?;
 		}
-		if type_ instanceof TypeVariable<?> {
+		if r#type instanceof TypeVariable<?> {
 			if assigning_type == null {
 				unimplemented!();
 			}
 			// get the entity declaring this type variable
-			/* final */ let generic_declaration: () = (type_ as TypeVariable<?>).getGenericDeclaration();
+			/* final */ let generic_declaration: Object = (r#type as TypeVariable<?>).getGenericDeclaration();
 			// variable
 			if !(generic_declaration instanceof Class<?>) {
 				unimplemented!();
 			}
 			// get the type arguments for the declaring class/interface based
 			// on the enclosing type
-			/* final */ let type_var_assigns: HashMap<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(assigning_type, generic_declaration as Class<?>);
+			/* final */ let type_var_assigns: Map<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(assigning_type, generic_declaration as Class<?>);
 			// declaring type
 			if type_var_assigns == null {
 				unimplemented!();
 			}
 			// get the argument assigned to this type variable
-			/* final */ let type_argument: Type = type_var_assigns.get(type_);
+			/* final */ let type_argument: Type = type_var_assigns.get(r#type);
 			if type_argument == null {
 				unimplemented!();
 			}
 			// get the argument for this type variable
 			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(type_argument, assigning_type)?;
 		}
-		if type_ instanceof GenericArrayType {
+		if r#type instanceof GenericArrayType {
 			// get raw component type
-			/* final */ let raw_component_type: Class<?> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(&(type_ as GenericArrayType).getGenericComponentType(), assigning_type)?;
+			/* final */ let raw_component_type: Class<?> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(&(r#type as GenericArrayType).getGenericComponentType(), assigning_type)?;
 			// create array type from raw component type and return its class
 			return if raw_component_type != null { Array::newInstance(raw_component_type, 0).getClass() } else { null };
 		}
 		// (hand-waving) this is not the method you're looking for
-		if type_ instanceof WildcardType {
+		if r#type instanceof WildcardType {
 			unimplemented!();
 		}
-		return Err(IllegalArgumentException::new(format!("unknown type: {type_}")));
+		return Err(IllegalArgumentException::new(format!("unknown type: {a0 = r#type}")));
 	}
 
 	/// Gets a map of the type arguments of a class in the context of {@code toClass}.
@@ -415,7 +407,7 @@ impl TypeUtils {
 	/// @param toClass           the context class.
 	/// @param subtypeVarAssigns a map with type variables.
 	/// @return the {@link Map} with type arguments.
-	fn get_type_arguments(cls: &mut /* Java */ java::lang::Class /**/, to_class: &/* Java */ java::lang::Class /**/, subtype_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/> {
+	fn get_type_arguments(cls: &mut java::lang::Class, to_class: &java::lang::Class, subtype_var_assigns: &java::util::Map) -> java::util::Map {
 		// make sure they're assignable
 		if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, to_class)? {
 			unimplemented!();
@@ -444,8 +436,8 @@ impl TypeUtils {
 	/// arguments are returned in a {@link Map} specifying the argument type for each {@link TypeVariable}.
 	/// @param type specifies the subject parameterized type from which to harvest the parameters.
 	/// @return a {@link Map} of the type arguments to their respective type variables.
-	pub fn get_type_arguments(type_: &/* Java */ java::lang::reflect::ParameterizedType /**/) -> HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/> {
-		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(type_, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(type_)?, null);
+	pub fn get_type_arguments(r#type: &java::lang::reflect::ParameterizedType) -> java::util::Map {
+		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(r#type, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(r#type)?, null);
 	}
 
 	/// Gets a map of the type arguments of a parameterized type in the context of {@code toClass}.
@@ -453,14 +445,14 @@ impl TypeUtils {
 	/// @param toClass           the class.
 	/// @param subtypeVarAssigns a map with type variables.
 	/// @return the {@link Map} with type arguments.
-	fn get_type_arguments(parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/, to_class: &/* Java */ java::lang::Class /**/, subtype_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/> {
+	fn get_type_arguments(parameterized_type: &java::lang::reflect::ParameterizedType, to_class: &java::lang::Class, subtype_var_assigns: &java::util::Map) -> java::util::Map {
 		/* final */ let cls: Class<?> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(parameterized_type)?;
 		// make sure they're assignable
 		if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, to_class)? {
 			unimplemented!();
 		}
 		/* final */ let owner_type: Type = parameterized_type.getOwnerType();
-		/* final */ let mut type_var_assigns: HashMap<TypeVariable<?>, Type>;
+		/* final */ let mut type_var_assigns: Map<TypeVariable<?>, Type>;
 		if owner_type instanceof ParameterizedType {
 			// get the owner type arguments first
 			/* final */ let parameterized_owner_type: ParameterizedType = owner_type as ParameterizedType;
@@ -506,8 +498,8 @@ impl TypeUtils {
 	/// @param toClass the class whose type parameters are to be determined based on the subtype {@code type}
 	/// @return a {@link Map} of the type assignments for the type variables in each type in the inheritance hierarchy from {@code type} to {@code toClass}
 	/// inclusive.
-	pub fn get_type_arguments(type_: &/* Java */ java::lang::reflect::Type /**/, to_class: &/* Java */ java::lang::Class /**/) -> HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/> {
-		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(type_, to_class, null)?;
+	pub fn get_type_arguments(r#type: &java::lang::reflect::Type, to_class: &java::lang::Class) -> java::util::Map {
+		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(r#type, to_class, null)?;
 	}
 
 	/// Gets a map of the type arguments of {@code type} in the context of {@code toClass}.
@@ -515,19 +507,19 @@ impl TypeUtils {
 	/// @param toClass           the class.
 	/// @param subtypeVarAssigns a map with type variables.
 	/// @return the {@link Map} with type arguments.
-	fn get_type_arguments(type_: &/* Java */ java::lang::reflect::Type /**/, to_class: &/* Java */ java::lang::Class /**/, subtype_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/> {
-		if type_ instanceof Class<?> {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(type_ as Class<?>, to_class, subtype_var_assigns)?;
+	fn get_type_arguments(r#type: &java::lang::reflect::Type, to_class: &java::lang::Class, subtype_var_assigns: &java::util::Map) -> java::util::Map {
+		if r#type instanceof Class<?> {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(r#type as Class<?>, to_class, subtype_var_assigns)?;
 		}
-		if type_ instanceof ParameterizedType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(type_ as ParameterizedType, to_class, subtype_var_assigns)?;
+		if r#type instanceof ParameterizedType {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(r#type as ParameterizedType, to_class, subtype_var_assigns)?;
 		}
-		if type_ instanceof GenericArrayType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(&(type_ as GenericArrayType).getGenericComponentType(), if to_class.isArray() { to_class.getComponentType() } else { to_class }, subtype_var_assigns)?;
+		if r#type instanceof GenericArrayType {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(&(r#type as GenericArrayType).getGenericComponentType(), if to_class.isArray() { to_class.getComponentType() } else { to_class }, subtype_var_assigns)?;
 		}
 		// return null?
-		if type_ instanceof WildcardType {
-			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(type_ as WildcardType) {
+		if r#type instanceof WildcardType {
+			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(r#type as WildcardType) {
 				// find the first bound that is assignable to the target class
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class)? {
 					return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(bound, to_class, subtype_var_assigns)?;
@@ -535,8 +527,8 @@ impl TypeUtils {
 			}
 			unimplemented!();
 		}
-		if type_ instanceof TypeVariable<?> {
-			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(type_ as TypeVariable<?>) {
+		if r#type instanceof TypeVariable<?> {
+			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(r#type as TypeVariable<?>) {
 				// find the first bound that is assignable to the target class
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class)? {
 					return org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(bound, to_class, subtype_var_assigns)?;
@@ -544,22 +536,22 @@ impl TypeUtils {
 			}
 			unimplemented!();
 		}
-		return Err(IllegalStateException::new(format!("found an unhandled type: {type_}")));
+		return Err(IllegalStateException::new(format!("found an unhandled type: {a0 = r#type}")));
 	}
 
 	/// Tests whether the specified type denotes an array type.
 	/// @param type the type to be checked.
 	/// @return {@code true} if {@code type} is an array class or a {@link GenericArrayType}.
-	pub fn is_array_type(type_: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		return type_ instanceof GenericArrayType || type_ instanceof Class<?> && (type_ as Class<?>).isArray();
+	pub fn is_array_type(r#type: &java::lang::reflect::Type) -> bool {
+		return r#type instanceof GenericArrayType || r#type instanceof Class<?> && (r#type as Class<?>).isArray();
 	}
 
 	/// Tests if the subject type may be implicitly cast to the target class following the Java generics rules.
 	/// @param type    the subject type to be assigned to the target type.
 	/// @param toClass the target class.
 	/// @return {@code true} if {@code type} is assignable to {@code toClass}.
-	fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_class: &/* Java */ java::lang::Class /**/) -> bool {
-		if type_ == null {
+	fn is_assignable(r#type: &java::lang::reflect::Type, to_class: &java::lang::Class) -> bool {
+		if r#type == null {
 			// consistency with ClassUtils.isAssignable() behavior
 			return to_class == null || !to_class.isPrimitive();
 		}
@@ -568,21 +560,21 @@ impl TypeUtils {
 			return false;
 		}
 		// all types are assignable to themselves
-		if to_class.equals(type_) {
+		if to_class.equals(r#type) {
 			return true;
 		}
-		if type_ instanceof Class<?> {
+		if r#type instanceof Class<?> {
 			// just comparing two classes
-			return ClassUtils::is_assignable(type_ as Class<?>, to_class);
+			return ClassUtils::is_assignable(r#type as Class<?>, to_class);
 		}
-		if type_ instanceof ParameterizedType {
+		if r#type instanceof ParameterizedType {
 			// only have to compare the raw type to the class
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(type_ as ParameterizedType)?, to_class)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(r#type as ParameterizedType)?, to_class)?;
 		}
 		// *
-		if type_ instanceof TypeVariable<?> {
+		if r#type instanceof TypeVariable<?> {
 			// type is assignable to the class.
-			for /* final */ bound in (type_ as TypeVariable<?>).getBounds() {
+			for /* final */ bound in (r#type as TypeVariable<?>).getBounds() {
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class)? {
 					return true;
 				}
@@ -590,14 +582,14 @@ impl TypeUtils {
 			return false;
 		}
 		// are class Object and array classes
-		if type_ instanceof GenericArrayType {
-			return to_class.equals(().class) || to_class.isArray() && org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(type_ as GenericArrayType).getGenericComponentType(), &to_class.getComponentType())?;
+		if r#type instanceof GenericArrayType {
+			return to_class.equals(Object.class) || to_class.isArray() && org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), &to_class.getComponentType())?;
 		}
 		// "? super Object" would be assignable to Object)
-		if type_ instanceof WildcardType {
+		if r#type instanceof WildcardType {
 			return false;
 		}
-		return Err(IllegalStateException::new(format!("found an unhandled type: {type_}")));
+		return Err(IllegalStateException::new(format!("found an unhandled type: {a0 = r#type}")));
 	}
 
 	/// Tests if the subject type may be implicitly cast to the target generic array type following the Java generics rules.
@@ -605,8 +597,8 @@ impl TypeUtils {
 	/// @param toGenericArrayType the target generic array type.
 	/// @param typeVarAssigns     a map with type variables.
 	/// @return {@code true} if {@code type} is assignable to {@code toGenericArrayType}.
-	fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_generic_array_type: &/* Java */ java::lang::reflect::GenericArrayType /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> bool {
-		if type_ == null {
+	fn is_assignable(r#type: &java::lang::reflect::Type, to_generic_array_type: &java::lang::reflect::GenericArrayType, type_var_assigns: &java::util::Map) -> bool {
+		if r#type == null {
 			return true;
 		}
 		// would have cause the previous to return true
@@ -614,42 +606,42 @@ impl TypeUtils {
 			return false;
 		}
 		// all types are assignable to themselves
-		if to_generic_array_type.equals(type_) {
+		if to_generic_array_type.equals(r#type) {
 			return true;
 		}
 		/* final */ let to_component_type: Type = to_generic_array_type.getGenericComponentType();
-		if type_ instanceof Class<?> {
-			/* final */ let cls: Class<?> = type_ as Class<?>;
+		if r#type instanceof Class<?> {
+			/* final */ let cls: Class<?> = r#type as Class<?>;
 			// compare the component types
 			return cls.isArray() && org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&cls.getComponentType(), to_component_type, type_var_assigns)?;
 		}
-		if type_ instanceof GenericArrayType {
+		if r#type instanceof GenericArrayType {
 			// compare the component types
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(type_ as GenericArrayType).getGenericComponentType(), to_component_type, type_var_assigns)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), to_component_type, type_var_assigns)?;
 		}
-		if type_ instanceof WildcardType {
+		if r#type instanceof WildcardType {
 			// so long as one of the upper bounds is assignable, it's good
-			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(type_ as WildcardType) {
+			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(r#type as WildcardType) {
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_generic_array_type) {
 					return true;
 				}
 			}
 			return false;
 		}
-		if type_ instanceof TypeVariable<?> {
+		if r#type instanceof TypeVariable<?> {
 			// type variables cannot specify arrays as bounds.
-			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(type_ as TypeVariable<?>) {
+			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(r#type as TypeVariable<?>) {
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_generic_array_type) {
 					return true;
 				}
 			}
 			return false;
 		}
-		if type_ instanceof ParameterizedType {
+		if r#type instanceof ParameterizedType {
 			// Collection[]< ? extends String > collection;
 			return false;
 		}
-		return Err(IllegalStateException::new(format!("found an unhandled type: {type_}")));
+		return Err(IllegalStateException::new(format!("found an unhandled type: {a0 = r#type}")));
 	}
 
 	/// Tests if the subject type may be implicitly cast to the target parameterized type following the Java generics rules.
@@ -657,8 +649,8 @@ impl TypeUtils {
 	/// @param toParameterizedType the target parameterized type.
 	/// @param typeVarAssigns      a map with type variables.
 	/// @return {@code true} if {@code type} is assignable to {@code toType}.
-	fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> bool {
-		if type_ == null {
+	fn is_assignable(r#type: &java::lang::reflect::Type, to_parameterized_type: &java::lang::reflect::ParameterizedType, type_var_assigns: &java::util::Map) -> bool {
+		if r#type == null {
 			return true;
 		}
 		// would have cause the previous to return true
@@ -666,18 +658,18 @@ impl TypeUtils {
 			return false;
 		}
 		// cannot cast an array type to a parameterized type.
-		if type_ instanceof GenericArrayType {
+		if r#type instanceof GenericArrayType {
 			return false;
 		}
 		// all types are assignable to themselves
-		if to_parameterized_type.equals(type_) {
+		if to_parameterized_type.equals(r#type) {
 			return true;
 		}
 		// get the target type's raw type
 		/* final */ let to_class: Class<?> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(to_parameterized_type)?;
 		// get the subject type's type arguments including owner type arguments
 		// and supertype arguments up to and including the target class.
-		/* final */ let from_type_var_assigns: HashMap<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(type_, to_class, null)?;
+		/* final */ let from_type_var_assigns: Map<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(r#type, to_class, null)?;
 		// null means the two types are not compatible
 		if from_type_var_assigns == null {
 			return false;
@@ -687,7 +679,7 @@ impl TypeUtils {
 			return true;
 		}
 		// get the target type's type arguments including owner type arguments
-		/* final */ let to_type_var_assigns: HashMap<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(to_parameterized_type, to_class, type_var_assigns)?;
+		/* final */ let to_type_var_assigns: Map<TypeVariable<?>, Type> = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(to_parameterized_type, to_class, type_var_assigns)?;
 		// now to check each type argument
 		for /* final */ var in to_type_var_assigns.keySet() {
 			/* final */ let to_type_arg: Type = org::apache::commons::lang3::reflect::type_utils::TypeUtils::unroll_variable_assignments(var, to_type_var_assigns);
@@ -708,8 +700,8 @@ impl TypeUtils {
 	/// @param type   the subject type to be assigned to the target type.
 	/// @param toType the target type.
 	/// @return {@code true} if {@code type} is assignable to {@code toType}.
-	pub fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_type: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, to_type, null)?;
+	pub fn is_assignable(r#type: &java::lang::reflect::Type, to_type: &java::lang::reflect::Type) -> bool {
+		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type, null)?;
 	}
 
 	/// Tests if the subject type may be implicitly cast to the target type following the Java generics rules.
@@ -717,21 +709,21 @@ impl TypeUtils {
 	/// @param toType         the target type.
 	/// @param typeVarAssigns optional map of type variable assignments.
 	/// @return {@code true} if {@code type} is assignable to {@code toType}.
-	fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_type: &/* Java */ java::lang::reflect::Type /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> bool {
+	fn is_assignable(r#type: &java::lang::reflect::Type, to_type: &java::lang::reflect::Type, type_var_assigns: &java::util::Map) -> bool {
 		if to_type == null || to_type instanceof Class<?> {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, to_type as Class<?>)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as Class<?>)?;
 		}
 		if to_type instanceof ParameterizedType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, to_type as ParameterizedType, type_var_assigns)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as ParameterizedType, type_var_assigns)?;
 		}
 		if to_type instanceof GenericArrayType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, to_type as GenericArrayType, type_var_assigns)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as GenericArrayType, type_var_assigns)?;
 		}
 		if to_type instanceof WildcardType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, to_type as WildcardType, type_var_assigns);
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as WildcardType, type_var_assigns);
 		}
 		if to_type instanceof TypeVariable<?> {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, to_type as TypeVariable<?>, type_var_assigns)?;
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as TypeVariable<?>, type_var_assigns)?;
 		}
 		return Err(IllegalStateException::new(format!("found an unhandled type: {to_type}")));
 	}
@@ -741,8 +733,8 @@ impl TypeUtils {
 	/// @param toTypeVariable the target type variable.
 	/// @param typeVarAssigns a map with type variables.
 	/// @return {@code true} if {@code type} is assignable to {@code toTypeVariable}.
-	fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_type_variable: &/* Java */ java::lang::reflect::TypeVariable /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> bool {
-		if type_ == null {
+	fn is_assignable(r#type: &java::lang::reflect::Type, to_type_variable: &java::lang::reflect::TypeVariable, type_var_assigns: &java::util::Map) -> bool {
+		if r#type == null {
 			return true;
 		}
 		// would have cause the previous to return true
@@ -750,24 +742,24 @@ impl TypeUtils {
 			return false;
 		}
 		// all types are assignable to themselves
-		if to_type_variable.equals(type_) {
+		if to_type_variable.equals(r#type) {
 			return true;
 		}
-		if type_ instanceof TypeVariable<?> {
+		if r#type instanceof TypeVariable<?> {
 			// a type variable is assignable to another type variable, if
 			// and only if the former is the latter, extends the latter, or
 			// is otherwise a descendant of the latter.
-			/* final */ let bounds: [Type; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(type_ as TypeVariable<?>);
+			/* final */ let bounds: [Type; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(r#type as TypeVariable<?>);
 			for /* final */ bound in bounds {
 				if org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_type_variable, type_var_assigns)? {
 					return true;
 				}
 			}
 		}
-		if type_ instanceof Class<?> || type_ instanceof ParameterizedType || type_ instanceof GenericArrayType || type_ instanceof WildcardType {
+		if r#type instanceof Class<?> || r#type instanceof ParameterizedType || r#type instanceof GenericArrayType || r#type instanceof WildcardType {
 			return false;
 		}
-		return Err(IllegalStateException::new(format!("found an unhandled type: {type_}")));
+		return Err(IllegalStateException::new(format!("found an unhandled type: {a0 = r#type}")));
 	}
 
 	/// Tests if the subject type may be implicitly cast to the target wildcard type following the Java generics rules.
@@ -775,8 +767,8 @@ impl TypeUtils {
 	/// @param toWildcardType the target wildcard type.
 	/// @param typeVarAssigns a map with type variables.
 	/// @return {@code true} if {@code type} is assignable to {@code toWildcardType}.
-	fn is_assignable(type_: &/* Java */ java::lang::reflect::Type /**/, to_wildcard_type: &/* Java */ java::lang::reflect::WildcardType /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> bool {
-		if type_ == null {
+	fn is_assignable(r#type: &java::lang::reflect::Type, to_wildcard_type: &java::lang::reflect::WildcardType, type_var_assigns: &java::util::Map) -> bool {
+		if r#type == null {
 			return true;
 		}
 		// would have cause the previous to return true
@@ -784,13 +776,13 @@ impl TypeUtils {
 			return false;
 		}
 		// all types are assignable to themselves
-		if to_wildcard_type.equals(type_) {
+		if to_wildcard_type.equals(r#type) {
 			return true;
 		}
 		/* final */ let to_upper_bounds: [Type; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(to_wildcard_type);
 		/* final */ let to_lower_bounds: [Type; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_lower_bounds(to_wildcard_type);
-		if type_ instanceof WildcardType {
-			/* final */ let wildcard_type: WildcardType = type_ as WildcardType;
+		if r#type instanceof WildcardType {
+			/* final */ let wildcard_type: WildcardType = r#type as WildcardType;
 			/* final */ let upper_bounds: [Type; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(wildcard_type);
 			/* final */ let lower_bounds: [Type; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_lower_bounds(wildcard_type);
 			for to_bound in to_upper_bounds {
@@ -819,13 +811,13 @@ impl TypeUtils {
 		}
 		for /* final */ to_bound in to_upper_bounds {
 			// now's the time to substitute them.
-			if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::substitute_type_variables(to_bound, type_var_assigns)?, type_var_assigns)? {
+			if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::substitute_type_variables(to_bound, type_var_assigns)?, type_var_assigns)? {
 				return false;
 			}
 		}
 		for /* final */ to_bound in to_lower_bounds {
 			// now's the time to substitute them.
-			if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::substitute_type_variables(to_bound, type_var_assigns)?, type_, type_var_assigns)? {
+			if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::substitute_type_variables(to_bound, type_var_assigns)?, r#type, type_var_assigns)? {
 				return false;
 			}
 		}
@@ -836,7 +828,7 @@ impl TypeUtils {
 	/// which is in scope of A class, then it forms cycle.
 	/// @param cls the class to test.
 	/// @return whether the class contains a cyclical reference.
-	fn is_cyclical(cls: &/* Java */ java::lang::Class /**/) -> bool {
+	fn is_cyclical(cls: &java::lang::Class) -> bool {
 		for /* final */ type_parameter in cls.getTypeParameters() {
 			for /* final */ bound in type_parameter.getBounds() {
 				if bound.getTypeName().contains(&cls.getName()) {
@@ -851,11 +843,11 @@ impl TypeUtils {
 	/// @param value the value to be checked.
 	/// @param type  the target type.
 	/// @return {@code true} if {@code value} is an instance of {@code type}.
-	pub fn is_instance(value: (), type_: &/* Java */ java::lang::reflect::Type /**/) -> bool {
-		if type_ == null {
+	pub fn is_instance(value: &java::lang::Object, r#type: &java::lang::reflect::Type) -> bool {
+		if r#type == null {
 			return false;
 		}
-		return if value == null { !(type_ instanceof Class<?>) || !(type_ as Class<?>).isPrimitive() } else { org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&value.getClass(), type_, null)? };
+		return if value == null { !(r#type instanceof Class<?>) || !(r#type as Class<?>).isPrimitive() } else { org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&value.getClass(), r#type, null)? };
 	}
 
 	/// Maps type variables.
@@ -863,7 +855,7 @@ impl TypeUtils {
 	/// @param cls               the class in question.
 	/// @param parameterizedType the parameterized type.
 	/// @param typeVarAssigns    the map to be filled.
-	fn map_type_variables_to_arguments<T>(cls: &/* Java */ java::lang::Class /**/, parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) /* thrown(java.lang.IllegalStateException) */ {
+	fn map_type_variables_to_arguments<T>(cls: &java::lang::Class, parameterized_type: &java::lang::reflect::ParameterizedType, type_var_assigns: &java::util::Map) /* thrown(java.lang.IllegalStateException) */ {
 		// capture the type variables from the owner type that have assignments
 		/* final */ let owner_type: Type = parameterized_type.getOwnerType();
 		if owner_type instanceof ParameterizedType {
@@ -879,7 +871,7 @@ impl TypeUtils {
 		// find out which ones can be determined from the super type's arguments
 		/* final */ let type_vars: [TypeVariable<?>; _] = org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(parameterized_type)?.getTypeParameters();
 		// use List view of type parameters of cls so the contains() method can be used:
-		/* final */ let type_var_list: Vec<TypeVariable<Class<T>>> = Arrays::asList(&cls.getTypeParameters());
+		/* final */ let type_var_list: List<TypeVariable<Class<T>>> = Arrays::asList(&cls.getTypeParameters());
 		for i in 0..type_args.length {
 			/* final */ let type_var: TypeVariable<?> = type_vars[i];
 			/* final */ let type_arg: Type = type_args[i];
@@ -909,13 +901,13 @@ impl TypeUtils {
 	/// @param bounds an array of types representing the upper bounds of either {@link WildcardType} or {@link TypeVariable}, not {@code null}.
 	/// @return an array containing the values from {@code bounds} minus the redundant types.
 	/// @throws NullPointerException if {@code bounds} is {@code null}.
-	pub fn normalize_upper_bounds(bounds: &[/* Java */ java::lang::reflect::Type /**/]) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn normalize_upper_bounds(bounds: &[java::lang::reflect::Type]) -> &[java::lang::reflect::Type] {
 		Objects::requireNonNull(bounds, "bounds");
 		// don't bother if there's only one (or none) type
 		if bounds.length < 2 {
 			return bounds;
 		}
-		/* final */ let types: HashSet<Type> = HashSet::new(bounds.length);
+		/* final */ let types: Set<Type> = HashSet::new(bounds.length);
 		for /* final */ type1 in bounds {
 			let mut subtype_found: bool = false;
 			for /* final */ type2 in bounds {
@@ -935,7 +927,7 @@ impl TypeUtils {
 	/// @param bounds bounds an array of types representing the upper bounds of either {@link WildcardType} or {@link TypeVariable}, not {@code null}.
 	/// @return result from {@link #normalizeUpperBounds(Type[])} unless {@code bounds} is empty in which case return an array with the element
 	/// {@code Object.class}.
-	fn normalize_upper_to_object(bounds: &[/* Java */ java::lang::reflect::Type /**/]) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	fn normalize_upper_to_object(bounds: &[java::lang::reflect::Type]) -> &[java::lang::reflect::Type] {
 		return if bounds.length == 0 { : [Option<Type>; ] = [None; ] } else { org::apache::commons::lang3::reflect::type_utils::TypeUtils::normalize_upper_bounds(bounds)? };
 	}
 
@@ -945,7 +937,7 @@ impl TypeUtils {
 	/// @return {@link ParameterizedType}.
 	/// @throws NullPointerException if either {@code rawClass} or {@code typeVariableMap} is {@code null}.
 	/// @since 3.2
-	pub fn parameterize(raw_class: &/* Java */ java::lang::Class /**/, type_variable_map: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> /* Java */ java::lang::reflect::ParameterizedType /**/ {
+	pub fn parameterize(raw_class: &java::lang::Class, type_variable_map: &java::util::Map) -> java::lang::reflect::ParameterizedType {
 		Objects::requireNonNull(raw_class, "rawClass");
 		Objects::requireNonNull(type_variable_map, "typeVariableMap");
 		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::parameterize_with_owner(null, raw_class, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::extract_type_arguments_from(type_variable_map, &raw_class.getTypeParameters())?);
@@ -957,14 +949,14 @@ impl TypeUtils {
 	/// @return {@link ParameterizedType}.
 	/// @throws NullPointerException if {@code rawClass} is {@code null}.
 	/// @since 3.2
-	pub fn parameterize(raw_class: &/* Java */ java::lang::Class /**/, type_arguments: &[/* Java */ java::lang::reflect::Type /**/]) -> /* Java */ java::lang::reflect::ParameterizedType /**/ {
+	pub fn parameterize(raw_class: &java::lang::Class, type_arguments: &[java::lang::reflect::Type]) -> java::lang::reflect::ParameterizedType {
 		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::parameterize_with_owner(null, raw_class, type_arguments);
 	}
 
 	/// Formats a {@link ParameterizedType} as a {@link String}.
 	/// @param parameterizedType {@link ParameterizedType} to format.
 	/// @return String.
-	fn parameterized_type_to_string(parameterized_type: &/* Java */ java::lang::reflect::ParameterizedType /**/) -> String {
+	fn parameterized_type_to_string(parameterized_type: &java::lang::reflect::ParameterizedType) -> java::lang::String {
 		/* final */ let builder: StringBuilder = StringBuilder::new();
 		/* final */ let use_owner: Type = parameterized_type.getOwnerType();
 		/* final */ let raw: Class<?> = parameterized_type.getRawType() as Class<?>;
@@ -982,7 +974,7 @@ impl TypeUtils {
 		if recursive_type_indexes.length > 0 {
 			org::apache::commons::lang3::reflect::type_utils::TypeUtils::append_recursive_types(builder, recursive_type_indexes, &parameterized_type.getActualTypeArguments())?;
 		} else {
-			self.GT_JOINER.join(builder, parameterized_type.getActualTypeArguments() as [(); _])?;
+			self.GT_JOINER.join(builder, parameterized_type.getActualTypeArguments() as [Object; _])?;
 		}
 		return builder.toString();
 	}
@@ -994,7 +986,7 @@ impl TypeUtils {
 	/// @return {@link ParameterizedType}.
 	/// @throws NullPointerException if either {@code rawClass} or {@code typeVariableMap} is {@code null}.
 	/// @since 3.2
-	pub fn parameterize_with_owner(owner: &/* Java */ java::lang::reflect::Type /**/, raw_class: &/* Java */ java::lang::Class /**/, type_variable_map: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> /* Java */ java::lang::reflect::ParameterizedType /**/ {
+	pub fn parameterize_with_owner(owner: &java::lang::reflect::Type, raw_class: &java::lang::Class, type_variable_map: &java::util::Map) -> java::lang::reflect::ParameterizedType {
 		Objects::requireNonNull(raw_class, "rawClass");
 		Objects::requireNonNull(type_variable_map, "typeVariableMap");
 		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::parameterize_with_owner(owner, raw_class, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::extract_type_arguments_from(type_variable_map, &raw_class.getTypeParameters())?);
@@ -1007,7 +999,7 @@ impl TypeUtils {
 	/// @return {@link ParameterizedType}.
 	/// @throws NullPointerException if {@code rawClass} is {@code null}.
 	/// @since 3.2
-	pub fn parameterize_with_owner(owner: &/* Java */ java::lang::reflect::Type /**/, raw_class: &/* Java */ java::lang::Class /**/, type_arguments: &[/* Java */ java::lang::reflect::Type /**/]) -> /* Java */ java::lang::reflect::ParameterizedType /**/ {
+	pub fn parameterize_with_owner(owner: &java::lang::reflect::Type, raw_class: &java::lang::Class, type_arguments: &[java::lang::reflect::Type]) -> java::lang::reflect::ParameterizedType {
 		Objects::requireNonNull(raw_class, "rawClass");
 		/* final */ let mut use_owner: Type;
 		if raw_class.getEnclosingClass() == null {
@@ -1029,15 +1021,15 @@ impl TypeUtils {
 	/// @param typeVarAssigns the map with type variables.
 	/// @return the replaced type.
 	/// @throws IllegalArgumentException if the type cannot be substituted.
-	fn substitute_type_variables(type_: &/* Java */ java::lang::reflect::Type /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> /* Java */ java::lang::reflect::Type /**/ {
-		if type_ instanceof TypeVariable<?> && type_var_assigns != null {
-			/* final */ let replacement_type: Type = type_var_assigns.get(type_);
+	fn substitute_type_variables(r#type: &java::lang::reflect::Type, type_var_assigns: &java::util::Map) -> java::lang::reflect::Type {
+		if r#type instanceof TypeVariable<?> && type_var_assigns != null {
+			/* final */ let replacement_type: Type = type_var_assigns.get(r#type);
 			if replacement_type == null {
-				return Err(IllegalArgumentException::new(format!("missing assignment type for type variable {type_}")));
+				return Err(IllegalArgumentException::new(format!("missing assignment type for type variable {a0 = r#type}")));
 			}
 			return replacement_type;
 		}
-		return type_;
+		return r#type;
 	}
 
 	/// Formats a {@link TypeVariable} including its {@link GenericDeclaration}.
@@ -1045,7 +1037,7 @@ impl TypeUtils {
 	/// @return String.
 	/// @throws NullPointerException if {@code typeVariable} is {@code null}.
 	/// @since 3.2
-	pub fn to_long_string(type_variable: &/* Java */ java::lang::reflect::TypeVariable /**/) -> String {
+	pub fn to_long_string(type_variable: &java::lang::reflect::TypeVariable) -> java::lang::String {
 		Objects::requireNonNull(type_variable, "typeVariable");
 		/* final */ let buf: StringBuilder = StringBuilder::new();
 		/* final */ let d: GenericDeclaration = type_variable.getGenericDeclaration();
@@ -1073,24 +1065,24 @@ impl TypeUtils {
 	/// @return String.
 	/// @throws NullPointerException if {@code type} is {@code null}.
 	/// @since 3.2
-	pub fn to_string(type_: &/* Java */ java::lang::reflect::Type /**/) -> String {
-		Objects::requireNonNull(type_, "type");
-		if type_ instanceof Class<?> {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::class_to_string(type_ as Class<?>)?;
+	pub fn to_string(r#type: &java::lang::reflect::Type) -> java::lang::String {
+		Objects::requireNonNull(r#type, "type");
+		if r#type instanceof Class<?> {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::class_to_string(r#type as Class<?>)?;
 		}
-		if type_ instanceof ParameterizedType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::parameterized_type_to_string(type_ as ParameterizedType)?;
+		if r#type instanceof ParameterizedType {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::parameterized_type_to_string(r#type as ParameterizedType)?;
 		}
-		if type_ instanceof WildcardType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type_to_string(type_ as WildcardType);
+		if r#type instanceof WildcardType {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type_to_string(r#type as WildcardType);
 		}
-		if type_ instanceof TypeVariable<?> {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::type_variable_to_string(type_ as TypeVariable<?>);
+		if r#type instanceof TypeVariable<?> {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::type_variable_to_string(r#type as TypeVariable<?>);
 		}
-		if type_ instanceof GenericArrayType {
-			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::generic_array_type_to_string(type_ as GenericArrayType)?;
+		if r#type instanceof GenericArrayType {
+			return org::apache::commons::lang3::reflect::type_utils::TypeUtils::generic_array_type_to_string(r#type as GenericArrayType)?;
 		}
-		return Err(IllegalArgumentException::new(&ObjectUtils::identity_to_string(type_)));
+		return Err(IllegalArgumentException::new(&ObjectUtils::identity_to_string(r#type)));
 	}
 
 	/// Determines whether or not specified types satisfy the bounds of their mapped type variables. When a type parameter extends another (such as
@@ -1099,14 +1091,14 @@ impl TypeUtils {
 	/// @param typeVariableMap specifies the potential types to be assigned to the type variables, not {@code null}.
 	/// @return whether or not the types can be assigned to their respective type variables.
 	/// @throws NullPointerException if {@code typeVariableMap} is {@code null}.
-	pub fn types_satisfy_variables(type_variable_map: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> bool {
+	pub fn types_satisfy_variables(type_variable_map: &java::util::Map) -> bool {
 		Objects::requireNonNull(type_variable_map, "typeVariableMap");
 		// type variable.
 		for /* final */ entry in type_variable_map.entrySet() {
 			/* final */ let type_var: TypeVariable<?> = entry.getKey();
-			/* final */ let type_: Type = entry.getValue();
+			/* final */ let r#type: Type = entry.getValue();
 			for /* final */ bound in org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(type_var) {
-				if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(type_, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::substitute_type_variables(bound, type_variable_map)?, type_variable_map)? {
+				if !org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, &org::apache::commons::lang3::reflect::type_utils::TypeUtils::substitute_type_variables(bound, type_variable_map)?, type_variable_map)? {
 					return false;
 				}
 			}
@@ -1117,10 +1109,10 @@ impl TypeUtils {
 	/// Formats a {@link TypeVariable} as a {@link String}.
 	/// @param typeVariable {@link TypeVariable} to format.
 	/// @return String.
-	fn type_variable_to_string(type_variable: &/* Java */ java::lang::reflect::TypeVariable /**/) -> String {
+	fn type_variable_to_string(type_variable: &java::lang::reflect::TypeVariable) -> java::lang::String {
 		/* final */ let builder: StringBuilder = StringBuilder::new(&type_variable.getName());
 		/* final */ let bounds: [Type; _] = type_variable.getBounds();
-		if bounds.length > 0 && !(bounds.length == 1 && ().class.equals(bounds[0])) {
+		if bounds.length > 0 && !(bounds.length == 1 && Object.class.equals(bounds[0])) {
 			// https://issues.apache.org/jira/projects/LANG/issues/LANG-1698
 			// There must be a better way to avoid a stack overflow on Java 17 and up.
 			// Bounds are different in Java 17 and up where instead of Object you can get an interface like Comparable.
@@ -1145,7 +1137,7 @@ impl TypeUtils {
 	/// @param typeArguments assignments {@link Map}.
 	/// @param bounds        in which to expand variables.
 	/// @return {@code bounds} with any variables reassigned.
-	fn unroll_bounds(type_arguments: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>, bounds: &[/* Java */ java::lang::reflect::Type /**/]) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	fn unroll_bounds(type_arguments: &java::util::Map, bounds: &[java::lang::reflect::Type]) -> &[java::lang::reflect::Type] {
 		let mut result: [Type; _] = bounds;
 		let mut i: i32 = 0;
 		{
@@ -1166,7 +1158,7 @@ impl TypeUtils {
 	/// @param typeVariable   the type variable to look up.
 	/// @param typeVarAssigns the map used for the look-up.
 	/// @return Type or {@code null} if some variable was not in the map.
-	fn unroll_variable_assignments(type_variable: &mut /* Java */ java::lang::reflect::TypeVariable /**/, type_var_assigns: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>) -> /* Java */ java::lang::reflect::Type /**/ {
+	fn unroll_variable_assignments(type_variable: &mut java::lang::reflect::TypeVariable, type_var_assigns: &java::util::Map) -> java::lang::reflect::Type {
 		let mut result: Type;
 		loop {
 			result = type_var_assigns.get(type_variable);
@@ -1186,17 +1178,17 @@ impl TypeUtils {
 	/// @param type          the type to unroll variable assignments for.
 	/// @return Type.
 	/// @since 3.2
-	pub fn unroll_variables(mut type_arguments: HashMap</* Java */ java::lang::reflect::TypeVariable /**/, /* Java */ java::lang::reflect::Type /**/>, type_: &/* Java */ java::lang::reflect::Type /**/) -> /* Java */ java::lang::reflect::Type /**/ {
+	pub fn unroll_variables(type_arguments: &mut java::util::Map, r#type: &java::lang::reflect::Type) -> java::lang::reflect::Type {
 		if type_arguments == null {
 			type_arguments = Collections::emptyMap();
 		}
-		if org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(type_) {
-			if type_ instanceof TypeVariable<?> {
-				return org::apache::commons::lang3::reflect::type_utils::TypeUtils::unroll_variables(type_arguments, &type_arguments.get(type_))?;
+		if org::apache::commons::lang3::reflect::type_utils::TypeUtils::contains_type_variables(r#type) {
+			if r#type instanceof TypeVariable<?> {
+				return org::apache::commons::lang3::reflect::type_utils::TypeUtils::unroll_variables(type_arguments, &type_arguments.get(r#type))?;
 			}
-			if type_ instanceof ParameterizedType {
-				/* final */ let p: ParameterizedType = type_ as ParameterizedType;
-				/* final */ let mut parameterized_type_arguments: HashMap<TypeVariable<?>, Type>;
+			if r#type instanceof ParameterizedType {
+				/* final */ let p: ParameterizedType = r#type as ParameterizedType;
+				/* final */ let mut parameterized_type_arguments: Map<TypeVariable<?>, Type>;
 				if p.getOwnerType() == null {
 					parameterized_type_arguments = type_arguments;
 				} else {
@@ -1212,12 +1204,12 @@ impl TypeUtils {
 				}
 				return org::apache::commons::lang3::reflect::type_utils::TypeUtils::parameterize_with_owner(&p.getOwnerType(), p.getRawType() as Class<?>, args)?;
 			}
-			if type_ instanceof WildcardType {
-				/* final */ let wild: WildcardType = type_ as WildcardType;
+			if r#type instanceof WildcardType {
+				/* final */ let wild: WildcardType = r#type as WildcardType;
 				return org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type().with_upper_bounds(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::unroll_bounds(type_arguments, &wild.getUpperBounds())?).with_lower_bounds(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::unroll_bounds(type_arguments, &wild.getLowerBounds())?).build();
 			}
 		}
-		return type_;
+		return r#type;
 	}
 
 	/// Creates a new {@link WildcardTypeBuilder}.
@@ -1230,13 +1222,13 @@ impl TypeUtils {
 	/// Formats a {@link WildcardType} as a {@link String}.
 	/// @param wildcardType {@link WildcardType} to format.
 	/// @return String.
-	fn wildcard_type_to_string(wildcard_type: &/* Java */ java::lang::reflect::WildcardType /**/) -> String {
+	fn wildcard_type_to_string(wildcard_type: &java::lang::reflect::WildcardType) -> java::lang::String {
 		/* final */ let builder: StringBuilder = StringBuilder::new().append('?');
 		/* final */ let lower_bounds: [Type; _] = wildcard_type.getLowerBounds();
 		/* final */ let upper_bounds: [Type; _] = wildcard_type.getUpperBounds();
 		if lower_bounds.length > 1 || lower_bounds.length == 1 && lower_bounds[0] != null {
 			self.AMP_JOINER.join(&builder.append(" super "), lower_bounds)?;
-		} else if upper_bounds.length > 1 || upper_bounds.length == 1 && !().class.equals(upper_bounds[0]) {
+		} else if upper_bounds.length > 1 || upper_bounds.length == 1 && !Object.class.equals(upper_bounds[0]) {
 			self.AMP_JOINER.join(&builder.append(" extends "), upper_bounds)?;
 		}
 		return builder.toString();
@@ -1247,8 +1239,8 @@ impl TypeUtils {
 	/// @param type to wrap.
 	/// @return {@code Typed<T>}.
 	/// @since 3.2
-	pub fn wrap<T>(type_: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::reflect::typed::Typed {
-		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::wrap(type_ as Type);
+	pub fn wrap<T>(r#type: &java::lang::Class) -> org::apache::commons::lang3::reflect::typed::Typed {
+		return org::apache::commons::lang3::reflect::type_utils::TypeUtils::wrap(r#type as Type);
 	}
 
 	/// Wraps the specified {@link Type} in a {@link Typed} wrapper.
@@ -1256,31 +1248,39 @@ impl TypeUtils {
 	/// @param type to wrap.
 	/// @return {@code Typed<T>}.
 	/// @since 3.2
-	pub fn wrap<T>(type_: &/* Java */ java::lang::reflect::Type /**/) -> org::apache::commons::lang3::reflect::typed::Typed {
-		return || type_;
+	pub fn wrap<T>(r#type: &java::lang::reflect::Type) -> org::apache::commons::lang3::reflect::typed::Typed {
+		return || r#type;
 	}
 
 	pub fn new() -> org::apache::commons::lang3::reflect::type_utils::TypeUtils {// empty
 	}
 }
 
+static AMP_JOINER: org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<Type>::builder().set_delimiter(" & ").set_element_appender(|a, e| a.append(&.to_string(e))).get();
+
+static CTJ_JOINER: org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<TypeVariable<Class<?>>>::builder().set_delimiter(", ").set_element_appender(|a, e| a.append(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
+
+static GT_JOINER: org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner::builder().set_prefix("<").set_suffix(">").set_delimiter(", ").set_element_appender(|a, e| a.append(&org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
+
+pub static WILDCARD_ALL: java::lang::reflect::WildcardType = org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type().with_upper_bounds(Object.class).build();
+
 /// GenericArrayType implementation class.
 struct GenericArrayTypeImpl {
-	component_type: /* Java */ java::lang::reflect::Type /**/,
+	component_type: java::lang::reflect::Type,
 }
 
 impl GenericArrayTypeImpl {
-	fn new(component_type: &/* Java */ java::lang::reflect::Type /**/) -> org::apache::commons::lang3::reflect::type_utils::GenericArrayTypeImpl {
+	fn new(component_type: &java::lang::reflect::Type) -> org::apache::commons::lang3::reflect::type_utils::GenericArrayTypeImpl {
 		self.componentType = component_type;
 	}
 
 	/// {@inheritDoc}
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj == self || obj instanceof GenericArrayType && TypeUtils::equals(self, obj as GenericArrayType);
 	}
 
 	/// {@inheritDoc}
-	pub fn get_generic_component_type(&self) -> /* Java */ java::lang::reflect::Type /**/ {
+	pub fn get_generic_component_type(&self) -> java::lang::reflect::Type {
 		return self.component_type;
 	}
 
@@ -1292,46 +1292,46 @@ impl GenericArrayTypeImpl {
 	}
 
 	/// {@inheritDoc}
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return TypeUtils::to_string(self)?;
 	}
 }
 
-impl /* Java */ java::lang::reflect::GenericArrayType /**/ for GenericArrayTypeImpl {}
+impl java::lang::reflect::GenericArrayType for GenericArrayTypeImpl {}
 
-impl /* Java */ java::lang::reflect::Type /**/ for GenericArrayTypeImpl {}
+impl java::lang::reflect::Type for GenericArrayTypeImpl {}
 
 /// ParameterizedType implementation class.
 struct ParameterizedTypeImpl {
-	raw: /* Java */ java::lang::Class /**/,
-	use_owner: /* Java */ java::lang::reflect::Type /**/,
-	type_arguments: &[/* Java */ java::lang::reflect::Type /**/],
+	raw: java::lang::Class,
+	use_owner: java::lang::reflect::Type,
+	type_arguments: &[java::lang::reflect::Type],
 }
 
 impl ParameterizedTypeImpl {
-	fn new(raw_class: &/* Java */ java::lang::Class /**/, use_owner: &/* Java */ java::lang::reflect::Type /**/, type_arguments: &[/* Java */ java::lang::reflect::Type /**/]) -> org::apache::commons::lang3::reflect::type_utils::ParameterizedTypeImpl {
+	fn new(raw_class: &java::lang::Class, use_owner: &java::lang::reflect::Type, type_arguments: &[java::lang::reflect::Type]) -> org::apache::commons::lang3::reflect::type_utils::ParameterizedTypeImpl {
 		self.raw = raw_class;
 		self.useOwner = use_owner;
 		self.typeArguments = Arrays::copyOf(type_arguments, type_arguments.length, [Type; _].class);
 	}
 
 	/// {@inheritDoc}
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj == self || obj instanceof ParameterizedType && TypeUtils::equals(self, obj as ParameterizedType);
 	}
 
 	/// {@inheritDoc}
-	pub fn get_actual_type_arguments(&self) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn get_actual_type_arguments(&self) -> &[java::lang::reflect::Type] {
 		return self.type_arguments.clone();
 	}
 
 	/// {@inheritDoc}
-	pub fn get_owner_type(&self) -> /* Java */ java::lang::reflect::Type /**/ {
+	pub fn get_owner_type(&self) -> java::lang::reflect::Type {
 		return self.use_owner;
 	}
 
 	/// {@inheritDoc}
-	pub fn get_raw_type(&self) -> /* Java */ java::lang::reflect::Type /**/ {
+	pub fn get_raw_type(&self) -> java::lang::reflect::Type {
 		return self.raw;
 	}
 
@@ -1347,34 +1347,34 @@ impl ParameterizedTypeImpl {
 	}
 
 	/// {@inheritDoc}
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return TypeUtils::to_string(self)?;
 	}
 }
 
-impl /* Java */ java::lang::reflect::ParameterizedType /**/ for ParameterizedTypeImpl {}
+impl java::lang::reflect::ParameterizedType for ParameterizedTypeImpl {}
 
-impl /* Java */ java::lang::reflect::Type /**/ for ParameterizedTypeImpl {}
+impl java::lang::reflect::Type for ParameterizedTypeImpl {}
 
 /// {@link WildcardType} builder.
 /// @since 3.2
 pub struct WildcardTypeBuilder {
-	upper_bounds: &[/* Java */ java::lang::reflect::Type /**/],
-	lower_bounds: &[/* Java */ java::lang::reflect::Type /**/],
+	upper_bounds: &[java::lang::reflect::Type],
+	lower_bounds: &[java::lang::reflect::Type],
 }
 
 impl WildcardTypeBuilder {
 	fn new() -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {}
 
 	/// {@inheritDoc}
-	pub fn build(&self) -> /* Java */ java::lang::reflect::WildcardType /**/ {
+	pub fn build(&self) -> java::lang::reflect::WildcardType {
 		return WildcardTypeImpl::new(self.upper_bounds, self.lower_bounds);
 	}
 
 	/// Specify lower bounds of the wildcard type to build.
 	/// @param bounds to set
 	/// @return {@code this} instance.
-	pub fn with_lower_bounds(&mut self, bounds: &[/* Java */ java::lang::reflect::Type /**/]) -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {
+	pub fn with_lower_bounds(&mut self, bounds: &[java::lang::reflect::Type]) -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {
 		self.lowerBounds = bounds;
 		return self;
 	}
@@ -1382,7 +1382,7 @@ impl WildcardTypeBuilder {
 	/// Specify upper bounds of the wildcard type to build.
 	/// @param bounds to set.
 	/// @return {@code this} instance.
-	pub fn with_upper_bounds(&mut self, bounds: &[/* Java */ java::lang::reflect::Type /**/]) -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {
+	pub fn with_upper_bounds(&mut self, bounds: &[java::lang::reflect::Type]) -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {
 		self.upperBounds = bounds;
 		return self;
 	}
@@ -1392,28 +1392,28 @@ impl org::apache::commons::lang3::builder::builder::Builder for WildcardTypeBuil
 
 /// WildcardType implementation class.
 struct WildcardTypeImpl {
-	upper_bounds: &[/* Java */ java::lang::reflect::Type /**/],
-	lower_bounds: &[/* Java */ java::lang::reflect::Type /**/],
+	upper_bounds: &[java::lang::reflect::Type],
+	lower_bounds: &[java::lang::reflect::Type],
 }
 
 impl WildcardTypeImpl {
-	fn new(upper_bounds: &[/* Java */ java::lang::reflect::Type /**/], lower_bounds: &[/* Java */ java::lang::reflect::Type /**/]) -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeImpl {
+	fn new(upper_bounds: &[java::lang::reflect::Type], lower_bounds: &[java::lang::reflect::Type]) -> org::apache::commons::lang3::reflect::type_utils::WildcardTypeImpl {
 		self.upperBounds = ObjectUtils::get_if_null(upper_bounds, ArrayUtils::EMPTY_TYPE_ARRAY);
 		self.lowerBounds = ObjectUtils::get_if_null(lower_bounds, ArrayUtils::EMPTY_TYPE_ARRAY);
 	}
 
 	/// {@inheritDoc}
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj == self || obj instanceof WildcardType && TypeUtils::equals(self, obj as WildcardType);
 	}
 
 	/// {@inheritDoc}
-	pub fn get_lower_bounds(&self) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn get_lower_bounds(&self) -> &[java::lang::reflect::Type] {
 		return self.lower_bounds.clone();
 	}
 
 	/// {@inheritDoc}
-	pub fn get_upper_bounds(&self) -> &[/* Java */ java::lang::reflect::Type /**/] {
+	pub fn get_upper_bounds(&self) -> &[java::lang::reflect::Type] {
 		return self.upper_bounds.clone();
 	}
 
@@ -1427,11 +1427,11 @@ impl WildcardTypeImpl {
 	}
 
 	/// {@inheritDoc}
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return TypeUtils::to_string(self)?;
 	}
 }
 
-impl /* Java */ java::lang::reflect::WildcardType /**/ for WildcardTypeImpl {}
+impl java::lang::reflect::WildcardType for WildcardTypeImpl {}
 
-impl /* Java */ java::lang::reflect::Type /**/ for WildcardTypeImpl {}
+impl java::lang::reflect::Type for WildcardTypeImpl {}

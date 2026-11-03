@@ -13,7 +13,9 @@ use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolExceptio
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use commons_lang3::org::jspecify::annotations::Nullable;
 use java::util::ArrayDeque;
+use java::util::ListIterator;
 use java::util::Deque;
 use java::util::HashMap;
 use java::util::List;
@@ -23,640 +25,653 @@ use java::util::Optional;
 use java::util::Stack;
 
 pub trait DeclVisitor: com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
-	fn get_parent_orphans(&self, item: &java2rust::rust_item::RustItem) -> Vec<com::github::javaparser::ast::comments::comment::Comment>;
+	fn get_parent_orphans(&self, item: &java2rust::rust_item::RustItem) -> java::util::List;
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
 	fn enum_semicolon(&self, n: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration) -> bool;
-	fn anon_name(&mut self) -> String;
+	/// /// The method a call or a `this`-based write belongs to: the innermost
+	/// /// method frame, looking through lambda frames — a closure captures the
+	/// /// enclosing `this`, so writing through it mutates that instance.
+	fn owner(&self) -> java2rust::function_info::FunctionInfo;
+	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
+	fn mutate_instance(&self);
+	/// /// D-MUT: whether a method call's receiver is this instance: an implied `this`,
+	/// /// an explicit `this`, or a field owned by the enclosing class — a Rust field is
+	/// /// stored by value, so mutating through it mutates `self`. A bare name that
+	/// /// resolves to a local or a parameter is not `self`.
+	fn on_self(&self, n: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> bool;
+	/// /// Whether a bare name resolves to a field of the enclosing class.
+	fn instance_field(&self, n: &com::github::javaparser::ast::expr::name_expr::NameExpr) -> bool;
+	fn anon_name(&mut self) -> java::lang::String;
 }
 
 pub struct DeclVisitor {
 	transpiler: java2rust::java_transpiler::JavaTranspiler,
-	modules: /* Java */ java::util::Stack /**/,
-	items: /* Java */ java::util::Stack /**/,
-	fields: /* Java */ java::util::Stack /**/,
-	functions: /* Java */ java::util::Stack /**/,
-	orphan_cursors: HashMap<java2rust::rust_item::RustItem, i32>,
+	modules: java::util::Stack,
+	items: java::util::Stack,
+	fields: java::util::Stack,
+	functions: java::util::Stack,
+	orphan_cursors: java::util::Map,
 	is_mutable_scope: bool,
-	source: String,
+	source: java::lang::String,
 	anon_count: i32,
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for DeclVisitor {
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
 		n.get_value().accept(self, arg);
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
 		self.is_mutable_scope = true;
 		n.get_target().accept(self, arg);
 		self.is_mutable_scope = false;
@@ -665,7 +680,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 }
 
 impl java2rust::decl_visitor::DeclVisitor for DeclVisitor {
-	fn get_parent_orphans(&self, item: &java2rust::rust_item::RustItem) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
+	fn get_parent_orphans(&self, item: &java2rust::rust_item::RustItem) -> java::util::List {
 		// orphans (parity with the old per-class rendering).
 		if item.java instanceof ClassOrInterfaceDeclaration {
 			return d.get_orphan_comments();
@@ -700,25 +715,95 @@ impl java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 		}
 		return false;
 	}
-	fn anon_name(&mut self) -> String {
+	/// /// The method a call or a `this`-based write belongs to: the innermost
+	/// /// method frame, looking through lambda frames — a closure captures the
+	/// /// enclosing `this`, so writing through it mutates that instance.
+	fn owner(&self) -> java2rust::function_info::FunctionInfo {
+		let frames: ListIterator<FunctionInfo> = self.functions.listIterator(&self.functions.size());
+		while frames.hasPrevious() {
+			let info: FunctionInfo = frames.previous();
+			if info != null {
+				return info;
+			}
+		}
+		unimplemented!();
+	}
+	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
+	fn mutate_instance(&self) {
+		let info: FunctionInfo = self.owner();
+		if info == null {
+			return;
+		}
+		info.params().mutate_self();
+	}
+	/// /// D-MUT: whether a method call's receiver is this instance: an implied `this`,
+	/// /// an explicit `this`, or a field owned by the enclosing class — a Rust field is
+	/// /// stored by value, so mutating through it mutates `self`. A bare name that
+	/// /// resolves to a local or a parameter is not `self`.
+	fn on_self(&self, n: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> bool {
+		let mut scope: Expression = n.get_scope().orElse(null);
+		if scope == null {
+			// an implied `this`
+			return true;
+		}
+		while scope != null {
+			if scope instanceof ThisExpr {
+				return true;
+			}
+			if scope instanceof NameExpr {
+				return self.instance_field(name);
+			}
+			if !(scope instanceof FieldAccessExpr) {
+				return false;
+			}
+			scope = access.get_scope();
+		}
+		return false;
+	}
+	/// /// Whether a bare name resolves to a field of the enclosing class.
+	fn instance_field(&self, n: &com::github::javaparser::ast::expr::name_expr::NameExpr) -> bool {
+		let r0 = 'try0: {
+			let resolved: ResolvedValueDeclaration = n.resolve();
+			return resolved.is_field() && Objects::equals(&self.items.peek().id(), &match resolved.as_field() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			}.declaring_type().get_id());
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ Throwable) => {
+				return false;
+			},
+			Err(_) => {
+				return false;
+			},
+			Ok(_) => {
+				return resolved.is_field() && Objects::equals(&self.items.peek().id(), &match resolved.as_field() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}.declaring_type().get_id());
+			}
+		}
+	}
+	fn anon_name(&mut self) -> java::lang::String {
 		self.anon_count += 1;
 		return if self.anon_count == 1 { "Anon" } else { "Anon_%d".formatted(self.anon_count) };
 	}
 }
 
 impl DeclVisitor {
-	pub fn new(transpiler: &java2rust::java_transpiler::JavaTranspiler, module: &java2rust::rust_package::RustPackage, source: String) -> java2rust::decl_visitor::DeclVisitor {
+	pub fn new(transpiler: &java2rust::java_transpiler::JavaTranspiler, module: &java2rust::rust_package::RustPackage, source: &java::lang::String) -> java2rust::decl_visitor::DeclVisitor {
 		self.transpiler = transpiler;
 		self.source = source;
 		self.modules.push(module);
 	}
 
 	/// /// The direct superclass declaration (`java.lang.Object` may still match).
-	fn superclass(c: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> /* Java */ java::util::Optional /**/ {
+	fn superclass(c: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
 		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| d instanceof ResolvedClassDeclaration);
 	}
 
-	fn offset(source: String, p: &com::github::javaparser::position::Position) -> i32 {
+	fn offset(source: &java::lang::String, p: &com::github::javaparser::position::Position) -> i32 {
 		let mut off: i32 = 0;
 		let mut line: i32 = 1;
 		{

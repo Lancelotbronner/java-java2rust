@@ -72,7 +72,7 @@ use crate::org::apache::commons::lang3::StringUtils;
 /// StringTokenizer</a>.
 pub struct StrTokenizer {
 	chars: &[u16],
-	tokens: &[String],
+	tokens: &[java::lang::String],
 	token_pos: i32,
 	delim_matcher: org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	quote_matcher: org::apache::commons::lang3::text::str_matcher::StrMatcher,
@@ -83,10 +83,6 @@ pub struct StrTokenizer {
 }
 
 impl StrTokenizer {
-	static CSV_TOKENIZER_PROTOTYPE: org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::comma_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);
-
-	static TSV_TOKENIZER_PROTOTYPE: org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::tab_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);
-
 	// @formatter:on
 	// @formatter:on
 	/// Gets a clone of {@code CSV_TOKENIZER_PROTOTYPE}.
@@ -125,7 +121,7 @@ impl StrTokenizer {
 	/// the setTrimmer method).
 	/// @param input  the text to parse.
 	/// @return a new tokenizer instance which parses Comma Separated Value strings.
-	pub fn get_c_s_v_instance(input: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn get_c_s_v_instance(input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		/* final */ let tok: StrTokenizer = org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
 		tok.reset(input);
 		return tok;
@@ -164,7 +160,7 @@ impl StrTokenizer {
 	/// (which can be overridden with the setTrimmer method).
 	/// @param input  the string to parse.
 	/// @return a new tokenizer instance which parses Tab Separated Value strings.
-	pub fn get_t_s_v_instance(input: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn get_t_s_v_instance(input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		/* final */ let tok: StrTokenizer = org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
 		tok.reset(input);
 		return tok;
@@ -175,7 +171,7 @@ impl StrTokenizer {
 	}
 
 	pub fn new(input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		self.chars = ArrayUtils.clone(input);
+		self.chars = ArrayUtils::clone(input);
 	}
 
 	pub fn new(input: &[u16], delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
@@ -188,7 +184,7 @@ impl StrTokenizer {
 		self.set_quote_char(quote);
 	}
 
-	pub fn new(input: &[u16], delim: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &[u16], delim: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_string(delim);
 	}
@@ -203,7 +199,7 @@ impl StrTokenizer {
 		self.set_quote_matcher(quote);
 	}
 
-	pub fn new(input: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		if input != null {
 			self.chars = input.toCharArray();
 		} else {
@@ -211,27 +207,27 @@ impl StrTokenizer {
 		}
 	}
 
-	pub fn new(input: String, delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_char(delim);
 	}
 
-	pub fn new(input: String, delim: u16, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: u16, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input, delim);
 		self.set_quote_char(quote);
 	}
 
-	pub fn new(input: String, delim: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_string(delim);
 	}
 
-	pub fn new(input: String, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_matcher(delim);
 	}
 
-	pub fn new(input: String, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input, delim);
 		self.set_quote_matcher(quote);
 	}
@@ -239,14 +235,14 @@ impl StrTokenizer {
 	/// Unsupported ListIterator operation.
 	/// @param obj this parameter ignored.
 	/// @throws UnsupportedOperationException always.
-	pub fn add(&self, obj: String) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn add(&self, obj: &java::lang::String) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new("add() is unsupported"));
 	}
 
 	/// Adds a token to a list, paying attention to the parameters we've set.
 	/// @param list  the list to add to.
 	/// @param tok  the token to add.
-	fn add_token(&self, list: Vec<String>, mut tok: String) {
+	fn add_token(&self, list: &java::util::List, tok: &mut java::lang::String) {
 		if StringUtils::is_empty(tok) {
 			if self.is_ignore_empty_tokens() {
 				return;
@@ -263,10 +259,10 @@ impl StrTokenizer {
 		if self.tokens == null {
 			if self.chars == null {
 				// still call tokenize as subclass may do some work
-				/* final */ let split: Vec<String> = self.tokenize(null, 0, 0);
+				/* final */ let split: List<String> = self.tokenize(null, 0, 0);
 				self.tokens = split.toArray(ArrayUtils::EMPTY_STRING_ARRAY);
 			} else {
-				/* final */ let split: Vec<String> = self.tokenize(self.chars, 0, self.chars.length);
+				/* final */ let split: List<String> = self.tokenize(self.chars, 0, self.chars.length);
 				self.tokens = split.toArray(ArrayUtils::EMPTY_STRING_ARRAY);
 			}
 		}
@@ -276,7 +272,7 @@ impl StrTokenizer {
 	/// that it will be at the start of the token list.
 	/// If a {@link CloneNotSupportedException} is caught, return {@code null}.
 	/// @return a new instance of this Tokenizer which has been reset.
-	pub fn clone(&self) -> () {
+	pub fn clone(&self) -> java::lang::Object {
 		let r0 = 'try0: {
 			return self.clone_reset();
 			break 'try0 Ok(());
@@ -298,7 +294,7 @@ impl StrTokenizer {
 	/// it will be at the start of the token list.
 	/// @return a new instance of this Tokenizer which has been reset.
 	/// @throws CloneNotSupportedException if there is a problem cloning.
-	fn clone_reset(&self) -> () {
+	fn clone_reset(&self) -> java::lang::Object {
 		// this method exists to enable 100% test coverage
 		/* final */ let cloned: StrTokenizer = super.clone() as StrTokenizer;
 		if cloned.chars != null {
@@ -310,7 +306,7 @@ impl StrTokenizer {
 
 	/// Gets the String content that the tokenizer is parsing.
 	/// @return the string content being parsed.
-	pub fn get_content(&self) -> String {
+	pub fn get_content(&self) -> java::lang::String {
 		if self.chars == null {
 			unimplemented!();
 		}
@@ -348,16 +344,16 @@ impl StrTokenizer {
 
 	/// Gets a copy of the full token list as an independent modifiable array.
 	/// @return the tokens as a String array.
-	pub fn get_token_array(&self) -> &[String] {
+	pub fn get_token_array(&mut self) -> &[java::lang::String] {
 		self.check_tokenized();
 		return self.tokens.clone();
 	}
 
 	/// Gets a copy of the full token list as an independent modifiable list.
 	/// @return the tokens as a String array.
-	pub fn get_token_list(&self) -> Vec<String> {
+	pub fn get_token_list(&mut self) -> java::util::List {
 		self.check_tokenized();
-		/* final */ let list: Vec<String> = ArrayList::new(self.tokens.length);
+		/* final */ let list: List<String> = ArrayList::new(self.tokens.length);
 		list.addAll(&Arrays::asList(self.tokens));
 		return list;
 	}
@@ -375,14 +371,14 @@ impl StrTokenizer {
 
 	/// Checks whether there are any more tokens.
 	/// @return true if there are more tokens.
-	pub fn has_next(&self) -> bool {
+	pub fn has_next(&mut self) -> bool {
 		self.check_tokenized();
 		return self.token_pos < self.tokens.length;
 	}
 
 	/// Checks whether there are any previous tokens that can be iterated to.
 	/// @return true if there are previous tokens.
-	pub fn has_previous(&self) -> bool {
+	pub fn has_previous(&mut self) -> bool {
 		self.check_tokenized();
 		return self.token_pos > 0;
 	}
@@ -421,7 +417,7 @@ impl StrTokenizer {
 	/// Gets the next token.
 	/// @return the next String token.
 	/// @throws NoSuchElementException if there are no more elements.
-	pub fn next(&mut self) -> String {
+	pub fn next(&mut self) -> java::lang::String {
 		if self.has_next() {
 			return self.tokens[self.token_pos += 1 /* check: UnaryExpr */];
 		}
@@ -438,7 +434,7 @@ impl StrTokenizer {
 	/// Equivalent to {@link #next()} except it returns null rather than
 	/// throwing {@link NoSuchElementException} when no tokens remain.
 	/// @return the next sequential token, or null when no more tokens are found.
-	pub fn next_token(&mut self) -> String {
+	pub fn next_token(&mut self) -> java::lang::String {
 		if self.has_next() {
 			return self.tokens[self.token_pos += 1 /* check: UnaryExpr */];
 		}
@@ -447,7 +443,7 @@ impl StrTokenizer {
 
 	/// Gets the token previous to the last returned token.
 	/// @return the previous token.
-	pub fn previous(&mut self) -> String {
+	pub fn previous(&mut self) -> java::lang::String {
 		if self.has_previous() {
 			return self.tokens[self.token_pos -= 1/* check: UnaryExpr */];
 		}
@@ -462,7 +458,7 @@ impl StrTokenizer {
 
 	/// Gets the previous token from the String.
 	/// @return the previous sequential token, or null when no more tokens are found.
-	pub fn previous_token(&mut self) -> String {
+	pub fn previous_token(&mut self) -> java::lang::String {
 		if self.has_previous() {
 			return self.tokens[self.token_pos -= 1/* check: UnaryExpr */];
 		}
@@ -477,7 +473,7 @@ impl StrTokenizer {
 	/// @param tokenList  the list of parsed tokens.
 	/// @return the starting position of the next field (the character
 	/// immediately after the delimiter), or -1 if end of string found.
-	fn read_next_token(&self, src_chars: &[u16], mut start: i32, len: i32, work_area: &org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: Vec<String>) -> i32 {
+	fn read_next_token(&self, src_chars: &[u16], mut start: i32, len: i32, work_area: &org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: &java::util::List) -> i32 {
 		// field delimiter or the quote character
 		while start < len {
 			/* final */ let remove_len: i32 = Math::max(&self.get_ignored_matcher().is_match(src_chars, start, start, len), &self.get_trimmer_matcher().is_match(src_chars, start, start, len));
@@ -516,7 +512,7 @@ impl StrTokenizer {
 	/// @return the starting position of the next field (the character
 	/// immediately after the delimiter, or if end of string found,
 	/// then the length of string.
-	fn read_with_quotes(&self, src_chars: &[u16], start: i32, len: i32, work_area: &org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: Vec<String>, quote_start: i32, quote_len: i32) -> i32 {
+	fn read_with_quotes(&self, src_chars: &[u16], start: i32, len: i32, work_area: &org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: &java::util::List, quote_start: i32, quote_len: i32) -> i32 {
 		// Loop until we've found the end of the quoted
 		// string or the end of the input
 		work_area.clear();
@@ -613,7 +609,7 @@ impl StrTokenizer {
 	/// on multiple input lines.
 	/// @param input  the new string to tokenize, null sets no text to parse.
 	/// @return {@code this} instance.
-	pub fn reset(&mut self, input: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn reset(&mut self, input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.reset();
 		if input != null {
 			self.chars = input.toCharArray();
@@ -626,14 +622,14 @@ impl StrTokenizer {
 	/// Unsupported ListIterator operation.
 	/// @param obj this parameter ignored.
 	/// @throws UnsupportedOperationException always.
-	pub fn set(&self, obj: String) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn set(&self, obj: &java::lang::String) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new("set() is unsupported"));
 	}
 
 	/// Sets the field delimiter character.
 	/// @param delim  the delimiter character to use.
 	/// @return this, to enable chaining.
-	pub fn set_delimiter_char(&self, delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_delimiter_char(&mut self, delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_delimiter_matcher(&StrMatcher::char_matcher(delim));
 	}
 
@@ -655,7 +651,7 @@ impl StrTokenizer {
 	/// Sets the field delimiter string.
 	/// @param delim  the delimiter string to use.
 	/// @return this, to enable chaining.
-	pub fn set_delimiter_string(&self, delim: String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_delimiter_string(&mut self, delim: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_delimiter_matcher(&StrMatcher::string_matcher(delim));
 	}
 
@@ -674,7 +670,7 @@ impl StrTokenizer {
 	/// within a quoted region.
 	/// @param ignored  the ignored character to use.
 	/// @return this, to enable chaining.
-	pub fn set_ignored_char(&self, ignored: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_ignored_char(&mut self, ignored: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_ignored_matcher(&StrMatcher::char_matcher(ignored));
 	}
 
@@ -708,7 +704,7 @@ impl StrTokenizer {
 	/// </p>
 	/// @param quote  the quote character to use.
 	/// @return {@code this} instance.
-	pub fn set_quote_char(&self, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_quote_char(&mut self, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_quote_matcher(&StrMatcher::char_matcher(quote));
 	}
 
@@ -743,7 +739,7 @@ impl StrTokenizer {
 	// API
 	/// Gets the number of tokens found in the String.
 	/// @return the number of matched tokens.
-	pub fn size(&self) -> i32 {
+	pub fn size(&mut self) -> i32 {
 		self.check_tokenized();
 		return self.tokens.length;
 	}
@@ -768,12 +764,12 @@ impl StrTokenizer {
 	/// @param offset  the start position within the character array, must be valid.
 	/// @param count  the number of characters to tokenize, must be valid.
 	/// @return the modifiable list of String tokens, unmodifiable if null array or zero count.
-	fn tokenize(&self, src_chars: &[u16], offset: i32, count: i32) -> Vec<String> {
-		if ArrayUtils::is_empty(src_chars) {
+	fn tokenize(&self, src_chars: &[u16], offset: i32, count: i32) -> java::util::List {
+		if ArrayUtils.is_empty(src_chars) {
 			return Collections::emptyList();
 		}
 		/* final */ let buf: StrBuilder = StrBuilder::new();
-		/* final */ let token_list: Vec<String> = ArrayList::new();
+		/* final */ let token_list: List<String> = ArrayList::new();
 		let mut pos: i32 = offset;
 		// loop around the entire buffer
 		while pos >= 0 && pos < count {
@@ -789,7 +785,7 @@ impl StrTokenizer {
 
 	/// Gets the String content that the tokenizer is parsing.
 	/// @return the string content being parsed.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&mut self) -> java::lang::String {
 		if self.tokens == null {
 			return "StrTokenizer[not tokenized yet]";
 		}
@@ -797,8 +793,12 @@ impl StrTokenizer {
 	}
 }
 
-impl /* Java */ java::util::ListIterator /**/ for StrTokenizer {}
+impl java::util::ListIterator for StrTokenizer {}
 
-impl /* Java */ java::util::Iterator /**/ for StrTokenizer {}
+impl java::util::Iterator for StrTokenizer {}
 
-impl /* Java */ java::lang::Cloneable /**/ for StrTokenizer {}
+impl java::lang::Cloneable for StrTokenizer {}
+
+static CSV_TOKENIZER_PROTOTYPE: org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::comma_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);
+
+static TSV_TOKENIZER_PROTOTYPE: org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::tab_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);

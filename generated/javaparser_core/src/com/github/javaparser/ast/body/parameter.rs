@@ -30,7 +30,7 @@ pub trait Parameter: com::github::javaparser::ast::node::Node {
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
 	fn is_var_args(&self) -> bool;
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::parameter::Parameter;
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::parameter::Parameter;
 	fn set_var_args(&mut self, is_var_args: bool) -> com::github::javaparser::ast::body::parameter::Parameter;
 	/// @return the list returned could be immutable (in that case it will be empty)
 	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
@@ -56,7 +56,7 @@ pub trait Parameter: com::github::javaparser::ast::node::Node {
 }
 
 pub struct Parameter {
-	type_: com::github::javaparser::ast::type::type::Type,
+	r#type: com::github::javaparser::ast::type::type::Type,
 	is_var_args: bool,
 	var_args_annotations: com::github::javaparser::ast::node_list::NodeList,
 	modifiers: com::github::javaparser::ast::node_list::NodeList,
@@ -101,10 +101,10 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -201,7 +201,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -221,7 +221,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 			self.set_name(replacement_node as SimpleName)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -241,7 +241,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -275,7 +275,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::parameter::Parameter { self.accept(CloneVisitor::new(), null) as Parameter }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::parameter_meta_model::ParameterMetaModel { JavaParserMetaModel::parameterMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -283,7 +283,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -303,7 +303,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 			self.set_name(replacement_node as SimpleName)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -383,19 +383,19 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.type_ }
+	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
 	fn is_var_args(&self) -> bool { self.is_var_args }
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::parameter::Parameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_)?;
-		if type_ == self.type {
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::parameter::Parameter {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, type_);
+		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
-		self.type = type_;
-		self.set_as_parent_node_of(type_);
+		self.type = r#type;
+		self.set_as_parent_node_of(r#type);
 		return self;
 	}
 	fn set_var_args(&mut self, is_var_args: bool) -> com::github::javaparser::ast::body::parameter::Parameter {
@@ -492,27 +492,27 @@ impl Parameter {
 		this(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), false, NodeList::new(), SimpleName::new());
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
-		this(null, NodeList::new(), NodeList::new(), type_, false, NodeList::new(), name);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+		this(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), name);
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::parameter::Parameter {
-		this(null, NodeList::new(), NodeList::new(), type_, false, NodeList::new(), SimpleName::new(name));
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
+		this(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), SimpleName::new(name));
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
-		this(null, modifiers, NodeList::new(), type_, false, NodeList::new(), name);
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+		this(null, modifiers, NodeList::new(), r#type, false, NodeList::new(), name);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
-		this(null, modifiers, annotations, type_, is_var_args, var_args_annotations, name);
+	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+		this(null, modifiers, annotations, r#type, is_var_args, var_args_annotations, name);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_: &com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
 		super(token_range);
 		self.set_modifiers(modifiers);
 		self.set_annotations(annotations);
-		self.set_type(type_);
+		self.set_type(r#type);
 		self.set_var_args(is_var_args);
 		self.set_var_args_annotations(var_args_annotations);
 		self.set_name(name);
@@ -532,7 +532,7 @@ impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModi
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for Parameter {}
 
-impl /* Java */ java::lang::Cloneable /**/ for Parameter {}
+impl java::lang::Cloneable for Parameter {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for Parameter {}
 

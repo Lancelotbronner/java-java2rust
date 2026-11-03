@@ -9,7 +9,7 @@ pub struct CsmOrphanCommentsEnding;
 
 impl CsmOrphanCommentsEnding {
 	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
-		let everything: Vec<Node> = LinkedList::new();
+		let everything: List<Node> = LinkedList::new();
 		everything.addAll(&node.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {

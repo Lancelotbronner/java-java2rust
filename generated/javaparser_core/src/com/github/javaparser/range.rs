@@ -158,7 +158,7 @@ impl Range {
 		return self.begin.is_after(other.end)?;
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -173,7 +173,7 @@ impl Range {
 		return 31 * self.begin.hash_code() + self.end.hash_code();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("{a0 = self.begin}-{a1 = self.end}");
 	}
 

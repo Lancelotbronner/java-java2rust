@@ -20,4 +20,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java18Val
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java18Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java18Validator {}
+impl java::util::function::BiConsumer for Java18Validator {}

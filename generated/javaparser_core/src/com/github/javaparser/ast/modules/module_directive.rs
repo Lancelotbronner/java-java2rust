@@ -21,36 +21,36 @@ pub trait ModuleDirective: com::github::javaparser::ast::node::Node {
 	fn as_module_requires_stmt(&self) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
 	fn is_module_uses_stmt(&self) -> bool;
 	fn as_module_uses_stmt(&self) -> com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective;
-	fn if_module_exports_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_module_opens_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_module_provides_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_module_requires_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_module_uses_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn to_module_exports_stmt(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_module_opens_stmt(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_module_provides_stmt(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_module_requires_stmt(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_module_uses_stmt(&self) -> /* Java */ java::util::Optional /**/;
+	fn if_module_exports_stmt(&self, action: &java::util::function::Consumer);
+	fn if_module_opens_stmt(&self, action: &java::util::function::Consumer);
+	fn if_module_provides_stmt(&self, action: &java::util::function::Consumer);
+	fn if_module_requires_stmt(&self, action: &java::util::function::Consumer);
+	fn if_module_uses_stmt(&self, action: &java::util::function::Consumer);
+	fn to_module_exports_stmt(&self) -> java::util::Optional;
+	fn to_module_opens_stmt(&self) -> java::util::Optional;
+	fn to_module_provides_stmt(&self) -> java::util::Optional;
+	fn to_module_requires_stmt(&self) -> java::util::Optional;
+	fn to_module_uses_stmt(&self) -> java::util::Optional;
 	fn is_module_exports_directive(&self) -> bool;
 	fn as_module_exports_directive(&self) -> com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective;
-	fn to_module_exports_directive(&self) -> /* Java */ java::util::Optional /**/;
-	fn if_module_exports_directive(&self, action: &/* Java */ java::util::function::Consumer /**/);
+	fn to_module_exports_directive(&self) -> java::util::Optional;
+	fn if_module_exports_directive(&self, action: &java::util::function::Consumer);
 	fn is_module_opens_directive(&self) -> bool;
 	fn as_module_opens_directive(&self) -> com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective;
-	fn to_module_opens_directive(&self) -> /* Java */ java::util::Optional /**/;
-	fn if_module_opens_directive(&self, action: &/* Java */ java::util::function::Consumer /**/);
+	fn to_module_opens_directive(&self) -> java::util::Optional;
+	fn if_module_opens_directive(&self, action: &java::util::function::Consumer);
 	fn is_module_provides_directive(&self) -> bool;
 	fn as_module_provides_directive(&self) -> com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective;
-	fn to_module_provides_directive(&self) -> /* Java */ java::util::Optional /**/;
-	fn if_module_provides_directive(&self, action: &/* Java */ java::util::function::Consumer /**/);
+	fn to_module_provides_directive(&self) -> java::util::Optional;
+	fn if_module_provides_directive(&self, action: &java::util::function::Consumer);
 	fn is_module_requires_directive(&self) -> bool;
 	fn as_module_requires_directive(&self) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
-	fn to_module_requires_directive(&self) -> /* Java */ java::util::Optional /**/;
-	fn if_module_requires_directive(&self, action: &/* Java */ java::util::function::Consumer /**/);
+	fn to_module_requires_directive(&self) -> java::util::Optional;
+	fn if_module_requires_directive(&self, action: &java::util::function::Consumer);
 	fn is_module_uses_directive(&self) -> bool;
 	fn as_module_uses_directive(&self) -> com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective;
-	fn to_module_uses_directive(&self) -> /* Java */ java::util::Optional /**/;
-	fn if_module_uses_directive(&self, action: &/* Java */ java::util::function::Consumer /**/);
+	fn to_module_uses_directive(&self) -> java::util::Optional;
+	fn if_module_uses_directive(&self, action: &java::util::function::Consumer);
 }
 
 pub struct ModuleDirective;
@@ -92,10 +92,10 @@ impl com::github::javaparser::ast::node::Node for ModuleDirective {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -171,11 +171,11 @@ impl com::github::javaparser::ast::node::Node for ModuleDirective {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
+	fn remove(&mut self)nullnull
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -184,7 +184,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDirective {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -197,8 +197,8 @@ impl com::github::javaparser::ast::node::Node for ModuleDirective {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective { self.accept(CloneVisitor::new(), null) as ModuleDirective }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel { JavaParserMetaModel::moduleDirectiveMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -209,7 +209,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDirective {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self)nullnull
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
@@ -296,46 +296,46 @@ impl com::github::javaparser::ast::modules::module_directive::ModuleDirective fo
 	fn as_module_uses_stmt(&self) -> com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleUsesDirective", self)));
 	}
-	fn if_module_exports_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_module_opens_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_module_provides_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_module_requires_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_module_uses_stmt(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn to_module_exports_stmt(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_module_opens_stmt(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_module_provides_stmt(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_module_requires_stmt(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_module_uses_stmt(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn if_module_exports_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_module_opens_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_module_provides_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_module_requires_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_module_uses_stmt(&self, action: &java::util::function::Consumer) {}
+	fn to_module_exports_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_module_opens_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_module_provides_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_module_requires_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_module_uses_stmt(&self) -> java::util::Optional { Optional::empty() }
 	fn is_module_exports_directive(&self) -> bool { false }
 	fn as_module_exports_directive(&self) -> com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleExportsDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_module_exports_directive(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_module_exports_directive(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_module_exports_directive(&self) -> java::util::Optional { Optional::empty() }
+	fn if_module_exports_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_opens_directive(&self) -> bool { false }
 	fn as_module_opens_directive(&self) -> com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleOpensDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_module_opens_directive(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_module_opens_directive(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_module_opens_directive(&self) -> java::util::Optional { Optional::empty() }
+	fn if_module_opens_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_provides_directive(&self) -> bool { false }
 	fn as_module_provides_directive(&self) -> com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleProvidesDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_module_provides_directive(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_module_provides_directive(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_module_provides_directive(&self) -> java::util::Optional { Optional::empty() }
+	fn if_module_provides_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_requires_directive(&self) -> bool { false }
 	fn as_module_requires_directive(&self) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleRequiresDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_module_requires_directive(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_module_requires_directive(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_module_requires_directive(&self) -> java::util::Optional { Optional::empty() }
+	fn if_module_requires_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_uses_directive(&self) -> bool { false }
 	fn as_module_uses_directive(&self) -> com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleUsesDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_module_uses_directive(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_module_uses_directive(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_module_uses_directive(&self) -> java::util::Optional { Optional::empty() }
+	fn if_module_uses_directive(&self, action: &java::util::function::Consumer) {}
 }
 
 impl ModuleDirective {
@@ -349,7 +349,7 @@ impl ModuleDirective {
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for ModuleDirective {}
+impl java::lang::Cloneable for ModuleDirective {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ModuleDirective {}
 

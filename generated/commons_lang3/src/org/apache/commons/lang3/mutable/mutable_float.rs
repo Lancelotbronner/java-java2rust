@@ -17,7 +17,7 @@ pub struct MutableFloat {
 }
 
 impl MutableFloat {
-	static serialVersionUID: i64 = 5787169186;
+	const serialVersionUID: i64 = 5787169186;
 
 	pub fn new() -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {}
 
@@ -25,11 +25,11 @@ impl MutableFloat {
 		self.value = value;
 	}
 
-	pub fn new(value: &/* Java */ java::lang::Number /**/) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
 		self.value = value.floatValue();
 	}
 
-	pub fn new(value: String) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
 		self.value = Float::parseFloat(value);
 	}
 
@@ -44,7 +44,7 @@ impl MutableFloat {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn add(&mut self, operand: &java::lang::Number) {
 		self.value += operand.floatValue();
 	}
 
@@ -64,7 +64,7 @@ impl MutableFloat {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &/* Java */ java::lang::Number /**/) -> f32 {
+	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> f32 {
 		self.value += operand.floatValue();
 		return self.value;
 	}
@@ -123,7 +123,7 @@ impl MutableFloat {
 	/// @param obj the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	/// @see Float#floatToIntBits(float)
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj instanceof MutableFloat && Float::floatToIntBits((obj as MutableFloat).value) == Float::floatToIntBits(self.value);
 	}
 
@@ -150,7 +150,7 @@ impl MutableFloat {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &/* Java */ java::lang::Number /**/) -> f32 {
+	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> f32 {
 		/* final */ let last: f32 = self.value;
 		self.value += operand.floatValue();
 		return last;
@@ -179,7 +179,7 @@ impl MutableFloat {
 	/// Gets the value as a Float instance.
 	/// @return the value as a Float, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> f32 {
+	pub fn get_value(&self) -> java::lang::Float {
 		return Float::valueOf(self.value);
 	}
 
@@ -238,7 +238,7 @@ impl MutableFloat {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &/* Java */ java::lang::Number /**/) {
+	pub fn set_value(&mut self, value: &java::lang::Number) {
 		self.value = value.floatValue();
 	}
 
@@ -253,27 +253,27 @@ impl MutableFloat {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &/* Java */ java::lang::Number /**/) {
+	pub fn subtract(&mut self, operand: &java::lang::Number) {
 		self.value -= operand.floatValue();
 	}
 
 	/// Gets this mutable as an instance of Float.
 	/// @return a Float instance containing the value from this mutable, never null.
-	pub fn to_float(&self) -> f32 {
+	pub fn to_float(&self) -> java::lang::Float {
 		return Float::valueOf(&self.float_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl /* Java */ java::lang::Comparable /**/ for MutableFloat {}
+impl java::lang::Comparable for MutableFloat {}
 
 impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableFloat {}
 
-impl /* Java */ java::util::function::Supplier /**/ for MutableFloat {}
+impl java::util::function::Supplier for MutableFloat {}
 
-impl /* Java */ java::io::Serializable /**/ for MutableFloat {}
+impl java::io::Serializable for MutableFloat {}

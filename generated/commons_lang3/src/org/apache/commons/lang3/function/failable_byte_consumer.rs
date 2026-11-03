@@ -4,11 +4,11 @@ use java::util::function::IntConsumer;
 /// A functional interface like {@link ByteConsumer} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableByteConsumer<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableByteConsumer<E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_byte_consumer::FailableByteConsumer {
+	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_byte_consumer::FailableByteConsumer {
 		return self.NOP;
 	}
 

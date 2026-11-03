@@ -14,7 +14,7 @@ pub struct MutableObject<T> {
 }
 
 impl<T> MutableObject {
-	static serialVersionUID: i64 = 86241875189;
+	const serialVersionUID: i64 = 86241875189;
 
 	pub fn new() -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {}
 
@@ -29,7 +29,7 @@ impl<T> MutableObject {
 	/// @return  {@code true} if the objects are the same;
 	/// {@code true} if the objects have equivalent {@code value} fields;
 	/// {@code false} otherwise.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == null {
 			return false;
 		}
@@ -64,13 +64,13 @@ impl<T> MutableObject {
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return Objects::toString(self.value);
 	}
 }
 
 impl<T> org::apache::commons::lang3::mutable::mutable::Mutable for MutableObject<T> {}
 
-impl<T> /* Java */ java::util::function::Supplier /**/ for MutableObject<T> {}
+impl<T> java::util::function::Supplier for MutableObject<T> {}
 
-impl<T> /* Java */ java::io::Serializable /**/ for MutableObject<T> {}
+impl<T> java::io::Serializable for MutableObject<T> {}

@@ -10,16 +10,7 @@ use crate::org::apache::commons::lang3::ClassUtils;
 struct MemberUtils;
 
 impl MemberUtils {
-	static ACCESS_TEST: i32 = Modifier::PUBLIC | Modifier::PROTECTED | Modifier::PRIVATE;
-
-	static WIDENING_PRIMITIVE_TYPES: &[/* Java */ java::lang::Class /**/] = [// byte
-	Byte::TYPE, // short
-	Short::TYPE, // char
-	Character::TYPE, // int
-	Integer::TYPE, // long
-	Long::TYPE, // float
-	Float::TYPE, // double
-	Double::TYPE];
+	const ACCESS_TEST: i32 = Modifier::PUBLIC | Modifier::PROTECTED | Modifier::PRIVATE;
 
 	// TODO extract an interface to implement compareParameterSets(...)?
 	/// Compares the relative fitness of two Constructors in terms of how well they match a set of runtime parameter types, such that a list ordered by the
@@ -28,7 +19,7 @@ impl MemberUtils {
 	/// @param right  the "right" Constructor.
 	/// @param actual the runtime parameter types to match against. {@code left}/{@code right}.
 	/// @return int consistent with {@code compare} semantics.
-	fn compare_constructor_fit(left: &/* Java */ java::lang::reflect::Constructor /**/, right: &/* Java */ java::lang::reflect::Constructor /**/, actual: &[/* Java */ java::lang::Class /**/]) -> i32 {
+	fn compare_constructor_fit(left: &java::lang::reflect::Constructor, right: &java::lang::reflect::Constructor, actual: &[java::lang::Class]) -> i32 {
 		return org::apache::commons::lang3::reflect::member_utils::MemberUtils::compare_parameter_types(&Executable::of(left), &Executable::of(right), actual);
 	}
 
@@ -38,7 +29,7 @@ impl MemberUtils {
 	/// @param right  the "right" Method.
 	/// @param actual the runtime parameter types to match against. {@code left}/{@code right}.
 	/// @return int consistent with {@code compare} semantics.
-	fn compare_method_fit(left: &/* Java */ java::lang::reflect::Method /**/, right: &/* Java */ java::lang::reflect::Method /**/, actual: &[/* Java */ java::lang::Class /**/]) -> i32 {
+	fn compare_method_fit(left: &java::lang::reflect::Method, right: &java::lang::reflect::Method, actual: &[java::lang::Class]) -> i32 {
 		return org::apache::commons::lang3::reflect::member_utils::MemberUtils::compare_parameter_types(&Executable::of(left), &Executable::of(right), actual);
 	}
 
@@ -48,7 +39,7 @@ impl MemberUtils {
 	/// @param right  the "right" Executable.
 	/// @param actual the runtime parameter types to match against. {@code left}/{@code right}.
 	/// @return int consistent with {@code compare} semantics.
-	fn compare_parameter_types(left: &org::apache::commons::lang3::reflect::member_utils::Executable, right: &org::apache::commons::lang3::reflect::member_utils::Executable, actual: &[/* Java */ java::lang::Class /**/]) -> i32 {
+	fn compare_parameter_types(left: &org::apache::commons::lang3::reflect::member_utils::Executable, right: &org::apache::commons::lang3::reflect::member_utils::Executable, actual: &[java::lang::Class]) -> i32 {
 		/* final */ let left_cost: f32 = org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_total_transformation_cost(actual, left);
 		/* final */ let right_cost: f32 = org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_total_transformation_cost(actual, right);
 		return Float::compare(left_cost, right_cost);
@@ -58,7 +49,7 @@ impl MemberUtils {
 	/// @param srcClass  The source class.
 	/// @param destClass The destination class.
 	/// @return The cost of transforming an object.
-	fn get_object_transformation_cost(src_class: &mut /* Java */ java::lang::Class /**/, dest_class: &/* Java */ java::lang::Class /**/) -> f32 {
+	fn get_object_transformation_cost(src_class: &mut java::lang::Class, dest_class: &java::lang::Class) -> f32 {
 		if dest_class.isPrimitive() {
 			return org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_primitive_promotion_cost(src_class, dest_class);
 		}
@@ -89,7 +80,7 @@ impl MemberUtils {
 	/// @param srcClass  the (primitive) source class.
 	/// @param destClass the (primitive) destination class.
 	/// @return The cost of promoting the primitive.
-	fn get_primitive_promotion_cost(src_class: &/* Java */ java::lang::Class /**/, dest_class: &/* Java */ java::lang::Class /**/) -> f32 {
+	fn get_primitive_promotion_cost(src_class: &java::lang::Class, dest_class: &java::lang::Class) -> f32 {
 		if src_class == null {
 			return 1.5f;
 		}
@@ -120,7 +111,7 @@ impl MemberUtils {
 	/// @param srcArgs    The source arguments.
 	/// @param executable The executable to calculate transformation costs for.
 	/// @return The total transformation cost.
-	fn get_total_transformation_cost(src_args: &[/* Java */ java::lang::Class /**/], executable: &org::apache::commons::lang3::reflect::member_utils::Executable) -> f32 {
+	fn get_total_transformation_cost(src_args: &[java::lang::Class], executable: &org::apache::commons::lang3::reflect::member_utils::Executable) -> f32 {
 		/* final */ let dest_args: [Class<?>; _] = executable.get_parameter_types();
 		/* final */ let is_var_args: bool = executable.is_var_args();
 		// "source" and "destination" are the actual and declared args respectively.
@@ -141,7 +132,7 @@ impl MemberUtils {
 			/* final */ let dest_class: Class<?> = dest_args[dest_args.length - 1].getComponentType();
 			if no_var_args_passed {
 				// When no varargs passed, the best match is the most generic matching type, not the most specific.
-				total_cost += org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_object_transformation_cost(dest_class, ().class) + var_args_cost;
+				total_cost += org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_object_transformation_cost(dest_class, Object.class) + var_args_cost;
 			} else if explicit_array_for_varargs {
 				/* final */ let source_class: Class<?> = src_args[src_args.length - 1].getComponentType();
 				total_cost += org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_object_transformation_cost(source_class, dest_class) + var_args_cost;
@@ -159,15 +150,15 @@ impl MemberUtils {
 	/// Tests whether a {@link Member} is accessible.
 	/// @param member Member to test, may be null.
 	/// @return {@code true} if {@code m} is accessible.
-	fn is_accessible(member: &/* Java */ java::lang::reflect::Member /**/) -> bool {
+	fn is_accessible(member: &java::lang::reflect::Member) -> bool {
 		return org::apache::commons::lang3::reflect::member_utils::MemberUtils::is_public(member) && !member.isSynthetic();
 	}
 
-	fn is_matching_constructor(method: &/* Java */ java::lang::reflect::Constructor /**/, parameter_types: &[/* Java */ java::lang::Class /**/]) -> bool {
+	fn is_matching_constructor(method: &java::lang::reflect::Constructor, parameter_types: &[java::lang::Class]) -> bool {
 		return org::apache::commons::lang3::reflect::member_utils::MemberUtils::is_matching_executable(&Executable::of(method), parameter_types);
 	}
 
-	fn is_matching_executable(method: &org::apache::commons::lang3::reflect::member_utils::Executable, parameter_types: &[/* Java */ java::lang::Class /**/]) -> bool {
+	fn is_matching_executable(method: &org::apache::commons::lang3::reflect::member_utils::Executable, parameter_types: &[java::lang::Class]) -> bool {
 		/* final */ let method_parameter_types: [Class<?>; _] = method.get_parameter_types();
 		if ClassUtils::is_assignable(parameter_types, method_parameter_types, true) {
 			return true;
@@ -197,7 +188,7 @@ impl MemberUtils {
 		return false;
 	}
 
-	fn is_matching_method(method: &/* Java */ java::lang::reflect::Method /**/, parameter_types: &[/* Java */ java::lang::Class /**/]) -> bool {
+	fn is_matching_method(method: &java::lang::reflect::Method, parameter_types: &[java::lang::Class]) -> bool {
 		return org::apache::commons::lang3::reflect::member_utils::MemberUtils::is_matching_executable(&Executable::of(method), parameter_types);
 	}
 
@@ -211,14 +202,14 @@ impl MemberUtils {
 	/// Tests whether a {@link Member} is public.
 	/// @param member Member to test, may be null.
 	/// @return {@code true} if {@code m} is public.
-	fn is_public(member: &/* Java */ java::lang::reflect::Member /**/) -> bool {
+	fn is_public(member: &java::lang::reflect::Member) -> bool {
 		return member != null && Modifier::isPublic(&member.getModifiers());
 	}
 
 	/// Tests whether a {@link Member} is static.
 	/// @param member Member to test, may be null.
 	/// @return {@code true} if {@code m} is static.
-	fn is_static(member: &/* Java */ java::lang::reflect::Member /**/) -> bool {
+	fn is_static(member: &java::lang::reflect::Member) -> bool {
 		return member != null && Modifier::isStatic(&member.getModifiers());
 	}
 
@@ -234,7 +225,7 @@ impl MemberUtils {
 	/// </p>
 	/// @param obj the AccessibleObject to set as accessible, may be null.
 	/// @return a boolean indicating whether the accessibility of the object was set to true.
-	fn set_accessible_workaround<T: /* Java */ java::lang::reflect::AccessibleObject /**/>(obj: T) -> T {
+	fn set_accessible_workaround<T: java::lang::reflect::AccessibleObject>(obj: T) -> T {
 		if AccessibleObjects::is_accessible(obj) {
 			return obj;
 		}
@@ -258,33 +249,42 @@ impl MemberUtils {
 	}
 }
 
+static WIDENING_PRIMITIVE_TYPES: &[java::lang::Class] = [// byte
+Byte::TYPE, // short
+Short::TYPE, // char
+Character::TYPE, // int
+Integer::TYPE, // long
+Long::TYPE, // float
+Float::TYPE, // double
+Double::TYPE];
+
 /// A class providing a subset of the API of java.lang.reflect.Executable in Java 1.8,
 /// providing a common representation for function signatures for Constructors and Methods.
 struct Executable {
-	parameter_types: &[/* Java */ java::lang::Class /**/],
+	parameter_types: &[java::lang::Class],
 	is_var_args: bool,
 }
 
 impl Executable {
-	fn of(constructor: &/* Java */ java::lang::reflect::Constructor /**/) -> org::apache::commons::lang3::reflect::member_utils::Executable {
+	fn of(constructor: &java::lang::reflect::Constructor) -> org::apache::commons::lang3::reflect::member_utils::Executable {
 		return Executable::new(constructor);
 	}
 
-	fn of(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::reflect::member_utils::Executable {
+	fn of(method: &java::lang::reflect::Method) -> org::apache::commons::lang3::reflect::member_utils::Executable {
 		return Executable::new(method);
 	}
 
-	fn new(constructor: &/* Java */ java::lang::reflect::Constructor /**/) -> org::apache::commons::lang3::reflect::member_utils::Executable {
+	fn new(constructor: &java::lang::reflect::Constructor) -> org::apache::commons::lang3::reflect::member_utils::Executable {
 		self.parameter_types = constructor.getParameterTypes();
 		self.is_var_args = constructor.isVarArgs();
 	}
 
-	fn new(method: &/* Java */ java::lang::reflect::Method /**/) -> org::apache::commons::lang3::reflect::member_utils::Executable {
+	fn new(method: &java::lang::reflect::Method) -> org::apache::commons::lang3::reflect::member_utils::Executable {
 		self.parameter_types = method.getParameterTypes();
 		self.is_var_args = method.isVarArgs();
 	}
 
-	pub fn get_parameter_types(&self) -> &[/* Java */ java::lang::Class /**/] {
+	pub fn get_parameter_types(&self) -> &[java::lang::Class] {
 		return self.parameter_types;
 	}
 

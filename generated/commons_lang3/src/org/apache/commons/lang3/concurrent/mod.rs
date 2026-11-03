@@ -26,4 +26,4 @@ pub mod unchecked_future;
 pub mod unchecked_future_impl;
 pub mod unchecked_timeout_exception;
 pub mod locks;
-pub mod package-info;
+pub mod package_info;

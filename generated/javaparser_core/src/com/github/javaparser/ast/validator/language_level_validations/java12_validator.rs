@@ -17,4 +17,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java12Val
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java12Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java12Validator {}
+impl java::util::function::BiConsumer for Java12Validator {}

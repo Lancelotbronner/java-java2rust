@@ -22,13 +22,13 @@
 use java::io::IOException;
 
 pub struct StringProvider {
-	m_s_str: String,
+	m_s_str: java::lang::String,
 	m_n_pos: i32 = 0,
 	m_n_len: i32,
 }
 
 impl StringProvider {
-	pub fn new(s_str: String) -> com::github::javaparser::string_provider::StringProvider {
+	pub fn new(s_str: &java::lang::String) -> com::github::javaparser::string_provider::StringProvider {
 		self.m_s_str = s_str;
 		self.m_n_len = s_str.length();
 	}
@@ -57,6 +57,6 @@ impl StringProvider {
 
 impl com::github::javaparser::provider::Provider for StringProvider {}
 
-impl /* Java */ java::io::Closeable /**/ for StringProvider {}
+impl java::io::Closeable for StringProvider {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for StringProvider {}
+impl java::lang::AutoCloseable for StringProvider {}

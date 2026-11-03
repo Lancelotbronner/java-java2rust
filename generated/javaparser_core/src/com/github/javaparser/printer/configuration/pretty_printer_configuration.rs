@@ -32,7 +32,7 @@ impl PrettyPrinterConfiguration {
 
 	/// @return the string that will be used to indent.
 	/// @deprecated (@see Indentation.getIndent())
-	pub fn get_indent(&self) -> String {
+	pub fn get_indent(&self) -> java::lang::String {
 		return self.get_indentation().get_indent();
 	}
 
@@ -143,12 +143,12 @@ impl PrettyPrinterConfiguration {
 		return self;
 	}
 
-	pub fn get_end_of_line_character(&self) -> String {
+	pub fn get_end_of_line_character(&self) -> java::lang::String {
 		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_value();
 	}
 
 	/// Set the character to append when a line should end. Example values: "\n", "\r\n", "".
-	pub fn set_end_of_line_character(&self, end_of_line_character: String) -> com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
+	pub fn set_end_of_line_character(&self, end_of_line_character: &java::lang::String) -> com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
 		self.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, end_of_line_character));
 		return self;
 	}
@@ -197,11 +197,11 @@ impl PrettyPrinterConfiguration {
 		return self.wrapped_configuration.is_activated(option);
 	}
 
-	pub fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> /* Java */ java::util::Optional /**/ {
+	pub fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional {
 		return self.wrapped_configuration.get(option);
 	}
 
-	pub fn get(&self) -> HashSet<com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption> {
+	pub fn get(&self) -> java::util::Set {
 		return self.wrapped_configuration.get();
 	}
 

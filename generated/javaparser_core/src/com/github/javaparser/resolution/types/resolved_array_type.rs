@@ -15,7 +15,7 @@ impl ResolvedArrayType {
 	// /
 	// / Object methods
 	// /
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -33,7 +33,7 @@ impl ResolvedArrayType {
 		return self.base_type.hashCode();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("ResolvedArrayType{{a0 = self.base_type}}");
 	}
 
@@ -48,7 +48,7 @@ impl ResolvedArrayType {
 		return true;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return format!("{a0 = self.base_type.describe()}[]");
 	}
 
@@ -74,7 +74,7 @@ impl ResolvedArrayType {
 		return false;
 	}
 
-	pub fn replace_type_variables(&self, tp_to_replace: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_replace: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let base_type_replaced: ResolvedType = self.base_type.replace_type_variables(tp_to_replace, replaced, inferred_types);
 		if base_type_replaced == self.base_type {
 			return self;
@@ -90,7 +90,7 @@ impl ResolvedArrayType {
 		return ResolvedArrayType::new(&self.base_type.erasure());
 	}
 
-	pub fn to_descriptor(&self) -> String {
+	pub fn to_descriptor(&self) -> java::lang::String {
 		let sb: StringBuffer = StringBuffer::new();
 		sb.append("[");
 		sb.append(&self.base_type.to_descriptor());

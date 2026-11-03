@@ -8,5 +8,5 @@ pub mod str_matcher;
 pub mod str_substitutor;
 pub mod str_tokenizer;
 pub mod word_utils;
-pub mod package-info;
+pub mod package_info;
 pub mod translate;

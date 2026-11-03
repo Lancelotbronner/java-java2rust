@@ -9,4 +9,4 @@ impl ConflictingGenericTypesException {
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for ConflictingGenericTypesException {}
+impl java::io::Serializable for ConflictingGenericTypesException {}

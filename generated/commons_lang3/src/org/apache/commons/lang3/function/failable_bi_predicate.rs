@@ -6,13 +6,13 @@ use java::util::function::BiPredicate;
 /// @param <U> Predicate type 2.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableBiPredicate<T, U, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableBiPredicate<T, U, E: java::lang::Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <T> Consumed type 1.
 	/// @param <U> Consumed type 2.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<T, U, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn false_predicate<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		return self.FALSE;
 	}
 
@@ -21,7 +21,7 @@ pub trait FailableBiPredicate<T, U, E: /* Java */ java::lang::Throwable /**/> {
 	/// @param <U> Consumed type 2.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<T, U, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn true_predicate<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		return self.TRUE;
 	}
 

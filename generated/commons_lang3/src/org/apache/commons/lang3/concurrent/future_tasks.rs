@@ -10,7 +10,7 @@ impl FutureTasks {
 	/// @param <V> The result type returned by this FutureTask's {@code get} methods.
 	/// @param callable the Callable task.
 	/// @return a new FutureTask.
-	pub fn run<V>(callable: &/* Java */ java::util::concurrent::Callable /**/) -> /* Java */ java::util::concurrent::FutureTask /**/ {
+	pub fn run<V>(callable: &java::util::concurrent::Callable) -> java::util::concurrent::FutureTask {
 		/* final */ let future_task: FutureTask<V> = FutureTask::new(callable);
 		future_task.run();
 		return future_task;

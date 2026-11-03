@@ -10,20 +10,20 @@ use java::util::List;
 /// /// node (via {@link RustData}) or in {@link #info}; this class is the thin
 /// /// registry entry that links the two.
 pub struct RustItem {
-	name: String,
+	name: java::lang::String,
 	module: java2rust::rust_package::RustPackage,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
 	java: com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
 	anon: com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
 	resolved: com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
 	info: java2rust::type_info::TypeInfo,
-	methods: Vec<java2rust::function_info::FunctionInfo>,
-	fields: Vec<java2rust::field_info::FieldInfo>,
-	statics: Vec<java2rust::static_info::StaticInfo>,
+	methods: java::util::List,
+	fields: java::util::List,
+	statics: java::util::List,
 }
 
 impl RustItem {
-	pub fn new(name: String, module: &java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, java: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java2rust::rust_item::RustItem {
+	pub fn new(name: &java::lang::String, module: &java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, java: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java2rust::rust_item::RustItem {
 		self.name = name;
 		self.module = module;
 		self.visibility = visibility;
@@ -32,7 +32,7 @@ impl RustItem {
 		self.resolved = resolved;
 	}
 
-	pub fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for field in self.statics {
 			field.analyze(transpiler)?;
 		}
@@ -48,7 +48,7 @@ impl RustItem {
 		self.info.analyze(self, transpiler);
 	}
 
-	pub fn id(&self) -> String {
+	pub fn id(&self) -> java::lang::String {
 		if self.resolved != null {
 			return self.resolved.get_id();
 		}
@@ -58,17 +58,17 @@ impl RustItem {
 		unimplemented!();
 	}
 
-	pub fn path(&self) -> String {
+	pub fn path(&self) -> java::lang::String {
 		return "%s::%s".formatted(self.module.path, self.name);
 	}
 
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
-	pub fn impl_path(&self) -> String {
+	pub fn impl_path(&self) -> java::lang::String {
 		return if self.visibility == RustVisibility::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name };
 	}
 
-	pub fn name(&self) -> String {
+	pub fn name(&self) -> java::lang::String {
 		return self.name;
 	}
 
@@ -78,7 +78,7 @@ impl RustItem {
 		let mut field: FieldInfo = RustData::field(java)?;
 		if field == null {
 			field = FieldInfo::new(java);
-			RustData::field(java, field);
+			java.set_data(RustData::FIELD, field);
 			self.fields.add(field);
 		}
 		return field;
@@ -90,7 +90,7 @@ impl RustItem {
 		let mut info: StaticInfo = RustData::static_field(declarator)?;
 		if info == null {
 			info = StaticInfo::new(field, declarator);
-			RustData::static_field(declarator, info);
+			declarator.set_data(RustData::STATIC, info);
 			self.statics.add(info);
 		}
 		return info;
@@ -100,7 +100,7 @@ impl RustItem {
 		let mut method: MethodInfo = RustData::method(java)?;
 		if method == null {
 			method = MethodInfo::new(self, java, &java.resolve());
-			RustData::method(java, method);
+			java.set_data(RustData::METHOD, method);
 			self.methods.add(method);
 		}
 		return method;
@@ -110,7 +110,7 @@ impl RustItem {
 		let mut method: ConstructorInfo = RustData::constructor(java)?;
 		if method == null {
 			method = ConstructorInfo::new(self, java, &java.resolve());
-			RustData::constructor(java, method);
+			java.set_data(RustData::CONSTRUCTOR, method);
 			self.methods.add(method);
 		}
 		return method;
@@ -120,7 +120,7 @@ impl RustItem {
 		let mut method: InitInfo = RustData::initializer(java)?;
 		if method == null {
 			method = InitInfo::new(self, java);
-			RustData::initializer(java, method);
+			java.set_data(RustData::INITIALIZER, method);
 			self.methods.add(method);
 		}
 		return method;
@@ -128,7 +128,7 @@ impl RustItem {
 
 	/// /// Indents every line of a body one level, keeping blank lines bare
 	/// /// (a blanket `\n` → `\n\t` replace left a stray tab on them).
-	pub fn reindent(s: String) -> String {
+	pub fn reindent(s: &java::lang::String) -> java::lang::String {
 		/* final */ let lines: [String; _] = s.split("\n", -1);
 		/* final */ let sb: StringBuilder = StringBuilder::new();
 		for i in 0..lines.length {
@@ -140,7 +140,7 @@ impl RustItem {
 		return sb.toString();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return RustRender::render(self)?;
 	}
 }

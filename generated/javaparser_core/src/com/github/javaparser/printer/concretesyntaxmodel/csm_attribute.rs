@@ -19,14 +19,14 @@ impl CsmAttribute {
 	}
 
 	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
-		let value: () = self.property.get_raw_value(node)?;
+		let value: Object = self.property.get_raw_value(node)?;
 		printer.print(&PrintingHelper::print_to_string(value));
 	}
 
 	/// Obtain the token type corresponding to the specific value of the attribute.
 	/// For example, to the attribute "Operator" different token could correspond like PLUS or MINUS.
 	/// @param tokenText Operator's token text
-	pub fn get_token_type(&self, node: &com::github::javaparser::ast::node::Node, text: String, token_text: String) -> i32 {
+	pub fn get_token_type(&self, node: &com::github::javaparser::ast::node::Node, text: &java::lang::String, token_text: &java::lang::String) -> i32 {
 		match self.property {
 			ObservableProperty::Identifier => GeneratedJavaParserConstants.IDENTIFIER,
 			ObservableProperty::Type => {
@@ -59,7 +59,7 @@ impl CsmAttribute {
 		return Err(UnsupportedOperationException::new(format!("getTokenType does not know how to handle property {a0 = self.property} with text: {text}")));
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), &self.get_property());
 	}
 }

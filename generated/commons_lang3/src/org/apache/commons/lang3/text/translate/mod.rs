@@ -10,4 +10,4 @@ pub mod octal_unescaper;
 pub mod unicode_escaper;
 pub mod unicode_unescaper;
 pub mod unicode_unpaired_surrogate_remover;
-pub mod package-info;
+pub mod package_info;

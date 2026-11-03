@@ -9,19 +9,19 @@ use java::util::List;
 use java::util::StringJoiner;
 
 pub struct RustTyParams {
-	params: /* Java */ java::util::ArrayList /**/,
-	impl_cache: String,
-	bounds_cache: String,
+	params: java::util::ArrayList,
+	impl_cache: java::lang::String,
+	bounds_cache: java::lang::String,
 }
 
 impl RustTyParams {
 	pub fn new() -> java2rust::rust_ty_params::RustTyParams {}
 
-	pub fn analyze(&self, decl: &com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, decl: &com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
 		self.analyze(&decl.get_type_parameters(), transpiler);
 	}
 
-	fn analyze(&mut self, typarams: Vec<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration>, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze(&mut self, typarams: &java::util::List, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for param in typarams {
 			let r0 = 'try0: {
 				let bounds: StringJoiner = StringJoiner::new("+");
@@ -32,12 +32,12 @@ impl RustTyParams {
 					// the `/* Java */ ... /**/>` comment form).
 					let bt: ResolvedType = bound.get_type();
 					if bt.is_reference_type() {
-						let ref_: ResolvedReferenceType = match bt.as_reference_type() {
+						let r#ref: ResolvedReferenceType = match bt.as_reference_type() {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
 						};
-						let is_trait: bool = ref_.get_type_declaration().map(ResolvedReferenceTypeDeclaration::isInterface).orElse(false);
-						if !is_trait && transpiler.registry.name_of(&ref_.get_id()) != null {
+						let is_trait: bool = r#ref.get_type_declaration().map(ResolvedReferenceTypeDeclaration::isInterface).orElse(false);
+						if !is_trait && transpiler.registry.name_of(&r#ref.get_id()) != null {
 							continue;
 						}
 					}
@@ -51,7 +51,7 @@ impl RustTyParams {
 			};
 			match r0 {
 				Err(e @ Throwable) => {
-					System::err.println(e);
+					transpiler.diagnostics.error(&e.toString());
 					self.params.add(Pair::new(&param.get_name(), &"/* %s */".formatted(&e.getMessage())));
 				},
 				Err(_) => (),
@@ -63,7 +63,7 @@ impl RustTyParams {
 	}
 
 	/// /// `struct A<B: C, D>` becomes `<B, D>`
-	fn to_rust_impl(&self) -> String {
+	fn to_rust_impl(&self) -> java::lang::String {
 		let params: StringJoiner = StringJoiner::new(", ", "<", ">");
 		params.setEmptyValue("");
 		for param in self.params {
@@ -73,7 +73,7 @@ impl RustTyParams {
 	}
 
 	/// /// `struct A<B: C, D>` becomes `<B: C, D>`
-	fn to_rust_bounds(&self) -> String {
+	fn to_rust_bounds(&self) -> java::lang::String {
 		let params: StringJoiner = StringJoiner::new(", ", "<", ">");
 		params.setEmptyValue("");
 		for param in self.params {
@@ -88,18 +88,18 @@ impl RustTyParams {
 		return params.toString();
 	}
 
-	pub fn to_impl(&mut self) -> String {
+	pub fn to_impl(&mut self) -> java::lang::String {
 		if self.impl_cache == null {
 			self.impl_cache = self.to_rust_impl();
 		}
 		return self.impl_cache;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&mut self) -> java::lang::String {
 		return self.to_bounds();
 	}
 
-	pub fn to_bounds(&mut self) -> String {
+	pub fn to_bounds(&mut self) -> java::lang::String {
 		if self.bounds_cache == null {
 			self.bounds_cache = self.to_rust_bounds();
 		}

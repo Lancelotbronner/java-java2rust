@@ -67,7 +67,7 @@ pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstra
 	/// Creates the {@link ExecutorService} to be used. This method is called if
 	/// no {@link ExecutorService} was provided at construction time.
 	/// @return the {@link ExecutorService} to be used.
-	fn create_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/;
+	fn create_executor(&self) -> java::util::concurrent::ExecutorService;
 	/// Creates a task for the background initialization. The {@link Callable}
 	/// object returned by this method is passed to the {@link ExecutorService}.
 	/// This implementation returns a task that invokes the {@link #initialize()}
@@ -76,7 +76,7 @@ pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstra
 	/// @param execDestroy the {@link ExecutorService} to be destroyed by the
 	/// task.
 	/// @return a task for the background initialization.
-	fn create_task(&self, exec_destroy: &/* Java */ java::util::concurrent::ExecutorService /**/) -> /* Java */ java::util::concurrent::Callable /**/;
+	fn create_task(&self, exec_destroy: &java::util::concurrent::ExecutorService) -> java::util::concurrent::Callable;
 	/// Gets the result of the background initialization. This method blocks
 	/// until initialization is complete. If the background processing caused a
 	/// runtime exception, it is directly thrown by this method. Checked
@@ -95,16 +95,16 @@ pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstra
 	/// was set, this is also the active executor. Otherwise this method returns
 	/// the temporary executor that was created by this object.
 	/// @return the {@link ExecutorService} for executing the background task.
-	fn get_active_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/;
+	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService;
 	/// Gets the external {@link ExecutorService} to be used by this class.
 	/// @return the {@link ExecutorService}.
-	fn get_external_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/;
+	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService;
 	/// Gets the {@link Future} object that was created when {@link #start()}
 	/// was called. Therefore this method can only be called after {@code
 	/// start()}.
 	/// @return the {@link Future} object wrapped by this initializer.
 	/// @throws IllegalStateException if {@link #start()} has not been called.
-	fn get_future(&self) -> /* Java */ java::util::concurrent::Future /**/;
+	fn get_future(&self) -> java::util::concurrent::Future;
 	/// Gets the number of background tasks to be created for this
 	/// initializer. This information is evaluated when a temporary {@code
 	/// ExecutorService} is created. This base implementation returns 1. Derived
@@ -130,7 +130,7 @@ pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstra
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @throws IllegalStateException if this initializer has already been
 	/// started.
-	fn set_external_executor(&mut self, external_executor: &/* Java */ java::util::concurrent::ExecutorService /**/) /* thrown(java.lang.IllegalStateException) */;
+	fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */;
 	/// Starts the background initialization. With this method the initializer
 	/// becomes active and invokes the {@link #initialize()} method in a
 	/// background task. A {@link BackgroundInitializer} can be started exactly
@@ -144,9 +144,9 @@ pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstra
 pub struct BackgroundInitializer<T> {
 	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
-	external_executor: /* Java */ java::util::concurrent::ExecutorService /**/,
-	executor: /* Java */ java::util::concurrent::ExecutorService /**/,
-	future: /* Java */ java::util::concurrent::Future /**/,
+	external_executor: java::util::concurrent::ExecutorService,
+	executor: java::util::concurrent::ExecutorService,
+	future: java::util::concurrent::Future,
 }
 
 impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for BackgroundInitializer {
@@ -170,7 +170,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 		}
 	}
 	/// {@inheritDoc}
-	fn get_typed_exception(&self, e: &/* Java */ java::lang::Exception /**/) -> /* Java */ java::lang::Exception /**/ { Exception::new(e) }
+	fn get_typed_exception(&self, e: &java::lang::Exception) -> java::lang::Exception { Exception::new(e) }
 	/// Creates and initializes the object managed by this {@code
 	/// ConcurrentInitializer}. This method is called by {@link #get()} when the object is accessed for the first time. An implementation can focus on the
 	/// creation of the object. No synchronization is needed, as this is already handled by {@code get()}.
@@ -242,7 +242,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// Creates the {@link ExecutorService} to be used. This method is called if
 	/// no {@link ExecutorService} was provided at construction time.
 	/// @return the {@link ExecutorService} to be used.
-	fn create_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/ { Executors::newFixedThreadPool(&self.get_task_count()) }
+	fn create_executor(&self) -> java::util::concurrent::ExecutorService { Executors::newFixedThreadPool(&self.get_task_count()) }
 	/// Creates a task for the background initialization. The {@link Callable}
 	/// object returned by this method is passed to the {@link ExecutorService}.
 	/// This implementation returns a task that invokes the {@link #initialize()}
@@ -251,7 +251,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// @param execDestroy the {@link ExecutorService} to be destroyed by the
 	/// task.
 	/// @return a task for the background initialization.
-	fn create_task(&self, exec_destroy: &/* Java */ java::util::concurrent::ExecutorService /**/) -> /* Java */ java::util::concurrent::Callable /**/ { InitializationTask::new(exec_destroy) }
+	fn create_task(&self, exec_destroy: &java::util::concurrent::ExecutorService) -> java::util::concurrent::Callable { InitializationTask::new(exec_destroy) }
 	/// Gets the result of the background initialization. This method blocks
 	/// until initialization is complete. If the background processing caused a
 	/// runtime exception, it is directly thrown by this method. Checked
@@ -296,16 +296,16 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// was set, this is also the active executor. Otherwise this method returns
 	/// the temporary executor that was created by this object.
 	/// @return the {@link ExecutorService} for executing the background task.
-	fn get_active_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/ { self.executor }
+	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService { self.executor }
 	/// Gets the external {@link ExecutorService} to be used by this class.
 	/// @return the {@link ExecutorService}.
-	fn get_external_executor(&self) -> /* Java */ java::util::concurrent::ExecutorService /**/ { self.external_executor }
+	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService { self.external_executor }
 	/// Gets the {@link Future} object that was created when {@link #start()}
 	/// was called. Therefore this method can only be called after {@code
 	/// start()}.
 	/// @return the {@link Future} object wrapped by this initializer.
 	/// @throws IllegalStateException if {@link #start()} has not been called.
-	fn get_future(&self) -> /* Java */ java::util::concurrent::Future /**/ {
+	fn get_future(&self) -> java::util::concurrent::Future {
 		if self.future == null {
 			return Err(IllegalStateException::new("start() must be called first!"));
 		}
@@ -336,7 +336,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @throws IllegalStateException if this initializer has already been
 	/// started.
-	fn set_external_executor(&mut self, external_executor: &/* Java */ java::util::concurrent::ExecutorService /**/) /* thrown(java.lang.IllegalStateException) */ {
+	fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ {
 		if self.is_started() {
 			return Err(IllegalStateException::new("Cannot set ExecutorService after start()!"));
 		}
@@ -380,11 +380,11 @@ impl<T> BackgroundInitializer {
 		this(null);
 	}
 
-	fn new(exec: &/* Java */ java::util::concurrent::ExecutorService /**/) /* thrown(java.lang.IllegalStateException) */ -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		self.set_external_executor(exec)?;
 	}
 
-	fn new(initializer: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &/* Java */ java::util::concurrent::ExecutorService /**/) /* thrown(java.lang.IllegalStateException) */ -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new(initializer: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		super(initializer, closer);
 		self.set_external_executor(exec)?;
 	}
@@ -401,7 +401,7 @@ impl<T> org::apache::commons::lang3::function::failable_supplier::FailableSuppli
 pub struct Builder<I, T> {
 	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
-	external_executor: /* Java */ java::util::concurrent::ExecutorService /**/,
+	external_executor: java::util::concurrent::ExecutorService,
 }
 
 impl<I, T> Builder {
@@ -416,7 +416,7 @@ impl<I, T> Builder {
 	/// @see org.apache.commons.lang3.concurrent.BackgroundInitializer#setExternalExecutor(ExecutorService)
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @return {@code this} instance.
-	pub fn set_external_executor(&mut self, external_executor: &/* Java */ java::util::concurrent::ExecutorService /**/) -> org::apache::commons::lang3::concurrent::background_initializer::Builder {
+	pub fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::background_initializer::Builder {
 		self.externalExecutor = external_executor;
 		return self.as_this();
 	}
@@ -425,11 +425,11 @@ impl<I, T> Builder {
 impl<I, T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}
 
 struct InitializationTask {
-	exec_finally: /* Java */ java::util::concurrent::ExecutorService /**/,
+	exec_finally: java::util::concurrent::ExecutorService,
 }
 
 impl InitializationTask {
-	fn new(exec: &/* Java */ java::util::concurrent::ExecutorService /**/) -> org::apache::commons::lang3::concurrent::background_initializer::InitializationTask {
+	fn new(exec: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::background_initializer::InitializationTask {
 		self.exec_finally = exec;
 	}
 
@@ -460,4 +460,4 @@ impl InitializationTask {
 	}
 }
 
-impl /* Java */ java::util::concurrent::Callable /**/ for InitializationTask {}
+impl java::util::concurrent::Callable for InitializationTask {}

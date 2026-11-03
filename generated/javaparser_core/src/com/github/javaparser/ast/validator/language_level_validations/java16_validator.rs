@@ -30,4 +30,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java16Val
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java16Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java16Validator {}
+impl java::util::function::BiConsumer for Java16Validator {}

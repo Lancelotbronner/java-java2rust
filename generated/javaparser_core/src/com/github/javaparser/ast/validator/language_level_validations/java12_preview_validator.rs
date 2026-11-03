@@ -32,4 +32,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java12Pre
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java12PreviewValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java12PreviewValidator {}
+impl java::util::function::BiConsumer for Java12PreviewValidator {}

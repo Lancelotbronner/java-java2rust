@@ -10,7 +10,7 @@ use java::util::function::Function;
 /// @deprecated This class could be removed in a future version. Use default DefaultPrettyPrinter.
 pub struct PrettyPrinter {
 	configuration: com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
-	visitor_factory: /* Java */ java::util::function::Function /**/,
+	visitor_factory: java::util::function::Function,
 }
 
 impl PrettyPrinter {
@@ -22,7 +22,7 @@ impl PrettyPrinter {
 		this(configuration, PrettyPrintVisitor::new);
 	}
 
-	pub fn new(configuration: &com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration, visitor_factory: &/* Java */ java::util::function::Function /**/) -> com::github::javaparser::printer::pretty_printer::PrettyPrinter {
+	pub fn new(configuration: &com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration, visitor_factory: &java::util::function::Function) -> com::github::javaparser::printer::pretty_printer::PrettyPrinter {
 		self.configuration = configuration;
 		self.visitorFactory = visitor_factory;
 	}
@@ -45,7 +45,7 @@ impl PrettyPrinter {
 		return self;
 	}
 
-	pub fn print(&self, node: &com::github::javaparser::ast::node::Node) -> String {
+	pub fn print(&self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
 		/* final */ let visitor: VoidVisitor<Void> = self.visitor_factory.apply(self.configuration as PrettyPrinterConfiguration);
 		node.accept(visitor, null);
 		return visitor.toString();

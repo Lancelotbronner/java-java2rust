@@ -73,10 +73,10 @@ impl JavaParser {
 	/// @param provider refer to Providers to see how you can read source. The provider will be closed after parsing.
 	/// @param <N> the subclass of Node that is the result of parsing in the start.
 	/// @return the parse result, a collection of encountered problems, and some extra data.
-	pub fn parse<N>(&self, start: &com::github::javaparser::parse_start::ParseStart, provider: &mut com::github::javaparser::provider::Provider) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse<N>(&mut self, start: &com::github::javaparser::parse_start::ParseStart, provider: &mut com::github::javaparser::provider::Provider) -> com::github::javaparser::parse_result::ParseResult {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(start)?;
 		com::github::javaparser::utils::utils::Utils::assert_not_null(provider)?;
-		let processors: Vec<Processor> = self.configuration.get_processors().stream().map(Supplier::get).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+		let processors: List<Processor> = self.configuration.get_processors().stream().map(Supplier::get).collect(&java::util::stream::Collectors::toList());
 		for processor in processors {
 			provider = processor.pre_process(provider);
 		}
@@ -122,16 +122,16 @@ impl JavaParser {
 	/// @param in {@link InputStream} containing Java source code. It will be closed after parsing.
 	/// @param encoding encoding of the source code
 	/// @return CompilationUnit representing the Java source code
-	pub fn parse(&self, in_: &/* Java */ java::io::InputStream /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::parse_result::ParseResult {
-		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(in_, encoding)?)?;
+	pub fn parse(&mut self, r#in: &java::io::InputStream, encoding: &java::nio::charset::Charset) -> com::github::javaparser::parse_result::ParseResult {
+		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(r#in, encoding)?)?;
 	}
 
 	/// Parses the Java code contained in the {@link InputStream} and returns a
 	/// {@link CompilationUnit} that represents it.<br>
 	/// @param in {@link InputStream} containing Java source code. It will be closed after parsing.
 	/// @return CompilationUnit representing the Java source code
-	pub fn parse(&self, in_: &/* Java */ java::io::InputStream /**/) -> com::github::javaparser::parse_result::ParseResult {
-		return self.parse(in_, &self.configuration.get_character_encoding())?;
+	pub fn parse(&mut self, r#in: &java::io::InputStream) -> com::github::javaparser::parse_result::ParseResult {
+		return self.parse(r#in, &self.configuration.get_character_encoding())?;
 	}
 
 	/// Parses the Java code contained in a {@link File} and returns a
@@ -141,7 +141,7 @@ impl JavaParser {
 	/// @return CompilationUnit representing the Java source code
 	/// @throws FileNotFoundException the file was not found
 	/// @deprecated set the encoding in the {@link ParserConfiguration}
-	pub fn parse(&self, file: &/* Java */ java::io::File /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, file: &java::io::File, encoding: &java::nio::charset::Charset) -> com::github::javaparser::parse_result::ParseResult {
 		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(file, encoding))?;
 		result.get_result().ifPresent(|cu| cu.set_storage(&file.toPath(), encoding));
 		return result;
@@ -152,7 +152,7 @@ impl JavaParser {
 	/// @param file {@link File} containing Java source code. It will be closed after parsing.
 	/// @return CompilationUnit representing the Java source code
 	/// @throws FileNotFoundException the file was not found
-	pub fn parse(&self, file: &/* Java */ java::io::File /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, file: &java::io::File) -> com::github::javaparser::parse_result::ParseResult {
 		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(file, &self.configuration.get_character_encoding()))?;
 		result.get_result().ifPresent(|cu| cu.set_storage(&file.toPath(), &self.configuration.get_character_encoding()));
 		return result;
@@ -165,7 +165,7 @@ impl JavaParser {
 	/// @return CompilationUnit representing the Java source code
 	/// @throws IOException the path could not be accessed
 	/// @deprecated set the encoding in the {@link ParserConfiguration}
-	pub fn parse(&self, path: &/* Java */ java::nio::file::Path /**/, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> com::github::javaparser::parse_result::ParseResult {
 		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(path, encoding))?;
 		result.get_result().ifPresent(|cu| cu.set_storage(path, encoding));
 		return result;
@@ -176,7 +176,7 @@ impl JavaParser {
 	/// @param path path to a file containing Java source code
 	/// @return CompilationUnit representing the Java source code
 	/// @throws IOException the path could not be accessed
-	pub fn parse(&self, path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, path: &java::nio::file::Path) -> com::github::javaparser::parse_result::ParseResult {
 		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(path, &self.configuration.get_character_encoding()))?;
 		result.set_source_path(path);
 		result.get_result().ifPresent(|cu| cu.set_storage(path, &self.configuration.get_character_encoding()));
@@ -189,7 +189,7 @@ impl JavaParser {
 	/// leading "/" is not allowed in pathToResource
 	/// @return CompilationUnit representing the Java source code
 	/// @throws IOException the path could not be accessed
-	pub fn parse_resource(&self, path: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_resource(&mut self, path: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::resource_provider(path, &self.configuration.get_character_encoding()))?;
 	}
 
@@ -201,7 +201,7 @@ impl JavaParser {
 	/// @return CompilationUnit representing the Java source code
 	/// @throws IOException the path could not be accessed
 	/// @deprecated set the encoding in the {@link ParserConfiguration}
-	pub fn parse_resource(&self, path: String, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_resource(&mut self, path: &java::lang::String, encoding: &java::nio::charset::Charset) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::resource_provider(path, encoding))?;
 	}
 
@@ -213,7 +213,7 @@ impl JavaParser {
 	/// @return CompilationUnit representing the Java source code
 	/// @throws IOException the path could not be accessed
 	/// @deprecated set the encoding in the {@link ParserConfiguration}
-	pub fn parse_resource(&self, class_loader: &/* Java */ java::lang::ClassLoader /**/, path: String, encoding: &/* Java */ java::nio::charset::Charset /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_resource(&mut self, class_loader: &java::lang::ClassLoader, path: &java::lang::String, encoding: &java::nio::charset::Charset) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::resource_provider(class_loader, path, encoding)?)?;
 	}
 
@@ -221,7 +221,7 @@ impl JavaParser {
 	/// {@link CompilationUnit} that represents it.<br>
 	/// @param reader the reader containing Java source code. It will be closed after parsing.
 	/// @return CompilationUnit representing the Java source code
-	pub fn parse(&self, reader: &/* Java */ java::io::Reader /**/) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, reader: &java::io::Reader) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(reader))?;
 	}
 
@@ -229,7 +229,7 @@ impl JavaParser {
 	/// {@link CompilationUnit} that represents it.
 	/// @param code Java source code
 	/// @return CompilationUnit representing the Java source code
-	pub fn parse(&self, code: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, code: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(code))?;
 	}
 
@@ -237,7 +237,7 @@ impl JavaParser {
 	/// {@link BlockStmt} that represents it.
 	/// @param blockStatement {@link String} containing Java block code
 	/// @return BlockStmt representing the Java block
-	pub fn parse_block(&self, block_statement: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_block(&mut self, block_statement: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(BLOCK, &com::github::javaparser::providers::Providers::provider(block_statement))?;
 	}
 
@@ -245,7 +245,7 @@ impl JavaParser {
 	/// {@link Statement} that represents it.
 	/// @param statement {@link String} containing Java statement code
 	/// @return Statement representing the Java statement
-	pub fn parse_statement(&self, statement: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_statement(&mut self, statement: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(STATEMENT, &com::github::javaparser::providers::Providers::provider(statement))?;
 	}
 
@@ -253,7 +253,7 @@ impl JavaParser {
 	/// {@link ImportDeclaration} that represents it.
 	/// @param importDeclaration {@link String} containing Java import code
 	/// @return ImportDeclaration representing the Java import declaration
-	pub fn parse_import(&self, import_declaration: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_import(&mut self, import_declaration: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(IMPORT_DECLARATION, &com::github::javaparser::providers::Providers::provider(import_declaration))?;
 	}
 
@@ -261,7 +261,7 @@ impl JavaParser {
 	/// {@link Expression} that represents it.
 	/// @param expression {@link String} containing Java expression
 	/// @return Expression representing the Java expression
-	pub fn parse_expression<T>(&self, expression: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_expression<T>(&mut self, expression: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(EXPRESSION, &com::github::javaparser::providers::Providers::provider(expression))? as ParseResult<T>;
 	}
 
@@ -269,7 +269,7 @@ impl JavaParser {
 	/// {@link AnnotationExpr} that represents it.
 	/// @param annotation {@link String} containing Java annotation
 	/// @return AnnotationExpr representing the Java annotation
-	pub fn parse_annotation(&self, annotation: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_annotation(&mut self, annotation: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(ANNOTATION, &com::github::javaparser::providers::Providers::provider(annotation))?;
 	}
 
@@ -277,7 +277,7 @@ impl JavaParser {
 	/// {@link String} and returns a {@link BodyDeclaration} that represents it.
 	/// @param body {@link String} containing Java body declaration
 	/// @return BodyDeclaration representing the Java annotation
-	pub fn parse_annotation_body_declaration(&self, body: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_annotation_body_declaration(&mut self, body: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(ANNOTATION_BODY, &com::github::javaparser::providers::Providers::provider(body))?;
 	}
 
@@ -285,71 +285,71 @@ impl JavaParser {
 	/// {@link BodyDeclaration} that represents it.
 	/// @param body the body of a class or interface
 	/// @return BodyDeclaration representing the Java interface body
-	pub fn parse_body_declaration<T>(&self, body: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_body_declaration<T>(&mut self, body: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(CLASS_BODY, &com::github::javaparser::providers::Providers::provider(body))? as ParseResult<T>;
 	}
 
 	/// Parses a Java class or interface type name and returns a {@link ClassOrInterfaceType} that represents it.
 	/// @param type the type name like a.b.c.X or Y
 	/// @return ClassOrInterfaceType representing the type
-	pub fn parse_class_or_interface_type(&self, type_: String) -> com::github::javaparser::parse_result::ParseResult {
-		return self.parse(CLASS_OR_INTERFACE_TYPE, &com::github::javaparser::providers::Providers::provider(type_))?;
+	pub fn parse_class_or_interface_type(&mut self, r#type: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
+		return self.parse(CLASS_OR_INTERFACE_TYPE, &com::github::javaparser::providers::Providers::provider(r#type))?;
 	}
 
 	/// Parses a Java type name and returns a {@link Type} that represents it.
 	/// @param type the type name like a.b.c.X, Y, or int
 	/// @return ClassOrInterfaceType representing the type
-	pub fn parse_type(&self, type_: String) -> com::github::javaparser::parse_result::ParseResult {
-		return self.parse(TYPE, &com::github::javaparser::providers::Providers::provider(type_))?;
+	pub fn parse_type(&mut self, r#type: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
+		return self.parse(TYPE, &com::github::javaparser::providers::Providers::provider(r#type))?;
 	}
 
 	/// Parses a variable declaration expression and returns a {@link com.github.javaparser.ast.expr.VariableDeclarationExpr}
 	/// that represents it.
 	/// @param declaration a variable declaration like {@code int x=2;}
 	/// @return VariableDeclarationExpr representing the type
-	pub fn parse_variable_declaration_expr(&self, declaration: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_variable_declaration_expr(&mut self, declaration: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(VARIABLE_DECLARATION_EXPR, &com::github::javaparser::providers::Providers::provider(declaration))?;
 	}
 
 	/// Parses the this(...) and super(...) statements that may occur at the start of a constructor.
 	/// @param statement a statement like super("hello");
 	/// @return the AST for the statement.
-	pub fn parse_explicit_constructor_invocation_stmt(&self, statement: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_explicit_constructor_invocation_stmt(&mut self, statement: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(EXPLICIT_CONSTRUCTOR_INVOCATION_STMT, &com::github::javaparser::providers::Providers::provider(statement))?;
 	}
 
 	/// Parses a qualified name (one that can have "."s in it) and returns it as a Name.
 	/// @param qualifiedName a name like "com.laamella.parameter_source"
 	/// @return the AST for the name
-	pub fn parse_name(&self, qualified_name: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_name(&mut self, qualified_name: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(NAME, &com::github::javaparser::providers::Providers::provider(qualified_name))?;
 	}
 
 	/// Parses a simple name (one that can NOT have "."s in it) and returns it as a SimpleName.
 	/// @param name a name like "parameter_source"
 	/// @return the AST for the name
-	pub fn parse_simple_name(&self, name: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_simple_name(&mut self, name: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(SIMPLE_NAME, &com::github::javaparser::providers::Providers::provider(name))?;
 	}
 
 	/// Parses a single parameter (a type and a name) and returns it as a Parameter.
 	/// @param parameter a parameter like "int[] x"
 	/// @return the AST for the parameter
-	pub fn parse_parameter(&self, parameter: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_parameter(&mut self, parameter: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(PARAMETER, &com::github::javaparser::providers::Providers::provider(parameter))?;
 	}
 
 	/// Parses a package declaration and returns it as a PackageDeclaration.
 	/// @param packageDeclaration a declaration like "package com.microsoft.java;"
 	/// @return the AST for the parameter
-	pub fn parse_package_declaration(&self, package_declaration: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_package_declaration(&mut self, package_declaration: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(PACKAGE_DECLARATION, &com::github::javaparser::providers::Providers::provider(package_declaration))?;
 	}
 
 	/// Parses a type declaration and returns it as a TypeDeclaration.
 	/// @param typeDeclaration a declaration like "class X {}"
 	/// @return the AST for the type declaration
-	pub fn parse_type_declaration(&self, type_declaration: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_type_declaration(&mut self, type_declaration: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(TYPE_DECLARATION, &com::github::javaparser::providers::Providers::provider(type_declaration))?;
 	}
 
@@ -357,7 +357,7 @@ impl JavaParser {
 	/// @param moduleDeclaration a declaration like "module X {}"
 	/// @return the AST for the module declaration
 	/// @see ModuleDeclaration
-	pub fn parse_module_declaration(&self, module_declaration: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_module_declaration(&mut self, module_declaration: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(MODULE_DECLARATION, &com::github::javaparser::providers::Providers::provider(module_declaration))?;
 	}
 
@@ -365,14 +365,14 @@ impl JavaParser {
 	/// @param moduleDirective a directive like "opens C;"
 	/// @return the AST for the module directive
 	/// @see ModuleDirective
-	pub fn parse_module_directive(&self, module_directive: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_module_directive(&mut self, module_directive: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(MODULE_DIRECTIVE, &com::github::javaparser::providers::Providers::provider(module_directive))?;
 	}
 
 	/// Parses a type parameter and returns it as a TypeParameter
 	/// @param typeParameter a parameter like "T extends Serializable"
 	/// @return the AST for the type parameter
-	pub fn parse_type_parameter(&self, type_parameter: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_type_parameter(&mut self, type_parameter: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(TYPE_PARAMETER, &com::github::javaparser::providers::Providers::provider(type_parameter))?;
 	}
 
@@ -380,7 +380,7 @@ impl JavaParser {
 	/// @param methodDeclaration a method declaration like "void foo() {}"
 	/// @return the AST for the method declaration
 	/// @see MethodDeclaration
-	pub fn parse_method_declaration(&self, method_declaration: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_method_declaration(&mut self, method_declaration: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(METHOD_DECLARATION, &com::github::javaparser::providers::Providers::provider(method_declaration))?;
 	}
 
@@ -388,7 +388,7 @@ impl JavaParser {
 	/// @param arrayInitializerExpr an array initializer like "{1,2,3}"
 	/// @return the AST for the array initializer expression
 	/// @see ArrayInitializerExpr
-	pub fn parse_array_initializer_expr(&self, array_initializer_expr: String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse_array_initializer_expr(&mut self, array_initializer_expr: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
 		return self.parse(ARRAY_INITIALIZER_EXPR, &com::github::javaparser::providers::Providers::provider(array_initializer_expr))?;
 	}
 }

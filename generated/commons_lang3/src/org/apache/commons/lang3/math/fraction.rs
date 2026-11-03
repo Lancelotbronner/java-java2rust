@@ -15,36 +15,12 @@ pub struct Fraction {
 	numerator: i32,
 	denominator: i32,
 	hash_code: i32,
-	to_string: String,
-	to_proper_string: String,
+	to_string: java::lang::String,
+	to_proper_string: java::lang::String,
 }
 
 impl Fraction {
-	static serialVersionUID: i64 = 65382027393090;
-
-	pub static ZERO: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(0, 1);
-
-	pub static ONE: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 1);
-
-	pub static ONE_HALF: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 2);
-
-	pub static ONE_THIRD: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 3);
-
-	pub static TWO_THIRDS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 3);
-
-	pub static ONE_QUARTER: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 4);
-
-	pub static TWO_QUARTERS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 4);
-
-	pub static THREE_QUARTERS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 4);
-
-	pub static ONE_FIFTH: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 5);
-
-	pub static TWO_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 5);
-
-	pub static THREE_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 5);
-
-	pub static FOUR_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(4, 5);
+	const serialVersionUID: i64 = 65382027393090;
 
 	/// Adds two integers, checking for overflow.
 	/// @param x an addend
@@ -200,7 +176,7 @@ impl Fraction {
 	/// @return the new {@link Fraction} instance
 	/// @throws NullPointerException  if the string is {@code null}
 	/// @throws NumberFormatException if the number format is invalid
-	pub fn get_fraction(mut str: String) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn get_fraction(str: &mut java::lang::String) -> org::apache::commons::lang3::math::fraction::Fraction {
 		Objects::requireNonNull(str, "str");
 		// parse double format
 		let mut pos: i32 = str.indexOf('.');
@@ -504,7 +480,7 @@ impl Fraction {
 	/// </p>
 	/// @param obj the reference object with which to compare
 	/// @return {@code true} if this object is equal
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -699,7 +675,7 @@ impl Fraction {
 	/// zero, only the whole number is returned.
 	/// </p>
 	/// @return a {@link String} form of the fraction
-	pub fn to_proper_string(&mut self) -> String {
+	pub fn to_proper_string(&mut self) -> java::lang::String {
 		if self.to_proper_string == null {
 			if self.numerator == 0 {
 				self.to_proper_string = "0";
@@ -730,7 +706,7 @@ impl Fraction {
 	/// The format used is '<em>numerator</em>/<em>denominator</em>' always.
 	/// </p>
 	/// @return a {@link String} form of the fraction
-	pub fn to_string(&mut self) -> String {
+	pub fn to_string(&mut self) -> java::lang::String {
 		if self.to_string == null {
 			self.to_string = format!("{a0 = self.get_numerator()}/{a1 = self.get_denominator()}");
 		}
@@ -738,6 +714,30 @@ impl Fraction {
 	}
 }
 
-impl /* Java */ java::lang::Comparable /**/ for Fraction {}
+impl java::lang::Comparable for Fraction {}
 
-impl /* Java */ java::io::Serializable /**/ for Fraction {}
+impl java::io::Serializable for Fraction {}
+
+pub static ZERO: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(0, 1);
+
+pub static ONE: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 1);
+
+pub static ONE_HALF: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 2);
+
+pub static ONE_THIRD: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 3);
+
+pub static TWO_THIRDS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 3);
+
+pub static ONE_QUARTER: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 4);
+
+pub static TWO_QUARTERS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 4);
+
+pub static THREE_QUARTERS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 4);
+
+pub static ONE_FIFTH: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 5);
+
+pub static TWO_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 5);
+
+pub static THREE_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 5);
+
+pub static FOUR_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(4, 5);

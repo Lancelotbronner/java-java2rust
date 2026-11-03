@@ -34,7 +34,7 @@ impl ConstructorUtils {
 	/// class.
 	/// @see Class#getConstructor
 	/// @see #getAccessibleConstructor(java.lang.reflect.Constructor)
-	pub fn get_accessible_constructor<T>(cls: &/* Java */ java::lang::Class /**/, parameter_types: &[/* Java */ java::lang::Class /**/]) -> /* Java */ java::lang::reflect::Constructor /**/ {
+	pub fn get_accessible_constructor<T>(cls: &java::lang::Class, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Constructor {
 		Objects::requireNonNull(cls, "cls");
 		let r0 = 'try0: {
 			return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(&cls.getConstructor(parameter_types));
@@ -64,7 +64,7 @@ impl ConstructorUtils {
 	/// @throws NullPointerException if {@code ctor} is {@code null}
 	/// @throws SecurityException    Thrown if a security manager is present and a caller's class loader is not the same as or an ancestor of the class loader
 	/// for a class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the package of the class.
-	pub fn get_accessible_constructor<T>(ctor: &/* Java */ java::lang::reflect::Constructor /**/) -> /* Java */ java::lang::reflect::Constructor /**/ {
+	pub fn get_accessible_constructor<T>(ctor: &java::lang::reflect::Constructor) -> java::lang::reflect::Constructor {
 		Objects::requireNonNull(ctor, "ctor");
 		return if MemberUtils::is_accessible(ctor) && org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::is_accessible(&ctor.getDeclaringClass()) { ctor } else { null };
 	}
@@ -86,7 +86,7 @@ impl ConstructorUtils {
 	/// @throws SecurityException    Thrown if a security manager is present and the caller's class loader is not the same as or an ancestor of the class loader for the
 	/// class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the package of the class.
 	/// @see SecurityManager#checkPackageAccess(String)
-	pub fn get_matching_accessible_constructor<T>(cls: &/* Java */ java::lang::Class /**/, parameter_types: &[/* Java */ java::lang::Class /**/]) -> /* Java */ java::lang::reflect::Constructor /**/ {
+	pub fn get_matching_accessible_constructor<T>(cls: &java::lang::Class, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Constructor {
 		Objects::requireNonNull(cls, "cls");
 		// most of the time this works and it's much faster
 		let r0 = 'try0: {
@@ -151,8 +151,8 @@ impl ConstructorUtils {
 	/// loader for the class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the
 	/// package of the class.
 	/// @see #invokeConstructor(Class, Object[], Class[])
-	pub fn invoke_constructor<T>(cls: &/* Java */ java::lang::Class /**/, args: &[()]) -> T {
-		/* final */ let actuals: [(); _] = ArrayUtils::null_to_empty(args);
+	pub fn invoke_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object]) -> T {
+		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
 		return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::invoke_constructor(cls, actuals, &ClassUtils::to_class(actuals))?;
 	}
 
@@ -184,8 +184,8 @@ impl ConstructorUtils {
 	/// package of the class.
 	/// @see Constructor#newInstance(Object...)
 	/// @see Constructor#newInstance
-	pub fn invoke_constructor<T>(cls: &/* Java */ java::lang::Class /**/, args: &[()], parameter_types: &[/* Java */ java::lang::Class /**/]) -> T {
-		/* final */ let actuals: [(); _] = ArrayUtils::null_to_empty(args);
+	pub fn invoke_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> T {
+		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
 		/* final */ let ctor: Constructor<T> = org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_matching_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
 		if ctor == null {
 			return Err(NoSuchMethodException::new(format!("No such accessible constructor on object: {a0 = cls.getName()}")));
@@ -220,8 +220,8 @@ impl ConstructorUtils {
 	/// package of the class.
 	/// @see Constructor#newInstance(Object...)
 	/// @see #invokeExactConstructor(Class, Object[], Class[])
-	pub fn invoke_exact_constructor<T>(cls: &/* Java */ java::lang::Class /**/, args: &[()]) -> T {
-		/* final */ let actuals: [(); _] = ArrayUtils::null_to_empty(args);
+	pub fn invoke_exact_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object]) -> T {
+		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
 		return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::invoke_exact_constructor(cls, actuals, &ClassUtils::to_class(actuals))?;
 	}
 
@@ -252,7 +252,7 @@ impl ConstructorUtils {
 	/// loader for the class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the
 	/// package of the class.
 	/// @see Constructor#newInstance(Object...)
-	pub fn invoke_exact_constructor<T>(cls: &/* Java */ java::lang::Class /**/, args: &[()], parameter_types: &[/* Java */ java::lang::Class /**/]) -> T {
+	pub fn invoke_exact_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> T {
 		/* final */ let ctor: Constructor<T> = org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
 		if ctor == null {
 			return Err(NoSuchMethodException::new(format!("No such accessible constructor on object: {a0 = cls.getName()}")));
@@ -265,8 +265,8 @@ impl ConstructorUtils {
 	/// @return {@code true} if {@code type} and any enclosing classes are {@code public}.
 	/// @throws SecurityException Thrown if a security manager is present and a caller's class loader is not the same as or an ancestor of the class loader for a
 	/// class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the package of the class.
-	fn is_accessible(type_: &/* Java */ java::lang::Class /**/) -> bool {
-		let mut cls: Class<?> = type_;
+	fn is_accessible(r#type: &java::lang::Class) -> bool {
+		let mut cls: Class<?> = r#type;
 		while cls != null {
 			if !ClassUtils::is_public(cls) {
 				return false;

@@ -20,7 +20,7 @@ pub trait LineComment: com::github::javaparser::ast::comments::comment::Comment 
 }
 
 pub struct LineComment {
-	content: String,
+	content: java::lang::String,
 	commented_node: com::github::javaparser::ast::node::Node,
 }
 
@@ -65,10 +65,10 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -141,7 +141,7 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self) -> bool {
+	fn remove(&mut self) -> bool {
 		if self.commentedNode != null {
 			self.commentedNode.set_comment(null);
 			return true;
@@ -154,7 +154,7 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -163,7 +163,7 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -173,7 +173,7 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self) -> bool {
+	fn remove(&mut self) -> bool {
 		if self.commentedNode != null {
 			self.commentedNode.set_comment(null);
 			return true;
@@ -183,7 +183,7 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 		}
 		return false;
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::comments::line_comment::LineComment { self.accept(CloneVisitor::new(), null) as LineComment }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::line_comment_meta_model::LineCommentMetaModel { JavaParserMetaModel::lineCommentMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -194,7 +194,7 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	fn find_root_node(&self) -> com::github::javaparser::ast::node::Node {
 		// (Non-orphan) comments are not integrated into the normal AST; we need to get the commented node first.
 		let mut n: Node = self.get_commented_node().orElse(self);
@@ -269,10 +269,10 @@ impl com::github::javaparser::ast::node::Node for LineComment {
 impl com::github::javaparser::ast::comments::comment::Comment for LineComment {
 	/// Return the text of the comment.
 	/// @return text of the comment
-	fn get_content(&self) -> String { self.content }
+	fn get_content(&self) -> java::lang::String { self.content }
 	/// Sets the text of the comment.
 	/// @param content the text of the comment to set
-	fn set_content(&mut self, content: String) -> com::github::javaparser::ast::comments::comment::Comment {
+	fn set_content(&mut self, content: &java::lang::String) -> com::github::javaparser::ast::comments::comment::Comment {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(content)?;
 		if content.equals(self.content) {
 			return self;
@@ -283,7 +283,7 @@ impl com::github::javaparser::ast::comments::comment::Comment for LineComment {
 	}
 	fn is_line_comment(&self) -> bool { true }
 	fn as_line_comment(&self) -> com::github::javaparser::ast::comments::line_comment::LineComment { self }
-	fn get_commented_node(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.commentedNode) }
+	fn get_commented_node(&self) -> java::util::Optional { Optional::ofNullable(self.commentedNode) }
 	/// Sets the commentedNode
 	/// @param commentedNode the commentedNode, can be null
 	/// @return this, the Comment
@@ -311,30 +311,30 @@ impl com::github::javaparser::ast::comments::comment::Comment for LineComment {
 	fn as_javadoc_comment(&self) -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not JavadocComment, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_block_comment(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_javadoc_comment(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_line_comment(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn to_block_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_javadoc_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_line_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn get_header(&self) -> String { "//" }
-	fn get_footer(&self) -> String { "" }
+	fn if_block_comment(&self, action: &java::util::function::Consumer) {}
+	fn if_javadoc_comment(&self, action: &java::util::function::Consumer) {}
+	fn if_line_comment(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn to_block_comment(&self) -> java::util::Optional { Optional::empty() }
+	fn to_javadoc_comment(&self) -> java::util::Optional { Optional::empty() }
+	fn to_line_comment(&self) -> java::util::Optional { Optional::of(self) }
+	fn get_header(&self) -> java::lang::String { "//" }
+	fn get_footer(&self) -> java::lang::String { "" }
 	/*
 	     * Returns the content of the comment with header and footer
 	     */
-	fn as_string(&self) -> String { self.get_header() + self.get_content() + self.get_footer() }
+	fn as_string(&self) -> java::lang::String { self.get_header() + self.get_content() + self.get_footer() }
 	fn is_markdown_comment(&self) -> bool { false }
 	fn as_markdown_comment(&self) -> com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MarkdownComment, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_markdown_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_markdown_comment(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_markdown_comment(&self) -> java::util::Optional { Optional::empty() }
+	fn if_markdown_comment(&self, action: &java::util::function::Consumer) {}
 	fn is_traditional_javadoc_comment(&self) -> bool { false }
 	fn as_traditional_javadoc_comment(&self) -> com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TraditionalJavadocComment, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_traditional_javadoc_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_traditional_javadoc_comment(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_traditional_javadoc_comment(&self) -> java::util::Optional { Optional::empty() }
+	fn if_traditional_javadoc_comment(&self, action: &java::util::function::Consumer) {}
 }
 
 impl com::github::javaparser::ast::comments::line_comment::LineComment for LineComment {
@@ -347,17 +347,17 @@ impl LineComment {
 		this(null, "empty");
 	}
 
-	pub fn new(content: String) -> com::github::javaparser::ast::comments::line_comment::LineComment {
+	pub fn new(content: &java::lang::String) -> com::github::javaparser::ast::comments::line_comment::LineComment {
 		this(null, content);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, content: String) -> com::github::javaparser::ast::comments::line_comment::LineComment {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> com::github::javaparser::ast::comments::line_comment::LineComment {
 		super(token_range, content);
 		self.custom_initialization();
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for LineComment {}
+impl java::lang::Cloneable for LineComment {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for LineComment {}
 

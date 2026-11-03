@@ -17,11 +17,11 @@ impl Reshuffled {
 		self.nextOrder = next_order;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("Reshuffled{{a0 = self.next_order}, previous={a1 = self.previous_order}{a2 = '}'}");
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -78,7 +78,7 @@ impl Reshuffled {
 	/*
 	     * Replaces all eol tokens in the list by the specified line separator token
 	     */
-	fn replace_tokens(&self, elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement> {
+	fn replace_tokens(&self, elements: &java::util::List, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> java::util::List {
 		return elements.stream().map(|element| if self.is_new_line_token(element) { line_separator } else { element }).collect(&Collectors::toList());
 	}
 

@@ -104,7 +104,7 @@ impl LockingVisitors {
 	/// @return A new {@link ReadWriteLockVisitor}.
 	/// @see LockingVisitors
 	/// @since 3.13.0
-	pub fn create<O>(object: O, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
+	pub fn create<O>(object: O, read_write_lock: &java::util::concurrent::locks::ReadWriteLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
 		return ReadWriteLockVisitor::new(object, read_write_lock);
 	}
 
@@ -115,7 +115,7 @@ impl LockingVisitors {
 	/// @return A new {@link ReentrantLockVisitor}.
 	/// @see LockingVisitors
 	/// @since 3.18.0
-	pub fn create<O>(object: O, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
+	pub fn create<O>(object: O, reentrant_lock: &java::util::concurrent::locks::ReentrantLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
 		return ReentrantLockVisitor::new(object, reentrant_lock);
 	}
 
@@ -158,8 +158,8 @@ impl LockingVisitors {
 pub struct LockVisitor<O, L> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O, L> LockVisitor {
@@ -170,7 +170,7 @@ impl<O, L> LockVisitor {
 		self.writeLockSupplier = Objects::requireNonNull(builder.writeLockSupplier, "writeLockSupplier");
 	}
 
-	fn new(object: O, lock: L, read_lock_supplier: &/* Java */ java::util::function::Supplier /**/, write_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor {
+	fn new(object: O, lock: L, read_lock_supplier: &java::util::function::Supplier, write_lock_supplier: &java::util::function::Supplier) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor {
 		self.object = Objects::requireNonNull(object, "object");
 		self.lock = Objects::requireNonNull(lock, "lock");
 		self.readLockSupplier = Objects::requireNonNull(read_lock_supplier, "readLockSupplier");
@@ -289,7 +289,7 @@ impl<O, L> LockVisitor {
 	/// as a parameter.
 	/// @see #acceptReadLocked(FailableConsumer)
 	/// @see #acceptWriteLocked(FailableConsumer)
-	fn lock_accept_unlock(&self, lock_supplier: &/* Java */ java::util::function::Supplier /**/, consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) {
+	fn lock_accept_unlock(&self, lock_supplier: &java::util::function::Supplier, consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) {
 		/* final */ let lock: Lock = Objects::requireNonNull(&Suppliers::get(lock_supplier), "lock");
 		lock.lock();
 		let r0 = 'try0: {
@@ -316,7 +316,7 @@ impl<O, L> LockVisitor {
 	/// access to the hidden object beyond this methods lifetime and will therefore be prevented.
 	/// @see #applyReadLocked(FailableFunction)
 	/// @see #applyWriteLocked(FailableFunction)
-	fn lock_apply_unlock<T>(&self, lock_supplier: &/* Java */ java::util::function::Supplier /**/, function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> T {
+	fn lock_apply_unlock<T>(&self, lock_supplier: &java::util::function::Supplier, function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> T {
 		/* final */ let lock: Lock = Objects::requireNonNull(&Suppliers::get(lock_supplier), "lock");
 		lock.lock();
 		let r0 = 'try0: {
@@ -342,8 +342,8 @@ impl<O, L> LockVisitor {
 pub struct LVBuilder<O, L, B> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O, L, B> LVBuilder {
@@ -354,11 +354,11 @@ impl<O, L, B> LVBuilder {
 		return LockVisitor::new(self);
 	}
 
-	fn get_read_lock_supplier(&self) -> /* Java */ java::util::function::Supplier /**/ {
+	fn get_read_lock_supplier(&self) -> java::util::function::Supplier {
 		return self.read_lock_supplier;
 	}
 
-	fn get_write_lock_supplier(&self) -> /* Java */ java::util::function::Supplier /**/ {
+	fn get_write_lock_supplier(&self) -> java::util::function::Supplier {
 		return self.write_lock_supplier;
 	}
 
@@ -381,7 +381,7 @@ impl<O, L, B> LVBuilder {
 	/// Supplies the read lock.
 	/// @param readLockSupplier Supplies the read lock.
 	/// @return {@code this} instance.
-	pub fn set_read_lock_supplier(&mut self, read_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> B {
+	pub fn set_read_lock_supplier(&mut self, read_lock_supplier: &java::util::function::Supplier) -> B {
 		self.readLockSupplier = read_lock_supplier;
 		return self.as_this();
 	}
@@ -389,7 +389,7 @@ impl<O, L, B> LVBuilder {
 	/// Supplies the write lock.
 	/// @param writeLockSupplier Supplies the write lock.
 	/// @return {@code this} instance.
-	pub fn set_write_lock_supplier(&mut self, write_lock_supplier: &/* Java */ java::util::function::Supplier /**/) -> B {
+	pub fn set_write_lock_supplier(&mut self, write_lock_supplier: &java::util::function::Supplier) -> B {
 		self.writeLockSupplier = write_lock_supplier;
 		return self.as_this();
 	}
@@ -405,8 +405,8 @@ impl<O, L, B> org::apache::commons::lang3::function::failable_supplier::Failable
 pub struct ReadWriteLockVisitor<O> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O> ReadWriteLockVisitor {
@@ -422,7 +422,7 @@ impl<O> ReadWriteLockVisitor {
 		super(builder);
 	}
 
-	fn new(object: O, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
+	fn new(object: O, read_write_lock: &java::util::concurrent::locks::ReadWriteLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
 		super(object, read_write_lock, readWriteLock::readLock, readWriteLock::writeLock);
 	}
 }
@@ -433,8 +433,8 @@ impl<O> ReadWriteLockVisitor {
 pub struct Builder<O> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O> Builder {
@@ -445,7 +445,7 @@ impl<O> Builder {
 		return ReadWriteLockVisitor::new(self);
 	}
 
-	pub fn set_lock(&self, read_write_lock: &/* Java */ java::util::concurrent::locks::ReadWriteLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
+	pub fn set_lock(&mut self, read_write_lock: &java::util::concurrent::locks::ReadWriteLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
 		self.set_read_lock_supplier(readWriteLock::readLock);
 		self.set_write_lock_supplier(readWriteLock::writeLock);
 		return super.set_lock(read_write_lock);
@@ -463,8 +463,8 @@ impl<O> org::apache::commons::lang3::function::failable_supplier::FailableSuppli
 pub struct ReentrantLockVisitor<O> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O> ReentrantLockVisitor {
@@ -480,7 +480,7 @@ impl<O> ReentrantLockVisitor {
 		super(builder);
 	}
 
-	fn new(object: O, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
+	fn new(object: O, reentrant_lock: &java::util::concurrent::locks::ReentrantLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
 		super(object, reentrant_lock, || reentrant_lock, || reentrant_lock);
 	}
 }
@@ -491,8 +491,8 @@ impl<O> ReentrantLockVisitor {
 pub struct Builder<O> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O> Builder {
@@ -503,7 +503,7 @@ impl<O> Builder {
 		return ReentrantLockVisitor::new(self);
 	}
 
-	pub fn set_lock(&self, reentrant_lock: &/* Java */ java::util::concurrent::locks::ReentrantLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
+	pub fn set_lock(&mut self, reentrant_lock: &java::util::concurrent::locks::ReentrantLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
 		self.set_read_lock_supplier(|| reentrant_lock);
 		self.set_write_lock_supplier(|| reentrant_lock);
 		return super.set_lock(reentrant_lock);
@@ -520,8 +520,8 @@ impl<O> org::apache::commons::lang3::function::failable_supplier::FailableSuppli
 pub struct StampedLockVisitor<O> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O> StampedLockVisitor {
@@ -537,7 +537,7 @@ impl<O> StampedLockVisitor {
 		super(builder);
 	}
 
-	fn new(object: O, stamped_lock: &/* Java */ java::util::concurrent::locks::StampedLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
+	fn new(object: O, stamped_lock: &java::util::concurrent::locks::StampedLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
 		super(object, stamped_lock, stampedLock::asReadLock, stampedLock::asWriteLock);
 	}
 }
@@ -548,8 +548,8 @@ impl<O> StampedLockVisitor {
 pub struct Builder<O> {
 	lock: L,
 	object: O,
-	read_lock_supplier: /* Java */ java::util::function::Supplier /**/,
-	write_lock_supplier: /* Java */ java::util::function::Supplier /**/,
+	read_lock_supplier: java::util::function::Supplier,
+	write_lock_supplier: java::util::function::Supplier,
 }
 
 impl<O> Builder {
@@ -560,7 +560,7 @@ impl<O> Builder {
 		return StampedLockVisitor::new(self);
 	}
 
-	pub fn set_lock(&self, stamped_lock: &/* Java */ java::util::concurrent::locks::StampedLock /**/) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
+	pub fn set_lock(&mut self, stamped_lock: &java::util::concurrent::locks::StampedLock) -> org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
 		self.set_read_lock_supplier(stampedLock::asReadLock);
 		self.set_write_lock_supplier(stampedLock::asWriteLock);
 		return super.set_lock(stamped_lock);

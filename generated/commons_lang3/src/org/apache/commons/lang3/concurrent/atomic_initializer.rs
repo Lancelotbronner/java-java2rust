@@ -55,7 +55,7 @@ pub trait AtomicInitializer: org::apache::commons::lang3::concurrent::abstract_c
 pub struct AtomicInitializer<T> {
 	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
-	reference: /* Java */ java::util::concurrent::atomic::AtomicReference /**/,
+	reference: java::util::concurrent::atomic::AtomicReference,
 }
 
 impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for AtomicInitializer {
@@ -79,7 +79,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 		}
 	}
 	/// {@inheritDoc}
-	fn get_typed_exception(&self, e: &/* Java */ java::lang::Exception /**/) -> org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException { ConcurrentException::new(e) }
+	fn get_typed_exception(&self, e: &java::lang::Exception) -> org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException { ConcurrentException::new(e) }
 	/// Creates and initializes the object managed by this {@code
 	/// ConcurrentInitializer}. This method is called by {@link #get()} when the object is accessed for the first time. An implementation can focus on the
 	/// creation of the object. No synchronization is needed, as this is already handled by {@code get()}.
@@ -143,8 +143,6 @@ impl org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitiali
 }
 
 impl<T> AtomicInitializer {
-	static NO_INIT: () = ()::new();
-
 	/// Creates a new builder.
 	/// @param <T> the type of object to build.
 	/// @return a new builder.
@@ -164,6 +162,8 @@ impl<T> AtomicInitializer {
 impl<T> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for AtomicInitializer<T> {}
 
 impl<T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AtomicInitializer<T> {}
+
+static NO_INIT: java::lang::Object = Object::new();
 
 /// Builds a new instance.
 /// @param <T> The type of results supplied by this builder.

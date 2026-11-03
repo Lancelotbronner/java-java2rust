@@ -11,11 +11,7 @@ use java::util::Map;
 pub struct PhantomNodeLogic;
 
 impl PhantomNodeLogic {
-	static LEVELS_TO_EXPLORE: i32 = 3;
-
-	static isPhantomNodeCache: HashMap<com::github::javaparser::ast::node::Node, bool> = /* Java */ java::util::Collections /**/::synchronizedMap(IdentityHashMap::new());
-
-	static cacheCleaner: com::github::javaparser::ast::observer::ast_observer::AstObserver = Anon::new();
+	const LEVELS_TO_EXPLORE: i32 = 3;
 
 	fn is_phantom_node(node: &com::github::javaparser::ast::node::Node) -> bool {
 		if self.is_phantom_node_cache.containsKey(node) {
@@ -41,3 +37,7 @@ impl PhantomNodeLogic {
 		self.is_phantom_node_cache.clear();
 	}
 }
+
+static isPhantomNodeCache: java::util::Map = java::util::Collections::synchronizedMap(IdentityHashMap::new());
+
+static cacheCleaner: com::github::javaparser::ast::observer::ast_observer::AstObserver = Anon::new();

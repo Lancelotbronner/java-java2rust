@@ -21,7 +21,7 @@ pub struct OctalUnescaper;
 
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for OctalUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();
@@ -43,7 +43,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();
@@ -65,7 +65,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();

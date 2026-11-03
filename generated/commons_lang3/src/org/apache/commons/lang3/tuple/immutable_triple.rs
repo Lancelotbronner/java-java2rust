@@ -54,11 +54,7 @@ impl org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple for I
 }
 
 impl<L, M, R> ImmutableTriple {
-	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] = ;
-
-	static NULL: org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple = ImmutableTriple::new(null, null, null);
-
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	/// An immutable triple of nulls.
 	/// Gets the empty array singleton that can be assigned without compiler warning.
@@ -114,6 +110,10 @@ impl<L, M, R> ImmutableTriple {
 	}
 }
 
-impl<L, M, R> /* Java */ java::lang::Comparable /**/ for ImmutableTriple<L, M, R> {}
+impl<L, M, R> java::lang::Comparable for ImmutableTriple<L, M, R> {}
 
-impl<L, M, R> /* Java */ java::io::Serializable /**/ for ImmutableTriple<L, M, R> {}
+impl<L, M, R> java::io::Serializable for ImmutableTriple<L, M, R> {}
+
+pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] = ;
+
+static NULL: org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple = ImmutableTriple::new(null, null, null);

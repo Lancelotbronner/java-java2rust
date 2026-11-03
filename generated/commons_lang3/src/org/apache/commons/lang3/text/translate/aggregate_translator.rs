@@ -18,7 +18,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 	/// The first translator to consume code points from the input is the 'winner'.
 	/// Execution stops with the number of consumed code points being returned.
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		for /* final */ translator in self.translators {
 			/* final */ let consumed: i32 = translator.translate(input, index, out);
 			if consumed != 0 {
@@ -30,7 +30,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 	/// The first translator to consume code points from the input is the 'winner'.
 	/// Execution stops with the number of consumed code points being returned.
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		for /* final */ translator in self.translators {
 			/* final */ let consumed: i32 = translator.translate(input, index, out);
 			if consumed != 0 {
@@ -42,7 +42,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 	/// The first translator to consume code points from the input is the 'winner'.
 	/// Execution stops with the number of consumed code points being returned.
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		for /* final */ translator in self.translators {
 			/* final */ let consumed: i32 = translator.translate(input, index, out);
 			if consumed != 0 {

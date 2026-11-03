@@ -19,12 +19,12 @@ pub struct Main {
 
 impl Main {
 	// public: exec-maven-plugin's reflective invocation requires a public main
-	pub fn main(args: &[String]) {
+	pub fn main(args: &[java::lang::String]) {
 		let exit_code: i32 = CommandLine::new(Main::new()).execute(args);
 		System::exit(exit_code);
 	}
 
-	fn transpile(&self, output: &/* Java */ java::io::File /**/, sources: &[/* Java */ java::io::File /**/], maven: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn transpile(&self, output: &java::io::File, sources: &mut [java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalArgumentException) */ {
 		if output == null {
 			return Err(CommandLine.ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
 		}
@@ -40,7 +40,7 @@ impl Main {
 			};
 			match r0 {
 				Err(e @ IOException) => {
-					System::err.printf("Failed to resolve sources: %s\n ", e);
+					transpiler.diagnostics.error_every_time(&"Failed to resolve sources: %s".formatted(e));
 				},
 				Err(_) => (),
 				Ok(_) => (),
@@ -57,7 +57,7 @@ impl Main {
 			};
 			match r1 {
 				Err(e @ Exception) => {
-					System::err.println(e);
+					transpiler.diagnostics.error_every_time(&e.toString());
 					has_error = true;
 				},
 				Err(_) => (),
@@ -78,44 +78,45 @@ impl Main {
 		System::out.printf("==> Generating '%s' crates...\n", &transpiler.crates.size());
 		for jar in transpiler.crates {
 			System::out.printf("\t%s\n", jar.name);
-			let r2 = 'try2: {
-				if let Err(e) = jar.generate(&output.toPath()) {
-					return Err(e);
-				};
-				break 'try2 Ok(());
+		}
+		let r2 = 'try2: {
+			if let Err(e) = transpiler.generate(&output.toPath()) {
+				return Err(e);
 			};
-			match r2 {
-				Err(e @ IOException) => {
-					System::err.printf("\tFailed to write: %s\n", &e.getLocalizedMessage());
-				},
-				Err(_) => (),
-				Ok(_) => (),
-			}
+			break 'try2 Ok(());
+		};
+		match r2 {
+			Err(e @ IOException) => {
+				transpiler.diagnostics.error_every_time(&"\tFailed to write: %s".formatted(&e.getLocalizedMessage()));
+			},
+			Err(_) => (),
+			Ok(_) => (),
 		}
 		System::out.println("==> Done!");
 	}
 
-	fn tests(&self, inputs: &[/* Java */ java::io::File /**/]) /* thrown(java.lang.AssertionError) */ {
+	fn tests(&self, inputs: &[java::io::File]) /* thrown(java.lang.AssertionError) */ {
 		let parser: TestParser = TestParser::new(self.language_level);
 		Arrays::stream(inputs).forEach(parser::process);
 		let mut passed: i32 = 0;
 		let mut failed: i32 = 0;
 		for test in parser.tests {
-			System::out.printf("=== %s.%s.%d ===%n", &test.suite(), &test.name(), &test.ordinal());
+			System::out.printf("=== %s ===%n", &test.where().describe());
 			// Validate the input Java: parse it and report any problems.
-			let java_result: ParseResult<CompilationUnit> = parser.parse(&test.java())?;
+			let java_result: ParseResult<CompilationUnit> = parser.parse(&test.java().text())?;
 			if !java_result.is_successful() {
+				System::err.printf("%s: invalid Java snippet at line %d, column %d (problem positions are snippet-relative)%n", &test.where().file(), &test.java().line(), &test.java().column());
 				for p in java_result.get_problems() {
 					System::err.printf("%s%n", p);
 				}
 			}
 			// rustfmt will report invalid syntax, this is critical to ensure our tests expect valid Rust.
-			let expected: String = self.rustfmt(&test.rust(), test);
+			let expected: String = self.rustfmt(&test.rust().text(), test);
 			if expected == null || !java_result.is_successful() {
-				System::out.println("--- Java ---");
-				System::out.println(&test.java());
-				System::out.println("--- Rust ---");
-				System::out.println(&test.rust());
+				System::out.printf("--- Java at %s line %d, column %d ---%n", &test.where().file(), &test.java().line(), &test.java().column());
+				System::out.println(&test.java().text());
+				System::out.printf("--- Rust at %s line %d, column %d ---%n", &test.where().file(), &test.rust().line(), &test.rust().column());
+				System::out.println(&test.rust().text());
 				failed += 1;
 				continue;
 			}
@@ -125,7 +126,7 @@ impl Main {
 	}
 
 	/// /// Runs `input` through rustfmt, returning the formatted output or null on failure.
-	fn rustfmt(&self, input: String, test: &/* Java */ cli::TestParser::Test /**/) -> String {
+	fn rustfmt(&self, input: &java::lang::String, test: &/* Java */ cli::TestParser::Test /**/) -> java::lang::String {
 		let rustfmt_path: String = Paths::get(&System::getProperty("user.home"), ".cargo", "bin", "rustfmt").toString();
 		let r0 = 'try0: {
 			let process: Process = ProcessBuilder::new(rustfmt_path, "+nightly", "--edition", "2024", "--emit", "stdout").start();
@@ -146,7 +147,7 @@ impl Main {
 				if e instanceof InterruptedException {
 					Thread::currentThread().interrupt();
 				}
-				System::err.printf("RUSTFMT %s.%s.%d: %s%n", &test.suite(), &test.name(), &test.ordinal(), e);
+				System::err.printf("RUSTFMT %s (Rust snippet at line %d, column %d; positions are snippet-relative): %s%n", &test.where().describe(), &test.rust().line(), &test.rust().column(), e);
 				unimplemented!();
 			},
 			Err(_) => {
@@ -161,4 +162,4 @@ impl Main {
 	pub fn run(&self) {}
 }
 
-impl /* Java */ java::lang::Runnable /**/ for Main {}
+impl java::lang::Runnable for Main {}

@@ -23,4 +23,4 @@ impl SwitchExprValidator {
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for SwitchExprValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for SwitchExprValidator {}
+impl java::util::function::BiConsumer for SwitchExprValidator {}

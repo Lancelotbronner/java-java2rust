@@ -59,7 +59,7 @@ pub trait CharStream {
 	/// to the current buffer position. Implementations have the choice of returning
 	/// anything that they want to. For example, for efficiency, one might decide
 	/// to just return null, which is a valid implementation.
-	fn get_image(&self) -> String;
+	fn get_image(&self) -> java::lang::String;
 
 	/// @return an array of characters that make up the suffix of length 'len' for
 	/// the currently matched token. This is used to build up the matched string

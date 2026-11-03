@@ -109,4 +109,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java22Val
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java22Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java22Validator {}
+impl java::util::function::BiConsumer for Java22Validator {}

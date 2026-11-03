@@ -24,25 +24,25 @@ pub trait TextBlockLiteralExpr: com::github::javaparser::ast::expr::literal_stri
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// Most of the algorithm for stripIndent, stopping just before concatenating all the lines into a single string.
 	/// Useful for tools.
-	fn strip_indent_of_lines(&self) -> /* Java */ java::util::stream::Stream /**/;
+	fn strip_indent_of_lines(&self) -> java::util::stream::Stream;
 	/// @return The algorithm from String::stripIndent in JDK 13.
-	fn strip_indent(&self) -> String;
+	fn strip_indent(&self) -> java::lang::String;
 	/// @return The algorithm from String::translateEscapes in JDK 13.
-	fn translate_escapes(&self) -> String;
+	fn translate_escapes(&self) -> java::lang::String;
 	/// @return the final string value of this text block after all processing.
-	fn as_string(&self) -> String;
+	fn as_string(&self) -> java::lang::String;
 	/// @return is the line with index lineNr the last line in rawLines?
-	fn is_last_line(&self, raw_lines: &[String], line_nr: i32) -> bool;
+	fn is_last_line(&self, raw_lines: &[java::lang::String], line_nr: &java::lang::Integer) -> bool;
 	/// @return is this string empty or filled only with whitespace?
-	fn empty_or_whitespace(&self, raw_line: String) -> bool;
+	fn empty_or_whitespace(&self, raw_line: &java::lang::String) -> bool;
 	/// @return the amount of leading whitespaces.
-	fn indent_size(&self, s: String) -> i32;
+	fn indent_size(&self, s: &java::lang::String) -> i32;
 	/// Can be replaced when moving to JDK 11
-	fn trim_trailing(&self, source: String) -> String;
+	fn trim_trailing(&self, source: &java::lang::String) -> java::lang::String;
 }
 
 pub struct TextBlockLiteralExpr {
-	value: String,
+	value: java::lang::String,
 }
 
 impl com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
@@ -82,10 +82,10 @@ impl com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -161,11 +161,11 @@ impl com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
+	fn remove(&mut self)nullnull
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -174,7 +174,7 @@ impl com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -187,8 +187,8 @@ impl com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr { self.accept(CloneVisitor::new(), null) as TextBlockLiteralExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::text_block_literal_expr_meta_model::TextBlockLiteralExprMetaModel { JavaParserMetaModel::textBlockLiteralExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -199,7 +199,7 @@ impl com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&self, node: null)nullnull
+	fn replace(&mut self, node: null)nullnull
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self)nullnull
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
@@ -398,86 +398,86 @@ impl com::github::javaparser::ast::expr::expression::Expression for TextBlockLit
 	fn as_variable_declaration_expr(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VariableDeclarationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_annotation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_array_access_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_array_creation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_array_initializer_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_assign_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_binary_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_boolean_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_cast_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_char_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_conditional_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_double_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enclosed_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_access_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_instance_of_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_integer_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_lambda_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_literal_string_value_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn if_long_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_marker_annotation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_call_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_reference_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_name_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_normal_annotation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_null_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_object_creation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_single_member_annotation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_string_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_super_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_this_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_type_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_unary_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_variable_declaration_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn if_annotation_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_array_access_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_array_creation_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_array_initializer_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_assign_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_binary_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_boolean_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_cast_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_char_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_class_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_conditional_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_double_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_enclosed_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_field_access_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_instance_of_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_integer_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_lambda_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_literal_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_literal_string_value_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_long_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_marker_annotation_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_method_call_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_method_reference_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_name_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_normal_annotation_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_null_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_object_creation_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_single_member_annotation_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_string_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_super_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_this_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_type_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_unary_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_variable_declaration_expr(&self, action: &java::util::function::Consumer) {}
 	/// returns the type associated with the node.
 	fn calculate_resolved_type(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver().calculate_type(self) }
-	fn to_annotation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_array_access_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_array_creation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_array_initializer_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_assign_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_binary_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_boolean_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_cast_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_char_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_conditional_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_double_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enclosed_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_access_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_instance_of_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_integer_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_lambda_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn to_literal_string_value_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn to_long_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_marker_annotation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_call_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_reference_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_name_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_normal_annotation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_null_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_object_creation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_single_member_annotation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_string_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_super_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_this_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_type_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_unary_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_variable_declaration_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_array_access_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_array_creation_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_array_initializer_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_assign_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_binary_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_boolean_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_cast_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_char_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_conditional_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_double_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enclosed_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_access_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_instance_of_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_integer_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_lambda_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_literal_expr(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_literal_string_value_expr(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_long_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_marker_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_call_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_reference_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_name_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_normal_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_null_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_object_creation_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_single_member_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_string_literal_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_super_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_this_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_type_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_unary_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn to_variable_declaration_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn is_switch_expr(&self) -> bool { false }
 	fn as_switch_expr(&self) -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SwitchExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_switch_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_switch_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_switch_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn if_switch_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_text_block_literal_expr(&self) -> bool { true }
 	fn as_text_block_literal_expr(&self) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr { self }
-	fn to_text_block_literal_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
-	fn if_text_block_literal_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn to_text_block_literal_expr(&self) -> java::util::Optional { Optional::of(self) }
+	fn if_text_block_literal_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	/// See https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.2
 	/// @return true if the expression is a standalone expression
 	fn is_standalone_expression(&self) -> bool { !self.is_poly_expression() }
@@ -540,37 +540,37 @@ impl com::github::javaparser::ast::expr::expression::Expression for TextBlockLit
 	fn as_type_pattern_expr(&self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypePatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_type_pattern_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_type_pattern_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_type_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn if_type_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_component_pattern_expr(&self) -> bool { false }
 	fn as_component_pattern_expr(&self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ComponentPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_component_pattern_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_component_pattern_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_component_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn if_component_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_record_pattern_expr(&self) -> bool { false }
 	fn as_record_pattern_expr(&self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_pattern_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_record_pattern_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_record_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn if_record_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_match_all_pattern_expr(&self) -> bool { false }
 	fn as_match_all_pattern_expr(&self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MatchAllPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_match_all_pattern_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_match_all_pattern_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_match_all_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn if_match_all_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_pattern_expr(&self) -> bool { false }
 	fn as_pattern_expr(&self) -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_pattern_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_pattern_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn if_pattern_expr(&self, action: &java::util::function::Consumer) {}
 }
 
 impl com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr for TextBlockLiteralExpr {
-	fn get_value(&self) -> String { self.value }
-	fn set_value(&mut self, value: String) -> com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
+	fn get_value(&self) -> java::lang::String { self.value }
+	fn set_value(&mut self, value: &java::lang::String) -> com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
 		if value.equals(self.value) {
 			return self;
@@ -586,7 +586,7 @@ impl com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiter
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// Most of the algorithm for stripIndent, stopping just before concatenating all the lines into a single string.
 	/// Useful for tools.
-	fn strip_indent_of_lines(&self) -> /* Java */ java::util::stream::Stream /**/ {
+	fn strip_indent_of_lines(&self) -> java::util::stream::Stream {
 		/*  Split the content of the text block at every LF, producing a list of individual lines.
 	        Note that any line in the content which was just an LF will become an empty line in the list of individual lines. */ 
 		let raw_lines: [String; _] = self.get_value().split("\\R", -1);
@@ -596,23 +596,23 @@ impl com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiter
 		/*  If the last line in the list of individual lines (i.e., the line with the closing delimiter) is blank, then add it to the set of determining lines.
 	        (The indentation of the closing delimiter should influence the indentation of the content as a whole -- a "significant trailing line" policy.) */ 
 		/*  Compute the common white space prefix of the set of determining lines, by counting the number of leading white space characters on each line and taking the minimum count. */ 
-		let common_white_space_prefix_size: i32 = /* Java */ java::util::stream::IntStream /**/::range(0, raw_lines.length).mapToObj(|nr| Pair::new(nr, raw_lines[nr])).filter(|l| !.empty_or_whitespace(l.b) || .is_last_line(raw_lines, l.a)).map(|l| .indent_size(l.b)).min(i32::compare).or_else(0);
+		let common_white_space_prefix_size: i32 = java::util::stream::IntStream::range(0, raw_lines.length).mapToObj(|nr| Pair::new(nr, raw_lines[nr])).filter(|l| !.empty_or_whitespace(l.b) || .is_last_line(raw_lines, l.a)).map(|l| .indent_size(l.b)).min(Integer::compare).or_else(0);
 		/*  Remove all trailing white space from all lines in the modified list of individual lines from step 5.
 	        This step collapses wholly-whitespace lines in the modified list so that they are empty, but does not discard them. */ 
 		return Arrays::stream(raw_lines).map(|l| if l.length() < common_white_space_prefix_size { l } else { l.substring(common_white_space_prefix_size) }).map(self::trimTrailing);
 	}
 	/// @return The algorithm from String::stripIndent in JDK 13.
-	fn strip_indent(&self) -> String { self.strip_indent_of_lines().collect(&/* Java */ java::util::stream::Collectors /**/::joining("\n")) }
+	fn strip_indent(&self) -> java::lang::String { self.strip_indent_of_lines().collect(&java::util::stream::Collectors::joining("\n")) }
 	/// @return The algorithm from String::translateEscapes in JDK 13.
-	fn translate_escapes(&self) -> String { com::github::javaparser::utils::string_escape_utils::StringEscapeUtils::unescape_java_text_block(&self.strip_indent()) }
+	fn translate_escapes(&self) -> java::lang::String { com::github::javaparser::utils::string_escape_utils::StringEscapeUtils::unescape_java_text_block(&self.strip_indent()) }
 	/// @return the final string value of this text block after all processing.
-	fn as_string(&self) -> String { self.translate_escapes() }
+	fn as_string(&self) -> java::lang::String { self.translate_escapes() }
 	/// @return is the line with index lineNr the last line in rawLines?
-	fn is_last_line(&self, raw_lines: &[String], line_nr: i32) -> bool { line_nr == raw_lines.length - 1 }
+	fn is_last_line(&self, raw_lines: &[java::lang::String], line_nr: &java::lang::Integer) -> bool { line_nr == raw_lines.length - 1 }
 	/// @return is this string empty or filled only with whitespace?
-	fn empty_or_whitespace(&self, raw_line: String) -> bool { raw_line.trim().isEmpty() }
+	fn empty_or_whitespace(&self, raw_line: &java::lang::String) -> bool { raw_line.trim().isEmpty() }
 	/// @return the amount of leading whitespaces.
-	fn indent_size(&self, s: String) -> i32 {
+	fn indent_size(&self, s: &java::lang::String) -> i32 {
 		let content: String = s.trim();
 		if content.isEmpty() {
 			return s.length();
@@ -620,7 +620,7 @@ impl com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiter
 		return s.indexOf(content);
 	}
 	/// Can be replaced when moving to JDK 11
-	fn trim_trailing(&self, source: String) -> String {
+	fn trim_trailing(&self, source: &java::lang::String) -> java::lang::String {
 		let mut pos: i32 = source.length() - 1;
 		while (pos >= 0) && Character::isWhitespace(&source.charAt(pos)) {
 			pos -= 1;
@@ -635,17 +635,17 @@ impl TextBlockLiteralExpr {
 		this(null, "empty");
 	}
 
-	pub fn new(value: String) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
+	pub fn new(value: &java::lang::String) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
 		this(null, value);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, value: String) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
 		super(token_range, value);
 		self.custom_initialization();
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for TextBlockLiteralExpr {}
+impl java::lang::Cloneable for TextBlockLiteralExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for TextBlockLiteralExpr {}
 

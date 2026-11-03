@@ -10,11 +10,11 @@ pub trait ResolvedInterfaceDeclaration: com::github::javaparser::resolution::dec
 	}
 
 	/// Return the list of interfaces extended directly by this one.
-	fn get_interfaces_extended(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType>;
+	fn get_interfaces_extended(&self) -> java::util::List;
 
 	/// Return the list of interfaces extended directly or indirectly by this one.
-	fn get_all_interfaces_extended(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
-		let interfaces: Vec<ResolvedReferenceType> = ArrayList::new();
+	fn get_all_interfaces_extended(&self) -> java::util::List {
+		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
 		for interface_declaration in self.get_interfaces_extended() {
 			interfaces.add(interface_declaration);
 			interfaces.addAll(&interface_declaration.get_all_interfaces_ancestors());

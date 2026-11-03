@@ -45,7 +45,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	fn get_current_token(&self) -> com::github::javaparser::token::Token;
 	/* Changes the amount by which the horizontal position is increased when a tab character is encountered.
 	        One by default.*/
-	fn set_tab_size(&self, size: i32);
+	fn set_tab_size(&mut self, size: i32);
 	fn compilation_unit(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Parses a compact class member (JEP 512) - either a method or field at the top level.
 	/// This is used when parsing compact source files with implicit classes.
@@ -513,9 +513,9 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// }</pre>
 	fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_reference_type(&self) -> com::github::javaparser::ast::type::reference_type::ReferenceType;
+	fn annotated_reference_type(&mut self) -> com::github::javaparser::ast::type::reference_type::ReferenceType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_type(&self) -> com::github::javaparser::ast::type::type::Type;
+	fn annotated_type(&mut self) -> com::github::javaparser::ast::type::type::Type;
 	/// The JLS refers to parameters as {@code FormalParameter}.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
 	/// <pre>{@code
@@ -619,7 +619,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter(&self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
+	fn receiver_parameter(&mut self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
 	/// <pre>{@code
@@ -628,7 +628,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter_id(&self) -> com::github::javaparser::ast::expr::name::Name;
+	fn receiver_parameter_id(&mut self) -> com::github::javaparser::ast::expr::name::Name;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8
 	/// <pre>{@code
 	/// ConstructorDeclaration:
@@ -701,7 +701,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// TryStatement
 	/// YieldStatement
 	/// }</pre>
-	fn statements(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn statements(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.6
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.
 	/// <pre>{@code
@@ -722,7 +722,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// PrimitiveType
 	/// ReferenceType
 	/// }<pre>
-	fn type_(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type;
+	fn r#type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type;
 	/// // TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
 	/// Note that an array of primitives is considered a reference type.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
@@ -755,16 +755,16 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair;
+	fn array_bracket_pair(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.9
 	/// <blockquote>
 	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
 	/// </blockquote>
 	fn intersection_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::intersection_type::IntersectionType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_class_or_interface_type(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn annotated_class_or_interface_type(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn class_or_interface_type(&self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn class_or_interface_type(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
 	/// <pre>{@code
 	/// TypeArguments:
@@ -823,11 +823,11 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn name(&self) -> com::github::javaparser::ast::expr::name::Name;
+	fn name(&mut self) -> com::github::javaparser::ast::expr::name::Name;
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn simple_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn simple_name(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.8
 	/// <pre>{@code
 	/// Identifier:
@@ -857,7 +857,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// const      float      native       super       while
 	/// _ (underscore)
 	/// }</pre>
-	fn identifier(&mut self) -> String;
+	fn identifier(&mut self) -> java::lang::String;
 	/*
 	 * Expression syntax follows.
 	 */
@@ -1011,7 +1011,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// TypePattern:
 	/// LocalVariableDeclaration
 	/// }<pre>
-	fn type_pattern_expression(&self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+	fn type_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 	/// https://openjdk.org/jeps/440
 	/// https://openjdk.org/jeps/456
 	/// <pre><code>
@@ -1020,14 +1020,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ComponentPatternList:
 	/// ComponentPattern {, ComponentPattern }
 	/// </code></pre>
-	fn record_pattern_expression(&self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr;
+	fn record_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr;
 	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
 	/// https://openjdk.org/jeps/456
 	/// <pre>{@code
 	/// MatchAllPattern:
 	/// _
 	/// }<pre>
-	fn match_all_pattern_expression(&self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
+	fn match_all_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
 	/// https://openjdk.org/jeps/440
 	/// <pre><code>
 	/// PatternList:
@@ -1120,13 +1120,13 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// PreIncrementExpression:
 	/// ++ UnaryExpression
 	/// }<pre>
-	fn pre_increment_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn pre_increment_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// PreDecrementExpression:
 	/// -- UnaryExpression
 	/// }<pre>
-	fn pre_decrement_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn pre_decrement_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// UnaryExpressionNotPlusMinus:
@@ -1176,9 +1176,9 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// MethodInvocation
 	/// MethodReference
 	/// }<pre>
-	fn primary_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_expression_without_super_suffix(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_expression_without_super_suffix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
 	fn primary_prefix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
@@ -1210,7 +1210,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// NullLiteral:
 	/// null
 	/// }</pre>
-	fn null_literal(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn null_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
 	/// <pre>{@code
 	/// MethodInvocation:
@@ -1284,7 +1284,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 	/*
 	 * Statement syntax follows.
 	 */
@@ -1334,7 +1334,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// LabeledStatementNoShortIf:
 	/// Identifier : StatementNoShortIf
 	/// }</pre>
-	fn labeled_statement(&self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
+	fn labeled_statement(&mut self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.2
 	/// <pre>{@code
 	/// Block:
@@ -1346,7 +1346,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ClassDeclaration
 	/// Statement
 	/// }</pre>
-	fn block(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+	fn block(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 	/// Classes inside body statements can only be abstract or final. The semantic checks must check it.
 	/// TODO/FIXME: Note that the JLS specifies {@code ClassDeclaration} (thus {@code NormalClassDeclaration} and {@code EnumDeclaration}, but not interface.
 	/// TODO/FIXME: Is this a bug in the grammar?
@@ -1383,7 +1383,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// EmptyStatement:
 	/// ;
 	/// }</pre>
-	fn empty_statement(&self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
+	fn empty_statement(&mut self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.2
 	/// <pre>{@code
 	/// LambdaBody:
@@ -1478,7 +1478,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StatementExpression() production cannot be used since that only
 	/// supports a subset of expressions while any expression is supported
 	/// in the entry body.
-	fn switch_entry_expression(&self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+	fn switch_entry_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.9
 	/// <pre>{@code
 	/// IfThenStatement:
@@ -1496,13 +1496,13 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// WhileStatementNoShortIf:
 	/// while ( Expression ) StatementNoShortIf
 	/// }</pre>
-	fn while_statement(&self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt;
+	fn while_statement(&mut self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
 	/// <pre>{@code
 	/// DoStatement:
 	/// do Statement while ( Expression ) ;
 	/// }</pre>
-	fn do_statement(&self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt;
+	fn do_statement(&mut self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
 	/// <pre>{@code
 	/// ForStatement:
@@ -1557,7 +1557,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn for_update(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn for_update(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.15
 	/// <pre>{@code
 	/// BreakStatement:
@@ -1569,7 +1569,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// YieldStatement:
 	/// yield Expression ;
 	/// }</pre>
-	fn yield_statement(&self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
+	fn yield_statement(&mut self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.16
 	/// <pre>{@code
 	/// ContinueStatement:
@@ -1587,13 +1587,13 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ThrowStatement:
 	/// throw Expression ;
 	/// }</pre>
-	fn throw_statement(&self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
+	fn throw_statement(&mut self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.19
 	/// <pre>{@code
 	/// SynchronizedStatement:
 	/// synchronized ( Expression ) Block
 	/// }</pre>
-	fn synchronized_statement(&self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt;
+	fn synchronized_statement(&mut self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt;
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20
 	/// <pre>{@code
@@ -1647,7 +1647,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resource_specification(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn resource_specification(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
 	/// <pre>{@code
 	/// ResourceList:
@@ -1668,7 +1668,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resources(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn resources(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
 	/// <pre>{@code
@@ -1692,8 +1692,8 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/* We use productions to match >>>, >> and > so that we can keep the
 	 * type declaration syntax with generics clean
 	 */
-	fn r_u_n_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */;
-	fn r_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */;
+	fn r_u_n_s_i_g_n_e_d_s_h_i_f_t(&mut self) /* thrown(com.github.javaparser.ParseException) */;
+	fn r_s_i_g_n_e_d_s_h_i_f_t(&mut self) /* thrown(com.github.javaparser.ParseException) */;
 	/*  ANNOTATION SYNTAX - Annotation syntax follows. */
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
 	/// <pre>{@code
@@ -1702,7 +1702,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// MarkerAnnotation
 	/// SingleElementAnnotation
 	/// }<pre>
-	fn annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn annotations(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
 	/// <pre>{@code
 	/// Annotation:
@@ -1774,7 +1774,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value_pair(&self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
+	fn member_value_pair(&mut self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
 	/// Note that {@code MemberValue} (JavaParser) is synonymous with {@code ElementValue} (JLS)
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-ElementValue
@@ -1808,7 +1808,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AnnotationTypeDeclaration:
 	/// {InterfaceModifier} @ interface TypeIdentifier AnnotationTypeBody
 	/// }<pre>
-	fn annotation_type_declaration(&self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	fn annotation_type_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
 	/// <pre>{@code
 	/// AnnotationTypeBody:
@@ -1885,7 +1885,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn default_value(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn default_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
 	/* MODULES - Module syntax follows */
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-ModuleDirective
 	/// <pre>{@code
@@ -1911,26 +1911,26 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	 * if we simply use the usual rules, they will ignore everything in the provider
 	 * after they matched their desired input, which will lead to unexpected behaviour
 	 */
-	fn block_parse_start(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+	fn block_parse_start(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 	fn block_statement_parse_start(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
-	fn import_declaration_parse_start(&self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
-	fn expression_parse_start(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn annotation_parse_start(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
-	fn annotation_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
-	fn class_or_interface_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
-	fn class_or_interface_type_parse_start(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
-	fn result_type_parse_start(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn variable_declaration_expression_parse_start(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
-	fn explicit_constructor_invocation_parse_start(&self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
-	fn name_parse_start(&self) -> com::github::javaparser::ast::expr::name::Name;
-	fn simple_name_parse_start(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn parameter_parse_start(&self) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn package_declaration_parse_start(&self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration;
+	fn import_declaration_parse_start(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn annotation_parse_start(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+	fn annotation_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_type_parse_start(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn result_type_parse_start(&mut self) -> com::github::javaparser::ast::type::type::Type;
+	fn variable_declaration_expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn explicit_constructor_invocation_parse_start(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+	fn name_parse_start(&mut self) -> com::github::javaparser::ast::expr::name::Name;
+	fn simple_name_parse_start(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn parameter_parse_start(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter;
+	fn package_declaration_parse_start(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration;
 	fn type_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
-	fn module_declaration_parse_start(&self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
-	fn module_directive_parse_start(&self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective;
-	fn type_parameter_parse_start(&self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter;
-	fn method_declaration_parse_start(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn module_declaration_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn module_directive_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective;
+	fn type_parameter_parse_start(&mut self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	fn method_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn jj_2_1(&mut self, xla: i32) -> bool;
 	fn jj_2_2(&mut self, xla: i32) -> bool;
 	fn jj_2_3(&mut self, xla: i32) -> bool;
@@ -2011,540 +2011,540 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	fn jj_2_78(&mut self, xla: i32) -> bool;
 	fn jj_2_79(&mut self, xla: i32) -> bool;
 	fn jj_2_80(&mut self, xla: i32) -> bool;
-	fn jj_3_r_459(&self) -> bool;
+	fn jj_3_r_459(&mut self) -> bool;
 	fn jj_3_r_117(&mut self) -> bool;
-	fn jj_3_49(&self) -> bool;
+	fn jj_3_49(&mut self) -> bool;
 	fn jj_3_r_300(&mut self) -> bool;
-	fn jj_3_67(&self) -> bool;
-	fn jj_3_r_192(&self) -> bool;
-	fn jj_3_19(&self) -> bool;
+	fn jj_3_67(&mut self) -> bool;
+	fn jj_3_r_192(&mut self) -> bool;
+	fn jj_3_19(&mut self) -> bool;
 	fn jj_3_r_356(&mut self) -> bool;
 	fn jj_3_r_86(&mut self) -> bool;
-	fn jj_3_r_383(&self) -> bool;
+	fn jj_3_r_383(&mut self) -> bool;
 	fn jj_3_r_471(&mut self) -> bool;
 	fn jj_3_r_118(&mut self) -> bool;
-	fn jj_3_r_384(&self) -> bool;
-	fn jj_3_r_385(&self) -> bool;
+	fn jj_3_r_384(&mut self) -> bool;
+	fn jj_3_r_385(&mut self) -> bool;
 	fn jj_3_r_193(&mut self) -> bool;
-	fn jj_3_r_518(&self) -> bool;
-	fn jj_3_r_386(&self) -> bool;
-	fn jj_3_r_387(&self) -> bool;
+	fn jj_3_r_518(&mut self) -> bool;
+	fn jj_3_r_386(&mut self) -> bool;
+	fn jj_3_r_387(&mut self) -> bool;
 	fn jj_3_14(&mut self) -> bool;
-	fn jj_3_r_238(&self) -> bool;
-	fn jj_3_r_388(&self) -> bool;
-	fn jj_3_15(&self) -> bool;
-	fn jj_3_r_239(&self) -> bool;
+	fn jj_3_r_238(&mut self) -> bool;
+	fn jj_3_r_388(&mut self) -> bool;
+	fn jj_3_15(&mut self) -> bool;
+	fn jj_3_r_239(&mut self) -> bool;
 	fn jj_3_r_240(&mut self) -> bool;
-	fn jj_3_r_389(&self) -> bool;
-	fn jj_3_16(&self) -> bool;
-	fn jj_3_r_298(&self) -> bool;
+	fn jj_3_r_389(&mut self) -> bool;
+	fn jj_3_16(&mut self) -> bool;
+	fn jj_3_r_298(&mut self) -> bool;
 	fn jj_3_17(&mut self) -> bool;
-	fn jj_3_r_299(&self) -> bool;
-	fn jj_3_r_94(&self) -> bool;
+	fn jj_3_r_299(&mut self) -> bool;
+	fn jj_3_r_94(&mut self) -> bool;
 	fn jj_3_18(&mut self) -> bool;
-	fn jj_3_r_194(&self) -> bool;
+	fn jj_3_r_194(&mut self) -> bool;
 	fn jj_3_50(&mut self) -> bool;
-	fn jj_3_r_123(&self) -> bool;
-	fn jj_3_r_516(&self) -> bool;
+	fn jj_3_r_123(&mut self) -> bool;
+	fn jj_3_r_516(&mut self) -> bool;
 	fn jj_3_r_106(&mut self) -> bool;
-	fn jj_3_r_92(&self) -> bool;
+	fn jj_3_r_92(&mut self) -> bool;
 	fn jj_3_r_242(&mut self) -> bool;
 	fn jj_3_r_66(&mut self) -> bool;
-	fn jj_3_33(&self) -> bool;
-	fn jj_3_r_141(&self) -> bool;
-	fn jj_3_r_95(&self) -> bool;
-	fn jj_3_r_302(&self) -> bool;
+	fn jj_3_33(&mut self) -> bool;
+	fn jj_3_r_141(&mut self) -> bool;
+	fn jj_3_r_95(&mut self) -> bool;
+	fn jj_3_r_302(&mut self) -> bool;
 	fn jj_3_r_343(&mut self) -> bool;
 	fn jj_3_r_261(&mut self) -> bool;
-	fn jj_3_r_375(&self) -> bool;
+	fn jj_3_r_375(&mut self) -> bool;
 	fn jj_3_r_303(&mut self) -> bool;
-	fn jj_3_r_319(&self) -> bool;
-	fn jj_3_r_359(&self) -> bool;
-	fn jj_3_r_320(&self) -> bool;
-	fn jj_3_r_360(&self) -> bool;
-	fn jj_3_r_321(&self) -> bool;
-	fn jj_3_r_322(&self) -> bool;
-	fn jj_3_r_323(&self) -> bool;
-	fn jj_3_r_324(&self) -> bool;
-	fn jj_3_r_325(&self) -> bool;
-	fn jj_3_r_128(&self) -> bool;
-	fn jj_3_r_326(&self) -> bool;
+	fn jj_3_r_319(&mut self) -> bool;
+	fn jj_3_r_359(&mut self) -> bool;
+	fn jj_3_r_320(&mut self) -> bool;
+	fn jj_3_r_360(&mut self) -> bool;
+	fn jj_3_r_321(&mut self) -> bool;
+	fn jj_3_r_322(&mut self) -> bool;
+	fn jj_3_r_323(&mut self) -> bool;
+	fn jj_3_r_324(&mut self) -> bool;
+	fn jj_3_r_325(&mut self) -> bool;
+	fn jj_3_r_128(&mut self) -> bool;
+	fn jj_3_r_326(&mut self) -> bool;
 	fn jj_3_r_136(&mut self) -> bool;
-	fn jj_3_r_207(&self) -> bool;
+	fn jj_3_r_207(&mut self) -> bool;
 	fn jj_3_r_105(&mut self) -> bool;
-	fn jj_3_r_166(&self) -> bool;
-	fn jj_3_r_167(&self) -> bool;
+	fn jj_3_r_166(&mut self) -> bool;
+	fn jj_3_r_167(&mut self) -> bool;
 	fn jj_3_r_367(&mut self) -> bool;
-	fn jj_3_r_168(&self) -> bool;
-	fn jj_3_r_169(&self) -> bool;
-	fn jj_3_r_170(&self) -> bool;
-	fn jj_3_r_171(&self) -> bool;
+	fn jj_3_r_168(&mut self) -> bool;
+	fn jj_3_r_169(&mut self) -> bool;
+	fn jj_3_r_170(&mut self) -> bool;
+	fn jj_3_r_171(&mut self) -> bool;
 	fn jj_3_r_344(&mut self) -> bool;
-	fn jj_3_r_172(&self) -> bool;
-	fn jj_3_r_400(&self) -> bool;
-	fn jj_3_r_173(&self) -> bool;
-	fn jj_3_r_174(&self) -> bool;
-	fn jj_3_r_376(&self) -> bool;
-	fn jj_3_r_401(&self) -> bool;
-	fn jj_3_r_175(&self) -> bool;
-	fn jj_3_r_176(&self) -> bool;
-	fn jj_3_r_177(&self) -> bool;
-	fn jj_3_r_134(&self) -> bool;
+	fn jj_3_r_172(&mut self) -> bool;
+	fn jj_3_r_400(&mut self) -> bool;
+	fn jj_3_r_173(&mut self) -> bool;
+	fn jj_3_r_174(&mut self) -> bool;
+	fn jj_3_r_376(&mut self) -> bool;
+	fn jj_3_r_401(&mut self) -> bool;
+	fn jj_3_r_175(&mut self) -> bool;
+	fn jj_3_r_176(&mut self) -> bool;
+	fn jj_3_r_177(&mut self) -> bool;
+	fn jj_3_r_134(&mut self) -> bool;
 	fn jj_3_r_345(&mut self) -> bool;
-	fn jj_3_r_377(&self) -> bool;
+	fn jj_3_r_377(&mut self) -> bool;
 	fn jj_3_r_120(&mut self) -> bool;
 	fn jj_3_r_178(&mut self) -> bool;
-	fn jj_3_r_196(&self) -> bool;
-	fn jj_3_r_301(&self) -> bool;
+	fn jj_3_r_196(&mut self) -> bool;
+	fn jj_3_r_301(&mut self) -> bool;
 	fn jj_3_r_244(&mut self) -> bool;
-	fn jj_3_r_346(&self) -> bool;
-	fn jj_3_r_304(&self) -> bool;
+	fn jj_3_r_346(&mut self) -> bool;
+	fn jj_3_r_304(&mut self) -> bool;
 	fn jj_3_r_96(&mut self) -> bool;
-	fn jj_3_r_151(&self) -> bool;
-	fn jj_3_r_152(&self) -> bool;
+	fn jj_3_r_151(&mut self) -> bool;
+	fn jj_3_r_152(&mut self) -> bool;
 	fn jj_3_r_234(&mut self) -> bool;
 	fn jj_3_r_361(&mut self) -> bool;
-	fn jj_3_r_347(&self) -> bool;
-	fn jj_3_r_357(&self) -> bool;
-	fn jj_3_r_393(&self) -> bool;
-	fn jj_3_1(&self) -> bool;
+	fn jj_3_r_347(&mut self) -> bool;
+	fn jj_3_r_357(&mut self) -> bool;
+	fn jj_3_r_393(&mut self) -> bool;
+	fn jj_3_1(&mut self) -> bool;
 	fn jj_3_r_221(&mut self) -> bool;
 	fn jj_3_r_394(&mut self) -> bool;
-	fn jj_3_20(&self) -> bool;
-	fn jj_3_2(&self) -> bool;
+	fn jj_3_20(&mut self) -> bool;
+	fn jj_3_2(&mut self) -> bool;
 	fn jj_3_r_291(&mut self) -> bool;
-	fn jj_3_r_390(&self) -> bool;
+	fn jj_3_r_390(&mut self) -> bool;
 	fn jj_3_r_268(&mut self) -> bool;
 	fn jj_3_r_348(&mut self) -> bool;
-	fn jj_3_r_378(&self) -> bool;
-	fn jj_3_r_333(&self) -> bool;
+	fn jj_3_r_378(&mut self) -> bool;
+	fn jj_3_r_333(&mut self) -> bool;
 	fn jj_3_r_505(&mut self) -> bool;
 	fn jj_3_r_413(&mut self) -> bool;
-	fn jj_3_r_334(&self) -> bool;
-	fn jj_3_r_436(&self) -> bool;
+	fn jj_3_r_334(&mut self) -> bool;
+	fn jj_3_r_436(&mut self) -> bool;
 	fn jj_3_r_335(&mut self) -> bool;
 	fn jj_3_r_513(&mut self) -> bool;
 	fn jj_3_r_350(&mut self) -> bool;
-	fn jj_3_r_455(&self) -> bool;
+	fn jj_3_r_455(&mut self) -> bool;
 	fn jj_3_r_456(&mut self) -> bool;
-	fn jj_3_r_371(&self) -> bool;
-	fn jj_3_r_414(&self) -> bool;
-	fn jj_3_r_470(&self) -> bool;
-	fn jj_3_r_517(&self) -> bool;
+	fn jj_3_r_371(&mut self) -> bool;
+	fn jj_3_r_414(&mut self) -> bool;
+	fn jj_3_r_470(&mut self) -> bool;
+	fn jj_3_r_517(&mut self) -> bool;
 	fn jj_3_r_372(&mut self) -> bool;
-	fn jj_3_r_457(&self) -> bool;
-	fn jj_3_3(&self) -> bool;
-	fn jj_3_51(&self) -> bool;
+	fn jj_3_r_457(&mut self) -> bool;
+	fn jj_3_3(&mut self) -> bool;
+	fn jj_3_51(&mut self) -> bool;
 	fn jj_3_r_65(&mut self) -> bool;
-	fn jj_3_r_140(&self) -> bool;
-	fn jj_3_r_506(&self) -> bool;
-	fn jj_3_r_514(&self) -> bool;
-	fn jj_3_r_293(&self) -> bool;
+	fn jj_3_r_140(&mut self) -> bool;
+	fn jj_3_r_506(&mut self) -> bool;
+	fn jj_3_r_514(&mut self) -> bool;
+	fn jj_3_r_293(&mut self) -> bool;
 	fn jj_3_r_379(&mut self) -> bool;
-	fn jj_3_r_122(&self) -> bool;
-	fn jj_3_r_437(&self) -> bool;
+	fn jj_3_r_122(&mut self) -> bool;
+	fn jj_3_r_437(&mut self) -> bool;
 	fn jj_3_r_370(&mut self) -> bool;
 	fn jj_3_52(&mut self) -> bool;
-	fn jj_3_r_402(&self) -> bool;
-	fn jj_3_r_125(&self) -> bool;
+	fn jj_3_r_402(&mut self) -> bool;
+	fn jj_3_r_125(&mut self) -> bool;
 	fn jj_3_r_405(&mut self) -> bool;
-	fn jj_3_68(&self) -> bool;
-	fn jj_3_4(&self) -> bool;
+	fn jj_3_68(&mut self) -> bool;
+	fn jj_3_4(&mut self) -> bool;
 	fn jj_3_r_406(&mut self) -> bool;
 	fn jj_3_r_93(&mut self) -> bool;
-	fn jj_3_r_447(&self) -> bool;
+	fn jj_3_r_447(&mut self) -> bool;
 	fn jj_3_r_150(&mut self) -> bool;
-	fn jj_3_r_218(&self) -> bool;
-	fn jj_3_r_219(&self) -> bool;
-	fn jj_3_r_220(&self) -> bool;
+	fn jj_3_r_218(&mut self) -> bool;
+	fn jj_3_r_219(&mut self) -> bool;
+	fn jj_3_r_220(&mut self) -> bool;
 	fn jj_3_r_440(&mut self) -> bool;
-	fn jj_3_21(&self) -> bool;
-	fn jj_3_69(&self) -> bool;
+	fn jj_3_21(&mut self) -> bool;
+	fn jj_3_69(&mut self) -> bool;
 	fn jj_3_r_232(&mut self) -> bool;
 	fn jj_3_r_430(&mut self) -> bool;
-	fn jj_3_53(&self) -> bool;
-	fn jj_3_54(&self) -> bool;
+	fn jj_3_53(&mut self) -> bool;
+	fn jj_3_54(&mut self) -> bool;
 	fn jj_3_r_129(&mut self) -> bool;
 	fn jj_3_r_465(&mut self) -> bool;
-	fn jj_3_55(&self) -> bool;
-	fn jj_3_r_275(&self) -> bool;
-	fn jj_3_r_276(&self) -> bool;
-	fn jj_3_r_277(&self) -> bool;
+	fn jj_3_55(&mut self) -> bool;
+	fn jj_3_r_275(&mut self) -> bool;
+	fn jj_3_r_276(&mut self) -> bool;
+	fn jj_3_r_277(&mut self) -> bool;
 	fn jj_3_5(&mut self) -> bool;
-	fn jj_3_r_278(&self) -> bool;
-	fn jj_3_r_474(&self) -> bool;
-	fn jj_3_r_279(&self) -> bool;
-	fn jj_3_r_280(&self) -> bool;
-	fn jj_3_r_475(&self) -> bool;
-	fn jj_3_r_281(&self) -> bool;
-	fn jj_3_r_282(&self) -> bool;
-	fn jj_3_r_283(&self) -> bool;
-	fn jj_3_r_68(&self) -> bool;
-	fn jj_3_r_284(&self) -> bool;
-	fn jj_3_r_285(&self) -> bool;
+	fn jj_3_r_278(&mut self) -> bool;
+	fn jj_3_r_474(&mut self) -> bool;
+	fn jj_3_r_279(&mut self) -> bool;
+	fn jj_3_r_280(&mut self) -> bool;
+	fn jj_3_r_475(&mut self) -> bool;
+	fn jj_3_r_281(&mut self) -> bool;
+	fn jj_3_r_282(&mut self) -> bool;
+	fn jj_3_r_283(&mut self) -> bool;
+	fn jj_3_r_68(&mut self) -> bool;
+	fn jj_3_r_284(&mut self) -> bool;
+	fn jj_3_r_285(&mut self) -> bool;
 	fn jj_3_r_331(&mut self) -> bool;
-	fn jj_3_r_69(&self) -> bool;
-	fn jj_3_r_286(&self) -> bool;
+	fn jj_3_r_69(&mut self) -> bool;
+	fn jj_3_r_286(&mut self) -> bool;
 	fn jj_3_r_135(&mut self) -> bool;
-	fn jj_3_r_287(&self) -> bool;
-	fn jj_3_r_70(&self) -> bool;
-	fn jj_3_r_288(&self) -> bool;
-	fn jj_3_r_368(&self) -> bool;
-	fn jj_3_r_71(&self) -> bool;
+	fn jj_3_r_287(&mut self) -> bool;
+	fn jj_3_r_70(&mut self) -> bool;
+	fn jj_3_r_288(&mut self) -> bool;
+	fn jj_3_r_368(&mut self) -> bool;
+	fn jj_3_r_71(&mut self) -> bool;
 	fn jj_3_r_109(&mut self) -> bool;
-	fn jj_3_r_72(&self) -> bool;
-	fn jj_3_r_205(&self) -> bool;
-	fn jj_3_r_179(&self) -> bool;
-	fn jj_3_r_73(&self) -> bool;
-	fn jj_3_r_74(&self) -> bool;
-	fn jj_3_70(&self) -> bool;
-	fn jj_3_r_75(&self) -> bool;
-	fn jj_3_r_180(&self) -> bool;
-	fn jj_3_r_76(&self) -> bool;
-	fn jj_3_r_206(&self) -> bool;
-	fn jj_3_r_77(&self) -> bool;
+	fn jj_3_r_72(&mut self) -> bool;
+	fn jj_3_r_205(&mut self) -> bool;
+	fn jj_3_r_179(&mut self) -> bool;
+	fn jj_3_r_73(&mut self) -> bool;
+	fn jj_3_r_74(&mut self) -> bool;
+	fn jj_3_70(&mut self) -> bool;
+	fn jj_3_r_75(&mut self) -> bool;
+	fn jj_3_r_180(&mut self) -> bool;
+	fn jj_3_r_76(&mut self) -> bool;
+	fn jj_3_r_206(&mut self) -> bool;
+	fn jj_3_r_77(&mut self) -> bool;
 	fn jj_3_r_127(&mut self) -> bool;
-	fn jj_3_34(&self) -> bool;
-	fn jj_3_r_78(&self) -> bool;
-	fn jj_3_r_79(&self) -> bool;
-	fn jj_3_r_200(&self) -> bool;
-	fn jj_3_r_80(&self) -> bool;
+	fn jj_3_34(&mut self) -> bool;
+	fn jj_3_r_78(&mut self) -> bool;
+	fn jj_3_r_79(&mut self) -> bool;
+	fn jj_3_r_200(&mut self) -> bool;
+	fn jj_3_r_80(&mut self) -> bool;
 	fn jj_3_r_112(&mut self) -> bool;
-	fn jj_3_r_81(&self) -> bool;
-	fn jj_3_r_82(&self) -> bool;
+	fn jj_3_r_81(&mut self) -> bool;
+	fn jj_3_r_82(&mut self) -> bool;
 	fn jj_3_r_380(&mut self) -> bool;
-	fn jj_3_r_83(&self) -> bool;
+	fn jj_3_r_83(&mut self) -> bool;
 	fn jj_3_r_111(&mut self) -> bool;
 	fn jj_3_r_182(&self) -> bool;
-	fn jj_3_r_407(&self) -> bool;
-	fn jj_3_r_408(&self) -> bool;
-	fn jj_3_r_126(&self) -> bool;
+	fn jj_3_r_407(&mut self) -> bool;
+	fn jj_3_r_408(&mut self) -> bool;
+	fn jj_3_r_126(&mut self) -> bool;
 	fn jj_3_r_181(&self) -> bool;
 	fn jj_3_r_332(&mut self) -> bool;
-	fn jj_3_35(&self) -> bool;
-	fn jj_3_r_369(&self) -> bool;
+	fn jj_3_35(&mut self) -> bool;
+	fn jj_3_r_369(&mut self) -> bool;
 	fn jj_3_r_103(&mut self) -> bool;
-	fn jj_3_r_107(&self) -> bool;
-	fn jj_3_r_164(&self) -> bool;
-	fn jj_3_r_149(&self) -> bool;
-	fn jj_3_71(&self) -> bool;
+	fn jj_3_r_107(&mut self) -> bool;
+	fn jj_3_r_164(&mut self) -> bool;
+	fn jj_3_r_149(&mut self) -> bool;
+	fn jj_3_71(&mut self) -> bool;
 	fn jj_3_r_119(&mut self) -> bool;
 	fn jj_3_r_231(&mut self) -> bool;
-	fn jj_3_r_235(&self) -> bool;
-	fn jj_3_r_195(&self) -> bool;
-	fn jj_3_r_273(&self) -> bool;
-	fn jj_3_r_274(&self) -> bool;
-	fn jj_3_r_311(&self) -> bool;
-	fn jj_3_r_312(&self) -> bool;
-	fn jj_3_r_313(&self) -> bool;
-	fn jj_3_r_314(&self) -> bool;
-	fn jj_3_r_108(&self) -> bool;
-	fn jj_3_r_97(&self) -> bool;
+	fn jj_3_r_235(&mut self) -> bool;
+	fn jj_3_r_195(&mut self) -> bool;
+	fn jj_3_r_273(&mut self) -> bool;
+	fn jj_3_r_274(&mut self) -> bool;
+	fn jj_3_r_311(&mut self) -> bool;
+	fn jj_3_r_312(&mut self) -> bool;
+	fn jj_3_r_313(&mut self) -> bool;
+	fn jj_3_r_314(&mut self) -> bool;
+	fn jj_3_r_108(&mut self) -> bool;
+	fn jj_3_r_97(&mut self) -> bool;
 	fn jj_3_r_292(&mut self) -> bool;
 	fn jj_3_r_142(&mut self) -> bool;
 	fn jj_3_r_100(&mut self) -> bool;
 	fn jj_3_r_351(&mut self) -> bool;
 	fn jj_3_r_153(&mut self) -> bool;
 	fn jj_3_r_255(&mut self) -> bool;
-	fn jj_3_r_222(&self) -> bool;
-	fn jj_3_r_381(&self) -> bool;
-	fn jj_3_r_156(&self) -> bool;
-	fn jj_3_r_315(&self) -> bool;
-	fn jj_3_r_256(&self) -> bool;
-	fn jj_3_r_157(&self) -> bool;
+	fn jj_3_r_222(&mut self) -> bool;
+	fn jj_3_r_381(&mut self) -> bool;
+	fn jj_3_r_156(&mut self) -> bool;
+	fn jj_3_r_315(&mut self) -> bool;
+	fn jj_3_r_256(&mut self) -> bool;
+	fn jj_3_r_157(&mut self) -> bool;
 	fn jj_3_72(&mut self) -> bool;
-	fn jj_3_22(&self) -> bool;
+	fn jj_3_22(&mut self) -> bool;
 	fn jj_3_r_139(&mut self) -> bool;
 	fn jj_3_r_257(&self) -> bool;
 	fn jj_3_56(&mut self) -> bool;
-	fn jj_3_r_158(&self) -> bool;
-	fn jj_3_r_137(&self) -> bool;
-	fn jj_3_r_211(&self) -> bool;
-	fn jj_3_73(&self) -> bool;
-	fn jj_3_r_212(&self) -> bool;
-	fn jj_3_r_159(&self) -> bool;
+	fn jj_3_r_158(&mut self) -> bool;
+	fn jj_3_r_137(&mut self) -> bool;
+	fn jj_3_r_211(&mut self) -> bool;
+	fn jj_3_73(&mut self) -> bool;
+	fn jj_3_r_212(&mut self) -> bool;
+	fn jj_3_r_159(&mut self) -> bool;
 	fn jj_3_57(&mut self) -> bool;
-	fn jj_3_r_160(&self) -> bool;
+	fn jj_3_r_160(&mut self) -> bool;
 	fn jj_3_r_441(&mut self) -> bool;
-	fn jj_3_58(&self) -> bool;
-	fn jj_3_59(&self) -> bool;
+	fn jj_3_58(&mut self) -> bool;
+	fn jj_3_59(&mut self) -> bool;
 	fn jj_3_r_473(&mut self) -> bool;
 	fn jj_3_r_365(&mut self) -> bool;
-	fn jj_3_60(&self) -> bool;
-	fn jj_3_r_161(&self) -> bool;
-	fn jj_3_r_162(&self) -> bool;
-	fn jj_3_r_484(&self) -> bool;
-	fn jj_3_r_399(&self) -> bool;
+	fn jj_3_60(&mut self) -> bool;
+	fn jj_3_r_161(&mut self) -> bool;
+	fn jj_3_r_162(&mut self) -> bool;
+	fn jj_3_r_484(&mut self) -> bool;
+	fn jj_3_r_399(&mut self) -> bool;
 	fn jj_3_r_412(&mut self) -> bool;
-	fn jj_3_r_485(&self) -> bool;
-	fn jj_3_61(&self) -> bool;
-	fn jj_3_r_435(&self) -> bool;
+	fn jj_3_r_485(&mut self) -> bool;
+	fn jj_3_61(&mut self) -> bool;
+	fn jj_3_r_435(&mut self) -> bool;
 	fn jj_3_r_131(&mut self) -> bool;
-	fn jj_3_36(&self) -> bool;
+	fn jj_3_36(&mut self) -> bool;
 	fn jj_3_r_363(&mut self) -> bool;
 	fn jj_3_r_454(&mut self) -> bool;
-	fn jj_3_r_476(&self) -> bool;
-	fn jj_3_r_201(&self) -> bool;
-	fn jj_3_r_469(&self) -> bool;
-	fn jj_3_r_130(&self) -> bool;
-	fn jj_3_r_398(&self) -> bool;
-	fn jj_3_r_336(&self) -> bool;
+	fn jj_3_r_476(&mut self) -> bool;
+	fn jj_3_r_201(&mut self) -> bool;
+	fn jj_3_r_469(&mut self) -> bool;
+	fn jj_3_r_130(&mut self) -> bool;
+	fn jj_3_r_398(&mut self) -> bool;
+	fn jj_3_r_336(&mut self) -> bool;
 	fn jj_3_r_460(&mut self) -> bool;
 	fn jj_3_r_483(&mut self) -> bool;
 	fn jj_3_r_253(&mut self) -> bool;
-	fn jj_3_r_309(&self) -> bool;
-	fn jj_3_r_488(&self) -> bool;
+	fn jj_3_r_309(&mut self) -> bool;
+	fn jj_3_r_488(&mut self) -> bool;
 	fn jj_3_r_132(&mut self) -> bool;
 	fn jj_3_r_358(&mut self) -> bool;
-	fn jj_3_r_489(&self) -> bool;
+	fn jj_3_r_489(&mut self) -> bool;
 	fn jj_3_r_138(&mut self) -> bool;
-	fn jj_3_r_490(&self) -> bool;
-	fn jj_3_r_491(&self) -> bool;
+	fn jj_3_r_490(&mut self) -> bool;
+	fn jj_3_r_491(&mut self) -> bool;
 	fn jj_3_r_202(&mut self) -> bool;
-	fn jj_3_r_391(&self) -> bool;
-	fn jj_3_r_208(&self) -> bool;
-	fn jj_3_r_392(&self) -> bool;
-	fn jj_3_r_243(&self) -> bool;
-	fn jj_3_r_209(&self) -> bool;
+	fn jj_3_r_391(&mut self) -> bool;
+	fn jj_3_r_208(&mut self) -> bool;
+	fn jj_3_r_392(&mut self) -> bool;
+	fn jj_3_r_243(&mut self) -> bool;
+	fn jj_3_r_209(&mut self) -> bool;
 	fn jj_3_r_203(&mut self) -> bool;
-	fn jj_3_r_210(&self) -> bool;
+	fn jj_3_r_210(&mut self) -> bool;
 	fn jj_3_24(&mut self) -> bool;
-	fn jj_3_74(&self) -> bool;
-	fn jj_3_r_245(&self) -> bool;
-	fn jj_3_r_99(&self) -> bool;
-	fn jj_3_r_246(&self) -> bool;
+	fn jj_3_74(&mut self) -> bool;
+	fn jj_3_r_245(&mut self) -> bool;
+	fn jj_3_r_99(&mut self) -> bool;
+	fn jj_3_r_246(&mut self) -> bool;
 	fn jj_3_r_337(&mut self) -> bool;
 	fn jj_3_r_472(&mut self) -> bool;
 	fn jj_3_r_364(&mut self) -> bool;
-	fn jj_3_23(&self) -> bool;
-	fn jj_3_62(&self) -> bool;
+	fn jj_3_23(&mut self) -> bool;
+	fn jj_3_62(&mut self) -> bool;
 	fn jj_3_37(&mut self) -> bool;
 	fn jj_3_r_252(&mut self) -> bool;
-	fn jj_3_r_477(&self) -> bool;
-	fn jj_3_r_373(&self) -> bool;
+	fn jj_3_r_477(&mut self) -> bool;
+	fn jj_3_r_373(&mut self) -> bool;
 	fn jj_3_r_374(&mut self) -> bool;
-	fn jj_3_r_110(&self) -> bool;
-	fn jj_3_38(&self) -> bool;
+	fn jj_3_r_110(&mut self) -> bool;
+	fn jj_3_38(&mut self) -> bool;
 	fn jj_3_r_424(&mut self) -> bool;
-	fn jj_3_39(&self) -> bool;
+	fn jj_3_39(&mut self) -> bool;
 	fn jj_3_r_404(&mut self) -> bool;
-	fn jj_3_r_427(&self) -> bool;
-	fn jj_3_r_428(&self) -> bool;
-	fn jj_3_75(&self) -> bool;
-	fn jj_3_r_429(&self) -> bool;
+	fn jj_3_r_427(&mut self) -> bool;
+	fn jj_3_r_428(&mut self) -> bool;
+	fn jj_3_75(&mut self) -> bool;
+	fn jj_3_r_429(&mut self) -> bool;
 	fn jj_3_r_482(&mut self) -> bool;
 	fn jj_3_r_217(&mut self) -> bool;
 	fn jj_3_r_498(&mut self) -> bool;
-	fn jj_3_25(&self) -> bool;
-	fn jj_3_r_411(&self) -> bool;
-	fn jj_3_r_501(&self) -> bool;
+	fn jj_3_25(&mut self) -> bool;
+	fn jj_3_r_411(&mut self) -> bool;
+	fn jj_3_r_501(&mut self) -> bool;
 	fn jj_3_r_410(&mut self) -> bool;
-	fn jj_3_r_502(&self) -> bool;
-	fn jj_3_r_448(&self) -> bool;
+	fn jj_3_r_502(&mut self) -> bool;
+	fn jj_3_r_448(&mut self) -> bool;
 	fn jj_3_r_449(&mut self) -> bool;
-	fn jj_3_6(&self) -> bool;
+	fn jj_3_6(&mut self) -> bool;
 	fn jj_3_r_338(&mut self) -> bool;
 	fn jj_3_r_450(&mut self) -> bool;
 	fn jj_3_r_90(&mut self) -> bool;
 	fn jj_3_r_487(&mut self) -> bool;
-	fn jj_3_r_148(&self) -> bool;
+	fn jj_3_r_148(&mut self) -> bool;
 	fn jj_3_r_466(&mut self) -> bool;
-	fn jj_3_r_480(&self) -> bool;
-	fn jj_3_r_503(&self) -> bool;
+	fn jj_3_r_480(&mut self) -> bool;
+	fn jj_3_r_503(&mut self) -> bool;
 	fn jj_3_r_500(&mut self) -> bool;
 	fn jj_3_r_451(&mut self) -> bool;
-	fn jj_3_r_508(&self) -> bool;
+	fn jj_3_r_508(&mut self) -> bool;
 	fn jj_3_r_467(&mut self) -> bool;
-	fn jj_3_r_481(&self) -> bool;
-	fn jj_3_r_509(&self) -> bool;
-	fn jj_3_r_510(&self) -> bool;
+	fn jj_3_r_481(&mut self) -> bool;
+	fn jj_3_r_509(&mut self) -> bool;
+	fn jj_3_r_510(&mut self) -> bool;
 	fn jj_3_r_88(&mut self) -> bool;
-	fn jj_3_r_145(&self) -> bool;
+	fn jj_3_r_145(&mut self) -> bool;
 	fn jj_3_r_84(&mut self) -> bool;
-	fn jj_3_r_146(&self) -> bool;
-	fn jj_3_r_143(&self) -> bool;
-	fn jj_3_r_478(&self) -> bool;
-	fn jj_3_r_479(&self) -> bool;
+	fn jj_3_r_146(&mut self) -> bool;
+	fn jj_3_r_143(&mut self) -> bool;
+	fn jj_3_r_478(&mut self) -> bool;
+	fn jj_3_r_479(&mut self) -> bool;
 	fn jj_3_26(&mut self) -> bool;
-	fn jj_3_r_101(&self) -> bool;
+	fn jj_3_r_101(&mut self) -> bool;
 	fn jj_3_r_355(&mut self) -> bool;
 	fn jj_3_r_204(&mut self) -> bool;
-	fn jj_3_r_247(&self) -> bool;
-	fn jj_3_r_248(&self) -> bool;
-	fn jj_3_r_382(&self) -> bool;
+	fn jj_3_r_247(&mut self) -> bool;
+	fn jj_3_r_248(&mut self) -> bool;
+	fn jj_3_r_382(&mut self) -> bool;
 	fn jj_3_r_249(&mut self) -> bool;
 	fn jj_3_r_486(&mut self) -> bool;
-	fn jj_3_r_306(&self) -> bool;
-	fn jj_3_r_307(&self) -> bool;
-	fn jj_3_r_492(&self) -> bool;
-	fn jj_3_r_250(&self) -> bool;
-	fn jj_3_r_493(&self) -> bool;
-	fn jj_3_r_494(&self) -> bool;
+	fn jj_3_r_306(&mut self) -> bool;
+	fn jj_3_r_307(&mut self) -> bool;
+	fn jj_3_r_492(&mut self) -> bool;
+	fn jj_3_r_250(&mut self) -> bool;
+	fn jj_3_r_493(&mut self) -> bool;
+	fn jj_3_r_494(&mut self) -> bool;
 	fn jj_3_r_216(&mut self) -> bool;
-	fn jj_3_r_495(&self) -> bool;
-	fn jj_3_76(&self) -> bool;
-	fn jj_3_r_496(&self) -> bool;
-	fn jj_3_77(&self) -> bool;
+	fn jj_3_r_495(&mut self) -> bool;
+	fn jj_3_76(&mut self) -> bool;
+	fn jj_3_r_496(&mut self) -> bool;
+	fn jj_3_77(&mut self) -> bool;
 	fn jj_3_r_144(&mut self) -> bool;
-	fn jj_3_r_497(&self) -> bool;
+	fn jj_3_r_497(&mut self) -> bool;
 	fn jj_3_r_259(&mut self) -> bool;
-	fn jj_3_r_133(&self) -> bool;
-	fn jj_3_78(&self) -> bool;
+	fn jj_3_r_133(&mut self) -> bool;
+	fn jj_3_78(&mut self) -> bool;
 	fn jj_3_r_260(&mut self) -> bool;
-	fn jj_3_r_317(&self) -> bool;
-	fn jj_3_r_215(&self) -> bool;
-	fn jj_3_r_102(&self) -> bool;
-	fn jj_3_r_318(&self) -> bool;
-	fn jj_3_27(&self) -> bool;
-	fn jj_3_r_305(&self) -> bool;
+	fn jj_3_r_317(&mut self) -> bool;
+	fn jj_3_r_215(&mut self) -> bool;
+	fn jj_3_r_102(&mut self) -> bool;
+	fn jj_3_r_318(&mut self) -> bool;
+	fn jj_3_27(&mut self) -> bool;
+	fn jj_3_r_305(&mut self) -> bool;
 	fn jj_3_r_409(&mut self) -> bool;
-	fn jj_3_28(&self) -> bool;
-	fn jj_3_r_147(&self) -> bool;
+	fn jj_3_28(&mut self) -> bool;
+	fn jj_3_r_147(&mut self) -> bool;
 	fn jj_3_r_431(&mut self) -> bool;
 	fn jj_3_r_499(&mut self) -> bool;
-	fn jj_3_r_507(&self) -> bool;
+	fn jj_3_r_507(&mut self) -> bool;
 	fn jj_3_r_214(&mut self) -> bool;
-	fn jj_3_r_258(&self) -> bool;
+	fn jj_3_r_258(&mut self) -> bool;
 	fn jj_3_r_237(&mut self) -> bool;
-	fn jj_3_64(&self) -> bool;
+	fn jj_3_64(&mut self) -> bool;
 	fn jj_3_r_294(&mut self) -> bool;
-	fn jj_3_r_352(&self) -> bool;
+	fn jj_3_r_352(&mut self) -> bool;
 	fn jj_3_r_442(&mut self) -> bool;
-	fn jj_3_r_295(&self) -> bool;
-	fn jj_3_r_353(&self) -> bool;
-	fn jj_3_r_296(&self) -> bool;
-	fn jj_3_r_308(&self) -> bool;
-	fn jj_3_r_297(&self) -> bool;
-	fn jj_3_r_461(&self) -> bool;
-	fn jj_3_65(&self) -> bool;
-	fn jj_3_r_462(&self) -> bool;
+	fn jj_3_r_295(&mut self) -> bool;
+	fn jj_3_r_353(&mut self) -> bool;
+	fn jj_3_r_296(&mut self) -> bool;
+	fn jj_3_r_308(&mut self) -> bool;
+	fn jj_3_r_297(&mut self) -> bool;
+	fn jj_3_r_461(&mut self) -> bool;
+	fn jj_3_65(&mut self) -> bool;
+	fn jj_3_r_462(&mut self) -> bool;
 	fn jj_3_r_443(&mut self) -> bool;
-	fn jj_3_40(&self) -> bool;
-	fn jj_3_r_515(&self) -> bool;
-	fn jj_3_r_432(&self) -> bool;
-	fn jj_3_63(&self) -> bool;
-	fn jj_3_r_433(&self) -> bool;
-	fn jj_3_r_463(&self) -> bool;
+	fn jj_3_40(&mut self) -> bool;
+	fn jj_3_r_515(&mut self) -> bool;
+	fn jj_3_r_432(&mut self) -> bool;
+	fn jj_3_63(&mut self) -> bool;
+	fn jj_3_r_433(&mut self) -> bool;
+	fn jj_3_r_463(&mut self) -> bool;
 	fn jj_3_r_316(&mut self) -> bool;
 	fn jj_3_r_163(&mut self) -> bool;
 	fn jj_3_r_434(&mut self) -> bool;
-	fn jj_3_29(&self) -> bool;
+	fn jj_3_29(&mut self) -> bool;
 	fn jj_3_r_354(&mut self) -> bool;
-	fn jj_3_r_366(&self) -> bool;
-	fn jj_3_r_444(&self) -> bool;
+	fn jj_3_r_366(&mut self) -> bool;
+	fn jj_3_r_444(&mut self) -> bool;
 	fn jj_3_41(&mut self) -> bool;
 	fn jj_3_30(&mut self) -> bool;
-	fn jj_3_31(&self) -> bool;
-	fn jj_3_r_445(&self) -> bool;
-	fn jj_3_r_114(&self) -> bool;
-	fn jj_3_r_115(&self) -> bool;
-	fn jj_3_r_446(&self) -> bool;
+	fn jj_3_31(&mut self) -> bool;
+	fn jj_3_r_445(&mut self) -> bool;
+	fn jj_3_r_114(&mut self) -> bool;
+	fn jj_3_r_115(&mut self) -> bool;
+	fn jj_3_r_446(&mut self) -> bool;
 	fn jj_3_r_104(&mut self) -> bool;
 	fn jj_3_r_113(&mut self) -> bool;
 	fn jj_3_r_165(&mut self) -> bool;
 	fn jj_3_r_124(&mut self) -> bool;
-	fn jj_3_79(&self) -> bool;
-	fn jj_3_r_272(&self) -> bool;
-	fn jj_3_r_464(&self) -> bool;
+	fn jj_3_79(&mut self) -> bool;
+	fn jj_3_r_272(&mut self) -> bool;
+	fn jj_3_r_464(&mut self) -> bool;
 	fn jj_3_r_199(&mut self) -> bool;
-	fn jj_3_r_241(&self) -> bool;
-	fn jj_3_42(&self) -> bool;
+	fn jj_3_r_241(&mut self) -> bool;
+	fn jj_3_42(&mut self) -> bool;
 	fn jj_3_r_183(&mut self) -> bool;
 	fn jj_3_r_233(&mut self) -> bool;
-	fn jj_3_r_236(&self) -> bool;
+	fn jj_3_r_236(&mut self) -> bool;
 	fn jj_3_r_213(&mut self) -> bool;
-	fn jj_3_r_289(&self) -> bool;
-	fn jj_3_r_290(&self) -> bool;
+	fn jj_3_r_289(&mut self) -> bool;
+	fn jj_3_r_290(&mut self) -> bool;
 	fn jj_3_r_254(&mut self) -> bool;
-	fn jj_3_r_310(&self) -> bool;
+	fn jj_3_r_310(&mut self) -> bool;
 	fn jj_3_r_339(&mut self) -> bool;
 	fn jj_3_r_349(&mut self) -> bool;
-	fn jj_3_r_504(&self) -> bool;
+	fn jj_3_r_504(&mut self) -> bool;
 	fn jj_3_r_403(&mut self) -> bool;
-	fn jj_3_r_425(&self) -> bool;
+	fn jj_3_r_425(&mut self) -> bool;
 	fn jj_3_r_251(&mut self) -> bool;
-	fn jj_3_r_426(&self) -> bool;
-	fn jj_3_43(&self) -> bool;
+	fn jj_3_r_426(&mut self) -> bool;
+	fn jj_3_43(&mut self) -> bool;
 	fn jj_3_r_98(&mut self) -> bool;
-	fn jj_3_r_340(&self) -> bool;
+	fn jj_3_r_340(&mut self) -> bool;
 	fn jj_3_r_362(&mut self) -> bool;
-	fn jj_3_r_155(&self) -> bool;
-	fn jj_3_13(&self) -> bool;
+	fn jj_3_r_155(&mut self) -> bool;
+	fn jj_3_13(&mut self) -> bool;
 	fn jj_3_r_116(&mut self) -> bool;
 	fn jj_3_r_395(&mut self) -> bool;
-	fn jj_3_44(&self) -> bool;
-	fn jj_3_80(&self) -> bool;
-	fn jj_3_r_184(&self) -> bool;
-	fn jj_3_r_415(&self) -> bool;
-	fn jj_3_r_185(&self) -> bool;
-	fn jj_3_r_341(&self) -> bool;
-	fn jj_3_r_416(&self) -> bool;
-	fn jj_3_r_186(&self) -> bool;
+	fn jj_3_44(&mut self) -> bool;
+	fn jj_3_80(&mut self) -> bool;
+	fn jj_3_r_184(&mut self) -> bool;
+	fn jj_3_r_415(&mut self) -> bool;
+	fn jj_3_r_185(&mut self) -> bool;
+	fn jj_3_r_341(&mut self) -> bool;
+	fn jj_3_r_416(&mut self) -> bool;
+	fn jj_3_r_186(&mut self) -> bool;
 	fn jj_3_r_154(&mut self) -> bool;
-	fn jj_3_r_187(&self) -> bool;
-	fn jj_3_r_417(&self) -> bool;
-	fn jj_3_r_188(&self) -> bool;
-	fn jj_3_r_418(&self) -> bool;
-	fn jj_3_r_189(&self) -> bool;
-	fn jj_3_r_223(&self) -> bool;
-	fn jj_3_r_190(&self) -> bool;
-	fn jj_3_7(&self) -> bool;
-	fn jj_3_r_224(&self) -> bool;
-	fn jj_3_r_419(&self) -> bool;
-	fn jj_3_r_191(&self) -> bool;
+	fn jj_3_r_187(&mut self) -> bool;
+	fn jj_3_r_417(&mut self) -> bool;
+	fn jj_3_r_188(&mut self) -> bool;
+	fn jj_3_r_418(&mut self) -> bool;
+	fn jj_3_r_189(&mut self) -> bool;
+	fn jj_3_r_223(&mut self) -> bool;
+	fn jj_3_r_190(&mut self) -> bool;
+	fn jj_3_7(&mut self) -> bool;
+	fn jj_3_r_224(&mut self) -> bool;
+	fn jj_3_r_419(&mut self) -> bool;
+	fn jj_3_r_191(&mut self) -> bool;
 	fn jj_3_r_225(&mut self) -> bool;
-	fn jj_3_8(&self) -> bool;
-	fn jj_3_r_420(&self) -> bool;
-	fn jj_3_9(&self) -> bool;
-	fn jj_3_r_421(&self) -> bool;
+	fn jj_3_8(&mut self) -> bool;
+	fn jj_3_r_420(&mut self) -> bool;
+	fn jj_3_9(&mut self) -> bool;
+	fn jj_3_r_421(&mut self) -> bool;
 	fn jj_3_r_262(&mut self) -> bool;
-	fn jj_3_r_422(&self) -> bool;
+	fn jj_3_r_422(&mut self) -> bool;
 	fn jj_3_10(&mut self) -> bool;
-	fn jj_3_r_327(&self) -> bool;
-	fn jj_3_r_85(&self) -> bool;
-	fn jj_3_r_328(&self) -> bool;
+	fn jj_3_r_327(&mut self) -> bool;
+	fn jj_3_r_85(&mut self) -> bool;
+	fn jj_3_r_328(&mut self) -> bool;
 	fn jj_3_11(&mut self) -> bool;
 	fn jj_3_r_121(&mut self) -> bool;
-	fn jj_3_r_87(&self) -> bool;
+	fn jj_3_r_87(&mut self) -> bool;
 	fn jj_3_12(&mut self) -> bool;
-	fn jj_3_r_197(&self) -> bool;
+	fn jj_3_r_197(&mut self) -> bool;
 	fn jj_3_r_263(&mut self) -> bool;
 	fn jj_3_r_342(&mut self) -> bool;
-	fn jj_3_r_198(&self) -> bool;
-	fn jj_3_r_329(&self) -> bool;
-	fn jj_3_r_330(&self) -> bool;
+	fn jj_3_r_198(&mut self) -> bool;
+	fn jj_3_r_329(&mut self) -> bool;
+	fn jj_3_r_330(&mut self) -> bool;
 	fn jj_3_r_226(&mut self) -> bool;
-	fn jj_3_r_396(&self) -> bool;
+	fn jj_3_r_396(&mut self) -> bool;
 	fn jj_3_r_438(&mut self) -> bool;
-	fn jj_3_r_264(&self) -> bool;
-	fn jj_3_r_452(&self) -> bool;
-	fn jj_3_r_265(&self) -> bool;
+	fn jj_3_r_264(&mut self) -> bool;
+	fn jj_3_r_452(&mut self) -> bool;
+	fn jj_3_r_265(&mut self) -> bool;
 	fn jj_3_r_397(&mut self) -> bool;
 	fn jj_3_r_67(&mut self) -> bool;
-	fn jj_3_r_423(&self) -> bool;
-	fn jj_3_r_266(&self) -> bool;
+	fn jj_3_r_423(&mut self) -> bool;
+	fn jj_3_r_266(&mut self) -> bool;
 	fn jj_3_r_453(&mut self) -> bool;
-	fn jj_3_66(&self) -> bool;
-	fn jj_3_r_511(&self) -> bool;
-	fn jj_3_r_89(&self) -> bool;
-	fn jj_3_r_468(&self) -> bool;
-	fn jj_3_r_512(&self) -> bool;
-	fn jj_3_32(&self) -> bool;
-	fn jj_3_45(&self) -> bool;
-	fn jj_3_r_267(&self) -> bool;
-	fn jj_3_r_227(&self) -> bool;
-	fn jj_3_r_228(&self) -> bool;
-	fn jj_3_46(&self) -> bool;
+	fn jj_3_66(&mut self) -> bool;
+	fn jj_3_r_511(&mut self) -> bool;
+	fn jj_3_r_89(&mut self) -> bool;
+	fn jj_3_r_468(&mut self) -> bool;
+	fn jj_3_r_512(&mut self) -> bool;
+	fn jj_3_32(&mut self) -> bool;
+	fn jj_3_45(&mut self) -> bool;
+	fn jj_3_r_267(&mut self) -> bool;
+	fn jj_3_r_227(&mut self) -> bool;
+	fn jj_3_r_228(&mut self) -> bool;
+	fn jj_3_46(&mut self) -> bool;
 	fn jj_3_r_229(&mut self) -> bool;
-	fn jj_3_r_91(&self) -> bool;
-	fn jj_3_r_269(&self) -> bool;
-	fn jj_3_47(&self) -> bool;
-	fn jj_3_r_270(&self) -> bool;
+	fn jj_3_r_91(&mut self) -> bool;
+	fn jj_3_r_269(&mut self) -> bool;
+	fn jj_3_47(&mut self) -> bool;
+	fn jj_3_r_270(&mut self) -> bool;
 	fn jj_3_r_230(&mut self) -> bool;
-	fn jj_3_48(&self) -> bool;
-	fn jj_3_r_271(&self) -> bool;
+	fn jj_3_48(&mut self) -> bool;
+	fn jj_3_r_271(&mut self) -> bool;
 	fn jj_3_r_439(&mut self) -> bool;
-	fn jj_3_r_458(&self) -> bool;
+	fn jj_3_r_458(&mut self) -> bool;
 	fn jj_consume_token(&mut self, kind: i32) -> com::github::javaparser::token::Token;
 	fn jj_scan_token(&mut self, kind: i32) -> bool;
 	fn jj_ntk_f(&mut self) -> i32;
@@ -2579,7 +2579,7 @@ struct GeneratedJavaParser {
 	jj_rescan: bool = false,
 	jj_gc: i32 = 0,
 	jj_ls: com::github::javaparser::generated_java_parser::LookaheadSuccess,
-	jj_expentries: Vec<&[i32]>,
+	jj_expentries: java::util::List,
 	jj_expentry: &[i32],
 	jj_kind: i32 = -1,
 	jj_lasttokens: &[i32] = : [i32; 100] = [0; 100],
@@ -2590,7 +2590,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	fn get_token_source(&self) -> com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager { self.token_source }
 	/// Reinitialise.
 	/// @param sDSL String representation to be parsed
-	fn re_init(&self, s_d_s_l: String) { self.re_init(StringProvider::new(s_d_s_l)) }
+	fn re_init(&mut self, s_d_s_l: &java::lang::String) { self.re_init(StringProvider::new(s_d_s_l)) }
 	/* Returns the JavaParser specific token type of the last matched token */
 	fn token(&self) -> com::github::javaparser::java_token::JavaToken { self.token.javaToken }
 	/// @return the next Token.
@@ -2605,7 +2605,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	}
 	/// @param index index to be retrieved
 	/// @return the specific Token.
-	fn get_token(&self, index: i32) -> com::github::javaparser::token::Token {
+	fn get_token(&mut self, index: i32) -> com::github::javaparser::token::Token {
 		let mut t: Token = if self.jj_looking_ahead { self.jj_scanpos } else { self.token };
 		for i in 0..index {
 			if t.next == null {
@@ -2668,7 +2668,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	/// Workaround for rather complex ambiguity that lambda's create
 	fn generate_lambda(&self, mut ret: null, lambda_body: null)nullnull
 	/// Throws together an ArrayCreationExpr from a lot of pieces
-	fn juggle_array_creation(&self, range: null, level_ranges: null, type_: null, dimensions: null, array_annotations: null, array_initializer_expr: null)nullnull
+	fn juggle_array_creation(&self, range: null, level_ranges: null, r#type: null, dimensions: null, array_annotations: null, array_initializer_expr: null)nullnull
 	/// Throws together a Type, taking care of all the array brackets
 	fn juggle_array_type(&self, partial_type: null, additional_brackets: null)nullnull
 	/// This is the code from ParseException.initialise, modified to be more horizontal.
@@ -2686,11 +2686,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	fn get_current_token(&self) -> com::github::javaparser::token::Token { self.token }
 	/* Changes the amount by which the horizontal position is increased when a tab character is encountered.
 	        One by default.*/
-	fn set_tab_size(&self, size: i32) { self.jj_input_stream.set_tab_size(size) }
+	fn set_tab_size(&mut self, size: i32) { self.jj_input_stream.set_tab_size(size) }
 	fn compilation_unit(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		let mut package_declaration: PackageDeclaration = null;
 		let mut imports: NodeList<ImportDeclaration> = self.empty_node_list();
-		let mut in_: ImportDeclaration = null;
+		let mut r#in: ImportDeclaration = null;
 		let mut body_declarations: NodeList<BodyDeclaration<?>> = self.empty_node_list();
 		let mut modifier: ModifierHolder;
 		let mut body_declaration: BodyDeclaration<?> = null;
@@ -2816,11 +2816,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				}
 				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 					IMPORT => {
-						in_ = match self.import_declaration() {
+						r#in = match self.import_declaration() {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
 						};
-						imports = self.add(imports, in_);
+						imports = self.add(imports, r#in);
 					},
 					ABSTRACT => {
 					},
@@ -5296,7 +5296,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let variables: NodeList<VariableDeclarator> = NodeList<VariableDeclarator>::new();
 		let mut val: VariableDeclarator;
 		// Modifiers are already matched in the caller
-		partial_type = self.type_(&self.empty_node_list())?;
+		partial_type = self.r#type(&self.empty_node_list())?;
 		val = self.variable_declarator(partial_type)?;
 		variables.add(val);
 		'label_16: while true {
@@ -5332,7 +5332,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ArrayInitializer
 	/// }</pre>
 	fn variable_declarator(&mut self, partial_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
 		let mut init: Expression = null;
 		id = self.variable_declarator_id()?;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -5379,7 +5379,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut name: SimpleName;
 		let mut begin: JavaToken;
 		let mut array_bracket_pair: ArrayBracketPair;
-		let mut array_bracket_pairs: Vec<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
 		name = self.simple_name()?;
 		begin = self.token();
 		'label_17: while true {
@@ -5701,11 +5701,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// }</pre>
 	fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
-		let mut type_: Type;
+		let mut r#type: Type;
 		let mut name: SimpleName;
 		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
 		let mut array_bracket_pair: ArrayBracketPair;
-		let mut array_bracket_pairs: Vec<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
 		let mut throws_: NodeList<ReferenceType> = self.empty_node_list();
 		let mut body: BlockStmt = null;
 		let mut annotations: NodeList<AnnotationExpr>;
@@ -5724,8 +5724,8 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		annotations = self.annotations()?;
 		modifier.annotations.add_all(annotations);
 		begin = self.or_if_invalid(begin, &self.node_list_begin(annotations));
-		type_ = self.result_type(&self.empty_node_list())?;
-		begin = self.or_if_invalid(begin, type_);
+		r#type = self.result_type(&self.empty_node_list())?;
+		begin = self.or_if_invalid(begin, r#type);
 		name = self.simple_name()?;
 		parameters = self.parameters()?;
 		'label_19: while true {
@@ -5779,36 +5779,36 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				return Err(ParseException::new());
 			}
 		}
-		type_ = self.juggle_array_type(type_, array_bracket_pairs);
+		r#type = self.juggle_array_type(r#type, array_bracket_pairs);
 		{
 			if "" != null {
-				return MethodDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_parameters.list, type_, name, parameters.a, throws_, body, parameters.b);
+				return MethodDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_parameters.list, r#type, name, parameters.a, throws_, body, parameters.b);
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_reference_type(&self) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn annotated_reference_type(&mut self) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
 		let mut annotations: NodeList<AnnotationExpr>;
-		let mut type_: ReferenceType;
+		let mut r#type: ReferenceType;
 		annotations = self.annotations()?;
-		type_ = self.reference_type(annotations)?;
+		r#type = self.reference_type(annotations)?;
 		{
 			if "" != null {
-				return type_;
+				return r#type;
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_type(&self) -> com::github::javaparser::ast::type::type::Type {
+	fn annotated_type(&mut self) -> com::github::javaparser::ast::type::type::Type {
 		let mut annotations: NodeList<AnnotationExpr>;
-		let mut type_: Type;
+		let mut r#type: Type;
 		annotations = self.annotations()?;
-		type_ = self.type_(annotations)?;
+		r#type = self.r#type(annotations)?;
 		{
 			if "" != null {
-				return type_;
+				return r#type;
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -6129,7 +6129,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// }</pre>
 	fn inferred_lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Parameter> = null;
-		let mut id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
 		id = self.variable_declarator_id()?;
 		ret = self.add(ret, Parameter::new(&self.range(id.a, id.a), NodeList<Modifier>::new(), &self.empty_node_list(), UnknownType::new(), false, &self.empty_node_list(), id.a));
 		'label_23: while true {
@@ -6167,10 +6167,10 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut modifier: ModifierHolder;
 		let mut partial_type: Type;
 		let mut is_var_arg: bool = false;
-		let mut id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
 		let mut var_arg_annotations: NodeList<AnnotationExpr> = self.empty_node_list();
 		modifier = self.modifiers()?;
-		partial_type = self.type_(&self.empty_node_list())?;
+		partial_type = self.r#type(&self.empty_node_list())?;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			ELLIPSIS => {
 			},
@@ -6201,12 +6201,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter(&self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+	fn receiver_parameter(&mut self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
 		let mut partial_type: Type;
 		let mut id: Name;
 		let mut annotations: NodeList<AnnotationExpr> = self.empty_node_list();
 		annotations = self.annotations()?;
-		partial_type = self.type_(&self.empty_node_list())?;
+		partial_type = self.r#type(&self.empty_node_list())?;
 		id = self.receiver_parameter_id()?;
 		{
 			if "" != null {
@@ -6223,7 +6223,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter_id(&self) -> com::github::javaparser::ast::expr::name::Name {
+	fn receiver_parameter_id(&mut self) -> com::github::javaparser::ast::expr::name::Name {
 		let mut ret: Name = null;
 		if self.jj_2_22(2147483647) {
 			ret = self.name()?;
@@ -6515,7 +6515,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TryStatement
 	/// YieldStatement
 	/// }</pre>
-	fn statements(&self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn statements(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Statement> = self.empty_node_list();
 		let mut stmt: Statement;
 		'label_25: while true {
@@ -6575,7 +6575,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PrimitiveType
 	/// ReferenceType
 	/// }<pre>
-	fn type_(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type {
+	fn r#type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type {
 		let mut ret: Type;
 		if self.jj_2_26(2147483647) {
 			ret = self.reference_type(annotations)?;
@@ -6639,9 +6639,9 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
 	fn reference_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
-		let mut type_: Type;
+		let mut r#type: Type;
 		let mut array_bracket_pair: ArrayBracketPair;
-		let mut array_bracket_pairs: Vec<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			BOOLEAN => {
 			},
@@ -6659,7 +6659,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			},
 			SHORT => {
 				// Note that an array of primitives is considered a reference type.
-				type_ = self.primitive_type(annotations)?;
+				r#type = self.primitive_type(annotations)?;
 				'label_26: while true {
 					array_bracket_pair = self.array_bracket_pair(Origin.TYPE)?;
 					array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
@@ -6707,7 +6707,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			IDENTIFIER => {
 			},
 			UNNAMED_PLACEHOLDER => {
-				type_ = self.class_or_interface_type(annotations)?;
+				r#type = self.class_or_interface_type(annotations)?;
 				'label_27: while true {
 					if self.jj_2_28(2147483647) {} else {
 						break 'label_27;
@@ -6724,7 +6724,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		{
 			if "" != null {
-				return com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(type_, array_bracket_pairs) as ReferenceType;
+				return com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(r#type, array_bracket_pairs) as ReferenceType;
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -6734,7 +6734,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+	fn array_bracket_pair(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut begin: JavaToken = INVALID;
 		annotations = self.annotations()?;
@@ -6836,7 +6836,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_class_or_interface_type(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn annotated_class_or_interface_type(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut cit: ClassOrInterfaceType;
 		annotations = self.annotations()?;
@@ -6849,7 +6849,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn class_or_interface_type(&self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn class_or_interface_type(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		let mut ret: ClassOrInterfaceType;
 		let mut name: SimpleName;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
@@ -6898,7 +6898,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// }<pre>
 	fn type_arguments(&mut self) -> com::github::javaparser::ranged_list::RangedList {
 		let ret: RangedList<Type> = RangedList<Type>::new(NodeList<Type>::new());
-		let mut type_: Type;
+		let mut r#type: Type;
 		self.jj_consume_token(LT)?;
 		ret.begin_at(&self.token());
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -6961,8 +6961,8 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			HOOK => {
 			},
 			UNNAMED_PLACEHOLDER => {
-				type_ = self.type_argument()?;
-				ret.add(type_);
+				r#type = self.type_argument()?;
+				ret.add(r#type);
 				'label_30: while true {
 					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 						COMMA => {
@@ -6973,8 +6973,8 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 						}
 					}
 					self.jj_consume_token(COMMA)?;
-					type_ = self.type_argument()?;
-					ret.add(type_);
+					r#type = self.type_argument()?;
+					ret.add(r#type);
 				}
 			},
 			_ => {
@@ -7061,7 +7061,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			IDENTIFIER => {
 			},
 			UNNAMED_PLACEHOLDER => {
-				ret = self.type_(annotations)?;
+				ret = self.r#type(annotations)?;
 			},
 			HOOK => {
 				ret = self.wildcard(annotations)?;
@@ -7260,7 +7260,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			IDENTIFIER => {
 			},
 			UNNAMED_PLACEHOLDER => {
-				ret = self.type_(annotations)?;
+				ret = self.r#type(annotations)?;
 			},
 			_ => {
 				self.jj_la1[78] = self.jj_gen;
@@ -7278,7 +7278,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn name(&self) -> com::github::javaparser::ast::expr::name::Name {
+	fn name(&mut self) -> com::github::javaparser::ast::expr::name::Name {
 		let mut ret: Name;
 		self.identifier()?;
 		ret = Name::new(&self.token_range(), null, self.token.image);
@@ -7300,7 +7300,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn simple_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	fn simple_name(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
 		let mut ret: SimpleName;
 		self.identifier()?;
 		ret = SimpleName::new(&self.token_range(), self.token.image);
@@ -7340,7 +7340,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// const      float      native       super       while
 	/// _ (underscore)
 	/// }</pre>
-	fn identifier(&mut self) -> String {
+	fn identifier(&mut self) -> java::lang::String {
 		let mut ret: String;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			MODULE => {
@@ -8153,16 +8153,16 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TypePattern:
 	/// LocalVariableDeclaration
 	/// }<pre>
-	fn type_pattern_expression(&self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
+	fn type_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
 		let mut modifier: ModifierHolder;
-		let mut type_: Type;
+		let mut r#type: Type;
 		let mut name: SimpleName;
 		modifier = self.modifiers()?;
-		type_ = self.type_(modifier.annotations)?;
+		r#type = self.r#type(modifier.annotations)?;
 		name = self.simple_name()?;
 		{
 			if "" != null {
-				return TypePatternExpr::new(&self.range(type_, &self.token()), modifier.modifiers, type_, name);
+				return TypePatternExpr::new(&self.range(r#type, &self.token()), modifier.modifiers, r#type, name);
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -8175,16 +8175,16 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ComponentPatternList:
 	/// ComponentPattern {, ComponentPattern }
 	/// </code></pre>
-	fn record_pattern_expression(&self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
+	fn record_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
 		let mut modifier: ModifierHolder;
-		let mut type_: ReferenceType;
+		let mut r#type: ReferenceType;
 		let mut pattern_list: NodeList<ComponentPatternExpr>;
 		modifier = self.modifiers()?;
-		type_ = self.reference_type(modifier.annotations)?;
+		r#type = self.reference_type(modifier.annotations)?;
 		pattern_list = self.pattern_list()?;
 		{
 			if "" != null {
-				return RecordPatternExpr::new(&self.range(type_, &self.token()), modifier.modifiers, type_, pattern_list);
+				return RecordPatternExpr::new(&self.range(r#type, &self.token()), modifier.modifiers, r#type, pattern_list);
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -8195,7 +8195,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MatchAllPattern:
 	/// _
 	/// }<pre>
-	fn match_all_pattern_expression(&self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
+	fn match_all_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
 		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
 		self.jj_consume_token(UNNAMED_PLACEHOLDER)?;
@@ -8339,7 +8339,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// }<pre>
 	fn instance_of_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
-		let mut type_: ReferenceType;
+		let mut r#type: ReferenceType;
 		let annotations: NodeList<AnnotationExpr>;
 		let mut pattern: PatternExpr;
 		ret = self.relational_expression()?;
@@ -8408,8 +8408,8 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 						AT => {
 						},
 						UNNAMED_PLACEHOLDER => {
-							type_ = self.annotated_reference_type()?;
-							ret = InstanceOfExpr::new(&self.range(ret, &self.token()), ret, type_, null);
+							r#type = self.annotated_reference_type()?;
+							ret = InstanceOfExpr::new(&self.range(ret, &self.token()), ret, r#type, null);
 						},
 						_ => {
 							self.jj_la1[97] = self.jj_gen;
@@ -8819,7 +8819,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PreIncrementExpression:
 	/// ++ UnaryExpression
 	/// }<pre>
-	fn pre_increment_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn pre_increment_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut begin: JavaToken = INVALID;
 		self.jj_consume_token(INCR)?;
@@ -8838,7 +8838,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PreDecrementExpression:
 	/// -- UnaryExpression
 	/// }<pre>
-	fn pre_decrement_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn pre_decrement_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut begin: JavaToken;
 		self.jj_consume_token(DECR)?;
@@ -9180,7 +9180,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MethodInvocation
 	/// MethodReference
 	/// }<pre>
-	fn primary_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		ret = self.primary_prefix()?;
 		'label_44: while true {
@@ -9197,7 +9197,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_expression_without_super_suffix(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_expression_without_super_suffix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		ret = self.primary_prefix()?;
 		'label_45: while true {
@@ -9222,7 +9222,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut params: NodeList<Parameter> = self.empty_node_list();
 		let mut has_args: bool = false;
 		let is_lambda: bool = false;
-		let mut type_: Type;
+		let mut r#type: Type;
 		let mut begin: JavaToken;
 		let p: Parameter = null;
 		let id: SimpleName = null;
@@ -9493,12 +9493,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			_ => {
 				self.jj_la1[124] = self.jj_gen;
 				if self.jj_2_47(2147483647) {
-					type_ = self.result_type(&self.empty_node_list())?;
+					r#type = self.result_type(&self.empty_node_list())?;
 					self.jj_consume_token(DOT)?;
 					self.jj_consume_token(CLASS)?;
-					ret = ClassExpr::new(&self.range(type_, &self.token()), type_);
+					ret = ClassExpr::new(&self.range(r#type, &self.token()), r#type);
 				} else if self.jj_2_48(2147483647) {
-					type_ = self.annotated_type()?;
+					r#type = self.annotated_type()?;
 					self.jj_consume_token(DOUBLECOLON)?;
 					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 						LT => {
@@ -9560,7 +9560,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 							return Err(ParseException::new());
 						}
 					}
-					ret = TypeExpr::new(&self.range(type_, type_), type_);
+					ret = TypeExpr::new(&self.range(r#type, r#type), r#type);
 					ret = MethodReferenceExpr::new(&self.range(ret, &self.token()), ret, type_args.list, self.token.image);
 				} else {
 					match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -9830,7 +9830,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// NullLiteral:
 	/// null
 	/// }</pre>
-	fn null_literal(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn null_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		self.jj_consume_token(NULL)?;
 		{
 			if "" != null {
@@ -10037,7 +10037,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// }</pre>
 	fn allocation_expression(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
-		let mut type_: Type;
+		let mut r#type: Type;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
 		let mut anonymous_body: NodeList<BodyDeclaration<?>> = null;
 		let mut args: NodeList<Expression>;
@@ -10076,8 +10076,8 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			},
 			SHORT => {
 				// new array of primitives
-				type_ = self.primitive_type(annotations)?;
-				ret = self.array_creation(begin, type_)?;
+				r#type = self.primitive_type(annotations)?;
+				ret = self.array_creation(begin, r#type)?;
 			},
 			ASSERT => {
 			},
@@ -10119,13 +10119,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			},
 			UNNAMED_PLACEHOLDER => {
 				// new reference type e.g. class (or an array of those)
-				type_ = self.class_or_interface_type(annotations)?;
+				r#type = self.class_or_interface_type(annotations)?;
 				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 					LBRACKET => {
 					},
 					AT => {
 						// new Integer[6] -- the array doesn't have parameters.
-						ret = self.array_creation(begin, type_)?;
+						ret = self.array_creation(begin, r#type)?;
 					},
 					LPAREN => {
 						// new Integer(6) -- not an array if parameters being passed.
@@ -10135,7 +10135,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 						} else {
 							;
 						}
-						ret = ObjectCreationExpr::new(&self.range(begin, &self.token()), scope, type_ as ClassOrInterfaceType, type_args.list, args, anonymous_body);
+						ret = ObjectCreationExpr::new(&self.range(begin, &self.token()), scope, r#type as ClassOrInterfaceType, type_args.list, args, anonymous_body);
 					},
 					_ => {
 						self.jj_la1[136] = self.jj_gen;
@@ -10174,14 +10174,14 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		let mut expr: Expression = null;
 		let mut array_initializer_expr: ArrayInitializerExpr = null;
 		let mut inits: NodeList<Expression> = self.empty_node_list();
-		let mut accum: Vec<NodeList<AnnotationExpr>> = ArrayList<NodeList<AnnotationExpr>>::new();
+		let mut accum: List<NodeList<AnnotationExpr>> = ArrayList<NodeList<AnnotationExpr>>::new();
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut array_creation_level_start: JavaToken = INVALID;
-		let level_ranges: Vec<TokenRange> = ArrayList<TokenRange>::new();
+		let level_ranges: List<TokenRange> = ArrayList<TokenRange>::new();
 		'label_47: while true {
 			annotations = self.annotations()?;
 			self.jj_consume_token(LBRACKET)?;
@@ -10314,7 +10314,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		{
 			if "" != null {
-				return self.juggle_array_creation(&self.range(begin, &self.token()), level_ranges, type_, inits, accum, array_initializer_expr);
+				return self.juggle_array_creation(&self.range(begin, &self.token()), level_ranges, r#type, inits, accum, array_initializer_expr);
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -10614,7 +10614,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// LabeledStatementNoShortIf:
 	/// Identifier : StatementNoShortIf
 	/// }</pre>
-	fn labeled_statement(&self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
+	fn labeled_statement(&mut self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
 		let mut label: SimpleName;
 		let mut stmt: Statement;
 		let mut begin: JavaToken;
@@ -10640,7 +10640,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ClassDeclaration
 	/// Statement
 	/// }</pre>
-	fn block(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn block(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let mut stmts: NodeList<Statement> = self.empty_node_list();
 		let mut begin: JavaToken;
 		self.jj_consume_token(LBRACE)?;
@@ -10918,7 +10918,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let variables: NodeList<VariableDeclarator> = NodeList<VariableDeclarator>::new();
 		let mut var: VariableDeclarator;
 		modifier = self.modifiers()?;
-		partial_type = self.type_(&self.empty_node_list())?;
+		partial_type = self.r#type(&self.empty_node_list())?;
 		var = self.variable_declarator(partial_type)?;
 		variables.add(var);
 		'label_48: while true {
@@ -10947,7 +10947,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// EmptyStatement:
 	/// ;
 	/// }</pre>
-	fn empty_statement(&self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
+	fn empty_statement(&mut self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
 		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
@@ -11746,7 +11746,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StatementExpression() production cannot be used since that only
 	/// supports a subset of expressions while any expression is supported
 	/// in the entry body.
-	fn switch_entry_expression(&self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+	fn switch_entry_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
 		let mut expr: Expression;
 		expr = self.expression()?;
 		self.jj_consume_token(SEMICOLON)?;
@@ -11805,7 +11805,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// WhileStatementNoShortIf:
 	/// while ( Expression ) StatementNoShortIf
 	/// }</pre>
-	fn while_statement(&self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
+	fn while_statement(&mut self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
 		let mut condition: Expression;
 		let mut body: Statement;
 		let mut begin: JavaToken;
@@ -11827,7 +11827,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// DoStatement:
 	/// do Statement while ( Expression ) ;
 	/// }</pre>
-	fn do_statement(&self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt {
+	fn do_statement(&mut self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt {
 		let mut condition: Expression;
 		let mut body: Statement;
 		let mut begin: JavaToken;
@@ -12558,7 +12558,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn for_update(&self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn for_update(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Expression>;
 		ret = self.expression_list()?;
 		{
@@ -12638,7 +12638,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// YieldStatement:
 	/// yield Expression ;
 	/// }</pre>
-	fn yield_statement(&self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
+	fn yield_statement(&mut self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
 		let mut value: Expression;
 		let mut begin: JavaToken;
 		self.jj_consume_token(YIELD)?;
@@ -12847,7 +12847,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ThrowStatement:
 	/// throw Expression ;
 	/// }</pre>
-	fn throw_statement(&self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
+	fn throw_statement(&mut self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
 		let mut expr: Expression;
 		let mut begin: JavaToken;
 		self.jj_consume_token(THROW)?;
@@ -12866,7 +12866,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// SynchronizedStatement:
 	/// synchronized ( Expression ) Block
 	/// }</pre>
-	fn synchronized_statement(&self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
+	fn synchronized_statement(&mut self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
 		let mut expr: Expression;
 		let mut body: BlockStmt;
 		let mut begin: JavaToken;
@@ -12920,12 +12920,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut except_modifier: ModifierHolder;
 		let mut exception_type: ReferenceType;
 		let mut exception_types: NodeList<ReferenceType> = self.empty_node_list();
-		let mut except_id: Pair<SimpleName, Vec<ArrayBracketPair>>;
+		let mut except_id: Pair<SimpleName, List<ArrayBracketPair>>;
 		let mut begin: JavaToken;
 		let mut catch_begin: JavaToken;
 		let mut types_begin: JavaToken;
 		let mut param_end: JavaToken;
-		let mut type_: Type;
+		let mut r#type: Type;
 		self.jj_consume_token(TRY)?;
 		begin = self.token();
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -12973,11 +12973,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			self.jj_consume_token(RPAREN)?;
 			catch_block = self.block()?;
 			if exception_types.size() > 1 {
-				type_ = UnionType::new(&self.range(&exception_types.get(0), &exception_types.get(exception_types.size() - 1)), exception_types);
+				r#type = UnionType::new(&self.range(&exception_types.get(0), &exception_types.get(exception_types.size() - 1)), exception_types);
 			} else {
-				type_ = exception_types.get(0) as Type;
+				r#type = exception_types.get(0) as Type;
 			}
-			let catch_type: Parameter = Parameter::new(&self.range(types_begin, param_end), except_modifier.modifiers, except_modifier.annotations, type_, false, &self.empty_node_list(), except_id.a);
+			let catch_type: Parameter = Parameter::new(&self.range(types_begin, param_end), except_modifier.modifiers, except_modifier.annotations, r#type, false, &self.empty_node_list(), except_id.a);
 			catchs = self.add(catchs, CatchClause::new(&self.range(catch_begin, &self.token()), catch_type, catch_block));
 			exception_types = self.empty_node_list();
 		}
@@ -13022,7 +13022,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resource_specification(&self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn resource_specification(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let mut variables: NodeList<Expression>;
 		self.jj_consume_token(LPAREN)?;
 		variables = self.resources()?;
@@ -13059,7 +13059,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resources(&self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn resources(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let expressions: NodeList<Expression> = NodeList<Expression>::new();
 		let mut expr: Expression;
 		expr = self.resource()?;
@@ -13209,7 +13209,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/* We use productions to match >>>, >> and > so that we can keep the
 	 * type declaration syntax with generics clean
 	 */
-	fn r_u_n_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */ {
+	fn r_u_n_s_i_g_n_e_d_s_h_i_f_t(&mut self) /* thrown(com.github.javaparser.ParseException) */ {
 		if self.get_token(1).kind == GT && self.get_token(1).realKind == RUNSIGNEDSHIFT {} else {
 			self.jj_consume_token(-1)?;
 			return Err(ParseException::new());
@@ -13218,7 +13218,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_consume_token(GT)?;
 		self.jj_consume_token(GT)?;
 	}
-	fn r_s_i_g_n_e_d_s_h_i_f_t(&self) /* thrown(com.github.javaparser.ParseException) */ {
+	fn r_s_i_g_n_e_d_s_h_i_f_t(&mut self) /* thrown(com.github.javaparser.ParseException) */ {
 		if self.get_token(1).kind == GT && self.get_token(1).realKind == RSIGNEDSHIFT {} else {
 			self.jj_consume_token(-1)?;
 			return Err(ParseException::new());
@@ -13234,7 +13234,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MarkerAnnotation
 	/// SingleElementAnnotation
 	/// }<pre>
-	fn annotations(&self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn annotations(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut annotation: AnnotationExpr;
 		'label_57: while true {
@@ -13420,7 +13420,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value_pair(&self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+	fn member_value_pair(&mut self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
 		let mut name: SimpleName;
 		let mut value: Expression;
 		let mut begin: JavaToken;
@@ -13731,7 +13731,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AnnotationTypeDeclaration:
 	/// {InterfaceModifier} @ interface TypeIdentifier AnnotationTypeBody
 	/// }<pre>
-	fn annotation_type_declaration(&self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	fn annotation_type_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		let mut name: SimpleName;
 		let mut members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
 		let mut begin: JavaToken = modifier.begin;
@@ -14107,12 +14107,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
 	fn annotation_type_member_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		let mut type_: Type;
+		let mut r#type: Type;
 		let mut name: SimpleName;
 		let mut default_val: Expression = null;
 		// TODO/FIXME: Consider missing `[Dims] (present in the JLS, but not the JavaParser grammar)
 		// TODO/FIXME: {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
-		type_ = self.type_(&self.empty_node_list())?;
+		r#type = self.r#type(&self.empty_node_list())?;
 		name = self.simple_name()?;
 		self.jj_consume_token(LPAREN)?;
 		self.jj_consume_token(RPAREN)?;
@@ -14126,10 +14126,10 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 		}
 		self.jj_consume_token(SEMICOLON)?;
-		let begin: JavaToken = self.or_if_invalid(modifier.begin, type_);
+		let begin: JavaToken = self.or_if_invalid(modifier.begin, r#type);
 		{
 			if "" != null {
-				return AnnotationMemberDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, type_, name, default_val);
+				return AnnotationMemberDeclaration::new(&self.range(begin, &self.token()), modifier.modifiers, modifier.annotations, r#type, name, default_val);
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -14152,7 +14152,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn default_value(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn default_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		self.jj_consume_token(_DEFAULT)?;
 		ret = self.member_value()?;
@@ -14367,7 +14367,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	 * if we simply use the usual rules, they will ignore everything in the provider
 	 * after they matched their desired input, which will lead to unexpected behaviour
 	 */
-	fn block_parse_start(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn block_parse_start(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let mut ret: BlockStmt;
 		ret = self.block()?;
 		self.jj_consume_token(0)?;
@@ -14488,7 +14488,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn import_declaration_parse_start(&self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn import_declaration_parse_start(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		let mut ret: ImportDeclaration;
 		ret = self.import_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14499,7 +14499,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn expression_parse_start(&self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		ret = self.expression()?;
 		self.jj_consume_token(0)?;
@@ -14510,7 +14510,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn annotation_parse_start(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	fn annotation_parse_start(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		let mut ret: AnnotationExpr;
 		ret = self.annotation()?;
 		self.jj_consume_token(0)?;
@@ -14521,7 +14521,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn annotation_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn annotation_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut ret: BodyDeclaration<?>;
 		ret = self.annotation_body_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14532,7 +14532,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn class_or_interface_body_declaration_parse_start(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn class_or_interface_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut ret: BodyDeclaration<?>;
 		ret = self.class_or_interface_body_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14543,7 +14543,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn class_or_interface_type_parse_start(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn class_or_interface_type_parse_start(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		let mut ret: ClassOrInterfaceType;
 		ret = self.annotated_class_or_interface_type()?;
 		self.jj_consume_token(0)?;
@@ -14554,7 +14554,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn result_type_parse_start(&self) -> com::github::javaparser::ast::type::type::Type {
+	fn result_type_parse_start(&mut self) -> com::github::javaparser::ast::type::type::Type {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut ret: Type;
 		annotations = self.annotations()?;
@@ -14567,7 +14567,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn variable_declaration_expression_parse_start(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	fn variable_declaration_expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		let mut ret: VariableDeclarationExpr;
 		ret = self.variable_declaration_expression()?;
 		self.jj_consume_token(0)?;
@@ -14578,7 +14578,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn explicit_constructor_invocation_parse_start(&self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+	fn explicit_constructor_invocation_parse_start(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
 		let mut ret: ExplicitConstructorInvocationStmt;
 		ret = self.explicit_constructor_invocation()?;
 		self.jj_consume_token(0)?;
@@ -14589,7 +14589,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn name_parse_start(&self) -> com::github::javaparser::ast::expr::name::Name {
+	fn name_parse_start(&mut self) -> com::github::javaparser::ast::expr::name::Name {
 		let mut ret: Name;
 		ret = self.name()?;
 		self.jj_consume_token(0)?;
@@ -14600,7 +14600,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn simple_name_parse_start(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	fn simple_name_parse_start(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
 		let mut ret: SimpleName;
 		ret = self.simple_name()?;
 		self.jj_consume_token(0)?;
@@ -14611,7 +14611,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn parameter_parse_start(&self) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn parameter_parse_start(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter {
 		let mut ret: Parameter;
 		ret = self.parameter()?;
 		self.jj_consume_token(0)?;
@@ -14622,7 +14622,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn package_declaration_parse_start(&self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
+	fn package_declaration_parse_start(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
 		let mut ret: PackageDeclaration;
 		ret = self.package_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14663,7 +14663,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn module_declaration_parse_start(&self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	fn module_declaration_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		let mut ret: ModuleDeclaration;
 		let mut modifiers: ModifierHolder;
 		modifiers = self.modifiers()?;
@@ -14676,7 +14676,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn module_directive_parse_start(&self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+	fn module_directive_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
 		let mut ret: ModuleDirective;
 		ret = self.module_directive()?;
 		self.jj_consume_token(0)?;
@@ -14687,7 +14687,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn type_parameter_parse_start(&self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	fn type_parameter_parse_start(&mut self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
 		let mut ret: TypeParameter;
 		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;
@@ -14700,7 +14700,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn method_declaration_parse_start(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	fn method_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let mut ret: MethodDeclaration;
 		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
@@ -16473,7 +16473,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_save(79, xla);
 
 	}
-	fn jj_3_r_459(&self) -> bool {
+	fn jj_3_r_459(&mut self) -> bool {
 		if self.jj_3_r_471() {
 			return true;
 		}
@@ -16490,7 +16490,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_49(&self) -> bool {
+	fn jj_3_49(&mut self) -> bool {
 		if self.jj_3_r_118() {
 			return true;
 		}
@@ -16507,7 +16507,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_67(&self) -> bool {
+	fn jj_3_67(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -16519,7 +16519,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_192(&self) -> bool {
+	fn jj_3_r_192(&mut self) -> bool {
 		if self.jj_scan_token(DOT)? {
 			return true;
 		}
@@ -16528,7 +16528,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_19(&self) -> bool {
+	fn jj_3_19(&mut self) -> bool {
 		if self.jj_3_r_90() {
 			return true;
 		}
@@ -16628,7 +16628,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_383(&self) -> bool {
+	fn jj_3_r_383(&mut self) -> bool {
 		if self.jj_3_r_231() {
 			return true;
 		}
@@ -16659,13 +16659,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_384(&self) -> bool {
+	fn jj_3_r_384(&mut self) -> bool {
 		if self.jj_3_r_139() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_385(&self) -> bool {
+	fn jj_3_r_385(&mut self) -> bool {
 		if self.jj_3_r_410() {
 			return true;
 		}
@@ -16688,7 +16688,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_518(&self) -> bool {
+	fn jj_3_r_518(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -16697,13 +16697,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_386(&self) -> bool {
+	fn jj_3_r_386(&mut self) -> bool {
 		if self.jj_3_r_411() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_387(&self) -> bool {
+	fn jj_3_r_387(&mut self) -> bool {
 		if self.jj_3_r_412() {
 			return true;
 		}
@@ -16726,25 +16726,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_238(&self) -> bool {
+	fn jj_3_r_238(&mut self) -> bool {
 		if self.jj_scan_token(THIS)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_388(&self) -> bool {
+	fn jj_3_r_388(&mut self) -> bool {
 		if self.jj_3_r_66() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_15(&self) -> bool {
+	fn jj_3_15(&mut self) -> bool {
 		if self.jj_scan_token(ENUM)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_239(&self) -> bool {
+	fn jj_3_r_239(&mut self) -> bool {
 		if self.jj_3_r_268() {
 			return true;
 		}
@@ -16765,13 +16765,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_389(&self) -> bool {
+	fn jj_3_r_389(&mut self) -> bool {
 		if self.jj_3_r_413() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_16(&self) -> bool {
+	fn jj_3_16(&mut self) -> bool {
 		if self.jj_scan_token(AT)? {
 			return true;
 		}
@@ -16780,7 +16780,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_298(&self) -> bool {
+	fn jj_3_r_298(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
@@ -16800,13 +16800,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_299(&self) -> bool {
+	fn jj_3_r_299(&mut self) -> bool {
 		if self.jj_3_r_244() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_94(&self) -> bool {
+	fn jj_3_r_94(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
@@ -16839,7 +16839,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_194(&self) -> bool {
+	fn jj_3_r_194(&mut self) -> bool {
 		if self.jj_scan_token(LBRACKET)? {
 			return true;
 		}
@@ -16862,13 +16862,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_123(&self) -> bool {
+	fn jj_3_r_123(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_516(&self) -> bool {
+	fn jj_3_r_516(&mut self) -> bool {
 		if self.jj_3_r_471() {
 			return true;
 		}
@@ -16885,7 +16885,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_92(&self) -> bool {
+	fn jj_3_r_92(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
@@ -16925,7 +16925,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_33(&self) -> bool {
+	fn jj_3_33(&mut self) -> bool {
 		if self.jj_3_r_105() {
 			return true;
 		}
@@ -16934,7 +16934,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_141(&self) -> bool {
+	fn jj_3_r_141(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -16943,13 +16943,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_95(&self) -> bool {
+	fn jj_3_r_95(&mut self) -> bool {
 		if self.jj_3_r_147() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_302(&self) -> bool {
+	fn jj_3_r_302(&mut self) -> bool {
 		if self.jj_scan_token(ARROW)? {
 			return true;
 		}
@@ -17001,7 +17001,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_375(&self) -> bool {
+	fn jj_3_r_375(&mut self) -> bool {
 		if self.jj_3_r_91() {
 			return true;
 		}
@@ -17025,61 +17025,61 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_319(&self) -> bool {
+	fn jj_3_r_319(&mut self) -> bool {
 		if self.jj_scan_token(INTEGER_LITERAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_359(&self) -> bool {
+	fn jj_3_r_359(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_320(&self) -> bool {
+	fn jj_3_r_320(&mut self) -> bool {
 		if self.jj_scan_token(LONG_LITERAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_360(&self) -> bool {
+	fn jj_3_r_360(&mut self) -> bool {
 		if self.jj_3_r_86()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_321(&self) -> bool {
+	fn jj_3_r_321(&mut self) -> bool {
 		if self.jj_scan_token(FLOATING_POINT_LITERAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_322(&self) -> bool {
+	fn jj_3_r_322(&mut self) -> bool {
 		if self.jj_scan_token(CHARACTER_LITERAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_323(&self) -> bool {
+	fn jj_3_r_323(&mut self) -> bool {
 		if self.jj_scan_token(STRING_LITERAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_324(&self) -> bool {
+	fn jj_3_r_324(&mut self) -> bool {
 		if self.jj_scan_token(TEXT_BLOCK_LITERAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_325(&self) -> bool {
+	fn jj_3_r_325(&mut self) -> bool {
 		if self.jj_3_r_367() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_128(&self) -> bool {
+	fn jj_3_r_128(&mut self) -> bool {
 		if self.jj_scan_token(YIELD)? {
 			return true;
 		}
@@ -17091,7 +17091,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_326(&self) -> bool {
+	fn jj_3_r_326(&mut self) -> bool {
 		if self.jj_3_r_134() {
 			return true;
 		}
@@ -17108,7 +17108,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_207(&self) -> bool {
+	fn jj_3_r_207(&mut self) -> bool {
 		if self.jj_scan_token(ASSIGN)? {
 			return true;
 		}
@@ -17158,13 +17158,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_166(&self) -> bool {
+	fn jj_3_r_166(&mut self) -> bool {
 		if self.jj_scan_token(ASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_167(&self) -> bool {
+	fn jj_3_r_167(&mut self) -> bool {
 		if self.jj_scan_token(STARASSIGN)? {
 			return true;
 		}
@@ -17181,25 +17181,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_168(&self) -> bool {
+	fn jj_3_r_168(&mut self) -> bool {
 		if self.jj_scan_token(SLASHASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_169(&self) -> bool {
+	fn jj_3_r_169(&mut self) -> bool {
 		if self.jj_scan_token(REMASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_170(&self) -> bool {
+	fn jj_3_r_170(&mut self) -> bool {
 		if self.jj_scan_token(PLUSASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_171(&self) -> bool {
+	fn jj_3_r_171(&mut self) -> bool {
 		if self.jj_scan_token(MINUSASSIGN)? {
 			return true;
 		}
@@ -17219,61 +17219,61 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_172(&self) -> bool {
+	fn jj_3_r_172(&mut self) -> bool {
 		if self.jj_scan_token(LSHIFTASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_400(&self) -> bool {
+	fn jj_3_r_400(&mut self) -> bool {
 		if self.jj_scan_token(TRUE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_173(&self) -> bool {
+	fn jj_3_r_173(&mut self) -> bool {
 		if self.jj_scan_token(RSIGNEDSHIFTASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_174(&self) -> bool {
+	fn jj_3_r_174(&mut self) -> bool {
 		if self.jj_scan_token(RUNSIGNEDSHIFTASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_376(&self) -> bool {
+	fn jj_3_r_376(&mut self) -> bool {
 		if self.jj_3_r_91() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_401(&self) -> bool {
+	fn jj_3_r_401(&mut self) -> bool {
 		if self.jj_scan_token(FALSE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_175(&self) -> bool {
+	fn jj_3_r_175(&mut self) -> bool {
 		if self.jj_scan_token(ANDASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_176(&self) -> bool {
+	fn jj_3_r_176(&mut self) -> bool {
 		if self.jj_scan_token(XORASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_177(&self) -> bool {
+	fn jj_3_r_177(&mut self) -> bool {
 		if self.jj_scan_token(ORASSIGN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_134(&self) -> bool {
+	fn jj_3_r_134(&mut self) -> bool {
 		if self.jj_scan_token(NULL)? {
 			return true;
 		}
@@ -17293,7 +17293,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_377(&self) -> bool {
+	fn jj_3_r_377(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
@@ -17324,13 +17324,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_196(&self) -> bool {
+	fn jj_3_r_196(&mut self) -> bool {
 		if self.jj_3_r_147() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_301(&self) -> bool {
+	fn jj_3_r_301(&mut self) -> bool {
 		if self.jj_scan_token(HOOK)? {
 			return true;
 		}
@@ -17359,7 +17359,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_346(&self) -> bool {
+	fn jj_3_r_346(&mut self) -> bool {
 		if self.jj_scan_token(THROW)? {
 			return true;
 		}
@@ -17371,7 +17371,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_304(&self) -> bool {
+	fn jj_3_r_304(&mut self) -> bool {
 		if self.jj_3_r_361() {
 			return true;
 		}
@@ -17388,13 +17388,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_151(&self) -> bool {
+	fn jj_3_r_151(&mut self) -> bool {
 		if self.jj_3_r_221() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_152(&self) -> bool {
+	fn jj_3_r_152(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
@@ -17428,7 +17428,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_347(&self) -> bool {
+	fn jj_3_r_347(&mut self) -> bool {
 		if self.jj_scan_token(SYNCHRONIZED)? {
 			return true;
 		}
@@ -17446,7 +17446,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_357(&self) -> bool {
+	fn jj_3_r_357(&mut self) -> bool {
 		if self.jj_scan_token(SC_OR)? {
 			return true;
 		}
@@ -17455,7 +17455,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_393(&self) -> bool {
+	fn jj_3_r_393(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -17464,7 +17464,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_1(&self) -> bool {
+	fn jj_3_1(&mut self) -> bool {
 		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
@@ -17502,7 +17502,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_20(&self) -> bool {
+	fn jj_3_20(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -17511,7 +17511,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_2(&self) -> bool {
+	fn jj_3_2(&mut self) -> bool {
 		if self.jj_3_r_65() {
 			return true;
 		}
@@ -17531,7 +17531,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_390(&self) -> bool {
+	fn jj_3_r_390(&mut self) -> bool {
 		if self.jj_scan_token(SC_AND)? {
 			return true;
 		}
@@ -17582,13 +17582,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_378(&self) -> bool {
+	fn jj_3_r_378(&mut self) -> bool {
 		if self.jj_3_r_405() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_333(&self) -> bool {
+	fn jj_3_r_333(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
@@ -17647,7 +17647,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_334(&self) -> bool {
+	fn jj_3_r_334(&mut self) -> bool {
 		if self.jj_3_r_116() {
 			return true;
 		}
@@ -17656,7 +17656,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_436(&self) -> bool {
+	fn jj_3_r_436(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
@@ -17722,7 +17722,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_455(&self) -> bool {
+	fn jj_3_r_455(&mut self) -> bool {
 		if self.jj_3_r_147() {
 			return true;
 		}
@@ -17745,13 +17745,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_371(&self) -> bool {
+	fn jj_3_r_371(&mut self) -> bool {
 		if self.jj_3_r_370() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_414(&self) -> bool {
+	fn jj_3_r_414(&mut self) -> bool {
 		if self.jj_scan_token(BIT_OR)? {
 			return true;
 		}
@@ -17760,7 +17760,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_470(&self) -> bool {
+	fn jj_3_r_470(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -17769,7 +17769,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_517(&self) -> bool {
+	fn jj_3_r_517(&mut self) -> bool {
 		if self.jj_scan_token(BIT_OR)? {
 			return true;
 		}
@@ -17789,19 +17789,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_457(&self) -> bool {
+	fn jj_3_r_457(&mut self) -> bool {
 		if self.jj_3_r_149() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_3(&self) -> bool {
+	fn jj_3_3(&mut self) -> bool {
 		if self.jj_3_r_66()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_51(&self) -> bool {
+	fn jj_3_51(&mut self) -> bool {
 		if self.jj_3_r_124() {
 			return true;
 		}
@@ -17827,13 +17827,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_140(&self) -> bool {
+	fn jj_3_r_140(&mut self) -> bool {
 		if self.jj_3_r_142() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_506(&self) -> bool {
+	fn jj_3_r_506(&mut self) -> bool {
 		if self.jj_scan_token(FINALLY)? {
 			return true;
 		}
@@ -17842,7 +17842,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_514(&self) -> bool {
+	fn jj_3_r_514(&mut self) -> bool {
 		if self.jj_scan_token(FINALLY)? {
 			return true;
 		}
@@ -17851,7 +17851,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_293(&self) -> bool {
+	fn jj_3_r_293(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -17874,7 +17874,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_122(&self) -> bool {
+	fn jj_3_r_122(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -17883,7 +17883,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_437(&self) -> bool {
+	fn jj_3_r_437(&mut self) -> bool {
 		if self.jj_scan_token(XOR)? {
 			return true;
 		}
@@ -17927,13 +17927,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_402(&self) -> bool {
+	fn jj_3_r_402(&mut self) -> bool {
 		if self.jj_3_r_221()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_125(&self) -> bool {
+	fn jj_3_r_125(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
@@ -17956,13 +17956,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_68(&self) -> bool {
+	fn jj_3_68(&mut self) -> bool {
 		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_4(&self) -> bool {
+	fn jj_3_4(&mut self) -> bool {
 		if self.jj_scan_token(MODULE)? {
 			return true;
 		}
@@ -17999,7 +17999,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_447(&self) -> bool {
+	fn jj_3_r_447(&mut self) -> bool {
 		if self.jj_scan_token(BIT_AND)? {
 			return true;
 		}
@@ -18026,19 +18026,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_218(&self) -> bool {
+	fn jj_3_r_218(&mut self) -> bool {
 		if self.jj_3_r_97() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_219(&self) -> bool {
+	fn jj_3_r_219(&mut self) -> bool {
 		if self.jj_3_r_119() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_220(&self) -> bool {
+	fn jj_3_r_220(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -18061,13 +18061,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_21(&self) -> bool {
+	fn jj_3_21(&mut self) -> bool {
 		if self.jj_3_r_97() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_69(&self) -> bool {
+	fn jj_3_69(&mut self) -> bool {
 		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
@@ -18146,13 +18146,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_53(&self) -> bool {
+	fn jj_3_53(&mut self) -> bool {
 		if self.jj_3_r_126() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_54(&self) -> bool {
+	fn jj_3_54(&mut self) -> bool {
 		if self.jj_3_r_127() {
 			return true;
 		}
@@ -18183,25 +18183,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_55(&self) -> bool {
+	fn jj_3_55(&mut self) -> bool {
 		if self.jj_3_r_128()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_275(&self) -> bool {
+	fn jj_3_r_275(&mut self) -> bool {
 		if self.jj_3_r_149() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_276(&self) -> bool {
+	fn jj_3_r_276(&mut self) -> bool {
 		if self.jj_3_r_336() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_277(&self) -> bool {
+	fn jj_3_r_277(&mut self) -> bool {
 		if self.jj_3_r_337() {
 			return true;
 		}
@@ -18260,67 +18260,67 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_278(&self) -> bool {
+	fn jj_3_r_278(&mut self) -> bool {
 		if self.jj_3_r_338() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_474(&self) -> bool {
+	fn jj_3_r_474(&mut self) -> bool {
 		if self.jj_scan_token(EQ)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_279(&self) -> bool {
+	fn jj_3_r_279(&mut self) -> bool {
 		if self.jj_3_r_339() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_280(&self) -> bool {
+	fn jj_3_r_280(&mut self) -> bool {
 		if self.jj_3_r_340() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_475(&self) -> bool {
+	fn jj_3_r_475(&mut self) -> bool {
 		if self.jj_scan_token(NE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_281(&self) -> bool {
+	fn jj_3_r_281(&mut self) -> bool {
 		if self.jj_3_r_341() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_282(&self) -> bool {
+	fn jj_3_r_282(&mut self) -> bool {
 		if self.jj_3_r_342() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_283(&self) -> bool {
+	fn jj_3_r_283(&mut self) -> bool {
 		if self.jj_3_r_343()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_68(&self) -> bool {
+	fn jj_3_r_68(&mut self) -> bool {
 		if self.jj_scan_token(PUBLIC)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_284(&self) -> bool {
+	fn jj_3_r_284(&mut self) -> bool {
 		if self.jj_3_r_344()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_285(&self) -> bool {
+	fn jj_3_r_285(&mut self) -> bool {
 		if self.jj_3_r_345()? {
 			return true;
 		}
@@ -18340,13 +18340,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_69(&self) -> bool {
+	fn jj_3_r_69(&mut self) -> bool {
 		if self.jj_scan_token(STATIC)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_286(&self) -> bool {
+	fn jj_3_r_286(&mut self) -> bool {
 		if self.jj_3_r_346()? {
 			return true;
 		}
@@ -18363,25 +18363,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_287(&self) -> bool {
+	fn jj_3_r_287(&mut self) -> bool {
 		if self.jj_3_r_347()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_70(&self) -> bool {
+	fn jj_3_r_70(&mut self) -> bool {
 		if self.jj_scan_token(PROTECTED)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_288(&self) -> bool {
+	fn jj_3_r_288(&mut self) -> bool {
 		if self.jj_3_r_348()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_368(&self) -> bool {
+	fn jj_3_r_368(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -18390,7 +18390,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_71(&self) -> bool {
+	fn jj_3_r_71(&mut self) -> bool {
 		if self.jj_scan_token(PRIVATE)? {
 			return true;
 		}
@@ -18407,37 +18407,37 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_72(&self) -> bool {
+	fn jj_3_r_72(&mut self) -> bool {
 		if self.jj_scan_token(FINAL)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_205(&self) -> bool {
+	fn jj_3_r_205(&mut self) -> bool {
 		if self.jj_3_r_131() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_179(&self) -> bool {
+	fn jj_3_r_179(&mut self) -> bool {
 		if self.jj_3_r_107() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_73(&self) -> bool {
+	fn jj_3_r_73(&mut self) -> bool {
 		if self.jj_scan_token(ABSTRACT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_74(&self) -> bool {
+	fn jj_3_r_74(&mut self) -> bool {
 		if self.jj_scan_token(SYNCHRONIZED)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_70(&self) -> bool {
+	fn jj_3_70(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -18449,31 +18449,31 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_75(&self) -> bool {
+	fn jj_3_r_75(&mut self) -> bool {
 		if self.jj_scan_token(NATIVE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_180(&self) -> bool {
+	fn jj_3_r_180(&mut self) -> bool {
 		if self.jj_3_r_235() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_76(&self) -> bool {
+	fn jj_3_r_76(&mut self) -> bool {
 		if self.jj_scan_token(TRANSIENT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_206(&self) -> bool {
+	fn jj_3_r_206(&mut self) -> bool {
 		if self.jj_3_r_251() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_77(&self) -> bool {
+	fn jj_3_r_77(&mut self) -> bool {
 		if self.jj_scan_token(VOLATILE)? {
 			return true;
 		}
@@ -18496,25 +18496,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_34(&self) -> bool {
+	fn jj_3_34(&mut self) -> bool {
 		if self.jj_3_r_107() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_78(&self) -> bool {
+	fn jj_3_r_78(&mut self) -> bool {
 		if self.jj_scan_token(STRICTFP)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_79(&self) -> bool {
+	fn jj_3_r_79(&mut self) -> bool {
 		if self.jj_scan_token(TRANSITIVE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_200(&self) -> bool {
+	fn jj_3_r_200(&mut self) -> bool {
 		if self.jj_scan_token(COLON)? {
 			return true;
 		}
@@ -18523,7 +18523,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_80(&self) -> bool {
+	fn jj_3_r_80(&mut self) -> bool {
 		if self.jj_scan_token(_DEFAULT)? {
 			return true;
 		}
@@ -18547,13 +18547,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_81(&self) -> bool {
+	fn jj_3_r_81(&mut self) -> bool {
 		if self.jj_scan_token(SEALED)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_82(&self) -> bool {
+	fn jj_3_r_82(&mut self) -> bool {
 		if self.jj_scan_token(NON_SEALED)? {
 			return true;
 		}
@@ -18570,7 +18570,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_83(&self) -> bool {
+	fn jj_3_r_83(&mut self) -> bool {
 		if self.jj_3_r_142() {
 			return true;
 		}
@@ -18592,19 +18592,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return false;
 	}
 	fn jj_3_r_182(&self) -> bool { false }
-	fn jj_3_r_407(&self) -> bool {
+	fn jj_3_r_407(&mut self) -> bool {
 		if self.jj_3_r_108() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_408(&self) -> bool {
+	fn jj_3_r_408(&mut self) -> bool {
 		if self.jj_3_r_109() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_126(&self) -> bool {
+	fn jj_3_r_126(&mut self) -> bool {
 		if self.jj_3_r_91() {
 			return true;
 		}
@@ -18631,13 +18631,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_35(&self) -> bool {
+	fn jj_3_35(&mut self) -> bool {
 		if self.jj_3_r_108() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_369(&self) -> bool {
+	fn jj_3_r_369(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -18657,7 +18657,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_107(&self) -> bool {
+	fn jj_3_r_107(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -18669,13 +18669,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_164(&self) -> bool {
+	fn jj_3_r_164(&mut self) -> bool {
 		if self.jj_3_r_142() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_149(&self) -> bool {
+	fn jj_3_r_149(&mut self) -> bool {
 		if self.jj_scan_token(LBRACE)? {
 			return true;
 		}
@@ -18687,7 +18687,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_71(&self) -> bool {
+	fn jj_3_71(&mut self) -> bool {
 		if self.jj_scan_token(AT)? {
 			return true;
 		}
@@ -18743,7 +18743,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_235(&self) -> bool {
+	fn jj_3_r_235(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -18755,7 +18755,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_195(&self) -> bool {
+	fn jj_3_r_195(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -18764,43 +18764,43 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_273(&self) -> bool {
+	fn jj_3_r_273(&mut self) -> bool {
 		if self.jj_scan_token(CLASS)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_274(&self) -> bool {
+	fn jj_3_r_274(&mut self) -> bool {
 		if self.jj_scan_token(INTERFACE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_311(&self) -> bool {
+	fn jj_3_r_311(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_312(&self) -> bool {
+	fn jj_3_r_312(&mut self) -> bool {
 		if self.jj_3_r_363() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_313(&self) -> bool {
+	fn jj_3_r_313(&mut self) -> bool {
 		if self.jj_3_r_253() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_314(&self) -> bool {
+	fn jj_3_r_314(&mut self) -> bool {
 		if self.jj_3_r_364() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_108(&self) -> bool {
+	fn jj_3_r_108(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -18809,7 +18809,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_97(&self) -> bool {
+	fn jj_3_r_97(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -18920,7 +18920,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_222(&self) -> bool {
+	fn jj_3_r_222(&mut self) -> bool {
 		if self.jj_3_r_67() {
 			return true;
 		}
@@ -18929,7 +18929,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_381(&self) -> bool {
+	fn jj_3_r_381(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -18938,7 +18938,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_156(&self) -> bool {
+	fn jj_3_r_156(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -18947,13 +18947,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_315(&self) -> bool {
+	fn jj_3_r_315(&mut self) -> bool {
 		if self.jj_3_r_365() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_256(&self) -> bool {
+	fn jj_3_r_256(&mut self) -> bool {
 		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
@@ -18965,7 +18965,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_157(&self) -> bool {
+	fn jj_3_r_157(&mut self) -> bool {
 		if self.jj_3_r_129() {
 			return true;
 		}
@@ -18988,7 +18988,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_22(&self) -> bool {
+	fn jj_3_22(&mut self) -> bool {
 		if self.jj_3_r_67() {
 			return true;
 		}
@@ -19033,13 +19033,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_158(&self) -> bool {
+	fn jj_3_r_158(&mut self) -> bool {
 		if self.jj_3_r_128()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_137(&self) -> bool {
+	fn jj_3_r_137(&mut self) -> bool {
 		if self.jj_3_r_86()? {
 			return true;
 		}
@@ -19048,25 +19048,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_211(&self) -> bool {
+	fn jj_3_r_211(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_73(&self) -> bool {
+	fn jj_3_73(&mut self) -> bool {
 		if self.jj_scan_token(LPAREN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_212(&self) -> bool {
+	fn jj_3_r_212(&mut self) -> bool {
 		if self.jj_3_r_253() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_159(&self) -> bool {
+	fn jj_3_r_159(&mut self) -> bool {
 		if self.jj_3_r_127()? {
 			return true;
 		}
@@ -19092,7 +19092,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_160(&self) -> bool {
+	fn jj_3_r_160(&mut self) -> bool {
 		if self.jj_3_r_131() {
 			return true;
 		}
@@ -19112,13 +19112,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_58(&self) -> bool {
+	fn jj_3_58(&mut self) -> bool {
 		if self.jj_3_r_128()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_59(&self) -> bool {
+	fn jj_3_59(&mut self) -> bool {
 		if self.jj_3_r_127()? {
 			return true;
 		}
@@ -19152,31 +19152,31 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_60(&self) -> bool {
+	fn jj_3_60(&mut self) -> bool {
 		if self.jj_3_r_131() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_161(&self) -> bool {
+	fn jj_3_r_161(&mut self) -> bool {
 		if self.jj_3_r_132() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_162(&self) -> bool {
+	fn jj_3_r_162(&mut self) -> bool {
 		if self.jj_3_r_232() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_484(&self) -> bool {
+	fn jj_3_r_484(&mut self) -> bool {
 		if self.jj_3_r_109() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_399(&self) -> bool {
+	fn jj_3_r_399(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19212,19 +19212,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_485(&self) -> bool {
+	fn jj_3_r_485(&mut self) -> bool {
 		if self.jj_3_r_293() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_61(&self) -> bool {
+	fn jj_3_61(&mut self) -> bool {
 		if self.jj_3_r_132() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_435(&self) -> bool {
+	fn jj_3_r_435(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
@@ -19250,7 +19250,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_36(&self) -> bool {
+	fn jj_3_36(&mut self) -> bool {
 		if self.jj_3_r_109() {
 			return true;
 		}
@@ -19290,7 +19290,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_476(&self) -> bool {
+	fn jj_3_r_476(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19299,7 +19299,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_201(&self) -> bool {
+	fn jj_3_r_201(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19308,7 +19308,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_469(&self) -> bool {
+	fn jj_3_r_469(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19317,13 +19317,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_130(&self) -> bool {
+	fn jj_3_r_130(&mut self) -> bool {
 		if self.jj_3_r_144() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_398(&self) -> bool {
+	fn jj_3_r_398(&mut self) -> bool {
 		if self.jj_3_r_91() {
 			return true;
 		}
@@ -19335,7 +19335,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_336(&self) -> bool {
+	fn jj_3_r_336(&mut self) -> bool {
 		if self.jj_scan_token(SEMICOLON)? {
 			return true;
 		}
@@ -19392,7 +19392,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_309(&self) -> bool {
+	fn jj_3_r_309(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19401,7 +19401,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_488(&self) -> bool {
+	fn jj_3_r_488(&mut self) -> bool {
 		if self.jj_scan_token(LT)? {
 			return true;
 		}
@@ -19429,7 +19429,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_489(&self) -> bool {
+	fn jj_3_r_489(&mut self) -> bool {
 		if self.jj_scan_token(GT)? {
 			return true;
 		}
@@ -19449,13 +19449,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_490(&self) -> bool {
+	fn jj_3_r_490(&mut self) -> bool {
 		if self.jj_scan_token(LE)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_491(&self) -> bool {
+	fn jj_3_r_491(&mut self) -> bool {
 		if self.jj_scan_token(GE)? {
 			return true;
 		}
@@ -19478,31 +19478,31 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_391(&self) -> bool {
+	fn jj_3_r_391(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_208(&self) -> bool {
+	fn jj_3_r_208(&mut self) -> bool {
 		if self.jj_3_r_142()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_392(&self) -> bool {
+	fn jj_3_r_392(&mut self) -> bool {
 		if self.jj_3_r_149()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_243(&self) -> bool {
+	fn jj_3_r_243(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_209(&self) -> bool {
+	fn jj_3_r_209(&mut self) -> bool {
 		if self.jj_3_r_252() {
 			return true;
 		}
@@ -19529,7 +19529,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_210(&self) -> bool {
+	fn jj_3_r_210(&mut self) -> bool {
 		if self.jj_3_r_178() {
 			return true;
 		}
@@ -19549,13 +19549,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_74(&self) -> bool {
+	fn jj_3_74(&mut self) -> bool {
 		if self.jj_scan_token(AT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_245(&self) -> bool {
+	fn jj_3_r_245(&mut self) -> bool {
 		if self.jj_3_r_98() {
 			return true;
 		}
@@ -19564,13 +19564,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_99(&self) -> bool {
+	fn jj_3_r_99(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_246(&self) -> bool {
+	fn jj_3_r_246(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
@@ -19624,7 +19624,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_23(&self) -> bool {
+	fn jj_3_23(&mut self) -> bool {
 		if self.jj_3_r_98() {
 			return true;
 		}
@@ -19633,7 +19633,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_62(&self) -> bool {
+	fn jj_3_62(&mut self) -> bool {
 		if self.jj_3_r_133() {
 			return true;
 		}
@@ -19674,7 +19674,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_477(&self) -> bool {
+	fn jj_3_r_477(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19683,7 +19683,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_373(&self) -> bool {
+	fn jj_3_r_373(&mut self) -> bool {
 		if self.jj_3_r_305() {
 			return true;
 		}
@@ -19700,13 +19700,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_110(&self) -> bool {
+	fn jj_3_r_110(&mut self) -> bool {
 		if self.jj_scan_token(LSHIFT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_38(&self) -> bool {
+	fn jj_3_38(&mut self) -> bool {
 		if self.jj_3_r_111()? {
 			return true;
 		}
@@ -19726,7 +19726,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_39(&self) -> bool {
+	fn jj_3_39(&mut self) -> bool {
 		if self.jj_3_r_112()? {
 			return true;
 		}
@@ -19746,19 +19746,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_427(&self) -> bool {
+	fn jj_3_r_427(&mut self) -> bool {
 		if self.jj_scan_token(INCR)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_428(&self) -> bool {
+	fn jj_3_r_428(&mut self) -> bool {
 		if self.jj_scan_token(DECR)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_75(&self) -> bool {
+	fn jj_3_75(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19767,7 +19767,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_429(&self) -> bool {
+	fn jj_3_r_429(&mut self) -> bool {
 		if self.jj_3_r_105() {
 			return true;
 		}
@@ -19815,13 +19815,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_25(&self) -> bool {
+	fn jj_3_25(&mut self) -> bool {
 		if self.jj_3_r_100() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_411(&self) -> bool {
+	fn jj_3_r_411(&mut self) -> bool {
 		if self.jj_scan_token(AT)? {
 			return true;
 		}
@@ -19836,7 +19836,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_501(&self) -> bool {
+	fn jj_3_r_501(&mut self) -> bool {
 		if self.jj_scan_token(PLUS)? {
 			return true;
 		}
@@ -19874,13 +19874,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_502(&self) -> bool {
+	fn jj_3_r_502(&mut self) -> bool {
 		if self.jj_scan_token(MINUS)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_448(&self) -> bool {
+	fn jj_3_r_448(&mut self) -> bool {
 		if self.jj_3_r_253()? {
 			return true;
 		}
@@ -19900,7 +19900,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_6(&self) -> bool {
+	fn jj_3_6(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -19977,7 +19977,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_148(&self) -> bool {
+	fn jj_3_r_148(&mut self) -> bool {
 		if self.jj_scan_token(STATIC)? {
 			return true;
 		}
@@ -19994,13 +19994,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_480(&self) -> bool {
+	fn jj_3_r_480(&mut self) -> bool {
 		if self.jj_3_r_300() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_503(&self) -> bool {
+	fn jj_3_r_503(&mut self) -> bool {
 		if self.jj_3_r_409() {
 			return true;
 		}
@@ -20040,7 +20040,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_508(&self) -> bool {
+	fn jj_3_r_508(&mut self) -> bool {
 		if self.jj_scan_token(STAR)? {
 			return true;
 		}
@@ -20057,19 +20057,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_481(&self) -> bool {
+	fn jj_3_r_481(&mut self) -> bool {
 		if self.jj_3_r_486() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_509(&self) -> bool {
+	fn jj_3_r_509(&mut self) -> bool {
 		if self.jj_scan_token(SLASH)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_510(&self) -> bool {
+	fn jj_3_r_510(&mut self) -> bool {
 		if self.jj_scan_token(REM)? {
 			return true;
 		}
@@ -20086,7 +20086,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_145(&self) -> bool {
+	fn jj_3_r_145(&mut self) -> bool {
 		if self.jj_3_r_216() {
 			return true;
 		}
@@ -20114,25 +20114,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_146(&self) -> bool {
+	fn jj_3_r_146(&mut self) -> bool {
 		if self.jj_3_r_116() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_143(&self) -> bool {
+	fn jj_3_r_143(&mut self) -> bool {
 		if self.jj_3_r_142()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_478(&self) -> bool {
+	fn jj_3_r_478(&mut self) -> bool {
 		if self.jj_3_r_244()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_479(&self) -> bool {
+	fn jj_3_r_479(&mut self) -> bool {
 		if self.jj_3_r_124() {
 			return true;
 		}
@@ -20149,7 +20149,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_101(&self) -> bool {
+	fn jj_3_r_101(&mut self) -> bool {
 		if self.jj_3_r_116() {
 			return true;
 		}
@@ -20207,19 +20207,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_247(&self) -> bool {
+	fn jj_3_r_247(&mut self) -> bool {
 		if self.jj_3_r_133() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_248(&self) -> bool {
+	fn jj_3_r_248(&mut self) -> bool {
 		if self.jj_3_r_305() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_382(&self) -> bool {
+	fn jj_3_r_382(&mut self) -> bool {
 		if self.jj_3_r_409() {
 			return true;
 		}
@@ -20265,37 +20265,37 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_306(&self) -> bool {
+	fn jj_3_r_306(&mut self) -> bool {
 		if self.jj_scan_token(PLUS)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_307(&self) -> bool {
+	fn jj_3_r_307(&mut self) -> bool {
 		if self.jj_scan_token(MINUS)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_492(&self) -> bool {
+	fn jj_3_r_492(&mut self) -> bool {
 		if self.jj_3_r_139()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_250(&self) -> bool {
+	fn jj_3_r_250(&mut self) -> bool {
 		if self.jj_3_r_237() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_493(&self) -> bool {
+	fn jj_3_r_493(&mut self) -> bool {
 		if self.jj_3_r_499() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_494(&self) -> bool {
+	fn jj_3_r_494(&mut self) -> bool {
 		if self.jj_3_r_231() {
 			return true;
 		}
@@ -20312,25 +20312,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_495(&self) -> bool {
+	fn jj_3_r_495(&mut self) -> bool {
 		if self.jj_3_r_410()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_76(&self) -> bool {
+	fn jj_3_76(&mut self) -> bool {
 		if self.jj_3_r_139()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_496(&self) -> bool {
+	fn jj_3_r_496(&mut self) -> bool {
 		if self.jj_3_r_411()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_77(&self) -> bool {
+	fn jj_3_77(&mut self) -> bool {
 		if self.jj_3_r_88() {
 			return true;
 		}
@@ -20365,7 +20365,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_497(&self) -> bool {
+	fn jj_3_r_497(&mut self) -> bool {
 		if self.jj_3_r_66()? {
 			return true;
 		}
@@ -20388,7 +20388,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_133(&self) -> bool {
+	fn jj_3_r_133(&mut self) -> bool {
 		if self.jj_scan_token(INCR)? {
 			return true;
 		}
@@ -20397,7 +20397,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_78(&self) -> bool {
+	fn jj_3_78(&mut self) -> bool {
 		if self.jj_scan_token(ENUM)? {
 			return true;
 		}
@@ -20417,13 +20417,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_317(&self) -> bool {
+	fn jj_3_r_317(&mut self) -> bool {
 		if self.jj_3_r_147() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_215(&self) -> bool {
+	fn jj_3_r_215(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -20435,19 +20435,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_102(&self) -> bool {
+	fn jj_3_r_102(&mut self) -> bool {
 		if self.jj_3_r_163() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_318(&self) -> bool {
+	fn jj_3_r_318(&mut self) -> bool {
 		if self.jj_3_r_147() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_27(&self) -> bool {
+	fn jj_3_27(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -20456,7 +20456,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_305(&self) -> bool {
+	fn jj_3_r_305(&mut self) -> bool {
 		if self.jj_scan_token(DECR)? {
 			return true;
 		}
@@ -20483,7 +20483,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_28(&self) -> bool {
+	fn jj_3_28(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -20492,7 +20492,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_147(&self) -> bool {
+	fn jj_3_r_147(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -20544,7 +20544,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_507(&self) -> bool {
+	fn jj_3_r_507(&mut self) -> bool {
 		if self.jj_3_r_515() {
 			return true;
 		}
@@ -20561,7 +20561,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_258(&self) -> bool {
+	fn jj_3_r_258(&mut self) -> bool {
 		if self.jj_3_r_316() {
 			return true;
 		}
@@ -20584,7 +20584,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_64(&self) -> bool {
+	fn jj_3_64(&mut self) -> bool {
 		if self.jj_3_r_134()? {
 			return true;
 		}
@@ -20610,7 +20610,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_352(&self) -> bool {
+	fn jj_3_r_352(&mut self) -> bool {
 		if self.jj_scan_token(TILDE)? {
 			return true;
 		}
@@ -20634,25 +20634,25 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_295(&self) -> bool {
+	fn jj_3_r_295(&mut self) -> bool {
 		if self.jj_3_r_113() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_353(&self) -> bool {
+	fn jj_3_r_353(&mut self) -> bool {
 		if self.jj_scan_token(BANG)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_296(&self) -> bool {
+	fn jj_3_r_296(&mut self) -> bool {
 		if self.jj_3_r_354() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_308(&self) -> bool {
+	fn jj_3_r_308(&mut self) -> bool {
 		if self.jj_3_r_103() {
 			return true;
 		}
@@ -20661,13 +20661,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_297(&self) -> bool {
+	fn jj_3_r_297(&mut self) -> bool {
 		if self.jj_3_r_355()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_461(&self) -> bool {
+	fn jj_3_r_461(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -20676,13 +20676,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_65(&self) -> bool {
+	fn jj_3_65(&mut self) -> bool {
 		if self.jj_3_r_109() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_462(&self) -> bool {
+	fn jj_3_r_462(&mut self) -> bool {
 		if self.jj_scan_token(WHEN)? {
 			return true;
 		}
@@ -20705,13 +20705,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_40(&self) -> bool {
+	fn jj_3_40(&mut self) -> bool {
 		if self.jj_3_r_113() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_515(&self) -> bool {
+	fn jj_3_r_515(&mut self) -> bool {
 		if self.jj_scan_token(_DEFAULT)? {
 			return true;
 		}
@@ -20720,13 +20720,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_432(&self) -> bool {
+	fn jj_3_r_432(&mut self) -> bool {
 		if self.jj_scan_token(_DEFAULT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_63(&self) -> bool {
+	fn jj_3_63(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -20735,7 +20735,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_433(&self) -> bool {
+	fn jj_3_r_433(&mut self) -> bool {
 		if self.jj_scan_token(COLON)? {
 			return true;
 		}
@@ -20744,7 +20744,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_463(&self) -> bool {
+	fn jj_3_r_463(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -20805,7 +20805,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_29(&self) -> bool {
+	fn jj_3_29(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
@@ -20822,7 +20822,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_366(&self) -> bool {
+	fn jj_3_r_366(&mut self) -> bool {
 		if self.jj_scan_token(BIT_AND)? {
 			return true;
 		}
@@ -20831,7 +20831,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_444(&self) -> bool {
+	fn jj_3_r_444(&mut self) -> bool {
 		if self.jj_3_r_464() {
 			return true;
 		}
@@ -20865,31 +20865,31 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_31(&self) -> bool {
+	fn jj_3_31(&mut self) -> bool {
 		if self.jj_3_r_104() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_445(&self) -> bool {
+	fn jj_3_r_445(&mut self) -> bool {
 		if self.jj_3_r_149()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_114(&self) -> bool {
+	fn jj_3_r_114(&mut self) -> bool {
 		if self.jj_scan_token(INCR)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_115(&self) -> bool {
+	fn jj_3_r_115(&mut self) -> bool {
 		if self.jj_scan_token(DECR)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_446(&self) -> bool {
+	fn jj_3_r_446(&mut self) -> bool {
 		if self.jj_3_r_346()? {
 			return true;
 		}
@@ -20957,7 +20957,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_79(&self) -> bool {
+	fn jj_3_79(&mut self) -> bool {
 		if self.jj_scan_token(REQUIRES)? {
 			return true;
 		}
@@ -20969,7 +20969,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_272(&self) -> bool {
+	fn jj_3_r_272(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -20978,7 +20978,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_464(&self) -> bool {
+	fn jj_3_r_464(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
@@ -20998,13 +20998,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_241(&self) -> bool {
+	fn jj_3_r_241(&mut self) -> bool {
 		if self.jj_3_r_300() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_42(&self) -> bool {
+	fn jj_3_42(&mut self) -> bool {
 		if self.jj_3_r_116() {
 			return true;
 		}
@@ -21050,7 +21050,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_236(&self) -> bool {
+	fn jj_3_r_236(&mut self) -> bool {
 		if self.jj_scan_token(BIT_AND)? {
 			return true;
 		}
@@ -21076,13 +21076,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_289(&self) -> bool {
+	fn jj_3_r_289(&mut self) -> bool {
 		if self.jj_3_r_88() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_290(&self) -> bool {
+	fn jj_3_r_290(&mut self) -> bool {
 		if self.jj_3_r_349() {
 			return true;
 		}
@@ -21099,7 +21099,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_310(&self) -> bool {
+	fn jj_3_r_310(&mut self) -> bool {
 		if self.jj_3_r_362() {
 			return true;
 		}
@@ -21139,7 +21139,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_504(&self) -> bool {
+	fn jj_3_r_504(&mut self) -> bool {
 		if self.jj_scan_token(ELSE)? {
 			return true;
 		}
@@ -21159,7 +21159,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_425(&self) -> bool {
+	fn jj_3_r_425(&mut self) -> bool {
 		if self.jj_scan_token(EXTENDS)? {
 			return true;
 		}
@@ -21185,7 +21185,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_426(&self) -> bool {
+	fn jj_3_r_426(&mut self) -> bool {
 		if self.jj_scan_token(SUPER)? {
 			return true;
 		}
@@ -21197,7 +21197,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_43(&self) -> bool {
+	fn jj_3_43(&mut self) -> bool {
 		if self.jj_3_r_117() {
 			return true;
 		}
@@ -21217,7 +21217,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_340(&self) -> bool {
+	fn jj_3_r_340(&mut self) -> bool {
 		if self.jj_scan_token(WHILE)? {
 			return true;
 		}
@@ -21246,13 +21246,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_155(&self) -> bool {
+	fn jj_3_r_155(&mut self) -> bool {
 		if self.jj_3_r_118() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_13(&self) -> bool {
+	fn jj_3_13(&mut self) -> bool {
 		if self.jj_3_r_90()? {
 			return true;
 		}
@@ -21319,37 +21319,37 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_44(&self) -> bool {
+	fn jj_3_44(&mut self) -> bool {
 		if self.jj_3_r_118() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_80(&self) -> bool {
+	fn jj_3_80(&mut self) -> bool {
 		if self.jj_3_r_100() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_184(&self) -> bool {
+	fn jj_3_r_184(&mut self) -> bool {
 		if self.jj_scan_token(BOOLEAN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_415(&self) -> bool {
+	fn jj_3_r_415(&mut self) -> bool {
 		if self.jj_3_r_231() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_185(&self) -> bool {
+	fn jj_3_r_185(&mut self) -> bool {
 		if self.jj_scan_token(CHAR)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_341(&self) -> bool {
+	fn jj_3_r_341(&mut self) -> bool {
 		if self.jj_scan_token(DO)? {
 			return true;
 		}
@@ -21373,13 +21373,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_416(&self) -> bool {
+	fn jj_3_r_416(&mut self) -> bool {
 		if self.jj_3_r_410()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_186(&self) -> bool {
+	fn jj_3_r_186(&mut self) -> bool {
 		if self.jj_scan_token(BYTE)? {
 			return true;
 		}
@@ -21414,67 +21414,67 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_187(&self) -> bool {
+	fn jj_3_r_187(&mut self) -> bool {
 		if self.jj_scan_token(SHORT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_417(&self) -> bool {
+	fn jj_3_r_417(&mut self) -> bool {
 		if self.jj_3_r_139()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_188(&self) -> bool {
+	fn jj_3_r_188(&mut self) -> bool {
 		if self.jj_scan_token(INT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_418(&self) -> bool {
+	fn jj_3_r_418(&mut self) -> bool {
 		if self.jj_3_r_411()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_189(&self) -> bool {
+	fn jj_3_r_189(&mut self) -> bool {
 		if self.jj_scan_token(LONG)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_223(&self) -> bool {
+	fn jj_3_r_223(&mut self) -> bool {
 		if self.jj_3_r_261() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_190(&self) -> bool {
+	fn jj_3_r_190(&mut self) -> bool {
 		if self.jj_scan_token(FLOAT)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_7(&self) -> bool {
+	fn jj_3_7(&mut self) -> bool {
 		if self.jj_scan_token(ENUM)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_224(&self) -> bool {
+	fn jj_3_r_224(&mut self) -> bool {
 		if self.jj_scan_token(THIS)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_419(&self) -> bool {
+	fn jj_3_r_419(&mut self) -> bool {
 		if self.jj_3_r_438() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_191(&self) -> bool {
+	fn jj_3_r_191(&mut self) -> bool {
 		if self.jj_scan_token(DOUBLE)? {
 			return true;
 		}
@@ -21494,19 +21494,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_8(&self) -> bool {
+	fn jj_3_8(&mut self) -> bool {
 		if self.jj_scan_token(RECORD)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_420(&self) -> bool {
+	fn jj_3_r_420(&mut self) -> bool {
 		if self.jj_3_r_412()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_9(&self) -> bool {
+	fn jj_3_9(&mut self) -> bool {
 		if self.jj_scan_token(AT)? {
 			return true;
 		}
@@ -21515,7 +21515,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_421(&self) -> bool {
+	fn jj_3_r_421(&mut self) -> bool {
 		if self.jj_3_r_66()? {
 			return true;
 		}
@@ -21539,7 +21539,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_422(&self) -> bool {
+	fn jj_3_r_422(&mut self) -> bool {
 		if self.jj_3_r_413()? {
 			return true;
 		}
@@ -21559,19 +21559,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_327(&self) -> bool {
+	fn jj_3_r_327(&mut self) -> bool {
 		if self.jj_3_r_104()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_85(&self) -> bool {
+	fn jj_3_r_85(&mut self) -> bool {
 		if self.jj_3_r_144()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_328(&self) -> bool {
+	fn jj_3_r_328(&mut self) -> bool {
 		if self.jj_3_r_244()? {
 			return true;
 		}
@@ -21602,7 +21602,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_87(&self) -> bool {
+	fn jj_3_r_87(&mut self) -> bool {
 		if self.jj_3_r_144()? {
 			return true;
 		}
@@ -21635,7 +21635,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_197(&self) -> bool {
+	fn jj_3_r_197(&mut self) -> bool {
 		if self.jj_scan_token(VOID)? {
 			return true;
 		}
@@ -21682,19 +21682,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_198(&self) -> bool {
+	fn jj_3_r_198(&mut self) -> bool {
 		if self.jj_3_r_88() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_329(&self) -> bool {
+	fn jj_3_r_329(&mut self) -> bool {
 		if self.jj_3_r_104()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_330(&self) -> bool {
+	fn jj_3_r_330(&mut self) -> bool {
 		if self.jj_3_r_86()? {
 			return true;
 		}
@@ -21720,7 +21720,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_396(&self) -> bool {
+	fn jj_3_r_396(&mut self) -> bool {
 		if self.jj_3_r_131() {
 			return true;
 		}
@@ -21756,19 +21756,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_264(&self) -> bool {
+	fn jj_3_r_264(&mut self) -> bool {
 		if self.jj_scan_token(RPAREN)? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_452(&self) -> bool {
+	fn jj_3_r_452(&mut self) -> bool {
 		if self.jj_3_r_144()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_265(&self) -> bool {
+	fn jj_3_r_265(&mut self) -> bool {
 		if self.jj_3_r_331() {
 			return true;
 		}
@@ -21813,13 +21813,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_423(&self) -> bool {
+	fn jj_3_r_423(&mut self) -> bool {
 		if self.jj_3_r_439() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_266(&self) -> bool {
+	fn jj_3_r_266(&mut self) -> bool {
 		if self.jj_3_r_332() {
 			return true;
 		}
@@ -21845,7 +21845,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_66(&self) -> bool {
+	fn jj_3_66(&mut self) -> bool {
 		if self.jj_3_r_131() {
 			return true;
 		}
@@ -21854,19 +21854,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_511(&self) -> bool {
+	fn jj_3_r_511(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_89(&self) -> bool {
+	fn jj_3_r_89(&mut self) -> bool {
 		if self.jj_3_r_147()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_468(&self) -> bool {
+	fn jj_3_r_468(&mut self) -> bool {
 		if self.jj_scan_token(COMMA)? {
 			return true;
 		}
@@ -21875,13 +21875,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_512(&self) -> bool {
+	fn jj_3_r_512(&mut self) -> bool {
 		if self.jj_3_r_516() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_32(&self) -> bool {
+	fn jj_3_32(&mut self) -> bool {
 		if self.jj_scan_token(DOT)? {
 			return true;
 		}
@@ -21890,13 +21890,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_45(&self) -> bool {
+	fn jj_3_45(&mut self) -> bool {
 		if self.jj_3_r_119() {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_267(&self) -> bool {
+	fn jj_3_r_267(&mut self) -> bool {
 		if self.jj_3_r_106() {
 			return true;
 		}
@@ -21905,13 +21905,13 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_227(&self) -> bool {
+	fn jj_3_r_227(&mut self) -> bool {
 		if self.jj_3_r_268()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_228(&self) -> bool {
+	fn jj_3_r_228(&mut self) -> bool {
 		if self.jj_3_r_121() {
 			return true;
 		}
@@ -21923,7 +21923,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_46(&self) -> bool {
+	fn jj_3_46(&mut self) -> bool {
 		if self.jj_3_r_120() {
 			return true;
 		}
@@ -21953,19 +21953,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_91(&self) -> bool {
+	fn jj_3_r_91(&mut self) -> bool {
 		if self.jj_3_r_86()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_r_269(&self) -> bool {
+	fn jj_3_r_269(&mut self) -> bool {
 		if self.jj_3_r_104()? {
 			return true;
 		}
 		return false;
 	}
-	fn jj_3_47(&self) -> bool {
+	fn jj_3_47(&mut self) -> bool {
 		if self.jj_3_r_121() {
 			return true;
 		}
@@ -21977,7 +21977,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_270(&self) -> bool {
+	fn jj_3_r_270(&mut self) -> bool {
 		if self.jj_3_r_86()? {
 			return true;
 		}
@@ -21994,7 +21994,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_48(&self) -> bool {
+	fn jj_3_48(&mut self) -> bool {
 		if self.jj_3_r_122() {
 			return true;
 		}
@@ -22003,7 +22003,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_271(&self) -> bool {
+	fn jj_3_r_271(&mut self) -> bool {
 		if self.jj_3_r_244()? {
 			return true;
 		}
@@ -22020,7 +22020,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_3_r_458(&self) -> bool {
+	fn jj_3_r_458(&mut self) -> bool {
 		if self.jj_3_r_131() {
 			return true;
 		}
@@ -22615,16 +22615,6 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 }
 
 impl GeneratedJavaParser {
-	static jj_la1_0: &[i32];
-
-	static jj_la1_1: &[i32];
-
-	static jj_la1_2: &[i32];
-
-	static jj_la1_3: &[i32];
-
-	static jj_la1_4: &[i32];
-
 	init {
 	    jj_la1_init_0();
 	    jj_la1_init_1();
@@ -22667,7 +22657,7 @@ impl GeneratedJavaParser {
 		}
 	}
 
-	pub fn new(s_d_s_l: String) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+	pub fn new(s_d_s_l: &java::lang::String) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
 		this(StringProvider::new(s_d_s_l));
 	}
 
@@ -22687,9 +22677,19 @@ impl GeneratedJavaParser {
 
 impl com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants for GeneratedJavaParser {}
 
+static jj_la1_0: &[i32];
+
+static jj_la1_1: &[i32];
+
+static jj_la1_2: &[i32];
+
+static jj_la1_3: &[i32];
+
+static jj_la1_4: &[i32];
+
 struct LookaheadSuccess;
 
-impl /* Java */ java::io::Serializable /**/ for LookaheadSuccess {}
+impl java::io::Serializable for LookaheadSuccess {}
 
 struct JJCalls {
 	gen: i32,

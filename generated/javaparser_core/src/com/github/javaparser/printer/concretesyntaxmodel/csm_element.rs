@@ -24,7 +24,7 @@ pub trait CsmElement {
 		return CsmSequence::new(&Arrays::asList(elements));
 	}
 
-	fn string(token_type: i32, content: String) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn string(token_type: i32, content: &java::lang::String) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return CsmToken::new(token_type, content);
 	}
 
@@ -56,7 +56,7 @@ pub trait CsmElement {
 		return CsmConditional::new(property, condition, then_element, else_element);
 	}
 
-	fn conditional(properties: Vec<ObservableProperty>, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	fn conditional(properties: &java::util::List, condition: &Condition, then_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return CsmConditional::new(properties, condition, then_element, else_element);
 	}
 

@@ -56,7 +56,7 @@ impl Functions {
 	/// @param <O1> the type of the first argument the consumer accepts
 	/// @param <O2> the type of the second argument the consumer accepts
 	/// @param <T> the type of checked exception the consumer may throw
-	pub fn accept<O1, O2, T: /* Java */ java::lang::Throwable /**/>(consumer: &org::apache::commons::lang3::functions::FailableBiConsumer, object1: O1, object2: O2) /* thrown(java.lang.RuntimeException) */ {
+	pub fn accept<O1, O2, T: java::lang::Throwable>(consumer: &org::apache::commons::lang3::functions::FailableBiConsumer, object1: O1, object2: O2) /* thrown(java.lang.RuntimeException) */ {
 		org::apache::commons::lang3::functions::Functions::run(|| consumer.accept(object1, object2))?;
 	}
 
@@ -65,7 +65,7 @@ impl Functions {
 	/// @param object the object to consume by {@code consumer}
 	/// @param <O> the type the consumer accepts
 	/// @param <T> the type of checked exception the consumer may throw
-	pub fn accept<O, T: /* Java */ java::lang::Throwable /**/>(consumer: &org::apache::commons::lang3::functions::FailableConsumer, object: O) /* thrown(java.lang.RuntimeException) */ {
+	pub fn accept<O, T: java::lang::Throwable>(consumer: &org::apache::commons::lang3::functions::FailableConsumer, object: O) /* thrown(java.lang.RuntimeException) */ {
 		org::apache::commons::lang3::functions::Functions::run(|| consumer.accept(object))?;
 	}
 
@@ -78,7 +78,7 @@ impl Functions {
 	/// @param <O> the return type of the function
 	/// @param <T> the type of checked exception the function may throw
 	/// @return the value returned from the function
-	pub fn apply<O1, O2, O, T: /* Java */ java::lang::Throwable /**/>(function: &org::apache::commons::lang3::functions::FailableBiFunction, input1: O1, input2: O2) -> O {
+	pub fn apply<O1, O2, O, T: java::lang::Throwable>(function: &org::apache::commons::lang3::functions::FailableBiFunction, input1: O1, input2: O2) -> O {
 		return org::apache::commons::lang3::functions::Functions::get(|| function.apply(input1, input2))?;
 	}
 
@@ -89,7 +89,7 @@ impl Functions {
 	/// @param <O> the return type of the function
 	/// @param <T> the type of checked exception the function may throw
 	/// @return the value returned from the function
-	pub fn apply<I, O, T: /* Java */ java::lang::Throwable /**/>(function: &org::apache::commons::lang3::functions::FailableFunction, input: I) -> O {
+	pub fn apply<I, O, T: java::lang::Throwable>(function: &org::apache::commons::lang3::functions::FailableFunction, input: I) -> O {
 		return org::apache::commons::lang3::functions::Functions::get(|| function.apply(input))?;
 	}
 
@@ -99,7 +99,7 @@ impl Functions {
 	/// @param consumer a failable {@link BiConsumer}
 	/// @return a standard {@link BiConsumer}
 	/// @since 3.10
-	pub fn as_bi_consumer<O1, O2>(consumer: &org::apache::commons::lang3::functions::FailableBiConsumer) -> /* Java */ java::util::function::BiConsumer /**/ {
+	pub fn as_bi_consumer<O1, O2>(consumer: &org::apache::commons::lang3::functions::FailableBiConsumer) -> java::util::function::BiConsumer {
 		return |input1, input2| org::apache::commons::lang3::functions::Functions::accept(consumer, input1, input2)?;
 	}
 
@@ -110,7 +110,7 @@ impl Functions {
 	/// @param function a {@link FailableBiFunction}
 	/// @return a standard {@link BiFunction}
 	/// @since 3.10
-	pub fn as_bi_function<O1, O2, O>(function: &org::apache::commons::lang3::functions::FailableBiFunction) -> /* Java */ java::util::function::BiFunction /**/ {
+	pub fn as_bi_function<O1, O2, O>(function: &org::apache::commons::lang3::functions::FailableBiFunction) -> java::util::function::BiFunction {
 		return |input1, input2| org::apache::commons::lang3::functions::Functions::apply(function, input1, input2)?;
 	}
 
@@ -120,7 +120,7 @@ impl Functions {
 	/// @param predicate a {@link FailableBiPredicate}
 	/// @return a standard {@link BiPredicate}
 	/// @since 3.10
-	pub fn as_bi_predicate<O1, O2>(predicate: &org::apache::commons::lang3::functions::FailableBiPredicate) -> /* Java */ java::util::function::BiPredicate /**/ {
+	pub fn as_bi_predicate<O1, O2>(predicate: &org::apache::commons::lang3::functions::FailableBiPredicate) -> java::util::function::BiPredicate {
 		return |input1, input2| org::apache::commons::lang3::functions::Functions::test(predicate, input1, input2);
 	}
 
@@ -129,7 +129,7 @@ impl Functions {
 	/// @param callable a {@link FailableCallable}
 	/// @return a standard {@link Callable}
 	/// @since 3.10
-	pub fn as_callable<O>(callable: &org::apache::commons::lang3::functions::FailableCallable) -> /* Java */ java::util::concurrent::Callable /**/ {
+	pub fn as_callable<O>(callable: &org::apache::commons::lang3::functions::FailableCallable) -> java::util::concurrent::Callable {
 		return || org::apache::commons::lang3::functions::Functions::call(callable);
 	}
 
@@ -138,7 +138,7 @@ impl Functions {
 	/// @param consumer a {@link FailableConsumer}
 	/// @return a standard {@link Consumer}
 	/// @since 3.10
-	pub fn as_consumer<I>(consumer: &org::apache::commons::lang3::functions::FailableConsumer) -> /* Java */ java::util::function::Consumer /**/ {
+	pub fn as_consumer<I>(consumer: &org::apache::commons::lang3::functions::FailableConsumer) -> java::util::function::Consumer {
 		return |input| org::apache::commons::lang3::functions::Functions::accept(consumer, input)?;
 	}
 
@@ -148,7 +148,7 @@ impl Functions {
 	/// @param function a {code FailableFunction}
 	/// @return a standard {@link Function}
 	/// @since 3.10
-	pub fn as_function<I, O>(function: &org::apache::commons::lang3::functions::FailableFunction) -> /* Java */ java::util::function::Function /**/ {
+	pub fn as_function<I, O>(function: &org::apache::commons::lang3::functions::FailableFunction) -> java::util::function::Function {
 		return |input| org::apache::commons::lang3::functions::Functions::apply(function, input)?;
 	}
 
@@ -157,7 +157,7 @@ impl Functions {
 	/// @param predicate a {@link FailablePredicate}
 	/// @return a standard {@link Predicate}
 	/// @since 3.10
-	pub fn as_predicate<I>(predicate: &org::apache::commons::lang3::functions::FailablePredicate) -> /* Java */ java::util::function::Predicate /**/ {
+	pub fn as_predicate<I>(predicate: &org::apache::commons::lang3::functions::FailablePredicate) -> java::util::function::Predicate {
 		return |input| org::apache::commons::lang3::functions::Functions::test(predicate, input);
 	}
 
@@ -165,7 +165,7 @@ impl Functions {
 	/// @param runnable a {@link FailableRunnable}
 	/// @return a standard {@link Runnable}
 	/// @since 3.10
-	pub fn as_runnable(runnable: &org::apache::commons::lang3::functions::FailableRunnable) -> /* Java */ java::lang::Runnable /**/ {
+	pub fn as_runnable(runnable: &org::apache::commons::lang3::functions::FailableRunnable) -> java::lang::Runnable {
 		return || org::apache::commons::lang3::functions::Functions::run(runnable)?;
 	}
 
@@ -174,7 +174,7 @@ impl Functions {
 	/// @param supplier a {@link FailableSupplier}
 	/// @return a standard {@link Supplier}
 	/// @since 3.10
-	pub fn as_supplier<O>(supplier: &org::apache::commons::lang3::functions::FailableSupplier) -> /* Java */ java::util::function::Supplier /**/ {
+	pub fn as_supplier<O>(supplier: &org::apache::commons::lang3::functions::FailableSupplier) -> java::util::function::Supplier {
 		return || org::apache::commons::lang3::functions::Functions::get(supplier)?;
 	}
 
@@ -183,7 +183,7 @@ impl Functions {
 	/// @param <O> the return type of the callable
 	/// @param <T> the type of checked exception the callable may throw
 	/// @return the value returned from the callable
-	pub fn call<O, T: /* Java */ java::lang::Throwable /**/>(callable: &org::apache::commons::lang3::functions::FailableCallable) -> O {
+	pub fn call<O, T: java::lang::Throwable>(callable: &org::apache::commons::lang3::functions::FailableCallable) -> O {
 		return org::apache::commons::lang3::functions::Functions::get(callable::call)?;
 	}
 
@@ -193,7 +193,7 @@ impl Functions {
 	/// @param <T> The type of checked exception, which the supplier can throw.
 	/// @return The object, which has been created by the supplier
 	/// @since 3.10
-	pub fn get<O, T: /* Java */ java::lang::Throwable /**/>(supplier: &org::apache::commons::lang3::functions::FailableSupplier) -> O {
+	pub fn get<O, T: java::lang::Throwable>(supplier: &org::apache::commons::lang3::functions::FailableSupplier) -> O {
 		let r0 = 'try0: {
 			return supplier.get();
 			break 'try0 Ok(());
@@ -213,7 +213,7 @@ impl Functions {
 	/// @param supplier The boolean supplier to invoke.
 	/// @param <T> The type of checked exception, which the supplier can throw.
 	/// @return The boolean, which has been created by the supplier
-	fn get_as_boolean<T: /* Java */ java::lang::Throwable /**/>(supplier: &org::apache::commons::lang3::function::failable_boolean_supplier::FailableBooleanSupplier) -> bool {
+	fn get_as_boolean<T: java::lang::Throwable>(supplier: &org::apache::commons::lang3::function::failable_boolean_supplier::FailableBooleanSupplier) -> bool {
 		let r0 = 'try0: {
 			return supplier.get_as_boolean();
 			break 'try0 Ok(());
@@ -247,7 +247,7 @@ impl Functions {
 	/// </p>
 	/// @param throwable The throwable to rethrow possibly wrapped into an unchecked exception
 	/// @return Never returns anything, this method never terminates normally.
-	pub fn rethrow(throwable: &/* Java */ java::lang::Throwable /**/) -> /* Java */ java::lang::RuntimeException /**/ {
+	pub fn rethrow(throwable: &java::lang::Throwable) -> java::lang::RuntimeException {
 		Objects::requireNonNull(throwable, "throwable");
 		ExceptionUtils::throw_unchecked(throwable)?;
 		if throwable instanceof IOException {
@@ -259,7 +259,7 @@ impl Functions {
 	/// Runs a runnable and rethrows any exception as a {@link RuntimeException}.
 	/// @param runnable The runnable to run
 	/// @param <T> the type of checked exception the runnable may throw
-	pub fn run<T: /* Java */ java::lang::Throwable /**/>(runnable: &org::apache::commons::lang3::functions::FailableRunnable) /* thrown(java.io.UncheckedIOException | java.lang.RuntimeException | java.lang.Throwable | java.lang.reflect.UndeclaredThrowableException) */ {
+	pub fn run<T: java::lang::Throwable>(runnable: &org::apache::commons::lang3::functions::FailableRunnable) /* thrown(java.io.UncheckedIOException | java.lang.RuntimeException | java.lang.Throwable | java.lang.reflect.UndeclaredThrowableException) */ {
 		let r0 = 'try0: {
 			runnable.run();
 			break 'try0 Ok(());
@@ -281,7 +281,7 @@ impl Functions {
 	/// @param <O> The collections element type. (In turn, the result streams element type.)
 	/// @return The created {@link FailableStream}.
 	/// @since 3.10
-	pub fn stream<O>(collection: &/* Java */ java::util::Collection /**/) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn stream<O>(collection: &java::util::Collection) -> org::apache::commons::lang3::streams::FailableStream {
 		return FailableStream::new(&collection.stream());
 	}
 
@@ -293,7 +293,7 @@ impl Functions {
 	/// @param <O> The streams element type.
 	/// @return The created {@link FailableStream}.
 	/// @since 3.10
-	pub fn stream<O>(stream: &/* Java */ java::util::stream::Stream /**/) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn stream<O>(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::streams::FailableStream {
 		return FailableStream::new(stream);
 	}
 
@@ -305,7 +305,7 @@ impl Functions {
 	/// @param <O2> the type of the second argument the predicate tests
 	/// @param <T> the type of checked exception the predicate may throw
 	/// @return the boolean value returned by the predicate
-	pub fn test<O1, O2, T: /* Java */ java::lang::Throwable /**/>(predicate: &org::apache::commons::lang3::functions::FailableBiPredicate, object1: O1, object2: O2) -> bool {
+	pub fn test<O1, O2, T: java::lang::Throwable>(predicate: &org::apache::commons::lang3::functions::FailableBiPredicate, object1: O1, object2: O2) -> bool {
 		return org::apache::commons::lang3::functions::Functions::get_as_boolean(|| predicate.test(object1, object2))?;
 	}
 
@@ -315,7 +315,7 @@ impl Functions {
 	/// @param <O> the type of argument the predicate tests
 	/// @param <T> the type of checked exception the predicate may throw
 	/// @return the boolean value returned by the predicate
-	pub fn test<O, T: /* Java */ java::lang::Throwable /**/>(predicate: &org::apache::commons::lang3::functions::FailablePredicate, object: O) -> bool {
+	pub fn test<O, T: java::lang::Throwable>(predicate: &org::apache::commons::lang3::functions::FailablePredicate, object: O) -> bool {
 		return org::apache::commons::lang3::functions::Functions::get_as_boolean(|| predicate.test(object))?;
 	}
 
@@ -369,7 +369,7 @@ impl Functions {
 /// @param <O2> Consumed type 2.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableBiConsumer}.
-pub trait FailableBiConsumer<O1, O2, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableBiConsumer<O1, O2, T: java::lang::Throwable> {
 	/// Accepts the consumer.
 	/// @param object1 the first parameter for the consumable to accept
 	/// @param object2 the second parameter for the consumable to accept
@@ -384,7 +384,7 @@ pub trait FailableBiConsumer<O1, O2, T: /* Java */ java::lang::Throwable /**/> {
 /// @param <R> Return type.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableBiFunction}.
-pub trait FailableBiFunction<O1, O2, R, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableBiFunction<O1, O2, R, T: java::lang::Throwable> {
 	/// Applies this function.
 	/// @param input1 the first input for the function
 	/// @param input2 the second input for the function
@@ -399,7 +399,7 @@ pub trait FailableBiFunction<O1, O2, R, T: /* Java */ java::lang::Throwable /**/
 /// @param <O2> Predicate type 2.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableBiPredicate}.
-pub trait FailableBiPredicate<O1, O2, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableBiPredicate<O1, O2, T: java::lang::Throwable> {
 	/// Tests the predicate.
 	/// @param object1 the first object to test the predicate on
 	/// @param object2 the second object to test the predicate on
@@ -413,7 +413,7 @@ pub trait FailableBiPredicate<O1, O2, T: /* Java */ java::lang::Throwable /**/> 
 /// @param <R> Return type.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableCallable}.
-pub trait FailableCallable<R, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableCallable<R, T: java::lang::Throwable> {
 	/// Calls the callable.
 	/// @return The value returned from the callable
 	/// @throws T if the callable fails
@@ -425,7 +425,7 @@ pub trait FailableCallable<R, T: /* Java */ java::lang::Throwable /**/> {
 /// @param <O> Consumed type 1.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableConsumer}.
-pub trait FailableConsumer<O, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableConsumer<O, T: java::lang::Throwable> {
 	/// Accepts the consumer.
 	/// @param object the parameter for the consumable to accept
 	/// @throws T Thrown when the consumer fails.
@@ -438,7 +438,7 @@ pub trait FailableConsumer<O, T: /* Java */ java::lang::Throwable /**/> {
 /// @param <R> Return type.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableFunction}.
-pub trait FailableFunction<I, R, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableFunction<I, R, T: java::lang::Throwable> {
 	/// Applies this function.
 	/// @param input the input for the function
 	/// @return the result of the function
@@ -451,7 +451,7 @@ pub trait FailableFunction<I, R, T: /* Java */ java::lang::Throwable /**/> {
 /// @param <I> Predicate type 1.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailablePredicate}.
-pub trait FailablePredicate<I, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailablePredicate<I, T: java::lang::Throwable> {
 	/// Tests the predicate.
 	/// @param object the object to test the predicate on
 	/// @return the predicate's evaluation
@@ -463,7 +463,7 @@ pub trait FailablePredicate<I, T: /* Java */ java::lang::Throwable /**/> {
 /// <p>TODO for 4.0: Move to org.apache.commons.lang3.function.</p>
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableRunnable}.
-pub trait FailableRunnable<T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableRunnable<T: java::lang::Throwable> {
 	/// Runs the function.
 	/// @throws T Thrown when the function fails.
 	fn run(&self) /* thrown(T) */;
@@ -474,7 +474,7 @@ pub trait FailableRunnable<T: /* Java */ java::lang::Throwable /**/> {
 /// @param <R> Return type.
 /// @param <T> Thrown exception.
 /// @deprecated Use {@link org.apache.commons.lang3.function.FailableSupplier}.
-pub trait FailableSupplier<R, T: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableSupplier<R, T: java::lang::Throwable> {
 	/// Supplies an object
 	/// @return a result
 	/// @throws T if the supplier fails

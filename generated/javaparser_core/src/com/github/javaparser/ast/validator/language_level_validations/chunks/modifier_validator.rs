@@ -20,7 +20,7 @@ pub trait ModifierValidator: com::github::javaparser::ast::validator::visitor_va
 	fn validate_interface_modifiers(&self, n: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter);
 	fn validate_modifiers<T: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, n: T, reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, allowed_modifiers: &mut [Keyword]);
 	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword];
-	fn array_contains(&self, items: &[()], search_item: ()) -> bool;
+	fn array_contains(&self, items: &[java::lang::Object], search_item: &java::lang::Object) -> bool;
 	fn validate_at_most_one_of<T: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[Keyword]);
 }
 
@@ -896,12 +896,12 @@ impl com::github::javaparser::ast::validator::language_level_validations::chunks
 		}
 	}
 	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword] {
-		/* final */ let new_modifiers: Vec<Keyword> = ArrayList::new(&/* Java */ java::util::Arrays /**/::asList(allowed_modifiers));
+		/* final */ let new_modifiers: List<Keyword> = ArrayList::new(&java::util::Arrays::asList(allowed_modifiers));
 		new_modifiers.remove(m);
 		allowed_modifiers = new_modifiers.toArray(: [Option<Keyword>; 0] = [None; 0]);
 		return allowed_modifiers;
 	}
-	fn array_contains(&self, items: &[()], search_item: ()) -> bool {
+	fn array_contains(&self, items: &[java::lang::Object], search_item: &java::lang::Object) -> bool {
 		for o in items {
 			if o == search_item {
 				return true;
@@ -910,7 +910,7 @@ impl com::github::javaparser::ast::validator::language_level_validations::chunks
 		return false;
 	}
 	fn validate_at_most_one_of<T: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[Keyword]) {
-		let found_modifiers: Vec<Keyword> = ArrayList::new();
+		let found_modifiers: List<Keyword> = ArrayList::new();
 		for m in modifiers {
 			if t.has_modifier(m) {
 				found_modifiers.add(m);
@@ -940,4 +940,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for ModifierV
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for ModifierValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for ModifierValidator {}
+impl java::util::function::BiConsumer for ModifierValidator {}

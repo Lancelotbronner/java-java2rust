@@ -2,12 +2,12 @@
 /// @param <T> the type of the argument to the function
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.18
-pub trait FailableToBooleanFunction<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableToBooleanFunction<T, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_to_boolean_function::FailableToBooleanFunction {
+	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_boolean_function::FailableToBooleanFunction {
 		return self.NOP;
 	}
 

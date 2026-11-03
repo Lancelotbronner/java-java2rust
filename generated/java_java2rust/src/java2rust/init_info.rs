@@ -5,20 +5,20 @@ use javaparser_core::com::github::javaparser::ast::body::TypeDeclaration;
 /// /// Info for an `InitializerDeclaration` (static block), stored on the node
 /// /// (see {@link RustData}).
 pub trait InitInfo: java2rust::function_info::FunctionInfo {
-	fn to_string(&self) -> String;
+	fn to_string(&self) -> java::lang::String;
 }
 
 pub struct InitInfo {
 	item: java2rust::rust_item::RustItem,
-	id: String,
-	name: String,
+	id: java::lang::String,
+	name: java::lang::String,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
 	typarams: java2rust::rust_ty_params::RustTyParams,
 	params: java2rust::rust_params::RustParams,
-	thrown: HashSet<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	thrown: java::util::Set,
 	calls: java2rust::rust_calls::RustCalls,
-	return_type: String,
-	body: String,
+	return_type: java::lang::String,
+	body: java::lang::String,
 	java: com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration,
 }
 
@@ -47,7 +47,7 @@ impl java2rust::function_info::FunctionInfo for InitInfo {
 }
 
 impl java2rust::init_info::InitInfo for InitInfo {
-	fn to_string(&self) -> String { "init %s".formatted(&self.java.get_body()) }
+	fn to_string(&self) -> java::lang::String { "init %s".formatted(&self.java.get_body()) }
 }
 
 impl InitInfo {
@@ -56,7 +56,7 @@ impl InitInfo {
 		self.java = java;
 	}
 
-	fn id(java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> String {
+	fn id(java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> java::lang::String {
 		let ty: TypeDeclaration<?> = ((java.get_parent_node().get()) as BodyDeclaration<?>).as_type_declaration()?;
 		return ty.get_fully_qualified_name().orElse(&ty.get_name_as_string());
 	}

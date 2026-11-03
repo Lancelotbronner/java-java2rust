@@ -16,7 +16,7 @@ use java::util::Optional;
 /// On other nodes it is treated the same as the first case.
 pub trait NodeWithTypeArguments<N: com::github::javaparser::ast::node::Node> {
 	/// @return the types that can be found in the type arguments: {@code  <String, Integer>}.
-	fn get_type_arguments(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_type_arguments(&self) -> java::util::Optional;
 
 	/// Allows you to set the generic arguments
 	/// @param typeArguments The list of types of the generics, can be null

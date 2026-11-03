@@ -19,7 +19,7 @@ pub trait ResolvedParameterDeclaration: com::github::javaparser::resolution::dec
 
 	/// Describe the type of the parameter. In practice add three dots to the type name
 	/// if the parameter is variadic.
-	fn describe_type(&self) -> String {
+	fn describe_type(&self) -> java::lang::String {
 		if self.is_variadic() {
 			return format!("{a0 = self.get_type().as_array_type()?.get_component_type().describe()}...");
 		}

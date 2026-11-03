@@ -14,7 +14,7 @@ pub struct AssertStmtMetaModel {
 }
 
 impl AssertStmtMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::assert_stmt_meta_model::AssertStmtMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::assert_stmt_meta_model::AssertStmtMetaModel {
 		super(super_base_node_meta_model, AssertStmt.class, "AssertStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

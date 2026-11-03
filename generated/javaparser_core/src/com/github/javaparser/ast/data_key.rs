@@ -22,7 +22,7 @@ impl<T> DataKey {
 	}
 
 	/// @see java.lang.Object#equals(java.lang.Object)
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		return obj != null && self.getClass().equals(&obj.getClass());
 	}
 }

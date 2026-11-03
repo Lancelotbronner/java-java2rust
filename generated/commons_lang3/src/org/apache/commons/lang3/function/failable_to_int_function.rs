@@ -4,12 +4,12 @@ use java::util::function::ToIntFunction;
 /// @param <T> the type of the argument to the function
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableToIntFunction<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableToIntFunction<T, E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_to_int_function::FailableToIntFunction {
+	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_int_function::FailableToIntFunction {
 		return self.NOP;
 	}
 

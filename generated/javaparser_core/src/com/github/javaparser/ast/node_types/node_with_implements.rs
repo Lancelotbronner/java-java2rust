@@ -13,7 +13,7 @@ pub trait NodeWithImplements<N: com::github::javaparser::ast::node::Node> {
 
 	fn set_implemented_types(&self, implements_list: &com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/);
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
 	fn set_implemented_type(&self, i: i32, implement: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType) -> N {
 		self.get_implemented_types().set(i, implement)?;
@@ -26,19 +26,19 @@ pub trait NodeWithImplements<N: com::github::javaparser::ast::node::Node> {
 	}
 
 	/// @deprecated use addImplementedType instead
-	fn add_implements(&self, name: String) -> N {
+	fn add_implements(&self, name: &java::lang::String) -> N {
 		return self.add_implemented_type(name);
 	}
 
 	/// @deprecated use addImplementedType instead
-	fn add_implements(&self, clazz: &/* Java */ java::lang::Class /**/) -> N {
+	fn add_implements(&self, clazz: &java::lang::Class) -> N {
 		return self.add_implemented_type(clazz);
 	}
 
 	/// Add an implements to this
 	/// @param name the name of the type to extends from
 	/// @return this
-	fn add_implemented_type(&self, name: String) -> N {
+	fn add_implemented_type(&self, name: &java::lang::String) -> N {
 		self.get_implemented_types().add(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_class_or_interface_type(name));
 		return self as N;
 	}
@@ -46,7 +46,7 @@ pub trait NodeWithImplements<N: com::github::javaparser::ast::node::Node> {
 	/// Add an implements to this and automatically add the import
 	/// @param clazz the type to implements from
 	/// @return this
-	fn add_implemented_type(&self, clazz: &/* Java */ java::lang::Class /**/) -> N {
+	fn add_implemented_type(&self, clazz: &java::lang::Class) -> N {
 		self.try_add_import_to_parent_compilation_unit(clazz);
 		return self.add_implemented_type(&clazz.getSimpleName());
 	}

@@ -8,7 +8,7 @@ pub trait AstObserver {
 	/// @param property property changed
 	/// @param oldValue value of the property before the change
 	/// @param newValue value of the property after the change
-	fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ());
+	fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object);
 
 	/// The parent of a node is changed
 	/// @param observedNode node of which the parent is changed
@@ -21,7 +21,7 @@ pub trait AstObserver {
 	/// @param type type of change
 	/// @param index position at which the changed occurred
 	/// @param nodeAddedOrRemoved element added or removed
-	fn list_change(&self, observed_node: &com::github::javaparser::ast::node_list::NodeList, type_: &ListChangeType, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node);
+	fn list_change(&self, observed_node: &com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node);
 
 	fn list_replacement(&self, observed_node: &com::github::javaparser::ast::node_list::NodeList, index: i32, old_node: &com::github::javaparser::ast::node::Node, new_node: &com::github::javaparser::ast::node::Node);
 }

@@ -4,18 +4,18 @@ use java::util::function::IntUnaryOperator;
 /// A functional interface like {@link IntUnaryOperator} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableIntUnaryOperator<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableIntUnaryOperator<E: java::lang::Throwable> {
 	/// Returns a unary operator that always returns its input argument.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return a unary operator that always returns its input argument
-	fn identity<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
+	fn identity<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
 		return |t| t;
 	}
 
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
+	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
 		return self.NOP;
 	}
 

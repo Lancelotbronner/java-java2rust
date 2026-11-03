@@ -5,21 +5,21 @@
 pub struct SerializationException;
 
 impl SerializationException {
-	static serialVersionUID: i64 = 4029025366392702726;
+	const serialVersionUID: i64 = 4029025366392702726;
 
 	pub fn new() -> org::apache::commons::lang3::serialization_exception::SerializationException {}
 
-	pub fn new(msg: String) -> org::apache::commons::lang3::serialization_exception::SerializationException {
+	pub fn new(msg: &java::lang::String) -> org::apache::commons::lang3::serialization_exception::SerializationException {
 		super(msg);
 	}
 
-	pub fn new(msg: String, cause: &/* Java */ java::lang::Throwable /**/) -> org::apache::commons::lang3::serialization_exception::SerializationException {
+	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> org::apache::commons::lang3::serialization_exception::SerializationException {
 		super(msg, cause);
 	}
 
-	pub fn new(cause: &/* Java */ java::lang::Throwable /**/) -> org::apache::commons::lang3::serialization_exception::SerializationException {
+	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::serialization_exception::SerializationException {
 		super(cause);
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for SerializationException {}
+impl java::io::Serializable for SerializationException {}

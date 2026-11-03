@@ -52,7 +52,7 @@ pub mod exception;
 pub mod function;
 pub mod math;
 pub mod mutable;
-pub mod package-info;
+pub mod package_info;
 pub mod reflect;
 pub mod stream;
 pub mod text;

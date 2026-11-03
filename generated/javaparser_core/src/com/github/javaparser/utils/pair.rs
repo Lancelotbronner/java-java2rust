@@ -15,7 +15,7 @@ impl<A, B> Pair {
 		self.b = b;
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -37,7 +37,7 @@ impl<A, B> Pair {
 		return 31 * result + (if self.b != null { self.b.hashCode() } else { 0 });
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("<%s, %s>", self.a, self.b);
 	}
 }

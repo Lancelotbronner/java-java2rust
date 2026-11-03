@@ -14,7 +14,7 @@ use java::util::List;
 /// of this writing this comment does not contain any block tags (such as {@code @see AnotherClass})
 pub struct Javadoc {
 	description: com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
-	block_tags: Vec<com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag>,
+	block_tags: java::util::List,
 	is_markdown_comment: bool,
 }
 
@@ -37,7 +37,7 @@ impl Javadoc {
 	/// For tags like "@return good things" where
 	/// tagName is "return",
 	/// and the rest is content.
-	pub fn add_block_tag(&self, tag_name: String, content: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	pub fn add_block_tag(&self, tag_name: &java::lang::String, content: &java::lang::String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return self.add_block_tag(JavadocBlockTag::new(tag_name, content));
 	}
 
@@ -45,17 +45,17 @@ impl Javadoc {
 	/// tagName is "param",
 	/// parameter is "abc"
 	/// and the rest is content.
-	pub fn add_block_tag(&self, tag_name: String, parameter: String, content: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	pub fn add_block_tag(&self, tag_name: &java::lang::String, parameter: &java::lang::String, content: &java::lang::String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return self.add_block_tag(tag_name, format!("{parameter} {content}"));
 	}
 
-	pub fn add_block_tag(&self, tag_name: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	pub fn add_block_tag(&self, tag_name: &java::lang::String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return self.add_block_tag(tag_name, "");
 	}
 
 	/// Return the text content of the document. It does not containing trailing spaces and asterisks
 	/// at the start of the line.
-	pub fn to_text(&self) -> String {
+	pub fn to_text(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if !self.description.is_empty() {
 			sb.append(&self.description.to_text());
@@ -77,7 +77,7 @@ impl Javadoc {
 	}
 
 	/// Create a JavadocComment, by formatting the text of the Javadoc using the given indentation.
-	pub fn to_comment(&self, indentation: String) -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
+	pub fn to_comment(&self, indentation: &java::lang::String) -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
 		for c in indentation.toCharArray() {
 			if !Character::isWhitespace(c) {
 				return Err(IllegalArgumentException::new("The indentation string should be composed only by whitespace characters"));
@@ -109,11 +109,11 @@ impl Javadoc {
 	}
 
 	/// @return the current List of associated JavadocBlockTags
-	pub fn get_block_tags(&self) -> Vec<com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag> {
+	pub fn get_block_tags(&self) -> java::util::List {
 		return self.blockTags;
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -130,7 +130,7 @@ impl Javadoc {
 		return result;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("Javadoc{description={a0 = self.description}, blockTags={a1 = self.block_tags}{a2 = '}'}");
 	}
 }

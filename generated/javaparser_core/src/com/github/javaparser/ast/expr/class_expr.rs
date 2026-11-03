@@ -22,11 +22,11 @@ pub trait ClassExpr: com::github::javaparser::ast::expr::expression::Expression 
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr;
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr;
 }
 
 pub struct ClassExpr {
-	type_: com::github::javaparser::ast::type::type::Type,
+	r#type: com::github::javaparser::ast::type::type::Type,
 }
 
 impl com::github::javaparser::ast::node::Node for ClassExpr {
@@ -66,10 +66,10 @@ impl com::github::javaparser::ast::node::Node for ClassExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -145,12 +145,12 @@ impl com::github::javaparser::ast::node::Node for ClassExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self)nullnull
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -164,7 +164,7 @@ impl com::github::javaparser::ast::node::Node for ClassExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -177,8 +177,8 @@ impl com::github::javaparser::ast::node::Node for ClassExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::class_expr::ClassExpr { self.accept(CloneVisitor::new(), null) as ClassExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::class_expr_meta_model::ClassExprMetaModel { JavaParserMetaModel::classExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -186,11 +186,11 @@ impl com::github::javaparser::ast::node::Node for ClassExpr {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -339,7 +339,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ClassExpr {
 	fn if_boolean_literal_expr(&self, action: null)nullnull
 	fn if_cast_expr(&self, action: null)nullnull
 	fn if_char_literal_expr(&self, action: null)nullnull
-	fn if_class_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_class_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_conditional_expr(&self, action: null)nullnull
 	fn if_double_literal_expr(&self, action: null)nullnull
 	fn if_enclosed_expr(&self, action: null)nullnull
@@ -375,7 +375,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ClassExpr {
 	fn to_boolean_literal_expr(&self)nullnull
 	fn to_cast_expr(&self)nullnull
 	fn to_char_literal_expr(&self)nullnull
-	fn to_class_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_class_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_conditional_expr(&self)nullnull
 	fn to_double_literal_expr(&self)nullnull
 	fn to_enclosed_expr(&self)nullnull
@@ -474,18 +474,18 @@ impl com::github::javaparser::ast::expr::expression::Expression for ClassExpr {
 impl com::github::javaparser::ast::expr::class_expr::ClassExpr for ClassExpr {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.type_ }
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_)?;
-		if type_ == self.type {
+	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, type_);
+		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
-		self.type = type_;
-		self.set_as_parent_node_of(type_);
+		self.type = r#type;
+		self.set_as_parent_node_of(r#type);
 		return self;
 	}
 }
@@ -495,20 +495,20 @@ impl ClassExpr {
 		this(null, ClassOrInterfaceType::new());
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
-		this(null, type_);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
+		this(null, r#type);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
 		super(token_range);
-		self.set_type(type_);
+		self.set_type(r#type);
 		self.custom_initialization();
 	}
 }
 
 impl com::github::javaparser::ast::node_types::node_with_type::NodeWithType for ClassExpr {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ClassExpr {}
+impl java::lang::Cloneable for ClassExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ClassExpr {}
 

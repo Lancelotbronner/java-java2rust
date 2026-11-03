@@ -46,8 +46,8 @@ pub trait ClassOrInterfaceType: com::github::javaparser::ast::type::reference_ty
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn get_name_with_scope(&self) -> String;
-	fn get_scope(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_name_with_scope(&self) -> java::lang::String;
+	fn get_scope(&self) -> java::util::Optional;
 	fn is_boxed_type(&self) -> bool;
 	fn to_unboxed_type(&self) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType;
 	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
@@ -55,12 +55,12 @@ pub trait ClassOrInterfaceType: com::github::javaparser::ast::type::reference_ty
 	/// @param scope the scope, can be null
 	/// @return this, the ClassOrInterfaceType
 	fn set_scope(&mut self, scope: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
-	fn get_type_arguments(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_type_arguments(&self) -> java::util::Optional;
 	/// Sets the typeArguments
 	/// @param typeArguments the typeArguments, can be null
 	/// @return this, the ClassOrInterfaceType
 	fn set_type_arguments(&mut self, type_arguments: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
-	fn remove_scope(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn remove_scope(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
 	/// Convert a {@link ClassOrInterfaceType} into a {@link ResolvedType}.
 	/// @param classOrInterfaceType  The class of interface type to be converted.
 	/// @param context               The current context.
@@ -72,11 +72,11 @@ pub struct ClassOrInterfaceType {
 	range: com::github::javaparser::range::Range,
 	token_range: com::github::javaparser::token_range::TokenRange,
 	parent_node: com::github::javaparser::ast::node::Node,
-	child_nodes: /* Java */ java::util::ArrayList /**/,
-	orphan_comments: /* Java */ java::util::ArrayList /**/,
-	data: /* Java */ java::util::IdentityHashMap /**/ = null,
+	child_nodes: java::util::ArrayList,
+	orphan_comments: java::util::ArrayList,
+	data: java::util::IdentityHashMap = null,
 	comment: com::github::javaparser::ast::comments::comment::Comment,
-	observers: /* Java */ java::util::ArrayList /**/,
+	observers: java::util::ArrayList,
 	parsed: Parsedness = Parsedness::Parsed,
 	scope: com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType,
 	name: com::github::javaparser::ast::expr::simple_name::SimpleName,
@@ -106,11 +106,11 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	fn get_default_printer_configuration(&self) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
-	fn get_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.comment) }
+	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.comment) }
 	/// @return the range of characters in the source code that this node covers.
-	fn get_range(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.range) }
+	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.range) }
 	/// @return the range of tokens that this node covers.
-	fn get_token_range(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.token_range) }
+	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.token_range) }
 	fn set_token_range(&mut self, token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::node::Node {
 		self.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
@@ -148,13 +148,13 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: String) -> com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
+	fn set_line_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: String) -> com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
+	fn set_block_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self) -> String {
-		let printer: Printer = self.get_printer();
+	fn to_string(&self) -> java::lang::String {
+		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
@@ -169,8 +169,8 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		return printer.print(self);
 	}
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self) -> String {
-		let printer: Printer = self.get_printer();
+	fn to_string(&self) -> java::lang::String {
+		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
@@ -185,17 +185,17 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		return printer.print(self);
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
-	fn equals(&self, obj: ()) -> bool {
+	fn equals(&self, obj: &java::lang::Object) -> bool {
 		if !(obj instanceof Node) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
 	}
-	fn get_parent_node(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.parent_node) }
+	fn get_parent_node(&self) -> java::util::Optional { Optional::ofNullable(self.parent_node) }
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	fn get_child_nodes(&self) -> Vec<com::github::javaparser::ast::node::Node> { /* Java */ java::util::Collections /**/::unmodifiableList(self.child_nodes) }
+	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.child_nodes) }
 	fn add_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.orphan_comments.add(comment);
@@ -221,13 +221,13 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	fn get_orphan_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> { /* Java */ java::util::Collections /**/::unmodifiableList(self.orphan_comments) }
+	fn get_orphan_comments(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.orphan_comments) }
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
-	fn get_all_contained_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
-		let comments: Vec<Comment> = LinkedList::new(self.orphan_comments);
+	fn get_all_contained_comments(&self) -> java::util::List {
+		let comments: List<Comment> = LinkedList::new(self.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -264,12 +264,12 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_child_nodes_by_type<N>(&self, clazz: &/* Java */ java::lang::Class /**/) -> Vec<N> {
-		let nodes: Vec<N> = ArrayList::new();
+	fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
+		let nodes: List<N> = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -279,7 +279,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		return nodes;
 	}
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_nodes_by_type<N>(&self, clazz: &/* Java */ java::lang::Class /**/) -> Vec<N> { self.get_child_nodes_by_type(clazz) }
+	fn get_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List { self.get_child_nodes_by_type(clazz) }
 	/// Gets data for this node using the given key.
 	/// @param <M> The type of the data.
 	/// @param key The key for the data
@@ -302,7 +302,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> /* Java */ java::util::Optional /**/ {
+	fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -310,9 +310,9 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	}
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
-	fn get_data_keys(&self) -> HashSet<com::github::javaparser::ast::data_key::DataKey> {
+	fn get_data_keys(&self) -> java::util::Set {
 		if self.data == null {
-			return /* Java */ java::util::Collections /**/::emptySet();
+			return java::util::Collections::emptySet();
 		}
 		return self.data.keySet();
 	}
@@ -343,7 +343,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 			self.data.remove(key);
 		}
 	}
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -363,7 +363,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -395,7 +395,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self) {
+	fn remove_forced(&mut self) {
 		if !self.remove() {
 			self.get_parent_node().ifPresent(Node::remove);
 		}
@@ -437,7 +437,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		}
 	}
 	fn is_registered(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -457,7 +457,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self) -> com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
+	fn remove_comment(&mut self) -> com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceType }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::class_or_interface_type_meta_model::ClassOrInterfaceTypeMetaModel { JavaParserMetaModel::classOrInterfaceTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -468,7 +468,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		self.parsed = parsed;
 		return self;
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -501,7 +501,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		return n;
 	}
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
-	fn find_compilation_unit(&self) -> /* Java */ java::util::Optional /**/ {
+	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
 		if root_node instanceof CompilationUnit {
 			return Optional::of(root_node as CompilationUnit);
@@ -537,7 +537,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
-	fn tree_iterator(&self, traversal: &TreeTraversal) -> /* Java */ java::util::Iterator /**/ {
+	fn tree_iterator(&self, traversal: &TreeTraversal) -> java::util::Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -549,58 +549,58 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 			}
 		}
 	}
-	fn tree_iterable(&self, traversal: &TreeTraversal) -> /* Java */ java::lang::Iterable /**/ { || self.tree_iterator(traversal)? }
+	fn tree_iterable(&self, traversal: &TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> /* Java */ java::util::stream::Stream /**/ { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> /* Java */ java::util::stream::Stream /**/ { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -611,8 +611,8 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -623,8 +623,8 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -635,7 +635,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> /* Java */ java::util::Optional /**/ {
+	fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> java::util::Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -657,7 +657,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant).isPresent() }
+	fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
@@ -690,12 +690,12 @@ impl com::github::javaparser::ast::type::type::Type for ClassOrInterfaceType {
 	     * Note that the internal forms of the binary names of object are used.
 	     * for example java/lang/Object
 	     */
-	fn to_descriptor(&self) -> String { String::format("L%s;", &self.resolve().erasure().as_reference_type()?.get_qualified_name().replace(".", "/")) }
-	fn as_string(&self) -> String {
+	fn to_descriptor(&self) -> java::lang::String { String::format("L%s;", &self.resolve().erasure().as_reference_type()?.get_qualified_name().replace(".", "/")) }
+	fn as_string(&self) -> java::lang::String {
 		let str: StringBuilder = StringBuilder::new();
 		self.get_scope().ifPresent(|s| str.append(&s.as_string()).append("."));
 		str.append(&self.name.as_string());
-		self.get_type_arguments().ifPresent(|ta| str.append(&ta.stream().map(Type::asString).collect(&/* Java */ java::util::stream::Collectors /**/::joining(",", "<", ">"))));
+		self.get_type_arguments().ifPresent(|ta| str.append(&ta.stream().map(Type::asString).collect(&java::util::stream::Collectors::joining(",", "<", ">"))));
 		return str.toString();
 	}
 	fn is_array_type(&self)nullnull
@@ -719,7 +719,7 @@ impl com::github::javaparser::ast::type::type::Type for ClassOrInterfaceType {
 	fn is_wildcard_type(&self)nullnull
 	fn as_wildcard_type(&self)nullnull
 	fn if_array_type(&self, action: null)nullnull
-	fn if_class_or_interface_type(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_class_or_interface_type(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_intersection_type(&self, action: null)nullnull
 	fn if_primitive_type(&self, action: null)nullnull
 	fn if_reference_type(&self, action: null)nullnull
@@ -728,9 +728,9 @@ impl com::github::javaparser::ast::type::type::Type for ClassOrInterfaceType {
 	fn if_unknown_type(&self, action: null)nullnull
 	fn if_void_type(&self, action: null)nullnull
 	fn if_wildcard_type(&self, action: null)nullnull
-	fn resolve(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver().to_resolved_type(self, ResolvedType.class) }
+	fn resolve(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedType.class) }
 	fn to_array_type(&self)nullnull
-	fn to_class_or_interface_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_class_or_interface_type(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_intersection_type(&self)nullnull
 	fn to_primitive_type(&self)nullnull
 	fn to_reference_type(&self)nullnull
@@ -749,13 +749,13 @@ impl com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfa
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
-	fn get_name_with_scope(&self) -> String {
+	fn get_name_with_scope(&self) -> java::lang::String {
 		let str: StringBuilder = StringBuilder::new();
 		self.get_scope().ifPresent(|s| str.append(&s.get_name_with_scope()).append("."));
 		str.append(&self.name.as_string());
 		return str.toString();
 	}
-	fn get_scope(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.scope) }
+	fn get_scope(&self) -> java::util::Optional { Optional::ofNullable(self.scope) }
 	fn is_boxed_type(&self) -> bool { PrimitiveType::unboxMap.containsKey(&self.name.get_identifier()) }
 	fn to_unboxed_type(&self) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType {
 		if !self.is_boxed_type() {
@@ -791,7 +791,7 @@ impl com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfa
 		self.set_as_parent_node_of(scope);
 		return self;
 	}
-	fn get_type_arguments(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.type_arguments) }
+	fn get_type_arguments(&self) -> java::util::Optional { Optional::ofNullable(self.type_arguments) }
 	/// Sets the typeArguments
 	/// @param typeArguments the typeArguments, can be null
 	/// @return this, the ClassOrInterfaceType
@@ -807,19 +807,19 @@ impl com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfa
 		self.set_as_parent_node_of(type_arguments);
 		return self;
 	}
-	fn remove_scope(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType { self.set_scope(null as ClassOrInterfaceType) }
+	fn remove_scope(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType { self.set_scope(null as ClassOrInterfaceType) }
 	/// Convert a {@link ClassOrInterfaceType} into a {@link ResolvedType}.
 	/// @param classOrInterfaceType  The class of interface type to be converted.
 	/// @param context               The current context.
 	/// @return The type resolved.
 	fn convert_to_usage(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let name: String = self.get_name_with_scope();
-		let ref_: SymbolReference<ResolvedTypeDeclaration> = context.solve_type(name);
-		if !ref_.is_solved() {
+		let r#ref: SymbolReference<ResolvedTypeDeclaration> = context.solve_type(name);
+		if !r#ref.is_solved() {
 			return Err(UnsolvedSymbolException::new(name));
 		}
-		let type_declaration: ResolvedTypeDeclaration = ref_.get_corresponding_declaration();
-		let mut type_parameters: Vec<ResolvedType> = Collections::emptyList();
+		let type_declaration: ResolvedTypeDeclaration = r#ref.get_corresponding_declaration();
+		let mut type_parameters: List<ResolvedType> = Collections::emptyList();
 		if self.get_type_arguments().isPresent() {
 			type_parameters = self.get_type_arguments().get().stream().map(|pt| pt.convert_to_usage(context)).collect(&Collectors::toList());
 		}
@@ -835,11 +835,11 @@ impl ClassOrInterfaceType {
 		this(null, null, SimpleName::new(), null, NodeList::new());
 	}
 
-	pub fn new(name: String) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	pub fn new(name: &java::lang::String) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		this(null, null, SimpleName::new(name), null, NodeList::new());
 	}
 
-	pub fn new(scope: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, name: String) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	pub fn new(scope: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, name: &java::lang::String) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		this(null, scope, SimpleName::new(name), null, NodeList::new());
 	}
 
@@ -866,7 +866,7 @@ impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAn
 
 impl com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments for ClassOrInterfaceType {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ClassOrInterfaceType {}
+impl java::lang::Cloneable for ClassOrInterfaceType {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ClassOrInterfaceType {}
 

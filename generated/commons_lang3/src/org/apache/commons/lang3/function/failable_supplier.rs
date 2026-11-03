@@ -4,7 +4,7 @@ use java::util::function::Supplier;
 /// @param <T> The type of results supplied by this supplier.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableSupplier<T, E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableSupplier<T, E: java::lang::Throwable> {
 	/// Gets the singleton supplier that always returns null.
 	/// <p>
 	/// This supplier never throws an exception.
@@ -13,7 +13,7 @@ pub trait FailableSupplier<T, E: /* Java */ java::lang::Throwable /**/> {
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NUL singleton.
 	/// @since 3.14.0
-	fn nul<T, E: /* Java */ java::lang::Exception /**/>() -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
+	fn nul<T, E: java::lang::Exception>() -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
 		return self.NUL;
 	}
 

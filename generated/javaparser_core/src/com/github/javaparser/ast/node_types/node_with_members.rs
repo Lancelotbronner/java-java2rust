@@ -24,7 +24,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// like fields, methods, nested types, etc.
 	fn get_members(&self) -> com::github::javaparser::ast::node_list::NodeList;
 
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/);
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
 	fn get_member(&self, i: i32) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		return self.get_members().get(i);
@@ -47,7 +47,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param name      the name of the field
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field(&self, type_class: &/* Java */ java::lang::Class /**/, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field(&self, type_class: &java::lang::Class, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		self.try_add_import_to_parent_compilation_unit(type_class);
 		return self.add_field(&type_class.getSimpleName(), name, modifiers);
 	}
@@ -57,8 +57,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param name      the name of the field
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field(&self, type_: String, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(type_), name, modifiers);
+	fn add_field(&self, r#type: &java::lang::String, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(r#type), name, modifiers);
 	}
 
 	/// Add a field to this.
@@ -66,9 +66,9 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param name      the name of the field
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		let field_declaration: FieldDeclaration = FieldDeclaration::new();
-		let variable: VariableDeclarator = VariableDeclarator::new(type_, name);
+		let variable: VariableDeclarator = VariableDeclarator::new(r#type, name);
 		field_declaration.get_variables().add(variable);
 		field_declaration.set_modifiers(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
 		self.get_members().add(field_declaration);
@@ -81,7 +81,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param initializer the initializer of the field
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field_with_initializer(&self, type_class: &/* Java */ java::lang::Class /**/, name: String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field_with_initializer(&self, type_class: &java::lang::Class, name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		self.try_add_import_to_parent_compilation_unit(type_class);
 		return self.add_field_with_initializer(&type_class.getSimpleName(), name, initializer, modifiers);
 	}
@@ -92,8 +92,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param initializer the initializer of the field
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field_with_initializer(&self, type_: String, name: String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field_with_initializer(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(type_), name, initializer, modifiers);
+	fn add_field_with_initializer(&self, r#type: &java::lang::String, name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field_with_initializer(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(r#type), name, initializer, modifiers);
 	}
 
 	/// Add a field to this.
@@ -102,8 +102,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param initializer the initializer of the field
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field_with_initializer(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		let declaration: FieldDeclaration = self.add_field(type_, name, modifiers)?;
+	fn add_field_with_initializer(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		let declaration: FieldDeclaration = self.add_field(r#type, name, modifiers)?;
 		declaration.get_variables().iterator().next().set_initializer(initializer);
 		return declaration;
 	}
@@ -112,7 +112,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_private_field(&self, type_class: &/* Java */ java::lang::Class /**/, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_private_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(type_class, name, Keyword::Private);
 	}
 
@@ -121,23 +121,23 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_private_field(&self, type_: String, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(type_, name, Keyword::Private);
+	fn add_private_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(r#type, name, Keyword::Private);
 	}
 
 	/// Add a private field to this.
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_private_field(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(type_, name, Keyword::Private)?;
+	fn add_private_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(r#type, name, Keyword::Private)?;
 	}
 
 	/// Add a public field to this.
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_public_field(&self, type_class: &/* Java */ java::lang::Class /**/, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_public_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(type_class, name, Keyword::Public);
 	}
 
@@ -146,23 +146,23 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_public_field(&self, type_: String, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(type_, name, Keyword::Public);
+	fn add_public_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(r#type, name, Keyword::Public);
 	}
 
 	/// Add a public field to this.
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_public_field(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(type_, name, Keyword::Public)?;
+	fn add_public_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(r#type, name, Keyword::Public)?;
 	}
 
 	/// Add a protected field to this.
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_protected_field(&self, type_class: &/* Java */ java::lang::Class /**/, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_protected_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(type_class, name, Keyword::Protected);
 	}
 
@@ -171,23 +171,23 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_protected_field(&self, type_: String, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(type_, name, Keyword::Protected);
+	fn add_protected_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(r#type, name, Keyword::Protected);
 	}
 
 	/// Add a protected field to this.
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_protected_field(&self, type_: &com::github::javaparser::ast::type::type::Type, name: String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(type_, name, Keyword::Protected)?;
+	fn add_protected_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(r#type, name, Keyword::Protected)?;
 	}
 
 	/// Adds a methods with void return by default to this.
 	/// @param methodName the method name
 	/// @param modifiers  the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link MethodDeclaration} created
-	fn add_method(&self, method_name: String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	fn add_method(&self, method_name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let method_declaration: MethodDeclaration = MethodDeclaration::new();
 		method_declaration.set_name(method_name);
 		method_declaration.set_type(VoidType::new())?;
@@ -226,14 +226,14 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// Try to find a {@link MethodDeclaration} by its name
 	/// @param name the name of the method
 	/// @return the methods found (multiple in case of overloading)
-	fn get_methods_by_name(&self, name: String) -> Vec<com::github::javaparser::ast::body::method_declaration::MethodDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_methods().stream().filter(|m| m.get_name_as_string().equals(name)).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_methods_by_name(&self, name: &java::lang::String) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_methods().stream().filter(|m| m.get_name_as_string().equals(name)).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Find all methods in the members of this node.
 	/// @return the methods found. This list is immutable.
-	fn get_methods(&self) -> Vec<com::github::javaparser::ast::body::method_declaration::MethodDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof MethodDeclaration).map(|m| m as MethodDeclaration).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_methods(&self) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof MethodDeclaration).map(|m| m as MethodDeclaration).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Try to find a {@link MethodDeclaration} by its parameter types. The given parameter types must <i>literally</i>
@@ -248,8 +248,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param paramTypes the types of parameters like {@code "Map&lt;Integer, String&gt;", "int"} to match
 	/// {@code void foo(Map&lt;Integer,String&gt; myMap, int number)}
 	/// @return the methods found
-	fn get_methods_by_parameter_types(&self, param_types: &[String]) -> Vec<com::github::javaparser::ast::body::method_declaration::MethodDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_methods().stream().filter(|m| m.has_parameters_of_type(param_types)).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_methods_by_parameter_types(&self, param_types: &[java::lang::String]) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_methods().stream().filter(|m| m.has_parameters_of_type(param_types)).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Try to find {@link MethodDeclaration}s by their name and parameter types. Parameter types are matched exactly as
@@ -257,8 +257,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param paramTypes the types of parameters like {@code "Map&lt;Integer, String&gt;", "int"} to match
 	/// {@code void foo(Map&lt;Integer,String&gt; myMap, int number)}
 	/// @return the methods found
-	fn get_methods_by_signature(&self, name: String, param_types: &[String]) -> Vec<com::github::javaparser::ast::body::method_declaration::MethodDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_methods_by_name(name).stream().filter(|m| m.has_parameters_of_type(param_types)).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_methods_by_signature(&self, name: &java::lang::String, param_types: &[java::lang::String]) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_methods_by_name(name).stream().filter(|m| m.has_parameters_of_type(param_types)).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Try to find a {@link MethodDeclaration} by its parameter types. Note that this is a match in SimpleName, so
@@ -270,21 +270,21 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param paramTypes the types of parameters like {@code Map.class, int.class} to match
 	/// {@code void foo(Map&lt;Integer,String&gt; myMap, int number)}
 	/// @return the methods found
-	fn get_methods_by_parameter_types(&self, param_types: &[/* Java */ java::lang::Class /**/]) -> Vec<com::github::javaparser::ast::body::method_declaration::MethodDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_methods().stream().filter(|m| m.has_parameters_of_type(param_types)).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_methods_by_parameter_types(&self, param_types: &[java::lang::Class]) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_methods().stream().filter(|m| m.has_parameters_of_type(param_types)).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Find all constructors in the members of this node.
 	/// Note that only "normal" constructors, not the "compact" constructors", within {@link RecordDeclaration}
 	/// are included in the output of this method.
 	/// @return the constructors found. This list is immutable.
-	fn get_constructors(&self) -> Vec<com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof ConstructorDeclaration).map(|m| m as ConstructorDeclaration).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_constructors(&self) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof ConstructorDeclaration).map(|m| m as ConstructorDeclaration).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Try to find a {@link ConstructorDeclaration} with no parameters.
 	/// @return the constructor found, if any.
-	fn get_default_constructor(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_default_constructor(&self) -> java::util::Optional {
 		return self.get_members().stream().filter(|m| m instanceof ConstructorDeclaration).map(|m| m as ConstructorDeclaration).filter(|cd| cd.get_parameters().is_empty()).findFirst();
 	}
 
@@ -301,7 +301,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param paramTypes the types of parameters like {@code "Map&lt;Integer, String&gt;", "int"} to match
 	/// {@code Foo(Map&lt;Integer,String&gt; myMap, int number)}
 	/// @return the constructor found, if any.
-	fn get_constructor_by_parameter_types(&self, param_types: &[String]) -> /* Java */ java::util::Optional /**/ {
+	fn get_constructor_by_parameter_types(&self, param_types: &[java::lang::String]) -> java::util::Optional {
 		return self.get_constructors().stream().filter(|m| m.has_parameters_of_type(param_types)).findFirst();
 	}
 
@@ -314,21 +314,21 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param paramTypes the types of parameters like {@code Map.class, int.class} to match
 	/// {@code Foo(Map&lt;Integer,String&gt; myMap, int number)}
 	/// @return the constructor found, if any.
-	fn get_constructor_by_parameter_types(&self, param_types: &[/* Java */ java::lang::Class /**/]) -> /* Java */ java::util::Optional /**/ {
+	fn get_constructor_by_parameter_types(&self, param_types: &[java::lang::Class]) -> java::util::Optional {
 		return self.get_constructors().stream().filter(|m| m.has_parameters_of_type(param_types)).findFirst();
 	}
 
 	/// Try to find a {@link FieldDeclaration} by its name
 	/// @param name the name of the field
 	/// @return null if not found, the FieldDeclaration otherwise
-	fn get_field_by_name(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	fn get_field_by_name(&self, name: &java::lang::String) -> java::util::Optional {
 		return self.get_members().stream().filter(|m| m instanceof FieldDeclaration).map(|f| f as FieldDeclaration).filter(|f| f.get_variables().stream().anyMatch(|var| var.get_name_as_string().equals(name))).findFirst();
 	}
 
 	/// Find all fields in the members of this node.
 	/// @return the fields found. This list is immutable.
-	fn get_fields(&self) -> Vec<com::github::javaparser::ast::body::field_declaration::FieldDeclaration> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof FieldDeclaration).map(|m| m as FieldDeclaration).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+	fn get_fields(&self) -> java::util::List {
+		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof FieldDeclaration).map(|m| m as FieldDeclaration).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// @return true if there are no members contained in this node.

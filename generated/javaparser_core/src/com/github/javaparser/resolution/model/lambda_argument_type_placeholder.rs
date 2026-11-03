@@ -7,8 +7,8 @@ use java::util::Optional;
 /// @author Federico Tomassetti
 pub struct LambdaArgumentTypePlaceholder {
 	pos: i32,
-	parameter_count: /* Java */ java::util::Optional /**/,
-	body_block_has_explicit_non_void_return: /* Java */ java::util::Optional /**/,
+	parameter_count: java::util::Optional,
+	body_block_has_explicit_non_void_return: java::util::Optional,
 	method: com::github::javaparser::resolution::model::symbol_reference::SymbolReference,
 }
 
@@ -19,17 +19,17 @@ impl LambdaArgumentTypePlaceholder {
 		self.bodyBlockHasExplicitNonVoidReturn = Optional::empty();
 	}
 
-	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
+	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &java::util::Optional) -> com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
 		self.pos = pos;
 		self.parameterCount = Optional::of(parameter_count);
 		self.bodyBlockHasExplicitNonVoidReturn = body_block_has_explicit_non_void_return;
 	}
 
-	pub fn get_parameter_count(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_parameter_count(&self) -> java::util::Optional {
 		return self.parameter_count;
 	}
 
-	pub fn body_block_has_explicit_non_void_return(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn body_block_has_explicit_non_void_return(&self) -> java::util::Optional {
 		return self.body_block_has_explicit_non_void_return;
 	}
 
@@ -41,7 +41,7 @@ impl LambdaArgumentTypePlaceholder {
 		return false;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return Err(UnsupportedOperationException::new());
 	}
 

@@ -5,9 +5,9 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 /// @param <B> the type of builder.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.14.0
-pub struct AbstractSupplier<T, B, E: /* Java */ java::lang::Throwable /**/>;
+pub struct AbstractSupplier<T, B, E: java::lang::Throwable>;
 
-impl<T, B, E: /* Java */ java::lang::Throwable /**/> AbstractSupplier {
+impl<T, B, E: java::lang::Throwable> AbstractSupplier {
 	pub fn new() -> org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier {// empty
 	}
 
@@ -24,4 +24,4 @@ impl<T, B, E: /* Java */ java::lang::Throwable /**/> AbstractSupplier {
 	}
 }
 
-impl<T, B, E: /* Java */ java::lang::Throwable /**/> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractSupplier<T, B, E> {}
+impl<T, B, E: java::lang::Throwable> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractSupplier<T, B, E> {}

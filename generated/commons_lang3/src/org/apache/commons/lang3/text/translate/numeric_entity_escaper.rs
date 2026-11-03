@@ -16,7 +16,7 @@ pub struct NumericEntityEscaper {
 
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for NumericEntityEscaper {
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.between {
 			if code_point < self.below || code_point > self.above {
 				return false;
@@ -30,7 +30,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return true;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.between {
 			if code_point < self.below || code_point > self.above {
 				return false;
@@ -44,7 +44,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return true;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: i32, out: &/* Java */ java::io::Writer /**/) -> bool {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.between {
 			if code_point < self.below || code_point > self.above {
 				return false;

@@ -31,7 +31,7 @@ impl WordUtils {
 	/// @return capitalized String, {@code null} if null String input.
 	/// @see #uncapitalize(String)
 	/// @see #capitalizeFully(String)
-	pub fn capitalize(str: String) -> String {
+	pub fn capitalize(str: &java::lang::String) -> java::lang::String {
 		return .capitalize(str, null);
 	}
 
@@ -58,7 +58,7 @@ impl WordUtils {
 	/// @see #uncapitalize(String)
 	/// @see #capitalizeFully(String)
 	/// @since 2.1
-	pub fn capitalize(str: String, delimiters: &[u16]) -> String {
+	pub fn capitalize(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
 		/* final */ let delim_len: i32 = if delimiters == null { -1 } else { delimiters.length };
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
@@ -91,7 +91,7 @@ impl WordUtils {
 	/// </pre>
 	/// @param str  the String to capitalize, may be null.
 	/// @return capitalized String, {@code null} if null String input.
-	pub fn capitalize_fully(str: String) -> String {
+	pub fn capitalize_fully(str: &java::lang::String) -> java::lang::String {
 		return .capitalize_fully(str, null);
 	}
 
@@ -115,7 +115,7 @@ impl WordUtils {
 	/// @param delimiters  set of characters to determine capitalization, null means whitespace.
 	/// @return capitalized String, {@code null} if null String input.
 	/// @since 2.1
-	pub fn capitalize_fully(str: String, delimiters: &[u16]) -> String {
+	pub fn capitalize_fully(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
 		/* final */ let delim_len: i32 = if delimiters == null { -1 } else { delimiters.length };
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
@@ -140,7 +140,7 @@ impl WordUtils {
 	/// @param words The array of String words to search for, may be null.
 	/// @return {@code true} if all search words are found, {@code false} otherwise.
 	/// @since 3.5
-	pub fn contains_all_words(word: &/* Java */ java::lang::CharSequence /**/, words: &[/* Java */ java::lang::CharSequence /**/]) -> bool {
+	pub fn contains_all_words(word: &java::lang::CharSequence, words: &[java::lang::CharSequence]) -> bool {
 		if StringUtils::is_empty(word) || ArrayUtils::is_empty(words) {
 			return false;
 		}
@@ -171,7 +171,7 @@ impl WordUtils {
 	/// @return String of initial letters, {@code null} if null String input.
 	/// @see #initials(String,char[])
 	/// @since 2.2
-	pub fn initials(str: String) -> String {
+	pub fn initials(str: &java::lang::String) -> java::lang::String {
 		return .initials(str, null);
 	}
 
@@ -195,7 +195,7 @@ impl WordUtils {
 	/// @return String of initial characters, {@code null} if null String input.
 	/// @see #initials(String)
 	/// @since 2.2
-	pub fn initials(str: String, delimiters: &[u16]) -> String {
+	pub fn initials(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
 		if StringUtils::is_empty(str) {
 			return str;
 		}
@@ -245,7 +245,7 @@ impl WordUtils {
 	/// </pre>
 	/// @param str  the String to swap case, may be null.
 	/// @return A new String, {@code null} if null String input.
-	pub fn swap_case(str: String) -> String {
+	pub fn swap_case(str: &java::lang::String) -> java::lang::String {
 		if StringUtils::is_empty(str) {
 			return str;
 		}
@@ -282,7 +282,7 @@ impl WordUtils {
 	/// @param str  the String to uncapitalize, may be null.
 	/// @return uncapitalized String, {@code null} if null String input.
 	/// @see #capitalize(String)
-	pub fn uncapitalize(str: String) -> String {
+	pub fn uncapitalize(str: &java::lang::String) -> java::lang::String {
 		return .uncapitalize(str, null);
 	}
 
@@ -305,7 +305,7 @@ impl WordUtils {
 	/// @return uncapitalized String, {@code null} if null String input.
 	/// @see #capitalize(String)
 	/// @since 2.1
-	pub fn uncapitalize(str: String, delimiters: &[u16]) -> String {
+	pub fn uncapitalize(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
 		/* final */ let delim_len: i32 = if delimiters == null { -1 } else { delimiters.length };
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
@@ -366,7 +366,7 @@ impl WordUtils {
 	/// @param str  the String to be word wrapped, may be null.
 	/// @param wrapLength  the column to wrap the words at, less than 1 is treated as 1.
 	/// @return a line with newlines inserted, {@code null} if null input.
-	pub fn wrap(str: String, wrap_length: i32) -> String {
+	pub fn wrap(str: &java::lang::String, wrap_length: i32) -> java::lang::String {
 		return org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, null, false);
 	}
 
@@ -438,7 +438,7 @@ impl WordUtils {
 	/// {@code null} uses the system property line separator.
 	/// @param wrapLongWords  true if long words (such as URLs) should be wrapped.
 	/// @return a line with newlines inserted, {@code null} if null input.
-	pub fn wrap(str: String, wrap_length: i32, new_line_str: String, wrap_long_words: bool) -> String {
+	pub fn wrap(str: &java::lang::String, wrap_length: i32, new_line_str: &java::lang::String, wrap_long_words: bool) -> java::lang::String {
 		return org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, new_line_str, wrap_long_words, " ");
 	}
 
@@ -528,7 +528,7 @@ impl WordUtils {
 	/// @param wrapOn regex expression to be used as a breakable characters,
 	/// if blank string is provided a space character will be used.
 	/// @return a line with newlines inserted, {@code null} if null input.
-	pub fn wrap(str: String, mut wrap_length: i32, mut new_line_str: String, wrap_long_words: bool, mut wrap_on: String) -> String {
+	pub fn wrap(str: &java::lang::String, mut wrap_length: i32, new_line_str: &mut java::lang::String, wrap_long_words: bool, wrap_on: &mut java::lang::String) -> java::lang::String {
 		if str == null {
 			unimplemented!();
 		}

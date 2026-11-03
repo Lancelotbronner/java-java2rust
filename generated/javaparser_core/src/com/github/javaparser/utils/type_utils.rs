@@ -12,7 +12,7 @@ impl TypeUtils {
 	     * is {@code (IDLjava/lang/Thread;)Ljava/lang/Object;}
 	     * Note that the internal forms of the binary names of Thread and Object are used.
 	     */
-	pub fn get_method_descriptor(method: &/* Java */ java::lang::reflect::Method /**/) -> String {
+	pub fn get_method_descriptor(method: &java::lang::reflect::Method) -> java::lang::String {
 		let string_builder: StringBuilder = StringBuilder::new();
 		string_builder.append("(");
 		for parameter in method.getParameterTypes() {
@@ -23,7 +23,7 @@ impl TypeUtils {
 		return string_builder.toString();
 	}
 
-	fn append_descriptor(clazz: &/* Java */ java::lang::Class /**/, string_builder: &/* Java */ java::lang::StringBuilder /**/) {
+	fn append_descriptor(clazz: &java::lang::Class, string_builder: &java::lang::StringBuilder) {
 		let mut current_class: Class<?> = clazz;
 		while current_class.isArray() {
 			string_builder.append("[");
@@ -37,7 +37,7 @@ impl TypeUtils {
 		}
 	}
 
-	pub fn get_primitive_type_descriptor(clazz: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_primitive_type_descriptor(clazz: &java::lang::Class) -> java::lang::String {
 		if clazz == Void::TYPE || clazz == Void.class {
 			return VoidType::new().to_descriptor();
 		}

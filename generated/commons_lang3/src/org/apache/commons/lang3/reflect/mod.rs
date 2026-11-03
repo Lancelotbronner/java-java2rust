@@ -7,4 +7,4 @@ pub mod method_utils;
 pub mod type_literal;
 pub mod type_utils;
 pub mod typed;
-pub mod package-info;
+pub mod package_info;

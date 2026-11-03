@@ -23,16 +23,16 @@ use java::util;
 pub struct Difference {
 	node_text: com::github::javaparser::printer::lexicalpreservation::node_text::NodeText,
 	node: com::github::javaparser::ast::node::Node,
-	diff_elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>,
-	original_elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>,
+	diff_elements: java::util::List,
+	original_elements: java::util::List,
 	original_index: i32 = 0,
 	diff_index: i32 = 0,
-	indentation: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>,
+	indentation: java::util::List,
 	added_indentation: bool = false,
 }
 
 impl Difference {
-	fn new(diff_elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.NullPointerException) */ -> com::github::javaparser::printer::lexicalpreservation::difference::Difference {
+	fn new(diff_elements: &java::util::List, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.NullPointerException) */ -> com::github::javaparser::printer::lexicalpreservation::difference::Difference {
 		if node_text == null {
 			return Err(NullPointerException::new("nodeText can not be null"));
 		}
@@ -46,7 +46,7 @@ impl Difference {
 	/*
 	     * Returns the indentation used after the last line break
 	     */
-	fn process_indentation(&self, mut indentation: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>, prev_elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	fn process_indentation(&self, indentation: &mut java::util::List, prev_elements: &java::util::List) -> java::util::List {
 		let list: TextElementList = TextElementList::new(prev_elements);
 		let eol_index: i32 = list.find_last(TextElement::isNewline);
 		// Return "indentation" as is if no EOL element was found
@@ -62,7 +62,7 @@ impl Difference {
 	     * Returns the position of the next element in the list starting from @{code fromIndex} which is a comment (Ignoring spaces)
 	     * or -1 if it's not a comment.
 	     */
-	fn pos_of_next_comment(&self, from_index: i32, elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> i32 {
+	fn pos_of_next_comment(&self, from_index: i32, elements: &java::util::List) -> i32 {
 		let list: TextElementList = TextElementList::new(elements);
 		if !list.is_valid_index(from_index) {
 			return -1;
@@ -84,14 +84,14 @@ impl Difference {
 	/*
 	     * Returns true if the next element in the list (starting from @{code fromIndex}) is a comment
 	     */
-	fn is_followed_by_comment(&self, from_index: i32, elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> bool {
+	fn is_followed_by_comment(&self, from_index: i32, elements: &java::util::List) -> bool {
 		return self.pos_of_next_comment(from_index, elements) != -1;
 	}
 
 	/*
 	     * Removes all elements in the list starting from @{code fromIndex}) ending to @{code toIndex})
 	     */
-	fn remove_elements(&self, from_index: i32, to_index: i32, elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) {
+	fn remove_elements(&self, from_index: i32, to_index: i32, elements: &java::util::List) {
 		let list: TextElementList = TextElementList::new(elements);
 		let iterator: TextElementIterator = list.iterator(from_index);
 		{
@@ -104,7 +104,7 @@ impl Difference {
 		}
 	}
 
-	fn indentation_block(&self) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	fn indentation_block(&self) -> java::util::List {
 		return IndentationCalculator::create_indentation_block();
 	}
 
@@ -163,11 +163,11 @@ impl Difference {
 		return (self.is_last_element(self.diff_elements, self.diff_index) || !(self.next_diff_element(self.diff_elements, self.diff_index).is_added())) && self.original_index < self.original_elements.size() && removed_group.is_a_complete_line();
 	}
 
-	fn is_last_element(&self, list: Vec<?>, index: i32) -> bool {
+	fn is_last_element(&self, list: &java::util::List, index: i32) -> bool {
 		return index + 1 >= list.size();
 	}
 
-	fn next_diff_element(&self, list: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>, index: i32) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	fn next_diff_element(&self, list: &java::util::List, index: i32) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return list.get(index + 1);
 	}
 
@@ -224,9 +224,9 @@ impl Difference {
 
 	/// Node that we have calculate the Difference we can apply to a concrete NodeText, modifying it according
 	/// to the difference (adding and removing the elements provided).
-	fn apply(&self) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn apply(&mut self) /* thrown(java.lang.UnsupportedOperationException) */ {
 		ReshuffledDiffElementExtractor::of(self.node_text).extract(self.diff_elements);
-		let removed_groups: HashMap<Removed, RemovedGroup> = self.combine_removed_elements_to_removed_groups();
+		let removed_groups: Map<Removed, RemovedGroup> = self.combine_removed_elements_to_removed_groups();
 		loop {
 			let is_left_over_diff_element: bool = self.apply_left_over_diff_elements();
 			let is_left_over_original_element: bool = self.apply_left_over_original_elements()?;
@@ -304,13 +304,13 @@ impl Difference {
 	/// Keys:          Removed1+Removed2      Removed3       Removed4
 	/// </pre>
 	/// @return Map with all Removed elements as keys to their corresponding RemovedGroup
-	fn combine_removed_elements_to_removed_groups(&self) -> HashMap<com::github::javaparser::printer::lexicalpreservation::removed::Removed, com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup> {
-		let removed_elements_map: HashMap<i32, Vec<Removed>> = self.group_consecutive_removed_elements();
-		let removed_groups: Vec<RemovedGroup> = ArrayList::new();
+	fn combine_removed_elements_to_removed_groups(&self) -> java::util::Map {
+		let removed_elements_map: Map<Integer, List<Removed>> = self.group_consecutive_removed_elements();
+		let removed_groups: List<RemovedGroup> = ArrayList::new();
 		for entry in removed_elements_map.entrySet() {
 			removed_groups.add(&RemovedGroup::of(&entry.getKey(), &entry.getValue()));
 		}
-		let map: HashMap<Removed, RemovedGroup> = HashMap::new();
+		let map: Map<Removed, RemovedGroup> = HashMap::new();
 		for removed_group in removed_groups {
 			for index in removed_group {
 				map.put(index, removed_group);
@@ -319,9 +319,9 @@ impl Difference {
 		return map;
 	}
 
-	fn group_consecutive_removed_elements(&self) -> HashMap<i32, Vec<com::github::javaparser::printer::lexicalpreservation::removed::Removed>> {
-		let removed_elements_map: HashMap<i32, Vec<Removed>> = HashMap::new();
-		let mut first_element: i32 = null;
+	fn group_consecutive_removed_elements(&self) -> java::util::Map {
+		let removed_elements_map: Map<Integer, List<Removed>> = HashMap::new();
+		let mut first_element: Integer = null;
 		for i in 0..self.diff_elements.size() {
 			let diff_element: DifferenceElement = self.diff_elements.get(i);
 			if diff_element.is_removed() {
@@ -352,7 +352,7 @@ impl Difference {
 				// If we delete the first element, it is possible that there is an indentation to be deleted which is
 				// stored in the parent node.
 				let mut parent_node_text: NodeText = NodeText::new();
-				let mut indentation_tokens: Vec<TextElement> = ArrayList::new();
+				let mut indentation_tokens: List<TextElement> = ArrayList::new();
 				if self.original_index == 0 && removed.get_child()?.get_parent_node().isPresent() {
 					let mut starting_node_for_finding_indentation: Node = removed.get_child()?;
 					let parent_node: Node = removed.get_child()?.get_parent_node().get();
@@ -457,8 +457,8 @@ impl Difference {
 		}
 		// because in this case we are trying to remove the indentation of the next child element
 		if !removed_group.is_processed() && removed_group.is_last_element(removed) && removed_group.is_a_complete_line() && !removed.is_new_line() {
-			let last_element_index: i32 = removed_group.get_last_element_index();
-			let indentation: Optional<i32> = removed_group.get_indentation();
+			let last_element_index: Integer = removed_group.get_last_element_index();
+			let indentation: Optional<Integer> = removed_group.get_indentation();
 			if indentation.isPresent() && !self.is_replaced(last_element_index) {
 				for i in 0..indentation.get() {
 					if self.original_elements.get(self.original_index).is_space_or_tab() {
@@ -739,7 +739,7 @@ impl Difference {
 	}
 
 	fn next_is_right_brace(&self, index: i32) -> bool {
-		let elements: Vec<TextElement> = self.original_elements.subList(index, &self.original_elements.size());
+		let elements: List<TextElement> = self.original_elements.subList(index, &self.original_elements.size());
 		for element in elements {
 			if !element.is_space_or_tab() {
 				return element.is_token(RBRACE);
@@ -781,7 +781,7 @@ impl Difference {
 		let mut used: bool = false;
 		let is_previous_element_newline: bool = (self.original_index > 0) && self.original_elements.get(self.original_index - 1).is_newline();
 		if is_previous_element_newline {
-			let elements: Vec<TextElement> = self.process_indentation(self.indentation, &self.original_elements.subList(0, self.original_index - 1));
+			let elements: List<TextElement> = self.process_indentation(self.indentation, &self.original_elements.subList(0, self.original_index - 1));
 			let next_is_right_brace: bool = self.next_is_right_brace(self.original_index);
 			for e in elements {
 				if !next_is_right_brace && e instanceof TokenTextElement && self.original_elements.get(self.original_index).is_token(&(e as TokenTextElement).get_token_kind()) {
@@ -873,13 +873,13 @@ impl Difference {
 	/*
 	     * Returns true if the next element in the list is an added element of type CsmUnindent
 	     */
-	fn is_followed_by_unindent(&self, diff_elements: Vec<com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement>, diff_index: i32) -> bool {
+	fn is_followed_by_unindent(&self, diff_elements: &java::util::List, diff_index: i32) -> bool {
 		let next_index_value: i32 = diff_index + 1;
 		return (next_index_value) < diff_elements.size() && diff_elements.get(next_index_value).is_added() && diff_elements.get(next_index_value).get_element() instanceof CsmUnindent;
 	}
 
-	fn adjust_indentation(&self, indentation: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {
-		let mut indentation_adj: Vec<TextElement> = self.process_indentation(indentation, &node_text.get_elements().subList(0, node_text_index - 1));
+	fn adjust_indentation(&self, indentation: &java::util::List, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {
+		let mut indentation_adj: List<TextElement> = self.process_indentation(indentation, &node_text.get_elements().subList(0, node_text_index - 1));
 		if node_text_index < node_text.number_of_elements() && node_text.get_text_element(node_text_index).is_token(RBRACE) {
 			indentation_adj = indentation_adj.subList(0, indentation_adj.size() - Math::min(IndentationConstants::STANDARD_INDENTATION_SIZE, &indentation_adj.size()));
 		} else if followed_by_unindent {
@@ -912,7 +912,7 @@ impl Difference {
 		return (diff_index < self.diff_elements.size() - 1) && self.diff_elements.get(diff_index + 1).is_added() && self.diff_elements.get(diff_index).is_removed();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("Difference{{a0 = self.diff_elements}{a1 = '}'}");
 	}
 }

@@ -26,27 +26,11 @@ use java::util::stream::Collectors;
 pub struct ClassUtils;
 
 impl ClassUtils {
-	static MAX_DIMENSIONS: i32 = 255;
+	const MAX_DIMENSIONS: i32 = 255;
 
-	static COMPARATOR: /* Java */ java::util::Comparator /**/ = |o1, o2| Objects::compare(&org::apache::commons::lang3::class_utils::ClassUtils::get_name(o1), &org::apache::commons::lang3::class_utils::ClassUtils::get_name(o2), String::compareTo);
+	pub const PACKAGE_SEPARATOR_CHAR: u16 = '.';
 
-	pub static PACKAGE_SEPARATOR_CHAR: u16 = '.';
-
-	pub static PACKAGE_SEPARATOR: String = String::valueOf(PACKAGE_SEPARATOR_CHAR);
-
-	pub static INNER_CLASS_SEPARATOR_CHAR: u16 = '$';
-
-	pub static INNER_CLASS_SEPARATOR: String = String::valueOf(INNER_CLASS_SEPARATOR_CHAR);
-
-	static NAME_PRIMITIVE_MAP: HashMap<String, /* Java */ java::lang::Class /**/> = HashMap::new();
-
-	static PRIMITIVE_WRAPPER_MAP: HashMap</* Java */ java::lang::Class /**/, /* Java */ java::lang::Class /**/> = HashMap::new();
-
-	static WRAPPER_PRIMITIVE_MAP: HashMap</* Java */ java::lang::Class /**/, /* Java */ java::lang::Class /**/> = HashMap::new();
-
-	static ABBREVIATION_MAP: HashMap<String, String>;
-
-	static REVERSE_ABBREVIATION_MAP: HashMap<String, String>;
+	pub const INNER_CLASS_SEPARATOR_CHAR: u16 = '$';
 
 	init {
 	    NAME_PRIMITIVE_MAP.put(Boolean.TYPE.getName(), Boolean.TYPE);
@@ -97,7 +81,7 @@ impl ClassUtils {
 	/// Gets the class comparator, comparing by class name.
 	/// @return the class comparator.
 	/// @since 3.13.0
-	pub fn comparator() -> /* Java */ java::util::Comparator /**/ {
+	pub fn comparator() -> java::util::Comparator {
 		return self.COMPARATOR;
 	}
 
@@ -108,7 +92,7 @@ impl ClassUtils {
 	/// @param classes the classes to change
 	/// @return a {@link List} of class names corresponding to the Class objects, {@code null} if null input
 	/// @throws ClassCastException if {@code classes} contains a non-{@link Class} entry
-	pub fn convert_classes_to_class_names(classes: Vec</* Java */ java::lang::Class /**/>) -> Vec<String> {
+	pub fn convert_classes_to_class_names(classes: &java::util::List) -> java::util::List {
 		return if classes == null { null } else { classes.stream().map(|e| org::apache::commons::lang3::class_utils::ClassUtils::get_name(e, null)).collect(&Collectors::toList()) };
 	}
 
@@ -120,11 +104,11 @@ impl ClassUtils {
 	/// @param classNames the classNames to change
 	/// @return a {@link List} of Class objects corresponding to the class names, {@code null} if null input
 	/// @throws ClassCastException if classNames contains a non String entry
-	pub fn convert_class_names_to_classes(class_names: Vec<String>) -> Vec</* Java */ java::lang::Class /**/> {
+	pub fn convert_class_names_to_classes(class_names: &java::util::List) -> java::util::List {
 		if class_names == null {
 			unimplemented!();
 		}
-		/* final */ let classes: Vec<Class<?>> = ArrayList::new(&class_names.size());
+		/* final */ let classes: List<Class<?>> = ArrayList::new(&class_names.size());
 		class_names.forEach(|class_name| {
 			let r0 = 'try0: {
 				classes.add(&Class::forName(class_name));
@@ -148,7 +132,7 @@ impl ClassUtils {
 	/// @throws IllegalArgumentException if len &lt;= 0
 	/// @see #getAbbreviatedName(String, int)
 	/// @since 3.4
-	pub fn get_abbreviated_name(cls: &/* Java */ java::lang::Class /**/, length_hint: i32) -> String {
+	pub fn get_abbreviated_name(cls: &java::lang::Class, length_hint: i32) -> java::lang::String {
 		if cls == null {
 			return StringUtils::EMPTY;
 		}
@@ -221,7 +205,7 @@ impl ClassUtils {
 	/// abbreviated name may be longer than the desired length if it cannot be abbreviated to the desired length.
 	/// @throws IllegalArgumentException if {@code len <= 0}
 	/// @since 3.4
-	pub fn get_abbreviated_name(class_name: String, length_hint: i32) -> String {
+	pub fn get_abbreviated_name(class_name: &java::lang::String, length_hint: i32) -> java::lang::String {
 		if length_hint <= 0 {
 			return Err(IllegalArgumentException::new("len must be > 0"));
 		}
@@ -260,7 +244,7 @@ impl ClassUtils {
 	/// </p>
 	/// @param cls the class to look up, may be {@code null}
 	/// @return the {@link List} of interfaces in order, {@code null} if null input
-	pub fn get_all_interfaces(cls: &/* Java */ java::lang::Class /**/) -> Vec</* Java */ java::lang::Class /**/> {
+	pub fn get_all_interfaces(cls: &java::lang::Class) -> java::util::List {
 		if cls == null {
 			unimplemented!();
 		}
@@ -272,7 +256,7 @@ impl ClassUtils {
 	/// Gets the interfaces for the specified class.
 	/// @param cls the class to look up, may be {@code null}
 	/// @param interfacesFound the {@link Set} of interfaces for the class
-	fn get_all_interfaces(cls: &mut /* Java */ java::lang::Class /**/, interfaces_found: &/* Java */ java::util::HashSet /**/) {
+	fn get_all_interfaces(cls: &mut java::lang::Class, interfaces_found: &java::util::HashSet) {
 		while cls != null {
 			/* final */ let interfaces: [Class<?>; _] = cls.getInterfaces();
 			for /* final */ i in interfaces {
@@ -287,11 +271,11 @@ impl ClassUtils {
 	/// Gets a {@link List} of superclasses for the given class.
 	/// @param cls the class to look up, may be {@code null}
 	/// @return the {@link List} of superclasses in order going up from this one {@code null} if null input
-	pub fn get_all_superclasses(cls: &/* Java */ java::lang::Class /**/) -> Vec</* Java */ java::lang::Class /**/> {
+	pub fn get_all_superclasses(cls: &java::lang::Class) -> java::util::List {
 		if cls == null {
 			unimplemented!();
 		}
-		/* final */ let classes: Vec<Class<?>> = ArrayList::new();
+		/* final */ let classes: List<Class<?>> = ArrayList::new();
 		let mut superclass: Class<?> = cls.getSuperclass();
 		while superclass != null {
 			classes.add(superclass);
@@ -305,7 +289,7 @@ impl ClassUtils {
 	/// @return the canonical name of the class, or the empty String
 	/// @since 3.7
 	/// @see Class#getCanonicalName()
-	pub fn get_canonical_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_canonical_name(cls: &java::lang::Class) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(cls, StringUtils::EMPTY);
 	}
 
@@ -315,7 +299,7 @@ impl ClassUtils {
 	/// @return the canonical name of the class, or {@code valueIfNull}
 	/// @since 3.7
 	/// @see Class#getCanonicalName()
-	pub fn get_canonical_name(cls: &/* Java */ java::lang::Class /**/, value_if_null: String) -> String {
+	pub fn get_canonical_name(cls: &java::lang::Class, value_if_null: &java::lang::String) -> java::lang::String {
 		if cls == null {
 			return value_if_null;
 		}
@@ -328,7 +312,7 @@ impl ClassUtils {
 	/// @return the canonical name of the object, or the empty String
 	/// @since 3.7
 	/// @see Class#getCanonicalName()
-	pub fn get_canonical_name(object: ()) -> String {
+	pub fn get_canonical_name(object: &java::lang::Object) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(object, StringUtils::EMPTY);
 	}
 
@@ -338,7 +322,7 @@ impl ClassUtils {
 	/// @return the canonical name of the object or {@code valueIfNull}
 	/// @since 3.7
 	/// @see Class#getCanonicalName()
-	pub fn get_canonical_name(object: (), value_if_null: String) -> String {
+	pub fn get_canonical_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		if object == null {
 			return value_if_null;
 		}
@@ -362,7 +346,7 @@ impl ClassUtils {
 	/// @param name the name of class.
 	/// @return canonical form of class name.
 	/// @throws IllegalArgumentException if the class name is invalid
-	fn get_canonical_name(name: String) -> String {
+	fn get_canonical_name(name: &java::lang::String) -> java::lang::String {
 		let mut class_name: String = StringUtils::delete_whitespace(name);
 		if class_name == null {
 			unimplemented!();
@@ -412,7 +396,7 @@ impl ClassUtils {
 	/// @return the class represented by {@code className} using the {@code classLoader}
 	/// @throws NullPointerException if the className is null
 	/// @throws ClassNotFoundException if the class is not found
-	pub fn get_class(class_loader: &/* Java */ java::lang::ClassLoader /**/, class_name: String) -> /* Java */ java::lang::Class /**/ {
+	pub fn get_class(class_loader: &java::lang::ClassLoader, class_name: &java::lang::String) -> java::lang::Class {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_class(class_loader, class_name, true)?;
 	}
 
@@ -425,7 +409,7 @@ impl ClassUtils {
 	/// @return the class represented by {@code className} using the {@code classLoader}
 	/// @throws NullPointerException if the className is null
 	/// @throws ClassNotFoundException if the class is not found
-	pub fn get_class(class_loader: &/* Java */ java::lang::ClassLoader /**/, class_name: String, initialize: bool) -> /* Java */ java::lang::Class /**/ {
+	pub fn get_class(class_loader: &java::lang::ClassLoader, class_name: &java::lang::String, initialize: bool) -> java::lang::Class {
 		// This method was re-written to avoid recursion and stack overflows found by fuzz testing.
 		let mut next: String = class_name;
 		let mut last_dot_index: i32 = -1;
@@ -461,7 +445,7 @@ impl ClassUtils {
 	/// @return the class represented by {@code className} using the current thread's context class loader
 	/// @throws NullPointerException if the className is null
 	/// @throws ClassNotFoundException if the class is not found
-	pub fn get_class(class_name: String) -> /* Java */ java::lang::Class /**/ {
+	pub fn get_class(class_name: &java::lang::String) -> java::lang::Class {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_class(class_name, true);
 	}
 
@@ -473,7 +457,7 @@ impl ClassUtils {
 	/// @return the class represented by {@code className} using the current thread's context class loader
 	/// @throws NullPointerException if the className is null
 	/// @throws ClassNotFoundException if the class is not found
-	pub fn get_class(class_name: String, initialize: bool) -> /* Java */ java::lang::Class /**/ {
+	pub fn get_class(class_name: &java::lang::String, initialize: bool) -> java::lang::Class {
 		/* final */ let context_c_l: ClassLoader = Thread::currentThread().getContextClassLoader();
 		/* final */ let loader: ClassLoader = if context_c_l == null { ClassUtils.class.getClassLoader() } else { context_c_l };
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_class(loader, class_name, initialize)?;
@@ -485,7 +469,7 @@ impl ClassUtils {
 	/// @return The array component type or null.
 	/// @see Class#getComponentType()
 	/// @since 3.13.0
-	pub fn get_component_type<T>(cls: &/* Java */ java::lang::Class /**/) -> /* Java */ java::lang::Class /**/ {
+	pub fn get_component_type<T>(cls: &java::lang::Class) -> java::lang::Class {
 		return if cls == null { null } else { cls.getComponentType() as Class<T> };
 	}
 
@@ -494,7 +478,7 @@ impl ClassUtils {
 	/// @return the class name or the empty string in case the argument is {@code null}
 	/// @since 3.7
 	/// @see Class#getSimpleName()
-	pub fn get_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_name(cls: &java::lang::Class) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_name(cls, StringUtils::EMPTY);
 	}
 
@@ -504,11 +488,11 @@ impl ClassUtils {
 	/// @return the class name or {@code valueIfNull}
 	/// @since 3.7
 	/// @see Class#getName()
-	pub fn get_name(cls: &/* Java */ java::lang::Class /**/, value_if_null: String) -> String {
+	pub fn get_name(cls: &java::lang::Class, value_if_null: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_name(cls, value_if_null, false);
 	}
 
-	fn get_name(cls: &/* Java */ java::lang::Class /**/, value_if_null: String, simple: bool) -> String {
+	fn get_name(cls: &java::lang::Class, value_if_null: &java::lang::String, simple: bool) -> java::lang::String {
 		return if cls == null { value_if_null } else { if simple { cls.getSimpleName() } else { cls.getName() } };
 	}
 
@@ -517,7 +501,7 @@ impl ClassUtils {
 	/// @return the class name or the empty String
 	/// @since 3.7
 	/// @see Class#getSimpleName()
-	pub fn get_name(object: ()) -> String {
+	pub fn get_name(object: &java::lang::Object) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_name(object, StringUtils::EMPTY);
 	}
 
@@ -527,7 +511,7 @@ impl ClassUtils {
 	/// @return the class name or {@code valueIfNull}
 	/// @since 3.0
 	/// @see Class#getName()
-	pub fn get_name(object: (), value_if_null: String) -> String {
+	pub fn get_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		return if object == null { value_if_null } else { object.getClass().getName() };
 	}
 
@@ -535,7 +519,7 @@ impl ClassUtils {
 	/// @param cls the class to get the package name for, may be {@code null}.
 	/// @return the package name or an empty string
 	/// @since 2.4
-	pub fn get_package_canonical_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_package_canonical_name(cls: &java::lang::Class) -> java::lang::String {
 		if cls == null {
 			return StringUtils::EMPTY;
 		}
@@ -547,7 +531,7 @@ impl ClassUtils {
 	/// @param valueIfNull the value to return if null
 	/// @return the package name of the object, or the null value
 	/// @since 2.4
-	pub fn get_package_canonical_name(object: (), value_if_null: String) -> String {
+	pub fn get_package_canonical_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		if object == null {
 			return value_if_null;
 		}
@@ -564,14 +548,14 @@ impl ClassUtils {
 	/// @param name the name to get the package name for, may be {@code null}
 	/// @return the package name or an empty string
 	/// @since 2.4
-	pub fn get_package_canonical_name(name: String) -> String {
+	pub fn get_package_canonical_name(name: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_package_name(&org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(name)?);
 	}
 
 	/// Gets the package name of a {@link Class}.
 	/// @param cls the class to get the package name for, may be {@code null}.
 	/// @return the package name or an empty string
-	pub fn get_package_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_package_name(cls: &java::lang::Class) -> java::lang::String {
 		if cls == null {
 			return StringUtils::EMPTY;
 		}
@@ -582,7 +566,7 @@ impl ClassUtils {
 	/// @param object the class to get the package name for, may be null
 	/// @param valueIfNull the value to return if null
 	/// @return the package name of the object, or the null value
-	pub fn get_package_name(object: (), value_if_null: String) -> String {
+	pub fn get_package_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		if object == null {
 			return value_if_null;
 		}
@@ -598,7 +582,7 @@ impl ClassUtils {
 	/// </p>
 	/// @param className the className to get the package name for, may be {@code null}.
 	/// @return the package name or an empty string.
-	pub fn get_package_name(mut class_name: String) -> String {
+	pub fn get_package_name(class_name: &mut java::lang::String) -> java::lang::String {
 		if StringUtils::is_empty(class_name) {
 			return StringUtils::EMPTY;
 		}
@@ -622,7 +606,7 @@ impl ClassUtils {
 	/// Gets the primitive class for the given class name, for example "byte".
 	/// @param className the primitive class for the given class name.
 	/// @return the primitive class.
-	fn get_primitive_class(class_name: String) -> /* Java */ java::lang::Class /**/ {
+	fn get_primitive_class(class_name: &java::lang::String) -> java::lang::Class {
 		return self.NAME_PRIMITIVE_MAP.get(class_name);
 	}
 
@@ -642,12 +626,12 @@ impl ClassUtils {
 	/// @throws SecurityException if a security violation occurred
 	/// @throws NoSuchMethodException if the method is not found in the given class or if the method doesn't conform with the
 	/// requirements
-	pub fn get_public_method(cls: &/* Java */ java::lang::Class /**/, method_name: String, parameter_types: &[/* Java */ java::lang::Class /**/]) -> /* Java */ java::lang::reflect::Method /**/ {
+	pub fn get_public_method(cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
 		/* final */ let declared_method: Method = cls.getMethod(method_name, parameter_types);
 		if org::apache::commons::lang3::class_utils::ClassUtils::is_public(&declared_method.getDeclaringClass()) {
 			return declared_method;
 		}
-		/* final */ let candidate_classes: Vec<Class<?>> = ArrayList::new(&org::apache::commons::lang3::class_utils::ClassUtils::get_all_interfaces(cls));
+		/* final */ let candidate_classes: List<Class<?>> = ArrayList::new(&org::apache::commons::lang3::class_utils::ClassUtils::get_all_interfaces(cls));
 		candidate_classes.addAll(&org::apache::commons::lang3::class_utils::ClassUtils::get_all_superclasses(cls));
 		for /* final */ candidate_class in candidate_classes {
 			if !org::apache::commons::lang3::class_utils::ClassUtils::is_public(candidate_class) {
@@ -677,7 +661,7 @@ impl ClassUtils {
 	/// @return the canonical name without the package name or an empty string
 	/// @since 2.4
 	/// @see Class#getCanonicalName()
-	pub fn get_short_canonical_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_short_canonical_name(cls: &java::lang::Class) -> java::lang::String {
 		return if cls == null { StringUtils::EMPTY } else { org::apache::commons::lang3::class_utils::ClassUtils::get_short_canonical_name(&cls.getCanonicalName()) };
 	}
 
@@ -687,7 +671,7 @@ impl ClassUtils {
 	/// @return the canonical name of the object without the package name, or the null value
 	/// @since 2.4
 	/// @see Class#getCanonicalName()
-	pub fn get_short_canonical_name(object: (), value_if_null: String) -> String {
+	pub fn get_short_canonical_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		return if object == null { value_if_null } else { org::apache::commons::lang3::class_utils::ClassUtils::get_short_canonical_name(&object.getClass()) };
 	}
 
@@ -777,7 +761,7 @@ impl ClassUtils {
 	/// @param canonicalName the class name to get the short name for
 	/// @return the canonical name of the class without the package name or an empty string
 	/// @since 2.4
-	pub fn get_short_canonical_name(canonical_name: String) -> String {
+	pub fn get_short_canonical_name(canonical_name: &java::lang::String) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_short_class_name(&org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(canonical_name)?);
 	}
 
@@ -789,7 +773,7 @@ impl ClassUtils {
 	/// @param cls the class to get the short name for.
 	/// @return the class name without the package name or an empty string. If the class is an inner class then the returned
 	/// value will contain the outer class or classes separated with {@code .} (dot) character.
-	pub fn get_short_class_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_short_class_name(cls: &java::lang::Class) -> java::lang::String {
 		if cls == null {
 			return StringUtils::EMPTY;
 		}
@@ -805,7 +789,7 @@ impl ClassUtils {
 	/// @param valueIfNull the value to return if the object is {@code null}
 	/// @return the class name of the object without the package name, or {@code valueIfNull} if the argument {@code object}
 	/// is {@code null}
-	pub fn get_short_class_name(object: (), value_if_null: String) -> String {
+	pub fn get_short_class_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		if object == null {
 			return value_if_null;
 		}
@@ -836,7 +820,7 @@ impl ClassUtils {
 	/// {@code Class.getName()} and not {@code Class.getCanonicalName()}
 	/// @return the class name of the class without the package name or an empty string. If the class is an inner class then
 	/// value contains the outer class or classes and the separator is replaced to be {@code .} (dot) character.
-	pub fn get_short_class_name(mut class_name: String) -> String {
+	pub fn get_short_class_name(class_name: &mut java::lang::String) -> java::lang::String {
 		if StringUtils::is_empty(class_name) {
 			return StringUtils::EMPTY;
 		}
@@ -869,7 +853,7 @@ impl ClassUtils {
 	/// @return the simple class name or the empty string in case the argument is {@code null}
 	/// @since 3.0
 	/// @see Class#getSimpleName()
-	pub fn get_simple_name(cls: &/* Java */ java::lang::Class /**/) -> String {
+	pub fn get_simple_name(cls: &java::lang::Class) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_simple_name(cls, StringUtils::EMPTY);
 	}
 
@@ -879,7 +863,7 @@ impl ClassUtils {
 	/// @return the simple class name or {@code valueIfNull} if the argument {@code cls} is {@code null}
 	/// @since 3.0
 	/// @see Class#getSimpleName()
-	pub fn get_simple_name(cls: &/* Java */ java::lang::Class /**/, value_if_null: String) -> String {
+	pub fn get_simple_name(cls: &java::lang::Class, value_if_null: &java::lang::String) -> java::lang::String {
 		return if cls == null { value_if_null } else { cls.getSimpleName() };
 	}
 
@@ -895,7 +879,7 @@ impl ClassUtils {
 	/// @return the simple class name or the empty string in case the argument is {@code null}
 	/// @since 3.7
 	/// @see Class#getSimpleName()
-	pub fn get_simple_name(object: ()) -> String {
+	pub fn get_simple_name(object: &java::lang::Object) -> java::lang::String {
 		return org::apache::commons::lang3::class_utils::ClassUtils::get_simple_name(object, StringUtils::EMPTY);
 	}
 
@@ -905,7 +889,7 @@ impl ClassUtils {
 	/// @return the simple class name or {@code valueIfNull} if the argument {@code object} is {@code null}
 	/// @since 3.0
 	/// @see Class#getSimpleName()
-	pub fn get_simple_name(object: (), value_if_null: String) -> String {
+	pub fn get_simple_name(object: &java::lang::Object, value_if_null: &java::lang::String) -> java::lang::String {
 		return if object == null { value_if_null } else { object.getClass().getSimpleName() };
 	}
 
@@ -914,8 +898,8 @@ impl ClassUtils {
 	/// @param type the type to get the class hierarchy from
 	/// @return Iterable an Iterable over the class hierarchy of the given class
 	/// @since 3.2
-	pub fn hierarchy(type_: &/* Java */ java::lang::Class /**/) -> /* Java */ java::lang::Iterable /**/ {
-		return org::apache::commons::lang3::class_utils::ClassUtils::hierarchy(type_, Interfaces::EXCLUDE);
+	pub fn hierarchy(r#type: &java::lang::Class) -> java::lang::Iterable {
+		return org::apache::commons::lang3::class_utils::ClassUtils::hierarchy(r#type, Interfaces::EXCLUDE);
 	}
 
 	/// Gets an {@link Iterable} that can iterate over a class hierarchy in ascending (subclass to superclass) order.
@@ -923,16 +907,16 @@ impl ClassUtils {
 	/// @param interfacesBehavior switch indicating whether to include or exclude interfaces
 	/// @return Iterable an Iterable over the class hierarchy of the given class
 	/// @since 3.2
-	pub fn hierarchy(type_: &/* Java */ java::lang::Class /**/, interfaces_behavior: &Interfaces) -> /* Java */ java::lang::Iterable /**/ {
+	pub fn hierarchy(r#type: &java::lang::Class, interfaces_behavior: &Interfaces) -> java::lang::Iterable {
 		/* final */ let classes: Iterable<Class<?>> = || {
-			/* final */ let next: AtomicReference<Class<?>> = AtomicReference::new(type_);
+			/* final */ let next: AtomicReference<Class<?>> = AtomicReference::new(r#type);
 			return Anon::new();
 		};
 		if interfaces_behavior != Interfaces::INCLUDE {
 			return classes;
 		}
 		return || {
-			/* final */ let seen_interfaces: HashSet<Class<?>> = HashSet::new();
+			/* final */ let seen_interfaces: Set<Class<?>> = HashSet::new();
 			/* final */ let wrapped: Iterator<Class<?>> = classes.iterator();
 			return Anon_2::new();
 		};
@@ -965,7 +949,7 @@ impl ClassUtils {
 	/// @param cls the Class to check, may be null
 	/// @param toClass the Class to try to assign into, returns false if null
 	/// @return {@code true} if assignment possible
-	pub fn is_assignable(cls: &/* Java */ java::lang::Class /**/, to_class: &/* Java */ java::lang::Class /**/) -> bool {
+	pub fn is_assignable(cls: &java::lang::Class, to_class: &java::lang::Class) -> bool {
 		return org::apache::commons::lang3::class_utils::ClassUtils::is_assignable(cls, to_class, true);
 	}
 
@@ -992,7 +976,7 @@ impl ClassUtils {
 	/// @param toClass the Class to try to assign into, returns false if null
 	/// @param autoboxing whether to use implicit autoboxing/unboxing between primitives and wrappers
 	/// @return {@code true} if assignment possible
-	pub fn is_assignable(cls: &mut /* Java */ java::lang::Class /**/, to_class: &/* Java */ java::lang::Class /**/, autoboxing: bool) -> bool {
+	pub fn is_assignable(cls: &mut java::lang::Class, to_class: &java::lang::Class, autoboxing: bool) -> bool {
 		if to_class == null {
 			return false;
 		}
@@ -1081,7 +1065,7 @@ impl ClassUtils {
 	/// @param classArray the array of Classes to check, may be {@code null}
 	/// @param toClassArray the array of Classes to try to assign into, may be {@code null}
 	/// @return {@code true} if assignment possible
-	pub fn is_assignable(class_array: &[/* Java */ java::lang::Class /**/], to_class_array: &[/* Java */ java::lang::Class /**/]) -> bool {
+	pub fn is_assignable(class_array: &[java::lang::Class], to_class_array: &[java::lang::Class]) -> bool {
 		return org::apache::commons::lang3::class_utils::ClassUtils::is_assignable(class_array, to_class_array, true);
 	}
 
@@ -1113,7 +1097,7 @@ impl ClassUtils {
 	/// @param toClassArray the array of Classes to try to assign into, may be {@code null}
 	/// @param autoboxing whether to use implicit autoboxing/unboxing between primitives and wrappers
 	/// @return {@code true} if assignment possible
-	pub fn is_assignable(class_array: &mut [/* Java */ java::lang::Class /**/], to_class_array: &mut [/* Java */ java::lang::Class /**/], autoboxing: bool) -> bool {
+	pub fn is_assignable(class_array: &mut [java::lang::Class], to_class_array: &mut [java::lang::Class], autoboxing: bool) -> bool {
 		if !ArrayUtils::is_same_length(class_array, to_class_array) {
 			return false;
 		}
@@ -1130,7 +1114,7 @@ impl ClassUtils {
 	/// Tests whether the specified class an inner class or static nested class.
 	/// @param cls the class to check, may be null
 	/// @return {@code true} if the class is an inner or static nested class, false if not or {@code null}
-	pub fn is_inner_class(cls: &/* Java */ java::lang::Class /**/) -> bool {
+	pub fn is_inner_class(cls: &java::lang::Class) -> bool {
 		return cls != null && cls.getEnclosingClass() != null;
 	}
 
@@ -1140,8 +1124,8 @@ impl ClassUtils {
 	/// @return true if the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
 	/// {@link Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
 	/// @since 3.1
-	pub fn is_primitive_or_wrapper(type_: &/* Java */ java::lang::Class /**/) -> bool {
-		return type_ != null && type_.isPrimitive() || org::apache::commons::lang3::class_utils::ClassUtils::is_primitive_wrapper(type_);
+	pub fn is_primitive_or_wrapper(r#type: &java::lang::Class) -> bool {
+		return r#type != null && r#type.isPrimitive() || org::apache::commons::lang3::class_utils::ClassUtils::is_primitive_wrapper(r#type);
 	}
 
 	/// Tests whether the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},
@@ -1150,15 +1134,15 @@ impl ClassUtils {
 	/// @return true if the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},
 	/// {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
 	/// @since 3.1
-	pub fn is_primitive_wrapper(type_: &/* Java */ java::lang::Class /**/) -> bool {
-		return self.WRAPPER_PRIMITIVE_MAP.containsKey(type_);
+	pub fn is_primitive_wrapper(r#type: &java::lang::Class) -> bool {
+		return self.WRAPPER_PRIMITIVE_MAP.containsKey(r#type);
 	}
 
 	/// Tests whether a {@link Class} is public.
 	/// @param cls Class to test.
 	/// @return {@code true} if {@code cls} is public.
 	/// @since 3.13.0
-	pub fn is_public(cls: &/* Java */ java::lang::Class /**/) -> bool {
+	pub fn is_public(cls: &java::lang::Class) -> bool {
 		return Modifier::isPublic(&cls.getModifiers());
 	}
 
@@ -1167,7 +1151,7 @@ impl ClassUtils {
 	/// @return an array which contains for each given class, the wrapper class or the original class if class is not a primitive. {@code null} if null input.
 	/// Empty array if an empty array passed in.
 	/// @since 2.1
-	pub fn primitives_to_wrappers(classes: &[/* Java */ java::lang::Class /**/]) -> &[/* Java */ java::lang::Class /**/] {
+	pub fn primitives_to_wrappers(classes: &[java::lang::Class]) -> &[java::lang::Class] {
 		if classes == null {
 			unimplemented!();
 		}
@@ -1184,7 +1168,7 @@ impl ClassUtils {
 	/// @param cls the class to convert, may be null.
 	/// @return the wrapper class for {@code cls} or {@code cls} if {@code cls} is not a primitive. {@code null} if null input.
 	/// @since 2.1
-	pub fn primitive_to_wrapper(cls: &/* Java */ java::lang::Class /**/) -> /* Java */ java::lang::Class /**/ {
+	pub fn primitive_to_wrapper(cls: &java::lang::Class) -> java::lang::Class {
 		return if cls != null && cls.isPrimitive() { self.PRIMITIVE_WRAPPER_MAP.get(cls) } else { cls };
 	}
 
@@ -1192,7 +1176,7 @@ impl ClassUtils {
 	/// @param className the class name
 	/// @return the converted name
 	/// @throws NullPointerException if the className is null
-	fn to_canonical_name(class_name: String) -> String {
+	fn to_canonical_name(class_name: &java::lang::String) -> java::lang::String {
 		let mut canonical_name: String = StringUtils::delete_whitespace(class_name);
 		Objects::requireNonNull(canonical_name, "className");
 		/* final */ let array_marker: String = "[]";
@@ -1221,7 +1205,7 @@ impl ClassUtils {
 	/// @param array an {@link Object} array
 	/// @return a {@link Class} array, {@code null} if null array input
 	/// @since 2.4
-	pub fn to_class(array: &[()]) -> &[/* Java */ java::lang::Class /**/] {
+	pub fn to_class(array: &[java::lang::Object]) -> &[java::lang::Class] {
 		if array == null {
 			unimplemented!();
 		}
@@ -1261,7 +1245,7 @@ impl ClassUtils {
 	/// {@code null} if null input. Empty array if an empty array passed in.
 	/// @see #wrapperToPrimitive(Class)
 	/// @since 2.4
-	pub fn wrappers_to_primitives(classes: &[/* Java */ java::lang::Class /**/]) -> &[/* Java */ java::lang::Class /**/] {
+	pub fn wrappers_to_primitives(classes: &[java::lang::Class]) -> &[java::lang::Class] {
 		if classes == null {
 			unimplemented!();
 		}
@@ -1281,13 +1265,29 @@ impl ClassUtils {
 	/// @return the corresponding primitive type if {@code cls} is a wrapper class, <strong>null</strong> otherwise
 	/// @see #primitiveToWrapper(Class)
 	/// @since 2.4
-	pub fn wrapper_to_primitive(cls: &/* Java */ java::lang::Class /**/) -> /* Java */ java::lang::Class /**/ {
+	pub fn wrapper_to_primitive(cls: &java::lang::Class) -> java::lang::Class {
 		return self.WRAPPER_PRIMITIVE_MAP.get(cls);
 	}
 
 	pub fn new() -> org::apache::commons::lang3::class_utils::ClassUtils {// empty
 	}
 }
+
+static COMPARATOR: java::util::Comparator = |o1, o2| Objects::compare(&org::apache::commons::lang3::class_utils::ClassUtils::get_name(o1), &org::apache::commons::lang3::class_utils::ClassUtils::get_name(o2), String::compareTo);
+
+pub static PACKAGE_SEPARATOR: java::lang::String = String::valueOf(PACKAGE_SEPARATOR_CHAR);
+
+pub static INNER_CLASS_SEPARATOR: java::lang::String = String::valueOf(INNER_CLASS_SEPARATOR_CHAR);
+
+static NAME_PRIMITIVE_MAP: java::util::Map = HashMap::new();
+
+static PRIMITIVE_WRAPPER_MAP: java::util::Map = HashMap::new();
+
+static WRAPPER_PRIMITIVE_MAP: java::util::Map = HashMap::new();
+
+static ABBREVIATION_MAP: java::util::Map;
+
+static REVERSE_ABBREVIATION_MAP: java::util::Map;
 
 /// Inclusivity literals for {@link #hierarchy(Class, Interfaces)}.
 /// @since 3.2
@@ -1303,7 +1303,7 @@ impl Anon {
 		return next.get() != null;
 	}
 
-	pub fn next(&self) -> /* Java */ java::lang::Class /**/ {
+	pub fn next(&self) -> java::lang::Class {
 		return next.getAndUpdate(Class::getSuperclass);
 	}
 
@@ -1319,14 +1319,14 @@ impl Anon_2 {
 		return interfaces.hasNext() || wrapped.hasNext();
 	}
 
-	pub fn next(&self) -> /* Java */ java::lang::Class /**/ {
+	pub fn next(&self) -> java::lang::Class {
 		if interfaces.hasNext() {
 			/* final */ let next_interface: Class<?> = interfaces.next();
 			seen_interfaces.add(next_interface);
 			return next_interface;
 		}
 		/* final */ let next_superclass: Class<?> = wrapped.next();
-		/* final */ let current_interfaces: HashSet<Class<?>> = LinkedHashSet::new();
+		/* final */ let current_interfaces: Set<Class<?>> = LinkedHashSet::new();
 		self.walkInterfaces(current_interfaces, next_superclass);
 		interfaces = current_interfaces.iterator();
 		return next_superclass;
@@ -1336,7 +1336,7 @@ impl Anon_2 {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn walk_interfaces(&self, add_to: HashSet</* Java */ java::lang::Class /**/>, c: &/* Java */ java::lang::Class /**/) {
+	fn walk_interfaces(&self, add_to: &java::util::Set, c: &java::lang::Class) {
 		for /* final */ iface in c.getInterfaces() {
 			if !seen_interfaces.contains(iface) {
 				add_to.add(iface);

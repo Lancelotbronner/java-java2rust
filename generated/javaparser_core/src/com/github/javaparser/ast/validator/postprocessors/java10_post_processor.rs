@@ -15,8 +15,6 @@ pub struct Java10PostProcessor {
 }
 
 impl Java10PostProcessor {
-	static FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE: Vec</* Java */ java::lang::Class /**/> = ArrayList::new();
-
 	init {
 	    FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE.addAll(Arrays.asList(ClassExpr.class));
 	}
@@ -25,3 +23,5 @@ impl Java10PostProcessor {
 		self.add(self.var_node_creator);
 	}
 }
+
+static FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE: java::util::List = ArrayList::new();

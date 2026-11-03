@@ -14,7 +14,7 @@ pub struct ArrayAccessExprMetaModel {
 }
 
 impl ArrayAccessExprMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel {
 		super(super_base_node_meta_model, ArrayAccessExpr.class, "ArrayAccessExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

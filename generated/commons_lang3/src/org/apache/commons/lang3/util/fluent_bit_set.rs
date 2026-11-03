@@ -9,17 +9,17 @@ use java::util::stream::IntStream;
 /// </p>
 /// @since 3.13.0
 pub struct FluentBitSet {
-	bit_set: /* Java */ java::util::BitSet /**/,
+	bit_set: java::util::BitSet,
 }
 
 impl FluentBitSet {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		this(BitSet::new());
 	}
 
-	pub fn new(set: &/* Java */ java::util::BitSet /**/) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn new(set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bitSet = Objects::requireNonNull(set, "set");
 	}
 
@@ -32,7 +32,7 @@ impl FluentBitSet {
 	/// corresponding bit in the bit set argument also had the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn and(&self, set: &/* Java */ java::util::BitSet /**/) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn and(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.and(set);
 		return self;
 	}
@@ -50,7 +50,7 @@ impl FluentBitSet {
 	/// Clears all of the bits in this {@link BitSet} whose corresponding bit is set in the specified {@link BitSet}.
 	/// @param set the {@link BitSet} with which to mask this {@link BitSet}.
 	/// @return {@code this} instance.
-	pub fn and_not(&self, set: &/* Java */ java::util::BitSet /**/) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn and_not(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.andNot(set);
 		return self;
 	}
@@ -65,7 +65,7 @@ impl FluentBitSet {
 
 	/// Gets the wrapped bit set.
 	/// @return the wrapped bit set.
-	pub fn bit_set(&self) -> /* Java */ java::util::BitSet /**/ {
+	pub fn bit_set(&self) -> java::util::BitSet {
 		return self.bit_set;
 	}
 
@@ -118,11 +118,11 @@ impl FluentBitSet {
 	/// bit set that has exactly the same bits set to {@code true} as this bit set.
 	/// @return a clone of this bit set
 	/// @see #size()
-	pub fn clone(&self) -> () {
+	pub fn clone(&self) -> java::lang::Object {
 		return FluentBitSet::new(self.bit_set.clone() as BitSet);
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -182,7 +182,7 @@ impl FluentBitSet {
 	/// this {@link BitSet}.
 	/// @param set {@link BitSet} to intersect with.
 	/// @return boolean indicating whether this {@link BitSet} intersects the specified {@link BitSet}.
-	pub fn intersects(&self, set: &/* Java */ java::util::BitSet /**/) -> bool {
+	pub fn intersects(&self, set: &java::util::BitSet) -> bool {
 		return self.bit_set.intersects(set);
 	}
 
@@ -241,7 +241,7 @@ impl FluentBitSet {
 	/// the bit set argument has the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn or(&self, set: &/* Java */ java::util::BitSet /**/) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn or(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.or(set);
 		return self;
 	}
@@ -377,7 +377,7 @@ impl FluentBitSet {
 	/// </p>
 	/// @return a stream of integers representing set indices.
 	/// @since 1.8
-	pub fn stream(&self) -> /* Java */ java::util::stream::IntStream /**/ {
+	pub fn stream(&self) -> java::util::stream::IntStream {
 		return self.bit_set.stream();
 	}
 
@@ -411,7 +411,7 @@ impl FluentBitSet {
 		return self.bit_set.toLongArray();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.bit_set.toString();
 	}
 
@@ -425,7 +425,7 @@ impl FluentBitSet {
 	/// </ul>
 	/// @param set a bit set
 	/// @return {@code this} instance.
-	pub fn xor(&self, set: &/* Java */ java::util::BitSet /**/) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn xor(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.xor(set);
 		return self;
 	}
@@ -446,6 +446,6 @@ impl FluentBitSet {
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for FluentBitSet {}
+impl java::lang::Cloneable for FluentBitSet {}
 
-impl /* Java */ java::io::Serializable /**/ for FluentBitSet {}
+impl java::io::Serializable for FluentBitSet {}

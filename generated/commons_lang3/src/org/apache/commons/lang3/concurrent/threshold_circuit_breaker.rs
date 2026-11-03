@@ -32,10 +32,10 @@ pub trait ThresholdCircuitBreaker: org::apache::commons::lang3::concurrent::abst
 }
 
 pub struct ThresholdCircuitBreaker {
-	state: /* Java */ java::util::concurrent::atomic::AtomicReference /**/,
-	change_support: /* Java */ java::beans::PropertyChangeSupport /**/,
+	state: java::util::concurrent::atomic::AtomicReference,
+	change_support: java::beans::PropertyChangeSupport,
 	threshold: i64,
-	used: /* Java */ java::util::concurrent::atomic::AtomicLong /**/,
+	used: java::util::concurrent::atomic::AtomicLong,
 }
 
 impl org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker for ThresholdCircuitBreaker {
@@ -43,7 +43,7 @@ impl org::apache::commons::lang3::concurrent::abstract_circuit_breaker::Abstract
 	/// the state of this circuit breaker changes. If the listener is
 	/// <strong>null</strong>, it is silently ignored.
 	/// @param listener the listener to be added
-	fn add_change_listener(&self, listener: &/* Java */ java::beans::PropertyChangeListener /**/) { self.change_support.addPropertyChangeListener(listener) }
+	fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.addPropertyChangeListener(listener) }
 	/// Changes the internal state of this circuit breaker. If there is actually a change
 	/// of the state value, all registered change listeners are notified.
 	/// @param newState the new state to be set
@@ -62,7 +62,7 @@ impl org::apache::commons::lang3::concurrent::abstract_circuit_breaker::Abstract
 	}
 	/// {@inheritDoc}
 	/// <p>If the threshold is zero, the circuit breaker will be in a permanent <em>open</em> state.</p>
-	fn increment_and_check_state(&self, increment: i64) -> bool {
+	fn increment_and_check_state(&self, increment: &java::lang::Long) -> bool {
 		if self.threshold == 0 {
 			self.open();
 		}
@@ -80,7 +80,7 @@ impl org::apache::commons::lang3::concurrent::abstract_circuit_breaker::Abstract
 	fn open(&self) { self.change_state(State::OPEN) }
 	/// Removes the specified change listener from this circuit breaker.
 	/// @param listener the listener to be removed
-	fn remove_change_listener(&self, listener: &/* Java */ java::beans::PropertyChangeListener /**/) { self.change_support.removePropertyChangeListener(listener) }
+	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.removePropertyChangeListener(listener) }
 }
 
 impl org::apache::commons::lang3::concurrent::threshold_circuit_breaker::ThresholdCircuitBreaker for ThresholdCircuitBreaker {
@@ -90,7 +90,7 @@ impl org::apache::commons::lang3::concurrent::threshold_circuit_breaker::Thresho
 }
 
 impl ThresholdCircuitBreaker {
-	static INITIAL_COUNT: i64 = 0;
+	const INITIAL_COUNT: i64 = 0;
 
 	pub fn new(threshold: i64) -> org::apache::commons::lang3::concurrent::threshold_circuit_breaker::ThresholdCircuitBreaker {
 		self.used = AtomicLong::new(self.INITIAL_COUNT);

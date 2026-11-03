@@ -445,4 +445,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for NoUndersc
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for NoUnderscoresInIntegerLiteralsValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for NoUnderscoresInIntegerLiteralsValidator {}
+impl java::util::function::BiConsumer for NoUnderscoresInIntegerLiteralsValidator {}

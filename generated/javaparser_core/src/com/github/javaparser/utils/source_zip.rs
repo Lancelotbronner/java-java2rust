@@ -17,16 +17,16 @@ use java::util::zip::ZipFile;
 /// A collection of Java source files and its sub-directories located in a ZIP or JAR file on the file system.
 /// Files can be parsed with a callback.
 pub struct SourceZip {
-	zip_path: /* Java */ java::nio::file::Path /**/,
+	zip_path: java::nio::file::Path,
 	parser_configuration: com::github::javaparser::parser_configuration::ParserConfiguration,
 }
 
 impl SourceZip {
-	pub fn new(zip_path: &/* Java */ java::nio::file::Path /**/) -> com::github::javaparser::utils::source_zip::SourceZip {
+	pub fn new(zip_path: &java::nio::file::Path) -> com::github::javaparser::utils::source_zip::SourceZip {
 		this(zip_path, ParserConfiguration::new());
 	}
 
-	pub fn new(zip_path: &/* Java */ java::nio::file::Path /**/, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::utils::source_zip::SourceZip {
+	pub fn new(zip_path: &java::nio::file::Path, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::utils::source_zip::SourceZip {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(zip_path)?;
 		com::github::javaparser::utils::utils::Utils::assert_not_null(configuration)?;
 		self.zipPath = zip_path.normalize();
@@ -38,9 +38,9 @@ impl SourceZip {
 	/// results in a list.
 	/// @return A list of path-compilation unit pairs.
 	/// @throws IOException If an error occurs while trying to parse the given source.
-	pub fn parse(&self) -> Vec<com::github::javaparser::utils::pair::Pair> {
+	pub fn parse(&self) -> java::util::List {
 		Log::info("Parsing zip at \"%s\"", || self.zip_path);
-		let results: Vec<Pair<Path, ParseResult<CompilationUnit>>> = ArrayList::new();
+		let results: List<Pair<Path, ParseResult<CompilationUnit>>> = ArrayList::new();
 		self.parse(|path, result| results.add(Pair::new(path, result)));
 		return results;
 	}
@@ -77,7 +77,7 @@ impl SourceZip {
 
 	/// Get the path of the ZIP file to be parsed.
 	/// @return The absolute path of this ZIP file.
-	pub fn get_zip_path(&self) -> /* Java */ java::nio::file::Path /**/ {
+	pub fn get_zip_path(&self) -> java::nio::file::Path {
 		return self.zip_path;
 	}
 
@@ -97,5 +97,5 @@ pub trait Callback {
 	/// Process the given parse result.
 	/// @param relativeZipEntryPath The relative path of the entry in the ZIP file that was parsed.
 	/// @param result The parse result of file located at <i>absolutePath</i>.
-	fn process(&self, relative_zip_entry_path: &/* Java */ java::nio::file::Path /**/, result: &com::github::javaparser::parse_result::ParseResult);
+	fn process(&self, relative_zip_entry_path: &java::nio::file::Path, result: &com::github::javaparser::parse_result::ParseResult);
 }

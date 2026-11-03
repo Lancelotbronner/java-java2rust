@@ -6,7 +6,7 @@ use java::util::Optional;
 pub struct TextElement;
 
 impl TextElement {
-	fn expand(&self) -> String {}
+	fn expand(&self) -> java::lang::String {}
 
 	fn is_token(&self, token_kind: i32) -> bool {}
 
@@ -14,7 +14,7 @@ impl TextElement {
 		return self.is_token(GeneratedJavaParserConstants.JAVADOC_COMMENT) || self.is_token(GeneratedJavaParserConstants.SINGLE_LINE_COMMENT) || self.is_token(GeneratedJavaParserConstants.MULTI_LINE_COMMENT);
 	}
 
-	pub fn match_(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
+	pub fn r#match(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
 		return self.equals(text_element);
 	}
 
@@ -43,13 +43,13 @@ impl TextElement {
 	}
 
 	/// Is this TextElement representing a child of the given class?
-	pub fn is_child_of_class(&self, node_class: &/* Java */ java::lang::Class /**/) -> bool {}
+	pub fn is_child_of_class(&self, node_class: &java::lang::Class) -> bool {}
 
 	pub fn is_child(&self) -> bool {
 		return self.is_child_of_class(Node.class);
 	}
 
-	fn get_range(&self) -> /* Java */ java::util::Optional /**/ {}
+	fn get_range(&self) -> java::util::Optional {}
 
 	/// Creates a {@link TextElementMatcher} that matches any TextElement with the same range as this TextElement.<br>
 	/// This can be used to curry another TextElementMatcher.<br>

@@ -134,13 +134,7 @@ pub struct StrSubstitutor {
 }
 
 impl StrSubstitutor {
-	pub static DEFAULT_ESCAPE: u16 = '$';
-
-	pub static DEFAULT_PREFIX: org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::string_matcher("${");
-
-	pub static DEFAULT_SUFFIX: org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::string_matcher("}");
-
-	pub static DEFAULT_VALUE_DELIMITER: org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::string_matcher(":-");
+	pub const DEFAULT_ESCAPE: u16 = '$';
 
 	/// Replaces all the occurrences of variables in the given source object with
 	/// their matching values from the map.
@@ -148,7 +142,7 @@ impl StrSubstitutor {
 	/// @param source  the source text containing the variables to substitute, null returns null.
 	/// @param valueMap  the map with the values, may be null.
 	/// @return the result of the replace operation.
-	pub fn replace<V>(source: (), value_map: HashMap<String, V>) -> String {
+	pub fn replace<V>(source: &java::lang::Object, value_map: &java::util::Map) -> java::lang::String {
 		return StrSubstitutor::new(value_map).replace(source);
 	}
 
@@ -162,7 +156,7 @@ impl StrSubstitutor {
 	/// @param suffix  the suffix of variables, not null.
 	/// @return the result of the replace operation.
 	/// @throws IllegalArgumentException if the prefix or suffix is null.
-	pub fn replace<V>(source: (), value_map: HashMap<String, V>, prefix: String, suffix: String) -> String {
+	pub fn replace<V>(source: &java::lang::Object, value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String) -> java::lang::String {
 		return StrSubstitutor::new(value_map, prefix, suffix).replace(source);
 	}
 
@@ -171,11 +165,11 @@ impl StrSubstitutor {
 	/// @param source the source text containing the variables to substitute, null returns null.
 	/// @param valueProperties the properties with values, may be null.
 	/// @return the result of the replace operation.
-	pub fn replace(source: (), value_properties: &/* Java */ java::util::Properties /**/) -> String {
+	pub fn replace(source: &java::lang::Object, value_properties: &java::util::Properties) -> java::lang::String {
 		if value_properties == null {
 			return source.toString();
 		}
-		/* final */ let value_map: HashMap<String, String> = HashMap::new();
+		/* final */ let value_map: Map<String, String> = HashMap::new();
 		/* final */ let prop_names: Enumeration<?> = value_properties.propertyNames();
 		while prop_names.hasMoreElements() {
 			/* final */ let prop_name: String = String::valueOf(&prop_names.nextElement());
@@ -189,7 +183,7 @@ impl StrSubstitutor {
 	/// their matching values from the system properties.
 	/// @param source  the source text containing the variables to substitute, null returns null.
 	/// @return the result of the replace operation.
-	pub fn replace_system_properties(source: ()) -> String {
+	pub fn replace_system_properties(source: &java::lang::Object) -> java::lang::String {
 		return StrSubstitutor::new(&StrLookup::system_properties_lookup()).replace(source);
 	}
 
@@ -197,19 +191,19 @@ impl StrSubstitutor {
 		this(null, self.DEFAULT_PREFIX, self.DEFAULT_SUFFIX, self.DEFAULT_ESCAPE);
 	}
 
-	pub fn new<V>(value_map: HashMap<String, V>) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn new<V>(value_map: &java::util::Map) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		this(&StrLookup::map_lookup(value_map), self.DEFAULT_PREFIX, self.DEFAULT_SUFFIX, self.DEFAULT_ESCAPE);
 	}
 
-	pub fn new<V>(value_map: HashMap<String, V>, prefix: String, suffix: String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		this(&StrLookup::map_lookup(value_map), prefix, suffix, self.DEFAULT_ESCAPE);
 	}
 
-	pub fn new<V>(value_map: HashMap<String, V>, prefix: String, suffix: String, escape: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		this(&StrLookup::map_lookup(value_map), prefix, suffix, escape);
 	}
 
-	pub fn new<V>(value_map: HashMap<String, V>, prefix: String, suffix: String, escape: u16, value_delimiter: String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16, value_delimiter: &java::lang::String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		this(&StrLookup::map_lookup(value_map), prefix, suffix, escape, value_delimiter);
 	}
 
@@ -217,7 +211,7 @@ impl StrSubstitutor {
 		this(variable_resolver, self.DEFAULT_PREFIX, self.DEFAULT_SUFFIX, self.DEFAULT_ESCAPE);
 	}
 
-	pub fn new(variable_resolver: &org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: String, suffix: String, escape: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn new(variable_resolver: &org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		self.set_variable_resolver(variable_resolver);
 		self.set_variable_prefix(prefix);
 		self.set_variable_suffix(suffix);
@@ -225,7 +219,7 @@ impl StrSubstitutor {
 		self.set_value_delimiter_matcher(self.DEFAULT_VALUE_DELIMITER);
 	}
 
-	pub fn new(variable_resolver: &org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: String, suffix: String, escape: u16, value_delimiter: String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn new(variable_resolver: &org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16, value_delimiter: &java::lang::String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		self.set_variable_resolver(variable_resolver);
 		self.set_variable_prefix(prefix);
 		self.set_variable_suffix(suffix);
@@ -248,7 +242,7 @@ impl StrSubstitutor {
 	/// Checks if the specified variable is already in the stack (list) of variables.
 	/// @param varName  the variable name to check.
 	/// @param priorVariables  the list of prior variables.
-	fn check_cyclic_substitution(&self, var_name: String, prior_variables: Vec<String>) /* thrown(java.lang.IllegalStateException) */ {
+	fn check_cyclic_substitution(&self, var_name: &java::lang::String, prior_variables: &java::util::List) /* thrown(java.lang.IllegalStateException) */ {
 		if !prior_variables.contains(var_name) {
 			return;
 		}
@@ -328,7 +322,7 @@ impl StrSubstitutor {
 	/// The array is not altered by this method.
 	/// @param source  the character array to replace in, not altered, null returns null.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: &[u16]) -> String {
+	pub fn replace(&self, source: &[u16]) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -348,7 +342,7 @@ impl StrSubstitutor {
 	/// @param offset  the start offset within the array, must be valid.
 	/// @param length  the length within the array to be processed, must be valid.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: &[u16], offset: i32, length: i32) -> String {
+	pub fn replace(&self, source: &[u16], offset: i32, length: i32) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -363,7 +357,7 @@ impl StrSubstitutor {
 	/// @param source  the buffer to use as a template, not changed, null returns null.
 	/// @return the result of the replace operation.
 	/// @since 3.2
-	pub fn replace(&self, source: &/* Java */ java::lang::CharSequence /**/) -> String {
+	pub fn replace(&self, source: &java::lang::CharSequence) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -382,7 +376,7 @@ impl StrSubstitutor {
 	/// @param length  the length within the array to be processed, must be valid.
 	/// @return the result of the replace operation.
 	/// @since 3.2
-	pub fn replace(&self, source: &/* Java */ java::lang::CharSequence /**/, offset: i32, length: i32) -> String {
+	pub fn replace(&self, source: &java::lang::CharSequence, offset: i32, length: i32) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -396,7 +390,7 @@ impl StrSubstitutor {
 	/// converted to a string using {@code toString} and is not altered.
 	/// @param source  the source to replace in, null returns null.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: ()) -> String {
+	pub fn replace(&self, source: &java::lang::Object) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -410,7 +404,7 @@ impl StrSubstitutor {
 	/// The builder is not altered by this method.
 	/// @param source  the builder to use as a template, not changed, null returns null.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: &org::apache::commons::lang3::text::str_builder::StrBuilder) -> String {
+	pub fn replace(&self, source: &org::apache::commons::lang3::text::str_builder::StrBuilder) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -430,7 +424,7 @@ impl StrSubstitutor {
 	/// @param offset  the start offset within the array, must be valid.
 	/// @param length  the length within the array to be processed, must be valid.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: &org::apache::commons::lang3::text::str_builder::StrBuilder, offset: i32, length: i32) -> String {
+	pub fn replace(&self, source: &org::apache::commons::lang3::text::str_builder::StrBuilder, offset: i32, length: i32) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -443,7 +437,7 @@ impl StrSubstitutor {
 	/// from the resolver using the given source string as a template.
 	/// @param source  the string to replace in, null returns null.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: String) -> String {
+	pub fn replace(&self, source: &java::lang::String) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -464,7 +458,7 @@ impl StrSubstitutor {
 	/// @param offset  the start offset within the array, must be valid.
 	/// @param length  the length within the array to be processed, must be valid.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: String, offset: i32, length: i32) -> String {
+	pub fn replace(&self, source: &java::lang::String, offset: i32, length: i32) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -480,7 +474,7 @@ impl StrSubstitutor {
 	/// The buffer is not altered by this method.
 	/// @param source  the buffer to use as a template, not changed, null returns null.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: &/* Java */ java::lang::StringBuffer /**/) -> String {
+	pub fn replace(&self, source: &java::lang::StringBuffer) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -500,7 +494,7 @@ impl StrSubstitutor {
 	/// @param offset  the start offset within the array, must be valid.
 	/// @param length  the length within the array to be processed, must be valid.
 	/// @return the result of the replace operation.
-	pub fn replace(&self, source: &/* Java */ java::lang::StringBuffer /**/, offset: i32, length: i32) -> String {
+	pub fn replace(&self, source: &java::lang::StringBuffer, offset: i32, length: i32) -> java::lang::String {
 		if source == null {
 			unimplemented!();
 		}
@@ -542,7 +536,7 @@ impl StrSubstitutor {
 	/// The buffer is updated with the result.
 	/// @param source  the buffer to replace in, updated, null returns zero.
 	/// @return true if altered.
-	pub fn replace_in(&self, source: &/* Java */ java::lang::StringBuffer /**/) -> bool {
+	pub fn replace_in(&self, source: &java::lang::StringBuffer) -> bool {
 		if source == null {
 			return false;
 		}
@@ -560,7 +554,7 @@ impl StrSubstitutor {
 	/// @param offset  the start offset within the array, must be valid.
 	/// @param length  the length within the buffer to be processed, must be valid.
 	/// @return true if altered.
-	pub fn replace_in(&self, source: &/* Java */ java::lang::StringBuffer /**/, offset: i32, length: i32) -> bool {
+	pub fn replace_in(&self, source: &java::lang::StringBuffer, offset: i32, length: i32) -> bool {
 		if source == null {
 			return false;
 		}
@@ -578,7 +572,7 @@ impl StrSubstitutor {
 	/// @param source  the buffer to replace in, updated, null returns zero.
 	/// @return true if altered.
 	/// @since 3.2
-	pub fn replace_in(&self, source: &/* Java */ java::lang::StringBuilder /**/) -> bool {
+	pub fn replace_in(&self, source: &java::lang::StringBuilder) -> bool {
 		if source == null {
 			return false;
 		}
@@ -597,7 +591,7 @@ impl StrSubstitutor {
 	/// @param length  the length within the buffer to be processed, must be valid.
 	/// @return true if altered.
 	/// @since 3.2
-	pub fn replace_in(&self, source: &/* Java */ java::lang::StringBuilder /**/, offset: i32, length: i32) -> bool {
+	pub fn replace_in(&self, source: &java::lang::StringBuilder, offset: i32, length: i32) -> bool {
 		if source == null {
 			return false;
 		}
@@ -625,7 +619,7 @@ impl StrSubstitutor {
 	/// @param startPos  the start position of the variable including the prefix, valid.
 	/// @param endPos  the end position of the variable including the suffix, valid.
 	/// @return the variable's value or <strong>null</strong> if the variable is unknown.
-	fn resolve_variable(&self, variable_name: String, buf: &org::apache::commons::lang3::text::str_builder::StrBuilder, start_pos: i32, end_pos: i32) -> String {
+	fn resolve_variable(&self, variable_name: &java::lang::String, buf: &org::apache::commons::lang3::text::str_builder::StrBuilder, start_pos: i32, end_pos: i32) -> java::lang::String {
 		/* final */ let resolver: StrLookup<?> = self.get_variable_resolver();
 		if resolver == null {
 			unimplemented!();
@@ -673,7 +667,7 @@ impl StrSubstitutor {
 	/// @param valueDelimiter  the variable default value delimiter character to use.
 	/// @return this, to enable chaining.
 	/// @since 3.2
-	pub fn set_value_delimiter(&self, value_delimiter: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn set_value_delimiter(&mut self, value_delimiter: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		return self.set_value_delimiter_matcher(&StrMatcher::char_matcher(value_delimiter));
 	}
 
@@ -690,7 +684,7 @@ impl StrSubstitutor {
 	/// @param valueDelimiter  the variable default value delimiter string to use, may be null or empty.
 	/// @return this, to enable chaining.
 	/// @since 3.2
-	pub fn set_value_delimiter(&self, value_delimiter: String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn set_value_delimiter(&mut self, value_delimiter: &java::lang::String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		if StringUtils::is_empty(value_delimiter) {
 			self.set_value_delimiter_matcher(null);
 			return self;
@@ -724,7 +718,7 @@ impl StrSubstitutor {
 	/// </p>
 	/// @param prefix  the prefix character to use.
 	/// @return this, to enable chaining.
-	pub fn set_variable_prefix(&self, prefix: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn set_variable_prefix(&mut self, prefix: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		return self.set_variable_prefix_matcher(&StrMatcher::char_matcher(prefix));
 	}
 
@@ -736,7 +730,7 @@ impl StrSubstitutor {
 	/// @param prefix  the prefix for variables, not null.
 	/// @return this, to enable chaining.
 	/// @throws NullPointerException if the prefix is null.
-	pub fn set_variable_prefix(&self, prefix: String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn set_variable_prefix(&mut self, prefix: &java::lang::String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		return self.set_variable_prefix_matcher(&StrMatcher::string_matcher(&Objects::requireNonNull(prefix)));
 	}
 
@@ -768,7 +762,7 @@ impl StrSubstitutor {
 	/// </p>
 	/// @param suffix  the suffix character to use.
 	/// @return this, to enable chaining.
-	pub fn set_variable_suffix(&self, suffix: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn set_variable_suffix(&mut self, suffix: u16) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		return self.set_variable_suffix_matcher(&StrMatcher::char_matcher(suffix));
 	}
 
@@ -780,7 +774,7 @@ impl StrSubstitutor {
 	/// @param suffix  the suffix for variables, not null.
 	/// @return this, to enable chaining.
 	/// @throws NullPointerException if the suffix is null.
-	pub fn set_variable_suffix(&self, suffix: String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
+	pub fn set_variable_suffix(&mut self, suffix: &java::lang::String) -> org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
 		return self.set_variable_suffix_matcher(&StrMatcher::string_matcher(&Objects::requireNonNull(suffix)));
 	}
 
@@ -824,7 +818,7 @@ impl StrSubstitutor {
 	/// @param priorVariables  the stack keeping track of the replaced variables, may be null.
 	/// @return the length change that occurs, unless priorVariables is null when the int
 	/// represents a boolean flag as to whether any change occurred.
-	fn substitute(&self, buf: &org::apache::commons::lang3::text::str_builder::StrBuilder, offset: i32, length: i32, mut prior_variables: Vec<String>) -> i32 {
+	fn substitute(&self, buf: &org::apache::commons::lang3::text::str_builder::StrBuilder, offset: i32, length: i32, prior_variables: &mut java::util::List) -> i32 {
 		/* final */ let pfx_matcher: StrMatcher = self.get_variable_prefix_matcher();
 		/* final */ let suff_matcher: StrMatcher = self.get_variable_suffix_matcher();
 		/* final */ let escape: char = self.get_escape_char();
@@ -939,3 +933,9 @@ impl StrSubstitutor {
 		return length_change;
 	}
 }
+
+pub static DEFAULT_PREFIX: org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::string_matcher("${");
+
+pub static DEFAULT_SUFFIX: org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::string_matcher("}");
+
+pub static DEFAULT_VALUE_DELIMITER: org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::string_matcher(":-");

@@ -13,9 +13,9 @@ struct NodeText {
 }
 
 impl NodeText {
-	pub static NOT_FOUND: i32 = -1;
+	pub const NOT_FOUND: i32 = -1;
 
-	fn new(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
+	fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
 		self.elements = TextElementList::new(elements);
 	}
 
@@ -47,11 +47,11 @@ impl NodeText {
 		self.add_element(index, ChildTextElement::new(child));
 	}
 
-	fn add_token(&self, token_kind: i32, text: String) {
+	fn add_token(&self, token_kind: i32, text: &java::lang::String) {
 		self.add_element(TokenTextElement::new(token_kind, text));
 	}
 
-	fn add_token(&self, index: i32, token_kind: i32, text: String) {
+	fn add_token(&self, index: i32, token_kind: i32, text: &java::lang::String) {
 		self.add_element(index, TokenTextElement::new(token_kind, text));
 	}
 
@@ -177,10 +177,10 @@ impl NodeText {
 	/// @param position the matcher to find the element to replace
 	/// @param newElements the new elements
 	/// @throws IllegalArgumentException if no matching element is found
-	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &/* Java */ java::util::Collection /**/) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = self.find_element(position, 0)?;
 		self.elements.remove(index);
-		self.elements.insert_all(index, new_elements as Vec<TextElement>);
+		self.elements.insert_all(index, new_elements as List<TextElement>);
 	}
 
 	//
@@ -188,7 +188,7 @@ impl NodeText {
 	//
 	/// Generate the corresponding string by expanding all elements.
 	/// @return the expanded string representation
-	fn expand(&self) -> String {
+	fn expand(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		// Use the underlying list's forEach for efficiency
 		self.elements.to_list().forEach(|e| sb.append(&e.expand()));
@@ -215,11 +215,11 @@ impl NodeText {
 	/// <p><b>IMPORTANT:</b> This returns the internal mutable list.
 	/// External modifications will affect this NodeText.
 	/// @return the list of elements (mutable)
-	fn get_elements(&self) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	fn get_elements(&self) -> java::util::List {
 		return self.elements.to_mutable_list();
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("NodeText{{a0 = self.elements.to_list()}{a1 = '}'}");
 	}
 }

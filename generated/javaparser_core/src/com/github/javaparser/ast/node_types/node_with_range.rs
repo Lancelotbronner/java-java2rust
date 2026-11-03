@@ -5,17 +5,17 @@ use java::util::Optional;
 
 /// A node that has a Range, which is every Node.
 pub trait NodeWithRange<N> {
-	fn get_range(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_range(&self) -> java::util::Optional;
 
 	fn set_range(&self, range: &com::github::javaparser::range::Range) -> N;
 
 	/// The begin position of this node in the source file.
-	fn get_begin(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_begin(&self) -> java::util::Optional {
 		return self.get_range().map(|r| r.begin);
 	}
 
 	/// The end position of this node in the source file.
-	fn get_end(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_end(&self) -> java::util::Optional {
 		return self.get_range().map(|r| r.end);
 	}
 

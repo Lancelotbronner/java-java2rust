@@ -10,7 +10,7 @@ pub trait LongRange {
 	/// {@code 1}.
 	/// @return a sequential {@code LongStream} for the range of {@code long} elements
 	/// @since 3.18.0
-	fn to_long_stream(&self) -> /* Java */ java::util::stream::LongStream /**/;
+	fn to_long_stream(&self) -> java::util::stream::LongStream;
 }
 
 pub struct LongRange;
@@ -134,11 +134,11 @@ impl org::apache::commons::lang3::long_range::LongRange for LongRange {
 	/// {@code 1}.
 	/// @return a sequential {@code LongStream} for the range of {@code long} elements
 	/// @since 3.18.0
-	fn to_long_stream(&self) -> /* Java */ java::util::stream::LongStream /**/ { LongStream::rangeClosed(&self.get_minimum(), &self.get_maximum()) }
+	fn to_long_stream(&self) -> java::util::stream::LongStream { LongStream::rangeClosed(&self.get_minimum(), &self.get_maximum()) }
 }
 
 impl LongRange {
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
 	/// Creates a closed range with the specified minimum and maximum values (both inclusive).
 	/// <p>
@@ -165,13 +165,13 @@ impl LongRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: i64, to_inclusive: i64) -> org::apache::commons::lang3::long_range::LongRange {
+	pub fn of(from_inclusive: &java::lang::Long, to_inclusive: &java::lang::Long) -> org::apache::commons::lang3::long_range::LongRange {
 		return LongRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: i64, number2: i64) -> org::apache::commons::lang3::long_range::LongRange {
+	fn new(number1: &java::lang::Long, number2: &java::lang::Long) -> org::apache::commons::lang3::long_range::LongRange {
 		super(number1, number2, null);
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for LongRange {}
+impl java::io::Serializable for LongRange {}

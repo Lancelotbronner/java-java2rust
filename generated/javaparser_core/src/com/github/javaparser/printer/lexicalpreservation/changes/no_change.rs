@@ -5,7 +5,7 @@ use crate::com::github::javaparser::ast::observer::ObservableProperty;
 pub struct NoChange;
 
 impl NoChange {
-	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> () {
+	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		return property.get_raw_value(node)?;
 	}
 

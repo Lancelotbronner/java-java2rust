@@ -74,4 +74,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java9Vali
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java9Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java9Validator {}
+impl java::util::function::BiConsumer for Java9Validator {}

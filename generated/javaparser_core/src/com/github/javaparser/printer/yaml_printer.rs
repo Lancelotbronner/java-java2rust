@@ -12,13 +12,13 @@ pub struct YamlPrinter {
 }
 
 impl YamlPrinter {
-	static NUM_SPACES_FOR_INDENT: i32 = 4;
+	const NUM_SPACES_FOR_INDENT: i32 = 4;
 
 	pub fn new(output_node_type: bool) -> com::github::javaparser::printer::yaml_printer::YamlPrinter {
 		self.outputNodeType = output_node_type;
 	}
 
-	pub fn output(&self, node: &com::github::javaparser::ast::node::Node) -> String {
+	pub fn output(&self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
 		let output: StringBuilder = StringBuilder::new();
 		output.append("---");
 		self.output(node, "root", 0, output);
@@ -26,13 +26,13 @@ impl YamlPrinter {
 		return output.toString();
 	}
 
-	pub fn output(&self, node: &com::github::javaparser::ast::node::Node, name: String, mut level: i32, builder: &/* Java */ java::lang::StringBuilder /**/) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	pub fn output(&self, node: &com::github::javaparser::ast::node::Node, name: &java::lang::String, mut level: i32, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
-		let all_property_meta_models: Vec<PropertyMetaModel> = meta_model.get_all_property_meta_models();
-		let attributes: Vec<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
-		let sub_nodes: Vec<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
-		let sub_lists: Vec<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+		let all_property_meta_models: List<PropertyMetaModel> = meta_model.get_all_property_meta_models();
+		let attributes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_nodes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_lists: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		if self.output_node_type {
 			builder.append(format!("{a0 = System::lineSeparator()}{a1 = self.indent(level)}{name}(Type={a2 = meta_model.get_type_name()}): "));
 		}else {builder.append(format!("{a0 = System::lineSeparator()}{a1 = self.indent(level)}{name}: "));
@@ -60,7 +60,7 @@ impl YamlPrinter {
 		}
 	}
 
-	fn indent(&self, level: i32) -> String {
+	fn indent(&self, level: i32) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		for i in 0..level {
 			for j in 0..self.NUM_SPACES_FOR_INDENT {
@@ -70,7 +70,7 @@ impl YamlPrinter {
 		return sb.toString();
 	}
 
-	fn escape_value(&self, value: String) -> String {
+	fn escape_value(&self, value: &java::lang::String) -> java::lang::String {
 		return format!("\"{a0 = value.replace("\\", "\\\\").replaceAll("\"", "\\\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\f", "\\f").replace("\b", "\\b").replace("\t", "\\t")}\"");
 	}
 

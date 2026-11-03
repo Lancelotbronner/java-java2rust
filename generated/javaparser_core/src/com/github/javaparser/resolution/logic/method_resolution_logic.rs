@@ -16,11 +16,9 @@ use java::util::stream::Collectors;
 pub struct MethodResolutionLogic;
 
 impl MethodResolutionLogic {
-	static JAVA_LANG_OBJECT: String = ().class.getCanonicalName();
-
-	fn group_variadic_param_values(arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, start_variadic: i32, variadic_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
-		let res: Vec<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
-		let variadic_values: Vec<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
+	fn group_variadic_param_values(arguments_types: &java::util::List, start_variadic: i32, variadic_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
+		let res: List<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
+		let variadic_values: List<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
 		if variadic_values.isEmpty() {
 			// TODO if there are no variadic values we should default to the bound of the formal type
 			res.add(variadic_type);
@@ -31,7 +29,7 @@ impl MethodResolutionLogic {
 		return res;
 	}
 
-	fn find_common_type(variadic_values: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn find_common_type(variadic_values: &java::util::List) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if variadic_values.isEmpty() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -39,7 +37,7 @@ impl MethodResolutionLogic {
 		return variadic_values.get(0);
 	}
 
-	pub fn is_applicable(method: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, name: String, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
+	pub fn is_applicable(method: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, name: &java::lang::String, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
 		return com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(method, name, arguments_types, type_solver, false);
 	}
 
@@ -74,7 +72,7 @@ impl MethodResolutionLogic {
 	/// Note that "needle" refers to that value being used as a search/query term to match against.
 	/// @return true, if the given ResolvedMethodDeclaration matches the given name/types (normally obtained from a MethodUsage)
 	/// @see {@link MethodResolutionLogic#isApplicable(MethodUsage, String, List, TypeSolver)}
-	fn is_applicable(method_declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, needle_name: String, mut needle_argument_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, with_wildcard_tolerance: bool) -> bool {
+	fn is_applicable(method_declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, needle_name: &java::lang::String, needle_argument_types: &mut java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, with_wildcard_tolerance: bool) -> bool {
 		if !method_declaration.get_name().equals(needle_name) {
 			return false;
 		}
@@ -127,7 +125,7 @@ impl MethodResolutionLogic {
 		if count_of_needle_arguments_passed_after_grouping != count_of_method_parameters_declared {
 			return false;
 		}
-		let matched_parameters: HashMap<String, ResolvedType> = HashMap::new();
+		let matched_parameters: Map<String, ResolvedType> = HashMap::new();
 		let mut need_for_wild_card_tolerance: bool = false;
 		for i in 0..count_of_method_parameters_declared {
 			let mut expected_declared_type: ResolvedType = method_declaration.get_param(i).get_type();
@@ -148,7 +146,7 @@ impl MethodResolutionLogic {
 				is_assignable_without_substitution = com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters(&expected_declared_type.as_reference_type()?, &actual_argument_type.as_reference_type()?, matched_parameters);
 			}
 			if !is_assignable_without_substitution {
-				let type_parameters: Vec<ResolvedTypeParameterDeclaration> = method_declaration.get_type_parameters();
+				let type_parameters: List<ResolvedTypeParameterDeclaration> = method_declaration.get_type_parameters();
 				type_parameters.addAll(&method_declaration.declaring_type().get_type_parameters());
 				for tp in type_parameters {
 					expected_declared_type = com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::replace_type_param(expected_declared_type, tp, type_solver)?;
@@ -180,12 +178,12 @@ impl MethodResolutionLogic {
 		return !with_wildcard_tolerance || need_for_wild_card_tolerance;
 	}
 
-	fn is_array_of_object(type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		return type_.is_array() && type_.as_array_type()?.get_component_type().is_reference_type() && type_.as_array_type()?.get_component_type().as_reference_type()?.is_java_lang_object();
+	fn is_array_of_object(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+		return r#type.is_array() && r#type.as_array_type()?.get_component_type().is_reference_type() && r#type.as_array_type()?.get_component_type().as_reference_type()?.is_java_lang_object();
 	}
 
-	fn convert_to_variadic_parameter(type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
-		return if type_.is_array() { type_.as_array_type()? } else { ResolvedArrayType::new(type_) };
+	fn convert_to_variadic_parameter(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
+		return if r#type.is_array() { r#type.as_array_type()? } else { ResolvedArrayType::new(r#type) };
 	}
 
 	/// Returns the index of the last parameter in a parameter list.
@@ -196,7 +194,7 @@ impl MethodResolutionLogic {
 		return Math::max(0, count_of_method_parameters_declared - 1);
 	}
 
-	fn group_trailing_arguments_into_array(method_declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, mut needle_argument_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, expected_variadic_parameter_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	fn group_trailing_arguments_into_array(method_declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, needle_argument_types: &mut java::util::List, expected_variadic_parameter_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
 		// The index of the final method parameter (on the method declaration).
 		let count_of_method_parameters_declared: i32 = method_declaration.get_number_of_params();
 		let last_method_parameter_index: i32 = com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::get_last_parameter_index(count_of_method_parameters_declared);
@@ -231,7 +229,7 @@ impl MethodResolutionLogic {
 		return needle_argument_types;
 	}
 
-	pub fn is_assignable_match_type_parameters(expected: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, matched_parameters: HashMap<String, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	pub fn is_assignable_match_type_parameters(expected: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, matched_parameters: &java::util::Map) -> bool {
 		if expected.is_reference_type() && actual.is_reference_type() {
 			return com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters(&expected.as_reference_type()?, &actual.as_reference_type()?, matched_parameters);
 		}
@@ -250,11 +248,11 @@ impl MethodResolutionLogic {
 		return Err(UnsupportedOperationException::new(format!("{a0 = expected.getClass().getCanonicalName()} {a1 = actual.getClass().getCanonicalName()}")));
 	}
 
-	pub fn is_assignable_match_type_parameters(expected: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, actual: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, matched_parameters: HashMap<String, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	pub fn is_assignable_match_type_parameters(expected: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, actual: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, matched_parameters: &java::util::Map) -> bool {
 		if actual.get_qualified_name().equals(&expected.get_qualified_name()) {
 			return com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters_matching_q_name(expected, actual, matched_parameters)?;
 		} else {
-			let ancestors: Vec<ResolvedReferenceType> = actual.get_all_ancestors();
+			let ancestors: List<ResolvedReferenceType> = actual.get_all_ancestors();
 			for ancestor in ancestors {
 				if com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters_matching_q_name(expected, ancestor, matched_parameters)? {
 					return true;
@@ -264,7 +262,7 @@ impl MethodResolutionLogic {
 		return false;
 	}
 
-	fn is_assignable_match_type_parameters_matching_q_name(expected: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, actual: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, matched_parameters: HashMap<String, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	fn is_assignable_match_type_parameters_matching_q_name(expected: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, actual: &com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, matched_parameters: &java::util::Map) -> bool {
 		if !expected.get_qualified_name().equals(&actual.get_qualified_name()) {
 			return false;
 		}
@@ -322,29 +320,29 @@ impl MethodResolutionLogic {
 		return true;
 	}
 
-	fn match_type_variable(type_variable: &com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable, type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, matched_parameters: HashMap<String, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	fn match_type_variable(type_variable: &com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, matched_parameters: &java::util::Map) -> bool {
 		let type_parameter_name: String = type_variable.as_type_parameter().get_name();
 		if matched_parameters.containsKey(type_parameter_name) {
 			let matched_parameter: ResolvedType = matched_parameters.get(type_parameter_name);
-			if matched_parameter.is_assignable_by(type_) {
+			if matched_parameter.is_assignable_by(r#type) {
 				return true;
 			}
-			if type_.is_assignable_by(matched_parameter) {
+			if r#type.is_assignable_by(matched_parameter) {
 				// update matchedParameters to contain the more general type
-				matched_parameters.put(type_parameter_name, type_);
+				matched_parameters.put(type_parameter_name, r#type);
 				return true;
 			}
 			return false;
 		} else {
-			matched_parameters.put(type_parameter_name, type_);
+			matched_parameters.put(type_parameter_name, r#type);
 		}
 		return true;
 	}
 
-	pub fn replace_type_param(type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if type_.is_type_variable() || type_.is_wildcard() {
-			if type_.describe().equals(&tp.get_name()) {
-				let bounds: Vec<Bound> = tp.get_bounds();
+	pub fn replace_type_param(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		if r#type.is_type_variable() || r#type.is_wildcard() {
+			if r#type.describe().equals(&tp.get_name()) {
+				let bounds: List<Bound> = tp.get_bounds();
 				if bounds.size() > 1 {
 					return Err(UnsupportedOperationException::new());
 				}
@@ -353,20 +351,20 @@ impl MethodResolutionLogic {
 				}
 				return ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_OBJECT)?);
 			}
-			return type_;
+			return r#type;
 		}
-		if type_.is_primitive() {
-			return type_;
+		if r#type.is_primitive() {
+			return r#type;
 		}
-		if type_.is_array() {
-			return ResolvedArrayType::new(&com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::replace_type_param(&type_.as_array_type()?.get_component_type(), tp, type_solver)?);
+		if r#type.is_array() {
+			return ResolvedArrayType::new(&com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::replace_type_param(&r#type.as_array_type()?.get_component_type(), tp, type_solver)?);
 		}
-		if type_.is_reference_type() {
-			let mut result: ResolvedReferenceType = type_.as_reference_type()?;
+		if r#type.is_reference_type() {
+			let mut result: ResolvedReferenceType = r#type.as_reference_type()?;
 			result = result.transform_type_parameters(|type_param| com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::replace_type_param(type_param, tp, type_solver)?).as_reference_type()?;
 			return result;
 		}
-		return Err(UnsupportedOperationException::new(format!("Replacing {type_}, param {tp} with {a0 = type_.getClass().getCanonicalName()}")));
+		return Err(UnsupportedOperationException::new(format!("Replacing {a0 = r#type}, param {tp} with {a1 = r#type.getClass().getCanonicalName()}")));
 	}
 
 	/// Checks if a method usage is applicable for a given method name and parameter
@@ -381,7 +379,7 @@ impl MethodResolutionLogic {
 	/// @see {@link MethodResolutionLogic#isApplicable(ResolvedMethodDeclaration, String, List, TypeSolver)}
 	/// }
 	/// @see {@link MethodResolutionLogic#isApplicable(ResolvedMethodDeclaration, String, List, TypeSolver, boolean)}
-	pub fn is_applicable(method_usage: &mut com::github::javaparser::resolution::method_usage::MethodUsage, needle_name: String, needle_parameter_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
+	pub fn is_applicable(method_usage: &mut com::github::javaparser::resolution::method_usage::MethodUsage, needle_name: &java::lang::String, needle_parameter_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
 		if !method_usage.get_name().equals(needle_name) {
 			return false;
 		}
@@ -445,11 +443,11 @@ impl MethodResolutionLogic {
 			}
 			// Consider type parameters directly on the method declaration, and ALSO on the enclosing type (e.g. a
 			// class)
-			let type_parameters: Vec<ResolvedTypeParameterDeclaration> = method_usage.get_declaration().get_type_parameters();
+			let type_parameters: List<ResolvedTypeParameterDeclaration> = method_usage.get_declaration().get_type_parameters();
 			type_parameters.addAll(&method_usage.declaring_type().get_type_parameters());
 			let expected_type_without_substitutions: ResolvedType = expected_argument_type;
 			let mut expected_type_with_inference: ResolvedType = expected_argument_type;
-			let derived_values: HashMap<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+			let derived_values: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
 			// For each declared parameter, infer the types that will replace generics (type parameters)
 			for j in 0..count_of_method_usage_arguments_passed {
 				let parameter: ResolvedParameterDeclaration = method_usage.get_declaration().get_param(j);
@@ -682,12 +680,12 @@ impl MethodResolutionLogic {
 		let declaring_type: ResolvedReferenceType = ReferenceTypeImpl::undetermined_parameters(declaring_type_declaration);
 		// Get the type parameter declarations from the declaring type
 		// For List<E>, this gets the declaration of E
-		let type_params: Vec<ResolvedTypeParameterDeclaration> = declaring_type_declaration.get_type_parameters();
+		let type_params: List<ResolvedTypeParameterDeclaration> = declaring_type_declaration.get_type_parameters();
 		// Non-generic types (like String, Integer) don't need any substitution
 		if !type_params.isEmpty() {
 			// Get the type variables as ResolvedTypes for substitution
 			// For List<E>, this creates a list containing [E as ResolvedTypeVariable]
-			let type_args: Vec<ResolvedType> = declaring_type.type_parameters_values();
+			let type_args: List<ResolvedType> = declaring_type.type_parameters_values();
 			// Verify that we have matching counts of parameters and arguments
 			if type_params.size() == type_args.size() {
 				// Substitute type variables in each method parameter
@@ -732,10 +730,10 @@ impl MethodResolutionLogic {
 	/// @param typeParams the list of type parameter declarations (formal parameters)
 	/// @param typeArgs the list of actual type arguments to substitute in
 	/// @return a new type with all matching type variables substituted
-	fn substitute_type_variables(type_: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_params: Vec<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration>, type_args: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn substitute_type_variables(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_params: &java::util::List, type_args: &java::util::List) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		// Replace it with the corresponding type argument from the declaring type
-		if type_.is_type_variable() {
-			let var_name: String = type_.as_type_variable()?.as_type_parameter().get_name();
+		if r#type.is_type_variable() {
+			let var_name: String = r#type.as_type_variable()?.as_type_parameter().get_name();
 			// Search for this type variable in the declaring type's parameters
 			for j in 0..type_params.size() {
 				if type_params.get(j).get_name().equals(var_name) {
@@ -748,8 +746,8 @@ impl MethodResolutionLogic {
 		// Return it unchanged
 		}
 		// Need to recursively substitute type variables in the wildcard's bound
-		if type_.is_wildcard() {
-			let wildcard: ResolvedWildcard = type_.as_wildcard()?;
+		if r#type.is_wildcard() {
+			let wildcard: ResolvedWildcard = r#type.as_wildcard()?;
 			// Unbounded wildcards (?) don't need substitution
 			if wildcard.is_bounded() {
 				let bounded_type: ResolvedType = wildcard.get_bounded_type()?;
@@ -769,10 +767,10 @@ impl MethodResolutionLogic {
 			}
 		}
 		// Need to recursively substitute type variables in all type arguments
-		if type_.is_reference_type() {
-			let ref_type: ResolvedReferenceType = type_.as_reference_type()?;
-			let original_type_params: Vec<ResolvedType> = ref_type.type_parameters_values();
-			let substituted_type_params: Vec<ResolvedType> = ArrayList::new();
+		if r#type.is_reference_type() {
+			let ref_type: ResolvedReferenceType = r#type.as_reference_type()?;
+			let original_type_params: List<ResolvedType> = ref_type.type_parameters_values();
+			let substituted_type_params: List<ResolvedType> = ArrayList::new();
 			let mut changed: bool = false;
 			// For example, in Map<K, V>, process both K and V
 			for type_param in original_type_params {
@@ -791,7 +789,7 @@ impl MethodResolutionLogic {
 			}
 		}
 		// - Array types (could be enhanced to handle T[] -> String[] if needed)
-		return type_;
+		return r#type;
 	}
 
 	/// Filters by given function {@param keyExtractor} using a stateful filter mechanism.
@@ -800,13 +798,13 @@ impl MethodResolutionLogic {
 	/// </pre>
 	/// <p>
 	/// The example above would return a distinct list of persons containing only one person per name.
-	fn distinct_by_key<T>(key_extractor: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::function::Predicate /**/ {
-		let seen: HashSet<()> = ConcurrentHashMap::newKeySet();
+	fn distinct_by_key<T>(key_extractor: &java::util::function::Function) -> java::util::function::Predicate {
+		let seen: Set<Object> = ConcurrentHashMap::newKeySet();
 		return |t| seen.add(&key_extractor.apply(t));
 	}
 
 	/// @param methods we expect the methods to be ordered such that inherited methods are later in the list
-	pub fn find_most_applicable(methods: Vec<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration>, name: String, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn find_most_applicable(methods: &java::util::List, name: &java::lang::String, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let res: SymbolReference<ResolvedMethodDeclaration> = com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::find_most_applicable(methods, name, arguments_types, type_solver, false)?;
 		if res.is_solved() {
 			return res;
@@ -814,18 +812,18 @@ impl MethodResolutionLogic {
 		return com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::find_most_applicable(methods, name, arguments_types, type_solver, true)?;
 	}
 
-	pub fn find_most_applicable(methods: Vec<com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration>, name: String, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn find_most_applicable(methods: &java::util::List, name: &java::lang::String, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Only consider methods with a matching name
 		// Filters out duplicate ResolvedMethodDeclaration by their signature.
 		// Checks if ResolvedMethodDeclaration is applicable to argumentsTypes.
-		let applicable_methods: Vec<ResolvedMethodDeclaration> = methods.stream().filter(|m| m.get_name().equals(name)).filter(&com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::distinct_by_key(ResolvedMethodDeclaration::getQualifiedSignature)).filter(|m| com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
+		let applicable_methods: List<ResolvedMethodDeclaration> = methods.stream().filter(|m| m.get_name().equals(name)).filter(&com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::distinct_by_key(ResolvedMethodDeclaration::getQualifiedSignature)).filter(|m| com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
 		// If no applicable methods found, return as unsolved.
 		if applicable_methods.isEmpty() {
 			return SymbolReference::unsolved();
 		}
 		// If there are multiple possible methods found, null arguments can help to eliminate some matches.
 		if applicable_methods.size() > 1 {
-			let null_param_indexes: Vec<i32> = ArrayList::new();
+			let null_param_indexes: List<Integer> = ArrayList::new();
 			for i in 0..arguments_types.size() {
 				if arguments_types.get(i).is_null() {
 					null_param_indexes.add(i);
@@ -839,7 +837,7 @@ impl MethodResolutionLogic {
 				// {@code void get(String str0, String str1, Object ... objects)}
 				// and want to determine the most specific method invoked by this expression
 				// {@code foo.get("", null , new Object());}
-				let remove_candidates: HashSet<ResolvedMethodDeclaration> = HashSet::new();
+				let remove_candidates: Set<ResolvedMethodDeclaration> = HashSet::new();
 				for null_param_index in null_param_indexes {
 					for meth_decl in applicable_methods {
 						// methDecl.getParam(nullParamIndex).getType().isArray()) {
@@ -893,7 +891,7 @@ impl MethodResolutionLogic {
 		return SymbolReference::solved(winning_candidate);
 	}
 
-	fn is_exact_match(method: &com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	fn is_exact_match(method: &com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, arguments_types: &java::util::List) -> bool {
 		for i in 0..method.get_number_of_params() {
 			let param_type: ResolvedType = com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::get_methods_explicit_and_variadic_parameter_type(method, i);
 			if param_type == null {
@@ -931,7 +929,7 @@ impl MethodResolutionLogic {
 		unimplemented!();
 	}
 
-	fn is_more_specific(method_a: &com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, method_b: &com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, argument_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	fn is_more_specific(method_a: &com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, method_b: &com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, argument_types: &java::util::List) -> bool {
 		/* final */ let a_variadic: bool = method_a.has_variadic_parameter();
 		/* final */ let b_variadic: bool = method_b.has_variadic_parameter();
 		/* final */ let a_number_of_params: i32 = method_a.get_number_of_params();
@@ -1025,12 +1023,12 @@ impl MethodResolutionLogic {
 		return param_type.is_reference_type() && param_type.as_reference_type()?.get_qualified_name().equals("java.lang.Object");
 	}
 
-	fn is_more_specific(method_a: &com::github::javaparser::resolution::method_usage::MethodUsage, method_b: &com::github::javaparser::resolution::method_usage::MethodUsage, argument_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> bool {
+	fn is_more_specific(method_a: &com::github::javaparser::resolution::method_usage::MethodUsage, method_b: &com::github::javaparser::resolution::method_usage::MethodUsage, argument_types: &java::util::List) -> bool {
 		return com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_more_specific(&method_a.get_declaration(), &method_b.get_declaration(), argument_types);
 	}
 
-	pub fn find_most_applicable_usage(methods: Vec<com::github::javaparser::resolution::method_usage::MethodUsage>, name: String, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> /* Java */ java::util::Optional /**/ {
-		let applicable_methods: Vec<MethodUsage> = methods.stream().filter(|m| com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver)?).collect(&Collectors::toList());
+	pub fn find_most_applicable_usage(methods: &java::util::List, name: &java::lang::String, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> java::util::Optional {
+		let applicable_methods: List<MethodUsage> = methods.stream().filter(|m| com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver)?).collect(&Collectors::toList());
 		if applicable_methods.isEmpty() {
 			return Optional::empty();
 		}
@@ -1071,19 +1069,19 @@ impl MethodResolutionLogic {
 		return true;
 	}
 
-	pub fn solve_method_in_type(type_declaration: &com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: String, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_method_in_type(type_declaration: &com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String, arguments_types: &java::util::List) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		return com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::solve_method_in_type(type_declaration, name, arguments_types, false)?;
 	}
 
 	// TODO: Replace TypeDeclaration.solveMethod
-	pub fn solve_method_in_type(type_declaration: &com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: String, arguments_types: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>, static_only: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_method_in_type(type_declaration: &com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		if type_declaration instanceof MethodResolutionCapability {
 			return (type_declaration as MethodResolutionCapability).solve_method(name, arguments_types, static_only);
 		}
 		return Err(UnsupportedOperationException::new(&type_declaration.getClass().getCanonicalName()));
 	}
 
-	pub fn infer_types(source: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, target: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, mappings: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	pub fn infer_types(source: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, target: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, mappings: &java::util::Map) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if source.equals(target) {
 			return;
 		}
@@ -1181,3 +1179,5 @@ impl MethodResolutionLogic {
 		}
 	}
 }
+
+static JAVA_LANG_OBJECT: java::lang::String = Object.class.getCanonicalName();

@@ -24,11 +24,11 @@ pub trait CastExpr: com::github::javaparser::ast::expr::expression::Expression {
 	fn get_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
 	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
 	fn set_expression(&mut self, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr;
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::cast_expr::CastExpr;
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::cast_expr::CastExpr;
 }
 
 pub struct CastExpr {
-	type_: com::github::javaparser::ast::type::type::Type,
+	r#type: com::github::javaparser::ast::type::type::Type,
 	expression: com::github::javaparser::ast::expr::expression::Expression,
 }
 
@@ -69,10 +69,10 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -148,8 +148,8 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self)nullnull
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -157,7 +157,7 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 			self.set_expression(replacement_node as Expression)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -171,7 +171,7 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -184,8 +184,8 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::cast_expr::CastExpr { self.accept(CloneVisitor::new(), null) as CastExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel { JavaParserMetaModel::castExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -193,7 +193,7 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -201,7 +201,7 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 			self.set_expression(replacement_node as Expression)?;
 			return true;
 		}
-		if node == self.type_ {
+		if node == self.r#type {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
@@ -348,7 +348,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for CastExpr {
 	fn if_assign_expr(&self, action: null)nullnull
 	fn if_binary_expr(&self, action: null)nullnull
 	fn if_boolean_literal_expr(&self, action: null)nullnull
-	fn if_cast_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_cast_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_char_literal_expr(&self, action: null)nullnull
 	fn if_class_expr(&self, action: null)nullnull
 	fn if_conditional_expr(&self, action: null)nullnull
@@ -384,7 +384,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for CastExpr {
 	fn to_assign_expr(&self)nullnull
 	fn to_binary_expr(&self)nullnull
 	fn to_boolean_literal_expr(&self)nullnull
-	fn to_cast_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_cast_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_char_literal_expr(&self)nullnull
 	fn to_class_expr(&self)nullnull
 	fn to_conditional_expr(&self)nullnull
@@ -486,7 +486,7 @@ impl com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.expression }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.type_ }
+	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
 	fn set_expression(&mut self, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
 		com::github::javaparser::utils::utils::Utils::assert_not_null(expression)?;
 		if expression == self.expression {
@@ -500,17 +500,17 @@ impl com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
 		self.set_as_parent_node_of(expression);
 		return self;
 	}
-	fn set_type(&mut self, type_: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_)?;
-		if type_ == self.type {
+	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
+		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, type_);
+		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
-		self.type = type_;
-		self.set_as_parent_node_of(type_);
+		self.type = r#type;
+		self.set_as_parent_node_of(r#type);
 		return self;
 	}
 }
@@ -520,13 +520,13 @@ impl CastExpr {
 		this(null, ClassOrInterfaceType::new(), NameExpr::new());
 	}
 
-	pub fn new(type_: &com::github::javaparser::ast::type::type::Type, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		this(null, type_, expression);
+	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
+		this(null, r#type, expression);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, type_: &com::github::javaparser::ast::type::type::Type, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, r#type: &com::github::javaparser::ast::type::type::Type, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
 		super(token_range);
-		self.set_type(type_);
+		self.set_type(r#type);
 		self.set_expression(expression);
 		self.custom_initialization();
 	}
@@ -536,7 +536,7 @@ impl com::github::javaparser::ast::node_types::node_with_type::NodeWithType for 
 
 impl com::github::javaparser::ast::node_types::node_with_expression::NodeWithExpression for CastExpr {}
 
-impl /* Java */ java::lang::Cloneable /**/ for CastExpr {}
+impl java::lang::Cloneable for CastExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for CastExpr {}
 

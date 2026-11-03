@@ -8,31 +8,31 @@ use java::util::Optional;
 
 /// A node that can be documented with a Javadoc comment.
 pub trait NodeWithJavadoc<N: com::github::javaparser::ast::node::Node> {
-	fn get_comment(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_comment(&self) -> java::util::Optional;
 
 	fn set_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> com::github::javaparser::ast::node::Node;
 
 	/// Gets the JavadocComment for this node. You can set the JavadocComment by calling setJavadocComment passing a
 	/// JavadocComment.
 	/// @return The JavadocComment for this node wrapped in an optional as it may be absent.
-	fn get_javadoc_comment(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_javadoc_comment(&self) -> java::util::Optional {
 		return self.get_comment().filter(|comment| comment instanceof JavadocComment).map(|comment| comment as JavadocComment);
 	}
 
 	/// Gets the Javadoc for this node. You can set the Javadoc by calling setJavadocComment passing a Javadoc.
 	/// @return The Javadoc for this node wrapped in an optional as it may be absent.
-	fn get_javadoc(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_javadoc(&self) -> java::util::Optional {
 		return self.get_javadoc_comment().map(JavadocComment::parse);
 	}
 
 	/// Set a JavadocComment for this node
-	fn set_javadoc_comment(&self, comment: String, is_markdown_comment: bool) -> N {
+	fn set_javadoc_comment(&self, comment: &java::lang::String, is_markdown_comment: bool) -> N {
 		let javadoc_comment: JavadocComment = if is_markdown_comment { MarkdownComment::new(comment) } else { TraditionalJavadocComment::new(comment) };
 		return self.set_javadoc_comment(javadoc_comment);
 	}
 
 	/// Set a JavadocComment for this node
-	fn set_javadoc_comment(&self, comment: String) -> N {
+	fn set_javadoc_comment(&self, comment: &java::lang::String) -> N {
 		return self.set_javadoc_comment(comment, false);
 	}
 
@@ -41,7 +41,7 @@ pub trait NodeWithJavadoc<N: com::github::javaparser::ast::node::Node> {
 		return self as N;
 	}
 
-	fn set_javadoc_comment(&self, indentation: String, javadoc: &com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
+	fn set_javadoc_comment(&self, indentation: &java::lang::String, javadoc: &com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
 		return self.set_javadoc_comment(&javadoc.to_comment(indentation)?);
 	}
 

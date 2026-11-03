@@ -86,7 +86,7 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by converting the stream.
 	/// @since 3.13.0
-	pub fn failable_stream<T>(stream: &/* Java */ java::util::Collection /**/) -> org::apache::commons::lang3::stream::streams::FailableStream {
+	pub fn failable_stream<T>(stream: &java::util::Collection) -> org::apache::commons::lang3::stream::streams::FailableStream {
 		return org::apache::commons::lang3::stream::streams::Streams::failable_stream(&org::apache::commons::lang3::stream::streams::Streams::of(stream));
 	}
 
@@ -123,7 +123,7 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by converting the stream.
 	/// @since 3.13.0
-	pub fn failable_stream<T>(stream: &/* Java */ java::util::stream::Stream /**/) -> org::apache::commons::lang3::stream::streams::FailableStream {
+	pub fn failable_stream<T>(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::stream::streams::FailableStream {
 		return FailableStream::new(stream);
 	}
 
@@ -157,11 +157,11 @@ impl Streams {
 	/// @param collection the collection to stream or null.
 	/// @return A non-null stream that only provides instances we want.
 	/// @since 3.13.0
-	pub fn instances_of<E>(clazz: &/* Java */ java::lang::Class /**/, collection: &/* Java */ java::util::Collection /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn instances_of<E>(clazz: &java::lang::Class, collection: &java::util::Collection) -> java::util::stream::Stream {
 		return org::apache::commons::lang3::stream::streams::Streams::instances_of(clazz, &org::apache::commons::lang3::stream::streams::Streams::of(collection));
 	}
 
-	fn instances_of<E>(clazz: &/* Java */ java::lang::Class /**/, stream: &/* Java */ java::util::stream::Stream /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	fn instances_of<E>(clazz: &java::lang::Class, stream: &java::util::stream::Stream) -> java::util::stream::Stream {
 		return org::apache::commons::lang3::stream::streams::Streams::of(stream).filter(clazz::isInstance) as Stream<E>;
 	}
 
@@ -170,7 +170,7 @@ impl Streams {
 	/// @param collection the collection to stream or null.
 	/// @return A non-null stream that filters out null elements.
 	/// @since 3.13.0
-	pub fn non_null<E>(collection: &/* Java */ java::util::Collection /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn non_null<E>(collection: &java::util::Collection) -> java::util::stream::Stream {
 		return org::apache::commons::lang3::stream::streams::Streams::of(collection).filter(Objects::nonNull);
 	}
 
@@ -179,7 +179,7 @@ impl Streams {
 	/// @param array the element to stream or null.
 	/// @return A non-null stream that filters out a null element.
 	/// @since 3.15.0
-	pub fn non_null<E>(array: E) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn non_null<E>(array: E) -> java::util::stream::Stream {
 		return org::apache::commons::lang3::stream::streams::Streams::non_null(&org::apache::commons::lang3::stream::streams::Streams::stream_of(array));
 	}
 
@@ -188,7 +188,7 @@ impl Streams {
 	/// @param array the array to stream or null.
 	/// @return A non-null stream that filters out null elements.
 	/// @since 3.13.0
-	pub fn non_null<E>(array: &[E]) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn non_null<E>(array: &[E]) -> java::util::stream::Stream {
 		return org::apache::commons::lang3::stream::streams::Streams::non_null(&org::apache::commons::lang3::stream::streams::Streams::of(array));
 	}
 
@@ -197,7 +197,7 @@ impl Streams {
 	/// @param stream the stream to stream or null.
 	/// @return A non-null stream that filters out null elements.
 	/// @since 3.13.0
-	pub fn non_null<E>(stream: &/* Java */ java::util::stream::Stream /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn non_null<E>(stream: &java::util::stream::Stream) -> java::util::stream::Stream {
 		return org::apache::commons::lang3::stream::streams::Streams::of(stream).filter(Objects::nonNull);
 	}
 
@@ -206,7 +206,7 @@ impl Streams {
 	/// @param collection the collection to stream or null.
 	/// @return {@link Collection#stream()} or {@link Stream#empty()} if the collection is null.
 	/// @since 3.13.0
-	pub fn of<E>(collection: &/* Java */ java::util::Collection /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn of<E>(collection: &java::util::Collection) -> java::util::stream::Stream {
 		return if collection == null { Stream::empty() } else { collection.stream() };
 	}
 
@@ -215,7 +215,7 @@ impl Streams {
 	/// @param enumeration The enumeration to stream.
 	/// @return a new stream.
 	/// @since 3.13.0
-	pub fn of<E>(enumeration: &/* Java */ java::util::Enumeration /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn of<E>(enumeration: &java::util::Enumeration) -> java::util::stream::Stream {
 		return StreamSupport::stream(EnumerationSpliterator::new(Long::MAX_VALUE, Spliterator::ORDERED, enumeration), false);
 	}
 
@@ -224,7 +224,7 @@ impl Streams {
 	/// @param iterable the Iterable to stream or null.
 	/// @return a new Stream or {@link Stream#empty()} if the Iterable is null.
 	/// @since 3.13.0
-	pub fn of<E>(iterable: &/* Java */ java::lang::Iterable /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn of<E>(iterable: &java::lang::Iterable) -> java::util::stream::Stream {
 		return if iterable == null { Stream::empty() } else { StreamSupport::stream(&iterable.spliterator(), false) };
 	}
 
@@ -233,7 +233,7 @@ impl Streams {
 	/// @param iterator the Iterator to stream or null.
 	/// @return a new Stream or {@link Stream#empty()} if the Iterator is null.
 	/// @since 3.13.0
-	pub fn of<E>(iterator: &/* Java */ java::util::Iterator /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn of<E>(iterator: &java::util::Iterator) -> java::util::stream::Stream {
 		return if iterator == null { Stream::empty() } else { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(iterator, Spliterator::ORDERED), false) };
 	}
 
@@ -242,7 +242,7 @@ impl Streams {
 	/// @param stream the stream to stream or null.
 	/// @return the stream or {@link Stream#empty()} if the stream is null.
 	/// @since 3.13.0
-	fn of<E>(stream: &/* Java */ java::util::stream::Stream /**/) -> /* Java */ java::util::stream::Stream /**/ {
+	fn of<E>(stream: &java::util::stream::Stream) -> java::util::stream::Stream {
 		return if stream == null { Stream::empty() } else { stream };
 	}
 
@@ -251,7 +251,7 @@ impl Streams {
 	/// @param values the elements of the new stream, may be {@code null}.
 	/// @return the new stream on {@code values} or {@link Stream#empty()}.
 	/// @since 3.13.0
-	pub fn of<T>(values: &[T]) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn of<T>(values: &[T]) -> java::util::stream::Stream {
 		return if values == null { Stream::empty() } else { Stream::of(values) };
 	}
 
@@ -288,7 +288,7 @@ impl Streams {
 	/// @param collection The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by converting the stream.
 	/// @deprecated Use {@link #failableStream(Collection)}.
-	pub fn stream<E>(collection: &/* Java */ java::util::Collection /**/) -> org::apache::commons::lang3::stream::streams::FailableStream {
+	pub fn stream<E>(collection: &java::util::Collection) -> org::apache::commons::lang3::stream::streams::FailableStream {
 		return org::apache::commons::lang3::stream::streams::Streams::failable_stream(collection);
 	}
 
@@ -325,11 +325,11 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by converting the stream.
 	/// @deprecated Use {@link #failableStream(Stream)}.
-	pub fn stream<T>(stream: &/* Java */ java::util::stream::Stream /**/) -> org::apache::commons::lang3::stream::streams::FailableStream {
+	pub fn stream<T>(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::stream::streams::FailableStream {
 		return org::apache::commons::lang3::stream::streams::Streams::failable_stream(stream);
 	}
 
-	fn stream_of<T>(value: T) -> /* Java */ java::util::stream::Stream /**/ {
+	fn stream_of<T>(value: T) -> java::util::stream::Stream {
 		return if value == null { Stream::empty() } else { Stream::of(value) };
 	}
 
@@ -337,7 +337,7 @@ impl Streams {
 	/// @param <T> the type of the input elements
 	/// @param elementType Type of an element in the array.
 	/// @return a {@link Collector} which collects all the input elements into an array, in encounter order
-	pub fn to_array<T>(element_type: &/* Java */ java::lang::Class /**/) -> /* Java */ java::util::stream::Collector /**/ {
+	pub fn to_array<T>(element_type: &java::lang::Class) -> java::util::stream::Collector {
 		return ArrayCollector::new(element_type);
 	}
 
@@ -348,81 +348,81 @@ impl Streams {
 /// A Collector type for arrays.
 /// @param <E> The array type.
 pub struct ArrayCollector<E> {
-	element_type: /* Java */ java::lang::Class /**/,
+	element_type: java::lang::Class,
 }
 
 impl<E> ArrayCollector {
-	static characteristics: HashSet</* Java */ java::util::stream::Collector::Characteristics /**/> = Collections::emptySet();
-
-	pub fn new(element_type: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::stream::streams::ArrayCollector {
+	pub fn new(element_type: &java::lang::Class) -> org::apache::commons::lang3::stream::streams::ArrayCollector {
 		self.elementType = Objects::requireNonNull(element_type, "elementType");
 	}
 
-	pub fn accumulator(&self) -> /* Java */ java::util::function::BiConsumer /**/ {
-		return Vec::add;
+	pub fn accumulator(&self) -> java::util::function::BiConsumer {
+		return List::add;
 	}
 
-	pub fn characteristics(&self) -> HashSet</* Java */ java::util::stream::Collector::Characteristics /**/> {
+	pub fn characteristics(&self) -> java::util::Set {
 		return self.characteristics;
 	}
 
-	pub fn combiner(&self) -> /* Java */ java::util::function::BinaryOperator /**/ {
+	pub fn combiner(&self) -> java::util::function::BinaryOperator {
 		return |left, right| {
 			left.add_all(right);
 			return left;
 		};
 	}
 
-	pub fn finisher(&self) -> /* Java */ java::util::function::Function /**/ {
+	pub fn finisher(&self) -> java::util::function::Function {
 		return |list| list.toArray(&ArrayUtils::new_instance(self.element_type, &list.size()));
 	}
 
-	pub fn supplier(&self) -> /* Java */ java::util::function::Supplier /**/ {
+	pub fn supplier(&self) -> java::util::function::Supplier {
 		return ArrayList::new;
 	}
 }
 
-impl<E> /* Java */ java::util::stream::Collector /**/ for ArrayCollector<E> {}
+impl<E> java::util::stream::Collector for ArrayCollector<E> {}
+
+static characteristics: java::util::Set = Collections::emptySet();
 
 /// Helps implement {@link Streams#of(Enumeration)}.
 /// @param <T> The element type.
 struct EnumerationSpliterator<T> {
-	enumeration: /* Java */ java::util::Enumeration /**/,
+	enumeration: java::util::Enumeration,
 }
 
 impl<T> EnumerationSpliterator {
-	fn new(estimated_size: i64, additional_characteristics: i32, enumeration: &/* Java */ java::util::Enumeration /**/) -> org::apache::commons::lang3::stream::streams::EnumerationSpliterator {
+	fn new(estimated_size: i64, additional_characteristics: i32, enumeration: &java::util::Enumeration) -> org::apache::commons::lang3::stream::streams::EnumerationSpliterator {
 		super(estimated_size, additional_characteristics);
 		self.enumeration = Objects::requireNonNull(enumeration, "enumeration");
 	}
 
-	pub fn for_each_remaining(&self, action: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn for_each_remaining(&self, action: &java::util::function::Consumer) {
 		while self.enumeration.hasMoreElements() {
 			self.next(action);
 		}
 	}
 
-	fn next(&self, action: &/* Java */ java::util::function::Consumer /**/) -> bool {
+	fn next(&self, action: &java::util::function::Consumer) -> bool {
 		action.accept(&self.enumeration.nextElement());
 		return true;
 	}
 
-	pub fn try_advance(&self, action: &/* Java */ java::util::function::Consumer /**/) -> bool {
+	pub fn try_advance(&self, action: &java::util::function::Consumer) -> bool {
 		return self.enumeration.hasMoreElements() && self.next(action);
 	}
 }
 
-impl<T> /* Java */ java::util::Spliterator /**/ for EnumerationSpliterator<T> {}
+impl<T> java::util::Spliterator for EnumerationSpliterator<T> {}
 
 /// A reduced, and simplified version of a {@link Stream} with failable method signatures.
 /// @param <T> The streams element type.
 pub struct FailableStream<T> {
-	stream: /* Java */ java::util::stream::Stream /**/,
+	stream: java::util::stream::Stream,
 	terminated: bool,
 }
 
 impl<T> FailableStream {
-	pub fn new(stream: &/* Java */ java::util::stream::Stream /**/) -> org::apache::commons::lang3::stream::streams::FailableStream {
+	pub fn new(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::stream::streams::FailableStream {
 		self.stream = stream;
 	}
 
@@ -511,7 +511,7 @@ impl<T> FailableStream {
 	/// @return the result of the reduction
 	/// @see #collect(Supplier, BiConsumer, BiConsumer)
 	/// @see Collectors
-	pub fn collect<A, R>(&self, collector: &/* Java */ java::util::stream::Collector /**/) -> R {
+	pub fn collect<A, R>(&mut self, collector: &java::util::stream::Collector) -> R {
 		self.make_terminated();
 		return self.stream().collect(collector);
 	}
@@ -560,7 +560,7 @@ impl<T> FailableStream {
 	/// @param combiner An associative, non-interfering, stateless function for combining two values, which must be
 	/// compatible with the accumulator function
 	/// @return The result of the reduction
-	pub fn collect<A, R>(&self, supplier: &/* Java */ java::util::function::Supplier /**/, accumulator: &/* Java */ java::util::function::BiConsumer /**/, combiner: &/* Java */ java::util::function::BiConsumer /**/) -> R {
+	pub fn collect<A, R>(&mut self, supplier: &java::util::function::Supplier, accumulator: &java::util::function::BiConsumer, combiner: &java::util::function::BiConsumer) -> R {
 		self.make_terminated();
 		return self.stream().collect(supplier, accumulator, combiner);
 	}
@@ -589,9 +589,9 @@ impl<T> FailableStream {
 	/// chooses. If the action accesses shared state, it is responsible for providing the required synchronization.
 	/// </p>
 	/// @param action a non-interfering action to perform on the elements
-	pub fn for_each(&self, action: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) {
+	pub fn for_each(&mut self, action: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) /* thrown(java.lang.RuntimeException) */ {
 		self.make_terminated();
-		self.stream().forEach(&Failable::as_consumer(action));
+		self.stream().forEach(&Failable::as_consumer(action)?);
 	}
 
 	/// Marks this stream as terminated.
@@ -610,7 +610,7 @@ impl<T> FailableStream {
 	/// @return the new stream
 	pub fn map<R>(&self, mapper: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::stream::streams::FailableStream {
 		self.assert_not_terminated()?;
-		return FailableStream::new(&self.stream.map(&Failable::as_function(mapper)));
+		return FailableStream::new(&self.stream.map(&Failable::as_function(mapper)?));
 	}
 
 	/// Performs a reduction on the elements of this stream, using the provided identity value and an associative
@@ -653,14 +653,14 @@ impl<T> FailableStream {
 	/// @param identity the identity value for the accumulating function
 	/// @param accumulator an associative, non-interfering, stateless function for combining two values
 	/// @return the result of the reduction
-	pub fn reduce(&self, identity: T, accumulator: &/* Java */ java::util::function::BinaryOperator /**/) -> T {
+	pub fn reduce(&mut self, identity: T, accumulator: &java::util::function::BinaryOperator) -> T {
 		self.make_terminated()?;
 		return self.stream().reduce(identity, accumulator);
 	}
 
 	/// Converts the FailableStream into an equivalent stream.
 	/// @return A stream, which will return the same elements, which this FailableStream would return.
-	pub fn stream(&self) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn stream(&self) -> java::util::stream::Stream {
 		return self.stream;
 	}
 }

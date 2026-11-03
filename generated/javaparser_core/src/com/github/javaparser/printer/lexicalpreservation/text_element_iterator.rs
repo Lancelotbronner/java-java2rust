@@ -11,12 +11,12 @@ use java::util::ListIterator;
 /// iteration by maintaining the current index internally.
 /// @since 3.28.0
 pub struct TextElementIterator {
-	delegate: /* Java */ java::util::ListIterator /**/,
+	delegate: java::util::ListIterator,
 	current_index: i32,
 }
 
 impl TextElementIterator {
-	pub fn new(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>, from_index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	pub fn new(elements: &java::util::List, from_index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
 		self.delegate = elements.listIterator(from_index);
 		// No element read yet
 		self.currentIndex = -1;
@@ -85,6 +85,6 @@ impl TextElementIterator {
 	}
 }
 
-impl /* Java */ java::util::ListIterator /**/ for TextElementIterator {}
+impl java::util::ListIterator for TextElementIterator {}
 
-impl /* Java */ java::util::Iterator /**/ for TextElementIterator {}
+impl java::util::Iterator for TextElementIterator {}

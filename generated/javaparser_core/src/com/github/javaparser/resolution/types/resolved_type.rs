@@ -125,7 +125,7 @@ pub trait ResolvedType {
 	// /
 	// / Naming
 	// /
-	fn describe(&self) -> String;
+	fn describe(&self) -> java::lang::String;
 
 	// /
 	// / TypeParameters
@@ -133,7 +133,7 @@ pub trait ResolvedType {
 	/// Replace all variables referring to the given TypeParameter with the given value.
 	/// By replacing these values I could also infer some type equivalence.
 	/// Those would be collected in the given map.
-	fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self;
 	}
 
@@ -143,7 +143,7 @@ pub trait ResolvedType {
 	}
 
 	/// Does this type mention at all, directly or indirectly, the given type parameters?
-	fn mention(&self, type_parameters: Vec<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration>) -> bool {
+	fn mention(&self, type_parameters: &java::util::List) -> bool {
 		return Err(UnsupportedOperationException::new(&self.getClass().getCanonicalName()));
 	}
 
@@ -187,7 +187,7 @@ pub trait ResolvedType {
 		return self;
 	}
 
-	fn to_descriptor(&self) -> String {
+	fn to_descriptor(&self) -> java::lang::String {
 		return "";
 	}
 }

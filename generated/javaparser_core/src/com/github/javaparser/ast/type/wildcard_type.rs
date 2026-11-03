@@ -26,8 +26,8 @@ use java::util::function::Consumer;
 pub trait WildcardType: com::github::javaparser::ast::type::type::Type {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_extended_type(&self) -> /* Java */ java::util::Optional /**/;
-	fn get_super_type(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_extended_type(&self) -> java::util::Optional;
+	fn get_super_type(&self) -> java::util::Optional;
 	/// Sets the extended type
 	/// @param extendedType the extends, can be null
 	/// @return this, the WildcardType
@@ -36,8 +36,8 @@ pub trait WildcardType: com::github::javaparser::ast::type::type::Type {
 	/// @param superType the super, can be null
 	/// @return this, the WildcardType
 	fn set_super_type(&mut self, super_type: &com::github::javaparser::ast::type::reference_type::ReferenceType) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
-	fn remove_extended_type(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
-	fn remove_super_type(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
+	fn remove_extended_type(&mut self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
+	fn remove_super_type(&mut self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
 	/// Convert a {@link WildcardType} into a {@link ResolvedType}.
 	/// @param wildcardType  The wildcard type to be converted.
 	/// @param context       The current context.
@@ -49,11 +49,11 @@ pub struct WildcardType {
 	range: com::github::javaparser::range::Range,
 	token_range: com::github::javaparser::token_range::TokenRange,
 	parent_node: com::github::javaparser::ast::node::Node,
-	child_nodes: /* Java */ java::util::ArrayList /**/,
-	orphan_comments: /* Java */ java::util::ArrayList /**/,
-	data: /* Java */ java::util::IdentityHashMap /**/ = null,
+	child_nodes: java::util::ArrayList,
+	orphan_comments: java::util::ArrayList,
+	data: java::util::IdentityHashMap = null,
 	comment: com::github::javaparser::ast::comments::comment::Comment,
-	observers: /* Java */ java::util::ArrayList /**/,
+	observers: java::util::ArrayList,
 	parsed: Parsedness = Parsedness::Parsed,
 	annotations: com::github::javaparser::ast::node_list::NodeList,
 	extended_type: com::github::javaparser::ast::type::reference_type::ReferenceType,
@@ -83,11 +83,11 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	fn get_default_printer_configuration(&self) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
-	fn get_comment(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.comment) }
+	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.comment) }
 	/// @return the range of characters in the source code that this node covers.
-	fn get_range(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.range) }
+	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.range) }
 	/// @return the range of tokens that this node covers.
-	fn get_token_range(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.token_range) }
+	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.token_range) }
 	fn set_token_range(&mut self, token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::node::Node {
 		self.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
@@ -125,13 +125,13 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: String) -> com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
+	fn set_line_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: String) -> com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
+	fn set_block_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self) -> String {
-		let printer: Printer = self.get_printer();
+	fn to_string(&self) -> java::lang::String {
+		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
@@ -146,8 +146,8 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		return printer.print(self);
 	}
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self) -> String {
-		let printer: Printer = self.get_printer();
+	fn to_string(&self) -> java::lang::String {
+		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
@@ -162,17 +162,17 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		return printer.print(self);
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
-	fn equals(&self, obj: ()) -> bool {
+	fn equals(&self, obj: &java::lang::Object) -> bool {
 		if !(obj instanceof Node) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
 	}
-	fn get_parent_node(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.parent_node) }
+	fn get_parent_node(&self) -> java::util::Optional { Optional::ofNullable(self.parent_node) }
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	fn get_child_nodes(&self) -> Vec<com::github::javaparser::ast::node::Node> { /* Java */ java::util::Collections /**/::unmodifiableList(self.child_nodes) }
+	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.child_nodes) }
 	fn add_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.orphan_comments.add(comment);
@@ -198,13 +198,13 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	fn get_orphan_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> { /* Java */ java::util::Collections /**/::unmodifiableList(self.orphan_comments) }
+	fn get_orphan_comments(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.orphan_comments) }
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
-	fn get_all_contained_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
-		let comments: Vec<Comment> = LinkedList::new(self.orphan_comments);
+	fn get_all_contained_comments(&self) -> java::util::List {
+		let comments: List<Comment> = LinkedList::new(self.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -241,12 +241,12 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_child_nodes_by_type<N>(&self, clazz: &/* Java */ java::lang::Class /**/) -> Vec<N> {
-		let nodes: Vec<N> = ArrayList::new();
+	fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
+		let nodes: List<N> = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -256,7 +256,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		return nodes;
 	}
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_nodes_by_type<N>(&self, clazz: &/* Java */ java::lang::Class /**/) -> Vec<N> { self.get_child_nodes_by_type(clazz) }
+	fn get_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List { self.get_child_nodes_by_type(clazz) }
 	/// Gets data for this node using the given key.
 	/// @param <M> The type of the data.
 	/// @param key The key for the data
@@ -279,7 +279,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> /* Java */ java::util::Optional /**/ {
+	fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -287,9 +287,9 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	}
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
-	fn get_data_keys(&self) -> HashSet<com::github::javaparser::ast::data_key::DataKey> {
+	fn get_data_keys(&self) -> java::util::Set {
 		if self.data == null {
-			return /* Java */ java::util::Collections /**/::emptySet();
+			return java::util::Collections::emptySet();
 		}
 		return self.data.keySet();
 	}
@@ -320,7 +320,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 			self.data.remove(key);
 		}
 	}
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -338,7 +338,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -364,7 +364,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self) {
+	fn remove_forced(&mut self) {
 		if !self.remove() {
 			self.get_parent_node().ifPresent(Node::remove);
 		}
@@ -406,7 +406,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		}
 	}
 	fn is_registered(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -424,7 +424,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self) -> com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
+	fn remove_comment(&mut self) -> com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType { self.accept(CloneVisitor::new(), null) as WildcardType }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel { JavaParserMetaModel::wildcardTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -435,7 +435,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		self.parsed = parsed;
 		return self;
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -462,7 +462,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		return n;
 	}
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
-	fn find_compilation_unit(&self) -> /* Java */ java::util::Optional /**/ {
+	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
 		if root_node instanceof CompilationUnit {
 			return Optional::of(root_node as CompilationUnit);
@@ -498,7 +498,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
-	fn tree_iterator(&self, traversal: &TreeTraversal) -> /* Java */ java::util::Iterator /**/ {
+	fn tree_iterator(&self, traversal: &TreeTraversal) -> java::util::Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -510,58 +510,58 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 			}
 		}
 	}
-	fn tree_iterable(&self, traversal: &TreeTraversal) -> /* Java */ java::lang::Iterable /**/ { || self.tree_iterator(traversal)? }
+	fn tree_iterable(&self, traversal: &TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> /* Java */ java::util::stream::Stream /**/ { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> /* Java */ java::util::stream::Stream /**/ { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -572,8 +572,8 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -584,8 +584,8 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -596,7 +596,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> /* Java */ java::util::Optional /**/ {
+	fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> java::util::Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -618,7 +618,7 @@ impl com::github::javaparser::ast::node::Node for WildcardType {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant).isPresent() }
+	fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
@@ -647,8 +647,8 @@ impl com::github::javaparser::ast::type::type::Type for WildcardType {
 	     * returns the array level that is 0 for non array type.
 	     */
 	fn get_array_level(&self) -> i32 { 0 }
-	fn to_descriptor(&self) -> String { "" }
-	fn as_string(&self) -> String {
+	fn to_descriptor(&self) -> java::lang::String { "" }
+	fn as_string(&self) -> java::lang::String {
 		let str: StringBuilder = StringBuilder::new("?");
 		self.get_extended_type().ifPresent(|t| str.append(" extends ").append(&t.as_string()));
 		self.get_super_type().ifPresent(|t| str.append(" super ").append(&t.as_string()));
@@ -692,40 +692,40 @@ impl com::github::javaparser::ast::type::type::Type for WildcardType {
 	}
 	fn is_wildcard_type(&self) -> bool { true }
 	fn as_wildcard_type(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType { self }
-	fn if_array_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_or_interface_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_intersection_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_primitive_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_reference_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_type_parameter(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_union_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_unknown_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_void_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_wildcard_type(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
-	fn resolve(&self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard { self.get_symbol_resolver().to_resolved_type(self, ResolvedWildcard.class) }
-	fn to_array_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_or_interface_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_intersection_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_primitive_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_reference_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_type_parameter(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_union_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_unknown_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_void_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_wildcard_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn if_array_type(&self, action: &java::util::function::Consumer) {}
+	fn if_class_or_interface_type(&self, action: &java::util::function::Consumer) {}
+	fn if_intersection_type(&self, action: &java::util::function::Consumer) {}
+	fn if_primitive_type(&self, action: &java::util::function::Consumer) {}
+	fn if_reference_type(&self, action: &java::util::function::Consumer) {}
+	fn if_type_parameter(&self, action: &java::util::function::Consumer) {}
+	fn if_union_type(&self, action: &java::util::function::Consumer) {}
+	fn if_unknown_type(&self, action: &java::util::function::Consumer) {}
+	fn if_void_type(&self, action: &java::util::function::Consumer) {}
+	fn if_wildcard_type(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn resolve(&self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedWildcard.class) }
+	fn to_array_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_or_interface_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_intersection_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_primitive_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_reference_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_type_parameter(&self) -> java::util::Optional { Optional::empty() }
+	fn to_union_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_unknown_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_void_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_wildcard_type(&self) -> java::util::Optional { Optional::of(self) }
 	fn is_var_type(&self) -> bool { false }
 	fn as_var_type(&self) -> com::github::javaparser::ast::type::var_type::VarType {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VarType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_var_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn if_var_type(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
+	fn to_var_type(&self) -> java::util::Optional { Optional::empty() }
+	fn if_var_type(&self, action: &java::util::function::Consumer) {}
 }
 
 impl com::github::javaparser::ast::type::wildcard_type::WildcardType for WildcardType {
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_extended_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.extended_type) }
-	fn get_super_type(&self) -> /* Java */ java::util::Optional /**/ { Optional::ofNullable(self.super_type) }
+	fn get_extended_type(&self) -> java::util::Optional { Optional::ofNullable(self.extended_type) }
+	fn get_super_type(&self) -> java::util::Optional { Optional::ofNullable(self.super_type) }
 	/// Sets the extended type
 	/// @param extendedType the extends, can be null
 	/// @return this, the WildcardType
@@ -756,8 +756,8 @@ impl com::github::javaparser::ast::type::wildcard_type::WildcardType for Wildcar
 		self.set_as_parent_node_of(super_type);
 		return self;
 	}
-	fn remove_extended_type(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType { self.set_extended_type(null as ReferenceType) }
-	fn remove_super_type(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType { self.set_super_type(null as ReferenceType) }
+	fn remove_extended_type(&mut self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType { self.set_extended_type(null as ReferenceType) }
+	fn remove_super_type(&mut self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType { self.set_super_type(null as ReferenceType) }
 	/// Convert a {@link WildcardType} into a {@link ResolvedType}.
 	/// @param wildcardType  The wildcard type to be converted.
 	/// @param context       The current context.
@@ -774,7 +774,7 @@ impl com::github::javaparser::ast::type::wildcard_type::WildcardType for Wildcar
 		if !self.get_extended_type().isPresent() && !self.get_super_type().isPresent() {
 			return ResolvedWildcard::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
 		}
-		return Err(UnsupportedOperationException::new(&self.to_string()));
+		return Err(UnsupportedOperationException::new(&self.to_string()?));
 	}
 }
 
@@ -808,7 +808,7 @@ impl WildcardType {
 
 impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for WildcardType {}
 
-impl /* Java */ java::lang::Cloneable /**/ for WildcardType {}
+impl java::lang::Cloneable for WildcardType {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for WildcardType {}
 

@@ -83,11 +83,11 @@ use crate::org::apache::commons::lang3::Validate;
 /// </p>
 /// @since 3.0
 pub struct TimedSemaphore {
-	executor_service: /* Java */ java::util::concurrent::ScheduledExecutorService /**/,
+	executor_service: java::util::concurrent::ScheduledExecutorService,
 	period: i64,
-	unit: /* Java */ java::util::concurrent::TimeUnit /**/,
+	unit: java::util::concurrent::TimeUnit,
 	own_executor: bool,
-	task: /* Java */ java::util::concurrent::ScheduledFuture /**/,
+	task: java::util::concurrent::ScheduledFuture,
 	total_acquire_count: i64,
 	period_count: i64,
 	limit: i32,
@@ -97,9 +97,9 @@ pub struct TimedSemaphore {
 }
 
 impl TimedSemaphore {
-	pub static NO_LIMIT: i32 = 0;
+	pub const NO_LIMIT: i32 = 0;
 
-	static THREAD_POOL_SIZE: i32 = 1;
+	const THREAD_POOL_SIZE: i32 = 1;
 
 	/// Constructs a new Builder.
 	/// @return a new Builder.
@@ -125,11 +125,11 @@ impl TimedSemaphore {
 		self.set_limit(builder.limit);
 	}
 
-	pub fn new(time_period: i64, time_unit: &/* Java */ java::util::concurrent::TimeUnit /**/, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+	pub fn new(time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
 		this(null, time_period, time_unit, limit);
 	}
 
-	pub fn new(service: &/* Java */ java::util::concurrent::ScheduledExecutorService /**/, time_period: i64, time_unit: &/* Java */ java::util::concurrent::TimeUnit /**/, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+	pub fn new(service: &java::util::concurrent::ScheduledExecutorService, time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
 		this(&org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
 	}
 
@@ -145,7 +145,7 @@ impl TimedSemaphore {
 	/// period set for this {@link TimedSemaphore}. From now on the semaphore is active.
 	/// @throws InterruptedException  if the thread gets interrupted.
 	/// @throws IllegalStateException if this semaphore is already shut down.
-	pub fn acquire(&self) /* thrown(java.lang.IllegalStateException | java.lang.InterruptedException) */ {
+	pub fn acquire(&mut self) /* thrown(java.lang.IllegalStateException | java.lang.InterruptedException) */ {
 		self.prepare_acquire()?;
 		let mut can_pass: bool;
 		loop {
@@ -203,7 +203,7 @@ impl TimedSemaphore {
 
 	/// Gets the executor service used by this instance.
 	/// @return the executor service.
-	fn get_executor_service(&self) -> /* Java */ java::util::concurrent::ScheduledExecutorService /**/ {
+	fn get_executor_service(&self) -> java::util::concurrent::ScheduledExecutorService {
 		return self.executor_service;
 	}
 
@@ -230,7 +230,7 @@ impl TimedSemaphore {
 
 	/// Gets the time unit. This is the unit used by {@link #getPeriod()}.
 	/// @return the time unit.
-	pub fn get_unit(&self) -> /* Java */ java::util::concurrent::TimeUnit /**/ {
+	pub fn get_unit(&self) -> java::util::concurrent::TimeUnit {
 		return self.unit;
 	}
 
@@ -279,7 +279,7 @@ impl TimedSemaphore {
 	/// Starts the timer. This method is called when {@link #acquire()} is called for the first time. It schedules a task to be executed at fixed rate to monitor
 	/// the time period specified.
 	/// @return a future object representing the task scheduled.
-	fn start_timer(&self) -> /* Java */ java::util::concurrent::ScheduledFuture /**/ {
+	fn start_timer(&self) -> java::util::concurrent::ScheduledFuture {
 		return self.get_executor_service().scheduleAtFixedRate(self::endOfPeriod, &self.get_period(), &self.get_period(), &self.get_unit());
 	}
 
@@ -288,7 +288,7 @@ impl TimedSemaphore {
 	/// @return <strong>true</strong> if a permit could be acquired; <strong>false</strong> otherwise.
 	/// @throws IllegalStateException if this semaphore is already shut down.
 	/// @since 3.5
-	pub fn try_acquire(&self) -> bool {
+	pub fn try_acquire(&mut self) -> bool {
 		self.prepare_acquire()?;
 		return self.acquire_permit();
 	}
@@ -297,9 +297,9 @@ impl TimedSemaphore {
 /// Builds new {@link TimedSemaphore}.
 /// @since 3.20.0
 pub struct Builder {
-	service: /* Java */ java::util::concurrent::ScheduledExecutorService /**/,
+	service: java::util::concurrent::ScheduledExecutorService,
 	period: i64,
-	time_unit: /* Java */ java::util::concurrent::TimeUnit /**/,
+	time_unit: java::util::concurrent::TimeUnit,
 	limit: i32,
 }
 
@@ -330,7 +330,7 @@ impl Builder {
 	/// Sets the executor service.
 	/// @param service The executor service.
 	/// @return {@code this} instance.
-	pub fn set_service(&mut self, service: &/* Java */ java::util::concurrent::ScheduledExecutorService /**/) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn set_service(&mut self, service: &java::util::concurrent::ScheduledExecutorService) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		self.service = service;
 		return self;
 	}
@@ -338,10 +338,10 @@ impl Builder {
 	/// Sets the time unit for the period.
 	/// @param timeUnit The time unit for the period.
 	/// @return {@code this} instance.
-	pub fn set_time_unit(&mut self, time_unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn set_time_unit(&mut self, time_unit: &java::util::concurrent::TimeUnit) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		self.timeUnit = time_unit;
 		return self;
 	}
 }
 
-impl /* Java */ java::util::function::Supplier /**/ for Builder {}
+impl java::util::function::Supplier for Builder {}

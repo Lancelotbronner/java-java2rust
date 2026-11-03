@@ -5,19 +5,19 @@ use java::util::stream::Collectors;
 /// A union type is defined in java as list of types separates by pipes.
 /// @author Federico Tomassetti
 pub struct ResolvedUnionType {
-	elements: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>,
+	elements: java::util::List,
 }
 
 impl ResolvedUnionType {
-	pub fn new(elements: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
 		if elements.size() < 2 {
 			return Err(IllegalArgumentException::new(format!("An union type should have at least two elements. This has {a0 = elements.size()}")));
 		}
 		self.elements = LinkedList::new(elements);
 	}
 
-	pub fn get_common_ancestor(&self) -> /* Java */ java::util::Optional /**/ {
-		let reduce: Optional<Vec<ResolvedReferenceType>> = self.elements.stream().map(ResolvedType::asReferenceType).map(|rt| rt.get_all_ancestors(ResolvedReferenceTypeDeclaration.breadthFirstFunc)).reduce(|a, b| {
+	pub fn get_common_ancestor(&self) -> java::util::Optional {
+		let reduce: Optional<List<ResolvedReferenceType>> = self.elements.stream().map(ResolvedType::asReferenceType).map(|rt| rt.get_all_ancestors(ResolvedReferenceTypeDeclaration.breadthFirstFunc)).reduce(|a, b| {
 			let common: ArrayList<ResolvedReferenceType> = ArrayList::new(a);
 			common.retainAll(b);
 			return common;
@@ -25,7 +25,7 @@ impl ResolvedUnionType {
 		return reduce.orElse(ArrayList::new()).stream().findFirst();
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -40,7 +40,7 @@ impl ResolvedUnionType {
 		return HashSet::new(self.elements).hashCode();
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return String::join(" | ", &self.elements.stream().map(ResolvedType::describe).collect(&Collectors::toList()));
 	}
 
@@ -59,7 +59,7 @@ impl ResolvedUnionType {
 	/*
 	     * Returns the list of the resolved types
 	     */
-	pub fn get_elements(&self) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	pub fn get_elements(&self) -> java::util::List {
 		return self.elements;
 	}
 }

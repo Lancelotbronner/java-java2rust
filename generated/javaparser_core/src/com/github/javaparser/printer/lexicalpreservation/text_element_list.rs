@@ -12,11 +12,11 @@ use java::util::function::Predicate;
 /// for index-based manipulations required by lexical preservation operations.
 /// @since 3.28.0
 pub struct TextElementList {
-	elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>,
+	elements: java::util::List,
 }
 
 impl TextElementList {
-	pub fn new(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		self.elements = Objects::requireNonNull(elements, "elements cannot be null");
 	}
 
@@ -39,7 +39,7 @@ impl TextElementList {
 	/// @param elements the list to wrap (not copied)
 	/// @return a new TextElementList wrapping the given list
 	/// @throws NullPointerException if elements is null
-	pub fn of(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn of(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		return TextElementList::new(elements);
 	}
 
@@ -53,12 +53,12 @@ impl TextElementList {
 	/// @param elements the list to copy
 	/// @return a new list with copied elements
 	/// @throws NullPointerException if elements is null
-	pub fn copy_of(elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn copy_of(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		return TextElementList::new(ArrayList::new(elements));
 	}
 
 	// === SEARCH BY PREDICATE ===
-	pub fn find_first(&self, predicate: &/* Java */ java::util::function::Predicate /**/) -> i32 {
+	pub fn find_first(&self, predicate: &java::util::function::Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		for i in 0..self.elements.size() {
 			if predicate.test(&self.elements.get(i)) {
@@ -68,7 +68,7 @@ impl TextElementList {
 		return -1;
 	}
 
-	pub fn find_last(&self, predicate: &/* Java */ java::util::function::Predicate /**/) -> i32 {
+	pub fn find_last(&self, predicate: &java::util::function::Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		{
 			let mut i: i32 = self.elements.size() - 1;
@@ -82,7 +82,7 @@ impl TextElementList {
 		return -1;
 	}
 
-	pub fn find_next(&self, from_index: i32, predicate: &/* Java */ java::util::function::Predicate /**/) -> i32 {
+	pub fn find_next(&self, from_index: i32, predicate: &java::util::function::Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		if !self.is_valid_index(from_index) {
 			return -1;
@@ -95,7 +95,7 @@ impl TextElementList {
 		return -1;
 	}
 
-	pub fn find_previous(&self, from_index: i32, predicate: &/* Java */ java::util::function::Predicate /**/) -> i32 {
+	pub fn find_previous(&self, from_index: i32, predicate: &java::util::function::Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		if from_index < 0 || from_index >= self.elements.size() {
 			return -1;
@@ -113,9 +113,9 @@ impl TextElementList {
 	}
 
 	// === FILTERING ===
-	pub fn take_while(&self, predicate: &/* Java */ java::util::function::Predicate /**/) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	pub fn take_while(&self, predicate: &java::util::function::Predicate) -> java::util::List {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
-		let result: Vec<TextElement> = ArrayList::new();
+		let result: List<TextElement> = ArrayList::new();
 		for element in self.elements {
 			if !predicate.test(element) {
 				break;
@@ -125,7 +125,7 @@ impl TextElementList {
 		return result;
 	}
 
-	pub fn sub_list(&self, from_index: i32, to_index: i32) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	pub fn sub_list(&self, from_index: i32, to_index: i32) -> java::util::List {
 		return self.elements.subList(from_index, to_index);
 	}
 
@@ -135,7 +135,7 @@ impl TextElementList {
 		self.elements.add(index, element);
 	}
 
-	pub fn insert_all(&self, index: i32, elements_to_insert: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) {
+	pub fn insert_all(&self, index: i32, elements_to_insert: &java::util::List) {
 		Objects::requireNonNull(elements_to_insert, "elements cannot be null");
 		self.elements.addAll(index, elements_to_insert);
 	}
@@ -169,16 +169,16 @@ impl TextElementList {
 		return self.elements.isEmpty();
 	}
 
-	pub fn to_list(&self) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	pub fn to_list(&self) -> java::util::List {
 		return Collections::unmodifiableList(self.elements);
 	}
 
-	pub fn to_mutable_list(&self) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	pub fn to_mutable_list(&self) -> java::util::List {
 		return self.elements;
 	}
 
 	// === MATCHING (TERMINAL OPERATIONS) ===
-	pub fn any_match(&self, predicate: &/* Java */ java::util::function::Predicate /**/) -> bool {
+	pub fn any_match(&self, predicate: &java::util::function::Predicate) -> bool {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		for element in self.elements {
 			if predicate.test(element) {
@@ -188,7 +188,7 @@ impl TextElementList {
 		return false;
 	}
 
-	pub fn all_match(&self, predicate: &/* Java */ java::util::function::Predicate /**/) -> bool {
+	pub fn all_match(&self, predicate: &java::util::function::Predicate) -> bool {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		for element in self.elements {
 			if !predicate.test(element) {
@@ -198,7 +198,7 @@ impl TextElementList {
 		return true;
 	}
 
-	pub fn none_match(&self, predicate: &/* Java */ java::util::function::Predicate /**/) -> bool {
+	pub fn none_match(&self, predicate: &java::util::function::Predicate) -> bool {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		return !self.any_match(predicate);
 	}
@@ -208,11 +208,11 @@ impl TextElementList {
 		return TextElementIterator::new(self.elements, from_index);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("TextElementList{size={a0 = self.elements.size()}}");
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}

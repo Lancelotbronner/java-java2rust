@@ -11,7 +11,7 @@ impl InheritanceUtils {
 	/// @return the number of generations between the child and parent; 0 if the same class;
 	/// -1 if the classes are not related as child and parent (includes where either class is null)
 	/// @since 3.2
-	pub fn distance(child: &/* Java */ java::lang::Class /**/, parent: &/* Java */ java::lang::Class /**/) -> i32 {
+	pub fn distance(child: &java::lang::Class, parent: &java::lang::Class) -> i32 {
 		if child == null || parent == null {
 			return -1;
 		}

@@ -9,7 +9,7 @@ pub trait NodeWithThrownExceptions<N: com::github::javaparser::ast::node::Node> 
 
 	fn get_thrown_exceptions(&self) -> com::github::javaparser::ast::node_list::NodeList;
 
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/);
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
 	fn get_thrown_exception(&self, i: i32) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
 		return self.get_thrown_exceptions().get(i);
@@ -26,7 +26,7 @@ pub trait NodeWithThrownExceptions<N: com::github::javaparser::ast::node::Node> 
 	/// Adds this class to the throws clause
 	/// @param clazz the exception class
 	/// @return this
-	fn add_thrown_exception(&self, clazz: &/* Java */ java::lang::Class /**/) -> N {
+	fn add_thrown_exception(&self, clazz: &java::lang::Class) -> N {
 		self.try_add_import_to_parent_compilation_unit(clazz);
 		return self.add_thrown_exception(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_class_or_interface_type(&clazz.getSimpleName()));
 	}
@@ -36,7 +36,7 @@ pub trait NodeWithThrownExceptions<N: com::github::javaparser::ast::node::Node> 
 	/// no actual type resolution takes place.
 	/// @param clazz the class of the exception
 	/// @return true if found in throws clause, false if not
-	fn is_thrown(&self, clazz: &/* Java */ java::lang::Class /**/) -> bool {
+	fn is_thrown(&self, clazz: &java::lang::Class) -> bool {
 		return self.is_thrown(&clazz.getSimpleName());
 	}
 
@@ -45,7 +45,7 @@ pub trait NodeWithThrownExceptions<N: com::github::javaparser::ast::node::Node> 
 	/// no actual type resolution takes place.
 	/// @param throwableName the class of the exception
 	/// @return true if found in throws clause, false if not
-	fn is_thrown(&self, throwable_name: String) -> bool {
-		return self.get_thrown_exceptions().stream().anyMatch(|t| t.to_string().equals(throwable_name));
+	fn is_thrown(&self, throwable_name: &java::lang::String) -> bool {
+		return self.get_thrown_exceptions().stream().anyMatch(|t| t.to_string()?.equals(throwable_name));
 	}
 }

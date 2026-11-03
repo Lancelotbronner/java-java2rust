@@ -21,23 +21,23 @@ pub trait TypeSolver {
 
 	/// Try to solve the type with the given name. It always return a SymbolReference which can be solved
 	/// or unsolved.
-	fn try_to_solve_type(&self, name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+	fn try_to_solve_type(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 
 	/// Solve the given type. Either the type is found and returned or an UnsolvedSymbolException is thrown.
-	fn solve_type(&self, name: String) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		let ref_: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(name);
-		if ref_.is_solved() {
-			return ref_.get_corresponding_declaration();
+	fn solve_type(&self, name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+		let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(name);
+		if r#ref.is_solved() {
+			return r#ref.get_corresponding_declaration();
 		}
 		return Err(UnsolvedSymbolException::new(name, &self.toString()));
 	}
 
-	fn try_to_solve_type_in_module(&self, qualified_module_name: String, simple_type_name: String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+	fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 
-	fn solve_type_in_module(&self, qualified_module_name: String, simple_type_name: String) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		let ref_: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type_in_module(qualified_module_name, simple_type_name);
-		if ref_.is_solved() {
-			return ref_.get_corresponding_declaration();
+	fn solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+		let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type_in_module(qualified_module_name, simple_type_name);
+		if r#ref.is_solved() {
+			return r#ref.get_corresponding_declaration();
 		}
 		return Err(UnsolvedSymbolException::new(simple_type_name, format!("module={qualified_module_name} in {self}")));
 	}
@@ -52,7 +52,7 @@ pub trait TypeSolver {
 		return self.solve_type(self.JAVA_LANG_RECORD)?;
 	}
 
-	fn has_type(&self, name: String) -> bool {
+	fn has_type(&self, name: &java::lang::String) -> bool {
 		return self.try_to_solve_type(name).is_solved();
 	}
 }

@@ -124,6 +124,6 @@ impl com::github::javaparser::ast::validator::validator::Validator for VisitorVa
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for VisitorValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for VisitorValidator {}
+impl java::util::function::BiConsumer for VisitorValidator {}
 
 impl com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for VisitorValidator {}

@@ -4,18 +4,18 @@ use java::util::function::IntPredicate;
 /// A functional interface like {@link IntPredicate} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableIntPredicate<E: /* Java */ java::lang::Throwable /**/> {
+pub trait FailableIntPredicate<E: java::lang::Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_int_predicate::FailableIntPredicate {
+	fn false_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_predicate::FailableIntPredicate {
 		return self.FALSE;
 	}
 
 	/// Gets the TRUE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<E: /* Java */ java::lang::Throwable /**/>() -> org::apache::commons::lang3::function::failable_int_predicate::FailableIntPredicate {
+	fn true_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_predicate::FailableIntPredicate {
 		return self.TRUE;
 	}
 

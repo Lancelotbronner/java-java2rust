@@ -33,15 +33,15 @@ impl SerializationUtils {
 	/// @param object  the {@link Serializable} object to clone.
 	/// @return the cloned object.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn clone<T: /* Java */ java::io::Serializable /**/>(object: T) -> T {
+	pub fn clone<T: java::io::Serializable>(object: T) -> T {
 		if object == null {
 			unimplemented!();
 		}
 		/* final */ let bais: ByteArrayInputStream = ByteArrayInputStream::new(&org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(object));
 		/* final */ let cls: Class<T> = ObjectUtils::get_class(object);
 		let r0 = 'try0: {
-			{ let in_: ClassLoaderAwareObjectInputStream = ClassLoaderAwareObjectInputStream::new(bais, &cls.getClassLoader()); // same type as the original serialized object
-			return in_.readObject() as T; }
+			{ let r#in: ClassLoaderAwareObjectInputStream = ClassLoaderAwareObjectInputStream::new(bais, &cls.getClassLoader()); // same type as the original serialized object
+			return r#in.readObject() as T; }
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -51,7 +51,7 @@ impl SerializationUtils {
 			Err(_) => (),
 			Ok(_) => {
 				// same type as the original serialized object
-				return in_.readObject() as T;
+				return r#in.readObject() as T;
 			}
 		}
 	}
@@ -93,10 +93,10 @@ impl SerializationUtils {
 	/// @return the deserialized object.
 	/// @throws NullPointerException if {@code inputStream} is {@code null}.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn deserialize<T>(input_stream: &/* Java */ java::io::InputStream /**/) -> T {
+	pub fn deserialize<T>(input_stream: &java::io::InputStream) -> T {
 		Objects::requireNonNull(input_stream, "inputStream");
 		let r0 = 'try0: {
-			{ let in_: ObjectInputStream = ObjectInputStream::new(input_stream); /* final */ let obj: T = in_.readObject() as T;
+			{ let r#in: ObjectInputStream = ObjectInputStream::new(input_stream); /* final */ let obj: T = r#in.readObject() as T;
 			return obj; }
 			break 'try0 Ok(());
 		};
@@ -119,7 +119,7 @@ impl SerializationUtils {
 	/// the object to roundtrip.
 	/// @return the serialized and deserialized object.
 	/// @since 3.3
-	pub fn roundtrip<T: /* Java */ java::io::Serializable /**/>(obj: T) -> T {
+	pub fn roundtrip<T: java::io::Serializable>(obj: T) -> T {
 		return org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(&org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj))? as T;
 	}
 
@@ -128,7 +128,7 @@ impl SerializationUtils {
 	/// @param obj  the object to serialize to bytes.
 	/// @return a byte[] with the converted Serializable.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn serialize(obj: &/* Java */ java::io::Serializable /**/) -> &[i8] {
+	pub fn serialize(obj: &java::io::Serializable) -> &[i8] {
 		/* final */ let baos: ByteArrayOutputStream = ByteArrayOutputStream::new(512);
 		org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj, baos)?;
 		return baos.toByteArray();
@@ -144,7 +144,7 @@ impl SerializationUtils {
 	/// @param outputStream  the stream to write to, must not be null.
 	/// @throws NullPointerException if {@code outputStream} is {@code null}.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn serialize(obj: &/* Java */ java::io::Serializable /**/, output_stream: &/* Java */ java::io::OutputStream /**/) /* thrown(org.apache.commons.lang3.SerializationException) */ {
+	pub fn serialize(obj: &java::io::Serializable, output_stream: &java::io::OutputStream) /* thrown(org.apache.commons.lang3.SerializationException) */ {
 		Objects::requireNonNull(output_stream, "outputStream");
 		let r0 = 'try0: {
 			{ let out: ObjectOutputStream = ObjectOutputStream::new(output_stream); out.writeObject(obj); }
@@ -174,12 +174,12 @@ impl SerializationUtils {
 /// <p>For more in-depth information about the problem for which this
 /// class here is a workaround, see the JIRA issue LANG-626.</p>
 struct ClassLoaderAwareObjectInputStream {
-	class_loader: /* Java */ java::lang::ClassLoader /**/,
+	class_loader: java::lang::ClassLoader,
 }
 
 impl ClassLoaderAwareObjectInputStream {
-	fn new(in_: &/* Java */ java::io::InputStream /**/, class_loader: &/* Java */ java::lang::ClassLoader /**/) /* thrown(java.io.IOException) */ -> org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
-		super(in_);
+	fn new(r#in: &java::io::InputStream, class_loader: &java::lang::ClassLoader) /* thrown(java.io.IOException) */ -> org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
+		super(r#in);
 		self.classLoader = class_loader;
 	}
 
@@ -189,7 +189,7 @@ impl ClassLoaderAwareObjectInputStream {
 	/// @return A {@link Class} object corresponding to {@code desc}.
 	/// @throws IOException Any of the usual Input/Output exceptions.
 	/// @throws ClassNotFoundException If class of a serialized object cannot be found.
-	fn resolve_class(&self, desc: &/* Java */ java::io::ObjectStreamClass /**/) -> /* Java */ java::lang::Class /**/ {
+	fn resolve_class(&self, desc: &java::io::ObjectStreamClass) -> java::lang::Class {
 		/* final */ let name: String = desc.getName();
 		let r0 = 'try0: {
 			return Class::forName(name, false, self.class_loader);
@@ -223,12 +223,12 @@ impl ClassLoaderAwareObjectInputStream {
 	}
 }
 
-impl /* Java */ java::io::Closeable /**/ for ClassLoaderAwareObjectInputStream {}
+impl java::io::Closeable for ClassLoaderAwareObjectInputStream {}
 
-impl /* Java */ java::lang::AutoCloseable /**/ for ClassLoaderAwareObjectInputStream {}
+impl java::lang::AutoCloseable for ClassLoaderAwareObjectInputStream {}
 
-impl /* Java */ java::io::ObjectInput /**/ for ClassLoaderAwareObjectInputStream {}
+impl java::io::ObjectInput for ClassLoaderAwareObjectInputStream {}
 
-impl /* Java */ java::io::DataInput /**/ for ClassLoaderAwareObjectInputStream {}
+impl java::io::DataInput for ClassLoaderAwareObjectInputStream {}
 
-impl /* Java */ java::io::ObjectStreamConstants /**/ for ClassLoaderAwareObjectInputStream {}
+impl java::io::ObjectStreamConstants for ClassLoaderAwareObjectInputStream {}

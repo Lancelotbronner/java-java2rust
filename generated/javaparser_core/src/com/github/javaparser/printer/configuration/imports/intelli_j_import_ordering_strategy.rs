@@ -11,7 +11,7 @@ pub struct IntelliJImportOrderingStrategy {
 }
 
 impl IntelliJImportOrderingStrategy {
-	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> Vec<com::github::javaparser::ast::node_list::NodeList> {
+	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> java::util::List {
 		let other_imports: NodeList<ImportDeclaration> = NodeList::new();
 		let java_imports: NodeList<ImportDeclaration> = NodeList::new();
 		let static_imports: NodeList<ImportDeclaration> = NodeList::new();

@@ -80,7 +80,7 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by
 	/// converting the stream.
-	pub fn stream<O>(stream: &/* Java */ java::util::Collection /**/) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn stream<O>(stream: &java::util::Collection) -> org::apache::commons::lang3::streams::FailableStream {
 		return org::apache::commons::lang3::streams::Streams::stream(&stream.stream());
 	}
 
@@ -120,7 +120,7 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by
 	/// converting the stream.
-	pub fn stream<O>(stream: &/* Java */ java::util::stream::Stream /**/) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn stream<O>(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::streams::FailableStream {
 		return FailableStream::new(stream);
 	}
 
@@ -130,7 +130,7 @@ impl Streams {
 	/// @param <O> the type of the input elements.
 	/// @return a {@link Collector} which collects all the input elements into an
 	/// array, in encounter order.
-	pub fn to_array<O>(element_type: &/* Java */ java::lang::Class /**/) -> /* Java */ java::util::stream::Collector /**/ {
+	pub fn to_array<O>(element_type: &java::lang::Class) -> java::util::stream::Collector {
 		return ArrayCollector::new(element_type);
 	}
 
@@ -142,53 +142,53 @@ impl Streams {
 /// @param <O> The array type.
 /// @deprecated Use {@link org.apache.commons.lang3.stream.Streams.ArrayCollector}.
 pub struct ArrayCollector<O> {
-	element_type: /* Java */ java::lang::Class /**/,
+	element_type: java::lang::Class,
 }
 
 impl<O> ArrayCollector {
-	static characteristics: HashSet</* Java */ java::util::stream::Collector::Characteristics /**/> = Collections::emptySet();
-
-	pub fn new(element_type: &/* Java */ java::lang::Class /**/) -> org::apache::commons::lang3::streams::ArrayCollector {
+	pub fn new(element_type: &java::lang::Class) -> org::apache::commons::lang3::streams::ArrayCollector {
 		self.elementType = element_type;
 	}
 
-	pub fn accumulator(&self) -> /* Java */ java::util::function::BiConsumer /**/ {
-		return Vec::add;
+	pub fn accumulator(&self) -> java::util::function::BiConsumer {
+		return List::add;
 	}
 
-	pub fn characteristics(&self) -> HashSet</* Java */ java::util::stream::Collector::Characteristics /**/> {
+	pub fn characteristics(&self) -> java::util::Set {
 		return self.characteristics;
 	}
 
-	pub fn combiner(&self) -> /* Java */ java::util::function::BinaryOperator /**/ {
+	pub fn combiner(&self) -> java::util::function::BinaryOperator {
 		return |left, right| {
 			left.add_all(right);
 			return left;
 		};
 	}
 
-	pub fn finisher(&self) -> /* Java */ java::util::function::Function /**/ {
+	pub fn finisher(&self) -> java::util::function::Function {
 		return |list| list.toArray(&ArrayUtils::new_instance(self.element_type, &list.size()));
 	}
 
-	pub fn supplier(&self) -> /* Java */ java::util::function::Supplier /**/ {
+	pub fn supplier(&self) -> java::util::function::Supplier {
 		return ArrayList::new;
 	}
 }
 
-impl<O> /* Java */ java::util::stream::Collector /**/ for ArrayCollector<O> {}
+impl<O> java::util::stream::Collector for ArrayCollector<O> {}
+
+static characteristics: java::util::Set = Collections::emptySet();
 
 /// A reduced, and simplified version of a {@link Stream} with
 /// failable method signatures.
 /// @param <O> The streams element type.
 /// @deprecated Use {@link org.apache.commons.lang3.stream.Streams.FailableStream}.
 pub struct FailableStream<O> {
-	stream: /* Java */ java::util::stream::Stream /**/,
+	stream: java::util::stream::Stream,
 	terminated: bool,
 }
 
 impl<O> FailableStream {
-	pub fn new(stream: &/* Java */ java::util::stream::Stream /**/) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn new(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::streams::FailableStream {
 		self.stream = stream;
 	}
 
@@ -293,7 +293,7 @@ impl<O> FailableStream {
 	/// @return the result of the reduction.
 	/// @see #collect(Supplier, BiConsumer, BiConsumer)
 	/// @see Collectors
-	pub fn collect<A, R>(&self, collector: &/* Java */ java::util::stream::Collector /**/) -> R {
+	pub fn collect<A, R>(&mut self, collector: &java::util::stream::Collector) -> R {
 		self.make_terminated();
 		return self.stream().collect(collector);
 	}
@@ -344,7 +344,7 @@ impl<O> FailableStream {
 	/// function for combining two values, which must be compatible with the
 	/// accumulator function.
 	/// @return The result of the reduction.
-	pub fn collect<A, R>(&self, supplier: &/* Java */ java::util::function::Supplier /**/, accumulator: &/* Java */ java::util::function::BiConsumer /**/, combiner: &/* Java */ java::util::function::BiConsumer /**/) -> R {
+	pub fn collect<A, R>(&mut self, supplier: &java::util::function::Supplier, accumulator: &java::util::function::BiConsumer, combiner: &java::util::function::BiConsumer) -> R {
 		self.make_terminated();
 		return self.stream().collect(supplier, accumulator, combiner);
 	}
@@ -377,9 +377,9 @@ impl<O> FailableStream {
 	/// responsible for providing the required synchronization.
 	/// </p>
 	/// @param action a non-interfering action to perform on the elements.
-	pub fn for_each(&self, action: &org::apache::commons::lang3::functions::FailableConsumer) {
+	pub fn for_each(&mut self, action: &org::apache::commons::lang3::functions::FailableConsumer) /* thrown(java.lang.RuntimeException) */ {
 		self.make_terminated();
-		self.stream().forEach(&Functions::as_consumer(action));
+		self.stream().forEach(&Functions::as_consumer(action)?);
 	}
 
 	/// Marks this stream as terminated.
@@ -399,7 +399,7 @@ impl<O> FailableStream {
 	/// @return the new stream.
 	pub fn map<R>(&self, mapper: &org::apache::commons::lang3::functions::FailableFunction) -> org::apache::commons::lang3::streams::FailableStream {
 		self.assert_not_terminated()?;
-		return FailableStream::new(&self.stream.map(&Functions::as_function(mapper)));
+		return FailableStream::new(&self.stream.map(&Functions::as_function(mapper)?));
 	}
 
 	/// Performs a reduction on the elements of this stream, using the provided
@@ -440,14 +440,14 @@ impl<O> FailableStream {
 	/// @param accumulator an associative, non-interfering, stateless
 	/// function for combining two values.
 	/// @return the result of the reduction.
-	pub fn reduce(&self, identity: O, accumulator: &/* Java */ java::util::function::BinaryOperator /**/) -> O {
+	pub fn reduce(&mut self, identity: O, accumulator: &java::util::function::BinaryOperator) -> O {
 		self.make_terminated()?;
 		return self.stream().reduce(identity, accumulator);
 	}
 
 	/// Converts the FailableStream into an equivalent stream.
 	/// @return A stream, which will return the same elements, which this FailableStream would return.
-	pub fn stream(&self) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn stream(&self) -> java::util::stream::Stream {
 		return self.stream;
 	}
 }

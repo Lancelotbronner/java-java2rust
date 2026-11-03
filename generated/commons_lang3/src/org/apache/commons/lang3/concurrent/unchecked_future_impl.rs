@@ -11,7 +11,7 @@ use crate::org::apache::commons::lang3::exception::UncheckedInterruptedException
 trait UncheckedFutureImpl: org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy {}
 
 struct UncheckedFutureImpl<V> {
-	future: /* Java */ java::util::concurrent::Future /**/,
+	future: java::util::concurrent::Future,
 }
 
 impl org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy for UncheckedFutureImpl {
@@ -60,7 +60,7 @@ impl org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFut
 	}
 	/// Gets the delegate.
 	/// @return the delegate.
-	fn get_future(&self) -> /* Java */ java::util::concurrent::Future /**/ { self.future }
+	fn get_future(&self) -> java::util::concurrent::Future { self.future }
 	fn is_cancelled(&self) -> bool { self.future.isCancelled() }
 	fn is_done(&self) -> bool { self.future.isDone() }
 }
@@ -70,13 +70,13 @@ impl UncheckedFutureImpl for UncheckedFutureImpl {
 }
 
 impl<V> UncheckedFutureImpl {
-	fn new(future: &/* Java */ java::util::concurrent::Future /**/) -> org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
+	fn new(future: &java::util::concurrent::Future) -> org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
 		super(future);
 	}
 }
 
 impl<V> org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture for UncheckedFutureImpl<V> {}
 
-impl<V> /* Java */ java::util::concurrent::Future /**/ for UncheckedFutureImpl<V> {}
+impl<V> java::util::concurrent::Future for UncheckedFutureImpl<V> {}
 
-impl<V> /* Java */ java::util::concurrent::Future /**/ for UncheckedFutureImpl<V> {}
+impl<V> java::util::concurrent::Future for UncheckedFutureImpl<V> {}

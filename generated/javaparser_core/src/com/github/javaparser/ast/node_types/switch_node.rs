@@ -23,7 +23,7 @@ pub trait SwitchNode {
 
 	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool;
 
-	fn get_comment(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_comment(&self) -> java::util::Optional;
 
 	/// @return true if there are no labels or anything contained in this switch.
 	fn is_empty(&self) -> bool {

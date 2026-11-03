@@ -43,34 +43,34 @@ pub trait BodyDeclaration: com::github::javaparser::ast::node::Node {
 	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn is_type_declaration(&self) -> bool;
 	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_type_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/);
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_type_declaration(&self) -> /* Java */ java::util::Optional /**/;
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer);
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer);
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer);
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer);
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer);
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer);
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer);
+	fn if_field_declaration(&self, action: &java::util::function::Consumer);
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer);
+	fn if_method_declaration(&self, action: &java::util::function::Consumer);
+	fn if_type_declaration(&self, action: &java::util::function::Consumer);
+	fn if_record_declaration(&self, action: &java::util::function::Consumer);
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer);
+	fn to_annotation_declaration(&self) -> java::util::Optional;
+	fn to_annotation_member_declaration(&self) -> java::util::Optional;
+	fn to_callable_declaration(&self) -> java::util::Optional;
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional;
+	fn to_constructor_declaration(&self) -> java::util::Optional;
+	fn to_enum_constant_declaration(&self) -> java::util::Optional;
+	fn to_enum_declaration(&self) -> java::util::Optional;
+	fn to_field_declaration(&self) -> java::util::Optional;
+	fn to_initializer_declaration(&self) -> java::util::Optional;
+	fn to_method_declaration(&self) -> java::util::Optional;
+	fn to_type_declaration(&self) -> java::util::Optional;
 	fn is_record_declaration(&self) -> bool;
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/;
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/;
+	fn to_record_declaration(&self) -> java::util::Optional;
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional;
 }
 
 pub struct BodyDeclaration<T> {
@@ -114,10 +114,10 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -222,7 +222,7 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -244,7 +244,7 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration { self.accept(CloneVisitor::new(), null) as BodyDeclaration<?> }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::body_declaration_meta_model::BodyDeclarationMetaModel { JavaParserMetaModel::bodyDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -392,36 +392,36 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for B
 	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_annotation_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_annotation_member_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_callable_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_class_or_interface_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_constant_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_enum_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_field_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_initializer_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_method_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_type_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_record_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn if_compact_constructor_declaration(&self, action: &/* Java */ java::util::function::Consumer /**/) {}
-	fn to_annotation_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_annotation_member_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_callable_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_class_or_interface_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_constant_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_enum_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_field_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_initializer_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_method_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_type_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_callable_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_class_or_interface_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_constant_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_enum_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_field_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_initializer_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_method_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_type_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_record_declaration(&self, action: &java::util::function::Consumer) {}
+	fn if_compact_constructor_declaration(&self, action: &java::util::function::Consumer) {}
+	fn to_annotation_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_annotation_member_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_callable_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_class_or_interface_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_constant_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_enum_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_field_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_initializer_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_type_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn is_record_declaration(&self) -> bool { false }
 	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
-	fn to_compact_constructor_declaration(&self) -> /* Java */ java::util::Optional /**/ { Optional::empty() }
+	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
+	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
 impl<T> BodyDeclaration {
@@ -446,7 +446,7 @@ impl<T> BodyDeclaration {
 
 impl<T> com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for BodyDeclaration<T> {}
 
-impl<T> /* Java */ java::lang::Cloneable /**/ for BodyDeclaration<T> {}
+impl<T> java::lang::Cloneable for BodyDeclaration<T> {}
 
 impl<T> com::github::javaparser::has_parent_node::HasParentNode for BodyDeclaration<T> {}
 

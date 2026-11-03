@@ -11,8 +11,6 @@ use crate::org::apache::commons::lang3::stream::Streams;
 pub struct ArchUtils;
 
 impl ArchUtils {
-	static ARCH_TO_PROCESSOR: HashMap<String, org::apache::commons::lang3::arch::processor::Processor>;
-
 	init {
 	    ARCH_TO_PROCESSOR = new HashMap<>();
 	    init();
@@ -22,7 +20,7 @@ impl ArchUtils {
 	/// @param key       The key as {@link String}.
 	/// @param processor The {@link Processor} to add.
 	/// @throws IllegalStateException If the key already exists.
-	fn add_processor(key: String, processor: &org::apache::commons::lang3::arch::processor::Processor) /* thrown(java.lang.IllegalStateException) */ {
+	fn add_processor(key: &java::lang::String, processor: &org::apache::commons::lang3::arch::processor::Processor) /* thrown(java.lang.IllegalStateException) */ {
 		if self.ARCH_TO_PROCESSOR.containsKey(key) {
 			return Err(IllegalStateException::new(format!("Key {key} already exists in processor map")));
 		}
@@ -33,7 +31,7 @@ impl ArchUtils {
 	/// @param keys      The keys.
 	/// @param processor The {@link Processor} to add.
 	/// @throws IllegalStateException If the key already exists.
-	fn add_processors(processor: &org::apache::commons::lang3::arch::processor::Processor, keys: &[String]) {
+	fn add_processors(processor: &org::apache::commons::lang3::arch::processor::Processor, keys: &[java::lang::String]) /* thrown(java.lang.IllegalStateException) */ {
 		Streams::of(keys).forEach(|e| org::apache::commons::lang3::arch_utils::ArchUtils::add_processor(e, processor)?);
 	}
 
@@ -50,7 +48,7 @@ impl ArchUtils {
 	/// property.
 	/// @param value A {@link String} like a value returned by the {@code os.arch} System Property.
 	/// @return A {@link Processor} when it exists, else {@code null}.
-	pub fn get_processor(value: String) -> org::apache::commons::lang3::arch::processor::Processor {
+	pub fn get_processor(value: &java::lang::String) -> org::apache::commons::lang3::arch::processor::Processor {
 		return self.ARCH_TO_PROCESSOR.get(value);
 	}
 
@@ -66,42 +64,44 @@ impl ArchUtils {
 		org::apache::commons::lang3::arch_utils::ArchUtils::init__r_i_s_c_v_64_bit();
 	}
 
-	fn init__aarch_64_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::AARCH_64), "aarch64");
+	fn init__aarch_64_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::AARCH_64), "aarch64")?;
 	}
 
-	fn init__i_a64_32_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::IA_64), "ia64_32", "ia64n");
+	fn init__i_a64_32_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::IA_64), "ia64_32", "ia64n")?;
 	}
 
-	fn init__i_a64_64_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::IA_64), "ia64", "ia64w");
+	fn init__i_a64_64_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::IA_64), "ia64", "ia64w")?;
 	}
 
-	fn init__p_p_c_32_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::PPC), "ppc", "power", "powerpc", "power_pc", "power_rs");
+	fn init__p_p_c_32_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::PPC), "ppc", "power", "powerpc", "power_pc", "power_rs")?;
 	}
 
-	fn init__p_p_c_64_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::PPC), "ppc64", "power64", "powerpc64", "power_pc64", "power_rs64");
+	fn init__p_p_c_64_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::PPC), "ppc64", "power64", "powerpc64", "power_pc64", "power_rs64")?;
 	}
 
-	fn init__r_i_s_c_v_32_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::RISC_V), "riscv32");
+	fn init__r_i_s_c_v_32_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::RISC_V), "riscv32")?;
 	}
 
-	fn init__r_i_s_c_v_64_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::RISC_V), "riscv64");
+	fn init__r_i_s_c_v_64_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::RISC_V), "riscv64")?;
 	}
 
-	fn init__x86_32_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::X86), "x86", "i386", "i486", "i586", "i686", "pentium");
+	fn init__x86_32_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_32, Processor::Type::X86), "x86", "i386", "i486", "i586", "i686", "pentium")?;
 	}
 
-	fn init__x86_64_bit() {
-		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::X86), "x86_64", "amd64", "em64t", "universal");
+	fn init__x86_64_bit() /* thrown(java.lang.IllegalStateException) */ {
+		org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::X86), "x86_64", "amd64", "em64t", "universal")?;
 	}
 
 	pub fn new() -> org::apache::commons::lang3::arch_utils::ArchUtils {// empty
 	}
 }
+
+static ARCH_TO_PROCESSOR: java::util::Map;

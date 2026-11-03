@@ -18,7 +18,7 @@ pub trait ResolvedTypePatternDeclaration: com::github::javaparser::resolution::d
 		return true;
 	}
 
-	fn describe_type(&self) -> String {
+	fn describe_type(&self) -> java::lang::String {
 		return self.get_type().describe();
 	}
 }

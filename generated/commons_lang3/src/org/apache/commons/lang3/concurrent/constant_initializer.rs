@@ -19,7 +19,7 @@ pub struct ConstantInitializer<T> {
 }
 
 impl<T> ConstantInitializer {
-	static FMT_TO_STRING: String = "ConstantInitializer@%d [ object = %s ]";
+	const FMT_TO_STRING: java::lang::String = "ConstantInitializer@%d [ object = %s ]";
 
 	pub fn new(obj: T) -> org::apache::commons::lang3::concurrent::constant_initializer::ConstantInitializer {
 		self.object = obj;
@@ -31,7 +31,7 @@ impl<T> ConstantInitializer {
 	/// object managed by this instance.
 	/// @param obj the object to compare to
 	/// @return a flag whether the objects are equal
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -77,7 +77,7 @@ impl<T> ConstantInitializer {
 	/// contains a string representation of the object managed by this
 	/// initializer.
 	/// @return a string for this object
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return String::format(self.FMT_TO_STRING, &Integer::valueOf(&System::identityHashCode(self)), &self.get_object());
 	}
 }

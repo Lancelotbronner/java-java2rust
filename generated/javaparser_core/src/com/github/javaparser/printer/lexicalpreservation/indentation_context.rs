@@ -11,7 +11,7 @@ use java::util::List;
 /// Instances of this class are typically created at the start of a difference
 /// application and maintained throughout the process.
 pub struct IndentationContext {
-	elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>,
+	elements: java::util::List,
 }
 
 impl IndentationContext {
@@ -19,7 +19,7 @@ impl IndentationContext {
 		self.elements = ArrayList::new();
 	}
 
-	pub fn new(initial_indentation: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) -> com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
+	pub fn new(initial_indentation: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
 		self.elements = ArrayList::new(initial_indentation);
 	}
 
@@ -47,7 +47,7 @@ impl IndentationContext {
 	/// Returns a copy of the current indentation elements.
 	/// The returned list is unmodifiable to prevent accidental modifications.
 	/// @return unmodifiable view of current indentation elements
-	pub fn get_current(&self) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
+	pub fn get_current(&self) -> java::util::List {
 		return Collections::unmodifiableList(ArrayList::new(self.elements));
 	}
 
@@ -65,16 +65,16 @@ impl IndentationContext {
 	/// Replaces the current indentation with the specified elements.
 	/// The provided list is copied to prevent external modifications.
 	/// @param newIndentation the new indentation elements (will be copied)
-	pub fn set(&self, new_indentation: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>) {
+	pub fn set(&self, new_indentation: &java::util::List) {
 		self.elements.clear();
 		self.elements.addAll(new_indentation);
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("IndentationContext{size={a0 = self.elements.size()}, elements={a1 = self.elements}}");
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}

@@ -162,9 +162,9 @@ pub trait EventCountCircuitBreaker: org::apache::commons::lang3::concurrent::abs
 }
 
 pub struct EventCountCircuitBreaker {
-	state: /* Java */ java::util::concurrent::atomic::AtomicReference /**/,
-	change_support: /* Java */ java::beans::PropertyChangeSupport /**/,
-	check_interval_data: /* Java */ java::util::concurrent::atomic::AtomicReference /**/,
+	state: java::util::concurrent::atomic::AtomicReference,
+	change_support: java::beans::PropertyChangeSupport,
+	check_interval_data: java::util::concurrent::atomic::AtomicReference,
 	opening_threshold: i32,
 	opening_interval: i64,
 	closing_threshold: i32,
@@ -176,7 +176,7 @@ impl org::apache::commons::lang3::concurrent::abstract_circuit_breaker::Abstract
 	/// the state of this circuit breaker changes. If the listener is
 	/// <strong>null</strong>, it is silently ignored.
 	/// @param listener the listener to be added
-	fn add_change_listener(&self, listener: &/* Java */ java::beans::PropertyChangeListener /**/) { self.change_support.addPropertyChangeListener(listener) }
+	fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.addPropertyChangeListener(listener) }
 	/// Changes the internal state of this circuit breaker. If there is actually a change
 	/// of the state value, all registered change listeners are notified.
 	/// @param newState the new state to be set
@@ -226,7 +226,7 @@ impl org::apache::commons::lang3::concurrent::abstract_circuit_breaker::Abstract
 	}
 	/// Removes the specified change listener from this circuit breaker.
 	/// @param listener the listener to be removed
-	fn remove_change_listener(&self, listener: &/* Java */ java::beans::PropertyChangeListener /**/) { self.change_support.removePropertyChangeListener(listener) }
+	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.removePropertyChangeListener(listener) }
 }
 
 impl org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker for EventCountCircuitBreaker {
@@ -309,13 +309,11 @@ impl org::apache::commons::lang3::concurrent::event_count_circuit_breaker::Event
 }
 
 impl EventCountCircuitBreaker {
-	static STRATEGY_MAP: HashMap<State, org::apache::commons::lang3::concurrent::event_count_circuit_breaker::AbstractStateStrategy> = org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker::create_strategy_map();
-
 	/// Creates the map with strategy objects. It allows access for a strategy for a given
 	/// state.
 	/// @return the strategy map
-	fn create_strategy_map() -> HashMap<State, org::apache::commons::lang3::concurrent::event_count_circuit_breaker::AbstractStateStrategy> {
-		/* final */ let map: HashMap<State, AbstractStateStrategy> = EnumMap::new(State.class);
+	fn create_strategy_map() -> java::util::Map {
+		/* final */ let map: Map<State, AbstractStateStrategy> = EnumMap::new(State.class);
 		map.put(State::CLOSED, StateStrategyClosed::new());
 		map.put(State::OPEN, StateStrategyOpen::new());
 		return map;
@@ -329,15 +327,15 @@ impl EventCountCircuitBreaker {
 		return self.STRATEGY_MAP.get(state);
 	}
 
-	pub fn new(threshold: i32, check_interval: i64, check_unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
+	pub fn new(threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit) -> org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
 		this(threshold, check_interval, check_unit, threshold);
 	}
 
-	pub fn new(opening_threshold: i32, check_interval: i64, check_unit: &/* Java */ java::util::concurrent::TimeUnit /**/, closing_threshold: i32) -> org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
+	pub fn new(opening_threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit, closing_threshold: i32) -> org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
 		this(opening_threshold, check_interval, check_unit, closing_threshold, check_interval, check_unit);
 	}
 
-	pub fn new(opening_threshold: i32, opening_interval: i64, opening_unit: &/* Java */ java::util::concurrent::TimeUnit /**/, closing_threshold: i32, closing_interval: i64, closing_unit: &/* Java */ java::util::concurrent::TimeUnit /**/) -> org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
+	pub fn new(opening_threshold: i32, opening_interval: i64, opening_unit: &java::util::concurrent::TimeUnit, closing_threshold: i32, closing_interval: i64, closing_unit: &java::util::concurrent::TimeUnit) -> org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
 		self.check_interval_data = AtomicReference::new(CheckIntervalData::new(0, 0));
 		self.openingThreshold = opening_threshold;
 		self.openingInterval = opening_unit.toNanos(opening_interval);
@@ -347,6 +345,8 @@ impl EventCountCircuitBreaker {
 }
 
 impl org::apache::commons::lang3::concurrent::circuit_breaker::CircuitBreaker for EventCountCircuitBreaker {}
+
+static STRATEGY_MAP: java::util::Map = org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker::create_strategy_map();
 
 /// Internally used class for executing check logic based on the current state of the
 /// circuit breaker. Having this logic extracted into special classes avoids complex

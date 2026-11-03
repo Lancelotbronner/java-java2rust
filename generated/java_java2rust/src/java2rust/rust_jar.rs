@@ -10,51 +10,53 @@ use java::util::ArrayList;
 use java::util::List;
 
 pub struct RustJar {
-	id: String,
-	name: String,
-	path: /* Java */ java::nio::file::Path /**/,
-	units: Vec<java2rust::rust_unit::RustUnit>,
+	id: java::lang::String,
+	name: java::lang::String,
+	path: java::nio::file::Path,
+	units: java::util::List,
 	lib: java2rust::rust_package::RustPackage,
 	main: java2rust::rust_package::RustPackage,
+	diagnostics: java2rust::diagnostics::Diagnostics,
 }
 
 impl RustJar {
-	pub fn new(id: String, name: String, path: &/* Java */ java::nio::file::Path /**/) -> java2rust::rust_jar::RustJar {
+	pub fn new(id: &java::lang::String, name: &java::lang::String, path: &java::nio::file::Path, diagnostics: &java2rust::diagnostics::Diagnostics) -> java2rust::rust_jar::RustJar {
 		self.id = id;
 		self.name = Java2Rust::camel_case_to_snake_case(name).replace("-", "_");
 		self.path = path;
+		self.diagnostics = diagnostics;
 		self.lib = RustPackage::new(self.name, null, RustVisibility::java2rust::rust_visibility::RustVisibility::INFERRED, self);
 		self.main = RustPackage::new(self.name, null, RustVisibility::java2rust::rust_visibility::RustVisibility::INFERRED, self);
 	}
 
 	/// /// Parses a source jar, creating units for each source file within.
-	pub fn sources(id: String, name: String, jar: &com::github::javaparser::utils::source_zip::SourceZip) -> java2rust::rust_jar::RustJar {
-		let crate_: RustJar = RustJar::new(id, name, &jar.get_zip_path());
+	pub fn sources(id: &java::lang::String, name: &java::lang::String, jar: &com::github::javaparser::utils::source_zip::SourceZip, diagnostics: &java2rust::diagnostics::Diagnostics) -> java2rust::rust_jar::RustJar {
+		let r#crate: RustJar = RustJar::new(id, name, &jar.get_zip_path(), diagnostics);
 		jar.set_parser_configuration(&StaticJavaParser::get_parser_configuration())?;
 		jar.parse(|relative_zip_entry_path, result| {
-			let mut pkg: RustPackage = crate_.lib;
+			let mut pkg: RustPackage = r#crate.lib;
 			for trunk in relative_zip_entry_path {
 				pkg = pkg.submodule(&FilenameUtils.remove_extension(&trunk.toFile().getName()), RustVisibility::java2rust::rust_visibility::RustVisibility::PUB);
 			}
-			let unit: RustUnit = RustUnit::new(crate_, &jar.get_zip_path().resolve(relative_zip_entry_path), pkg, result);
-			crate_.units.add(unit);
+			let unit: RustUnit = RustUnit::new(r#crate, &jar.get_zip_path().resolve(relative_zip_entry_path), pkg, result);
+			r#crate.units.add(unit);
 		} as Callback)?;
-		return crate_;
+		return r#crate;
 	}
 
 	/// /// Adds a new unit to this jar.
-	pub fn add(&self, path: &/* Java */ java::nio::file::Path /**/, pkg: &java2rust::rust_package::RustPackage) /* thrown(java.io.IOException) */ {
+	pub fn add(&self, path: &java::nio::file::Path, pkg: &java2rust::rust_package::RustPackage) /* thrown(java.io.IOException) */ {
 		self.units.add(RustUnit::new(self, pkg, path));
 	}
 
-	pub fn add_source_code(&self, path: &/* Java */ java::nio::file::Path /**/, pkg: &java2rust::rust_package::RustPackage, code: String) /* thrown(java.lang.AssertionError) */ {
+	pub fn add_source_code(&self, path: &java::nio::file::Path, pkg: &java2rust::rust_package::RustPackage, code: &java::lang::String) /* thrown(java.lang.AssertionError) */ {
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
 		let unit: RustUnit = RustUnit::new(self, path, pkg, &parser.parse(code)?);
 		unit.source = code;
 		self.units.add(unit);
 	}
 
-	pub fn add_script(&self, path: &/* Java */ java::nio::file::Path /**/, pkg: &java2rust::rust_package::RustPackage, code: String) /* thrown(java.lang.AssertionError) */ {
+	pub fn add_script(&self, path: &java::nio::file::Path, pkg: &java2rust::rust_package::RustPackage, code: &java::lang::String) /* thrown(java.lang.AssertionError) */ {
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
 		let unit: RustUnit = RustUnit::new(self, path, pkg, &parser.parse(code)?);
 		unit.source = code;
@@ -75,9 +77,9 @@ impl RustJar {
 		self.main.analyze(transpiler)?;
 	}
 
-	pub fn generate(&self, path: &/* Java */ java::nio::file::Path /**/) /* thrown(java.io.IOException) */ {
-		let crate_: Path = path.resolve(self.name);
-		let src: Path = crate_.resolve("src");
+	pub fn generate(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+		let r#crate: Path = path.resolve(self.name);
+		let src: Path = r#crate.resolve("src");
 		Files::createDirectories(src);
 		if !self.lib.is_empty() {
 			self.lib.generate(src);
@@ -86,10 +88,10 @@ impl RustJar {
 			self.main.generate(src);
 		}
 		//TODO: version, metadata, dependencies, etc.
-		Files::writeString(&crate_.resolve("Cargo.toml"), &self.cargo());
+		Files::writeString(&r#crate.resolve("Cargo.toml"), &self.cargo());
 	}
 
-	pub fn cargo(&self) -> String {
+	pub fn cargo(&self) -> java::lang::String {
 		return r#"
 		[package]
 		name = "%s"

@@ -4,4 +4,4 @@ pub mod mutable_pair;
 pub mod mutable_triple;
 pub mod pair;
 pub mod triple;
-pub mod package-info;
+pub mod package_info;

@@ -5,18 +5,18 @@ use java::util::Optional;
 
 /// A node that has an optional label.
 pub trait NodeWithOptionalLabel<T: com::github::javaparser::ast::node::Node> {
-	fn get_label(&self) -> /* Java */ java::util::Optional /**/;
+	fn get_label(&self) -> java::util::Optional;
 
 	fn set_label(&self, label: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> T;
 
 	fn remove_label(&self) -> T;
 
-	fn set_label(&self, label: String) -> T {
+	fn set_label(&self, label: &java::lang::String) -> T {
 		com::github::javaparser::utils::utils::Utils::assert_non_empty(label)?;
 		return self.set_label(SimpleName::new(label));
 	}
 
-	fn get_label_as_string(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_label_as_string(&self) -> java::util::Optional {
 		return self.get_label().flatMap(|l| Optional::of(&l.get_identifier()));
 	}
 }

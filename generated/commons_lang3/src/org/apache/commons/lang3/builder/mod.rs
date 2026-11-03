@@ -21,4 +21,4 @@ pub mod to_string_builder;
 pub mod to_string_exclude;
 pub mod to_string_style;
 pub mod to_string_summary;
-pub mod package-info;
+pub mod package_info;

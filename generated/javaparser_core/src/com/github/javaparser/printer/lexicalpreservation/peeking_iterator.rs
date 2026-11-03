@@ -11,7 +11,7 @@ use java::util::Objects;
 /// @param <E> the type of elements returned by this iterator.
 /// @since 4.0
 pub struct PeekingIterator<E> {
-	iterator: /* Java */ java::util::ListIterator /**/,
+	iterator: java::util::ListIterator,
 	exhausted: bool,
 	slot_filled: bool,
 	slot: E,
@@ -25,7 +25,7 @@ impl<E> PeekingIterator {
 	/// @param iterator  the iterator to decorate
 	/// @return a new peeking iterator
 	/// @throws NullPointerException if the iterator is null
-	pub fn peeking_iterator<E>(&self, iterator: &/* Java */ java::util::ListIterator /**/) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn peeking_iterator<E>(&self, iterator: &java::util::ListIterator) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		Objects::requireNonNull(iterator, "iterator");
 		if iterator instanceof PeekingIterator<?> {
 			/* final */ let it: PeekingIterator<E> = iterator as PeekingIterator<E>;
@@ -34,11 +34,11 @@ impl<E> PeekingIterator {
 		return PeekingIterator::new(iterator);
 	}
 
-	pub fn new(iterator: &/* Java */ java::util::ListIterator /**/) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn new(iterator: &java::util::ListIterator) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		self.iterator = iterator;
 	}
 
-	pub fn new(list: Vec<E>) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn new(list: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		self.iterator = list.listIterator();
 	}
 
@@ -72,7 +72,7 @@ impl<E> PeekingIterator {
 	/// The rationale behind this is to follow the {@link java.util.Queue} interface
 	/// which uses the same terminology.
 	/// @return the next element from the iterator
-	pub fn peek(&self) -> E {
+	pub fn peek(&mut self) -> E {
 		self.fill();
 		return if self.exhausted { null } else { self.slot };
 	}
@@ -81,7 +81,7 @@ impl<E> PeekingIterator {
 	/// If the iterator is already exhausted, null will be returned.
 	/// @return the next element from the iterator
 	/// @throws NoSuchElementException if the iterator is already exhausted according to {@link #hasNext()}
-	pub fn element(&self) -> E {
+	pub fn element(&mut self) -> E {
 		self.fill();
 		if self.exhausted {
 			return Err(NoSuchElementException::new());
@@ -153,8 +153,8 @@ impl<E> PeekingIterator {
 	}
 }
 
-impl<E> /* Java */ java::util::ListIterator /**/ for PeekingIterator<E> {}
+impl<E> java::util::ListIterator for PeekingIterator<E> {}
 
-impl<E> /* Java */ java::util::Iterator /**/ for PeekingIterator<E> {}
+impl<E> java::util::Iterator for PeekingIterator<E> {}
 
 impl<E> com::github::javaparser::printer::lexicalpreservation::lookahead_iterator::LookaheadIterator for PeekingIterator<E> {}

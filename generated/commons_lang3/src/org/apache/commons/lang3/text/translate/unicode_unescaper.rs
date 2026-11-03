@@ -14,7 +14,7 @@ pub struct UnicodeUnescaper;
 
 impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for UnicodeUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
 			// consume optional additional 'u' chars
 			let mut i: i32 = 2;
@@ -46,7 +46,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
 			// consume optional additional 'u' chars
 			let mut i: i32 = 2;
@@ -78,7 +78,7 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
 			// consume optional additional 'u' chars
 			let mut i: i32 = 2;

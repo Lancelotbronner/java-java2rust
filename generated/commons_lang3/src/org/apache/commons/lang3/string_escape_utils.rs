@@ -21,39 +21,6 @@ use crate::org::apache::commons::lang3::text::translate::UnicodeUnpairedSurrogat
 pub struct StringEscapeUtils;
 
 impl StringEscapeUtils {
-	pub static ESCAPE_JAVA: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]).with(LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e())).with(&JavaUnicodeEscaper::outside_of(32, 0x7f));
-
-	pub static ESCAPE_ECMASCRIPT: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e()), &JavaUnicodeEscaper::outside_of(32, 0x7f));
-
-	pub static ESCAPE_JSON: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e()), &JavaUnicodeEscaper::outside_of(32, 0x7f));
-
-	pub static ESCAPE_XML: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__e_s_c_a_p_e()));
-
-	pub static ESCAPE_XML10: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__e_s_c_a_p_e()), LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), &NumericEntityEscaper::between(0x7f, 0x84), &NumericEntityEscaper::between(0x86, 0x9f), UnicodeUnpairedSurrogateRemover::new());
-
-	pub static ESCAPE_XML11: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__e_s_c_a_p_e()), LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), &NumericEntityEscaper::between(0x1, 0x8), &NumericEntityEscaper::between(0xe, 0x1f), &NumericEntityEscaper::between(0x7f, 0x84), &NumericEntityEscaper::between(0x86, 0x9f), UnicodeUnpairedSurrogateRemover::new());
-
-	pub static ESCAPE_HTML3: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__e_s_c_a_p_e()));
-
-	pub static ESCAPE_HTML4: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::h_t_m_l40__e_x_t_e_n_d_e_d__e_s_c_a_p_e()));
-
-	pub static ESCAPE_CSV: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = CsvEscaper::new();
-
-	pub static UNESCAPE_JAVA: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(// .between('\1', '\377'),
-	OctalUnescaper::new(), UnicodeUnescaper::new(), LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__u_n_e_s_c_a_p_e()), LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
-
-	pub static UNESCAPE_ECMASCRIPT: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = UNESCAPE_JAVA;
-
-	pub static UNESCAPE_JSON: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = UNESCAPE_JAVA;
-
-	pub static UNESCAPE_HTML3: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__u_n_e_s_c_a_p_e()), NumericEntityUnescaper::new());
-
-	pub static UNESCAPE_HTML4: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::h_t_m_l40__e_x_t_e_n_d_e_d__u_n_e_s_c_a_p_e()), NumericEntityUnescaper::new());
-
-	pub static UNESCAPE_XML: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__u_n_e_s_c_a_p_e()), NumericEntityUnescaper::new());
-
-	pub static UNESCAPE_CSV: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = CsvUnescaper::new();
-
 	/* ESCAPE TRANSLATORS */
 	/* UNESCAPE TRANSLATORS */
 	/// Translator object for unescaping escaped Java.
@@ -75,7 +42,7 @@ impl StringEscapeUtils {
 	/// @return the input String, enclosed in double quotes if the value contains a comma,
 	/// newline or double quote, {@code null} if null string input
 	/// @since 2.4
-	pub fn escape_csv(input: String) -> String {
+	pub fn escape_csv(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_CSV.translate(input)?;
 	}
 
@@ -95,7 +62,7 @@ impl StringEscapeUtils {
 	/// @param input  String to escape values in, may be null
 	/// @return String with escaped values, {@code null} if null string input
 	/// @since 3.0
-	pub fn escape_ecma_script(input: String) -> String {
+	pub fn escape_ecma_script(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_ECMASCRIPT.translate(input)?;
 	}
 
@@ -104,7 +71,7 @@ impl StringEscapeUtils {
 	/// @param input  the {@link String} to escape, may be null
 	/// @return a new escaped {@link String}, {@code null} if null string input
 	/// @since 3.0
-	pub fn escape_html3(input: String) -> String {
+	pub fn escape_html3(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_HTML3.translate(input)?;
 	}
 
@@ -128,7 +95,7 @@ impl StringEscapeUtils {
 	/// @see <a href="https://www.w3.org/TR/html401/charset.html#h-5.3">HTML 4.01 Character References</a>
 	/// @see <a href="https://www.w3.org/TR/html401/charset.html#code-position">HTML 4.01 Code positions</a>
 	/// @since 3.0
-	pub fn escape_html4(input: String) -> String {
+	pub fn escape_html4(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_HTML4.translate(input)?;
 	}
 
@@ -145,7 +112,7 @@ impl StringEscapeUtils {
 	/// </pre>
 	/// @param input  String to escape values in, may be null
 	/// @return String with escaped values, {@code null} if null string input
-	pub fn escape_java(input: String) -> String {
+	pub fn escape_java(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_JAVA.translate(input)?;
 	}
 
@@ -165,7 +132,7 @@ impl StringEscapeUtils {
 	/// @param input  String to escape values in, may be null
 	/// @return String with escaped values, {@code null} if null string input
 	/// @since 3.2
-	pub fn escape_json(input: String) -> String {
+	pub fn escape_json(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_JSON.translate(input)?;
 	}
 
@@ -183,7 +150,7 @@ impl StringEscapeUtils {
 	/// @return a new escaped {@link String}, {@code null} if null string input
 	/// @see #unescapeXml(String)
 	/// @deprecated Use {@link #escapeXml10(java.lang.String)} or {@link #escapeXml11(java.lang.String)} instead.
-	pub fn escape_xml(input: String) -> String {
+	pub fn escape_xml(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_XML.translate(input)?;
 	}
 
@@ -223,7 +190,7 @@ impl StringEscapeUtils {
 	/// @return a new escaped {@link String}, {@code null} if null string input
 	/// @see #unescapeXml(String)
 	/// @since 3.3
-	pub fn escape_xml10(input: String) -> String {
+	pub fn escape_xml10(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_XML10.translate(input)?;
 	}
 
@@ -244,7 +211,7 @@ impl StringEscapeUtils {
 	/// @return a new escaped {@link String}, {@code null} if null string input
 	/// @see #unescapeXml(String)
 	/// @since 3.3
-	pub fn escape_xml11(input: String) -> String {
+	pub fn escape_xml11(input: &java::lang::String) -> java::lang::String {
 		return self.ESCAPE_XML11.translate(input)?;
 	}
 
@@ -262,7 +229,7 @@ impl StringEscapeUtils {
 	/// @return the input String, with enclosing double quotes removed and embedded double
 	/// quotes unescaped, {@code null} if null string input
 	/// @since 2.4
-	pub fn unescape_csv(input: String) -> String {
+	pub fn unescape_csv(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_CSV.translate(input)?;
 	}
 
@@ -274,7 +241,7 @@ impl StringEscapeUtils {
 	/// @param input  the {@link String} to unescape, may be null
 	/// @return A new unescaped {@link String}, {@code null} if null string input
 	/// @since 3.0
-	pub fn unescape_ecma_script(input: String) -> String {
+	pub fn unescape_ecma_script(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_ECMASCRIPT.translate(input)?;
 	}
 
@@ -284,7 +251,7 @@ impl StringEscapeUtils {
 	/// @param input  the {@link String} to unescape, may be null
 	/// @return a new unescaped {@link String}, {@code null} if null string input
 	/// @since 3.0
-	pub fn unescape_html3(input: String) -> String {
+	pub fn unescape_html3(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_HTML3.translate(input)?;
 	}
 
@@ -299,7 +266,7 @@ impl StringEscapeUtils {
 	/// @param input  the {@link String} to unescape, may be null
 	/// @return a new unescaped {@link String}, {@code null} if null string input
 	/// @since 3.0
-	pub fn unescape_html4(input: String) -> String {
+	pub fn unescape_html4(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_HTML4.translate(input)?;
 	}
 
@@ -309,7 +276,7 @@ impl StringEscapeUtils {
 	/// is preceded by another {@code '\'}.
 	/// @param input  the {@link String} to unescape, may be null
 	/// @return a new unescaped {@link String}, {@code null} if null string input
-	pub fn unescape_java(input: String) -> String {
+	pub fn unescape_java(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_JAVA.translate(input)?;
 	}
 
@@ -321,7 +288,7 @@ impl StringEscapeUtils {
 	/// @param input  the {@link String} to unescape, may be null
 	/// @return A new unescaped {@link String}, {@code null} if null string input
 	/// @since 3.2
-	pub fn unescape_json(input: String) -> String {
+	pub fn unescape_json(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_JSON.translate(input)?;
 	}
 
@@ -337,7 +304,7 @@ impl StringEscapeUtils {
 	/// @see #escapeXml(String)
 	/// @see #escapeXml10(String)
 	/// @see #escapeXml11(String)
-	pub fn unescape_xml(input: String) -> String {
+	pub fn unescape_xml(input: &java::lang::String) -> java::lang::String {
 		return self.UNESCAPE_XML.translate(input)?;
 	}
 
@@ -345,18 +312,47 @@ impl StringEscapeUtils {
 	}
 }
 
+pub static ESCAPE_JAVA: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]).with(LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e())).with(&JavaUnicodeEscaper::outside_of(32, 0x7f));
+
+pub static ESCAPE_ECMASCRIPT: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e()), &JavaUnicodeEscaper::outside_of(32, 0x7f));
+
+pub static ESCAPE_JSON: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e()), &JavaUnicodeEscaper::outside_of(32, 0x7f));
+
+pub static ESCAPE_XML: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__e_s_c_a_p_e()));
+
+pub static ESCAPE_XML10: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__e_s_c_a_p_e()), LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), &NumericEntityEscaper::between(0x7f, 0x84), &NumericEntityEscaper::between(0x86, 0x9f), UnicodeUnpairedSurrogateRemover::new());
+
+pub static ESCAPE_XML11: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__e_s_c_a_p_e()), LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), &NumericEntityEscaper::between(0x1, 0x8), &NumericEntityEscaper::between(0xe, 0x1f), &NumericEntityEscaper::between(0x7f, 0x84), &NumericEntityEscaper::between(0x86, 0x9f), UnicodeUnpairedSurrogateRemover::new());
+
+pub static ESCAPE_HTML3: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__e_s_c_a_p_e()));
+
+pub static ESCAPE_HTML4: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::h_t_m_l40__e_x_t_e_n_d_e_d__e_s_c_a_p_e()));
+
+pub static ESCAPE_CSV: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = CsvEscaper::new();
+
+pub static UNESCAPE_JAVA: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(// .between('\1', '\377'),
+OctalUnescaper::new(), UnicodeUnescaper::new(), LookupTranslator::new(&EntityArrays::j_a_v_a__c_t_r_l__c_h_a_r_s__u_n_e_s_c_a_p_e()), LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
+
+pub static UNESCAPE_ECMASCRIPT: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = UNESCAPE_JAVA;
+
+pub static UNESCAPE_JSON: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = UNESCAPE_JAVA;
+
+pub static UNESCAPE_HTML3: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__u_n_e_s_c_a_p_e()), NumericEntityUnescaper::new());
+
+pub static UNESCAPE_HTML4: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::i_s_o8859_1__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::h_t_m_l40__e_x_t_e_n_d_e_d__u_n_e_s_c_a_p_e()), NumericEntityUnescaper::new());
+
+pub static UNESCAPE_XML: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&EntityArrays::b_a_s_i_c__u_n_e_s_c_a_p_e()), LookupTranslator::new(&EntityArrays::a_p_o_s__u_n_e_s_c_a_p_e()), NumericEntityUnescaper::new());
+
+pub static UNESCAPE_CSV: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = CsvUnescaper::new();
+
 struct CsvEscaper;
 
 impl CsvEscaper {
-	static CSV_DELIMITER: u16 = ',';
+	const CSV_DELIMITER: u16 = ',';
 
-	static CSV_QUOTE: u16 = '"';
+	const CSV_QUOTE: u16 = '"';
 
-	static CSV_QUOTE_STR: String = String::valueOf(CSV_QUOTE);
-
-	static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, CharUtils::CR, CharUtils::LF];
-
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	pub fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		if index != 0 {
 			return Err(IllegalStateException::new("CsvEscaper should never reach the [1] index"));
 		}
@@ -371,18 +367,18 @@ impl CsvEscaper {
 	}
 }
 
+static CSV_QUOTE_STR: java::lang::String = String::valueOf(CSV_QUOTE);
+
+static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, CharUtils::CR, CharUtils::LF];
+
 struct CsvUnescaper;
 
 impl CsvUnescaper {
-	static CSV_DELIMITER: u16 = ',';
+	const CSV_DELIMITER: u16 = ',';
 
-	static CSV_QUOTE: u16 = '"';
+	const CSV_QUOTE: u16 = '"';
 
-	static CSV_QUOTE_STR: String = String::valueOf(CSV_QUOTE);
-
-	static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, CharUtils::CR, CharUtils::LF];
-
-	pub fn translate(&self, input: &/* Java */ java::lang::CharSequence /**/, index: i32, out: &/* Java */ java::io::Writer /**/) -> i32 {
+	pub fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		if index != 0 {
 			return Err(IllegalStateException::new("CsvUnescaper should never reach the [1] index"));
 		}
@@ -401,3 +397,7 @@ impl CsvUnescaper {
 		return Character::codePointCount(input, 0, &input.length());
 	}
 }
+
+static CSV_QUOTE_STR: java::lang::String = String::valueOf(CSV_QUOTE);
+
+static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, CharUtils::CR, CharUtils::LF];

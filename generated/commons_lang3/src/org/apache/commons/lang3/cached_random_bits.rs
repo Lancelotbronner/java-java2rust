@@ -13,21 +13,21 @@ use java::util::Random;
 /// #NotThreadSafe#
 /// </p>
 struct CachedRandomBits {
-	random: /* Java */ java::util::Random /**/,
+	random: java::util::Random,
 	cache: &[i8],
 	bit_index: i32,
 }
 
 impl CachedRandomBits {
-	static MAX_CACHE_SIZE: i32 = Integer::MAX_VALUE /* signed */ >> 3;
+	const MAX_CACHE_SIZE: i32 = Integer::MAX_VALUE /* signed */ >> 3;
 
-	static MAX_BITS: i32 = 32;
+	const MAX_BITS: i32 = 32;
 
-	static BIT_INDEX_MASK: i32 = 0x7;
+	const BIT_INDEX_MASK: i32 = 0x7;
 
-	static BITS_PER_BYTE: i32 = 8;
+	const BITS_PER_BYTE: i32 = 8;
 
-	fn new(cache_size: i32, random: &/* Java */ java::util::Random /**/) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::cached_random_bits::CachedRandomBits {
+	fn new(cache_size: i32, random: &java::util::Random) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::cached_random_bits::CachedRandomBits {
 		if cache_size <= 0 {
 			return Err(IllegalArgumentException::new("cacheSize must be positive"));
 		}

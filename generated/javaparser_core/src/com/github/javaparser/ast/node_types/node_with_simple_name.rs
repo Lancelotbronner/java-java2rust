@@ -11,12 +11,12 @@ pub trait NodeWithSimpleName<N: com::github::javaparser::ast::node::Node> {
 
 	fn set_name(&self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> N;
 
-	fn set_name(&self, name: String) -> N {
+	fn set_name(&self, name: &java::lang::String) -> N {
 		com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
 		return self.set_name(SimpleName::new(name));
 	}
 
-	fn get_name_as_string(&self) -> String {
+	fn get_name_as_string(&self) -> java::lang::String {
 		return self.get_name().get_identifier();
 	}
 

@@ -87,11 +87,7 @@ impl org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair for Immut
 }
 
 impl<L, R> ImmutablePair {
-	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] = ;
-
-	static NULL: org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair = ImmutablePair::new(null, null);
-
-	static serialVersionUID: i64 = 4954918890077093841;
+	const serialVersionUID: i64 = 4954918890077093841;
 
 	/// An immutable pair of nulls.
 	/// Returns the empty array singleton that can be assigned without compiler warning.
@@ -138,7 +134,7 @@ impl<L, R> ImmutablePair {
 	/// @param pair the existing map entry.
 	/// @return an immutable formed from the map entry.
 	/// @since 3.10
-	pub fn of<L, R>(pair: &/* Java */ java::util::Map::Entry /**/) -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
+	pub fn of<L, R>(pair: &java::util::Map::Entry) -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
 		return if pair != null { ImmutablePair::new(&pair.getKey(), &pair.getValue()) } else { org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::null_pair() };
 	}
 
@@ -170,8 +166,12 @@ impl<L, R> ImmutablePair {
 	}
 }
 
-impl<L, R> /* Java */ java::util::Map::Entry /**/ for ImmutablePair<L, R> {}
+impl<L, R> java::util::Map::Entry for ImmutablePair<L, R> {}
 
-impl<L, R> /* Java */ java::lang::Comparable /**/ for ImmutablePair<L, R> {}
+impl<L, R> java::lang::Comparable for ImmutablePair<L, R> {}
 
-impl<L, R> /* Java */ java::io::Serializable /**/ for ImmutablePair<L, R> {}
+impl<L, R> java::io::Serializable for ImmutablePair<L, R> {}
+
+pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] = ;
+
+static NULL: org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair = ImmutablePair::new(null, null);

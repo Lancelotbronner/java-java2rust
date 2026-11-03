@@ -6,11 +6,11 @@ use java::util::stream::Collectors;
 
 /// A group of elements that could be in any order.
 pub struct CsmMix {
-	elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>,
+	elements: java::util::List,
 }
 
 impl CsmMix {
-	pub fn new(elements: Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement>) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
 		if elements == null {
 			return Err(NullPointerException::new());
 		}
@@ -20,7 +20,7 @@ impl CsmMix {
 		self.elements = elements;
 	}
 
-	pub fn get_elements(&self) -> Vec<com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement> {
+	pub fn get_elements(&self) -> java::util::List {
 		return self.elements;
 	}
 
@@ -28,7 +28,7 @@ impl CsmMix {
 		self.elements.forEach(|e| e.pretty_print(node, printer));
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -43,7 +43,7 @@ impl CsmMix {
 		return if self.elements != null { self.elements.hashCode() } else { 0 };
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return self.elements.stream().map(|e| e.toString()).collect(&Collectors::joining(",", "CsmMix[", "]"));
 	}
 }

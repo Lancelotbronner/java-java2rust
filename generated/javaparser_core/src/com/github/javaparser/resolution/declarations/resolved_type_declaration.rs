@@ -11,25 +11,25 @@ pub trait ResolvedTypeDeclaration: com::github::javaparser::resolution::declarat
 	// / Containment
 	// /
 	/// Get the list of types defined inside the current type.
-	fn internal_types(&self) -> HashSet<com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration> {
+	fn internal_types(&self) -> java::util::Set {
 		return Err(UnsupportedOperationException::new(format!("InternalTypes not available for {a0 = self.getClass().getCanonicalName()}")));
 	}
 
 	/// Returns a type declaration for the internal type based on name.
 	/// (Does not include internal types inside internal types).
-	fn get_internal_type(&self, name: String) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		let type_: Optional<ResolvedReferenceTypeDeclaration> = self.internal_types()?.stream().filter(|f| f.get_name().equals(name)).findFirst();
-		return type_.orElseThrow(|| UnsolvedSymbolException::new(format!("Internal type not found: {name}")));
+	fn get_internal_type(&self, name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+		let r#type: Optional<ResolvedReferenceTypeDeclaration> = self.internal_types()?.stream().filter(|f| f.get_name().equals(name)).findFirst();
+		return r#type.orElseThrow(|| UnsolvedSymbolException::new(format!("Internal type not found: {name}")));
 	}
 
 	/// Does this type contain an internal type with the given name?
 	/// (Does not include internal types inside internal types).
-	fn has_internal_type(&self, name: String) -> bool {
+	fn has_internal_type(&self, name: &java::lang::String) -> bool {
 		return self.internal_types()?.stream().anyMatch(|f| f.get_name().equals(name));
 	}
 
 	/// Get the ReferenceTypeDeclaration enclosing this declaration.
-	fn container_type(&self) -> /* Java */ java::util::Optional /**/;
+	fn container_type(&self) -> java::util::Optional;
 
 	// /
 	// / Misc
@@ -131,17 +131,17 @@ pub trait ResolvedTypeDeclaration: com::github::javaparser::resolution::declarat
 	}
 
 	/// The package name of the type.
-	fn get_package_name(&self) -> String;
+	fn get_package_name(&self) -> java::lang::String;
 
 	/// The class(es) wrapping this type.
-	fn get_class_name(&self) -> String;
+	fn get_class_name(&self) -> java::lang::String;
 
 	/// The fully qualified name of the type declared.
-	fn get_qualified_name(&self) -> String;
+	fn get_qualified_name(&self) -> java::lang::String;
 
 	/// The ID corresponds most of the type to the qualified name. It differs only for local
 	/// classes which do not have a qualified name but have an ID.
-	fn get_id(&self) -> String {
+	fn get_id(&self) -> java::lang::String {
 		let qname: String = self.get_qualified_name();
 		if qname == null {
 			return String::format("<localClass>:%s", &self.get_name());

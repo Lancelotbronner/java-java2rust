@@ -10,7 +10,7 @@ pub trait RecordAsTypeIdentifierNotAllowed: com::github::javaparser::ast::valida
 }
 
 pub struct RecordAsTypeIdentifierNotAllowed {
-	error: String,
+	error: java::lang::String,
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RecordAsTypeIdentifierNotAllowed {
@@ -660,4 +660,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for RecordAsT
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for RecordAsTypeIdentifierNotAllowed {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for RecordAsTypeIdentifierNotAllowed {}
+impl java::util::function::BiConsumer for RecordAsTypeIdentifierNotAllowed {}

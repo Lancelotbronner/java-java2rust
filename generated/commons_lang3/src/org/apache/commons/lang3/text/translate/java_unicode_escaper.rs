@@ -30,7 +30,7 @@ impl org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscap
 	/// @param codePoint
 	/// a Unicode code point.
 	/// @return the hexadecimal string for the given code point.
-	fn to_utf16_escape(&self, code_point: i32) -> String {
+	fn to_utf16_escape(&self, code_point: i32) -> java::lang::String {
 		/* final */ let surrogate_pair: [char; _] = Character::toChars(code_point);
 		return format!("\\u{a0 = org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::hex(surrogate_pair[0])}\\u{a1 = org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::hex(surrogate_pair[1])}");
 	}

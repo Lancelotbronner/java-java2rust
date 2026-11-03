@@ -4,7 +4,7 @@
 pub struct IndentationConstants;
 
 impl IndentationConstants {
-	pub static STANDARD_INDENTATION_SIZE: i32 = 4;
+	pub const STANDARD_INDENTATION_SIZE: i32 = 4;
 
 	fn new() /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants {
 		return Err(AssertionError::new("IndentationConstants is a constants class and should not be instantiated"));

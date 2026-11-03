@@ -69,10 +69,10 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -148,8 +148,8 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self)nullnull
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -167,7 +167,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -180,8 +180,8 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.accept(CloneVisitor::new(), null) as AnnotationExpr }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel { JavaParserMetaModel::annotationExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -189,7 +189,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -333,7 +333,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for AnnotationEx
 	fn as_unary_expr(&self)nullnull
 	fn is_variable_declaration_expr(&self)nullnull
 	fn as_variable_declaration_expr(&self)nullnull
-	fn if_annotation_expr(&self, action: &/* Java */ java::util::function::Consumer /**/) { action.accept(self) }
+	fn if_annotation_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_array_access_expr(&self, action: null)nullnull
 	fn if_array_creation_expr(&self, action: null)nullnull
 	fn if_array_initializer_expr(&self, action: null)nullnull
@@ -369,7 +369,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for AnnotationEx
 	fn if_variable_declaration_expr(&self, action: null)nullnull
 	/// returns the type associated with the node.
 	fn calculate_resolved_type(&self)nullnull
-	fn to_annotation_expr(&self) -> /* Java */ java::util::Optional /**/ { Optional::of(self) }
+	fn to_annotation_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_array_access_expr(&self)nullnull
 	fn to_array_creation_expr(&self)nullnull
 	fn to_array_initializer_expr(&self)nullnull
@@ -518,7 +518,7 @@ impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for 
 
 impl com::github::javaparser::resolution::resolvable::Resolvable for AnnotationExpr {}
 
-impl /* Java */ java::lang::Cloneable /**/ for AnnotationExpr {}
+impl java::lang::Cloneable for AnnotationExpr {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for AnnotationExpr {}
 

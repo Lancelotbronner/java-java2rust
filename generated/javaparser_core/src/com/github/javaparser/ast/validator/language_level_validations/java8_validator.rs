@@ -66,4 +66,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java8Vali
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java8Validator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java8Validator {}
+impl java::util::function::BiConsumer for Java8Validator {}

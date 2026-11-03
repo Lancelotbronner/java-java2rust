@@ -18,9 +18,7 @@ use crate::org::apache::commons::lang3::function::FailableBiFunction;
 pub struct Pair<L, R>;
 
 impl<L, R> Pair {
-	static serialVersionUID: i64 = 4954918890077093841;
-
-	pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::pair::Pair] = ;
+	const serialVersionUID: i64 = 4954918890077093841;
 
 	/// Returns the empty array singleton that can be assigned without compiler warning.
 	/// @param <L> the left element type.
@@ -47,7 +45,7 @@ impl<L, R> Pair {
 	/// @param pair the map entry.
 	/// @return an immutable pair formed from the map entry.
 	/// @since 3.10
-	pub fn of<L, R>(pair: &/* Java */ java::util::Map::Entry /**/) -> org::apache::commons::lang3::tuple::pair::Pair {
+	pub fn of<L, R>(pair: &java::util::Map::Entry) -> org::apache::commons::lang3::tuple::pair::Pair {
 		return ImmutablePair::of(pair);
 	}
 
@@ -71,7 +69,7 @@ impl<L, R> Pair {
 	/// @param consumer the consumer to call.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	pub fn accept<E: /* Java */ java::lang::Throwable /**/>(&self, consumer: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) /* thrown(E | E) */ {
+	pub fn accept<E: java::lang::Throwable>(&self, consumer: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) /* thrown(E | E) */ {
 		consumer.accept(&self.get_key(), &self.get_value())?;
 	}
 
@@ -82,7 +80,7 @@ impl<L, R> Pair {
 	/// @return the function's return value.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	pub fn apply<V, E: /* Java */ java::lang::Throwable /**/>(&self, function: &org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction) -> V {
+	pub fn apply<V, E: java::lang::Throwable>(&self, function: &org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction) -> V {
 		return function.apply(&self.get_key(), &self.get_value())?;
 	}
 
@@ -99,7 +97,7 @@ impl<L, R> Pair {
 	/// Compares this pair to another based on the two elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the pair are equal.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -148,7 +146,7 @@ impl<L, R> Pair {
 
 	/// Returns a String representation of this pair using the format {@code (left,right)}.
 	/// @return a string describing this object, not null.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("({a0 = self.get_left()}{a1 = ','}{a2 = self.get_right()}{a3 = ')'}");
 	}
 
@@ -160,13 +158,15 @@ impl<L, R> Pair {
 	/// @param format the format string, optionally containing {@code %1$s} and {@code %2$s}, not null.
 	/// @return the formatted string, not null.
 	/// @see String#format(String, Object...)
-	pub fn to_string(&self, format: String) -> String {
+	pub fn to_string(&self, format: &java::lang::String) -> java::lang::String {
 		return String::format(format, &self.get_left(), &self.get_right());
 	}
 }
 
-impl<L, R> /* Java */ java::util::Map::Entry /**/ for Pair<L, R> {}
+impl<L, R> java::util::Map::Entry for Pair<L, R> {}
 
-impl<L, R> /* Java */ java::lang::Comparable /**/ for Pair<L, R> {}
+impl<L, R> java::lang::Comparable for Pair<L, R> {}
 
-impl<L, R> /* Java */ java::io::Serializable /**/ for Pair<L, R> {}
+impl<L, R> java::io::Serializable for Pair<L, R> {}
+
+pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::pair::Pair] = ;

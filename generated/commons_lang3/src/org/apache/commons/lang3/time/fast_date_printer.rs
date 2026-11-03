@@ -52,29 +52,25 @@ use crate::org::apache::commons::lang3::exception::ExceptionUtils;
 /// @since 3.2
 /// @see FastDateParser
 pub struct FastDatePrinter {
-	pattern: String,
-	time_zone: /* Java */ java::util::TimeZone /**/,
-	locale: /* Java */ java::util::Locale /**/,
+	pattern: java::lang::String,
+	time_zone: java::util::TimeZone,
+	locale: java::util::Locale,
 	rules: &[org::apache::commons::lang3::time::fast_date_printer::Rule],
 	max_length_estimate: i32,
 }
 
 impl FastDatePrinter {
-	static EMPTY_RULE_ARRAY: &[org::apache::commons::lang3::time::fast_date_printer::Rule] = ;
+	const serialVersionUID: i64 = 1;
 
-	static serialVersionUID: i64 = 1;
+	pub const FULL: i32 = DateFormat::FULL;
 
-	pub static FULL: i32 = DateFormat::FULL;
+	pub const LONG: i32 = DateFormat::LONG;
 
-	pub static LONG: i32 = DateFormat::LONG;
+	pub const MEDIUM: i32 = DateFormat::MEDIUM;
 
-	pub static MEDIUM: i32 = DateFormat::MEDIUM;
+	pub const SHORT: i32 = DateFormat::SHORT;
 
-	pub static SHORT: i32 = DateFormat::SHORT;
-
-	static MAX_DIGITS: i32 = 10;
-
-	static timeZoneDisplayCache: /* Java */ java::util::concurrent::ConcurrentMap /**/ = ConcurrentHashMap::new(7);
+	const MAX_DIGITS: i32 = 10;
 
 	// A lot of the speed in this class comes from caching, but some comes
 	// from the special int to StringBuffer conversion.
@@ -91,7 +87,7 @@ impl FastDatePrinter {
 	/// @param buffer the buffer to append to.
 	/// @param value the value to append digits from.
 	/// @throws IOException If an I/O error occurs.
-	fn append_digits(buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	fn append_digits(buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		buffer.append((value / 10 + '0') as char);
 		buffer.append((value % 10 + '0') as char);
 	}
@@ -101,7 +97,7 @@ impl FastDatePrinter {
 	/// @param value the value to append digits from.
 	/// @param minFieldWidth Minimum field width.
 	/// @throws IOException If an I/O error occurs.
-	fn append_full_digits(buffer: &/* Java */ java::lang::Appendable /**/, mut value: i32, mut min_field_width: i32) /* thrown(java.io.IOException) */ {
+	fn append_full_digits(buffer: &java::lang::Appendable, mut value: i32, mut min_field_width: i32) /* thrown(java.io.IOException) */ {
 		// see LANG-1248
 		if value < 10000 {
 			// less memory allocation path works for four digits or less
@@ -176,13 +172,13 @@ impl FastDatePrinter {
 	/// @param style  the style to use {@link TimeZone#LONG} or {@link TimeZone#SHORT}.
 	/// @param locale  the locale to use.
 	/// @return the textual name of the time zone.
-	fn get_time_zone_display(tz: &/* Java */ java::util::TimeZone /**/, daylight: bool, style: i32, locale: &/* Java */ java::util::Locale /**/) -> String {
+	fn get_time_zone_display(tz: &java::util::TimeZone, daylight: bool, style: i32, locale: &java::util::Locale) -> java::lang::String {
 		/* final */ let key: TimeZoneDisplayKey = TimeZoneDisplayKey::new(tz, daylight, style, locale);
 		// This is a very slow call, so cache the results.
 		return self.time_zone_display_cache.computeIfAbsent(key, |k| tz.getDisplayName(daylight, style, locale));
 	}
 
-	fn new(pattern: String, time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/) -> org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter {
+	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter {
 		self.pattern = pattern;
 		self.timeZone = time_zone;
 		self.locale = LocaleUtils::to_locale(locale);
@@ -195,7 +191,7 @@ impl FastDatePrinter {
 	/// @param buf  the buffer to format into.
 	/// @param <B> the Appendable class type, usually StringBuilder or StringBuffer.
 	/// @return the specified string buffer.
-	fn apply_rules<B: /* Java */ java::lang::Appendable /**/>(&self, calendar: &/* Java */ java::util::Calendar /**/, buf: B) -> B {
+	fn apply_rules<B: java::lang::Appendable>(&self, calendar: &java::util::Calendar, buf: B) -> B {
 		let r0 = 'try0: {
 			for /* final */ rule in self.rules {
 				rule.append_to(buf, calendar);
@@ -221,14 +217,14 @@ impl FastDatePrinter {
 	/// @param buf the buffer to format into.
 	/// @return the specified string buffer.
 	/// @deprecated Use {@link #format(Calendar)} or {@link #format(Calendar, Appendable)}
-	fn apply_rules(&self, calendar: &/* Java */ java::util::Calendar /**/, buf: &/* Java */ java::lang::StringBuffer /**/) -> /* Java */ java::lang::StringBuffer /**/ {
+	fn apply_rules(&self, calendar: &java::util::Calendar, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer {
 		return self.apply_rules(calendar, buf as Appendable)? as StringBuffer;
 	}
 
 	/// Creates a String representation of the given Calendar by applying the rules of this printer to it.
 	/// @param c the Calendar to apply the rules to.
 	/// @return a String representation of the given Calendar.
-	fn apply_rules_to_string(&self, c: &/* Java */ java::util::Calendar /**/) -> String {
+	fn apply_rules_to_string(&self, c: &java::util::Calendar) -> java::lang::String {
 		return self.apply_rules(c, StringBuilder::new(self.max_length_estimate))?.toString();
 	}
 
@@ -236,7 +232,7 @@ impl FastDatePrinter {
 	/// Compares two objects for equality.
 	/// @param obj  the object to compare to.
 	/// @return {@code true} if equal.
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if !(obj instanceof FastDatePrinter) {
 			return false;
 		}
@@ -247,14 +243,14 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(java.util.Calendar)
 	     */
-	pub fn format(&self, calendar: &/* Java */ java::util::Calendar /**/) -> String {
+	pub fn format(&self, calendar: &java::util::Calendar) -> java::lang::String {
 		return self.format(calendar, StringBuilder::new(self.max_length_estimate)).toString();
 	}
 
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(java.util.Calendar, Appendable)
 	     */
-	pub fn format<B: /* Java */ java::lang::Appendable /**/>(&self, calendar: &/* Java */ java::util::Calendar /**/, buf: B) -> B {
+	pub fn format<B: java::lang::Appendable>(&self, calendar: &java::util::Calendar, buf: B) -> B {
 		// Don't edit the given Calendar, clone it only if needed.
 		let mut actual: Calendar = calendar;
 		if !calendar.getTimeZone().equals(self.time_zone) {
@@ -267,7 +263,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(java.util.Calendar, StringBuffer)
 	     */
-	pub fn format(&self, calendar: &/* Java */ java::util::Calendar /**/, buf: &/* Java */ java::lang::StringBuffer /**/) -> /* Java */ java::lang::StringBuffer /**/ {
+	pub fn format(&self, calendar: &java::util::Calendar, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer {
 		// do not pass in calendar directly, this will cause TimeZone of FastDatePrinter to be ignored
 		return self.format(&calendar.getTime(), buf);
 	}
@@ -275,7 +271,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(java.util.Date)
 	     */
-	pub fn format(&self, date: &/* Java */ java::util::Date /**/) -> String {
+	pub fn format(&self, date: &java::util::Date) -> java::lang::String {
 		/* final */ let c: Calendar = self.new_calendar();
 		c.setTime(date);
 		return self.apply_rules_to_string(c)?;
@@ -284,7 +280,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(java.util.Date, Appendable)
 	     */
-	pub fn format<B: /* Java */ java::lang::Appendable /**/>(&self, date: &/* Java */ java::util::Date /**/, buf: B) -> B {
+	pub fn format<B: java::lang::Appendable>(&self, date: &java::util::Date, buf: B) -> B {
 		/* final */ let c: Calendar = self.new_calendar();
 		c.setTime(date);
 		return self.apply_rules(c, buf)?;
@@ -293,7 +289,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(java.util.Date, StringBuffer)
 	     */
-	pub fn format(&self, date: &/* Java */ java::util::Date /**/, buf: &/* Java */ java::lang::StringBuffer /**/) -> /* Java */ java::lang::StringBuffer /**/ {
+	pub fn format(&self, date: &java::util::Date, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer {
 		/* final */ let c: Calendar = self.new_calendar();
 		c.setTime(date);
 		return self.apply_rules(c, buf as Appendable)? as StringBuffer;
@@ -302,7 +298,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(long)
 	     */
-	pub fn format(&self, millis: i64) -> String {
+	pub fn format(&self, millis: i64) -> java::lang::String {
 		/* final */ let c: Calendar = self.new_calendar();
 		c.setTimeInMillis(millis);
 		return self.apply_rules_to_string(c)?;
@@ -311,7 +307,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(long, Appendable)
 	     */
-	pub fn format<B: /* Java */ java::lang::Appendable /**/>(&self, millis: i64, buf: B) -> B {
+	pub fn format<B: java::lang::Appendable>(&self, millis: i64, buf: B) -> B {
 		/* final */ let c: Calendar = self.new_calendar();
 		c.setTimeInMillis(millis);
 		return self.apply_rules(c, buf)?;
@@ -320,7 +316,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#format(long, StringBuffer)
 	     */
-	pub fn format(&self, millis: i64, buf: &/* Java */ java::lang::StringBuffer /**/) -> /* Java */ java::lang::StringBuffer /**/ {
+	pub fn format(&self, millis: i64, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer {
 		/* final */ let c: Calendar = self.new_calendar();
 		c.setTimeInMillis(millis);
 		return self.apply_rules(c, buf as Appendable)? as StringBuffer;
@@ -331,15 +327,15 @@ impl FastDatePrinter {
 	/// @param obj  the object to format.
 	/// @return The formatted value.
 	/// @since 3.5
-	fn format(&self, obj: ()) -> String {
+	fn format(&self, obj: &java::lang::Object) -> java::lang::String {
 		if obj instanceof Date {
 			return self.format(obj as Date)?;
 		}
 		if obj instanceof Calendar {
 			return self.format(obj as Calendar);
 		}
-		if obj instanceof i64 {
-			return self.format(&(obj as i64).longValue())?;
+		if obj instanceof Long {
+			return self.format(&(obj as Long).longValue())?;
 		}
 		return Err(IllegalArgumentException::new(format!("Unknown class: {a0 = ClassUtils::get_name(obj, "<null>")}")));
 	}
@@ -351,15 +347,15 @@ impl FastDatePrinter {
 	/// @param toAppendTo  the buffer to append to.
 	/// @param pos  the position; ignored.
 	/// @return the buffer passed in.
-	pub fn format(&self, obj: (), to_append_to: &/* Java */ java::lang::StringBuffer /**/, pos: &/* Java */ java::text::FieldPosition /**/) -> /* Java */ java::lang::StringBuffer /**/ {
+	pub fn format(&self, obj: &java::lang::Object, to_append_to: &java::lang::StringBuffer, pos: &java::text::FieldPosition) -> java::lang::StringBuffer {
 		if obj instanceof Date {
 			return self.format(obj as Date, to_append_to)?;
 		}
 		if obj instanceof Calendar {
 			return self.format(obj as Calendar, to_append_to);
 		}
-		if obj instanceof i64 {
-			return self.format(&(obj as i64).longValue(), to_append_to)?;
+		if obj instanceof Long {
+			return self.format(&(obj as Long).longValue(), to_append_to)?;
 		}
 		return Err(IllegalArgumentException::new(format!("Unknown class: {a0 = ClassUtils::get_name(obj, "<null>")}")));
 	}
@@ -367,7 +363,7 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#getLocale()
 	     */
-	pub fn get_locale(&self) -> /* Java */ java::util::Locale /**/ {
+	pub fn get_locale(&self) -> java::util::Locale {
 		return self.locale;
 	}
 
@@ -383,14 +379,14 @@ impl FastDatePrinter {
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#getPattern()
 	     */
-	pub fn get_pattern(&self) -> String {
+	pub fn get_pattern(&self) -> java::lang::String {
 		return self.pattern;
 	}
 
 	/* (non-Javadoc)
 	     * @see org.apache.commons.lang3.time.DatePrinter#getTimeZone()
 	     */
-	pub fn get_time_zone(&self) -> /* Java */ java::util::TimeZone /**/ {
+	pub fn get_time_zone(&self) -> java::util::TimeZone {
 		return self.time_zone;
 	}
 
@@ -402,7 +398,7 @@ impl FastDatePrinter {
 
 	/// Initializes the instance for first use.
 	fn init(&mut self) /* thrown(java.lang.IllegalArgumentException) */ {
-		/* final */ let rules_list: Vec<Rule> = self.parse_pattern()?;
+		/* final */ let rules_list: List<Rule> = self.parse_pattern()?;
 		self.rules = rules_list.toArray(self.EMPTY_RULE_ARRAY);
 		let mut len: i32 = 0;
 		{
@@ -416,7 +412,7 @@ impl FastDatePrinter {
 
 	/// Creates a new Calendar instance.
 	/// @return a new Calendar instance.
-	fn new_calendar(&self) -> /* Java */ java::util::Calendar /**/ {
+	fn new_calendar(&self) -> java::util::Calendar {
 		return Calendar::getInstance(self.time_zone, self.locale);
 	}
 
@@ -424,9 +420,9 @@ impl FastDatePrinter {
 	/// Returns a list of Rules given a pattern.
 	/// @return a {@link List} of Rule objects.
 	/// @throws IllegalArgumentException if pattern is invalid.
-	fn parse_pattern(&self) -> Vec<org::apache::commons::lang3::time::fast_date_printer::Rule> {
+	fn parse_pattern(&self) -> java::util::List {
 		/* final */ let symbols: DateFormatSymbols = DateFormatSymbols::new(self.locale);
-		/* final */ let rules: Vec<Rule> = ArrayList::new();
+		/* final */ let rules: List<Rule> = ArrayList::new();
 		/* final */ let ERAs: [String; _] = symbols.getEras();
 		/* final */ let months: [String; _] = symbols.getMonths();
 		/* final */ let short_months: [String; _] = symbols.getShortMonths();
@@ -588,7 +584,7 @@ impl FastDatePrinter {
 	/// @param pattern  the pattern.
 	/// @param indexRef  index references.
 	/// @return parsed token.
-	fn parse_token(&self, pattern: String, index_ref: &mut [i32]) -> String {
+	fn parse_token(&self, pattern: &java::lang::String, index_ref: &mut [i32]) -> java::lang::String {
 		/* final */ let buf: StringBuilder = StringBuilder::new();
 		let mut i: i32 = index_ref[0];
 		/* final */ let length: i32 = pattern.length();
@@ -642,8 +638,8 @@ impl FastDatePrinter {
 	/// @param in ObjectInputStream from which the object is being deserialized.
 	/// @throws IOException if there is an IO issue.
 	/// @throws ClassNotFoundException if a class cannot be found.
-	fn read_object(&self, in_: &/* Java */ java::io::ObjectInputStream /**/) /* thrown(java.io.IOException | java.lang.ClassNotFoundException | java.lang.IllegalArgumentException) */ {
-		in_.defaultReadObject();
+	fn read_object(&mut self, r#in: &java::io::ObjectInputStream) /* thrown(java.io.IOException | java.lang.ClassNotFoundException | java.lang.IllegalArgumentException) */ {
+		r#in.defaultReadObject();
 		self.init()?;
 	}
 
@@ -661,14 +657,18 @@ impl FastDatePrinter {
 
 	/// Gets a debugging string version of this formatter.
 	/// @return a debugging string.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("FastDatePrinter[{a0 = self.pattern},{a1 = self.locale},{a2 = self.time_zone.getID()}]");
 	}
 }
 
 impl org::apache::commons::lang3::time::date_printer::DatePrinter for FastDatePrinter {}
 
-impl /* Java */ java::io::Serializable /**/ for FastDatePrinter {}
+impl java::io::Serializable for FastDatePrinter {}
+
+static EMPTY_RULE_ARRAY: &[org::apache::commons::lang3::time::fast_date_printer::Rule] = ;
+
+static timeZoneDisplayCache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(7);
 
 /// Inner class to output a constant single character.
 struct CharacterLiteral {
@@ -681,7 +681,7 @@ impl CharacterLiteral {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		buffer.append(self.value);
 	}
 
@@ -703,12 +703,12 @@ impl DayInWeekField {
 		self.rule = rule;
 	}
 
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		/* final */ let value: i32 = calendar.get(Calendar::DAY_OF_WEEK);
 		self.rule.append_to(buffer, if value == Calendar::SUNDAY { 7 } else { value - 1 });
 	}
 
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		self.rule.append_to(buffer, value);
 	}
 
@@ -728,12 +728,6 @@ struct Iso8601_Rule {
 }
 
 impl Iso8601_Rule {
-	static ISO8601_HOURS: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(3);
-
-	static ISO8601_HOURS_MINUTES: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(5);
-
-	static ISO8601_HOURS_COLON_MINUTES: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(6);
-
 	/// Factory method for Iso8601_Rules.
 	/// @param tokenLen a token indicating the length of the TimeZone String to be formatted.
 	/// @return an Iso8601_Rule that can format TimeZone String of length {@code tokenLen}. If no such
@@ -754,7 +748,7 @@ impl Iso8601_Rule {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		let mut offset: i32 = calendar.get(Calendar::ZONE_OFFSET) + calendar.get(Calendar::DST_OFFSET);
 		if offset == 0 {
 			buffer.append("Z");
@@ -786,13 +780,19 @@ impl Iso8601_Rule {
 
 impl Rule for Iso8601_Rule {}
 
+static ISO8601_HOURS: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(3);
+
+static ISO8601_HOURS_MINUTES: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(5);
+
+static ISO8601_HOURS_COLON_MINUTES: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(6);
+
 /// Inner class defining a numeric rule.
 trait NumberRule: Rule {
 	/// Appends the specified value to the output buffer based on the rule implementation.
 	/// @param buffer the output buffer.
 	/// @param value the value to be appended.
 	/// @throws IOException if an I/O error occurs.
-	fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */;
+	fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */;
 }
 
 /// Inner class to output a padded number.
@@ -812,12 +812,12 @@ impl PaddedNumberField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.append_to(buffer, &calendar.get(self.field));
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		// Checkstyle complains about redundant qualifier
 		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, self.size)?;
 	}
@@ -838,7 +838,7 @@ trait Rule {
 	/// @param buf the output buffer.
 	/// @param calendar calendar to be appended.
 	/// @throws IOException if an I/O error occurs.
-	fn append_to(&self, buf: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */;
+	fn append_to(&self, buf: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */;
 
 	/// Returns the estimated length of the result.
 	/// @return the estimated length of the result.
@@ -847,16 +847,16 @@ trait Rule {
 
 /// Inner class to output a constant string.
 struct StringLiteral {
-	value: String,
+	value: java::lang::String,
 }
 
 impl StringLiteral {
-	fn new(value: String) -> org::apache::commons::lang3::time::fast_date_printer::StringLiteral {
+	fn new(value: &java::lang::String) -> org::apache::commons::lang3::time::fast_date_printer::StringLiteral {
 		self.value = value;
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		buffer.append(self.value);
 	}
 
@@ -871,17 +871,17 @@ impl Rule for StringLiteral {}
 /// Inner class to output one of a set of values.
 struct TextField {
 	field: i32,
-	values: &[String],
+	values: &[java::lang::String],
 }
 
 impl TextField {
-	fn new(field: i32, values: &[String]) -> org::apache::commons::lang3::time::fast_date_printer::TextField {
+	fn new(field: i32, values: &[java::lang::String]) -> org::apache::commons::lang3::time::fast_date_printer::TextField {
 		self.field = field;
 		self.values = values;
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		buffer.append(self.values[calendar.get(self.field)]);
 	}
 
@@ -905,13 +905,13 @@ impl Rule for TextField {}
 
 /// Inner class that acts as a compound key for time zone names.
 struct TimeZoneDisplayKey {
-	time_zone: /* Java */ java::util::TimeZone /**/,
+	time_zone: java::util::TimeZone,
 	style: i32,
-	locale: /* Java */ java::util::Locale /**/,
+	locale: java::util::Locale,
 }
 
 impl TimeZoneDisplayKey {
-	fn new(time_zone: &/* Java */ java::util::TimeZone /**/, daylight: bool, style: i32, locale: &/* Java */ java::util::Locale /**/) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneDisplayKey {
+	fn new(time_zone: &java::util::TimeZone, daylight: bool, style: i32, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneDisplayKey {
 		self.timeZone = time_zone;
 		if daylight {
 			self.style = style | 0x80000000;
@@ -922,7 +922,7 @@ impl TimeZoneDisplayKey {
 	}
 
 	/// {@inheritDoc}
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -941,14 +941,14 @@ impl TimeZoneDisplayKey {
 
 /// Inner class to output a time zone name.
 struct TimeZoneNameRule {
-	locale: /* Java */ java::util::Locale /**/,
+	locale: java::util::Locale,
 	style: i32,
-	standard: String,
-	daylight: String,
+	standard: java::lang::String,
+	daylight: java::lang::String,
 }
 
 impl TimeZoneNameRule {
-	fn new(time_zone: &/* Java */ java::util::TimeZone /**/, locale: &/* Java */ java::util::Locale /**/, style: i32) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneNameRule {
+	fn new(time_zone: &java::util::TimeZone, locale: &java::util::Locale, style: i32) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneNameRule {
 		self.locale = LocaleUtils::to_locale(locale);
 		self.style = style;
 		self.standard = org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, false, style, locale);
@@ -956,7 +956,7 @@ impl TimeZoneNameRule {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		/* final */ let zone: TimeZone = calendar.getTimeZone();
 		/* final */ let daylight: bool = calendar.get(Calendar::DST_OFFSET) != 0;
 		buffer.append(&org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(zone, daylight, self.style, self.locale));
@@ -978,16 +978,12 @@ struct TimeZoneNumberRule {
 }
 
 impl TimeZoneNumberRule {
-	static INSTANCE_COLON: org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(true);
-
-	static INSTANCE_NO_COLON: org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(false);
-
 	fn new(colon: bool) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule {
 		self.colon = colon;
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		let mut offset: i32 = calendar.get(Calendar::ZONE_OFFSET) + calendar.get(Calendar::DST_OFFSET);
 		if offset < 0 {
 			buffer.append('-');
@@ -1012,6 +1008,10 @@ impl TimeZoneNumberRule {
 
 impl Rule for TimeZoneNumberRule {}
 
+static INSTANCE_COLON: org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(true);
+
+static INSTANCE_NO_COLON: org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(false);
+
 /// Inner class to output the twelve hour field.
 struct TwelveHourField {
 	rule: org::apache::commons::lang3::time::fast_date_printer::NumberRule,
@@ -1023,7 +1023,7 @@ impl TwelveHourField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		let mut value: i32 = calendar.get(Calendar::HOUR);
 		if value == 0 {
 			value = calendar.getLeastMaximum(Calendar::HOUR) + 1;
@@ -1032,7 +1032,7 @@ impl TwelveHourField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		self.rule.append_to(buffer, value)?;
 	}
 
@@ -1057,7 +1057,7 @@ impl TwentyFourHourField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		let mut value: i32 = calendar.get(Calendar::HOUR_OF_DAY);
 		if value == 0 {
 			value = calendar.getMaximum(Calendar::HOUR_OF_DAY) + 1;
@@ -1066,7 +1066,7 @@ impl TwentyFourHourField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		self.rule.append_to(buffer, value)?;
 	}
 
@@ -1084,17 +1084,15 @@ impl Rule for TwentyFourHourField {}
 struct TwoDigitMonthField;
 
 impl TwoDigitMonthField {
-	static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField = TwoDigitMonthField::new();
-
 	fn new() -> org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField {}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.append_to(buffer, calendar.get(Calendar::MONTH) + 1);
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
 	}
 
@@ -1108,6 +1106,8 @@ impl NumberRule for TwoDigitMonthField {}
 
 impl Rule for TwoDigitMonthField {}
 
+static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField = TwoDigitMonthField::new();
+
 /// Inner class to output a two digit number.
 struct TwoDigitNumberField {
 	field: i32,
@@ -1119,12 +1119,12 @@ impl TwoDigitNumberField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.append_to(buffer, &calendar.get(self.field));
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		if value < 100 {
 			org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
 		} else {
@@ -1146,17 +1146,15 @@ impl Rule for TwoDigitNumberField {}
 struct TwoDigitYearField;
 
 impl TwoDigitYearField {
-	static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField = TwoDigitYearField::new();
-
 	fn new() -> org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField {}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.append_to(buffer, calendar.get(Calendar::YEAR) % 100);
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value % 100)?;
 	}
 
@@ -1170,21 +1168,21 @@ impl NumberRule for TwoDigitYearField {}
 
 impl Rule for TwoDigitYearField {}
 
+static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField = TwoDigitYearField::new();
+
 /// Inner class to output an unpadded month.
 struct UnpaddedMonthField;
 
 impl UnpaddedMonthField {
-	static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField = UnpaddedMonthField::new();
-
 	fn new() -> org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField {}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.append_to(buffer, calendar.get(Calendar::MONTH) + 1);
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		if value < 10 {
 			buffer.append((value + '0') as char);
 		} else {
@@ -1202,6 +1200,8 @@ impl NumberRule for UnpaddedMonthField {}
 
 impl Rule for UnpaddedMonthField {}
 
+static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField = UnpaddedMonthField::new();
+
 /// Inner class to output an unpadded number.
 struct UnpaddedNumberField {
 	field: i32,
@@ -1213,12 +1213,12 @@ impl UnpaddedNumberField {
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.append_to(buffer, &calendar.get(self.field));
 	}
 
 	/// {@inheritDoc}
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		if value < 10 {
 			buffer.append((value + '0') as char);
 		} else if value < 100 {
@@ -1248,11 +1248,11 @@ impl WeekYear {
 		self.rule = rule;
 	}
 
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, calendar: &/* Java */ java::util::Calendar /**/) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		self.rule.append_to(buffer, &calendar.getWeekYear())?;
 	}
 
-	pub fn append_to(&self, buffer: &/* Java */ java::lang::Appendable /**/, value: i32) /* thrown(java.io.IOException) */ {
+	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		self.rule.append_to(buffer, value)?;
 	}
 

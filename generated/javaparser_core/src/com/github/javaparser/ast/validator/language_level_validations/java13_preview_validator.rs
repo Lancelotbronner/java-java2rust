@@ -34,4 +34,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Java13Pre
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java13PreviewValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for Java13PreviewValidator {}
+impl java::util::function::BiConsumer for Java13PreviewValidator {}

@@ -25,74 +25,74 @@ use javaparser_core::com::github::javaparser::utils::Utils::isNullOrEmpty;
 use java::util::Collections::reverse;
 
 pub trait RustVisitor: com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
-	fn to_string(&self) -> String;
-	fn get_source(&self) -> String;
+	fn to_string(&self) -> java::lang::String;
+	fn get_source(&self) -> java::lang::String;
 	// Java `+` over a chain that includes a string literal has no Rust operator;
 	// it becomes a single `format!` call (D10).
 	fn is_string_concatenation(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> bool;
-	fn print_type_args(&self, args: Vec<com::github::javaparser::ast::type::type::Type>, arg: ());
+	fn print_type_args(&mut self, args: &java::util::List, arg: &java::lang::Object);
 	/// /// Prints a non-type call scope (receiver) through its normal visitor
 	/// /// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
 	/// /// print unchanged. Type scopes (static calls) use printTypeScope instead.
-	fn print_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: ());
+	fn print_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object);
 	/// /// D2: a type scope on a static call strips to the simple name
 	/// /// (`java.util.List::of` → `List::of`). JavaParser parses dotted scopes
 	/// /// as FieldAccessExprs, and `FieldAccessExpr.resolve()` does not solve
 	/// /// package-qualified names, so the caller decides "this scope is a type"
 	/// /// from the resolved call (static + explicit scope) instead.
-	fn print_type_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: ());
+	fn print_type_scope(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object);
 	/// /// The full dotted name of a NameExpr / nested-FieldAccessExpr
 	/// /// expression (`java.util.List`), or null if the expression is some
 	/// /// other shape.
-	fn full_dotted_name(&self, e: &com::github::javaparser::ast::expr::expression::Expression) -> String;
+	fn full_dotted_name(&self, e: &com::github::javaparser::ast::expr::expression::Expression) -> java::lang::String;
 	/// /// A ternary branch with side effects: `x++`/`x--` is an expression in Java
 	/// /// (yields the old value), so it is inlined as "capture, mutate, yield the
 	/// /// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
-	fn print_ternary_branch(&self, e: &com::github::javaparser::ast::expr::expression::Expression, arg: ());
-	fn remove_plus_and_suffix(&self, mut value: String, search_strings: &[/* Java */ java::lang::CharSequence /**/]) -> String;
-	fn is_name_expr(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: String) -> bool;
-	fn is_increment_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: String) -> bool;
-	fn is_decrement_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: String) -> bool;
+	fn print_ternary_branch(&mut self, e: &com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object);
+	fn remove_plus_and_suffix(&self, value: &mut java::lang::String, search_strings: &[java::lang::CharSequence]) -> java::lang::String;
+	fn is_name_expr(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
+	fn is_increment_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
+	fn is_decrement_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	/// /// True if the local binding is mutated (assigned / ++ / --) anywhere in its
 	/// /// enclosing block, so the `let` must be rendered `let mut`.
 	fn is_local_mutated(&self, name_node: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> bool;
 	/// /// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
 	/// /// comes from the registered IR item when available.
-	fn print_enum_constant(&self, resolved: &com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) /* thrown(java.lang.UnsupportedOperationException) */;
+	fn print_enum_constant(&mut self, resolved: &com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) /* thrown(java.lang.UnsupportedOperationException) */;
 	/// /// D-T12-2: renders a single-abstract-method anonymous class as a
 	/// /// closure; the SAM method's body statements become the closure body.
-	fn print_anon_closure(&self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: ());
+	fn print_anon_closure(&mut self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Object);
 	/// /// Prints a tail-position switch expression as `match …` (arms indented
 	/// /// one level), with a `return` prefix only when `withReturn`.
-	fn print_tail_match(&mut self, se: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: (), with_return: bool);
+	fn print_tail_match(&mut self, se: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object, with_return: bool);
 	/// /// Prints a try-with-resources declaration as `let name: Type = init`
 	/// /// (name keyword-escaped; a `var` resource takes its initializer's
 	/// /// resolved type).
-	fn print_resource(&self, decl: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: ()) /* thrown(java.lang.UnsupportedOperationException) */;
+	fn print_resource(&mut self, decl: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Object) /* thrown(java.lang.UnsupportedOperationException) */;
 	fn is_embedded_in_stmt(&self, n: &com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> bool;
-	fn to_snake_if_necessary(&self, n: String) -> String;
-	fn encapsulate_if_not_block(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ());
-	fn print_arguments(&self, args: Vec<com::github::javaparser::ast::expr::expression::Expression>, arg: ());
-	fn print_body_unwrapped(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ());
+	fn to_snake_if_necessary(&self, n: &java::lang::String) -> java::lang::String;
+	fn encapsulate_if_not_block(&mut self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object);
+	fn print_arguments(&mut self, args: &java::util::List, arg: &java::lang::Object);
+	fn print_body_unwrapped(&mut self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object);
 	fn print_orphan_comments_before_this_child_node(&self, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.RuntimeException) */;
 	fn print_orphan_comments_ending(&self, node: &com::github::javaparser::ast::node::Node);
-	fn accept_and_cut(&self, n: &com::github::javaparser::ast::node::Node, arg: ()) -> String;
-	fn default_value(&self, type_: String) -> String;
-	fn get_array_declaration(&self, type_or_default_value: String, dims: Vec<String>) -> String;
-	fn print_java_comment(&self, javacomment: &com::github::javaparser::ast::comments::comment::Comment, arg: ());
-	fn gen_string_expr_sequence(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> Vec<com::github::javaparser::ast::node::Node>;
-	fn gen_string_part(&self, n: &com::github::javaparser::ast::node::Node, result: Vec<com::github::javaparser::ast::node::Node>);
+	fn accept_and_cut(&self, n: &com::github::javaparser::ast::node::Node, arg: &java::lang::Object) -> java::lang::String;
+	fn default_value(&self, r#type: &java::lang::String) -> java::lang::String;
+	fn get_array_declaration(&self, type_or_default_value: &java::lang::String, dims: &java::util::List) -> java::lang::String;
+	fn print_java_comment(&self, javacomment: &com::github::javaparser::ast::comments::comment::Comment, arg: &java::lang::Object);
+	fn gen_string_expr_sequence(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> java::util::List;
+	fn gen_string_part(&self, n: &com::github::javaparser::ast::node::Node, result: &java::util::List);
 	// Emits `format!("…")` for a `+` chain: string literals stay inline in the
 	// format string, variable operands become named inline arguments `{ident}`
 	// (complex expressions get a generated name, `{a0 = …}`) — D10.
-	fn print_string_expression(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: ());
+	fn print_string_expression(&mut self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &java::lang::Object);
 	fn stop_history_search(&self, n: &com::github::javaparser::ast::node::Node) -> bool;
 }
 
 pub struct RustVisitor {
 	transpiler: java2rust::java_transpiler::JavaTranspiler,
 	printer: java2rust::rust_printer::RustPrinter,
-	try_block: /* Java */ java::util::Stack /**/,
+	try_block: java::util::Stack,
 	item: java2rust::rust_item::RustItem,
 	method: java2rust::function_info::FunctionInfo,
 	is_var_decl_stmt: bool = true,
@@ -101,721 +101,721 @@ pub struct RustVisitor {
 }
 
 impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RustVisitor {
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
 		n.get_index().accept(self, arg);
 		self.printer.print("]");
 	}
-	fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: ()) {
+	fn visit(&mut self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) {
 		self.print_java_comment(&n.get_comment().orElse(null), arg);
 		n.get_name().accept(self, arg);
 		self.printer.print("[");
@@ -825,12 +825,12 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 }
 
 impl java2rust::rust_visitor::RustVisitor for RustVisitor {
-	fn to_string(&self) -> String { self.printer.to_string() }
-	fn get_source(&self) -> String { self.printer.get_source() }
+	fn to_string(&self) -> java::lang::String { self.printer.to_string() }
+	fn get_source(&self) -> java::lang::String { self.printer.get_source() }
 	// Java `+` over a chain that includes a string literal has no Rust operator;
 	// it becomes a single `format!` call (D10).
 	fn is_string_concatenation(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> bool { self.gen_string_expr_sequence(n).stream().anyMatch(|node| node instanceof StringLiteralExpr) }
-	fn print_type_args(&self, args: Vec<com::github::javaparser::ast::type::type::Type>, arg: ()) {
+	fn print_type_args(&mut self, args: &java::util::List, arg: &java::lang::Object) {
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			self.printer.print("<");
 			{
@@ -849,7 +849,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// Prints a non-type call scope (receiver) through its normal visitor
 	/// /// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
 	/// /// print unchanged. Type scopes (static calls) use printTypeScope instead.
-	fn print_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: ()) {
+	fn print_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object) {
 		if scope == null {
 			return;
 		}
@@ -860,7 +860,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// as FieldAccessExprs, and `FieldAccessExpr.resolve()` does not solve
 	/// /// package-qualified names, so the caller decides "this scope is a type"
 	/// /// from the resolved call (static + explicit scope) instead.
-	fn print_type_scope(&self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: ()) {
+	fn print_type_scope(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object) {
 		let full: String = self.full_dotted_name(scope);
 		if full != null {
 			self.printer.print(&full.substring(full.lastIndexOf('.') + 1));
@@ -870,7 +870,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// The full dotted name of a NameExpr / nested-FieldAccessExpr
 	/// /// expression (`java.util.List`), or null if the expression is some
 	/// /// other shape.
-	fn full_dotted_name(&self, e: &com::github::javaparser::ast::expr::expression::Expression) -> String {
+	fn full_dotted_name(&self, e: &com::github::javaparser::ast::expr::expression::Expression) -> java::lang::String {
 		if e.is_name_expr() {
 			return e.as_name_expr()?.get_name_as_string();
 		}
@@ -887,7 +887,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// A ternary branch with side effects: `x++`/`x--` is an expression in Java
 	/// /// (yields the old value), so it is inlined as "capture, mutate, yield the
 	/// /// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
-	fn print_ternary_branch(&self, e: &com::github::javaparser::ast::expr::expression::Expression, arg: ()) {
+	fn print_ternary_branch(&mut self, e: &com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object) {
 		if e instanceof UnaryExpr {
 			/* final */ let op: Operator = ue.get_operator();
 			if op == UnaryExpr::Operator::POSTFIX_INCREMENT || op == UnaryExpr::Operator::PREFIX_INCREMENT || op == UnaryExpr::Operator::POSTFIX_DECREMENT || op == UnaryExpr::Operator::PREFIX_DECREMENT {
@@ -901,7 +901,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		e.accept(self, arg);
 	}
-	fn remove_plus_and_suffix(&self, mut value: String, search_strings: &[/* Java */ java::lang::CharSequence /**/]) -> String {
+	fn remove_plus_and_suffix(&self, value: &mut java::lang::String, search_strings: &[java::lang::CharSequence]) -> java::lang::String {
 		if value.startsWith("+") {
 			value = value.substring(1);
 		}
@@ -917,9 +917,9 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		value = value.replace("d.", ".");
 		return value;
 	}
-	fn is_name_expr(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: String) -> bool { e instanceof NameExpr && ne.get_name_as_string().equals(var_name) }
-	fn is_increment_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
-	fn is_decrement_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_name_expr(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof NameExpr && ne.get_name_as_string().equals(var_name) }
+	fn is_increment_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_decrement_of(&self, e: &com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
 	/// /// True if the local binding is mutated (assigned / ++ / --) anywhere in its
 	/// /// enclosing block, so the `let` must be rendered `let mut`.
 	fn is_local_mutated(&self, name_node: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> bool {
@@ -929,11 +929,11 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if scope == null {
 			return false;
 		}
-		return !scope.find_all(Node.class, |node| (node instanceof AssignExpr && self.is_name_expr(&a.get_target(), name)) || (node instanceof UnaryExpr && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name))).isEmpty();
+		return !scope.find_all(Node.class, |node| (node instanceof AssignExpr && self.is_name_expr(&a.get_target(), name)) || (node instanceof UnaryExpr && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
 	}
 	/// /// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
 	/// /// comes from the registered IR item when available.
-	fn print_enum_constant(&self, resolved: &com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn print_enum_constant(&mut self, resolved: &com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) /* thrown(java.lang.UnsupportedOperationException) */ {
 		let r0 = 'try0: {
 			let id: String = match resolved.get_type().as_reference_type() {
 				Err(e) => break 'try0 Err(e),
@@ -948,7 +948,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		};
 		match r0 {
 			Err(e @ Throwable) => {
-				System::err.printf("In printEnumConstant: %s\n", &t.getLocalizedMessage());
+				self.transpiler.diagnostics.error_every_time(&"In printEnumConstant: %s".formatted(&t.getLocalizedMessage()));
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -957,7 +957,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	}
 	/// /// D-T12-2: renders a single-abstract-method anonymous class as a
 	/// /// closure; the SAM method's body statements become the closure body.
-	fn print_anon_closure(&self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: ()) {
+	fn print_anon_closure(&mut self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Object) {
 		let m: MethodDeclaration = n.get_anonymous_class_body().get().stream().filter(|x| x instanceof MethodDeclaration && !md.is_static() && md.get_body().isPresent()).map(|x| x as MethodDeclaration).findFirst().orElse(null);
 		let params: String = if m == null { "" } else { m.get_parameters().stream().map(|p| self.to_snake_if_necessary(&p.get_name_as_string())).collect(&Collectors::joining(", ")) };
 		if m == null || m.get_body().get().get_statements().is_empty() {
@@ -980,7 +980,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	}
 	/// /// Prints a tail-position switch expression as `match …` (arms indented
 	/// /// one level), with a `return` prefix only when `withReturn`.
-	fn print_tail_match(&mut self, se: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: (), with_return: bool) {
+	fn print_tail_match(&mut self, se: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object, with_return: bool) {
 		if with_return {
 			self.printer.print("return ");
 		}
@@ -999,7 +999,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// Prints a try-with-resources declaration as `let name: Type = init`
 	/// /// (name keyword-escaped; a `var` resource takes its initializer's
 	/// /// resolved type).
-	fn print_resource(&self, decl: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: ()) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn print_resource(&mut self, decl: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Object) /* thrown(java.lang.UnsupportedOperationException) */ {
 		/* final */ let v: VariableDeclarator = decl.get_variables().get(0);
 		self.printer.print("let ");
 		self.printer.print(&Java2Rust::escape_keyword(&v.get_name().as_string()));
@@ -1017,7 +1017,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 			};
 			match r0 {
 				Err(e @ Throwable) => {
-					System::err.printf("In printResource: %s\n", &e.getLocalizedMessage());
+					self.transpiler.diagnostics.error_every_time(&"In printResource: %s".formatted(&e.getLocalizedMessage()));
 				},
 				Err(_) => (),
 				Ok(_) => (),
@@ -1032,14 +1032,14 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		let parent: Node = n.get_parent_node().get();
 		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
 	}
-	fn to_snake_if_necessary(&self, n: String) -> String {
+	fn to_snake_if_necessary(&self, n: &java::lang::String) -> java::lang::String {
 		let name: String = self.transpiler.registry.name_of(n);
 		if name != null {
 			return name;
 		}
 		return Java2Rust::escape_keyword(&Java2Rust::identifier(n));
 	}
-	fn encapsulate_if_not_block(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ()) {
+	fn encapsulate_if_not_block(&mut self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object) {
 		if n instanceof BlockStmt {
 			n.accept(self, arg);
 		} else {
@@ -1051,7 +1051,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 			self.printer.print("}");
 		}
 	}
-	fn print_arguments(&self, args: Vec<com::github::javaparser::ast::expr::expression::Expression>, arg: ()) {
+	fn print_arguments(&mut self, args: &java::util::List, arg: &java::lang::Object) {
 		self.printer.print("(");
 		if !com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			{
@@ -1070,7 +1070,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		self.printer.print(")");
 	}
-	fn print_body_unwrapped(&self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: ()) {
+	fn print_body_unwrapped(&mut self, n: &com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object) {
 		if n instanceof BlockStmt {
 			for /* final */ s in bs.get_statements() {
 				s.accept(self, arg);
@@ -1089,7 +1089,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 			return;
 		}
 		let parent: Node = node.get_parent_node().get();
-		let everything: Vec<Node> = LinkedList<Node>::new();
+		let everything: List<Node> = LinkedList<Node>::new();
 		everything.addAll(&parent.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		let mut position_of_the_child: i32 = -1;
@@ -1120,7 +1120,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 	}
 	fn print_orphan_comments_ending(&self, node: &com::github::javaparser::ast::node::Node) {
-		let everything: Vec<Node> = LinkedList<Node>::new(&node.get_child_nodes());
+		let everything: List<Node> = LinkedList<Node>::new(&node.get_child_nodes());
 		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;
@@ -1138,37 +1138,37 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 			everything.get(everything.size() - comments_at_end + i).accept(self, null);
 		}
 	}
-	fn accept_and_cut(&self, n: &com::github::javaparser::ast::node::Node, arg: ()) -> String {
+	fn accept_and_cut(&self, n: &com::github::javaparser::ast::node::Node, arg: &java::lang::Object) -> java::lang::String {
 		let mark: i32 = self.printer.push();
 		n.accept(self, arg);
 		let result: String = self.printer.get_mark(mark);
 		self.printer.pop();
 		return result;
 	}
-	fn default_value(&self, type_: String) -> String { match type_ {
+	fn default_value(&self, r#type: &java::lang::String) -> java::lang::String { match r#type {
 	"f64" | "f32" => "0.0",
 	"u64" | "u32" | "u16" | "u8" | "usize" | "i64" | "i32" | "i16" | "i8" => "0",
 	"bool" => "false",
 	_ => "None",
 	} }
-	fn get_array_declaration(&self, type_or_default_value: String, dims: Vec<String>) -> String {
+	fn get_array_declaration(&self, type_or_default_value: &java::lang::String, dims: &java::util::List) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(type_or_default_value);
-		/* Java */ java::util::Collections /**/::reverse(dims);
+		java::util::Collections::reverse(dims);
 		for s in dims {
 			sb.insert(0, "[");
 			sb.append("; ").append(s).append("]");
 		}
-		/* Java */ java::util::Collections /**/::reverse(dims);
+		java::util::Collections::reverse(dims);
 		return sb.toString();
 	}
-	fn print_java_comment(&self, javacomment: &com::github::javaparser::ast::comments::comment::Comment, arg: ()) {
+	fn print_java_comment(&self, javacomment: &com::github::javaparser::ast::comments::comment::Comment, arg: &java::lang::Object) {
 		if javacomment != null {
 			javacomment.accept(self, arg);
 		}
 	}
-	fn gen_string_expr_sequence(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> Vec<com::github::javaparser::ast::node::Node> {
-		let result: Vec<Node> = ArrayList::new();
+	fn gen_string_expr_sequence(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr) -> java::util::List {
+		let result: List<Node> = ArrayList::new();
 		if n.get_operator() == BinaryExpr::Operator::PLUS {
 			self.gen_string_part(&n.get_left(), result);
 			self.gen_string_part(&n.get_right(), result);
@@ -1178,7 +1178,7 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		return result;
 	}
-	fn gen_string_part(&self, n: &com::github::javaparser::ast::node::Node, result: Vec<com::github::javaparser::ast::node::Node>) {
+	fn gen_string_part(&self, n: &com::github::javaparser::ast::node::Node, result: &java::util::List) {
 		if n instanceof BinaryExpr {
 			result.addAll(&self.gen_string_expr_sequence((n as BinaryExpr)));
 		} else {
@@ -1188,8 +1188,8 @@ impl java2rust::rust_visitor::RustVisitor for RustVisitor {
 	// Emits `format!("…")` for a `+` chain: string literals stay inline in the
 	// format string, variable operands become named inline arguments `{ident}`
 	// (complex expressions get a generated name, `{a0 = …}`) — D10.
-	fn print_string_expression(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: ()) {
-		let bin_chain: Vec<Node> = self.gen_string_expr_sequence(n);
+	fn print_string_expression(&mut self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &java::lang::Object) {
+		let bin_chain: List<Node> = self.gen_string_expr_sequence(n);
 		self.printer.print("format!(\"");
 		let mut name_index: i32 = 0;
 		for node in bin_chain {
@@ -1214,7 +1214,7 @@ impl RustVisitor {
 		self.transpiler = transpiler;
 	}
 
-	fn description_of(op: &Operator) -> String {
+	fn description_of(op: &Operator) -> java::lang::String {
 		match op {
 			Operator::Assign => "=",
 			Operator::BinaryAnd => "&=",
@@ -1231,7 +1231,7 @@ impl RustVisitor {
 		}
 	}
 
-	fn description_of(op: &Operator) -> String {
+	fn description_of(op: &Operator) -> java::lang::String {
 		match op {
 			Operator::Or => "||",
 			Operator::And => "&&",
@@ -1283,7 +1283,7 @@ impl RustVisitor {
 		}
 	}
 
-	pub fn description_of(primitive: &Primitive) -> String {
+	pub fn description_of(primitive: &Primitive) -> java::lang::String {
 		match primitive {
 			Primitive::Boolean => "bool",
 			Primitive::Byte => "i8",
@@ -1297,7 +1297,7 @@ impl RustVisitor {
 	}
 
 	/// /// Last `return` statement in a body, or null.
-	fn last_return(stmts: Vec<com::github::javaparser::ast::stmt::statement::Statement>) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
+	fn last_return(stmts: &java::util::List) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
 		let mut r: ReturnStmt = null;
 		for s in stmts {
 			if s instanceof ReturnStmt {

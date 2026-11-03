@@ -25,7 +25,7 @@ impl CharSetUtils {
 	/// @param set  String[] set of characters to identify, may be null
 	/// @return whether or not the characters in the set are in the primary string
 	/// @since 3.2
-	pub fn contains_any(str: String, set: &[String]) -> bool {
+	pub fn contains_any(str: &java::lang::String, set: &[java::lang::String]) -> bool {
 		if StringUtils::is_empty(str) || org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
 			return false;
 		}
@@ -52,7 +52,7 @@ impl CharSetUtils {
 	/// @param str  String to count characters in, may be null
 	/// @param set  String[] set of characters to count, may be null
 	/// @return the character count, zero if null string input
-	pub fn count(str: String, set: &[String]) -> i32 {
+	pub fn count(str: &java::lang::String, set: &[java::lang::String]) -> i32 {
 		if StringUtils::is_empty(str) || org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
 			return 0;
 		}
@@ -70,7 +70,7 @@ impl CharSetUtils {
 	/// empty or not.
 	/// @param strings String[] whose elements are being checked for emptiness
 	/// @return whether or not the String is empty
-	fn deep_empty(strings: &[String]) -> bool {
+	fn deep_empty(strings: &[java::lang::String]) -> bool {
 		return Streams::of(strings).allMatch(StringUtils::isEmpty);
 	}
 
@@ -88,7 +88,7 @@ impl CharSetUtils {
 	/// @param str  String to delete characters from, may be null
 	/// @param set  String[] set of characters to delete, may be null
 	/// @return the modified String, {@code null} if null string input
-	pub fn delete(str: String, set: &[String]) -> String {
+	pub fn delete(str: &java::lang::String, set: &[java::lang::String]) -> java::lang::String {
 		if StringUtils::is_empty(str) || org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
 			return str;
 		}
@@ -110,7 +110,7 @@ impl CharSetUtils {
 	/// @param set  String[] set of characters to keep, may be null
 	/// @return the modified String, {@code null} if null string input
 	/// @since 2.0
-	pub fn keep(str: String, set: &[String]) -> String {
+	pub fn keep(str: &java::lang::String, set: &[java::lang::String]) -> java::lang::String {
 		if str == null {
 			unimplemented!();
 		}
@@ -125,7 +125,7 @@ impl CharSetUtils {
 	/// @param set String[] set of characters to modify
 	/// @param expect whether to evaluate on match, or non-match
 	/// @return the modified String, not null
-	fn modify(str: String, set: &[String], expect: bool) -> String {
+	fn modify(str: &java::lang::String, set: &[java::lang::String], expect: bool) -> java::lang::String {
 		/* final */ let chars: CharSet = CharSet::get_instance(set);
 		/* final */ let buffer: StringBuilder = StringBuilder::new(&str.length());
 		/* final */ let chrs: [char; _] = str.toCharArray();
@@ -151,7 +151,7 @@ impl CharSetUtils {
 	/// @param str  the string to squeeze, may be null
 	/// @param set  the character set to use for manipulation, may be null
 	/// @return the modified String, {@code null} if null string input
-	pub fn squeeze(str: String, set: &[String]) -> String {
+	pub fn squeeze(str: &java::lang::String, set: &[java::lang::String]) -> java::lang::String {
 		if StringUtils::is_empty(str) || org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
 			return str;
 		}
@@ -161,8 +161,8 @@ impl CharSetUtils {
 		/* final */ let sz: i32 = chrs.length;
 		let mut last_char: char = chrs[0];
 		let mut ch: char;
-		let mut in_chars: u16 = null;
-		let mut not_in_chars: u16 = null;
+		let mut in_chars: Character = null;
+		let mut not_in_chars: Character = null;
 		buffer.append(last_char);
 		for i in 1..sz {
 			ch = chrs[i];

@@ -18,8 +18,8 @@ use java::util::stream::Stream;
 /// @author Federico Tomassetti
 pub trait ReferenceTypeImpl: com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 	fn as_type_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
-	fn is_assignable_by_reference_type(&self, qname: String) -> bool;
-	fn mention(&self, type_parameters: Vec<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration>) -> bool;
+	fn is_assignable_by_reference_type(&self, qname: &java::lang::String) -> bool;
+	fn mention(&self, type_parameters: &java::util::List) -> bool;
 }
 
 pub struct ReferenceTypeImpl;
@@ -55,7 +55,7 @@ impl com::github::javaparser::resolution::types::resolved_reference_type::Resolv
 			let transformed_tp: ResolvedType = transformer.transform(tp);
 			// Identity comparison on purpose
 			if transformed_tp != tp {
-				let type_parameters_corrected: Vec<ResolvedType> = result.as_reference_type()?.type_parameters_values();
+				let type_parameters_corrected: List<ResolvedType> = result.as_reference_type()?.type_parameters_values();
 				type_parameters_corrected.set(i, transformed_tp);
 				result = self.create(type_declaration, type_parameters_corrected);
 			}
@@ -135,14 +135,14 @@ impl com::github::javaparser::resolution::types::resolved_reference_type::Resolv
 	/*
 	     * Get all ancestors with the default traverser (depth first)
 	     */
-	fn get_all_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> { self.get_all_ancestors(ResolvedReferenceTypeDeclaration.depthFirstFunc) }
+	fn get_all_ancestors(&self) -> java::util::List { self.get_all_ancestors(ResolvedReferenceTypeDeclaration.depthFirstFunc) }
 	/*
 	     * Get all ancestors with the default traverser (depth first)
 	     */
-	fn get_all_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> { self.get_all_ancestors(ResolvedReferenceTypeDeclaration.depthFirstFunc) }
-	fn get_direct_ancestors(&self) -> Vec<com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType> {
+	fn get_all_ancestors(&self) -> java::util::List { self.get_all_ancestors(ResolvedReferenceTypeDeclaration.depthFirstFunc) }
+	fn get_direct_ancestors(&self) -> java::util::List {
 		// We need to go through the inheritance line and propagate the type parameters
-		let mut ancestors: Vec<ResolvedReferenceType> = type_declaration.get_ancestors();
+		let mut ancestors: List<ResolvedReferenceType> = type_declaration.get_ancestors();
 		ancestors = ancestors.stream().map(|a| self.type_parameters_map().replace_all(a).as_reference_type()?).collect(&Collectors::toList());
 		// Conditionally re-insert java.lang.Object as an ancestor.
 		if self.get_type_declaration().isPresent() {
@@ -188,9 +188,9 @@ impl com::github::javaparser::resolution::types::resolved_reference_type::Resolv
 	fn get_qualified_name(&self)nullnull
 	/// Id of the declaration. It corresponds to the qualified name, unless for local classes.
 	fn get_id(&self)nullnull
-	fn get_declared_methods(&self) -> HashSet<com::github::javaparser::resolution::method_usage::MethodUsage> {
+	fn get_declared_methods(&self) -> java::util::Set {
 		// TODO replace variables
-		let methods: HashSet<MethodUsage> = HashSet::new();
+		let methods: Set<MethodUsage> = HashSet::new();
 		self.get_type_declaration().ifPresent(|reference_type_declaration| {
 			for method_declaration in reference_type_declaration.get_declared_methods() {
 				let method_usage: MethodUsage = MethodUsage::new(method_declaration);
@@ -199,8 +199,8 @@ impl com::github::javaparser::resolution::types::resolved_reference_type::Resolv
 		});
 		return methods;
 	}
-	fn get_declared_fields(&self) -> HashSet<com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration> {
-		let all_fields: HashSet<ResolvedFieldDeclaration> = LinkedHashSet::new();
+	fn get_declared_fields(&self) -> java::util::Set {
+		let all_fields: Set<ResolvedFieldDeclaration> = LinkedHashSet::new();
 		if self.get_type_declaration().isPresent() {
 			all_fields.addAll(&self.get_type_declaration().get().get_declared_fields());
 		}
@@ -230,9 +230,9 @@ impl com::github::javaparser::resolution::types::resolved_reference_type::Resolv
 	/// type plus all declared fields which are not private.
 	fn get_all_fields_visible_to_inheritors(&self)nullnull
 	fn get_all_methods_visible_to_inheritors(&self)nullnull
-	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
-	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
-	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
+	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: &java::util::List) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
+	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: &java::util::List) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
+	fn create(&self, type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: &java::util::List) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
 	/*
 	     * Verify if the resolved type is a boxing type of a primitive
 	     */
@@ -284,13 +284,11 @@ impl com::github::javaparser::resolution::types::resolved_reference_type::Resolv
 
 impl com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl for ReferenceTypeImpl {
 	fn as_type_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration { self.typeDeclaration.as_type_parameter()? }
-	fn is_assignable_by_reference_type(&self, qname: String) -> bool { Stream::of(self.ASSIGNABLE_REFERENCE_TYPE).anyMatch(|ref_| ref_.equals(qname)) }
-	fn mention(&self, type_parameters: Vec<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration>) -> bool { self.type_parameters_values().stream().anyMatch(|tp| tp.mention(type_parameters)?) }
+	fn is_assignable_by_reference_type(&self, qname: &java::lang::String) -> bool { Stream::of(self.ASSIGNABLE_REFERENCE_TYPE).anyMatch(|r#ref| r#ref.equals(qname)) }
+	fn mention(&self, type_parameters: &java::util::List) -> bool { self.type_parameters_values().stream().anyMatch(|tp| tp.mention(type_parameters)?) }
 }
 
 impl ReferenceTypeImpl {
-	static ASSIGNABLE_REFERENCE_TYPE: &[String] = ["java.lang.Object", "java.lang.Cloneable", "java.io.Serializable"];
-
 	pub fn undetermined_parameters(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		return ReferenceTypeImpl::new(type_declaration, &type_declaration.get_type_parameters().stream().map(ResolvedTypeVariable::new).collect(&Collectors::toList()));
 	}
@@ -299,7 +297,7 @@ impl ReferenceTypeImpl {
 		super(type_declaration);
 	}
 
-	pub fn new(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl {
+	pub fn new(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: &java::util::List) -> com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl {
 		super(type_declaration, type_arguments);
 	}
 }
@@ -309,3 +307,5 @@ impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for
 impl com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized for ReferenceTypeImpl {}
 
 impl com::github::javaparser::resolution::types::parametrization::resolved_type_parameter_value_provider::ResolvedTypeParameterValueProvider for ReferenceTypeImpl {}
+
+static ASSIGNABLE_REFERENCE_TYPE: &[java::lang::String] = ["java.lang.Object", "java.lang.Cloneable", "java.io.Serializable"];

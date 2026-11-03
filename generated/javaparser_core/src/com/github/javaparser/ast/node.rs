@@ -98,43 +98,20 @@ pub struct Node {
 	range: com::github::javaparser::range::Range,
 	token_range: com::github::javaparser::token_range::TokenRange,
 	parent_node: com::github::javaparser::ast::node::Node,
-	child_nodes: /* Java */ java::util::ArrayList /**/,
-	orphan_comments: /* Java */ java::util::ArrayList /**/,
-	data: /* Java */ java::util::IdentityHashMap /**/ = null,
+	child_nodes: java::util::ArrayList,
+	orphan_comments: java::util::ArrayList,
+	data: java::util::IdentityHashMap = null,
 	comment: com::github::javaparser::ast::comments::comment::Comment,
-	observers: /* Java */ java::util::ArrayList /**/,
+	observers: java::util::ArrayList,
 	parsed: Parsedness = Parsedness::Parsed,
 }
 
 impl Node {
-	pub static NODE_BY_BEGIN_POSITION: /* Java */ java::util::Comparator /**/ = |a, b| {
-		if a.has_range() && b.has_range() {
-			return a.get_range().get().begin.compare_to(b.get_range().get().begin);
-		}
-		if a.has_range() || b.has_range() {
-			if a.has_range() {
-				return 1;
-			}
-			return -1;
-		}
-		return 0;
-	};
+	const LEVELS_TO_EXPLORE: i32 = 3;
 
-	static LEVELS_TO_EXPLORE: i32 = 3;
+	pub const ABSOLUTE_BEGIN_LINE: i32 = Position::ABSOLUTE_BEGIN_LINE;
 
-	static prettyPrinterNoCommentsConfiguration: com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS));
-
-	pub static ABSOLUTE_BEGIN_LINE: i32 = Position::ABSOLUTE_BEGIN_LINE;
-
-	pub static ABSOLUTE_END_LINE: i32 = Position::ABSOLUTE_END_LINE;
-
-	pub static SYMBOL_RESOLVER_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
-
-	pub static LINE_SEPARATOR_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
-
-	pub static PRINTER_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
-
-	static PHANTOM_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
+	pub const ABSOLUTE_END_LINE: i32 = Position::ABSOLUTE_END_LINE;
 
 	fn new(token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::node::Node {
 		self.set_token_range(token_range);
@@ -177,17 +154,17 @@ impl Node {
 
 	/// This is a comment associated with this node.
 	/// @return comment property
-	pub fn get_comment(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_comment(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.comment);
 	}
 
 	/// @return the range of characters in the source code that this node covers.
-	pub fn get_range(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_range(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.range);
 	}
 
 	/// @return the range of tokens that this node covers.
-	pub fn get_token_range(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_token_range(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.token_range);
 	}
 
@@ -231,19 +208,19 @@ impl Node {
 
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	pub fn set_line_comment(&self, comment: String) -> com::github::javaparser::ast::node::Node {
+	pub fn set_line_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node {
 		return self.set_comment(LineComment::new(comment))?;
 	}
 
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	pub fn set_block_comment(&self, comment: String) -> com::github::javaparser::ast::node::Node {
+	pub fn set_block_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node {
 		return self.set_comment(BlockComment::new(comment))?;
 	}
 
 	/// @return pretty printed source code for this node and its children.
-	pub fn to_string(&self) -> String {
-		let printer: Printer = self.get_printer();
+	pub fn to_string(&self) -> java::lang::String {
+		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
@@ -260,8 +237,8 @@ impl Node {
 
 	/// @return pretty printed source code for this node and its children.
 	/// Formatting can be configured with parameter PrinterConfiguration.
-	pub fn to_string(&self, configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> String {
-		let printer: Printer = self.get_printer();
+	pub fn to_string(&self, configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> java::lang::String {
+		let printer: Printer = self.get_printer()?;
 		if !(printer instanceof ConfigurablePrinter) {
 			return printer.print(self);
 		}
@@ -269,7 +246,7 @@ impl Node {
 		// save the current configuration
 		let previous_configuration: PrinterConfiguration = configurable_printer.get_configuration();
 		// print with the new configuration
-		let result: String = self.get_printer(configuration).print(self);
+		let result: String = self.get_printer(configuration)?.print(self);
 		// restore the previous printer configuration (issue 4163)
 		configurable_printer.set_configuration(previous_configuration);
 		return result;
@@ -279,22 +256,22 @@ impl Node {
 		return HashCodeVisitor::hash_code(self);
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if !(obj instanceof Node) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
 	}
 
-	pub fn get_parent_node(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn get_parent_node(&self) -> java::util::Optional {
 		return Optional::ofNullable(self.parent_node);
 	}
 
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	pub fn get_child_nodes(&self) -> Vec<com::github::javaparser::ast::node::Node> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(self.child_nodes);
+	pub fn get_child_nodes(&self) -> java::util::List {
+		return java::util::Collections::unmodifiableList(self.child_nodes);
 	}
 
 	pub fn add_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) {
@@ -324,16 +301,16 @@ impl Node {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	pub fn get_orphan_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
-		return /* Java */ java::util::Collections /**/::unmodifiableList(self.orphan_comments);
+	pub fn get_orphan_comments(&self) -> java::util::List {
+		return java::util::Collections::unmodifiableList(self.orphan_comments);
 	}
 
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
-	pub fn get_all_contained_comments(&self) -> Vec<com::github::javaparser::ast::comments::comment::Comment> {
-		let comments: Vec<Comment> = LinkedList::new(self.orphan_comments);
+	pub fn get_all_contained_comments(&self) -> java::util::List {
+		let comments: List<Comment> = LinkedList::new(self.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -373,15 +350,15 @@ impl Node {
 		}
 	}
 
-	pub fn try_add_import_to_parent_compilation_unit(&self, clazz: &/* Java */ java::lang::Class /**/) {
+	pub fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) {
 		.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz));
 	}
 
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	pub fn get_child_nodes_by_type<N>(&self, clazz: &/* Java */ java::lang::Class /**/) -> Vec<N> {
-		let nodes: Vec<N> = ArrayList::new();
+	pub fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
+		let nodes: List<N> = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -392,7 +369,7 @@ impl Node {
 	}
 
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	pub fn get_nodes_by_type<N>(&self, clazz: &/* Java */ java::lang::Class /**/) -> Vec<N> {
+	pub fn get_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
 		return self.get_child_nodes_by_type(clazz);
 	}
 
@@ -419,7 +396,7 @@ impl Node {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	pub fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -428,9 +405,9 @@ impl Node {
 
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
-	pub fn get_data_keys(&self) -> HashSet<com::github::javaparser::ast::data_key::DataKey> {
+	pub fn get_data_keys(&self) -> java::util::Set {
 		if self.data == null {
-			return /* Java */ java::util::Collections /**/::emptySet();
+			return java::util::Collections::emptySet();
 		}
 		return self.data.keySet();
 	}
@@ -468,7 +445,7 @@ impl Node {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	pub fn remove(&self) -> bool {
+	pub fn remove(&mut self) -> bool {
 		if self.parent_node == null {
 			return false;
 		}
@@ -478,7 +455,7 @@ impl Node {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	pub fn replace(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	pub fn replace(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if self.parent_node == null {
 			return false;
 		}
@@ -493,7 +470,7 @@ impl Node {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	pub fn remove_forced(&self) {
+	pub fn remove_forced(&mut self) {
 		if !self.remove() {
 			self.get_parent_node().ifPresent(Node::remove);
 		}
@@ -565,7 +542,7 @@ impl Node {
 		return self.observers.contains(observer);
 	}
 
-	pub fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	pub fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -578,7 +555,7 @@ impl Node {
 		return false;
 	}
 
-	pub fn remove_comment(&self) -> com::github::javaparser::ast::node::Node {
+	pub fn remove_comment(&mut self) -> com::github::javaparser::ast::node::Node {
 		return self.set_comment(null as Comment)?;
 	}
 
@@ -603,7 +580,7 @@ impl Node {
 		return self;
 	}
 
-	pub fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	pub fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -626,7 +603,7 @@ impl Node {
 	}
 
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
-	pub fn find_compilation_unit(&self) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
 		if root_node instanceof CompilationUnit {
 			return Optional::of(root_node as CompilationUnit);
@@ -668,7 +645,7 @@ impl Node {
 		}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit"));
 	}
 
-	fn tree_iterator(&self, traversal: &TreeTraversal) -> /* Java */ java::util::Iterator /**/ {
+	fn tree_iterator(&self, traversal: &TreeTraversal) -> java::util::Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -681,77 +658,77 @@ impl Node {
 		}
 	}
 
-	fn tree_iterable(&self, traversal: &TreeTraversal) -> /* Java */ java::lang::Iterable /**/ {
+	fn tree_iterable(&self, traversal: &TreeTraversal) -> java::lang::Iterable {
 		return || self.tree_iterator(traversal)?;
 	}
 
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	pub fn stream(&self, traversal: &TreeTraversal) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream {
 		return StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false);
 	}
 
 	/// Make a stream of nodes using pre-order traversal.
-	pub fn stream(&self) -> /* Java */ java::util::stream::Stream /**/ {
+	pub fn stream(&self) -> java::util::stream::Stream {
 		return StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(TreeTraversal::Preorder)?, NONNULL | DISTINCT), false);
 	}
 
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	pub fn walk(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
-		for node in self.tree_iterable(traversal) {
+		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 
 	/// Walks the AST, calling the consumer for every node with pre-order traversal.
-	pub fn walk(&self, consumer: &/* Java */ java::util::function::Consumer /**/) {
-		self.walk(TreeTraversal::Preorder, consumer);
+	pub fn walk(&self, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+		self.walk(TreeTraversal::Preorder, consumer)?;
 	}
 
 	/// Walks the AST with pre-order traversal, calling the consumer for every node of type "nodeType".
-	pub fn walk<T>(&self, node_type: &/* Java */ java::lang::Class /**/, consumer: &/* Java */ java::util::function::Consumer /**/) {
+	pub fn walk<T>(&self, node_type: &java::lang::Class, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		self.walk(TreeTraversal::PREORDER, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				consumer.accept(&node_type.cast(node));
 			}
-		});
+		})?;
 	}
 
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	pub fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
-		self.walk(node_type, found::add);
+	pub fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add)?;
 		return found;
 	}
 
 	/// Walks the AST with specified traversal order, returning all nodes of type "nodeType".
-	pub fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/, traversal: &TreeTraversal) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
+	pub fn find_all<T>(&self, node_type: &java::lang::Class, traversal: &TreeTraversal) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
 		self.walk(traversal, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				found.add(&node_type.cast(node));
 			}
-		});
+		})?;
 		return found;
 	}
 
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType" that match the predicate.
-	pub fn find_all<T>(&self, node_type: &/* Java */ java::lang::Class /**/, predicate: &/* Java */ java::util::function::Predicate /**/) -> Vec<T> {
-		/* final */ let found: Vec<T> = ArrayList::new();
+	pub fn find_all<T>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::List {
+		/* final */ let found: List<T> = ArrayList::new();
 		self.walk(node_type, |n| {
 			if predicate.test(n) {
 				found.add(n);
 			}
-		});
+		})?;
 		return found;
 	}
 
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	pub fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &/* Java */ java::util::function::Function /**/) -> /* Java */ java::util::Optional /**/ {
-		for node in self.tree_iterable(traversal) {
+	pub fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional<T> = consumer.apply(node);
 			if result.isPresent() {
 				return result;
@@ -761,18 +738,18 @@ impl Node {
 	}
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" or empty() if none is found.
-	pub fn find_first<N>(&self, node_type: &/* Java */ java::lang::Class /**/) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_first<N>(&self, node_type: &java::lang::Class) -> java::util::Optional {
 		return self.find_first(TreeTraversal::PREORDER, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				return Optional::of(&node_type.cast(node));
 			}
 			return Optional::empty();
-		});
+		})?;
 	}
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" that matches "predicate" or empty() if none is
 	/// found.
-	pub fn find_first<N>(&self, node_type: &/* Java */ java::lang::Class /**/, predicate: &/* Java */ java::util::function::Predicate /**/) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_first<N>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::Optional {
 		return self.find_first(TreeTraversal::PREORDER, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				/* final */ let cast_node: N = node_type.cast(node);
@@ -781,13 +758,13 @@ impl Node {
 				}
 			}
 			return Optional::empty();
-		});
+		})?;
 	}
 
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	pub fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> java::util::Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -811,7 +788,7 @@ impl Node {
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
 	pub fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool {
-		return self != descendant && self.find_first(Node.class, |n| n == descendant).isPresent();
+		return self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent();
 	}
 
 	/*
@@ -842,7 +819,7 @@ impl Node {
 	}
 }
 
-impl /* Java */ java::lang::Cloneable /**/ for Node {}
+impl java::lang::Cloneable for Node {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for Node {}
 
@@ -853,6 +830,29 @@ impl com::github::javaparser::ast::visitor::visitable::Visitable for Node {}
 impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Node {}
 
 impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Node {}
+
+pub static NODE_BY_BEGIN_POSITION: java::util::Comparator = |a, b| {
+	if a.has_range() && b.has_range() {
+		return a.get_range().get().begin.compare_to(b.get_range().get().begin);
+	}
+	if a.has_range() || b.has_range() {
+		if a.has_range() {
+			return 1;
+		}
+		return -1;
+	}
+	return 0;
+};
+
+static prettyPrinterNoCommentsConfiguration: com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS));
+
+pub static SYMBOL_RESOLVER_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
+
+pub static LINE_SEPARATOR_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
+
+pub static PRINTER_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
+
+static PHANTOM_KEY: com::github::javaparser::ast::data_key::DataKey = Anon::new();
 
 /// Different registration mode for observers on nodes.
 pub enum ObserverRegistrationMode {
@@ -877,7 +877,7 @@ pub enum TreeTraversal {
 /// Performs a breadth-first node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Breadth-first_search">Breadth-first traversal</a>
 pub struct BreadthFirstIterator {
-	queue: /* Java */ java::util::Queue /**/,
+	queue: java::util::Queue,
 }
 
 impl BreadthFirstIterator {
@@ -896,11 +896,11 @@ impl BreadthFirstIterator {
 	}
 }
 
-impl /* Java */ java::util::Iterator /**/ for BreadthFirstIterator {}
+impl java::util::Iterator for BreadthFirstIterator {}
 
 /// Performs a simple traversal over all nodes that have the passed node as their parent.
 pub struct DirectChildrenIterator {
-	children_iterator: /* Java */ java::util::Iterator /**/,
+	children_iterator: java::util::Iterator,
 }
 
 impl DirectChildrenIterator {
@@ -917,7 +917,7 @@ impl DirectChildrenIterator {
 	}
 }
 
-impl /* Java */ java::util::Iterator /**/ for DirectChildrenIterator {}
+impl java::util::Iterator for DirectChildrenIterator {}
 
 /// Iterates over the parent of the node, then the parent's parent, then the parent's parent's parent, until running
 /// out of parents.
@@ -940,12 +940,12 @@ impl ParentsVisitor {
 	}
 }
 
-impl /* Java */ java::util::Iterator /**/ for ParentsVisitor {}
+impl java::util::Iterator for ParentsVisitor {}
 
 /// Performs a pre-order (or depth-first) node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Pre-order">Pre-order traversal</a>
 pub struct PreOrderIterator {
-	stack: /* Java */ java::util::Stack /**/,
+	stack: java::util::Stack,
 }
 
 impl PreOrderIterator {
@@ -959,7 +959,7 @@ impl PreOrderIterator {
 
 	pub fn next(&self) -> com::github::javaparser::ast::node::Node {
 		let next: Node = self.stack.pop();
-		let children: Vec<Node> = next.get_child_nodes();
+		let children: List<Node> = next.get_child_nodes();
 		{
 			let mut i: i32 = children.size() - 1;
 			while i >= 0 {
@@ -971,12 +971,12 @@ impl PreOrderIterator {
 	}
 }
 
-impl /* Java */ java::util::Iterator /**/ for PreOrderIterator {}
+impl java::util::Iterator for PreOrderIterator {}
 
 /// Performs a post-order (or leaves-first) node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Post-order">Post-order traversal</a>
 pub struct PostOrderIterator {
-	stack: /* Java */ java::util::Stack /**/,
+	stack: java::util::Stack,
 }
 
 impl PostOrderIterator {
@@ -1012,7 +1012,7 @@ impl PostOrderIterator {
 	}
 
 	fn expand(&self, state: &com::github::javaparser::ast::node::Level) {
-		let children: Vec<Node> = state.get_current().get_child_nodes();
+		let children: List<Node> = state.get_current().get_child_nodes();
 		if !children.isEmpty() {
 			self.stack.push(Level::new(children));
 		}
@@ -1020,19 +1020,19 @@ impl PostOrderIterator {
 	}
 }
 
-impl /* Java */ java::util::Iterator /**/ for PostOrderIterator {}
+impl java::util::Iterator for PostOrderIterator {}
 
 /// Represents a level in the traversal stack during the post-order iteration. A level consists of a list of
 /// siblings to be traversed, an index indicating the current node, and a flag to indicate if the current node
 /// has been expanded, i.e., if its children have been processed.
 struct Level {
-	nodes: Vec<com::github::javaparser::ast::node::Node>,
+	nodes: java::util::List,
 	index: i32 = 0,
 	expanded: bool = false,
 }
 
 impl Level {
-	pub fn new(nodes: Vec<com::github::javaparser::ast::node::Node>) -> com::github::javaparser::ast::node::Level {
+	pub fn new(nodes: &java::util::List) -> com::github::javaparser::ast::node::Level {
 		self.nodes = nodes;
 	}
 

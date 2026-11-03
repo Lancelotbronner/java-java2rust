@@ -6,9 +6,9 @@ use javaparser_core::com::github::javaparser::quality::NotNull;
 /// /// {@link VariableDeclarator} node.
 pub struct FieldInfo {
 	java: com::github::javaparser::ast::body::variable_declarator::VariableDeclarator,
-	name: String,
-	rust_type: String,
-	rust_initializer: String,
+	name: java::lang::String,
+	rust_type: java::lang::String,
+	rust_initializer: java::lang::String,
 }
 
 impl FieldInfo {
@@ -35,13 +35,13 @@ impl FieldInfo {
 		return e.is_method_call_expr() || e.is_object_creation_expr();
 	}
 
-	pub fn to_string(&self) -> String {
-		let type_: String = if self.rust_type != null { self.rust_type } else { self.java.get_type().to_string() };
+	pub fn to_string(&self) -> java::lang::String {
+		let r#type: String = if self.rust_type != null { self.rust_type } else { self.java.get_type().to_string()? };
 		let initializer: Expression = self.java.get_initializer().orElse(null);
 		if initializer == null || java2rust::field_info::FieldInfo::is_call_initializer(initializer) {
-			return "%s: %s".formatted(self.name, type_);
+			return "%s: %s".formatted(self.name, r#type);
 		}
-		let init: String = if self.rust_initializer == null { initializer.to_string() } else { self.rust_initializer };
-		return "%s: %s = %s".formatted(self.name, type_, init);
+		let init: String = if self.rust_initializer == null { initializer.to_string()? } else { self.rust_initializer };
+		return "%s: %s = %s".formatted(self.name, r#type, init);
 	}
 }

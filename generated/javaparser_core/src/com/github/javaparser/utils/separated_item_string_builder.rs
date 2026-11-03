@@ -2,21 +2,21 @@
 /// <br>Example: (1,2,3) which has prefix "(", separator ",", postfix ")" and the items 1 through 3.
 /// <p>Java 8 offers the very nice Collectors.joining(String, String, String) which does the same thing.
 pub struct SeparatedItemStringBuilder {
-	separator: String,
-	postfix: String,
+	separator: java::lang::String,
+	postfix: java::lang::String,
 	has_items: bool = false,
-	builder: /* Java */ java::lang::StringBuilder /**/,
+	builder: java::lang::StringBuilder,
 }
 
 impl SeparatedItemStringBuilder {
-	pub fn new(prefix: String, separator: String, postfix: String) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
+	pub fn new(prefix: &java::lang::String, separator: &java::lang::String, postfix: &java::lang::String) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
 		self.builder = StringBuilder::new(prefix);
 		self.separator = separator;
 		self.postfix = postfix;
 	}
 
 	/// Add one item. Either pass a string, or a format for String.format and corresponding arguments.
-	pub fn append(&mut self, format: &/* Java */ java::lang::CharSequence /**/, args: &[()]) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
+	pub fn append(&mut self, format: &java::lang::CharSequence, args: &[java::lang::Object]) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
 		if self.has_items {
 			self.builder.append(self.separator);
 		}
@@ -30,7 +30,7 @@ impl SeparatedItemStringBuilder {
 	}
 
 	/// Convert the builder into its final string representation.
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		// This order of toStringing avoids debuggers from making a mess.
 		return self.builder.toString() + self.postfix;
 	}

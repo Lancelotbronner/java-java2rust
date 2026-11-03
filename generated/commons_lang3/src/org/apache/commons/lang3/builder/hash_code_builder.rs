@@ -74,11 +74,9 @@ pub struct HashCodeBuilder {
 }
 
 impl HashCodeBuilder {
-	static DEFAULT_INITIAL_VALUE: i32 = 17;
+	const DEFAULT_INITIAL_VALUE: i32 = 17;
 
-	static DEFAULT_MULTIPLIER_VALUE: i32 = 37;
-
-	static REGISTRY: /* Java */ java::lang::ThreadLocal /**/ = ThreadLocal::withInitial(HashSet::new);
+	const DEFAULT_MULTIPLIER_VALUE: i32 = 37;
 
 	/*
 	     * NOTE: we cannot store the actual objects in a HashSet, as that would use the very hashCode()
@@ -99,7 +97,7 @@ impl HashCodeBuilder {
 	/// Gets the registry of objects being traversed by the reflection methods in the current thread.
 	/// @return Set the registry of objects being traversed
 	/// @since 2.3
-	fn get_registry() -> HashSet<org::apache::commons::lang3::builder::i_d_key::IDKey> {
+	fn get_registry() -> java::util::Set {
 		return self.REGISTRY.get();
 	}
 
@@ -109,8 +107,8 @@ impl HashCodeBuilder {
 	/// The object to lookup in the registry.
 	/// @return boolean {@code true} if the registry contains the given object.
 	/// @since 2.3
-	fn is_registered(value: ()) -> bool {
-		/* final */ let registry: HashSet<IDKey> = org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
+	fn is_registered(value: &java::lang::Object) -> bool {
+		/* final */ let registry: Set<IDKey> = org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		return registry != null && registry.contains(IDKey::new(value));
 	}
 
@@ -125,7 +123,7 @@ impl HashCodeBuilder {
 	/// whether to use transient fields
 	/// @param excludeFields
 	/// Collection of String field names to exclude from use in calculation of hash code
-	fn reflection_append(object: (), clazz: &/* Java */ java::lang::Class /**/, builder: &org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder, use_transients: bool, exclude_fields: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn reflection_append(object: &java::lang::Object, clazz: &java::lang::Class, builder: &org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder, use_transients: bool, exclude_fields: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		if org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::is_registered(object) {
 			return;
 		}
@@ -182,7 +180,7 @@ impl HashCodeBuilder {
 	/// @throws IllegalArgumentException
 	/// if the number is zero or even
 	/// @see HashCodeExclude
-	pub fn reflection_hash_code(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: ()) -> i32 {
+	pub fn reflection_hash_code(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: &java::lang::Object) -> i32 {
 		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(initial_non_zero_odd_number, multiplier_non_zero_odd_number, object, false, null);
 	}
 
@@ -218,7 +216,7 @@ impl HashCodeBuilder {
 	/// @throws IllegalArgumentException
 	/// if the number is zero or even
 	/// @see HashCodeExclude
-	pub fn reflection_hash_code(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: (), test_transients: bool) -> i32 {
+	pub fn reflection_hash_code(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: &java::lang::Object, test_transients: bool) -> i32 {
 		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(initial_non_zero_odd_number, multiplier_non_zero_odd_number, object, test_transients, null);
 	}
 
@@ -262,7 +260,7 @@ impl HashCodeBuilder {
 	/// if the number is zero or even
 	/// @see HashCodeExclude
 	/// @since 2.0
-	pub fn reflection_hash_code<T>(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: T, test_transients: bool, reflect_up_to_class: &/* Java */ java::lang::Class /**/, exclude_fields: &[String]) -> i32 {
+	pub fn reflection_hash_code<T>(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: T, test_transients: bool, reflect_up_to_class: &java::lang::Class, exclude_fields: &[java::lang::String]) -> i32 {
 		Objects::requireNonNull(object, "object");
 		/* final */ let builder: HashCodeBuilder = HashCodeBuilder::new(initial_non_zero_odd_number, multiplier_non_zero_odd_number);
 		let mut clazz: Class<?> = object.getClass();
@@ -299,7 +297,7 @@ impl HashCodeBuilder {
 	/// @throws NullPointerException
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
-	pub fn reflection_hash_code(object: (), test_transients: bool) -> i32 {
+	pub fn reflection_hash_code(object: &java::lang::Object, test_transients: bool) -> i32 {
 		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, test_transients, null)?;
 	}
 
@@ -328,7 +326,7 @@ impl HashCodeBuilder {
 	/// @throws NullPointerException
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
-	pub fn reflection_hash_code(object: (), exclude_fields: &/* Java */ java::util::Collection /**/) -> i32 {
+	pub fn reflection_hash_code(object: &java::lang::Object, exclude_fields: &java::util::Collection) -> i32 {
 		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(object, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
@@ -357,14 +355,14 @@ impl HashCodeBuilder {
 	/// @throws NullPointerException
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
-	pub fn reflection_hash_code(object: (), exclude_fields: &[String]) -> i32 {
+	pub fn reflection_hash_code(object: &java::lang::Object, exclude_fields: &[java::lang::String]) -> i32 {
 		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, false, null, exclude_fields)?;
 	}
 
 	/// Registers the given object. Used by the reflection methods to avoid infinite loops.
 	/// @param value
 	/// The object to register.
-	fn register(value: ()) {
+	fn register(value: &java::lang::Object) {
 		org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry().add(IDKey::new(value));
 	}
 
@@ -375,8 +373,8 @@ impl HashCodeBuilder {
 	/// @param value
 	/// The object to unregister.
 	/// @since 2.3
-	fn unregister(value: ()) {
-		/* final */ let registry: HashSet<IDKey> = org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
+	fn unregister(value: &java::lang::Object) {
+		/* final */ let registry: Set<IDKey> = org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		registry.remove(IDKey::new(value));
 		if registry.isEmpty() {
 			self.REGISTRY.remove();
@@ -483,7 +481,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the double to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&self, value: f64) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: f64) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		return self.append(&Double::doubleToLongBits(value));
 	}
 
@@ -582,7 +580,7 @@ impl HashCodeBuilder {
 	/// @param object
 	/// the Object to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, object: ()) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, object: &java::lang::Object) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if object == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else if ObjectUtils::is_array(object) {
@@ -599,7 +597,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[()]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[java::lang::Object]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -637,27 +635,27 @@ impl HashCodeBuilder {
 	/// Append a {@code hashCode} for an array.
 	/// @param object
 	/// the array to add to the {@code hashCode}
-	fn append_array(&self, object: ()) {
+	fn append_array(&mut self, object: &java::lang::Object) {
 		// This handles multidimensional arrays
 		if object instanceof [i64; _] {
 			.append(object as [i64; _]);
 		} else if object instanceof [i32; _] {
 			self.append(object as [i32; _]);
 		} else if object instanceof [i16; _] {
-			self.append(object as [i16; _]);
+			.append(object as [i16; _]);
 		} else if object instanceof [char; _] {
-			self.append(object as [char; _]);
+			.append(object as [char; _]);
 		} else if object instanceof [i8; _] {
-			.append(object as [i8; _]);
+			self.append(object as [i8; _]);
 		} else if object instanceof [f64; _] {
 			self.append(object as [f64; _]);
 		} else if object instanceof [f32; _] {
-			.append(object as [f32; _]);
+			self.append(object as [f32; _]);
 		} else if object instanceof [bool; _] {
 			self.append(object as [bool; _]);
 		} else {
 			// Not an array of primitives
-			self.append(object as [(); _]);
+			self.append(object as [Object; _]);
 		}
 	}
 
@@ -674,13 +672,13 @@ impl HashCodeBuilder {
 	/// Returns the computed {@code hashCode}.
 	/// @return {@code hashCode} based on the fields appended
 	/// @since 3.0
-	pub fn build(&self) -> i32 {
+	pub fn build(&self) -> java::lang::Integer {
 		return Integer::valueOf(&self.to_hash_code());
 	}
 
 	/// Implements equals using the hash code.
 	/// @since 3.13.0
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -708,3 +706,5 @@ impl HashCodeBuilder {
 }
 
 impl org::apache::commons::lang3::builder::builder::Builder for HashCodeBuilder {}
+
+static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(HashSet::new);

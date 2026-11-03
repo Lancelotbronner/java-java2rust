@@ -14,7 +14,7 @@ pub trait NodeWithArguments<N: com::github::javaparser::ast::node::Node> {
 		return self.get_arguments().get(i);
 	}
 
-	fn add_argument(&self, arg: String) -> N {
+	fn add_argument(&self, arg: &java::lang::String) -> N {
 		return self.add_argument(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_expression(arg));
 	}
 
@@ -40,7 +40,7 @@ pub trait NodeWithArguments<N: com::github::javaparser::ast::node::Node> {
 	     * list, after converting the argument using the given {@code converter}
 	     * function.
 	     */
-	fn get_argument_position(&self, argument: &com::github::javaparser::ast::expr::expression::Expression, converter: &/* Java */ java::util::function::Function /**/) -> i32 {
+	fn get_argument_position(&self, argument: &com::github::javaparser::ast::expr::expression::Expression, converter: &java::util::function::Function) -> i32 {
 		if argument == null {
 			return Err(IllegalStateException::new());
 		}

@@ -18,7 +18,7 @@ impl Navigator {
 	fn new() -> com::github::javaparser::resolution::navigator::Navigator {// prevent instantiation
 	}
 
-	pub fn demand_class(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn demand_class(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		let cd: ClassOrInterfaceDeclaration = com::github::javaparser::resolution::navigator::Navigator::demand_class_or_interface(cu, qualified_name);
 		if cd.is_interface() {
 			return Err(IllegalStateException::new("Type is not a class"));
@@ -26,7 +26,7 @@ impl Navigator {
 		return cd;
 	}
 
-	pub fn demand_class_or_interface(compilation_unit: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn demand_class_or_interface(compilation_unit: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		return com::github::javaparser::resolution::navigator::Navigator::find_type(compilation_unit, qualified_name).map(|res| res.to_class_or_interface_declaration().orElseThrow(|| IllegalStateException::new(format!("Type is not a class or an interface, it is {a0 = res.getClass().getCanonicalName()}")))).orElseThrow(|| IllegalStateException::new(format!("No type named '{qualified_name}'found")));
 	}
 
@@ -56,7 +56,7 @@ impl Navigator {
 		return found;
 	}
 
-	pub fn demand_enum(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	pub fn demand_enum(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		let res: Optional<TypeDeclaration<?>> = com::github::javaparser::resolution::navigator::Navigator::find_type(cu, qualified_name);
 		if !res.isPresent() {
 			return Err(IllegalStateException::new("No type found"));
@@ -67,7 +67,7 @@ impl Navigator {
 		return res.get() as EnumDeclaration;
 	}
 
-	pub fn demand_field(cd: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, name: String) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+	pub fn demand_field(cd: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, name: &java::lang::String) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		for bd in cd.get_members() {
 			if bd instanceof FieldDeclaration {
 				let fd: FieldDeclaration = bd as FieldDeclaration;
@@ -81,7 +81,7 @@ impl Navigator {
 		return Err(IllegalStateException::new("No field with given name"));
 	}
 
-	pub fn demand_interface(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn demand_interface(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		let cd: ClassOrInterfaceDeclaration = com::github::javaparser::resolution::navigator::Navigator::demand_class_or_interface(cu, qualified_name);
 		if !cd.is_interface() {
 			return Err(IllegalStateException::new("Type is not an interface"));
@@ -89,7 +89,7 @@ impl Navigator {
 		return cd;
 	}
 
-	pub fn demand_method(cd: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, name: String) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	pub fn demand_method(cd: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, name: &java::lang::String) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let mut found: MethodDeclaration = null;
 		for bd in cd.get_members() {
 			if bd instanceof MethodDeclaration {
@@ -108,8 +108,8 @@ impl Navigator {
 		return found;
 	}
 
-	pub fn demand_node_of_given_class<N>(node: &com::github::javaparser::ast::node::Node, clazz: &/* Java */ java::lang::Class /**/) -> N {
-		return node.find_first(clazz).orElseThrow(IllegalArgumentException::new);
+	pub fn demand_node_of_given_class<N>(node: &com::github::javaparser::ast::node::Node, clazz: &java::lang::Class) -> N {
+		return node.find_first(clazz)?.orElseThrow(IllegalArgumentException::new);
 	}
 
 	pub fn demand_parent_node(node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node::Node {
@@ -119,7 +119,7 @@ impl Navigator {
 	/// Traverses the parent chain starting at {@code node} and returns the
 	/// first Node that returns make {@code isAcceptedParentNode} evaluate to
 	/// {@code true}.
-	pub fn demand_parent_node(node: &com::github::javaparser::ast::node::Node, is_accepted_parent_node: &/* Java */ java::util::function::Predicate /**/) -> com::github::javaparser::ast::node::Node {
+	pub fn demand_parent_node(node: &com::github::javaparser::ast::node::Node, is_accepted_parent_node: &java::util::function::Predicate) -> com::github::javaparser::ast::node::Node {
 		let mut parent: Node = node;
 		loop {
 			parent = com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
@@ -131,37 +131,37 @@ impl Navigator {
 	}
 
 	pub fn demand_return_stmt(method: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		return com::github::javaparser::resolution::navigator::Navigator::demand_node_of_given_class(method, ReturnStmt.class);
+		return com::github::javaparser::resolution::navigator::Navigator::demand_node_of_given_class(method, ReturnStmt.class)?;
 	}
 
 	pub fn demand_switch(node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
 		return com::github::javaparser::resolution::navigator::Navigator::find_switch_helper(node).orElseThrow(IllegalArgumentException::new);
 	}
 
-	pub fn demand_variable_declaration(node: &com::github::javaparser::ast::node::Node, name: String) -> /* Java */ java::util::Optional /**/ {
-		return node.find_first(VariableDeclarator.class, |n| n.get_name_as_string().equals(name));
+	pub fn demand_variable_declaration(node: &com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::util::Optional {
+		return node.find_first(VariableDeclarator.class, |n| n.get_name_as_string().equals(name))?;
 	}
 
-	pub fn find_method_call(node: &com::github::javaparser::ast::node::Node, method_name: String) -> /* Java */ java::util::Optional /**/ {
-		return node.find_first(MethodCallExpr.class, |n| n.get_name_as_string().equals(method_name));
+	pub fn find_method_call(node: &com::github::javaparser::ast::node::Node, method_name: &java::lang::String) -> java::util::Optional {
+		return node.find_first(MethodCallExpr.class, |n| n.get_name_as_string().equals(method_name))?;
 	}
 
-	pub fn find_name_expression(node: &com::github::javaparser::ast::node::Node, name: String) -> /* Java */ java::util::Optional /**/ {
-		return node.find_first(NameExpr.class, |n| n.get_name_as_string().equals(name));
+	pub fn find_name_expression(node: &com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::util::Optional {
+		return node.find_first(NameExpr.class, |n| n.get_name_as_string().equals(name))?;
 	}
 
 	/// @deprecated Use {@link #demandNodeOfGivenClass(Node, Class)}
-	pub fn find_node_of_given_class<N>(node: &com::github::javaparser::ast::node::Node, clazz: &/* Java */ java::lang::Class /**/) -> N {
-		return com::github::javaparser::resolution::navigator::Navigator::demand_node_of_given_class(node, clazz);
+	pub fn find_node_of_given_class<N>(node: &com::github::javaparser::ast::node::Node, clazz: &java::lang::Class) -> N {
+		return com::github::javaparser::resolution::navigator::Navigator::demand_node_of_given_class(node, clazz)?;
 	}
 
 	/// @deprecated Use {@link #demandReturnStmt(MethodDeclaration)}
 	pub fn find_return_stmt(method: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		return com::github::javaparser::resolution::navigator::Navigator::demand_return_stmt(method);
+		return com::github::javaparser::resolution::navigator::Navigator::demand_return_stmt(method)?;
 	}
 
-	pub fn find_simple_name(node: &com::github::javaparser::ast::node::Node, name: String) -> /* Java */ java::util::Optional /**/ {
-		return node.find_first(SimpleName.class, |n| n.as_string().equals(name));
+	pub fn find_simple_name(node: &com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::util::Optional {
+		return node.find_first(SimpleName.class, |n| n.as_string().equals(name))?;
 	}
 
 	/// @deprecated Use {@link #demandSwitch(Node)}
@@ -169,58 +169,58 @@ impl Navigator {
 		return com::github::javaparser::resolution::navigator::Navigator::demand_switch(node);
 	}
 
-	fn find_switch_helper(node: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Optional /**/ {
+	fn find_switch_helper(node: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		if node instanceof SwitchStmt {
 			return Optional::of(node as SwitchStmt);
 		}
-		return node.find_first(SwitchStmt.class);
+		return node.find_first(SwitchStmt.class)?;
 	}
 
 	/// Looks among the type declared in the Compilation Unit for one having the specified name.
 	/// The name can be qualified with respect to the compilation unit. For example, if the compilation
 	/// unit is in package a.b; and it contains two top level classes named C and D, with class E being defined inside D
 	/// then the qualifiedName that can be resolved are "C", "D", and "D.E".
-	pub fn find_type(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: String) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_type(cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> java::util::Optional {
 		if cu.get_types().is_empty() {
 			return Optional::empty();
 		}
 		/* final */ let type_name: String = com::github::javaparser::resolution::navigator::Navigator::get_outer_type_name(qualified_name);
-		let type_: Optional<TypeDeclaration<?>> = cu.get_types().stream().filter(|t| t.get_name().get_id().equals(type_name)).findFirst();
+		let r#type: Optional<TypeDeclaration<?>> = cu.get_types().stream().filter(|t| t.get_name().get_id().equals(type_name)).findFirst();
 		/* final */ let inner_type_name: String = com::github::javaparser::resolution::navigator::Navigator::get_inner_type_name(qualified_name);
-		if type_.isPresent() && !inner_type_name.isEmpty() {
-			return com::github::javaparser::resolution::navigator::Navigator::find_type(&type_.get(), inner_type_name);
+		if r#type.isPresent() && !inner_type_name.isEmpty() {
+			return com::github::javaparser::resolution::navigator::Navigator::find_type(&r#type.get(), inner_type_name);
 		}
-		return type_;
+		return r#type;
 	}
 
 	/// Looks among the type declared in the TypeDeclaration for one having the specified name.
 	/// The name can be qualified with respect to the TypeDeclaration. For example, if the class declaration defines
 	/// class D and class D contains an internal class named E then the qualifiedName that can be resolved are "D", and
 	/// "D.E".
-	pub fn find_type(td: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, qualified_name: String) -> /* Java */ java::util::Optional /**/ {
+	pub fn find_type(td: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, qualified_name: &java::lang::String) -> java::util::Optional {
 		/* final */ let type_name: String = com::github::javaparser::resolution::navigator::Navigator::get_outer_type_name(qualified_name);
-		let mut type_: Optional<TypeDeclaration<?>> = Optional::empty();
+		let mut r#type: Optional<TypeDeclaration<?>> = Optional::empty();
 		for n in td.get_members() {
 			if n instanceof TypeDeclaration && (n as TypeDeclaration<?>).get_name().get_id().equals(type_name) {
-				type_ = Optional::of(n as TypeDeclaration<?>);
+				r#type = Optional::of(n as TypeDeclaration<?>);
 				break;
 			}
 		}
 		/* final */ let inner_type_name: String = com::github::javaparser::resolution::navigator::Navigator::get_inner_type_name(qualified_name);
-		if type_.isPresent() && !inner_type_name.isEmpty() {
-			return com::github::javaparser::resolution::navigator::Navigator::find_type(&type_.get(), inner_type_name);
+		if r#type.isPresent() && !inner_type_name.isEmpty() {
+			return com::github::javaparser::resolution::navigator::Navigator::find_type(&r#type.get(), inner_type_name);
 		}
-		return type_;
+		return r#type;
 	}
 
-	fn get_inner_type_name(qualified_name: String) -> String {
+	fn get_inner_type_name(qualified_name: &java::lang::String) -> java::lang::String {
 		if qualified_name.contains(".") {
 			return qualified_name.split("\\.", 2)[1];
 		}
 		return "";
 	}
 
-	fn get_outer_type_name(qualified_name: String) -> String {
+	fn get_outer_type_name(qualified_name: &java::lang::String) -> java::lang::String {
 		return qualified_name.split("\\.", 2)[0];
 	}
 

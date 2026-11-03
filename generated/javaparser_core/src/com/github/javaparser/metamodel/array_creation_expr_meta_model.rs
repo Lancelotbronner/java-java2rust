@@ -15,7 +15,7 @@ pub struct ArrayCreationExprMetaModel {
 }
 
 impl ArrayCreationExprMetaModel {
-	fn new(super_base_node_meta_model: &/* Java */ java::util::Optional /**/) -> com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel {
 		super(super_base_node_meta_model, ArrayCreationExpr.class, "ArrayCreationExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -8,23 +8,23 @@ use java::util::Optional;
 /// @author Federico Tomassetti
 pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
 	/// The package name of the declaring type.
-	fn get_package_name(&self) -> String {
+	fn get_package_name(&self) -> java::lang::String {
 		return self.declaring_type().get_package_name();
 	}
 
 	/// The class(es) wrapping the declaring type.
-	fn get_class_name(&self) -> String {
+	fn get_class_name(&self) -> java::lang::String {
 		return self.declaring_type().get_class_name();
 	}
 
 	/// The qualified name of the method composed by the qualfied name of the declaring type
 	/// followed by a dot and the name of the method.
-	fn get_qualified_name(&self) -> String {
+	fn get_qualified_name(&self) -> java::lang::String {
 		return format!("{a0 = self.declaring_type().get_qualified_name()}.{a1 = self.get_name()}");
 	}
 
 	/// The signature of the method.
-	fn get_signature(&self) -> String {
+	fn get_signature(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(&self.get_name());
 		sb.append("(");
@@ -40,7 +40,7 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 
 	/// The qualified signature of the method. It is composed by the qualified name of the declaring type
 	/// followed by the signature of the method.
-	fn get_qualified_signature(&self) -> String {
+	fn get_qualified_signature(&self) -> java::lang::String {
 		return format!("{a0 = self.declaring_type().get_id()}.{a1 = self.get_signature()}");
 	}
 
@@ -66,11 +66,11 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 	/*
 	     * Returns the list of formal parameter types
 	     */
-	fn formal_parameter_types(&self) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	fn formal_parameter_types(&self) -> java::util::List {
 		if self.get_number_of_params() == 0 {
 			return Collections::emptyList();
 		}
-		let types: Vec<ResolvedType> = ArrayList::new();
+		let types: List<ResolvedType> = ArrayList::new();
 		for i in 0..self.get_number_of_params() {
 			types.add(&self.get_param(i).get_type());
 		}
@@ -86,7 +86,7 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 		return self.get_param(self.get_number_of_params() - 1).is_variadic();
 	}
 
-	fn find_type_parameter(&self, name: String) -> /* Java */ java::util::Optional /**/ {
+	fn find_type_parameter(&self, name: &java::lang::String) -> java::util::Optional {
 		for tp in self.get_type_parameters() {
 			if tp.get_name().equals(name) {
 				return Optional::of(tp);
@@ -104,11 +104,11 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 	/// @throws UnsupportedOperationException for those types of methods of constructor that do not declare exceptions
 	fn get_specified_exception(&self, index: i32) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
-	fn get_specified_exceptions(&self) -> Vec<com::github::javaparser::resolution::types::resolved_type::ResolvedType> {
+	fn get_specified_exceptions(&self) -> java::util::List {
 		if self.get_number_of_specified_exceptions() == 0 {
 			return Collections::emptyList();
 		}
-		let exceptions: Vec<ResolvedType> = ArrayList::new();
+		let exceptions: List<ResolvedType> = ArrayList::new();
 		for i in 0..self.get_number_of_specified_exceptions() {
 			exceptions.add(&self.get_specified_exception(i));
 		}

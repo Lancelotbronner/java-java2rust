@@ -40,13 +40,13 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 		if variables.is_empty() {
 			return Err(AssertionError::new("There is no common type since there are no variables."));
 		}
-		let type_: Type = variables.get(0).get_type();
+		let r#type: Type = variables.get(0).get_type();
 		for i in 1..variables.size() {
-			if !variables.get(i).get_type().equals(type_) {
+			if !variables.get(i).get_type().equals(r#type) {
 				return Err(AssertionError::new("The variables do not have a common type."));
 			}
 		}
-		return type_;
+		return r#type;
 	}
 
 	/// Returns the element type.
@@ -59,13 +59,13 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 		if variables.is_empty() {
 			return Err(AssertionError::new("There is no element type since there are no variables."));
 		}
-		let type_: Type = variables.get(0).get_type().get_element_type();
+		let r#type: Type = variables.get(0).get_type().get_element_type();
 		for i in 1..variables.size() {
-			if !variables.get(i).get_type().get_element_type().equals(type_) {
+			if !variables.get(i).get_type().get_element_type().equals(r#type) {
 				return Err(AssertionError::new("The variables do not have a common type."));
 			}
 		}
-		return type_;
+		return r#type;
 	}
 
 	/// Sets the type of all variables.
@@ -85,11 +85,11 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 	/// <br>For {@code int a,b,c,d;} this is also int.
 	/// <br>For {@code int a,b[],c;} this is also int.
 	/// <br>For {@code int[] a[][],b[],c[][];} this is int[][].
-	fn get_maximum_common_type(&self) -> /* Java */ java::util::Optional /**/ {
+	fn get_maximum_common_type(&self) -> java::util::Optional {
 		return com::github::javaparser::ast::node_types::node_with_variables::NodeWithVariables::calculate_maximum_common_type(&self.get_variables().stream().map(|v| v.get_type()).collect(&Collectors::toList()));
 	}
 
-	fn calculate_maximum_common_type(types: Vec<com::github::javaparser::ast::type::type::Type>) -> /* Java */ java::util::Optional /**/ {
+	fn calculate_maximum_common_type(types: &java::util::List) -> java::util::Optional {
 		let helper: Helper = Helper::new();
 		let mut level: i32 = 0;
 		let mut keep_going: bool = true;
@@ -99,7 +99,7 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 			// Now, given that equality on nodes consider the position the simplest way is to compare
 			// the pretty-printed string got for a node. We just check all them are the same and if they
 			// are we just just is not null
-			let values: [(); _] = types.stream().map(|v| {
+			let values: [Object; _] = types.stream().map(|v| {
 				let t: Optional<Type> = helper.to_array_level(v, current_level);
 				return t.map(Node::toString).orElse(null);
 			}).distinct().toArray();
@@ -120,16 +120,16 @@ impl Helper {
 	// From the implementation point of view we start from the actual type and we remove how many array
 	// levels as needed to get the target level of arrays
 	// It returns null if the type has less array levels then the desired target
-	fn to_array_level(&self, type_: &mut com::github::javaparser::ast::type::type::Type, level: i32) -> /* Java */ java::util::Optional /**/ {
-		if level > type_.get_array_level() {
+	fn to_array_level(&self, r#type: &mut com::github::javaparser::ast::type::type::Type, level: i32) -> java::util::Optional {
+		if level > r#type.get_array_level() {
 			return Optional::empty();
 		}
 		for i in ((level + 1)..(type.getArrayLevel() + 1)).rev() {
-			if !(type_ instanceof ArrayType) {
+			if !(r#type instanceof ArrayType) {
 				return Optional::empty();
 			}
-			type_ = (type_ as ArrayType).get_component_type();
+			r#type = (r#type as ArrayType).get_component_type();
 		}
-		return Optional::of(type_);
+		return Optional::of(r#type);
 	}
 }

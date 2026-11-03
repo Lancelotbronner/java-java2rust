@@ -15,22 +15,18 @@ use java::util::stream::Collectors;
 struct JavadocParser;
 
 impl JavadocParser {
-	static BLOCK_TAG_PREFIX: String = "@";
-
-	static BLOCK_PATTERN: /* Java */ java::util::regex::Pattern /**/ = Pattern::compile(format!("^\\s*{a0 = BLOCK_TAG_PREFIX}"), Pattern::MULTILINE);
-
 	pub fn parse(comment: &com::github::javaparser::ast::comments::javadoc_comment::JavadocComment) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return com::github::javaparser::javadoc_parser::JavadocParser::parse(&comment.get_content(), &comment.is_markdown_comment());
 	}
 
-	pub fn parse(comment_content: String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+	pub fn parse(comment_content: &java::lang::String) -> com::github::javaparser::javadoc::javadoc::Javadoc {
 		return com::github::javaparser::javadoc_parser::JavadocParser::parse(comment_content, false);
 	}
 
-	pub fn parse(comment_content: String, is_markdown_comment: bool) -> com::github::javaparser::javadoc::javadoc::Javadoc {
-		let clean_lines: Vec<String> = com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, LineSeparator::SYSTEM), is_markdown_comment);
+	pub fn parse(comment_content: &java::lang::String, is_markdown_comment: bool) -> com::github::javaparser::javadoc::javadoc::Javadoc {
+		let clean_lines: List<String> = com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, LineSeparator::SYSTEM), is_markdown_comment);
 		let index_of_first_block_tag: i32 = clean_lines.stream().filter(JavadocParser::isABlockLine).map(cleanLines::indexOf).findFirst().orElse(-1);
-		let mut block_lines: Vec<String>;
+		let mut block_lines: List<String>;
 		let mut description_text: String;
 		if index_of_first_block_tag == -1 {
 			description_text = com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&LineSeparator::SYSTEM.as_raw_string(), clean_lines));
@@ -50,30 +46,30 @@ impl JavadocParser {
 		return document;
 	}
 
-	fn parse_block_tag(mut line: String) -> com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	fn parse_block_tag(line: &mut java::lang::String) -> com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
 		line = line.trim().substring(1);
 		let tag_name: String = com::github::javaparser::utils::utils::Utils::next_word(line);
 		let rest: String = line.substring(&tag_name.length()).trim();
 		return JavadocBlockTag::new(tag_name, rest);
 	}
 
-	fn is_a_block_line(line: String) -> bool {
+	fn is_a_block_line(line: &java::lang::String) -> bool {
 		return line.trim().startsWith(self.BLOCK_TAG_PREFIX);
 	}
 
-	fn trim_right(mut string: String) -> String {
+	fn trim_right(string: &mut java::lang::String) -> java::lang::String {
 		while !string.isEmpty() && Character::isWhitespace(&string.charAt(string.length() - 1)) {
 			string = string.substring(0, string.length() - 1);
 		}
 		return string;
 	}
 
-	fn clean_lines(content: String, is_markdown_comment: bool) -> Vec<String> {
+	fn clean_lines(content: &java::lang::String, is_markdown_comment: bool) -> java::util::List {
 		let lines: [String; _] = content.split(&LineSeparator::SYSTEM.as_raw_string());
 		if lines.length == 0 {
 			return Collections::emptyList();
 		}
-		let mut cleaned_lines: Vec<String> = Arrays::stream(lines).map(|l| {
+		let mut cleaned_lines: List<String> = Arrays::stream(lines).map(|l| {
 			let asterisk_or_last_md_slash_index: i32 = com::github::javaparser::javadoc_parser::JavadocParser::starts_with_asterisk_or_md_slash(l);
 			if asterisk_or_last_md_slash_index == -1 {
 				return l;
@@ -106,7 +102,7 @@ impl JavadocParser {
 	/// For markdown comments where lines start with ///, this would be the index of the third /. This is used to strip
 	/// the relevant prefix string when cleaning lines as part of the Javadoc parsing process.
 	/// It is made visible for testing
-	fn starts_with_asterisk_or_md_slash(line: String) -> i32 {
+	fn starts_with_asterisk_or_md_slash(line: &java::lang::String) -> i32 {
 		{
 			let mut i: i32 = 0;
 			let mut md_slash_count: i32 = 0;
@@ -129,3 +125,7 @@ impl JavadocParser {
 		return -1;
 	}
 }
+
+static BLOCK_TAG_PREFIX: java::lang::String = "@";
+
+static BLOCK_PATTERN: java::util::regex::Pattern = Pattern::compile(format!("^\\s*{a0 = BLOCK_TAG_PREFIX}"), Pattern::MULTILINE);

@@ -432,7 +432,7 @@ impl com::github::javaparser::ast::validator::language_level_validations::chunks
 }
 
 impl UnderscoreKeywordValidator {
-	fn validate_identifier(n: &com::github::javaparser::ast::node::Node, id: String, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn validate_identifier(n: &com::github::javaparser::ast::node::Node, id: &java::lang::String, arg: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if "_".equals(id) {
 			arg.report(n, "'_' is a reserved keyword.");
 		}
@@ -445,4 +445,4 @@ impl com::github::javaparser::ast::validator::validator::Validator for Underscor
 
 impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for UnderscoreKeywordValidator {}
 
-impl /* Java */ java::util::function::BiConsumer /**/ for UnderscoreKeywordValidator {}
+impl java::util::function::BiConsumer for UnderscoreKeywordValidator {}

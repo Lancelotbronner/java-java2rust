@@ -76,10 +76,10 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	fn set_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)nullnull
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)nullnull
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self)nullnull
 	/// @return pretty printed source code for this node and its children.
@@ -155,8 +155,8 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self)nullnull
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -174,7 +174,7 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&self)nullnull
+	fn remove_forced(&mut self)nullnull
 	fn get_parent_node_for_children(&self)nullnull
 	fn set_as_parent_node_of(&self, child_node: null)nullnull
 	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
@@ -187,8 +187,8 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&self)nullnull
-	fn remove_comment(&self)nullnull
+	fn remove(&mut self)nullnull
+	fn remove_comment(&mut self)nullnull
 	fn clone(&self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration { self.accept(CloneVisitor::new(), null) as ImportDeclaration }
 	fn get_meta_model(&self) -> com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel { JavaParserMetaModel::importDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
@@ -196,7 +196,7 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -324,12 +324,12 @@ impl ImportDeclaration {
 		this(null, Name::new(), false, false, false);
 	}
 
-	pub fn new(name: String, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		// create an import declaration of the form ‘x.*’.
 		this(null, &com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) }, is_module);
 	}
 
-	pub fn new(name: String, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		// create an import declaration of the form ‘x.*’.
 		this(null, &com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) });
 	}
@@ -360,12 +360,12 @@ impl ImportDeclaration {
 	}
 
 	/// Returns true if the specified name is qualified
-	fn is_qualified(name: String) -> bool {
+	fn is_qualified(name: &java::lang::String) -> bool {
 		return name != null & name.indexOf(".") >= 0;
 	}
 
 	/// Returns true if the specified name has an asterisk
-	fn has_asterisk(name: String) -> bool {
+	fn has_asterisk(name: &java::lang::String) -> bool {
 		return name != null & name.endsWith("*");
 	}
 
@@ -373,7 +373,7 @@ impl ImportDeclaration {
 	/// The name can have a qualifier.
 	/// For example, the java.util.Map class would have a qualifier ‘java.util’ and an identifier ‘name’
 	/// and the qualifier would have a qualifier ‘java’ and an identifier ‘util’ and so on.
-	fn get_name_from_string(mut name: String) -> com::github::javaparser::ast::expr::name::Name {
+	fn get_name_from_string(name: &mut java::lang::String) -> com::github::javaparser::ast::expr::name::Name {
 		if !com::github::javaparser::ast::import_declaration::ImportDeclaration::is_qualified(name) {
 			return Name::new(name);
 		}
@@ -387,7 +387,7 @@ impl ImportDeclaration {
 
 impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ImportDeclaration {}
 
-impl /* Java */ java::lang::Cloneable /**/ for ImportDeclaration {}
+impl java::lang::Cloneable for ImportDeclaration {}
 
 impl com::github::javaparser::has_parent_node::HasParentNode for ImportDeclaration {}
 

@@ -45,16 +45,6 @@ use java::util;
 pub struct LexicalPreservingPrinter;
 
 impl LexicalPreservingPrinter {
-	static JAVA_UTIL_OPTIONAL: String = Optional.class.getCanonicalName();
-
-	static JAVAPARSER_AST_NODELIST: String = NodeList.class.getCanonicalName();
-
-	static observer: com::github::javaparser::ast::observer::ast_observer::AstObserver;
-
-	pub static NODE_TEXT_DATA: com::github::javaparser::ast::data_key::DataKey = Anon::new();
-
-	static LEXICAL_DIFFERENCE_CALCULATOR: com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::LexicalDifferenceCalculator = LexicalDifferenceCalculator::new();
-
 	//
 	// Factory methods
 	//
@@ -107,7 +97,7 @@ impl LexicalPreservingPrinter {
 	/// and what should be preserved during printing.
 	/// @param cu The root node to process
 	fn store_initial_text(root: &com::github::javaparser::ast::node::Node) {
-		let tokens_by_node: HashMap<Node, Vec<JavaToken>> = IdentityHashMap::new();
+		let tokens_by_node: Map<Node, List<JavaToken>> = IdentityHashMap::new();
 		// We go over tokens and find to which nodes they belong. Note that we do not traverse the tokens as they were
 		// on a list but as they were organized in a tree. At each time we select only the branch corresponding to the
 		// range of interest and ignore all other branches
@@ -130,11 +120,11 @@ impl LexicalPreservingPrinter {
 	/// This method ensures that every node in the AST has its original
 	/// textual representation captured for lexical preservation.
 	/// @param node The parent node whose children should be processed
-	fn store_initial_text_for_one_node(node: &com::github::javaparser::ast::node::Node, mut node_tokens: Vec<com::github::javaparser::java_token::JavaToken>) /* thrown(java.lang.RuntimeException) */ {
+	fn store_initial_text_for_one_node(node: &com::github::javaparser::ast::node::Node, node_tokens: &mut java::util::List) /* thrown(java.lang.RuntimeException) */ {
 		if node_tokens == null {
 			node_tokens = Collections::emptyList();
 		}
-		let elements: Vec<Pair<Range, TextElement>> = LinkedList::new();
+		let elements: List<Pair<Range, TextElement>> = LinkedList::new();
 		for child in node.get_child_nodes() {
 			if !child.is_phantom() {
 				if !child.has_range() {
@@ -146,14 +136,14 @@ impl LexicalPreservingPrinter {
 		for token in node_tokens {
 			elements.add(Pair::new(&token.get_range().get(), TokenTextElement::new(token)));
 		}
-		elements.sort(&/* Java */ java::util::Comparator /**/::comparing(|e| e.a.begin));
-		node.set_data(self.NODE_TEXT_DATA, NodeText::new(&elements.stream().map(|p| p.b).collect(&/* Java */ java::util::stream::Collectors /**/::toList())));
+		elements.sort(&java::util::Comparator::comparing(|e| e.a.begin));
+		node.set_data(self.NODE_TEXT_DATA, NodeText::new(&elements.stream().map(|p| p.b).collect(&java::util::stream::Collectors::toList())));
 	}
 
 	//
 	// Iterators
 	//
-	fn tokens_preceeding(node: &com::github::javaparser::ast::node::Node) -> /* Java */ java::util::Iterator /**/ {
+	fn tokens_preceeding(node: &com::github::javaparser::ast::node::Node) -> java::util::Iterator {
 		if !node.get_parent_node().isPresent() {
 			return EmptyIterator::new();
 		}
@@ -182,7 +172,7 @@ impl LexicalPreservingPrinter {
 	/// - Maintains consistency with the original code style
 	/// @param node The node to print (typically a CompilationUnit)
 	/// @return A string representation of the node with preserved formatting
-	pub fn print(node: &com::github::javaparser::ast::node::Node) -> String {
+	pub fn print(node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
 		let printer: Printer = DefaultLexicalPreservingPrinter::new();
 		return printer.print(node);
 	}
@@ -221,7 +211,7 @@ impl LexicalPreservingPrinter {
 	/// TODO: Process CsmIndent and CsmUnindent before reaching this point
 	fn interpret(node: &com::github::javaparser::ast::node::Node, csm: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
 		let calculated_syntax_model: CalculatedSyntaxModel = LexicalDifferenceCalculator::new().calculated_syntax_model_for_node(csm, node)?;
-		let initial_indentation: Vec<TextElement> = com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_indentation(node);
+		let initial_indentation: List<TextElement> = com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_indentation(node);
 		let indentation_context: IndentationContext = IndentationContext::new(initial_indentation);
 		let mut pending_indentation: bool = false;
 		// Add a comment and line separator if necessary
@@ -289,8 +279,8 @@ impl LexicalPreservingPrinter {
 	}
 
 	// Visible for testing
-	fn find_indentation(node: &com::github::javaparser::ast::node::Node) -> Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement> {
-		let following_newlines: Vec<TextElement> = LinkedList::new();
+	fn find_indentation(node: &com::github::javaparser::ast::node::Node) -> java::util::List {
+		let following_newlines: List<TextElement> = LinkedList::new();
 		let it: Iterator<TokenTextElement> = com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(node);
 		while it.hasNext() {
 			let tte: TokenTextElement = it.next();
@@ -311,7 +301,7 @@ impl LexicalPreservingPrinter {
 	//
 	// Helper methods
 	//
-	fn is_returning_optional_node_list(m: &/* Java */ java::lang::reflect::Method /**/) -> bool {
+	fn is_returning_optional_node_list(m: &java::lang::reflect::Method) -> bool {
 		if !m.getReturnType().getCanonicalName().equals(self.JAVA_UTIL_OPTIONAL) {
 			return false;
 		}
@@ -328,7 +318,7 @@ impl LexicalPreservingPrinter {
 		for m in parent.getClass().getMethods() {
 			if m.getParameterCount() == 0 && m.getReturnType().getCanonicalName().equals(self.JAVAPARSER_AST_NODELIST) {
 				let r0 = 'try0: {
-					let raw: () = m.invoke(parent);
+					let raw: Object = m.invoke(parent);
 					if !(raw instanceof NodeList) {
 						break 'try0 Err(IllegalStateException::new(format!("Expected NodeList, found {a0 = raw.getClass().getCanonicalName()}")));
 					}
@@ -377,10 +367,20 @@ impl LexicalPreservingPrinter {
 	}
 }
 
+static JAVA_UTIL_OPTIONAL: java::lang::String = Optional.class.getCanonicalName();
+
+static JAVAPARSER_AST_NODELIST: java::lang::String = NodeList.class.getCanonicalName();
+
+static observer: com::github::javaparser::ast::observer::ast_observer::AstObserver;
+
+pub static NODE_TEXT_DATA: com::github::javaparser::ast::data_key::DataKey = Anon::new();
+
+static LEXICAL_DIFFERENCE_CALCULATOR: com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::LexicalDifferenceCalculator = LexicalDifferenceCalculator::new();
+
 struct Observer;
 
 impl Observer {
-	pub fn concrete_property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: (), new_value: ()) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {
+	pub fn concrete_property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {
 		if old_value == new_value {
 			// Not really a change, ignore
 			return;
@@ -433,8 +433,8 @@ impl Observer {
 	                     * }
 	                     */ 
 				// Extract the existing indentation of the line where we'll insert the comment
-				let preceding_elements: Vec<TextElement> = node_text.get_elements().subList(0, index);
-				let existing_indent: Vec<TextElement> = IndentationCalculator::compute_from_preceding_elements(preceding_elements);
+				let preceding_elements: List<TextElement> = node_text.get_elements().subList(0, index);
+				let existing_indent: List<TextElement> = IndentationCalculator::compute_from_preceding_elements(preceding_elements);
 				// Insert the comment (WITHOUT adding indentation before, we'll add it after the EOL)
 				let line_separator: LineSeparator = observed_node.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 				for element in self.make_comment_tokens(new_value as Comment)? {
@@ -456,7 +456,7 @@ impl Observer {
 					if (old_value as Comment).is_orphan() {
 						node_text = com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(observed_node)?;
 					}
-					let index_and_count: Pair<i32, i32> = self.get_index_and_count_of_comment_tokens(old_value as Comment, node_text);
+					let index_and_count: Pair<Integer, Integer> = self.get_index_and_count_of_comment_tokens(old_value as Comment, node_text);
 					let index: i32 = index_and_count.a;
 					for i in 0..index_and_count.b {
 						node_text.remove_element(index);
@@ -471,7 +471,7 @@ impl Observer {
 				}
 			} else {
 				// this is a replacement of a comment
-				let matching_tokens: Vec<TokenTextElement> = self.find_token_text_element_for_comment(old_value as Comment, node_text);
+				let matching_tokens: List<TokenTextElement> = self.find_token_text_element_for_comment(old_value as Comment, node_text);
 				if (old_value instanceof MarkdownComment && matching_tokens.isEmpty()) || (!(old_value instanceof MarkdownComment) && matching_tokens.size() != 1) {
 					return Err(IllegalStateException::new("The matching comment to be replaced could not be found"));
 				}
@@ -494,7 +494,7 @@ impl Observer {
 		LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(node_text, observed_node, property, old_value, new_value)?;
 	}
 
-	fn is_complete_line(&self, elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>, index: i32) -> bool {
+	fn is_complete_line(&self, elements: &java::util::List, index: i32) -> bool {
 		if index <= 0 || index >= elements.size() {
 			return false;
 		}
@@ -527,7 +527,7 @@ impl Observer {
 		return is_complete_line;
 	}
 
-	fn remove_all_extra_characters(&self, elements: Vec<com::github::javaparser::printer::lexicalpreservation::text_element::TextElement>, index: i32) {
+	fn remove_all_extra_characters(&self, elements: &java::util::List, index: i32) {
 		if index < 0 || index >= elements.size() {
 			return;
 		}
@@ -538,7 +538,7 @@ impl Observer {
 	/*
 	         * Removes all spaces,tabs characters before this position
 	         */
-	fn remove_all_extra_characters_before_position(&self, iterator: &/* Java */ java::util::ListIterator /**/) {
+	fn remove_all_extra_characters_before_position(&self, iterator: &java::util::ListIterator) {
 		while iterator.hasPrevious() {
 			let text_element: TextElement = iterator.previous();
 			if text_element.is_space_or_tab() {
@@ -552,7 +552,7 @@ impl Observer {
 	/*
 	         * Removes all spaces,tabs or new line characters starting from this position
 	         */
-	fn remove_all_extra_characters_starting_from(&self, iterator: &/* Java */ java::util::ListIterator /**/) {
+	fn remove_all_extra_characters_starting_from(&self, iterator: &java::util::ListIterator) {
 		while iterator.hasNext() {
 			let text_element: TextElement = iterator.next();
 			if text_element.is_space_or_tab() {
@@ -571,7 +571,7 @@ impl Observer {
 	/// header, footer, and content of the comment. This is not the case for MarkdownComments, however, since a
 	/// MarkdownComment is made up of a sequence of whitespace and line comment tokens. This sequence is therefore
 	/// manually reconstructed from the comment content.
-	fn convert_markdown_comment_content_to_tokens(&self, comment: &com::github::javaparser::ast::comments::markdown_comment::MarkdownComment) -> Vec<com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement> {
+	fn convert_markdown_comment_content_to_tokens(&self, comment: &com::github::javaparser::ast::comments::markdown_comment::MarkdownComment) -> java::util::List {
 		let tokens: ArrayList<TokenTextElement> = ArrayList::new();
 		let content: String = comment.get_content();
 		for i in 0..content.length() {
@@ -600,8 +600,8 @@ impl Observer {
 		return tokens;
 	}
 
-	fn make_comment_tokens(&self, new_comment: &com::github::javaparser::ast::comments::comment::Comment) -> Vec<com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement> {
-		let tokens: Vec<TokenTextElement> = ArrayList::new();
+	fn make_comment_tokens(&self, new_comment: &com::github::javaparser::ast::comments::comment::Comment) -> java::util::List {
+		let tokens: List<TokenTextElement> = ArrayList::new();
 		if new_comment.is_javadoc_comment() {
 			let t: TokenTextElement = TokenTextElement::new(JAVADOC_COMMENT, new_comment.get_header() + new_comment.get_content() + new_comment.get_footer());
 			tokens.add(t);
@@ -620,13 +620,13 @@ impl Observer {
 	}
 
 	fn get_index_and_count_of_comment_tokens(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> com::github::javaparser::utils::pair::Pair {
-		let matching_tokens: Vec<TokenTextElement> = self.find_token_text_element_for_comment(old_value, node_text);
+		let matching_tokens: List<TokenTextElement> = self.find_token_text_element_for_comment(old_value, node_text);
 		if !matching_tokens.isEmpty() {
 			let matching_element: TextElement = matching_tokens.get(0);
 			return Pair::new(&node_text.find_element(&matching_element.and(&matching_element.match_by_range())), &matching_tokens.size());
 		}
 		// If no matching TokenTextElements were found, we try searching through ChildTextElements as well
-		let matching_childs: Vec<ChildTextElement> = self.find_child_text_element_for_comment(old_value, node_text)?;
+		let matching_childs: List<ChildTextElement> = self.find_child_text_element_for_comment(old_value, node_text)?;
 		let matching_child: ChildTextElement = matching_childs.get(0);
 		return Pair::new(&node_text.find_element(&matching_child.and(&matching_child.match_by_range())), &matching_childs.size());
 	}
@@ -634,12 +634,12 @@ impl Observer {
 	/*
 	         * Comment
 	         */
-	fn find_child_text_element_for_comment(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> Vec<com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement> {
-		let mut matching_child_elements: Vec<ChildTextElement>;
+	fn find_child_text_element_for_comment(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+		let mut matching_child_elements: List<ChildTextElement>;
 		matching_child_elements = self.select_matching_child_elements(old_value, node_text);
 		if matching_child_elements.size() > 1 {
 			// Duplicate child nodes found, refine the result
-			matching_child_elements = matching_child_elements.stream().filter(|t| t.get_child().has_range() && old_value.has_range()).filter(|t| t.get_child().get_range().get().equals(&old_value.get_range().get()) || (t.get_child().get_comment().isPresent() && t.get_child().get_comment().get().has_range() && t.get_child().get_comment().get().get_range().get().equals(&old_value.get_range().get()))).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+			matching_child_elements = matching_child_elements.stream().filter(|t| t.get_child().has_range() && old_value.has_range()).filter(|t| t.get_child().get_range().get().equals(&old_value.get_range().get()) || (t.get_child().get_comment().isPresent() && t.get_child().get_comment().get().has_range() && t.get_child().get_comment().get().get_range().get().equals(&old_value.get_range().get()))).collect(&java::util::stream::Collectors::toList());
 		}
 		if matching_child_elements.size() != 1 {
 			return Err(IllegalStateException::new("The matching child text element for the comment to be removed could not be found."));
@@ -647,9 +647,9 @@ impl Observer {
 		return matching_child_elements;
 	}
 
-	fn select_matching_child_elements(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> Vec<com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement> {
-		let result: Vec<ChildTextElement> = ArrayList::new();
-		let child_text_elements: Vec<ChildTextElement> = node_text.get_elements().stream().filter(|e| e.is_child()).map(|c| c as ChildTextElement).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+	fn select_matching_child_elements(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+		let result: List<ChildTextElement> = ArrayList::new();
+		let child_text_elements: List<ChildTextElement> = node_text.get_elements().stream().filter(|e| e.is_child()).map(|c| c as ChildTextElement).collect(&java::util::stream::Collectors::toList());
 		let iterator: ListIterator<ChildTextElement> = child_text_elements.listIterator();
 		while iterator.hasNext() {
 			let text_element: ChildTextElement = iterator.next();
@@ -670,12 +670,12 @@ impl Observer {
 		return child_value.get_content().equals(&old_value.get_content());
 	}
 
-	fn find_token_text_element_for_comment(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> Vec<com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement> {
-		let mut matching_tokens: Vec<TokenTextElement>;
+	fn find_token_text_element_for_comment(&self, old_value: &com::github::javaparser::ast::comments::comment::Comment, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+		let mut matching_tokens: List<TokenTextElement>;
 		if old_value instanceof TraditionalJavadocComment {
-			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(JAVADOC_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(JAVADOC_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&java::util::stream::Collectors::toList());
 		} else if old_value instanceof BlockComment {
-			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(MULTI_LINE_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(MULTI_LINE_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&java::util::stream::Collectors::toList());
 		} else if old_value instanceof MarkdownComment {
 			// Because a MarkdownComment consists of a sequence of tokens (as opposed to the other comment types
 			// which consist of a single token), all the tokens making up the MarkdownComment need to be found to
@@ -684,7 +684,7 @@ impl Observer {
 			let maybe_matching_tokens: ArrayList<TextElement> = ArrayList::new();
 			let mut in_match: bool = false;
 			let old_content: String = old_value.as_markdown_comment()?.get_content();
-			let text_elements: Vec<TextElement> = node_text.get_elements();
+			let text_elements: List<TextElement> = node_text.get_elements();
 			for text_element in text_elements {
 				if in_match {
 					// If a matching start has been found, then add all following tokens to maybeMatchingTokens
@@ -700,7 +700,7 @@ impl Observer {
 							sb.append(&(elem as TokenTextElement).get_text());
 						}
 						if sb.toString().equals(old_content) {
-							matching_tokens.addAll(&maybe_matching_tokens.stream().map(|e| e as TokenTextElement).collect(&/* Java */ java::util::stream::Collectors /**/::toList()));
+							matching_tokens.addAll(&maybe_matching_tokens.stream().map(|e| e as TokenTextElement).collect(&java::util::stream::Collectors::toList()));
 							// Clear and continue, since multiple markdown comments may have the same content
 							maybe_matching_tokens.clear();
 							in_match = false;
@@ -717,10 +717,10 @@ impl Observer {
 				}
 			}
 		} else {
-			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(SINGLE_LINE_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().trim().equals(&(old_value.as_string()).trim())).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(SINGLE_LINE_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().trim().equals(&(old_value.as_string()).trim())).collect(&java::util::stream::Collectors::toList());
 		}
 		// as comments with the same content may exist on different lines.
-		return matching_tokens.stream().filter(|t| (!t.get_token().has_range() && !old_value.has_range()) || (t.get_token().has_range() && old_value.has_range() && old_value.get_range().get().contains(&t.get_token().get_range().get()))).collect(&/* Java */ java::util::stream::Collectors /**/::toList());
+		return matching_tokens.stream().filter(|t| (!t.get_token().has_range() && !old_value.has_range()) || (t.get_token().has_range() && old_value.has_range() && old_value.get_range().get().contains(&t.get_token().get_range().get()))).collect(&java::util::stream::Collectors::toList());
 	}
 
 	/// This method inserts new space tokens at the given {@code index}. If a new
@@ -733,7 +733,7 @@ impl Observer {
 			return;
 		}
 		// finds the existing indentation
-		let existing_indent: Vec<TextElement> = IndentationCalculator::compute_from_preceding_elements(&node_text.get_elements().subList(0, index + 1));
+		let existing_indent: List<TextElement> = IndentationCalculator::compute_from_preceding_elements(&node_text.get_elements().subList(0, index + 1));
 		if existing_indent.isEmpty() {
 			return;
 		}
@@ -762,15 +762,15 @@ impl Observer {
 		}
 	}
 
-	pub fn concrete_list_change(&self, changed_list: &com::github::javaparser::ast::node_list::NodeList, type_: &ListChangeType, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
+	pub fn concrete_list_change(&self, changed_list: &com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
 		let node_text: NodeText = com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
-		/* final */ let mut difference_elements: Vec<DifferenceElement>;
-		if type_ == AstObserver::ListChangeType::REMOVAL {
+		/* final */ let mut difference_elements: List<DifferenceElement>;
+		if r#type == AstObserver::ListChangeType::REMOVAL {
 			difference_elements = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_removal_difference(&com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index)?;
-		} else if type_ == AstObserver::ListChangeType::ADDITION {
+		} else if r#type == AstObserver::ListChangeType::ADDITION {
 			difference_elements = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_addition_difference(&com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, node_added_or_removed)?;
 		} else {
-			return Err(UnsupportedOperationException::new(format!("Unknown change type: {type_}")));
+			return Err(UnsupportedOperationException::new(format!("Unknown change type: {a0 = r#type}")));
 		}
 		let difference: Difference = Difference::new(difference_elements, node_text, &changed_list.get_parent_node_for_children());
 		difference.apply()?;
@@ -778,10 +778,20 @@ impl Observer {
 
 	pub fn concrete_list_replacement(&self, changed_list: &com::github::javaparser::ast::node_list::NodeList, index: i32, old_value: &com::github::javaparser::ast::node::Node, new_value: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
 		let node_text: NodeText = com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
-		let difference_elements: Vec<DifferenceElement> = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
+		let difference_elements: List<DifferenceElement> = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
 		let difference: Difference = Difference::new(difference_elements, node_text, &changed_list.get_parent_node_for_children());
 		difference.apply()?;
 	}
 }
 
 impl com::github::javaparser::ast::observer::ast_observer::AstObserver for Observer {}
+
+struct Anon;
+
+impl Anon {
+	pub fn process(&self, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.RuntimeException) */ {
+		if !node.is_phantom() {
+			com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::store_initial_text_for_one_node(node, &tokens_by_node.get(node))?;
+		}
+	}
+}

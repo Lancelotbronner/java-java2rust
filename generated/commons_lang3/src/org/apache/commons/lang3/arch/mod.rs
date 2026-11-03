@@ -1,2 +1,2 @@
 pub mod processor;
-pub mod package-info;
+pub mod package_info;

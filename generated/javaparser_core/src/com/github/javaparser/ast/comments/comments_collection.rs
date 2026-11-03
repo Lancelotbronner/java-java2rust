@@ -7,25 +7,25 @@ use java::util::stream::Collectors;
 
 /// The comments contained in a certain parsed piece of source code.
 pub struct CommentsCollection {
-	comments: /* Java */ java::util::TreeSet /**/,
+	comments: java::util::TreeSet,
 }
 
 impl CommentsCollection {
 	pub fn new() -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {}
 
-	pub fn new(comments_to_copy: &/* Java */ java::util::Collection /**/) -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn new(comments_to_copy: &java::util::Collection) -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		self.comments.addAll(comments_to_copy);
 	}
 
-	pub fn get_line_comments(&self) -> HashSet<com::github::javaparser::ast::comments::line_comment::LineComment> {
+	pub fn get_line_comments(&self) -> java::util::Set {
 		return self.comments.stream().filter(|comment| comment instanceof LineComment).map(|comment| comment as LineComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
 	}
 
-	pub fn get_block_comments(&self) -> HashSet<com::github::javaparser::ast::comments::block_comment::BlockComment> {
+	pub fn get_block_comments(&self) -> java::util::Set {
 		return self.comments.stream().filter(|comment| comment instanceof BlockComment).map(|comment| comment as BlockComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
 	}
 
-	pub fn get_javadoc_comments(&self) -> HashSet<com::github::javaparser::ast::comments::javadoc_comment::JavadocComment> {
+	pub fn get_javadoc_comments(&self) -> java::util::Set {
 		return self.comments.stream().filter(|comment| comment instanceof JavadocComment).map(|comment| comment as JavadocComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
 	}
 
@@ -51,7 +51,7 @@ impl CommentsCollection {
 		return false;
 	}
 
-	pub fn get_comments(&self) -> /* Java */ java::util::TreeSet /**/ {
+	pub fn get_comments(&self) -> java::util::TreeSet {
 		return self.comments;
 	}
 

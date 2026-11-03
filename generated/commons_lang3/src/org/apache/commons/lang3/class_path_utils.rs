@@ -9,7 +9,7 @@ impl ClassPathUtils {
 	/// @return a package name.
 	/// @throws NullPointerException if {@code path} is null.
 	/// @since 3.13.0
-	pub fn package_to_path(path: String) -> String {
+	pub fn package_to_path(path: &java::lang::String) -> java::lang::String {
 		return Objects::requireNonNull(path, "path").replace('.', '/');
 	}
 
@@ -18,7 +18,7 @@ impl ClassPathUtils {
 	/// @return a package name.
 	/// @throws NullPointerException if {@code path} is null.
 	/// @since 3.13.0
-	pub fn path_to_package(path: String) -> String {
+	pub fn path_to_package(path: &java::lang::String) -> java::lang::String {
 		return Objects::requireNonNull(path, "path").replace('/', '.');
 	}
 
@@ -33,7 +33,7 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified name for.
 	/// @return the fully qualified name of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_name(context: &/* Java */ java::lang::Class /**/, resource_name: String) -> String {
+	pub fn to_fully_qualified_name(context: &java::lang::Class, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
 		return org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_name(&context.getPackage(), resource_name);
@@ -50,7 +50,7 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified name for.
 	/// @return the fully qualified name of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_name(context: &/* Java */ java::lang::Package /**/, resource_name: String) -> String {
+	pub fn to_fully_qualified_name(context: &java::lang::Package, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
 		return format!("{a0 = context.getName()}.{resource_name}");
@@ -67,7 +67,7 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified path for.
 	/// @return the fully qualified path of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_path(context: &/* Java */ java::lang::Class /**/, resource_name: String) -> String {
+	pub fn to_fully_qualified_path(context: &java::lang::Class, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
 		return org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_path(&context.getPackage(), resource_name);
@@ -84,7 +84,7 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified path for.
 	/// @return the fully qualified path of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_path(context: &/* Java */ java::lang::Package /**/, resource_name: String) -> String {
+	pub fn to_fully_qualified_path(context: &java::lang::Package, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
 		return format!("{a0 = org::apache::commons::lang3::class_path_utils::ClassPathUtils::package_to_path(&context.getName())}/{resource_name}");

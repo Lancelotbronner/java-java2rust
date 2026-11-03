@@ -15,15 +15,15 @@ impl ResolvedTypeVariable {
 		self.typeParameter = type_parameter;
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("TypeVariable {{a0 = self.type_parameter.toString()}}");
 	}
 
-	pub fn qualified_name(&self) -> String {
+	pub fn qualified_name(&self) -> java::lang::String {
 		return self.typeParameter.get_qualified_name();
 	}
 
-	pub fn equals(&self, o: ()) -> bool {
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -51,7 +51,7 @@ impl ResolvedTypeVariable {
 		return false;
 	}
 
-	pub fn replace_type_variables(&self, tp_to_be_replaced: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: HashMap<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, com::github::javaparser::resolution::types::resolved_type::ResolvedType>) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_be_replaced: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if tp_to_be_replaced.get_name().equals(&self.typeParameter.get_name()) {
 			inferred_types.put(&self.as_type_parameter(), replaced);
 			return replaced;
@@ -63,7 +63,7 @@ impl ResolvedTypeVariable {
 		return false;
 	}
 
-	pub fn describe(&self) -> String {
+	pub fn describe(&self) -> java::lang::String {
 		return self.type_parameter.get_name();
 	}
 
@@ -90,7 +90,7 @@ impl ResolvedTypeVariable {
 		return true;
 	}
 
-	pub fn mention(&self, type_parameters: Vec<com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration>) -> bool {
+	pub fn mention(&self, type_parameters: &java::util::List) -> bool {
 		return type_parameters.contains(self.type_parameter);
 	}
 
@@ -114,7 +114,7 @@ impl ResolvedTypeVariable {
 		return context.solve_generic_type(&self.describe()).orElse(self);
 	}
 
-	pub fn to_descriptor(&self) -> String {
+	pub fn to_descriptor(&self) -> java::lang::String {
 		return String::format("L%s;", &self.qualified_name());
 	}
 }

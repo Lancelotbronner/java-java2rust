@@ -2,15 +2,15 @@ use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
 use crate::com::github::javaparser::ast::Node;
 
 pub trait NodeWithIdentifier<N: com::github::javaparser::ast::node::Node> {
-	fn get_identifier(&self) -> String;
+	fn get_identifier(&self) -> java::lang::String;
 
-	fn set_identifier(&self, identifier: String) -> N;
+	fn set_identifier(&self, identifier: &java::lang::String) -> N;
 
-	fn get_id(&self) -> String {
+	fn get_id(&self) -> java::lang::String {
 		return self.get_identifier();
 	}
 
-	fn set_id(&self, identifier: String) -> N {
+	fn set_id(&self, identifier: &java::lang::String) -> N {
 		com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
 		return self.set_identifier(identifier);
 	}

@@ -7,12 +7,12 @@ use java::util::function::Function;
 /// Pretty printer for AST nodes.
 pub struct DefaultPrettyPrinter {
 	configuration: com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
-	visitor_factory: /* Java */ java::util::function::Function /**/,
+	visitor_factory: java::util::function::Function,
 }
 
 impl DefaultPrettyPrinter {
 	// static methods
-	fn create_default_visitor() -> /* Java */ java::util::function::Function /**/ {
+	fn create_default_visitor() -> java::util::function::Function {
 		return |config| DefaultPrettyPrinterVisitor::new(config, SourcePrinter::new(config));
 	}
 
@@ -28,7 +28,7 @@ impl DefaultPrettyPrinter {
 		this(&com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_visitor(), configuration);
 	}
 
-	pub fn new(visitor_factory: &/* Java */ java::util::function::Function /**/, configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
+	pub fn new(visitor_factory: &java::util::function::Function, configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
 		self.configuration = configuration;
 		self.visitorFactory = visitor_factory;
 	}
@@ -50,7 +50,7 @@ impl DefaultPrettyPrinter {
 		return self;
 	}
 
-	pub fn print(&self, node: &com::github::javaparser::ast::node::Node) -> String {
+	pub fn print(&self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
 		// lazy initialization of visitor which can have a state (like a buffer)
 		let visitor: VoidVisitor<Void> = self.visitor_factory.apply(self.configuration);
 		node.accept(visitor, null);

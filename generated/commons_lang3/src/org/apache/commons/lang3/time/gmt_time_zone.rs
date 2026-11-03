@@ -6,19 +6,19 @@ use java::util::TimeZone;
 /// @since 3.7
 struct GmtTimeZone {
 	offset: i32,
-	zone_id: String,
+	zone_id: java::lang::String,
 }
 
 impl GmtTimeZone {
-	static MILLISECONDS_PER_MINUTE: i32 = 60 * 1000;
+	const MILLISECONDS_PER_MINUTE: i32 = 60 * 1000;
 
-	static MINUTES_PER_HOUR: i32 = 60;
+	const MINUTES_PER_HOUR: i32 = 60;
 
-	static HOURS_PER_DAY: i32 = 24;
+	const HOURS_PER_DAY: i32 = 24;
 
-	static serialVersionUID: i64 = 1;
+	const serialVersionUID: i64 = 1;
 
-	fn two_digits(sb: &/* Java */ java::lang::StringBuilder /**/, n: i32) -> /* Java */ java::lang::StringBuilder /**/ {
+	fn two_digits(sb: &java::lang::StringBuilder, n: i32) -> java::lang::StringBuilder {
 		return sb.append(('0' + n / 10) as char).append(('0' + n % 10) as char);
 	}
 
@@ -36,7 +36,7 @@ impl GmtTimeZone {
 	// @formatter:on
 	}
 
-	pub fn equals(&self, obj: ()) -> bool {
+	pub fn equals(&self, obj: &java::lang::Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -47,7 +47,7 @@ impl GmtTimeZone {
 		return self.offset == other.offset && Objects::equals(self.zone_id, other.zoneId);
 	}
 
-	pub fn get_i_d(&self) -> String {
+	pub fn get_i_d(&self) -> java::lang::String {
 		return self.zone_id;
 	}
 
@@ -63,7 +63,7 @@ impl GmtTimeZone {
 		return Objects::hash(self.offset, self.zone_id);
 	}
 
-	pub fn in_daylight_time(&self, date: &/* Java */ java::util::Date /**/) -> bool {
+	pub fn in_daylight_time(&self, date: &java::util::Date) -> bool {
 		return false;
 	}
 
@@ -71,7 +71,7 @@ impl GmtTimeZone {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn to_string(&self) -> String {
+	pub fn to_string(&self) -> java::lang::String {
 		return format!("[GmtTimeZone id=\"{a0 = self.zone_id}\",offset={a1 = self.offset}{a2 = ']'}");
 	}
 
@@ -80,6 +80,6 @@ impl GmtTimeZone {
 	}
 }
 
-impl /* Java */ java::io::Serializable /**/ for GmtTimeZone {}
+impl java::io::Serializable for GmtTimeZone {}
 
-impl /* Java */ java::lang::Cloneable /**/ for GmtTimeZone {}
+impl java::lang::Cloneable for GmtTimeZone {}
