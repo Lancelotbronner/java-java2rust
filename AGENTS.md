@@ -88,6 +88,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 ### Behavior to know
 
 - Primitive mapping (`TypeMapper.describe`): `byte`→`i8`, `short`→`i16`, `char`→`u16`, `int`→`i32`, `long`→`i64`, `boolean`→`bool`, `float`→`f32`, `double`→`f64`, `T[]`→`&[T]`, `void`→`()`.
+- Java `+` string concatenation prints as plain `+` — the `java` crate is assumed to declare the matching `Add` operators for `String`. D10 rewrote such a chain into `format!(…)`; it is rolled back (it broke more expressions than it fixed), so `RustVisitor.visit(BinaryExpr)` has no string special case.
 - The JDK is never transpiled (D-JDK): a `java` crate mirroring it is assumed, so a JDK binary name already is the path into that crate — `List` → `java::util::List`, `java.util.Map.Entry` → `java::util::Map::Entry`, `String` → `&java::lang::String` as a parameter — rather than being translated to `Vec`/`String` aliases (`TypeMapper.isJdk`).
 - Static fields (D-CONST): a Java `static final` whose initializer is a compile-time constant prints as a Rust `const` inside the `impl` block; any other static prints as a module-level `static` after the item, because Rust has no `static` inside `impl` (`StaticInfo.promotable` / `constant`).
 - Methods take `&mut self` if any field is mutated (directly or indirectly), `&self` otherwise; parameters are by-value for primitives, by-reference for classes.

@@ -28,11 +28,11 @@ public class PatternSwitchTest {
 					fn describe(&self, o: ()) -> String {
 						return match o {
 						/* RecordPatternExprPair(int x, int y)
-						*/  => format!("pair {x}{y}"),
+						*/  => "pair " + x + y,
 						/* TypePatternExprString s
-						*/  => format!("str {s}"),
+						*/  => "str " + s,
 						/* TypePatternExprInteger i
-						*/  => format!("int {i}"),
+						*/  => "int " + i,
 						_ => "other",
 						};
 					}

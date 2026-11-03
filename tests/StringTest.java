@@ -23,8 +23,8 @@ public class StringTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// D10: string `+` becomes format! with named inline args (the old pin used `+` and
-	// dropped the literal's leading space — an unimplementable typo)
+	// D10's `format!` rewrite is rolled back: `+` stays `+` (the `java` crate is
+	// assumed to give `String` the matching `Add` operators).
 	@Test
 	public void canConvertStringConcatenationToRust() {
 		String java = """
@@ -39,7 +39,7 @@ public class StringTest {
 
 			impl A {
 				fn concat(&self, i: i32) {
-					let s: String = format!("5 choose {i} gdgahdgs");
+					let s: String = "5 choose " + i + " gdgahdgs";
 				}
 			}
 			""";

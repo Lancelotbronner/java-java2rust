@@ -2,8 +2,9 @@ import org.junit.jupiter.api.Test;
 
 public class ForTest {
 
-	// TODO: `&str + i32` is not a Rust operator (E0369); the expectation uses
-	// `format!`. `System` has no Rust mapping pending a design decision.
+	// The `java` crate is assumed to give `String` the matching `Add` operators: Java
+	// `+` concatenation prints as `+`. `System` has no Rust mapping pending a design
+	// decision.
 	@Test
 	public void canConvertCompleteForToRust() {
 		String java = """
@@ -23,10 +24,10 @@ public class ForTest {
 			impl A {
 				fn main(&self) {
 					for i in 10..100 {
-						System::out.println(format!("i: {i}"));
+						System::out.println("i: " + i);
 					}
 					for i in 10..100 {
-						System::out.println(format!("i: {i}"));
+						System::out.println("i: " + i);
 					}
 				}
 			}
@@ -166,8 +167,8 @@ public class ForTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// TODO: `i32 + &str` is not a Rust operator (E0277); the expectation uses
-	// `format!`. `System` has no Rust mapping pending a design decision.
+	// `i + " " + j` prints unchanged: concatenation keeps `+` (the `java` crate supplies
+	// the `Add` operators). `System` has no Rust mapping pending a design decision.
 	@Test
 	public void canConvertForWithMultipleInitToRust() {
 		String java = """
@@ -188,7 +189,7 @@ public class ForTest {
 						let mut i: i32 = 0;
 						let mut j: i32 = 10;
 						while i < j {
-							System::out.println(format!("{i} {j}"));
+							System::out.println(i + " " + j);
 							i += 1;
 							j -= 1;
 						}

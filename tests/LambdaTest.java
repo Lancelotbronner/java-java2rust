@@ -88,7 +88,7 @@ public class LambdaTest {
 					c: /* Java */ java::util::function::Consumer /**/ = |v| System::out.println(v),
 					p: /* Java */ java::util::function::Predicate /**/ = |x| x.isEmpty(),
 					b: /* Java */ java::util::function::BiFunction /**/ = |x, y| x + y,
-					conv: crate::Converter = |x| format!("n{x}"),
+					conv: crate::Converter = |x| "n" + x,
 				}
 
 				trait Converter {

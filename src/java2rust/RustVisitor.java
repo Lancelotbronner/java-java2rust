@@ -155,23 +155,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		};
 	}
 
+	// Java `+` prints as `+`, also when it concatenates strings: the `java` crate is
+	// assumed to declare the matching `Add` operators. D10 rewrote such a chain into
+	// `format!(…)`; rolled back, it broke more expressions than it fixed.
 	@Override
 	public void visit(final BinaryExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		if (n.getOperator() == BinaryExpr.Operator.PLUS && isStringConcatenation(n)) {
-			printStringExpression(n, arg);
-			return;
-		}
 		n.getLeft().accept(this, arg);
 		printer.print(" %s ".formatted(descriptionOf(n.getOperator())));
 		n.getRight().accept(this, arg);
-	}
-
-	// Java `+` over a chain that includes a string literal has no Rust operator;
-	// it becomes a single `format!` call (D10).
-	private boolean isStringConcatenation(final BinaryExpr n) {
-		return genStringExprSequence(n).stream()
-			.anyMatch(node -> node instanceof StringLiteralExpr);
 	}
 
 	private static String descriptionOf(BinaryExpr.Operator op) {
@@ -1925,50 +1917,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (javacomment != null) {
 			javacomment.accept(this, arg);
 		}
-	}
-
-	List<Node> genStringExprSequence(BinaryExpr n) {
-		List<Node> result = new ArrayList<>();
-		if (n.getOperator() == BinaryExpr.Operator.PLUS) {
-			genStringPart(n.getLeft(), result);
-			genStringPart(n.getRight(), result);
-		} else {
-			result.add(n);
-			return result;
-		}
-
-
-		return result;
-	}
-
-	private void genStringPart(Node n, List<Node> result) {
-		if (n instanceof BinaryExpr) {
-			result.addAll(genStringExprSequence(((BinaryExpr) n)));
-		} else {
-			result.add(n);
-		}
-	}
-
-	// Emits `format!("…")` for a `+` chain: string literals stay inline in the
-	// format string, variable operands become named inline arguments `{ident}`
-	// (complex expressions get a generated name, `{a0 = …}`) — D10.
-	private void printStringExpression(BinaryExpr n, final Object arg) {
-		List<Node> binChain = genStringExprSequence(n);
-		printer.print("format!(\"");
-		int nameIndex = 0;
-		for (Node node : binChain) {
-			if (node instanceof StringLiteralExpr) {
-				printer.print(((StringLiteralExpr) node).getValue());
-			} else {
-				String rendered = acceptAndCut(node, arg);
-				if (rendered.matches("[a-z_][a-z0-9_]*")) {
-					printer.print("{" + rendered + "}");
-				} else {
-					printer.print("{a" + nameIndex++ + " = " + rendered + "}");
-				}
-			}
-		}
-		printer.print("\")");
 	}
 
 	private boolean stopHistorySearch(Node n) {

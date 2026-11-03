@@ -21,6 +21,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - *currently no analysis for `&mut` parameter types*
 - Converts statements and expressions to Rust
   - Automatic `self.` for field access
+  - Java `+` string concatenation stays `+`: the `java` crate is assumed to declare the matching `Add` operators (`format!` was tried and rolled back)
   - `try`/`catch` statements emit a labeled block + `match` with typed `Err`/`Ok` arms; try-with-resources emits scoped `let`s in a block
   - Mutated locals are emitted as `let mut`
   - *currently no distinction between `>>` and `>>>`*

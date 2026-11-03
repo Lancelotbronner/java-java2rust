@@ -85,9 +85,9 @@ public class ExpressionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// TODO: Java `+` string concatenation has no direct Rust operator (`String +
-	// &str` and `&str + &String` are E0369); the expectation uses the canonical
-	// `format!` idiom. `System` has no Rust mapping pending a design decision.
+	// Java `+` string concatenation prints as `+`: the `java` crate is assumed to give
+	// `String` the matching `Add` operators (D10's `format!` rewrite rolled back). `System`
+	// has no Rust mapping pending a design decision.
 	@Test
 	public void canConvertStringConcatenationToRust() {
 		String java = """
@@ -102,7 +102,7 @@ public class ExpressionTest {
 			
 			impl A {
 				fn greet(&self, name: String) {
-					System::out.println(format!("Hello, {name}!"));
+					System::out.println("Hello, " + name + "!");
 				}
 			}
 			""";
