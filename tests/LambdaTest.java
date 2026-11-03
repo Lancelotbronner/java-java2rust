@@ -110,17 +110,18 @@ public class LambdaTest {
 					static void n() {}
 				}
 				""", """
-				pub struct A {
-					r1: /* Java */ java::lang::Runnable /**/ = self::m,
-					r2: /* Java */ java::lang::Runnable /**/ = A::n,
-					s: /* Java */ java::util::function::Supplier /**/ = String::new,
-				}
+					pub struct A {
+						r1: java::lang::Runnable = self::m,
+						r2: java::lang::Runnable = A::n,
+						s: java::util::function::Supplier = String::new,
+					}
 
-				impl A {
-					fn m(&self) {}
+					impl A {
+						fn m(&self) {}
 
-					fn n() {}
-				}""");
+						fn n() {}
+					}
+					""");
 	}
 
 	@Test

@@ -46,6 +46,8 @@ mvn -q compile exec:java
 
 A developer tool that validate that the JUnit suite is using valid Java and Rust. For every `Java2Rust.assertConversion(java, rust)` call in the given test files/directories it (1) parses the `java` snippet and reports any parse problems, (2) uses `rustfmt` to parse the `rust` snippet and reports any parse problems, and (3) prints the invalid snippet for additional context. It ends with a `N valid, M invalid` summary.
 
+Every report names the snippet's position: each test is headed `=== file:line Suite.method #ordinal ===` (`TestParser.Where.describe()`) and each snippet carries its own literal's `line`/`column` — parse-problem positions inside a snippet are snippet-relative, the snippet's own position is in the test file. `cli.TestParser` also records the literal's `[start, end)` character offsets in the file (`Snippet.start`/`end`, so `contents.substring(start, end)` is the literal including its `"""` delimiters), which is what lets a tool rewrite an expectation in place instead of searching for it.
+
 It only reads test sources (never writes crates), so `<output>` is not required. It requires `~/.cargo/bin/rustfmt` with the `nightly` toolchain.
 
 ```bash
@@ -63,13 +65,14 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 mvn -q test
 ```
 
-> **Current state (2026-10-25, `mvn test`): 124 run, 124 pass, 0 fail, 0 errors.** The full suite is green (the former "known baseline failures" were all implemented across the 2026-10 orchestration run — see `ORCHESTRATION_NOTES.md` and `.qwen/handoffs/`). `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (29 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-11-02, `mvn test`): 130 run, 107 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
 Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()` → `generate()` — over a list of `RustJar` (one per crate).
 
-- **`src/cli/Main.java`** — picocli entry point (`cli.Main`); wires parser config + symbol solver into a `JavaTranspiler` and runs the pipeline.
+- **`src/cli/Main.java`** — picocli entry point (`cli.Main`); wires parser config + symbol solver into a `JavaTranspiler` and runs the pipeline. Its `transpile` command writes crates, its `tests` command validates the unit-test snippets (see above).
+- **`src/cli/TestParser.java`** — parses test sources and pairs each `assertConversion` call with its snippets: `Test`(`Where` = file, call line, suite, method, ordinal; `java`, `rust`) and `Snippet`(`text`, literal `line`/`column`, `start`/`end` offsets in the file). A local variable argument is followed back to the literal it came from, so a snippet found in a call site can still be located and rewritten where it was written. Tested by `tests/TestParserTest.java`.
 - **`src/java2rust/JavaTranspiler.java`** — the driver. Owns: the `crates` list, a `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), and the shared registries: `NameRegistry` (type id → Rust name / `RustItem`; qualified signature → `FunctionInfo`; unregistered ids print as `/* Java */`), `TypeMapper` (primitive + JDK-alias tables; `describe(Type/ResolvedType/…)`; `isSam`/`needsRef`), and `Diagnostics` (stderr collector, deduplicated). The only `RustVisitor` entry points are `describe(Expression)` and `describe(Statement, FunctionInfo)`.
 - **`src/java2rust/DeclVisitor.java`** — `VoidVisitorAdapter` that walks each `CompilationUnit` (the preanalyze pass) and builds the module tree (`RustJar` → `RustPackage` → `RustUnit` → `RustItem`), creating the per-node `*Info` data (stored on the AST via `RustData` `DataKey`s) and registering every name with the `NameRegistry`.
 - **`src/java2rust/RustVisitor.java`** (~1980 lines) — the heart of the transpiler: converts AST statements/expressions/types/comments into printed Rust. All declaration-level visits were deleted in the 2026-11 sweep; only what is reachable from the two `describe` entry points is live. Most of the outstanding transpiler TODOs live here.
@@ -79,12 +82,13 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 - **`src/java2rust/IdTracker.java` / `IdTrackerVisitor.java`** — tracks Java element ids for import/name resolution.
 - **`src/java2rust/RustCalls.java`** — call-graph tracking of thrown exceptions (analysis exists; generated error-propagation code is still partial).
 - **`src/java2rust/Java2Rust.java`** — test harness: `test(String java)` runs the full pipeline on a single source string, `assertConversion(java, rust)` asserts trimmed equality; plus the snake_case helpers used for naming.
-- **`tests/`** — 29 JUnit test classes, one per language construct (class, blocks, if/else, for, switch, enum, lambda, arrays, expressions, exceptions, generics, records, comments, strings, modifiers, snake_case, …). `tests/Coverage.md` is the canonical coverage map (kept current); `tests/Test Results.xml` is a stale captured IntelliJ run (not a live artifact).
+- **`tests/`** — 32 JUnit test classes, one per language construct (class, blocks, if/else, for, switch, enum, lambda, arrays, expressions, exceptions, generics, records, comments, strings, modifiers, snake_case, …), plus `TestParserTest.java` for the `tests` subcommand's snippet extraction and `DiagnosticsTest.java` for the generated `stderr.log`. `tests/Coverage.md` is the canonical coverage map (kept current); `tests/Test Results.xml` is a stale captured IntelliJ run (not a live artifact).
 - **`generated/`** — output of the transpiler on this project + commons-lang3 + javaparser-core (the "transpiled project itself", used to compare output between changes); currently populated with `java_java2rust/`, `commons_lang3/`, `javaparser_core/`. Regenerate with the CLI command above (needs the `-sources.jar`s in `~/.m2`).
 
 ### Behavior to know
 
 - Primitive mapping (`TypeMapper.describe`): `byte`→`i8`, `short`→`i16`, `char`→`u16`, `int`→`i32`, `long`→`i64`, `boolean`→`bool`, `float`→`f32`, `double`→`f64`, `T[]`→`&[T]`, `void`→`()`.
+- The JDK is never transpiled (D-JDK): a `java` crate mirroring it is assumed, so a JDK binary name already is the path into that crate — `List` → `java::util::List`, `java.util.Map.Entry` → `java::util::Map::Entry`, `String` → `&java::lang::String` as a parameter — rather than being translated to `Vec`/`String` aliases (`TypeMapper.isJdk`).
 - Methods take `&mut self` if any field is mutated (directly or indirectly), `&self` otherwise; parameters are by-value for primitives, by-reference for classes.
 - Unhandled/unresolvable constructs are emitted as `/* Java */ ...` comments (or `/* <error> */`) rather than aborting — a flood of "Unknown identifier" / "Unsolved symbol" stderr noise during runs is expected, not fatal.
 - Roadmap items (README): assign `RustPackage` to its `RustJar` for import tracking, generate a Cargo workspace, ensure printed types use full paths.

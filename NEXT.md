@@ -1,10 +1,5 @@
 # Next Tasks
 
-## Don't try to transpile the JDK
-
-We are assuming that a `java` crate that mirrors the JDK will eventually be available so we don't translate eg. `List`
-to `Vec`.
-
 ## Promote to `const` where possible, statics cannot be in impls
 
 Promote Java statics to `const` if possible.

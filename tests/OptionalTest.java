@@ -15,20 +15,21 @@ public class OptionalTest {
 					}
 				}
 				""", """
-				pub struct A;
-				
-				impl A {
-					fn m(&self, o: &/* Java */ java::util::Optional /**/) {
-						if o.isPresent() {
-							System::out.println(&o.get());
+					pub struct A;
+
+					impl A {
+						fn m(&self, o: &java::util::Optional) {
+							if o.isPresent() {
+								System::out.println(&o.get());
+							}
+							if o.isEmpty() {
+								System::out.println("empty");
+							}
+							o.ifPresent(|s| System::out.println(s));
+							let s: String = o.orElse("d");
 						}
-						if o.isEmpty() {
-							System::out.println("empty");
-						}
-						o.ifPresent(|s| System::out.println(s));
-						let s: String = o.orElse("d");
 					}
-				}""");
+					""");
 	}
 
 }

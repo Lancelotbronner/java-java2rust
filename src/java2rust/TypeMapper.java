@@ -10,8 +10,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Supplier;
 
-/// Maps Java types to their printed Rust names: the primitive table, the
-/// built-in JDK alias table, and lookup through the {@link NameRegistry}.
+/// Maps Java types to their printed Rust names: the primitive table, lookup through the
+/// {@link NameRegistry}, and — per D-JDK — paths into the assumed `java` crate for JDK
+/// types (the JDK itself is never transpiled).
 public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 	public String describe(Type type) {
 		if (type.isVoidType())
@@ -53,10 +54,11 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 		throw new UnsupportedOperationException("Unknown ResolvedType " + ty);
 	}
 
-	/// D1: the Rust name for a resolvable reference type — its JDK alias
-	/// (`java.util.List` → `Vec`, `java.lang.Integer` → `i32`, …) or its
-	/// bare simple name (`java.util.Optional` → `Optional`). Type arguments
-	/// are added by the caller.
+	/// D1: the name to write for a resolvable reference type — its bare simple
+	/// name (`java.util.Optional` → `Optional`), which the file’s `import`/`use`
+	/// statements resolve. Types reached through resolution rather than source
+	/// syntax go through describeViaId, which prints the full `java` crate path for
+	/// JDK types. Type arguments are added by the caller.
 	public String typeName(@NonNull ResolvedReferenceType ref) {
 		String qualified = ref.getQualifiedName();
 		return qualified.substring(qualified.lastIndexOf('.') + 1);
@@ -92,9 +94,8 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 	}
 
 	/// Returns true if a reference type should be printed with a leading `&`
-	/// in a method parameter. JDK-mapped types (String, i32, Vec, …) are
-	/// passed by value, so they do not need a reference; custom class
-	/// reference types do.
+	/// in a method parameter. Primitives are passed by value; every reference type —
+	/// JDK classes included — is passed by reference.
 	public boolean needsRef(@NonNull ResolvedType ty) {
 		return ty.isReferenceType();
 	}
@@ -110,9 +111,18 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 	private String describeViaId(@NonNull String id, Supplier<String> insert) {
 		if (registry.nameOf(id) instanceof String name)
 			return name;
+		if (isJdk(id))
+			// D-JDK: the JDK is not transpiled, a `java` crate mirroring it is assumed, so a
+			// JDK binary name already is the path into that crate (java.util.Map.Entry ->
+			// java::util::Map::Entry).
+			return id.replace(".", "::");
 		diagnostics.error("Unknown identifier (not related to type solving) '%s'".formatted(id));
-		//		String name = insert.get().replace(".", "::");
-		//		return names.put(id, name);
 		return "/* Java */ %s /**/".formatted(id.replace(".", "::"));
+	}
+
+	/// D-JDK: whether a binary name belongs to the JDK (the assumed `java` crate) rather than
+	/// to the sources being transpiled.
+	private boolean isJdk(@NonNull String id) {
+		return id.startsWith("java.") || id.startsWith("javax.");
 	}
 }
