@@ -92,7 +92,7 @@ public class Java2Rust {
 	/// underscore (`loop` -> `loop_`); other names are returned unchanged.
 	public static String escapeKeyword(String name) {
 		if (RUST_KEYWORDS.contains(name))
-			return name + "_";
+			return "r#" + name;
 		return name;
 	}
 

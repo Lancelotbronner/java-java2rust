@@ -1,5 +1,5 @@
 use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
-use javaparser_core::com::github::javaparser::ast::type::ReferenceType;
+use javaparser_core::com::github::javaparser::ast:: type::ReferenceType;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedConstructorDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use commons_lang3::org::jspecify::annotations::NonNull;
