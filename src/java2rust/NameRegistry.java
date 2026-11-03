@@ -15,6 +15,10 @@ import java.util.Map;
 /// Unregistered ids print as {@code /* Java */}.
 public final class NameRegistry {
 	public final Diagnostics diagnostics;
+	/// The crate currently being analyzed and printed: a type from that crate is named
+	/// through `crate::`, a type from another crate through that crate’s own name
+	/// (D-PATH, cf. {@link RustImport}). Set by {@link JavaTranspiler}, once per crate.
+	public @Nullable String printing;
 	private final Map<String, String> names = new HashMap<>();
 	private final Map<String, RustItem> items = new HashMap<>();
 	private final Map<String, FunctionInfo> methods = new HashMap<>();
@@ -37,13 +41,25 @@ public final class NameRegistry {
 		names.put(id, name);
 	}
 
-	public String nameOf(String id) {
-		return names.get(id);
+	public @Nullable String nameOf(String id) {
+		String name = names.get(id);
+		return name == null ? null : qualified(id, name);
 	}
 
-	public String nameOf(String id, String defaultValue) {
+	public @Nullable String nameOf(String id, String defaultValue) {
 		String name = names.get(id);
-		return name == null ? defaultValue : name;
+		return name == null ? defaultValue : qualified(id, name);
+	}
+
+	/// D-PATH: a registered path that crosses crates is rooted at the declaring crate’s
+	/// name instead of `crate`. Only an id registered as its item’s own path qualifies:
+	/// an id re-registered with a bare simple name (D1 enums) keeps printing bare.
+	private @Nullable String qualified(String id, @NonNull String name) {
+		RustItem item = items.get(id);
+		if (item == null || item.module == null || printing == null
+			|| item.module.crate.name.equals(printing))
+			return name;
+		return name.equals(item.path()) ? item.absolutePath() : name;
 	}
 
 	public void register(FunctionInfo method) {

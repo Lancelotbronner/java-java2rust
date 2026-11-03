@@ -9,6 +9,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
 
 - Converts Java names to Rust
   - Rust keywords are escaped with a trailing underscore (`loop` → `loop_`)
+  - Printed type paths are rooted at their crate: `crate::org::…::Foo` inside the crate that declares the type, `<crate name>::org::…::Foo` from any other crate
   - *currently no overload handling*
 - Converts classes, records and their local variants to structs
   - Parameters either take a primitive by value or a Java class by reference
@@ -49,10 +50,10 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 32 JUnit test classes (132 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 32 JUnit test classes (134 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates).
-As of 2026-11-03 (`mvn test`): **132 run, 109 pass, 23 fail, 0 errors**. The 23 failures are the
+As of 2026-11-03 (`mvn test`): **134 run, 111 pass, 23 fail, 0 errors**. The 23 failures are the
 documented baseline, not regressions: 19 pins still expect the JDK aliases that `185b885` cleared (those
 types now print as `java::` crate paths and need re-pinning), 2 expect keyword identifiers escaped as
 `loop_`/`in_` where `r#loop`/`r#in` is printed, 2 expect mapped generic arguments
@@ -65,7 +66,6 @@ stale expectation rewritable in place.
 
 - Tools to re-pin a stale expectation in place (cli.TestParser already records each snippet's `[start, end)` offsets)
 - More tests for what is supposed to work right now, ensure they all pass
-- Assign `RustPackage` to their `RustJar`, allowing imports to track the crate
 - Generate a `Cargo.toml` workspace containing all generated crates
 - Ensure all printed types use the full path
 - Generate a `rustc.log` which documents the build errors

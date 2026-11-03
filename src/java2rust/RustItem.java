@@ -70,6 +70,13 @@ public class RustItem {
 		return "%s::%s".formatted(module.path, name);
 	}
 
+	/// D-PATH: this item’s path as it must be written from another crate: rooted at
+	/// the crate’s name instead of the `crate` root (see
+	/// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
+	public String absolutePath() {
+		return "%s::%s".formatted(module.absolute, name);
+	}
+
 	/// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// print their crate path, other items print bare.
 	public String implPath() {

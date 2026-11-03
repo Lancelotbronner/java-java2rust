@@ -1,6 +1,8 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.StaticJavaParser;
 import java2rust.JavaTranspiler;
 import org.junit.jupiter.api.Test;
 
@@ -62,4 +64,77 @@ public class ImportPackageTest {
 			"expected the generated package_info.rs module file");
 	}
 
+	// D-PATH: a printed type path is crate-rooted — `crate::` followed by the module
+	// path from the crate root — so a nested Java package cannot drop the crate segment
+	// (it used to print `org::apache::commons::lang3::…`, which resolves nowhere).
+	@Test
+	public void canCrateRootTypePathsWithinACrate() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("path_src");
+		Files.createDirectories(source.resolve("src/org/apache/commons/lang3"));
+		Path deep = source.resolve("src/org/apache/commons/lang3");
+		Files.writeString(
+			deep.resolve("A.java"),
+			"package org.apache.commons.lang3;\npublic class A {\n\tprivate SystemProperties p;\n\n\tpublic void m(SystemProperties q) {}\n}\n");
+		Files.writeString(
+			deep.resolve("SystemProperties.java"),
+			"package org.apache.commons.lang3;\npublic class SystemProperties {\n\tprivate int x;\n}\n");
+		Path output = source.resolve("out");
+		generate(output, source);
+
+		// The `.trim()` on both sides: a text block keeps the newline that
+		// ends before its closing delimiter.
+		assertEquals(
+			"""
+				pub struct A {
+					p: crate::org::apache::commons::lang3::system_properties::SystemProperties,
+				}
+
+				impl A {
+					pub fn m(&self, q: &crate::org::apache::commons::lang3::system_properties::SystemProperties) {}
+				}
+				""".trim(),
+			Files.readString(output.resolve("path_src/src/org/apache/commons/lang3/a.rs")).trim());
+	}
+
+	// D-PATH: from another crate the same type is rooted at that crate’s name, the
+	// way RustImport already spells a cross-crate `use` statement.
+	@Test
+	public void canCrateNameTypePathsFromAnotherCrate() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("xcrate_src");
+		Files.createDirectories(source.resolve("app_src/src/com/app"));
+		Files.createDirectories(source.resolve("lib_src/src/org/other"));
+		Files.writeString(
+			source.resolve("lib_src/src/org/other/Helper.java"),
+			"package org.other;\npublic class Helper {\n\tprivate int y;\n}\n");
+		Files.writeString(
+			source.resolve("app_src/src/com/app/A.java"),
+			"package com.app;\nimport org.other.Helper;\npublic class A {\n\tprivate Helper h;\n}\n");
+		Path output = source.resolve("out");
+		generate(output, source.resolve("app_src"), source.resolve("lib_src"));
+
+		assertEquals(
+			"""
+				use lib_src::org::other::Helper;
+
+				pub struct A {
+					h: lib_src::org::other::helper::Helper,
+				}
+				""".trim(),
+			Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
+	}
+
+	/// Runs the pipeline over source directories, with the symbol resolver configured
+	/// the way {@link JavaTranspiler.transpile} does it for a single snippet.
+	private static void generate(Path output, Path... crates) throws Exception {
+		JavaTranspiler transpiler = new JavaTranspiler();
+		ParserConfiguration config = new ParserConfiguration();
+		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
+		config.setSymbolResolver(transpiler.solver);
+		StaticJavaParser.setConfiguration(config);
+		for (Path crate : crates)
+			transpiler.addSourceDirectory(crate.toFile());
+		transpiler.preanalyze();
+		transpiler.analyze();
+		transpiler.generate(output);
+	}
 }

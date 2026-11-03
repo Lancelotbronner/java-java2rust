@@ -150,9 +150,12 @@ public final class JavaTranspiler {
 	public void analyze() {
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		propagateSelfMut();
-		for (RustJar jar : crates)
+		for (RustJar jar : crates) {
+			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
+			registry.printing = jar.name;
 			jar.analyze(this);
-		//TODO: infer dependencies between crates?
+			//TODO: infer dependencies between crates?
+		}
 	}
 
 	/// D-MUT: a method that calls a `&mut self` method through `this` — an implied
@@ -180,8 +183,11 @@ public final class JavaTranspiler {
 	}
 
 	public void generate(Path output) throws IOException {
-		for (RustJar jar : crates)
+		for (RustJar jar : crates) {
+			// D-PATH: a printed type path is rooted at `crate` only for its own crate.
+			registry.printing = jar.name;
 			jar.generate(output);
+		}
 		writeDiagnostics(output);
 	}
 
@@ -207,6 +213,7 @@ public final class JavaTranspiler {
 		transpiler.analyze();
 		StringBuilder sb = new StringBuilder();
 		RustJar crate = transpiler.crates.getFirst();
+		transpiler.registry.printing = crate.name;
 		for (RustUnit unit : crate.units) {
 			if (crate.units.size() > 1) {
 				sb.append("// ");

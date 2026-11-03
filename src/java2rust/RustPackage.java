@@ -21,6 +21,9 @@ import java.util.stream.Stream;
 public final class RustPackage extends RustItem {
 	public final String id;
 	public final String path;
+	/// D-PATH: the module path rooted at this crate’s name — how a type in
+	/// this module is spelled from another crate (cf. {@link RustImport}).
+	public final String absolute;
 	public final RustJar crate;
 	private String packageComment;
 	private final List<RustImport> imports = new ArrayList<>();
@@ -30,9 +33,17 @@ public final class RustPackage extends RustItem {
 	RustPackage(String name, RustPackage module, RustVisibility visibility, RustJar crate) {
 		super(name, module, visibility, null, null, null);
 		this.crate = crate;
-		List<String> tmp = ancestorsWithoutTop().map(RustPackage::use).toList().reversed();
-		id = StringUtils.join(tmp, ".");
-		path = StringUtils.join(tmp, "::");
+		List<String> trunk = ancestorsWithoutTop().map(RustPackage::use).toList().reversed();
+		id = StringUtils.join(trunk, ".");
+		// D-PATH: a printed module path is crate-rooted: `ancestors()` keeps the crate
+		// package, whose {@link RustPackage#use} is `crate`, so a nested package no longer
+		// drops the crate segment (see {@link NameRegistry.nameOf}).
+		List<String> rooted = ancestors().map(RustPackage::use).toList().reversed();
+		path = StringUtils.join(rooted, "::");
+		List<String> foreign = rooted.subList(1, rooted.size());
+		absolute = foreign.isEmpty()
+			? crate.name
+			: "%s::%s".formatted(crate.name, StringUtils.join(foreign, "::"));
 	}
 
 	public boolean isEmpty() {
