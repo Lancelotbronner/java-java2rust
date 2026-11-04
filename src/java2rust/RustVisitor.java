@@ -292,7 +292,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				return;
 			}
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In ClassOrInterfaceType: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error(
+				"Cannot resolve this type '%s'%s: %s".formatted(
+					n.getName().asString(),
+					Character.isLowerCase(n.getNameAsString().charAt(0))
+						? ", which looks like a variable or a type parameter rather than a type"
+						: "",
+					Diagnostics.reason(e)),
+				n);
 		}
 
 		// Unresolvable: existing source-form print.
@@ -547,17 +554,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				access = "::";
 				name = transpiler.registry.nameOf(scope.describe() + "." + name, name);
 			} catch (Throwable e) {
-				if (e.getLocalizedMessage() != null)
-					transpiler.diagnostics.error(
-						"In unsolved FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
-				else
-					transpiler.diagnostics.error("In unsolved FieldAccessExpr: %s".formatted(e));
+				transpiler.diagnostics.error(
+					"Cannot resolve this scoped name '%s': %s".formatted(name, Diagnostics.reason(e)),
+					n);
 			}
 		} catch (Throwable e) {
-			if (e.getLocalizedMessage() != null)
-				transpiler.diagnostics.error("In FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
-			else
-				transpiler.diagnostics.error("In FieldAccessExpr: %s".formatted(e));
+			transpiler.diagnostics.error(
+				"Cannot resolve this field access '%s': %s".formatted(name, Diagnostics.reason(e)),
+				n);
 		}
 
 		printer.print(access + hops + name);
@@ -795,7 +799,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (n.getScope().isEmpty())
 				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : "self";
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error(
+				"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
+					n.getNameAsString(), n.getArguments().size(), Diagnostics.reason(e)),
+				n);
 			// Unresolved call: fall back to the raw name through the same
 			// snake_case/keyword path as resolved names.
 			name = toSnakeIfNecessary(name);
@@ -877,8 +884,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 						//TODO: This may happen in sub-method declarations such as anonymous classes, use a method stack instead.
 						//TODO: This may happen in catch clauses
 						transpiler.diagnostics.error(
-							"In NameExpr: parameter '%s' is not one of the printed method's parameters".formatted(
-								java.getWrappedNode().getNameAsString()));
+							"'%s' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover"
+								.formatted(java.getWrappedNode().getNameAsString()),
+							n);
 					}
 					printer.print(name);
 				}
@@ -887,17 +895,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print(name);
 			} else {
 				transpiler.diagnostics.error(
-					"In NameExpr: unknown resolved value: %s".formatted(resolved.getType()));
+					"resolved to a kind of declaration the printer does not handle: %s"
+						.formatted(resolved.getType()),
+					n);
 				error = true;
 			}
 		} catch (UnsolvedSymbolException e) {
 			//TODO: Check that this name actually resolves to a type first
 			printer.print(name);
 		} catch (Throwable t) {
-			if (t.getLocalizedMessage() != null)
-				transpiler.diagnostics.error("In NameExpr: %s".formatted(t.getLocalizedMessage()));
-			else
-				transpiler.diagnostics.error("In NameExpr: %s".formatted(t));
+			transpiler.diagnostics.error(
+				"Cannot resolve this name '%s': %s".formatted(name, Diagnostics.reason(t)),
+				n);
 			error = true;
 		}
 
@@ -937,7 +946,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print("::");
 			}
 		} catch (Throwable t) {
-			transpiler.diagnostics.error("In printEnumConstant: %s".formatted(t.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot find the enum this constant belongs to: %s".formatted(Diagnostics.reason(t)));
 		}
 		printer.print(Java2Rust.toPascalCase(resolved.getName()));
 	}
@@ -1442,7 +1451,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				if (ty.isReferenceType())
 					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
 			} catch (Throwable e) {
-				transpiler.diagnostics.error("In printResource: %s".formatted(e.getLocalizedMessage()));
+				transpiler.diagnostics.error(
+					"Cannot resolve this resource's type: %s".formatted(Diagnostics.reason(e)),
+					v);
 			}
 		} else {
 			v.getType().accept(this, arg);

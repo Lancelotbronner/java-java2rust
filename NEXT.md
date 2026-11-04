@@ -1,14 +1,9 @@
 # Next Tasks
 
-## Improve the diagnostics' own messages: where they come from and why
-
-The corpus log is 297 lines, but most of them still cannot be acted on: they name a construct kind and a bare symbol (In ClassOrInterfaceType: Unsolved symbol : sw) without the file, the line or the enclosing declaration, and without saying what the transpiler was trying to do. Add the position (parser positions are not stored today) and the enclosing context to the messages, and sharpen the wording so the common families say what they mean — an ambiguous overload should name the candidates, a failed chain should say which step and why the solver gives up. Keep one line per diagnostic.
-
-Cover the new message shapes with tests, and update the "Diagnostics do not say where they come from" section of `STDERR.md` once the position gap is closed.
 
 ## Re-run the corpus with the sources jars that are missing today, then cut the remaining noise
 
-The corpus command only registers `javaparser-core` and `commons-lang3` sources, so `javaparser-symbol-solver-core` and `picocli` types resolve but are never transpiled — some of the 297 diagnostics come from that. Both `-sources.jar`s are in the local Maven repository. Re-run the corpus with them added, regenerate the log, and fix what is now quick: the categories that disappear for the wrong reason (silently transpiling more code) and the ones that shrink. Add tests for whatever behaviour changes. Update the README's generation command and `STDERR.md`'s measuring recipe if the corpus changes.
+The corpus command only registers `javaparser-core` and `commons-lang3` sources, so `javaparser-symbol-solver-core` and `picocli` types resolve but are never transpiled — part of the 1,208 diagnostics comes from that. Both `-sources.jar`s are in the local Maven repository. Re-run the corpus with them added, regenerate the log, and fix what is now quick: the categories that disappear for the wrong reason (silently transpiling more code) and the ones that shrink. Add tests for whatever behaviour changes. Update the README's generation command and `STDERR.md`'s measuring recipe if the corpus changes.
 
 ## Shrink the baseline failure set
 

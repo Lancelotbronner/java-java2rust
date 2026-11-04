@@ -49,7 +49,8 @@ public class RustTyParams {
 				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
 			} catch (Throwable e) {
-				transpiler.diagnostics.error(e.toString());
+				transpiler.diagnostics.error(
+					"Cannot resolve the bounds of type parameter '%s': %s".formatted(param.getName(), Diagnostics.reason(e)));
 				params.add(new Pair<>(param.getName(), "/* %s */".formatted(e.getMessage())));
 			}
 		}

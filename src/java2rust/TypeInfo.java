@@ -219,7 +219,9 @@ public class TypeInfo {
 		try {
 			analyzeImpls(item, item.resolved.asClass().getAllInterfaces(), transpiler);
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error(
+				"Cannot resolve the interfaces this type implements: %s".formatted(Diagnostics.reason(e)),
+				item.java);
 		}
 	}
 
@@ -251,7 +253,9 @@ public class TypeInfo {
 					item.name,
 					typarams.toImpl()));
 			} catch (Throwable e) {
-				transpiler.diagnostics.error("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
+				transpiler.diagnostics.error(
+					"Cannot resolve this implemented interface: %s".formatted(Diagnostics.reason(e)),
+					item.java);
 				implProblems.add("%s".formatted(e.getMessage()));
 			}
 		}
@@ -274,7 +278,9 @@ public class TypeInfo {
 				RustItem supertrait = transpiler.registry.item(ref.getId());
 				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeMapper.typeName(ref));
 			} catch (Throwable e) {
-				transpiler.diagnostics.error(e.toString());
+				transpiler.diagnostics.error(
+					"Cannot resolve this supertrait: %s".formatted(Diagnostics.reason(e)),
+					t);
 				supertraits.add("/* %s */".formatted(e.getMessage()));
 			}
 		}
@@ -294,7 +300,8 @@ public class TypeInfo {
 				sb.append(bounds);
 				typeParams.add(sb.toString());
 			} catch (Throwable e) {
-				transpiler.diagnostics.error(e.toString());
+				transpiler.diagnostics.error(
+					"Cannot resolve the bounds of type parameter '%s': %s".formatted(param.getName(), Diagnostics.reason(e)));
 				typeParams.add("/* %s */ %s".formatted(e.getMessage(), param.getName()));
 			}
 		}

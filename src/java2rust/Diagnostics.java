@@ -1,5 +1,19 @@
 package java2rust;
 
+import com.github.javaparser.Range;
+import com.github.javaparser.ast.Node;
+import com.github.javaparser.ast.body.ConstructorDeclaration;
+import com.github.javaparser.ast.body.InitializerDeclaration;
+import com.github.javaparser.ast.body.MethodDeclaration;
+import com.github.javaparser.ast.body.TypeDeclaration;
+import com.github.javaparser.ast.expr.ObjectCreationExpr;
+import com.github.javaparser.resolution.MethodAmbiguityException;
+import com.github.javaparser.resolution.UnsolvedSymbolException;
+
+import java.nio.file.Path;
+
+import org.jspecify.annotations.Nullable;
+
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -34,6 +48,103 @@ public final class Diagnostics {
 	public void errorEveryTime(final String message) {
 		seen.add(oneLine(message));
 		System.err.println(oneLine(message));
+	}
+
+	/// Records a diagnostic about a Java node together with where that node sits:
+	/// the unit's file, the node's line and column, and the declaration being printed.
+	/// javaparser's resolution failures only name what stayed unknown, which is not
+	/// enough to go back and read the source.
+	public void error(final String message, final @Nullable Node at) {
+		String where = locate(at);
+		if (where.isEmpty())
+			error(message);
+		else
+			error(where + message);
+	}
+
+	/// Why a resolution attempt failed, named by kind. javaparser's own text puts
+	/// the decisive symbol at the end of the expression it failed in — where
+	/// {@link MESSAGE_LIMIT} cuts it off — embeds whole node dumps nobody reads, and
+	/// is empty for some failures, which used to print as "null".
+	public static String reason(final Throwable e) {
+		if (e instanceof StackOverflowError)
+			return "the resolution recursed until the stack ran out: a type that ends up referring to itself";
+		if (e instanceof MethodAmbiguityException)
+			return "several overloads match these arguments and javaparser cannot pick the most applicable one: a null or numeric literal argument, or a type parameter that stayed unbound";
+		if (e instanceof UnsolvedSymbolException unsolved)
+			return explain(unsolved.getName());
+		String message = e.getLocalizedMessage();
+		if (message != null && !message.isBlank())
+			return message;
+		return "%s with no message".formatted(e.getClass().getSimpleName());
+	}
+	
+	/// An unsolved symbol is either a bare name the solver never heard of or a whole sentence
+	/// the solver wrote for itself (javaparser's symbol solver puts those in the same slot); say
+	/// which of the two it is, since the sentence already explains itself.
+	private static String explain(final String name) {
+		if (!name.contains(" "))
+			return "'%s' is unknown to the symbol solver: nothing of that name is in scope here".formatted(name);
+		return "the symbol solver gave up: " + name;
+	}
+
+	/// Where a node is, as `<file>:<line>:<col> in <Type>#<member>`; empty when
+	/// neither the file nor the node's range is known, which leaves the message
+	/// with its old, construct-only shape.
+	private static String locate(final @Nullable Node node) {
+		if (node == null)
+			return "";
+		StringBuilder sb = new StringBuilder();
+		Path file = RustData.unitPath(node);
+		if (file != null)
+			sb.append(file);
+		Range range = node.getRange().orElse(null);
+		if (range != null) {
+			if (!sb.isEmpty())
+				sb.append(':');
+			sb.append(range.begin.line).append(':').append(range.begin.column);
+		}
+		String member = enclosingMember(node);
+		if (!member.isEmpty()) {
+			if (!sb.isEmpty())
+				sb.append(' ');
+			sb.append("in ").append(member);
+		}
+		if (sb.isEmpty())
+			return "";
+		sb.append(": ");
+		return sb.toString();
+	}
+
+	/// The declaration a node sits in, as `Type` for a field or type body and
+	/// `Type#method` for a method (`new` for a constructor, `init` for an
+	/// initializer) — the function the printed output belongs to.
+	private static String enclosingMember(final Node node) {
+		String member = null;
+		String type = null;
+		for (Node p = node; p != null; p = p.getParentNode().orElse(null)) {
+			if (p instanceof TypeDeclaration declared) {
+				type = declared.getName().asString();
+				if (member != null)
+					break;
+			} else if (p instanceof ObjectCreationExpr created) {
+				type = created.getType().getName().asString();
+				if (member != null)
+					break;
+			} else if (member == null) {
+				if (p instanceof MethodDeclaration method)
+					member = method.getName().asString();
+				else if (p instanceof ConstructorDeclaration)
+					member = "new";
+				else if (p instanceof InitializerDeclaration)
+					member = "init";
+			}
+		}
+		if (type == null)
+			return member == null ? "" : member;
+		if (member == null)
+			return type;
+		return type + "#" + member;
 	}
 
 	/// The collected diagnostics, one message per line.

@@ -32,6 +32,9 @@ public final class RustUnit {
 		this.path = path;
 		this.pkg = pkg;
 		this.java = java;
+		// The parsed unit carries its file, so a diagnostic about any node in it
+		// can name the source the node was printed from.
+		java.getResult().ifPresent((CompilationUnit unit) -> unit.setData(RustData.UNIT_PATH, path));
 	}
 
 	public void preanalyze(JavaTranspiler transpiler) {

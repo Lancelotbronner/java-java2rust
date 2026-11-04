@@ -52,10 +52,10 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 32 JUnit test classes (139 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 32 JUnit test classes (143 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
-`DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message form).
-As of 2026-11-04 (`mvn test`): **139 run, 116 pass, 23 fail, 0 errors**. The 23 failures are the
+`DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message, node-positioned form).
+As of 2026-11-05 (`mvn test`): **143 run, 120 pass, 23 fail, 0 errors**. The 23 failures are the
 documented baseline, not regressions: 19 pins still expect the JDK aliases that `185b885` cleared (those
 types now print as `java::` crate paths and need re-pinning), 2 expect keyword identifiers escaped as
 `loop_`/`in_` where `r#loop`/`r#in` is printed, 2 expect mapped generic arguments

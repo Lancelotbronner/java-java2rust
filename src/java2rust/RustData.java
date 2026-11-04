@@ -1,10 +1,16 @@
 package java2rust;
 
+import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.DataKey;
+import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.body.InitializerDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.body.VariableDeclarator;
+
+import java.nio.file.Path;
+
+import org.jspecify.annotations.Nullable;
 
 /// Keys and accessors for the Rust info attached to Java AST nodes.
 /// javaparser stores node data in an identity-keyed map, so each kind of
@@ -18,6 +24,11 @@ public final class RustData {
 	/// D-T12-2: the name of the top-level struct an anonymous class
 	/// creation node flattens to.
 	public static final DataKey<String> ANON_NAME = new DataKey<>() {};
+
+	/// The source file a unit was read from, stored on its
+	/// {@link CompilationUnit} so a diagnostic about any node inside the unit can
+	/// name the file that node was printed from.
+	public static final DataKey<Path> UNIT_PATH = new DataKey<>() {};
 
 	public static MethodInfo method(MethodDeclaration node) {
 		return node.findData(METHOD).orElse(null);
@@ -37,5 +48,14 @@ public final class RustData {
 
 	public static StaticInfo staticField(VariableDeclarator node) {
 		return node.findData(STATIC).orElse(null);
+	}
+
+	/// The source file of the unit a node belongs to, or null for a node the
+	/// transpiler built itself instead of parsing.
+	public static @Nullable Path unitPath(Node node) {
+		return node
+			.findCompilationUnit()
+			.flatMap((CompilationUnit unit) -> unit.findData(UNIT_PATH))
+			.orElse(null);
 	}
 }

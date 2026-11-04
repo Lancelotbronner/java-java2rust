@@ -137,7 +137,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In ConstructorDeclaration: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot analyze this constructor: %s".formatted(Diagnostics.reason(e)), n);
 			//TODO: push error method.
 		}
 	}
@@ -209,7 +209,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In InitializerDeclaration: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), n);
 			//TODO: push error method.
 		}
 	}
@@ -221,13 +221,14 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			while (n1.isPresent() && !(n1.get() instanceof BodyDeclaration<?>))
 				n1 = n1.get().getParentNode();
 			if (n1.isEmpty())
-				transpiler.diagnostics.error("Unhandled method call context: <none>");
+				transpiler.diagnostics.error("This call sits outside any declaration, so the call graph cannot record it", n);
 			else if (n1.get() instanceof EnumConstantDeclaration decl)
 				return; //TODO: Handle enum constant decls
 			else
 				transpiler.diagnostics.error(
-					"Unhandled method call context: %s".formatted(
-						n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")));
+					"This call sits inside %s rather than a function body, so the call graph cannot record it"
+						.formatted(n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")),
+						n);
 			return;
 		}
 		FunctionInfo function = owner();
@@ -238,7 +239,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		} catch (Throwable e) {
 			// An unresolvable call must not abort the body: its field writes
 			// would never mark `&mut self`.
-			transpiler.diagnostics.error("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot record this call of '%s' in the call graph: %s".formatted(n.getNameAsString(), Diagnostics.reason(e)), n);
 		}
 		super.visit(n, arg);
 	}
@@ -339,7 +340,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In MethodDeclaration: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot analyze this method: %s".formatted(Diagnostics.reason(e)), n);
 			//TODO: push error method.
 		}
 	}
@@ -386,7 +387,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			ResolvedType ty = n.getExpression().calculateResolvedType();
 			method.thrown().add(ty);
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("In ThrowStmt: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot resolve the thrown expression: %s".formatted(Diagnostics.reason(e)), n);
 		}
 	}
 

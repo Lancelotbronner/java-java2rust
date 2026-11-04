@@ -21,10 +21,19 @@ wc -l /tmp/j2r_out/stderr.log
 Corpus = this project + `javaparser-core` + `commons-lang3`. The transpiler transpiles itself, so its
 own sources are part of the input — relevant below.
 
+`wc -l` only counts diagnostics while each line still names a construct once. Since 2026-11-05 a line also names
+the node it came from, so dedup no longer collapses a category to one line and the log lists every occurrence —
+which is what makes the counts below real. To count *categories*, strip the position prefix first:
+
+```bash
+sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log | sort | uniq -c | sort -rn
+```
+
 | | messages | log lines |
 |---|---|---|
 | before this task (2026-11-04) | 529 | 9532 |
-| after | 297 | 297 |
+| after one-line messages | 297 | 297 |
+| after positions (2026-11-05) | 1208 | 1208 |
 
 9033 of those 9532 lines were not messages at all: javaparser's resolution exceptions embed whole node
 dumps, so one diagnostic ran to hundreds of lines (`}`, `*`, `typeSolver=…`, `if (array == null) {` were the
@@ -52,10 +61,27 @@ most frequent "lines" in the old log.
    method body (`JavaTranspiler.describe(Expression)`, line 230) — `params()` then threw
    `Cannot invoke "java2rust.FunctionInfo.params()" because "this.method" is null`. The branch is guarded, and the
    mismatch message lost its node dumps (the trailing `method: %s` arguments printed the parameter node *and* the
-   whole `FunctionInfo`): it is now `In NameExpr: parameter 'x' is not one of the printed method's parameters`.
+   whole `FunctionInfo`): the mismatch message is now `'x' is a parameter of another declaration: this body sits
+   in a nested one the printed signature does not cover`, prefixed with the node position (item 5 below).
+5. **Positions, and the failure kind named.** A diagnostic about a node now leads with
+   `<file>:<line>:<column> in <Type>#<member>: ` — the unit's file comes from the `RustData.UNIT_PATH` key that
+   `RustUnit` puts on the parsed `CompilationUnit` (so it survives analysis), the position from the node's own
+   `getRange()`, and the member by walking up to the innermost method/constructor/initializer and then to the
+   enclosing type. Positions are stored by default — there is no `setStorePositions` in javaparser 3.28.2, and
+   `Node.getRange()` already returns a `Range` (`begin.line`/`begin.column`, 1-based, a tab counting as one
+   column). `Diagnostics.reason(Throwable)` names the kind of failure instead of forwarding javaparser's text:
+   a `StackOverflowError`, a `MethodAmbiguityException`, and an `UnsolvedSymbolException` each get a sentence,
+   the decisive symbol leading when it is a bare name (`'foo' is unknown to the symbol solver: …`) and javaparser
+   keeping its own wording when it wrote a whole sentence itself (`the symbol solver gave up: We are unable to
+   find the method declaration corresponding to foo()`). Covered by
+   `DiagnosticsTest.diagnosticsPointAtTheOffendingNode`, `diagnosticsLeadWithTheUnsolvedSymbol`,
+   `diagnosticsCallAnAmbiguityAnAmbiguity`, `diagnosticsLabelAThrowableWithoutAMessage`.
 
 ## What the 297 lines are
 
+> Counts and `In <node class>:` prefixes below are the 2026-11-04 shape, before quick win 5 added positions and
+> reason kinds. Same failures; the message texts and the line count changed (see the category recipe under "Measuring
+> it"), and both are re-measured when the corpus gains the two extra `--maven` sources jars.
 | count | prefix | shape / root cause | status |
 |---|---|---|---|
 | 81 | `In MethodCallExpr: Ambiguous method call: cannot find a most applicable method: <usage>` | javaparser cannot pick an overload — generics inferred from lambdas, `.class` arguments, diamond calls in javaparser's own sources | open |
@@ -104,9 +130,11 @@ Reproduce with two files in one crate, user first: `src/a/A.java` referencing `W
 The names are variables, not types: `sw`, `thread`, `printer`, `printWriter`, `printStream`, `stampedLock`,
 `readWriteLock`, `predicate`, `parser`, `parseResult`, `r`, `r1`, `typeParametersMap`, `transpiler`, `comments`,
 `found`, `matcher`, `obj`, `nodeText`, `node`, `methods`. `UnsolvedSymbolException(name)` carries only that name,
-so the enclosing construct is unknown from the log. The site (`RustVisitor.visit(ClassOrInterfaceType)`, catch at
-295) resolves the node and falls back to printing its source form, so output is affected but readable. Needs one
-reproducer per name — blocked on the position gap further down.
+so the old log could not say which construct held it — quick win 5 now prefixes every occurrence with file, line,
+column and the enclosing member, and the site (`RustVisitor.visit(ClassOrInterfaceType)`) additionally says when the
+name starts lowercase (`which looks like a variable or a type parameter rather than a type`). The site falls back
+to printing the node's source form, so output is affected but readable. Reproducers can now be taken straight from
+the log: 102 occurrences of `Cannot resolve this type 'r'…` alone, 162 of the category on this corpus.
 
 ### Recursion: `java.lang.StackOverflowError` (twice, adjacent)
 
@@ -114,6 +142,14 @@ reproducer per name — blocked on the position gap further down.
 each other in the log: printing a `NameExpr` recurses into printing a `FieldAccessExpr` until the JVM stack gives
 up. The `catch (Throwable)` sites keep the run alive; the caught `Error` leaves the visitor mid-expression. Not
 root-caused.
+
+The same recursion exists at *analysis* time, where nothing catches it: with
+`--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` in the corpus, `StaticInfo.analyze` (line 48)
+→ `JavaParserFieldDeclaration.getType` → `JavaParserFacade.convert` overflows and the exception escapes through
+`RustItem.analyze` → `RustPackage.analyze` → `JavaTranspiler.analyze` into `main`, so the run exits 1 with a JVM
+stack trace and **no `stderr.log` at all**. Open: a static field whose type resolution refers back to itself.
+First fix is to make analysis report instead of crash (the message from quick win 5 applies to it); the recursion
+itself is the open part.
 
 ### `In InitializerDeclaration: ObjectCreationExpr cannot be cast to BodyDeclaration`
 
@@ -126,18 +162,26 @@ deeper shape in javaparser's sources.
 
 `Couldn't describe type: Unsolved symbol : JavaSymbolSolver / CombinedTypeSolver`, `In unsolved FieldAccessExpr:
 Unsolved symbol in CombinedTypeSolver` and `Unsolved symbol : ExceptionHandlers`, `In ThrowStmt: Unsolved symbol:
-CommandLine.ParameterException` are types from `javaparser-symbol-solver-core` and `picocli`, which the corpus only
-registers as *solving* jars (no `-sources.jar` for them): the types exist for resolution but were never transpiled,
-so `TypeMapper.describeViaId` finds neither a registry entry nor a `java.` prefix. Fix the corpus, not the code: add
-`--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` and the `picocli` sources jar.
+CommandLine.ParameterException` are types from `javaparser-symbol-solver-core` and `picocli`, which the recipe above
+stops at registering them as *solving* jars: both do have a `-sources.jar` in `~/.m2` (`info/picocli/picocli/4.7.7/`,
+`com/github/javaparser/javaparser-symbol-solver-core/3.28.2/`), the recipe just does not pass them. So the types exist
+for resolution but were never transpiled, and `TypeMapper.describeViaId` finds neither a registry entry nor a `java.`
+prefix. Fix the corpus, not the code: add `--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` and
+`--maven info.picocli:picocli:4.7.7`. Prerequisite: doing so currently kills the run before anything is written —
+symbol-solver-core's own sources make `StaticInfo.analyze` recurse until the stack runs out inside
+`JavaParserFacade.convert`, and nothing between there and `main` catches it (see `open` note under Recursion).
 
-### Diagnostics do not say where they come from
+### Which node a diagnostic came from (resolved 2026-11-05)
 
-No message names the file, line or enclosing construct — which is why two sections above stop short of a root
-cause. `storePositions` is configured nowhere (`cli/Main.java` builds a `ParserConfiguration` with only the language
-level and the symbol resolver), so `node.getPosition()` is unavailable. The `tests` subcommand already solves this
-for snippets: `cli.TestParser` records each literal's line/column and its `[start, end)` character offsets. Next step:
-`config.setStorePositions(true)` and a `<file>:<line>` prefix on the construct-keyed messages.
+The premise of this section was wrong: javaparser 3.28.2 stores positions by default — there is no
+`setStorePositions` on `ParserConfiguration`, and `Node.getRange()` returned a `Range` for corpus nodes all along
+(1-based `begin.line`/`begin.column`, a tab counting as one column). The gap was that no call site looked at it.
+Quick win 5 closes it: every node-bearing site passes the node to `Diagnostics.error(String, Node)`, which prefixes
+`<file>:<line>:<column> in <Type>#<member>: `. The prefixes in the tables above are the pre-change shape; after the
+change the same failure reads, for instance,
+`/…/src/a/A.java:5:13 in A#m: Cannot resolve this call of 'missingCall' (0 argument(s)): the symbol solver gave up: …`.
+Residual: when javaparser writes a whole sentence as the unsolved symbol, `reason` can only quote that sentence —
+it is the solver's wording, not ours, and it still stops short of the reason (see the ambiguity section).
 
 ### Generated output depends on what was analysed earlier in the run
 

@@ -5,6 +5,8 @@ import java.nio.file.Path;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.resolution.MethodAmbiguityException;
+import com.github.javaparser.resolution.UnsolvedSymbolException;
 import java2rust.Diagnostics;
 import java2rust.JavaTranspiler;
 import org.junit.jupiter.api.Test;
@@ -18,11 +20,32 @@ public class DiagnosticsTest {
 	// persisted in an `stderr.log` written next to the generated crates.
 	@Test
 	public void diagnosticsArePersistedWithGeneratedSources() throws Exception {
-		Path source = Files.createTempDirectory("j2r").resolve("diag_src");
+		ByteArrayOutputStream printed = new ByteArrayOutputStream();
+		String persisted =
+			logOf(
+				Files.createTempDirectory("j2r").resolve("diag_src"),
+				"package a;\npublic class A { UnknownType f; }\n",
+				printed);
+		assertTrue(
+			persisted.contains("Couldn't describe type"),
+			"expected the unresolvable field type in " + persisted);
+		for (String line : printed.toString().split("\n"))
+			if (!line.isBlank())
+				assertTrue(
+					persisted.contains(line),
+					"stderr output not persisted in stderr.log: " + line);
+	}
+
+	/// Writes `java` to `<source>/src/a/A.java` and runs the whole pipeline over
+	/// it, returning the log written into `stderr.log` beside the generated crates
+	/// in `<source>/out`; the run's stderr is captured into `printed` so a test
+	/// can compare the two.
+	private static String logOf(
+			final Path source,
+				final String java,
+				final ByteArrayOutputStream printed) throws Exception {
 		Files.createDirectories(source.resolve("src/a"));
-		Files.writeString(
-			source.resolve("src/a/A.java"),
-			"package a;\npublic class A { UnknownType f; }\n");
+		Files.writeString(source.resolve("src/a/A.java"), java);
 		Path output = source.resolve("out");
 
 		JavaTranspiler transpiler = new JavaTranspiler();
@@ -30,7 +53,6 @@ public class DiagnosticsTest {
 		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
 		config.setSymbolResolver(transpiler.solver);
 		StaticJavaParser.setConfiguration(config);
-		ByteArrayOutputStream printed = new ByteArrayOutputStream();
 		PrintStream original = System.err;
 		try {
 			System.setErr(new PrintStream(printed));
@@ -41,18 +63,7 @@ public class DiagnosticsTest {
 		} finally {
 			System.setErr(original);
 		}
-
-		Path log = output.resolve("stderr.log");
-		assertTrue(Files.exists(log), "expected stderr.log next to the generated crates");
-		String persisted = Files.readString(log);
-		assertTrue(
-			persisted.contains("Couldn't describe type: "),
-			"expected the unresolvable field type in " + log);
-		for (String line : printed.toString().split("\n"))
-			if (!line.isBlank())
-				assertTrue(
-					persisted.contains(line),
-					"stderr output not persisted in stderr.log: " + line);
+		return Files.readString(output.resolve(Diagnostics.LOG_FILE));
 	}
 
 	// javaparser's resolution exceptions embed whole node dumps, so one diagnostic
@@ -84,6 +95,61 @@ public class DiagnosticsTest {
 		diagnostics.errorEveryTime(head + "first tail");
 		diagnostics.errorEveryTime(head + "second tail");
 		assertEquals(1, diagnostics.log().split("\n").length);
+	}
+
+	// A diagnostic about a printed construct says where it came from: the unit's
+	// path, the node's line and column, and the declaration being printed, so it
+	// can be read against the source rather than against the visitor that caught
+	// the exception.
+	@Test
+	public void diagnosticsPointAtTheOffendingNode() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("pos_src");
+		String java = """
+			package a;
+
+			public class A {
+				UnknownType f;
+				void m() { missingCall(); }
+			}
+			""";
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		Path unit = source.resolve("src/a/A.java");
+
+		assertTrue(
+			log.contains(unit + ":4:2 in A: "),
+			"expected the unresolvable field type's position in " + log);
+		assertTrue(
+			log.contains(unit + ":5:13 in A#m: "),
+			"expected the unresolved call's position and enclosing method in " + log);
+	}
+
+	// javaparser puts the unsolved symbol at the end of a message that starts with
+	// the whole expression it failed in, so the decisive name is the part a cut
+	// drops: the reason reorders it to the front.
+	@Test
+	public void diagnosticsLeadWithTheUnsolvedSymbol() {
+		String reason = Diagnostics.reason(
+			new UnsolvedSymbolException("foo", "a".repeat(Diagnostics.MESSAGE_LIMIT)));
+		assertTrue(reason.startsWith("'foo'"), reason);
+	}
+
+	// A call whose overloads cannot be told apart is reported as an ambiguity,
+	// not as a dump of every candidate's javacard and body.
+	@Test
+	public void diagnosticsCallAnAmbiguityAnAmbiguity() {
+		String reason = Diagnostics.reason(
+			new MethodAmbiguityException("a".repeat(Diagnostics.MESSAGE_LIMIT)));
+		assertTrue(reason.contains("overload"), reason);
+	}
+
+	// A throwable without a message says what it is instead of the message coming
+	// out as "null"; one with a message keeps it verbatim.
+	@Test
+	public void diagnosticsLabelAThrowableWithoutAMessage() {
+		assertEquals(
+			"NullPointerException with no message",
+				Diagnostics.reason(new NullPointerException()));
+		assertEquals("bad state", Diagnostics.reason(new IllegalStateException("bad state")));
 	}
 
 }

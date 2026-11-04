@@ -22,7 +22,9 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 			if (ty != null)
 				return describe(ty);
 		} catch (Throwable e) {
-			diagnostics.error("Couldn't describe type: %s".formatted(e.getLocalizedMessage()));
+			diagnostics.error(
+				"Couldn't describe type '%s': %s".formatted(type, Diagnostics.reason(e)),
+				type);
 			return "/* %s */ %s".formatted(e.getMessage(), type);
 		}
 		return "/* Java */ %s".formatted(type);
@@ -88,7 +90,9 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 				}
 			}
 		} catch (Throwable t) {
-			diagnostics.error("In isSam: %s".formatted(t.getLocalizedMessage()));
+			diagnostics.error(
+				"Cannot tell whether this type has a single abstract method: %s".formatted(Diagnostics.reason(t)),
+				type);
 		}
 		return false;
 	}

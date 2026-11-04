@@ -108,7 +108,7 @@ public class MethodInfo extends FunctionInfo {
 			expr.accept(v, null);
 			return v.toString();
 		} catch (Throwable t) {
-			transpiler.diagnostics.error("In inlineBody: %s".formatted(t.getLocalizedMessage()));
+			transpiler.diagnostics.error("Cannot print this inlined body: %s".formatted(Diagnostics.reason(t)), expr);
 			return null;
 		}
 	}
