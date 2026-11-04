@@ -14,26 +14,36 @@ Run the corpus the `pom.xml` `exec` configuration runs, keeping the log out of t
 mvn -q compile dependency:build-classpath -Dmdep.outputFile=/tmp/cp.txt
 java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main transpile /tmp/j2r_out \
 	--sources . --maven com.github.javaparser:javaparser-core:3.28.2 \
-	--maven org.apache.commons:commons-lang3:3.20.0
+	--maven org.apache.commons:commons-lang3:3.20.0 \
+	--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2 \
+	--maven info.picocli:picocli:4.7.7
 wc -l /tmp/j2r_out/stderr.log
 ```
 
-Corpus = this project + `javaparser-core` + `commons-lang3`. The transpiler transpiles itself, so its
-own sources are part of the input — relevant below.
+Corpus = this project + the four Maven crates whose `-sources.jar`s the README command passes: `javaparser-core`, `commons-lang3`, `javaparser-symbol-solver-core`, `picocli`. The transpiler transpiles itself, so its own sources are part of the input — relevant below. (The tracked `generated/` snapshot predates the two extra sources: measure with this recipe, don't read `generated/stderr.log` as current.)
+
 
 `wc -l` only counts diagnostics while each line still names a construct once. Since 2026-11-05 a line also names
 the node it came from, so dedup no longer collapses a category to one line and the log lists every occurrence —
 which is what makes the counts below real. To count *categories*, strip the position prefix first:
 
 ```bash
-sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log | sort | uniq -c | sort -rn
+sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
+	| sed -E "s/'[^']*'/X/g" | sed -E 's#[0-9]+#N#g' | cut -c1-66 | sort | uniq -c | sort -rn
 ```
 
 | | messages | log lines |
 |---|---|---|
 | before this task (2026-11-04) | 529 | 9532 |
 | after one-line messages | 297 | 297 |
-| after positions (2026-11-05) | 1208 | 1208 |
+| after positions (2026-11-05, 3 sources) | 1208 | 1208 |
+| corpus with all 4 sources, before the noise fixes | 2751 | 2751 |
+| after the noise fixes (2026-11-05, 4 sources) | 1335 | 1335 |
+
+Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
+symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
+1,335 (see the table under "What the current corpus log is"). Better *wording* does not shrink the log: with
+positions on every line, \`Diagnostics.error\`'s dedup is per occurrence, so a category keeps one line per node.
 
 9033 of those 9532 lines were not messages at all: javaparser's resolution exceptions embed whole node
 dumps, so one diagnostic ran to hundreds of lines (`}`, `*`, `typeSolver=…`, `if (array == null) {` were the
@@ -75,38 +85,83 @@ most frequent "lines" in the old log.
    keeping its own wording when it wrote a whole sentence itself (`the symbol solver gave up: We are unable to
    find the method declaration corresponding to foo()`). Covered by
    `DiagnosticsTest.diagnosticsPointAtTheOffendingNode`, `diagnosticsLeadWithTheUnsolvedSymbol`,
-   `diagnosticsCallAnAmbiguityAnAmbiguity`, `diagnosticsLabelAThrowableWithoutAMessage`.
+   `diagnosticsCallAnAmbiguityAnAmbiguity`, `diagnosticsLabelAThrowableWithoutAMessage`,
+   `diagnosticsKeepTheKindOfASolverNameDump`.
+6. **An unresolvable static field type is reported, not fatal.** `StaticInfo.analyze` asks
+   `JavaParserFieldDeclaration.getType()`, and javaparser converts a field's type *recursively* —
+   `JavaParserFacade.convert` overflows on a self-referential static type, and nothing between there and `main`
+   caught it: the run exited 1 with a JVM stack trace and **no `stderr.log` at all**, which is what blocked adding
+   the two extra `-sources.jar`s. The lookup now sits in a `try` (`StaticInfo.describeType`): one diagnostic
+   (`Cannot resolve the declared type of this static field: …`) and the field prints with the type read off the
+   AST. Covered by `DiagnosticsTest.anUnresolvableStaticFieldTypeIsReportedNotFatal`.
+7. **One line per unresolvable call.** The call graph (`DeclVisitor.visit(MethodCallExpr)`) and the printer
+   (`RustVisitor.visit(MethodCallExpr)`) reported the same failure in different words, so the set kept both. They
+   now share one message — `Cannot resolve this call of '<name>' (<N> argument(s)): <reason>` — and the set's dedup
+   folds the pair. Covered by `anUnresolvableCallIsReportedOnce`.
+8. **A `catch` arm binds the Java parameter's own name.** `visit(TryStmt)` printed `Err(e @ <Type>)` whatever the
+   source called it, and `FunctionInfo.params()` — which lists lambda parameters, not `catch` ones — then reported
+   every use as "a parameter of another declaration": 286 of the corpus's 1,585 lines were `catch (Exception <name>)`
+   in the generated crates. The arm now prints `Err(<name> @ <Type>)`, and the report is skipped when the name's
+   parent is a `CatchClause` or a `LambdaExpr` — both are bound by their own printed form. Covered by
+   `ExceptionTest.canConvertCatchParameterNameToRust`; the 70 lines that remain are the real gap (anonymous-class
+   bodies, see the table).
+9. **Silence where the printer already falls back.** Two families reported a type lookup the printing site recovers
+   from anyway: javaparser stores a method reference's left-hand side as a `ClassOrInterfaceType` **under a
+   `TypeExpr`**, so `r::addOrphanComment` asks the solver to resolve the *variable* `r` as a type (102 corpus lines
+   for that one qualifier), and an `instanceof` pattern binding resolves to `JavaParserTypePatternDeclaration`,
+   which has nowhere to be bound by the printed `instanceof` — its uses printed fine while each one reported "a kind
+   of declaration the printer does not handle" (92 corpus lines, and the message showed `resolved.getType()`, a
+   `ReferenceType{…}` dump, rather than the kind). Both now print without a diagnostic; the remaining `NameExpr`
+   fallback names the declaration class instead. Covered by `aMethodReferenceQualifierIsNotReportedAsAType`,
+   `anInstanceOfPatternBindingPrintsWithoutADiagnostic`.
+10. **`reason` names the throwable, and reduces javaparser's name-only dumps.** `ContextHelper:52` throws
+    `typeDeclaration.toString()` (an identity dump such as `…JavaParserAnnotationDeclaration@76ba9e72`) and
+    `MethodCallExprContext:646` a `getClass().getCanonicalName()`: such a message states no failure beyond the kind
+    the solver could not use, so `reason` prints `the solver reached <Kind>, which it cannot use here` and drops the
+    per-object hash (238 corpus lines, 237 of them the same `JavaParserAnnotationDeclaration` — one root cause, not
+    238). Any other message is prefixed with its class — `IllegalArgumentException with no message`,
+    `UnsupportedOperationException: Unknown node type: ObjectCreationExpr` — so a reader can tell a solver refusal
+    from an unbound name. Covered by `diagnosticsLabelAThrowableWithoutAMessage` (now expects `IllegalStateException:
+    bad state`), `diagnosticsKeepTheKindOfASolverNameDump`.
 
-## What the 297 lines are
+> Better *wording* does not shorten the log: with positions on every line, `Diagnostics.error`'s dedup is per
+> occurrence. Quick wins 6-9 removed lines because they stopped *reporting* failures that were already handled or
+> were not failures at all; 10 only made them readable.
 
-> Counts and `In <node class>:` prefixes below are the 2026-11-04 shape, before quick win 5 added positions and
-> reason kinds. Same failures; the message texts and the line count changed (see the category recipe under "Measuring
-> it"), and both are re-measured when the corpus gains the two extra `--maven` sources jars.
-| count | prefix | shape / root cause | status |
+## What the current corpus log is
+
+> Re-measured on the 1,335-line corpus (4 sources, positions on, quick wins 6-10 applied): counts come from the
+> histogram recipe under "Measuring it". The 2026-11-04 shape (297 categories, `In <node class>:` prefixes) is
+> recorded in the counts table above; the categories below are what the log holds now.
+| lines | message | shape / root cause | status |
 |---|---|---|---|
-| 81 | `In MethodCallExpr: Ambiguous method call: cannot find a most applicable method: <usage>` | javaparser cannot pick an overload — generics inferred from lambdas, `.class` arguments, diamond calls in javaparser's own sources | open |
-| 76 | `In MethodCallExpr: Unsolved symbol in <chain> : <step>` | the solver walks a fluent chain step by step and fails on a stream/lambda step: `n.findAncestor(Statement.class).map(p -> …) : n.findAncestor(Statement.class)`. The failing part is named inside one message (`in <chain> : <part that failed>`), which is what the 400-char cut keeps readable | open |
-| about 30 | `In MethodCallExpr: Unsolved symbol : We are unable to find the method declaration corresponding to <call>` | the same gap, with `.class` literals included: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
-| 3 | `In MethodCallExpr: Unknown node type: ObjectCreationExpr / ExplicitConstructorInvocationStmt / ConditionalExpr` | thrown by javaparser's facade for node kinds it does not model in that position | open |
-| 5 | `No param with index N. Number of params: N` (3), `Unable to resolve method reference NodeWithName::getNameAsString with param types [TypeVariable …]` (1), `The type of a method reference expr depends on the position and its return value` (1) | method-reference arity and inference in the solver | open |
-| 1 | `In MethodCallExpr: null` | an exception whose `getLocalizedMessage()` is null (`RustVisitor` 798 falls back to the object) | open |
-| **196** | **`In MethodCallExpr` total** | — | — |
-| 45 | `In ClassOrInterfaceType: Unsolved symbol : <lowercase name>` | see the section below | open |
-| 43 | `In NameExpr` — 23 `unknown resolved value: ReferenceType{…}`, 19 `parameter 'x' is not one of the printed method's parameters`, 1 other | see the section below | open |
-| 6 | `Unknown identifier (not related to type solving) '<id>'` | see the section below | open |
-| 2 | `Couldn't describe type: Unsolved symbol : JavaSymbolSolver / CombinedTypeSolver` | corpus gap, see below | not a transpiler bug |
-| 1 | `In ThrowStmt: Unsolved symbol : CommandLine.ParameterException` | corpus gap (picocli sources absent) | not a transpiler bug |
-| 1 | `In InitializerDeclaration: ObjectCreationExpr cannot be cast to BodyDeclaration` | see below | open |
-| 1 | `In FieldAccessExpr: java.lang.StackOverflowError` | see below | open |
-| 2 | `In unsolved FieldAccessExpr: …CombinedTypeSolver…` and `…ExceptionHandlers…` | corpus gap | not a transpiler bug |
+| 386 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
+| 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
+| 237 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open |
+| 91 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
+| 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
+| 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
+| 38 | `Cannot resolve this type '<name>'…` (33 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9) | open |
+| 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
+| 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper` | corpus gap |
+| 10 | `Unknown identifier (not related to type solving) '<id>'` | the 6 later-declared nested types (see the section) + 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) | open / corpus gap |
+| 25 | `Cannot resolve this call …: UnsupportedOperationException: Unknown node type: ObjectCreationExpr` (18) / `IllegalArgumentException …` (7) | javaparser's facade rejects node kinds it does not model in that position | open |
+| 8 | `Cannot resolve this scoped name '<a.b>' …` | a qualified name the solver cannot bind | open |
+| 5 | `No param with index N. Number of params: N` (3) + `Unable to resolve method reference …` (1) + `The type of a method reference expr depends on the position and its return value` (1) | method-reference arity and inference in the solver | open |
+| 1 | `Cannot resolve the declared type of this static field: the resolution recursed until the stack ran out` | quick win 6's guard: what used to be a fatal crash is now one line | open |
+| 1 | `Cannot analyze this initializer: ClassCastException: class …ObjectCreationExpr cannot be cast to …BodyDeclaration` | see below | open |
+
+A few lines end in `…`: that is the 400-char cut from quick win 1, not a formatting bug.
 
 ## Open investigations
 
 ### Parameter types of classes declared later in the crate print as `/* Java */`
 
-The 6 `Unknown identifier (not related to type solving)` ids are `java2rust.RustSelf`, `java2rust.RustVisibility`,
+Six of the 10 `Unknown identifier (not related to type solving)` ids are `java2rust.RustSelf`, `java2rust.RustVisibility`,
 `java2rust.TypeMapper`, `cli.TestParser.Where`, `cli.TestParser.Snippet`, `cli.TestParser.Test` — and every one
-of them reaches `TypeMapper.describeViaId` from a **method parameter**:
+of them reaches `TypeMapper.describeViaId` from a **method parameter** (the other four are picocli's nested
+annotation interfaces `CommandLine.Command/Option/ArgGroup/Parameters`, used from picocli's own sources as
+annotations: a shape the registry never sees, not an ordering problem):
 
 ```
 src/java2rust/rust_item.rs:26:  pub fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage,
@@ -125,7 +180,7 @@ to `describeViaId`'s `/* Java */ …` branch.
 Not a quick win: it needs a registration/analysis pass over the whole crate before any signature renders.
 Reproduce with two files in one crate, user first: `src/a/A.java` referencing `W` declared in `src/a/W.java`.
 
-### `In ClassOrInterfaceType: Unsolved symbol : <lowercase name>` — 45, all lowercase
+### Lowercase names in a type position — 38 on the current corpus
 
 The names are variables, not types: `sw`, `thread`, `printer`, `printWriter`, `printStream`, `stampedLock`,
 `readWriteLock`, `predicate`, `parser`, `parseResult`, `r`, `r1`, `typeParametersMap`, `transpiler`, `comments`,
@@ -133,43 +188,47 @@ The names are variables, not types: `sw`, `thread`, `printer`, `printWriter`, `p
 so the old log could not say which construct held it — quick win 5 now prefixes every occurrence with file, line,
 column and the enclosing member, and the site (`RustVisitor.visit(ClassOrInterfaceType)`) additionally says when the
 name starts lowercase (`which looks like a variable or a type parameter rather than a type`). The site falls back
-to printing the node's source form, so output is affected but readable. Reproducers can now be taken straight from
-the log: 102 occurrences of `Cannot resolve this type 'r'…` alone, 162 of the category on this corpus.
+to printing the node's source form, so output is affected but readable. The 'r' family is gone: 102 of those
+occurrences were a method reference's qualifier — javaparser stores it in a `ClassOrInterfaceType` under a `TypeExpr`,
+so `r::addOrphanComment` asked the solver to resolve the *variable* `r` as a type — and quick win 9 stopped reporting
+them. 38 lowercase lookups remain (`sw`, `thread`, `printer`, `printWriter`, `printStream`, `stampedLock`, `readWriteLock`,
+`predicate`, `parser`, `parseResult`, `matcher`, `obj`, `node`, `methods`), and each now carries its file, line and column
+for a reproducer.
 
-### Recursion: `java.lang.StackOverflowError` (twice, adjacent)
+### Recursion: the stack ran out (158 lines)
 
-`In NameExpr: java.lang.StackOverflowError` and `In FieldAccessExpr: java.lang.StackOverflowError` sit next to
-each other in the log: printing a `NameExpr` recurses into printing a `FieldAccessExpr` until the JVM stack gives
-up. The `catch (Throwable)` sites keep the run alive; the caught `Error` leaves the visitor mid-expression. Not
-root-caused.
+`reason` names the family: 81 `Cannot resolve this name …`, 71 `Cannot resolve this field access …` and 6
+`Cannot resolve this call …` all read *the resolution recursed until the stack ran out*. Printing a `NameExpr` recurses
+into printing a `FieldAccessExpr` (and the solver recurses inside those calls) until the JVM stack gives up; the
+`catch (Throwable)` sites keep the run alive and the caught `Error` leaves the visitor mid-expression. Not root-caused.
 
-The same recursion exists at *analysis* time, where nothing catches it: with
-`--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` in the corpus, `StaticInfo.analyze` (line 48)
-→ `JavaParserFieldDeclaration.getType` → `JavaParserFacade.convert` overflows and the exception escapes through
-`RustItem.analyze` → `RustPackage.analyze` → `JavaTranspiler.analyze` into `main`, so the run exits 1 with a JVM
-stack trace and **no `stderr.log` at all**. Open: a static field whose type resolution refers back to itself.
-First fix is to make analysis report instead of crash (the message from quick win 5 applies to it); the recursion
-itself is the open part.
+That recursion also exists at *analysis* time, where it used to be fatal: with
+`--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` in the corpus, `StaticInfo.analyze` →
+`JavaParserFieldDeclaration.getType` → `JavaParserFacade.convert` overflows on a static field whose type refers back
+to itself, and nothing between there and `main` caught it — exit 1, JVM stack trace, **no `stderr.log` at all**.
+Quick win 6 puts the lookup in a `try`: the run now finishes, the crate is written, and exactly one line is logged
+(`Cannot resolve the declared type of this static field: …`) with the field's type taken from the AST. The recursion
+itself is still open; the crash is not.
 
-### `In InitializerDeclaration: ObjectCreationExpr cannot be cast to BodyDeclaration`
+### An initializer block inside an anonymous class
 
-`DeclVisitor.visit(InitializerDeclaration)` (catch at 212) analyzes an initializer block whose enclosing item
-context is an anonymous `ObjectCreationExpr` rather than a `BodyDeclaration`. A minimal anonymous class with an
-instance initializer block does *not* reproduce it — the block and its methods print cleanly — so the trigger is a
-deeper shape in javaparser's sources.
+One line: `in VisitorList#init: Cannot analyze this initializer: ClassCastException: class …ObjectCreationExpr cannot
+be cast to …BodyDeclaration`. `DeclVisitor.visit(InitializerDeclaration)` (catch at 212) analyzes an initializer block
+whose enclosing item context is an anonymous `ObjectCreationExpr` rather than a `BodyDeclaration`. A minimal anonymous
+class with an instance initializer block does *not* reproduce it — the block and its methods print cleanly — so the
+trigger is a deeper shape (here: javaparser's `VisitorList.init`).
 
-### Corpus gaps, not transpiler bugs
+### Corpus gaps, not transpiler bugs (closed, one layer deeper)
 
-`Couldn't describe type: Unsolved symbol : JavaSymbolSolver / CombinedTypeSolver`, `In unsolved FieldAccessExpr:
-Unsolved symbol in CombinedTypeSolver` and `Unsolved symbol : ExceptionHandlers`, `In ThrowStmt: Unsolved symbol:
-CommandLine.ParameterException` are types from `javaparser-symbol-solver-core` and `picocli`, which the recipe above
-stops at registering them as *solving* jars: both do have a `-sources.jar` in `~/.m2` (`info/picocli/picocli/4.7.7/`,
-`com/github/javaparser/javaparser-symbol-solver-core/3.28.2/`), the recipe just does not pass them. So the types exist
-for resolution but were never transpiled, and `TypeMapper.describeViaId` finds neither a registry entry nor a `java.`
-prefix. Fix the corpus, not the code: add `--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` and
-`--maven info.picocli:picocli:4.7.7`. Prerequisite: doing so currently kills the run before anything is written —
-symbol-solver-core's own sources make `StaticInfo.analyze` recurse until the stack runs out inside
-`JavaParserFacade.convert`, and nothing between there and `main` catches it (see `open` note under Recursion).
+The old gap — `Couldn't describe type: Unsolved symbol : JavaSymbolSolver / CombinedTypeSolver`, `Unsolved symbol in
+CombinedTypeSolver`/`ExceptionHandlers`, `In ThrowStmt: Unsolved symbol : CommandLine.ParameterException` — is closed:
+the recipe now passes `--maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2` and `--maven info.picocli:picocli:4.7.7`
+(possible since quick win 6 made the static-field recursion survivable), and those messages are gone from the log.
+The next layer is the same kind of gap: 47 lines name **javassist** (`CtClass`, `CtMethod`, `CtBehavior`, `CtField`,
+`ClassPool`) and **guava** (`com.google.common.cache.Cache`, plus `SignatureAttribute.*` and `Multimap` inside javassist)
+— symbol-solver-core's sources use them, they are registered for solving through plain jars, and both have a `-sources.jar`
+in `~/.m2` (`org/javassist/javassist/3.31.0-GA/`, `com/google/guava/guava/33.6.0-jre/`) that the recipe still does not
+pass. Try it as the next corpus change; expect more crates, not fewer diagnostics.
 
 ### Which node a diagnostic came from (resolved 2026-11-05)
 

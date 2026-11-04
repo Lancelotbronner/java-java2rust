@@ -239,7 +239,13 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		} catch (Throwable e) {
 			// An unresolvable call must not abort the body: its field writes
 			// would never mark `&mut self`.
-			transpiler.diagnostics.error("Cannot record this call of '%s' in the call graph: %s".formatted(n.getNameAsString(), Diagnostics.reason(e)), n);
+			// Same wording as the printer uses for this very call (RustVisitor.visit(MethodCallExpr)
+			// — `error` deduplicates by printed form, so an unresolvable call costs one line
+			// in the log instead of one per phase.
+			transpiler.diagnostics.error(
+				"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
+					n.getNameAsString(), n.getArguments().size(), Diagnostics.reason(e)),
+				n);
 		}
 		super.visit(n, arg);
 	}

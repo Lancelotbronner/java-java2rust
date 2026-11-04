@@ -40,6 +40,44 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// The Rust `match` arm is what binds the exception, so the arm must use the
+	// Java catch parameter's own name: it used to hardcode `e`, leaving every body
+	// that names its parameter differently referring to a variable the generated code
+	// never declares.
+	@Test
+	public void canConvertCatchParameterNameToRust() {
+		String java = """
+			class A {
+				void risky() {
+					try {
+						System.out.println("trying");
+					} catch (Exception ex) {
+						System.out.println(ex);
+					}
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn risky(&self) {
+					let r0 = 'try0: {
+						System::out.println("trying");
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(ex @ Exception) => {
+							System::out.println(ex);
+						},
+						Err(_) => (),
+						Ok(_) => (),
+					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 	// TODO: `IllegalStateException` is not resolved (E0433); the expected Java-name
 	// mapping is a design decision. The form is otherwise valid.
 	@Test

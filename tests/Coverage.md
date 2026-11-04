@@ -4,8 +4,9 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 143 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 149 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **149 run, 126 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The corpus gained the two missing `-sources.jar`s (`javaparser-symbol-solver-core`, `picocli`) and its log came down 2,751 → 1,335 lines: `StaticInfo.analyze` reports an unresolvable static field type instead of letting javaparser's recursive type conversion kill the run before `generate`; the call graph and the printer use the same wording for an unresolvable call so `Diagnostics.error`'s dedup keeps one line per call; a `catch` arm binds the Java parameter's own name (`Err(ex @ Exception)`) instead of a hardcoded `e`; a method reference's qualifier (javaparser stores it in a `ClassOrInterfaceType` under a `TypeExpr`) and an `instanceof` pattern binding (`JavaParserTypePatternDeclaration`) no longer report a failed type lookup the printer falls back from anyway; `Diagnostics.reason` names the throwable class and reduces javaparser's name-only dumps to the kind the solver could not use. Covered by `ExceptionTest`: canConvertCatchParameterNameToRust; `DiagnosticsTest`: anUnresolvableStaticFieldTypeIsReportedNotFatal, anUnresolvableCallIsReportedOnce, aMethodReferenceQualifierIsNotReportedAsAType, anInstanceOfPatternBindingPrintsWithoutADiagnostic, diagnosticsKeepTheKindOfASolverNameDump (143 -> 149 methods).
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **143 run, 120 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. A diagnostic about a node now names that node: `Diagnostics.error(String, Node)` prefixes `<file>:<line>:<col> in <Type>#<member>: ` (file from the `RustData.UNIT_PATH` key `RustUnit` puts on the parsed `CompilationUnit`, position from `Node.getRange()` — positions are stored by default in javaparser 3.28.2, there is no `setStorePositions`), and `Diagnostics.reason(Throwable)` names the failure kind instead of forwarding javaparser's text. Positions make dedup per-occurrence: the 3-jar corpus log went 297 → 1,208 lines, which is what makes the category counts in `STDERR.md` real. Covered by `DiagnosticsTest`: diagnosticsPointAtTheOffendingNode, diagnosticsLeadWithTheUnsolvedSymbol, diagnosticsCallAnAmbiguityAnAmbiguity, diagnosticsLabelAThrowableWithoutAMessage (139 -> 143 methods).
 - As of **2026-11-04** (`mvn test`, freshly re-verified): **139 run, 116 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The stderr-noise investigation is complete: `Diagnostics` now prints one line per diagnostic (`oneLine` collapses whitespace and cuts at `MESSAGE_LIMIT` = 400, dedup keys on that printed form), construct-keyed sites moved from `errorEveryTime` to `error` (per-file/IO sites keep `errorEveryTime`), `DeclVisitor.visit(ThrowStmt)` guards the `null` lambda frame and `RustVisitor.visit(NameExpr)` the null `method`; the corpus log fell from 9532 lines (529 messages) to 297. The remaining categories and the open investigations live in `STDERR.md` at the repo root. Covered by `DiagnosticsTest`: diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants (136 -> 139 methods).
 - As of **2026-11-04** (`mvn test`, freshly re-verified after the module-name fix): **136 run, 113 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. A Java package may be named after a Rust keyword (`type` is legal Java, `r#type` is required in Rust): every printed module path escapes the collision — the crate root's `mod` declaration, a type path segment, an import — while `RustPackage.id` and the file on disk keep the bare name, because `mod r#type;` reads `type.rs`. The `crate` root itself is a path qualifier and is never escaped (escaping it broke the D-PATH pins). Covered by `ImportPackageTest`: canEscapeKeywordModuleNames (135 -> 136 methods).
@@ -23,7 +24,7 @@ Notes:
 | `InheritanceTest.java` | 11 | extends / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private |
 | `ExpressionTest.java` | 8 | operators (binary, comparison, logical, string concat, unary, assignment, bitwise, precedence/short-circuit) |
 | `EnumTest.java` | 7 | enums (simple, values, nested, methods, abstract+implements, implements multiple, values()/valueOf()) |
-| `ExceptionTest.java` | 9 | exceptions (try/catch, throw, multi-catch `A|B`+finally, nested try, try-with-resources single/multiple, `AutoCloseable` local, checked/unchecked) |
+| `ExceptionTest.java` | 10 | exceptions (try/catch, throw, multi-catch `A|B`+finally, nested try, try-with-resources single/multiple, `AutoCloseable` local, checked/unchecked) |
 | `IfElseTest.java` | 6 | conditionals (if, else, else-if, ternary, comparison, ternary side effects) |
 | `LambdaTest.java` | 6 | lambdas, functional interfaces, method references, return side effects |
 | `ModifierTest.java` | 6 | `abstract` / `final` / access / `synchronized` / `native` / `strictfp` |
@@ -42,7 +43,7 @@ Notes:
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
 | `ImportPackageTest.java` | 5 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths |
-| `DiagnosticsTest.java` | 8 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: `, failure kinds named by `Diagnostics.reason` |
+| `DiagnosticsTest.java` | 13 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: `, failure kinds named by `Diagnostics.reason`; corpus runs report instead of dying |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
@@ -112,6 +113,7 @@ Notes:
 | Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Pass (T9 resolved the T11 contradiction, as above) |
 | `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Pass |
 | `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Pass |
+| `catch` parameter bound by name in the `Err(<name> @ <Type>)` arm | 1.0 | `ExceptionTest`: canConvertCatchParameterNameToRust | Pass |
 | `throw` (→ `return Err`) | 1.0 | `ExceptionTest`: canConvertThrowToRust | Pass |
 | Multiple `catch` / `finally` | 7 | `ExceptionTest`: canConvertMultiCatchWithFinallyToRust | Pass |
 | Nested `try` / `catch`, rethrow | 1.4 | `ExceptionTest`: canConvertNestedTryRethrowToRust | Pass |
@@ -148,6 +150,7 @@ Notes:
 | JDK types as `java` crate paths, primitives still mapped (D-JDK) | 1.0 | `JdkTypeTest`: jdkTypesPrintAsJavaCratePaths, primitivesKeepRustMappingWhileBoxedTypesFollowTheJdkCrate | Pass |
 | Diagnostic persistence (`stderr.log` beside generated crates; one line per message, `MESSAGE_LIMIT` cut) | — | `DiagnosticsTest`: diagnosticsArePersistedWithGeneratedSources, diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants | Pass |
 | Diagnostic position + failure-kind wording (`<file>:<line>:<col> in <Type>#<member>: ` prefix; `Diagnostics.reason` naming stack overflow / ambiguity / unsolved symbol / messageless throwable) | — | `DiagnosticsTest`: diagnosticsPointAtTheOffendingNode, diagnosticsLeadWithTheUnsolvedSymbol, diagnosticsCallAnAmbiguityAnAmbiguity, diagnosticsLabelAThrowableWithoutAMessage | Pass |
+| Corpus diagnostics kept survivable and honest (an unresolvable static field type reported not fatal, one line per unresolvable call, method-reference qualifier and `instanceof` pattern binding not reported, solver name dumps reduced to their kind) | — | `DiagnosticsTest`: anUnresolvableStaticFieldTypeIsReportedNotFatal, anUnresolvableCallIsReportedOnce, aMethodReferenceQualifierIsNotReportedAsAType, anInstanceOfPatternBindingPrintsWithoutADiagnostic, diagnosticsKeepTheKindOfASolverNameDump | Pass |
 | Snippet extraction with source positions (the `tests` subcommand) | — | `TestParserTest`: followsLocalSnippetsToTheirOwnTextBlocks, inlineSnippetsCarryTextAndPosition | Pass |
 | Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |
@@ -323,7 +326,7 @@ Notes:
   in the table above were re-synced to that same `mvn test` run, each with the reason
   read off its surefire diff.
 - `AGENTS.md`/old `Coverage.md` claim **125** test methods; the sources contain
-  **124** (29 files) as of 2026-10-24 — 32 files / 134 methods as of 2026-11-03. `EnumTest.java` has 7 tests, not 8 — the old "Test files"
+  **124** (29 files) as of 2026-10-24 — 32 files / 134 methods as of 2026-11-03, 149 methods as of 2026-11-05. `EnumTest.java` has 7 tests, not 8 — the old "Test files"
   table over-counted it by one.
 - Old `Coverage.md` referenced a **nonexistent** test method
   `EnumTest.canConvertEnumWithFieldToRust` (the "Enum with constructor / fields"

@@ -45,10 +45,24 @@ public class StaticInfo {
 	}
 
 	public void analyze(JavaTranspiler transpiler) {
-		this.rustType = transpiler.typeMapper.describe(resolved.getType());
+		this.rustType = describeType(transpiler);
 		if (java.getInitializer().isPresent())
 			this.rustInitializer = transpiler.describe(java.getInitializer().get());
 		this.isConst = promotable(transpiler);
+	}
+
+	/// The static's type in Rust. javaparser converts a field type's arguments recursively
+	/// and throws when one of them is unknown, so the solver's answer is taken inside a
+	/// catch: the run keeps going, the crate is still generated, and the field falls back
+	/// to the type as printed from the AST.
+	private String describeType(JavaTranspiler transpiler) {
+		try {
+			return transpiler.typeMapper.describe(resolved.getType());
+		} catch (Throwable e) {
+			transpiler.diagnostics.error(
+				"Cannot resolve the declared type of this static field: %s".formatted(Diagnostics.reason(e)), java);
+			return transpiler.typeMapper.describe(java.getType());
+		}
 	}
 
 	/// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it

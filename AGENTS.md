@@ -65,7 +65,7 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 mvn -q test
 ```
 
-> **Current state (2026-11-05, `mvn test`): 143 run, 120 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-11-05, `mvn test`): 149 run, 126 pass, 23 fail, 0 errors.** The 23 are the documented baseline set, not regressions — mostly pins that still expect the JDK aliases `185b885` cleared (they now print as `java::` crate paths) plus a few that expect keyword identifiers escaped with a trailing underscore. Only *new* failures matter; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -83,7 +83,7 @@ Pipeline: `JavaTranspiler` drives three phases — `preanalyze()` → `analyze()
 - **`src/java2rust/RustCalls.java`** — per-function call graph: thrown exceptions (analysis exists; generated error-propagation code is still partial) plus `selfCalls`, the calls made on the enclosing instance, which `JavaTranspiler.propagateSelfMut` uses to settle `&mut self`.
 - **`src/java2rust/Java2Rust.java`** — test harness: `test(String java)` runs the full pipeline on a single source string, `assertConversion(java, rust)` asserts trimmed equality; plus the snake_case helpers used for naming.
 - **`tests/`** — 32 JUnit test classes, one per language construct (class, blocks, if/else, for, switch, enum, lambda, arrays, expressions, exceptions, generics, records, comments, strings, modifiers, snake_case, …), plus `TestParserTest.java` for the `tests` subcommand's snippet extraction and `DiagnosticsTest.java` for the generated `stderr.log`. `tests/Coverage.md` is the canonical coverage map (kept current); `tests/Test Results.xml` is a stale captured IntelliJ run (not a live artifact).
-- **`generated/`** — output of the transpiler on this project + commons-lang3 + javaparser-core (the "transpiled project itself", used to compare output between changes); currently populated with `java_java2rust/`, `commons_lang3/`, `javaparser_core/`. Regenerate with the CLI command above (needs the `-sources.jar`s in `~/.m2`).
+- **`generated/`** — output of the transpiler on this project plus the four Maven source crates in the README command (javaparser-core, commons-lang3, javaparser-symbol-solver-core, picocli); currently populated with `java_java2rust/`, `commons_lang3/`, `javaparser_core/`, `javaparser_symbol_solver_core/`, `picocli/`. Regenerate with the CLI command above (needs all four `-sources.jar`s in `~/.m2`). Regressions in its diagnostics are tracked in `STDERR.md` (`stderr.log` beside the crates).
 
 ### Behavior to know
 

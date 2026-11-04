@@ -16,6 +16,7 @@ import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParse
 import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserParameterDeclaration;
 import com.github.javaparser.quality.NotNull;
 import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserVariableDeclaration;
+import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserTypePatternDeclaration;
 import com.github.javaparser.symbolsolver.reflectionmodel.ReflectionEnumConstantDeclaration;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
@@ -292,14 +293,21 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				return;
 			}
 		} catch (Throwable e) {
-			transpiler.diagnostics.error(
-				"Cannot resolve this type '%s'%s: %s".formatted(
-					n.getName().asString(),
-					Character.isLowerCase(n.getNameAsString().charAt(0))
-						? ", which looks like a variable or a type parameter rather than a type"
-						: "",
-					Diagnostics.reason(e)),
-				n);
+			// javaparser stores a method reference's left-hand side as a TypeExpr over a ClassOrInterfaceType,
+			// so `r::addOrphanComment` puts the *expression* `r` in that type slot: it is never a type,
+			// the solver can only fail, and the source-form print below reproduces the reference as
+			// written — valid Rust already — so the failed lookup is noise rather than a gap.
+			Node typeExpr = n.getParentNode().orElse(null);
+			Node reference = typeExpr instanceof TypeExpr ? typeExpr.getParentNode().orElse(null) : null;
+			if (!(reference instanceof MethodReferenceExpr))
+				transpiler.diagnostics.error(
+					"Cannot resolve this type '%s'%s: %s".formatted(
+						n.getName().asString(),
+						Character.isLowerCase(n.getNameAsString().charAt(0))
+							? ", which looks like a variable or a type parameter rather than a type"
+							: "",
+						Diagnostics.reason(e)),
+					n);
 		}
 
 		// Unresolvable: existing source-form print.
@@ -880,9 +888,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					printer.print(param.name);
 				} else {
 					Node parent = java.getWrappedNode().getParentNode().orElse(null);
-					if (parent instanceof LambdaExpr) {} else if (this.method != null) {
+					// A catch clause's parameter is bound by the `Err(<name> @ <Type>)` arm the try
+					// prints (see visit(TryStmt)) and a lambda's by its own parameter list: both are
+					// in scope in the printed body without being part of the signature.
+					if (parent instanceof LambdaExpr || parent instanceof CatchClause) {} else if (this.method != null) {
 						//TODO: This may happen in sub-method declarations such as anonymous classes, use a method stack instead.
-						//TODO: This may happen in catch clauses
 						transpiler.diagnostics.error(
 							"'%s' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover"
 								.formatted(java.getWrappedNode().getNameAsString()),
@@ -890,13 +900,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					}
 					printer.print(name);
 				}
-			} else if (resolved instanceof JavaParserVariableDeclaration || resolved instanceof JavaParserFieldDeclaration) {
+			} else if (resolved instanceof JavaParserVariableDeclaration
+					|| resolved instanceof JavaParserFieldDeclaration
+					|| resolved instanceof JavaParserTypePatternDeclaration) {
 				//TODO: Get their values and add later
+				// A pattern variable (`o instanceof String s`) has nowhere to be bound by the printed
+				// `instanceof`, so its uses print bare like a local's: the real gap is the pattern
+				// print itself, not something to report once per use.
 				printer.print(name);
 			} else {
 				transpiler.diagnostics.error(
-					"resolved to a kind of declaration the printer does not handle: %s"
-						.formatted(resolved.getType()),
+					"resolved to %s, a kind of declaration the printer does not handle (its type: %s)"
+						.formatted(resolved.getClass().getSimpleName(), resolved.getType()),
 					n);
 				error = true;
 			}
@@ -1390,7 +1405,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.println("match %s {".formatted(result));
 			printer.indent();
 			for (final CatchClause c : n.getCatchClauses()) {
-				printer.print("Err(e @ ");
+				// The arm is what binds the exception, so it takes the Java catch parameter's own
+				// name: a hardcoded `e` left every body that names its parameter differently
+				// referring to a name the generated code never declares.
+				printer.print("Err(%s @ ".formatted(toSnakeIfNecessary(c.getParameter().getNameAsString())));
 				c.getParameter().getType().accept(this, arg);
 				printer.print(") => ");
 				c.getBody().accept(this, arg);

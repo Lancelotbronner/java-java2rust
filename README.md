@@ -46,16 +46,16 @@ You can see the current state of things in the `generated` folder which is the t
 I generate it with the following command:
 
 ```sh
-java2rust transpile generated --sources . --maven com.github.javaparser:javaparser-core:3.28.2 --maven org.apache.commons:commons-lang3:3.20.0
+java2rust transpile generated --sources . --maven com.github.javaparser:javaparser-core:3.28.2 --maven org.apache.commons:commons-lang3:3.20.0 --maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2 --maven info.picocli:picocli:4.7.7
 ```
 (or `mvn -q compile exec:java`, which runs the same command via `exec-maven-plugin`)
 
 ## Test status
 
-The suite is 32 JUnit test classes (143 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 32 JUnit test classes (149 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message, node-positioned form).
-As of 2026-11-05 (`mvn test`): **143 run, 120 pass, 23 fail, 0 errors**. The 23 failures are the
+As of 2026-11-05 (`mvn test`): **149 run, 126 pass, 23 fail, 0 errors**. The 23 failures are the
 documented baseline, not regressions: 19 pins still expect the JDK aliases that `185b885` cleared (those
 types now print as `java::` crate paths and need re-pinning), 2 expect keyword identifiers escaped as
 `loop_`/`in_` where `r#loop`/`r#in` is printed, 2 expect mapped generic arguments

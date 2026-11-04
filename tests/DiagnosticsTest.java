@@ -42,8 +42,8 @@ public class DiagnosticsTest {
 	/// can compare the two.
 	private static String logOf(
 			final Path source,
-				final String java,
-				final ByteArrayOutputStream printed) throws Exception {
+			final String java,
+			final ByteArrayOutputStream printed) throws Exception {
 		Files.createDirectories(source.resolve("src/a"));
 		Files.writeString(source.resolve("src/a/A.java"), java);
 		Path output = source.resolve("out");
@@ -123,6 +123,107 @@ public class DiagnosticsTest {
 			"expected the unresolved call's position and enclosing method in " + log);
 	}
 
+	// The solver converts a static field's type recursively and throws when the type or
+	// one of its arguments is unknown. `StaticInfo.analyze` called it outside any catch,
+	// so the whole run died with a JVM stack trace and no log at all: analyze() aborted,
+	// generate() and the log never ran. It is now a diagnostic naming the field, the
+	// field falls back to the type as printed from the AST, and the crate is generated.
+	@Test
+	public void anUnresolvableStaticFieldTypeIsReportedNotFatal() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("static_src");
+		String java = """
+			package a;
+
+			public class A {
+				static Map<String, Missing> m = null;
+			}
+			"""
+		;
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		Path unit = source.resolve("src/a/A.java");
+
+		assertTrue(
+			log.contains(unit + ":4:30 in A: Cannot resolve the declared type of this static field"),
+			"expected the static field and its failed type in " + log);
+		long generated =
+			Files.walk(source.resolve("out")).filter((Path entry) -> entry.toString().endsWith("/a/a.rs")).count();
+		assertEquals(1, (int) generated, "expected the unit to be generated: " + log);
+	}
+
+	// The call graph (preanalyze) and the printer (generate) both resolve every call,
+	// so a call the solver cannot resolve is reported by both phases. They use the same
+	// wording on purpose: `error` deduplicates by its printed form, which keeps one line
+	// per unresolvable call in the log.
+	@Test
+	public void anUnresolvableCallIsReportedOnce() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("call_src");
+		String java = """
+			public class A {
+				void m() {
+					missingCall(1);
+				}
+			}
+		"""
+		;
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		int reported = 0;
+		for (String line : log.split("\n"))
+			if (line.contains("this call of 'missingCall'"))
+				reported++;
+		assertEquals(1, reported, "expected one line for the failing call: " + log);
+		assertTrue(log.contains("Cannot resolve this call of 'missingCall' (1 argument(s))"), log);
+	}
+
+	// javaparser keeps a method reference's left-hand side in a ClassOrInterfaceType, so
+	// `s::toString` stores the *expression* `s` there and the solver can only fail to find
+	// a type for it. The printer falls back to the source form, which prints the reference
+	// as written — already valid Rust — so the failed type lookup is noise, not a gap.
+	@Test
+	public void aMethodReferenceQualifierIsNotReportedAsAType() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("ref_src");
+		String java = """
+			package a;
+
+			public class A {
+				void m(String s) {
+					run(s::toString);
+				}
+				void run(Object r) { }
+			}
+			"""
+		;
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		assertTrue(
+			!log.contains("Cannot resolve this type"),
+			"expected no failed type for the method reference's qualifier: " + log);
+	}
+
+	// `if (o instanceof String s)` binds a pattern variable, and javaparser resolves a
+	// use of it to a kind of declaration the printer has no branch for: the fallthrough
+	// reported the *type* (`ReferenceType{…String…}`) and no kind at all, one line per
+	// use. The binding has nowhere to live in Rust's `instanceof`, so the use prints
+	// bare like a local and the failed lookup is not reported per use.
+	@Test
+	public void anInstanceOfPatternBindingPrintsWithoutADiagnostic() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("pattern_src");
+		String java = """
+			package a;
+
+			public class A {
+				void m(Object o) {
+					if (o instanceof String s) {
+						System.out.println(s.length());
+					}
+				}
+			}
+			"""
+		;
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		assertTrue(
+			!log.contains("declaration the printer does not handle"),
+			"expected no report for the pattern binding: " + log);
+	}
+
 	// javaparser puts the unsolved symbol at the end of a message that starts with
 	// the whole expression it failed in, so the decisive name is the part a cut
 	// drops: the reason reorders it to the front.
@@ -149,7 +250,26 @@ public class DiagnosticsTest {
 		assertEquals(
 			"NullPointerException with no message",
 				Diagnostics.reason(new NullPointerException()));
-		assertEquals("bad state", Diagnostics.reason(new IllegalStateException("bad state")));
+		// The class also leads a message: which throwable fired is the clue that separates
+		// "the solver refused this step" from "the solver found no such name".
+		assertEquals("IllegalStateException: bad state", Diagnostics.reason(new IllegalStateException("bad state")));
+	}
+
+	// javaparser's context classes throw with a qualified name as the whole message — a declaration's
+	// identity dump (`ContextHelper:52`) or a `getClass().getCanonicalName()` (`MethodCallExprContext:646`):
+	// the only thing either states is the kind the solver could not use, so the reason keeps that kind and
+	// drops the per-object hash.
+	@Test
+	public void diagnosticsKeepTheKindOfASolverNameDump() {
+		String dump = Diagnostics.reason(new UnsupportedOperationException(
+			"com.github.javaparser.symbolsolver.javaparsermodel.declarations"
+				+ ".JavaParserAnnotationDeclaration@76ba9e72"));
+		assertTrue(dump.contains("JavaParserAnnotationDeclaration"), dump);
+		assertTrue(dump.contains("cannot use"), dump);
+		assertTrue(!dump.contains("@76ba9e72"), dump);
+		String name = Diagnostics.reason(
+			new UnsupportedOperationException("com.github.javaparser.resolution.types.ResolvedLambdaConstraintType"));
+		assertTrue(name.contains("ResolvedLambdaConstraintType"), name);
 	}
 
 }

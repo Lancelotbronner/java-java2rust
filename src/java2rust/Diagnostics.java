@@ -11,6 +11,7 @@ import com.github.javaparser.resolution.MethodAmbiguityException;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
 
 import java.nio.file.Path;
+import java.util.regex.Pattern;
 
 import org.jspecify.annotations.Nullable;
 
@@ -74,11 +75,32 @@ public final class Diagnostics {
 		if (e instanceof UnsolvedSymbolException unsolved)
 			return explain(unsolved.getName());
 		String message = e.getLocalizedMessage();
-		if (message != null && !message.isBlank())
-			return message;
-		return "%s with no message".formatted(e.getClass().getSimpleName());
+		if (message == null || message.isBlank())
+			return "%s with no message".formatted(e.getClass().getSimpleName());
+		// javaparser's context classes often throw with nothing but a type or declaration name in the
+		// message slot — `ContextHelper:52` passes `typeDeclaration.toString()` (an identity dump),
+		// `MethodCallExprContext:646` a `getClass().getCanonicalName()` — which states no failure at all
+		// beyond the kind the solver could not use. Keep that kind, drop the per-object hash.
+		if (SOLVER_NAME_DUMP.matcher(message).matches())
+			return "the solver reached %s, which it cannot use here".formatted(kind(message));
+		// Any other message: name the throwable. The exception class is what tells a reader the
+		// solver refused a resolution step rather than failed to find a name.
+		return "%s: %s".formatted(e.getClass().getSimpleName(), message);
 	}
 	
+	/// A message that is nothing but a qualified java name, its identity hash optional: javaparser
+	/// throws these from its context classes (`ResolvedLambdaConstraintType`,
+	/// `…JavaParserAnnotationDeclaration@76ba9e72`).
+	private static final Pattern SOLVER_NAME_DUMP =
+		Pattern.compile("[a-z0-9$]+(\\.[a-zA-Z0-9$]+)+(\\@[0-9a-f]+)?");
+
+	/// The name's own last segment: after the package dots, before an identity hash.
+	private static String kind(final String dump) {
+		int at = dump.lastIndexOf('@');
+		int dot = dump.lastIndexOf('.', at);
+		return dump.substring(dot + 1, at < 0 ? dump.length() : at);
+	}
+
 	/// An unsolved symbol is either a bare name the solver never heard of or a whole sentence
 	/// the solver wrote for itself (javaparser's symbol solver puts those in the same slot); say
 	/// which of the two it is, since the sentence already explains itself.
