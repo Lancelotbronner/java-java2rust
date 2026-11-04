@@ -148,7 +148,7 @@ impl ReshuffledDiffElementExtractor {
 			let is_first_iteration_on_csm_elements: bool = !csm_element_list_iterator.has_previous();
 			let previous_csm_element_index: i32 = csm_element_list_iterator.previous_index();
 			let csm_element: CsmElement = csm_element_list_iterator.next()?;
-			let potential_matches: Map<MatchClassification, Integer> = EnumMap::new(MatchClassification.class);
+			let potential_matches: Map<MatchClassification, Integer> = EnumMap::new(java::lang::class_of::<MatchClassification>());
 			let node_text_list_iterator: PeekingIterator<TextElement> = PeekingIterator::new(&node_text.get_elements());
 			while node_text_list_iterator.has_next() {
 				let is_first_iteration_on_node_text_elements: bool = !node_text_list_iterator.has_previous();

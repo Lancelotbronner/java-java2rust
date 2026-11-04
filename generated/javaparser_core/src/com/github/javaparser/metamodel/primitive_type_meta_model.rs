@@ -14,6 +14,6 @@ pub struct PrimitiveTypeMetaModel {
 
 impl PrimitiveTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::primitive_type_meta_model::PrimitiveTypeMetaModel {
-		super(super_base_node_meta_model, PrimitiveType.class, "PrimitiveType", "com.github.javaparser.ast.type", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<PrimitiveType>(), "PrimitiveType", "com.github.javaparser.ast.type", false, false);
 	}
 }

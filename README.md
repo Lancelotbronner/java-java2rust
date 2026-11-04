@@ -23,6 +23,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - Automatic `self.` for field access
   - Java `+` string concatenation stays `+`: the `java` crate is assumed to declare the matching `Add` operators (`format!` was tried and rolled back)
   - Java `instanceof` becomes a call into that crate: `x instanceof T` -> `java::lang::instance_of::<T>(x)`, with a pattern binding (`o instanceof String s`) printed as the type-only test
+  - A class literal becomes a call into that crate: `X.class` -> `java::lang::class_of::<T>()` (Rust has no class literal), with the type argument printed as in source syntax (`int.class` -> `class_of::<i32>()`)
   - `try`/`catch` statements emit a labeled block + `match` with typed `Err`/`Ok` arms; try-with-resources emits scoped `let`s in a block
   - Mutated locals are emitted as `let mut`
   - *currently no distinction between `>>` and `>>>`*
@@ -53,11 +54,11 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 32 JUnit test classes (165 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 32 JUnit test classes (167 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
 node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-11-05 (`mvn test`): **165 run, 165 pass, 0 fail, 0 errors** — the recorded baseline failure
+As of 2026-11-04 (`mvn test`): **167 run, 167 pass, 0 fail, 0 errors** — the recorded baseline failure
 set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
 (`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
 they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,

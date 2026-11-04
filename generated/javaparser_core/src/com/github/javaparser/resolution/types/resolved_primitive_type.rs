@@ -32,14 +32,14 @@ impl ResolvedPrimitiveType {
 
 	pub fn box_type_class(self) -> java::lang::Class {
 		match self {
-			ResolvedPrimitiveType::Byte => Byte.class,
-			ResolvedPrimitiveType::Short => Short.class,
-			ResolvedPrimitiveType::Char => Character.class,
-			ResolvedPrimitiveType::Int => Integer.class,
-			ResolvedPrimitiveType::Long => Long.class,
-			ResolvedPrimitiveType::Boolean => Boolean.class,
-			ResolvedPrimitiveType::Float => Float.class,
-			ResolvedPrimitiveType::Double => Double.class,
+			ResolvedPrimitiveType::Byte => java::lang::class_of::<Byte>(),
+			ResolvedPrimitiveType::Short => java::lang::class_of::<Short>(),
+			ResolvedPrimitiveType::Char => java::lang::class_of::<Character>(),
+			ResolvedPrimitiveType::Int => java::lang::class_of::<Integer>(),
+			ResolvedPrimitiveType::Long => java::lang::class_of::<Long>(),
+			ResolvedPrimitiveType::Boolean => java::lang::class_of::<Boolean>(),
+			ResolvedPrimitiveType::Float => java::lang::class_of::<Float>(),
+			ResolvedPrimitiveType::Double => java::lang::class_of::<Double>(),
 		}
 	}
 

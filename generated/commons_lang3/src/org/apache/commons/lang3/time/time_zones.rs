@@ -30,7 +30,7 @@ impl TimeZones {
 	}
 
 	fn map_short_i_ds() -> bool {
-		return SystemProperties::get_boolean(TimeZones.class, "mapShortIDs", || true);
+		return SystemProperties::get_boolean(java::lang::class_of::<TimeZones>(), "mapShortIDs", || true);
 	}
 
 	/// Returns the given TimeZone if non-{@code null}, otherwise {@link TimeZone#getDefault()}.

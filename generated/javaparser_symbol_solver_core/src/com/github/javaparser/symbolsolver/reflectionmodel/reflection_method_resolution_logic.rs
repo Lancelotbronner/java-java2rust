@@ -41,7 +41,7 @@ impl ReflectionMethodResolutionLogic {
 			});
 		}
 		if scope_type.get_ancestors().isEmpty() {
-			let object_class: ReferenceTypeImpl = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(Object.class, type_solver));
+			let object_class: ReferenceTypeImpl = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), type_solver));
 			object_class.get_type_declaration().ifPresent(|object_type_declaration| {
 				let r#ref: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(object_type_declaration, name, parameter_types, static_only)?;
 				if r#ref.is_solved() {
@@ -59,7 +59,7 @@ impl ReflectionMethodResolutionLogic {
 				// Parameters not specified, so default to Object
 				type_parameter_values = ArrayList::new();
 				for i in 0..scope_type.get_type_parameters().size() {
-					type_parameter_values.add(ReferenceTypeImpl::new(ReflectionClassDeclaration::new(Object.class, type_solver)));
+					type_parameter_values.add(ReferenceTypeImpl::new(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), type_solver)));
 				}
 			}
 		}
@@ -84,7 +84,7 @@ impl ReflectionMethodResolutionLogic {
 			}
 		}
 		if ancestors.isEmpty() {
-			let optional_object_class: Optional<ResolvedReferenceTypeDeclaration> = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(Object.class, type_solver)).get_type_declaration();
+			let optional_object_class: Optional<ResolvedReferenceTypeDeclaration> = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), type_solver)).get_type_declaration();
 			if optional_object_class.isPresent() {
 				let r#ref: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(&optional_object_class.get(), name, arguments_types)?;
 				if r#ref.is_solved() {

@@ -95,7 +95,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: bool, rhs: bool) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Boolean::valueOf(lhs), || Boolean::valueOf(rhs), Boolean.class) };
+		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Boolean::valueOf(lhs), || Boolean::valueOf(rhs), java::lang::class_of::<Boolean>()) };
 	}
 
 	/// Tests if two {@code boolean[]}s are equal.
@@ -105,7 +105,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[bool], rhs: &[bool]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Boolean; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Boolean; _]>()) };
 	}
 
 	/// Tests if two {@code byte}s are equal.
@@ -115,7 +115,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: i8, rhs: i8) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Byte::valueOf(lhs), || Byte::valueOf(rhs), Byte.class) };
+		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Byte::valueOf(lhs), || Byte::valueOf(rhs), java::lang::class_of::<Byte>()) };
 	}
 
 	/// Tests if two {@code byte[]}s are equal.
@@ -125,7 +125,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[i8], rhs: &[i8]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Byte; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Byte; _]>()) };
 	}
 
 	/// Tests if two {@code char}s are equal.
@@ -135,7 +135,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: u16, rhs: u16) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Character::valueOf(lhs), || Character::valueOf(rhs), Character.class) };
+		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Character::valueOf(lhs), || Character::valueOf(rhs), java::lang::class_of::<Character>()) };
 	}
 
 	/// Tests if two {@code char[]}s are equal.
@@ -145,7 +145,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[u16], rhs: &[u16]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Character; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Character; _]>()) };
 	}
 
 	/// Appends diffs from another {@link DiffResult}.
@@ -187,7 +187,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: f64, rhs: f64) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Double::doubleToLongBits(lhs) == Double::doubleToLongBits(rhs) { self } else { self.add(field_name, || Double::valueOf(lhs), || Double::valueOf(rhs), Double.class) };
+		return if self.equals || Double::doubleToLongBits(lhs) == Double::doubleToLongBits(rhs) { self } else { self.add(field_name, || Double::valueOf(lhs), || Double::valueOf(rhs), java::lang::class_of::<Double>()) };
 	}
 
 	/// Tests if two {@code double[]}s are equal.
@@ -197,7 +197,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[f64], rhs: &[f64]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Double; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Double; _]>()) };
 	}
 
 	/// Test if two {@code float}s are equal.
@@ -207,7 +207,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: f32, rhs: f32) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Float::floatToIntBits(lhs) == Float::floatToIntBits(rhs) { self } else { self.add(field_name, || Float::valueOf(lhs), || Float::valueOf(rhs), Float.class) };
+		return if self.equals || Float::floatToIntBits(lhs) == Float::floatToIntBits(rhs) { self } else { self.add(field_name, || Float::valueOf(lhs), || Float::valueOf(rhs), java::lang::class_of::<Float>()) };
 	}
 
 	/// Tests if two {@code float[]}s are equal.
@@ -217,7 +217,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[f32], rhs: &[f32]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Float; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Float; _]>()) };
 	}
 
 	/// Tests if two {@code int}s are equal.
@@ -227,7 +227,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: i32, rhs: i32) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Integer::valueOf(lhs), || Integer::valueOf(rhs), Integer.class) };
+		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Integer::valueOf(lhs), || Integer::valueOf(rhs), java::lang::class_of::<Integer>()) };
 	}
 
 	/// Tests if two {@code int[]}s are equal.
@@ -237,7 +237,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[i32], rhs: &[i32]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Integer; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Integer; _]>()) };
 	}
 
 	/// Tests if two {@code long}s are equal.
@@ -247,7 +247,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: i64, rhs: i64) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Long::valueOf(lhs), || Long::valueOf(rhs), Long.class) };
+		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Long::valueOf(lhs), || Long::valueOf(rhs), java::lang::class_of::<Long>()) };
 	}
 
 	/// Tests if two {@code long[]}s are equal.
@@ -257,7 +257,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[i64], rhs: &[i64]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Long; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Long; _]>()) };
 	}
 
 	/// Tests if two {@link Objects}s are equal.
@@ -300,7 +300,7 @@ impl<T> DiffBuilder {
 			return self.append(field_name, lhs as [Object; _], rhs as [Object; _]);
 		}
 		// Not array type
-		return if Objects::equals(lhs, rhs) { self } else { self.add(field_name, || lhs, || rhs, Object.class) };
+		return if Objects::equals(lhs, rhs) { self } else { self.add(field_name, || lhs, || rhs, java::lang::class_of::<Object>()) };
 	}
 
 	/// Tests if two {@code Object[]}s are equal.
@@ -310,7 +310,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[java::lang::Object], rhs: &[java::lang::Object]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || lhs, || rhs, [Object; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || lhs, || rhs, java::lang::class_of::<[Object; _]>()) };
 	}
 
 	/// Tests if two {@code short}s are equal.
@@ -320,7 +320,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: i16, rhs: i16) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Short::valueOf(lhs), || Short::valueOf(rhs), Short.class) };
+		return if self.equals || lhs == rhs { self } else { self.add(field_name, || Short::valueOf(lhs), || Short::valueOf(rhs), java::lang::class_of::<Short>()) };
 	}
 
 	/// Tests if two {@code short[]}s are equal.
@@ -330,7 +330,7 @@ impl<T> DiffBuilder {
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if field name is {@code null}.
 	pub fn append(&self, field_name: &java::lang::String, lhs: &[i16], rhs: &[i16]) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), [Short; _].class) };
+		return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils::to_object(rhs), java::lang::class_of::<[Short; _]>()) };
 	}
 
 	/// Builds a {@link DiffResult} based on the differences appended to this builder.

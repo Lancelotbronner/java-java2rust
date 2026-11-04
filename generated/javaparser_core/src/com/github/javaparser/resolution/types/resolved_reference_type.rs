@@ -520,8 +520,8 @@ impl crate::com::github::javaparser::resolution::types::parametrization::resolve
 
 impl crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameter_value_provider::ResolvedTypeParameterValueProvider for ResolvedReferenceType {}
 
-static JAVA_LANG_ENUM: java::lang::String = Enum.class.getCanonicalName();
+static JAVA_LANG_ENUM: java::lang::String = java::lang::class_of::<Enum>().getCanonicalName();
 
-static JAVA_LANG_OBJECT: java::lang::String = Object.class.getCanonicalName();
+static JAVA_LANG_OBJECT: java::lang::String = java::lang::class_of::<Object>().getCanonicalName();
 
 static JAVA_LANG_RECORD: java::lang::String = "java.lang.Record";

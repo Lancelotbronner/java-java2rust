@@ -27,11 +27,11 @@ impl VarValidator {
 		}
 		// All allowed locations are within a VariableDeclaration inside a VariableDeclarationExpr inside something
 		// else.
-		let variable_declarator: Optional<VariableDeclarator> = node.find_ancestor(VariableDeclarator.class);
+		let variable_declarator: Optional<VariableDeclarator> = node.find_ancestor(java::lang::class_of::<VariableDeclarator>());
 		if !variable_declarator.isPresent() {
 			// Java 11's var in lambda's
 			if self.var_allowed_in_lambda_parameters {
-				let valid: bool = node.find_ancestor(Parameter.class).flat_map(Node::getParentNode).map(|p: &Node| java::lang::instance_of::<LambdaExpr>(p)).or_else(false);
+				let valid: bool = node.find_ancestor(java::lang::class_of::<Parameter>()).flat_map(Node::getParentNode).map(|p: &Node| java::lang::instance_of::<LambdaExpr>(p)).or_else(false);
 				if valid {
 					return;
 				}

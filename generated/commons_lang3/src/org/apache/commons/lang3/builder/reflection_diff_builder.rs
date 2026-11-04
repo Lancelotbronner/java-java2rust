@@ -92,7 +92,7 @@ impl<T> ReflectionDiffBuilder {
 			// Reject fields from the getExcludeFieldNames list.
 			return false;
 		}
-		return !field.isAnnotationPresent(DiffExclude.class);
+		return !field.isAnnotationPresent(java::lang::class_of::<DiffExclude>());
 	}
 
 	/// Appends fields using reflection.

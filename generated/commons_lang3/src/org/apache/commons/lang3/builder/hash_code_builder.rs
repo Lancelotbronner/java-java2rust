@@ -133,7 +133,7 @@ impl HashCodeBuilder {
 			/* final */ let fields: [Field; _] = ArraySorter::sort(&clazz.getDeclaredFields(), &Comparator::comparing(Field::getName));
 			AccessibleObject::setAccessible(fields, true);
 			for /* final */ field in fields {
-				if !ArrayUtils::contains(exclude_fields, &field.getName()) && !field.getName().contains("$") && (use_transients || !Modifier::isTransient(&field.getModifiers())) && !Modifier::isStatic(&field.getModifiers()) && !field.isAnnotationPresent(HashCodeExclude.class) {
+				if !ArrayUtils::contains(exclude_fields, &field.getName()) && !field.getName().contains("$") && (use_transients || !Modifier::isTransient(&field.getModifiers())) && !Modifier::isStatic(&field.getModifiers()) && !field.isAnnotationPresent(java::lang::class_of::<HashCodeExclude>()) {
 					builder.append(&match Reflection::get_unchecked(field, object) {
 						Err(e) => break 'try0 Err(e),
 						Ok(s) => s,

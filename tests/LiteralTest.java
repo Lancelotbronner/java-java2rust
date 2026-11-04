@@ -105,4 +105,77 @@ public class LiteralTest {
 				}""");
 	}
 
+	@Test
+	public void canConvertClassLiterals() {
+		// D-JDK: Rust has no class literal, so the assumed `java` crate is assumed to
+		// declare this free function (as it is assumed to declare `instance_of`). The type
+		// argument prints as it does in source syntax (D1): a class keeps its simple name,
+		// a primitive keeps its alias, an array keeps its `[T; _]` fragment.
+		String java = """
+			class A {
+				Object type() {
+					return String.class;
+				}
+
+				void use(final Object value) {
+				}
+
+				void calls() {
+					use(String.class);
+					use(A.class);
+					use(Object.class);
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn r#type(&self) -> java::lang::Object {
+					return java::lang::class_of::<String>();
+				}
+
+				fn r#use(&self, value: &java::lang::Object) {}
+
+				fn calls(&self) {
+					self.r#use(java::lang::class_of::<String>());
+					self.r#use(java::lang::class_of::<A>());
+					self.r#use(java::lang::class_of::<Object>());
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertPrimitiveAndArrayClassLiterals() {
+		String java = """
+			class B {
+				void literals() {
+					int.class;
+					boolean.class;
+					double.class;
+					char.class;
+					String[].class;
+					int[].class;
+				}
+			}
+			""";
+		String expected = """
+			struct B;
+
+			impl B {
+				fn literals(&self) {
+					java::lang::class_of::<i32>();
+					java::lang::class_of::<bool>();
+					java::lang::class_of::<f64>();
+					java::lang::class_of::<char>();
+					java::lang::class_of::<[String; _]>();
+					java::lang::class_of::<[i32; _]>();
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
 }

@@ -125,7 +125,7 @@ impl<T> Diff {
 
 	fn new(field_name: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), Diff.class).get(Diff.class.getTypeParameters()[0]), Object.class);
+		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), java::lang::class_of::<Diff>()).get(java::lang::class_of::<Diff>().getTypeParameters()[0]), java::lang::class_of::<Object>());
 	}
 
 	fn new(field_name: &java::lang::String, r#type: &java::lang::reflect::Type) -> crate::org::apache::commons::lang3::builder::diff::Diff {

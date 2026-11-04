@@ -17,6 +17,6 @@ pub struct CompilationUnitMetaModel {
 
 impl CompilationUnitMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel {
-		super(super_base_node_meta_model, CompilationUnit.class, "CompilationUnit", "com.github.javaparser.ast", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<CompilationUnit>(), "CompilationUnit", "com.github.javaparser.ast", false, false);
 	}
 }

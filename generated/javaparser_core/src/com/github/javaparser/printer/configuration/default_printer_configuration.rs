@@ -72,18 +72,18 @@ pub enum ConfigOption {
 impl ConfigOption {
 	pub fn default_value(self) -> java::lang::Object {
 		match self {
-			ConfigOption::OrderImports => Boolean.class,
-			ConfigOption::SortImportsStrategy => ImportOrderingStrategy.class,
-			ConfigOption::PrintComments => Boolean.class,
-			ConfigOption::PrintJavadoc => Boolean.class,
-			ConfigOption::SpaceAroundOperators => Boolean.class,
-			ConfigOption::ColumnAlignParameters => Boolean.class,
-			ConfigOption::ColumnAlignFirstMethodChain => Boolean.class,
-			ConfigOption::IndentCaseInSwitch => Boolean.class,
-			ConfigOption::MaxEnumConstantsToAlignHorizontally => Integer.class,
-			ConfigOption::EndOfLineCharacter => String.class,
-			ConfigOption::Indentation => Indentation.class,
-			ConfigOption::IndentPrintArraysOfAnnotations => Boolean.class,
+			ConfigOption::OrderImports => java::lang::class_of::<Boolean>(),
+			ConfigOption::SortImportsStrategy => java::lang::class_of::<ImportOrderingStrategy>(),
+			ConfigOption::PrintComments => java::lang::class_of::<Boolean>(),
+			ConfigOption::PrintJavadoc => java::lang::class_of::<Boolean>(),
+			ConfigOption::SpaceAroundOperators => java::lang::class_of::<Boolean>(),
+			ConfigOption::ColumnAlignParameters => java::lang::class_of::<Boolean>(),
+			ConfigOption::ColumnAlignFirstMethodChain => java::lang::class_of::<Boolean>(),
+			ConfigOption::IndentCaseInSwitch => java::lang::class_of::<Boolean>(),
+			ConfigOption::MaxEnumConstantsToAlignHorizontally => java::lang::class_of::<Integer>(),
+			ConfigOption::EndOfLineCharacter => java::lang::class_of::<String>(),
+			ConfigOption::Indentation => java::lang::class_of::<Indentation>(),
+			ConfigOption::IndentPrintArraysOfAnnotations => java::lang::class_of::<Boolean>(),
 		}
 	}
 

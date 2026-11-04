@@ -25,7 +25,7 @@ impl FailureHandler {
 			return converter.apply(th);
 		}
 		// handle runtime exceptions
-		if RuntimeException.class.isAssignableFrom(&th.getClass()) {
+		if java::lang::class_of::<RuntimeException>().isAssignableFrom(&th.getClass()) {
 			return th as RuntimeException;
 		}
 		return self.get_runtime_exception_from(&self.find_root_cause(th), message);

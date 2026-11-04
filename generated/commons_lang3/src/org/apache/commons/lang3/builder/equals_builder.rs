@@ -267,7 +267,7 @@ impl EqualsBuilder {
 		// set up default classes to bypass reflection for
 		self.bypass_reflection_classes = ArrayList::new(1);
 		//hashCode field being lazy but not transient
-		self.bypass_reflection_classes.add(String.class);
+		self.bypass_reflection_classes.add(java::lang::class_of::<String>());
 	}
 
 	/// Test if two {@code booleans}s are equal.
@@ -841,7 +841,7 @@ impl EqualsBuilder {
 				let mut i: i32 = 0;
 				while i < fields.length && self.is_equals {
 					/* final */ let field: Field = fields[i];
-					if !ArrayUtils::contains(self.exclude_fields, &field.getName()) && !field.getName().contains("$") && (self.test_transients || !Modifier::isTransient(&field.getModifiers())) && !Modifier::isStatic(&field.getModifiers()) && !field.isAnnotationPresent(EqualsExclude.class) {
+					if !ArrayUtils::contains(self.exclude_fields, &field.getName()) && !field.getName().contains("$") && (self.test_transients || !Modifier::isTransient(&field.getModifiers())) && !Modifier::isStatic(&field.getModifiers()) && !field.isAnnotationPresent(java::lang::class_of::<EqualsExclude>()) {
 						self.append(&match Reflection::get_unchecked(field, lhs) {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,

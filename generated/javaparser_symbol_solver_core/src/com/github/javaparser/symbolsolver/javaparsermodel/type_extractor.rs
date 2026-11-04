@@ -1008,7 +1008,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 		return Err(UnsolvedSymbolException::new(&node.get_name().get_id()));
 	}
 	/// Finds the first YieldStmt that belongs to the given SwitchExpr (not to a nested switch).
-	fn find_yield_for_switch(&self, search_root: &javaparser_core::com::github::javaparser::ast::node::Node, target_switch: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr) -> java::util::Optional { search_root.find_first(YieldStmt.class, |yield_stmt| yield_stmt.find_ancestor(SwitchExpr.class).map(|ancestor| ancestor == target_switch).or_else(false))? }
+	fn find_yield_for_switch(&self, search_root: &javaparser_core::com::github::javaparser::ast::node::Node, target_switch: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr) -> java::util::Optional { search_root.find_first(java::lang::class_of::<YieldStmt>(), |yield_stmt| yield_stmt.find_ancestor(java::lang::class_of::<SwitchExpr>()).map(|ancestor| ancestor == target_switch).or_else(false))? }
 	fn resolve_lambda(&self, node: &javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, result: &mut javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		// We need to replace the type variables
 		let ctx: Context = JavaParserFactory::get_context(node, self.type_solver)?;
@@ -1036,7 +1036,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 			} else if java::lang::instance_of::<BlockStmt>(lambda_expr.get_body()) {
 				let block_stmt: BlockStmt = lambda_expr.get_body() as BlockStmt;
 				// Get all the return statements in the lambda block
-				let return_stmts: List<ReturnStmt> = block_stmt.find_all(ReturnStmt.class)?;
+				let return_stmts: List<ReturnStmt> = block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?;
 				if return_stmts.size() > 0 {
 					let resolved_types: Set<ResolvedType> = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE)).collect(&Collectors::toSet());
 					actual_type = LeastUpperBoundLogic::of().lub(resolved_types)?;
@@ -1083,4 +1083,4 @@ impl TypeExtractor {
 
 impl crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for TypeExtractor {}
 
-static JAVA_LANG_STRING: java::lang::String = String.class.getCanonicalName();
+static JAVA_LANG_STRING: java::lang::String = java::lang::class_of::<String>().getCanonicalName();

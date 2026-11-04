@@ -42,7 +42,7 @@ impl Kept {
 			let csm_token: CsmToken = self.element as CsmToken;
 			return csm_token.get_token_type();
 		}
-		return Err(IllegalStateException::new("Kept is not a " + CsmToken.class.getSimpleName()));
+		return Err(IllegalStateException::new("Kept is not a " + java::lang::class_of::<CsmToken>().getSimpleName()));
 	}
 
 	pub fn is_added(&self) -> bool {

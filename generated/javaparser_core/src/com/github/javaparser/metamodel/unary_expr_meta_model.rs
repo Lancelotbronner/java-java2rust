@@ -17,6 +17,6 @@ pub struct UnaryExprMetaModel {
 
 impl UnaryExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::unary_expr_meta_model::UnaryExprMetaModel {
-		super(super_base_node_meta_model, UnaryExpr.class, "UnaryExpr", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<UnaryExpr>(), "UnaryExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

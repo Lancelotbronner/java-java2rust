@@ -146,7 +146,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		if java::lang::instance_of::<ConstructorDeclaration>(parent_node) {
 			let jp_constructor_declaration: ConstructorDeclaration = parent_node as ConstructorDeclaration;
-			let jp_type_declaration: Optional<ClassOrInterfaceDeclaration> = jp_constructor_declaration.find_ancestor(ClassOrInterfaceDeclaration.class);
+			let jp_type_declaration: Optional<ClassOrInterfaceDeclaration> = jp_constructor_declaration.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
 			if jp_type_declaration.isPresent() {
 				let type_declaration: ResolvedReferenceTypeDeclaration = JavaParserFacade::get(self.type_solver).get_type_declaration(&jp_type_declaration.get());
 				if type_declaration.is_class() {

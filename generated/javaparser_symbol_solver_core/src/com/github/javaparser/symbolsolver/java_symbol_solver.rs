@@ -67,7 +67,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<EnumConstantDeclaration>(node) {
-			let enum_declaration: ResolvedEnumDeclaration = node.find_ancestor(EnumDeclaration.class).get().resolve().as_enum();
+			let enum_declaration: ResolvedEnumDeclaration = node.find_ancestor(java::lang::class_of::<EnumDeclaration>()).get().resolve().as_enum();
 			let resolved: ResolvedEnumConstantDeclaration = enum_declaration.get_enum_constants().stream().filter(|c| (c as JavaParserEnumConstantDeclaration).get_wrapped_node() == node).findFirst().get();
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
@@ -76,7 +76,7 @@ impl JavaSymbolSolver {
 		if java::lang::instance_of::<ConstructorDeclaration>(node) {
 			let constructor_declaration: ConstructorDeclaration = node as ConstructorDeclaration;
 			let type_declaration: TypeDeclaration<?> = node.get_parent_node().get() as TypeDeclaration<?>;
-			let resolved_type_declaration: ResolvedReferenceTypeDeclaration = self.resolve_declaration(type_declaration, ResolvedReferenceTypeDeclaration.class)?;
+			let resolved_type_declaration: ResolvedReferenceTypeDeclaration = self.resolve_declaration(type_declaration, java::lang::class_of::<ResolvedReferenceTypeDeclaration>())?;
 			let resolved: ResolvedConstructorDeclaration = resolved_type_declaration.get_constructors().stream().filter(|c| java::lang::instance_of::<JavaParserConstructorDeclaration>(c)).filter(|c| (c as JavaParserConstructorDeclaration<?>).get_wrapped_node() == constructor_declaration).findFirst().orElseThrow(|| RuntimeException::new("This constructor cannot be found in its parent. This seems wrong"));
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
@@ -89,7 +89,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<AnnotationMemberDeclaration>(node) {
-			let annotation_declaration: ResolvedAnnotationDeclaration = node.find_ancestor(AnnotationDeclaration.class).get().resolve();
+			let annotation_declaration: ResolvedAnnotationDeclaration = node.find_ancestor(java::lang::class_of::<AnnotationDeclaration>()).get().resolve();
 			let resolved: ResolvedAnnotationMemberDeclaration = annotation_declaration.get_annotation_members().stream().filter(|c| (c as JavaParserAnnotationMemberDeclaration).get_wrapped_node() == node).findFirst().get();
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
@@ -197,7 +197,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<Parameter>(node) {
-			if ResolvedParameterDeclaration.class.equals(result_class) {
+			if java::lang::class_of::<ResolvedParameterDeclaration>().equals(result_class) {
 				let parameter: Parameter = node as Parameter;
 				let parent_node: Optional<Node> = node.get_parent_node();
 				if !parent_node.isPresent() {

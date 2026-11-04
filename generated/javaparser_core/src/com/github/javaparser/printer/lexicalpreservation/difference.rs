@@ -600,7 +600,7 @@ impl Difference {
 			return false;
 		}
 		let child: CsmChild = element.get_element() as CsmChild;
-		if !ClassOrInterfaceType.class.isAssignableFrom(&child.get_child().getClass()) {
+		if !java::lang::class_of::<ClassOrInterfaceType>().isAssignableFrom(&child.get_child().getClass()) {
 			return false;
 		}
 		return (child.get_child() as ClassOrInterfaceType).get_scope().isPresent();
@@ -614,7 +614,7 @@ impl Difference {
 			return false;
 		}
 		let child: CsmChild = element.get_element() as CsmChild;
-		if !NodeWithTypeArguments.class.isAssignableFrom(&child.get_child().getClass()) {
+		if !java::lang::class_of::<NodeWithTypeArguments>().isAssignableFrom(&child.get_child().getClass()) {
 			return false;
 		}
 		let type_args: Optional<NodeList<Type>> = (child.get_child() as NodeWithTypeArguments).get_type_arguments();

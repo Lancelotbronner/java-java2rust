@@ -17,6 +17,6 @@ pub struct LambdaExprMetaModel {
 
 impl LambdaExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::lambda_expr_meta_model::LambdaExprMetaModel {
-		super(super_base_node_meta_model, LambdaExpr.class, "LambdaExpr", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<LambdaExpr>(), "LambdaExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -14,6 +14,6 @@ pub struct ContinueStmtMetaModel {
 
 impl ContinueStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::continue_stmt_meta_model::ContinueStmtMetaModel {
-		super(super_base_node_meta_model, ContinueStmt.class, "ContinueStmt", "com.github.javaparser.ast.stmt", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<ContinueStmt>(), "ContinueStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

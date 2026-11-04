@@ -210,7 +210,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_a
 		}
 	}
 	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { ReflectionMethodResolutionLogic::solve_method(name, arguments_types, static_only, self.type_solver, self, self.clazz) }
-	fn is_inheritable(&self) -> bool { self.clazz.getAnnotation(Inherited.class) != null }
+	fn is_inheritable(&self) -> bool { self.clazz.getAnnotation(java::lang::class_of::<Inherited>()) != null }
 }
 
 impl ReflectionAnnotationDeclaration {

@@ -58,13 +58,13 @@ impl ReflectionClassAdapter {
 
 	pub fn get_ancestors(&self) -> java::util::List {
 		let ancestors: List<ResolvedReferenceType> = LinkedList::new();
-		if (self.type_declaration.is_class() || self.type_declaration.is_record()) && !Object.class.getCanonicalName().equals(&self.clazz.getCanonicalName()) {
+		if (self.type_declaration.is_class() || self.type_declaration.is_record()) && !java::lang::class_of::<Object>().getCanonicalName().equals(&self.clazz.getCanonicalName()) {
 			if self.get_super_class()?.isPresent() {
 				let super_class: ReferenceTypeImpl = self.get_super_class()?.get();
 				ancestors.add(super_class);
 			} else {
 				// Inject the implicitly added extends java.lang.Object
-				let object: ReferenceTypeImpl = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(Object.class, self.type_solver));
+				let object: ReferenceTypeImpl = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), self.type_solver));
 				ancestors.add(object);
 			}
 		}

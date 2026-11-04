@@ -163,14 +163,14 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		return builder.build();
 	}
 	fn get_all_fields(&self) -> java::util::List {
-		let my_fields: List<JavaParserFieldDeclaration> = self.find_members_of_kind(FieldDeclaration.class).stream().flatMap(|field| field.get_variables().stream().map(|variable| JavaParserFieldDeclaration::new(variable, self.type_solver))).collect(&Collectors::toList());
+		let my_fields: List<JavaParserFieldDeclaration> = self.find_members_of_kind(java::lang::class_of::<FieldDeclaration>()).stream().flatMap(|field| field.get_variables().stream().map(|variable| JavaParserFieldDeclaration::new(variable, self.type_solver))).collect(&Collectors::toList());
 		// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
 		let super_class_fields: List<ResolvedFieldDeclaration> = self.get_super_class()?.orElseThrow(|| RuntimeException::new("super class unexpectedly empty")).get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields();
 		// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
 		let interface_fields: List<ResolvedFieldDeclaration> = self.get_interfaces()?.stream().flatMap(|interface_reference_type| interface_reference_type.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields().stream()).collect(&Collectors::toList());
 		return ImmutableList<ResolvedFieldDeclaration>.builder().add_all(my_fields).add_all(super_class_fields).add_all(interface_fields).build();
 	}
-	fn get_declared_methods(&self) -> java::util::Set { self.find_members_of_kind(MethodDeclaration.class).stream().map(|method| JavaParserMethodDeclaration::new(method, self.type_solver)).collect(&Collectors::toSet()) }
+	fn get_declared_methods(&self) -> java::util::Set { self.find_members_of_kind(java::lang::class_of::<MethodDeclaration>()).stream().map(|method| JavaParserMethodDeclaration::new(method, self.type_solver)).collect(&Collectors::toSet()) }
 	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { false }
 	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { false }
 	fn has_directly_annotation(&self, qualified_name: &java::lang::String) -> bool { false }
@@ -183,7 +183,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return container_name + "." + self.get_name();
 	}
-	fn internal_types(&self) -> java::util::Set { self.find_members_of_kind(TypeDeclaration.class).stream().map(|type_member| JavaParserFacade::get(self.type_solver).get_type_declaration(type_member)).collect(&Collectors::toSet()) }
+	fn internal_types(&self) -> java::util::Set { self.find_members_of_kind(java::lang::class_of::<TypeDeclaration>()).stream().map(|type_member| JavaParserFacade::get(self.type_solver).get_type_declaration(type_member)).collect(&Collectors::toSet()) }
 	fn get_name(&self) -> java::lang::String { self.name }
 	fn get_type_parameters(&self) -> java::util::List { Lists.new_array_list() }
 	fn container_type(&self) -> java::util::Optional {

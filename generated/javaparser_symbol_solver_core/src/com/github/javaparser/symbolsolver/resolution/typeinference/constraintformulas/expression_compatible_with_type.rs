@@ -149,13 +149,13 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		return Err(UnsupportedOperationException::new());
 	}
 	fn is_compatible_in_assignment_context(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> bool { r#type.is_assignable_by(&JavaParserFacade::get(type_solver).get_type(expression, false)?) }
-	fn get_all_return_expressions(&self, block_stmt: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> java::util::List { block_stmt.find_all(ReturnStmt.class)?.stream().filter(|r| r.get_expression().isPresent()).map(|r| r.get_expression().get()).collect(&java::util::stream::Collectors::toList()) }
+	fn get_all_return_expressions(&self, block_stmt: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> java::util::List { block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?.stream().filter(|r| r.get_expression().isPresent()).map(|r| r.get_expression().get()).collect(&java::util::stream::Collectors::toList()) }
 	fn is_value_compatible_block(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
 		if statement.is_block_stmt() {
 			if !ControlFlowLogic::get_instance().can_complete_normally(statement) {
 				return true;
 			}
-			let return_stmts: List<ReturnStmt> = statement.find_all(ReturnStmt.class)?;
+			let return_stmts: List<ReturnStmt> = statement.find_all(java::lang::class_of::<ReturnStmt>())?;
 			return return_stmts.stream().allMatch(|r| r.get_expression().isPresent());
 		}
 		return false;

@@ -194,7 +194,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
 		let ancestors: List<ResolvedReferenceType> = ArrayList::new();
-		let mut enum_class: ResolvedReferenceType = ReflectionFactory::type_usage_for(Enum.class, self.type_solver)?.as_reference_type()?;
+		let mut enum_class: ResolvedReferenceType = ReflectionFactory::type_usage_for(java::lang::class_of::<Enum>(), self.type_solver)?.as_reference_type()?;
 		if enum_class.get_type_declaration().isPresent() {
 			let e_type_parameter: ResolvedTypeParameterDeclaration = enum_class.get_type_declaration().get().get_type_parameters().get(0);
 			enum_class = enum_class.derive_type_parameters(&Builder::new().set_value(e_type_parameter, ReferenceTypeImpl::new(self)).build());

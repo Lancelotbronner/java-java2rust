@@ -16,6 +16,6 @@ pub struct SwitchStmtMetaModel {
 
 impl SwitchStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::switch_stmt_meta_model::SwitchStmtMetaModel {
-		super(super_base_node_meta_model, SwitchStmt.class, "SwitchStmt", "com.github.javaparser.ast.stmt", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<SwitchStmt>(), "SwitchStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

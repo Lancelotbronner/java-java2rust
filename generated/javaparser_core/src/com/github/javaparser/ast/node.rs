@@ -351,7 +351,7 @@ impl Node {
 	}
 
 	pub fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) {
-		self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz));
+		self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz));
 	}
 
 	/// Recursively finds all nodes of a certain type.
@@ -788,14 +788,14 @@ impl Node {
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
 	pub fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent();
+		return self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent();
 	}
 
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
 	pub fn has_scope(&self) -> bool {
-		return (NodeWithOptionalScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (NodeWithScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null);
+		return (java::lang::class_of::<NodeWithOptionalScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (java::lang::class_of::<NodeWithScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null);
 	}
 
 	/*

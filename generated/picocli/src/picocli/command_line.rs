@@ -2575,7 +2575,7 @@ impl CommandLine {
 		candidates.addAll(&Arrays::asList(&Assert::not_null(cls, "class")?.getDeclaredMethods()));
 		let result: List<Method> = ArrayList<Method>::new();
 		for method in candidates {
-			if method.isAnnotationPresent(Command.class) {
+			if method.isAnnotationPresent(java::lang::class_of::<Command>()) {
 				if method_name == null || method_name.equals(&method.getName()) {
 					result.add(method);
 				}
@@ -2904,7 +2904,7 @@ impl CommandLine {
 	}
 
 	fn is_boolean(r#type: &java::lang::Class) -> bool {
-		return r#type == Boolean.class || r#type == Boolean::TYPE;
+		return r#type == java::lang::class_of::<Boolean>() || r#type == Boolean::TYPE;
 	}
 
 	fn to_command_line(obj: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandLine {
@@ -2912,7 +2912,7 @@ impl CommandLine {
 	}
 
 	fn is_multi_value(cls: &java::lang::Class) -> bool {
-		return (cls.isArray() && cls != [char; _].class) || Collection.class.isAssignableFrom(cls) || Map.class.isAssignableFrom(cls);
+		return (cls.isArray() && cls != java::lang::class_of::<[char; _]>()) || java::lang::class_of::<Collection>().isAssignableFrom(cls) || java::lang::class_of::<Map>().isAssignableFrom(cls);
 	}
 
 	// #1108
@@ -2925,7 +2925,7 @@ impl CommandLine {
 	}
 
 	fn get_optional_of_nullable(new_value: &java::lang::Object) -> java::lang::Object {
-		return Class::forName("java.util.Optional").getMethod("ofNullable", Object.class).invoke(null, new_value);
+		return Class::forName("java.util.Optional").getMethod("ofNullable", java::lang::class_of::<Object>()).invoke(null, new_value);
 	}
 
 	fn format(format_string: &java::lang::String, params: &[java::lang::Object]) -> java::lang::String {
@@ -4475,7 +4475,7 @@ impl NoOpParameterPreprocessor {
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		return NoOpParameterPreprocessor.class.hashCode() + 7;
+		return java::lang::class_of::<NoOpParameterPreprocessor>().hashCode() + 7;
 	}
 }
 
@@ -4803,7 +4803,7 @@ impl DefaultFactory {
 
 	pub fn create<T>(&self, cls: &java::lang::Class) -> T {
 		if self.GROOVY_CLOSURE_CLASS != null && self.GROOVY_CLOSURE_CLASS.isAssignableFrom(cls) {
-			let callable: Callable<?> = Callable.class.cast(&cls.getConstructor(Object.class, Object.class).newInstance(null, null));
+			let callable: Callable<?> = java::lang::class_of::<Callable>().cast(&cls.getConstructor(java::lang::class_of::<Object>(), java::lang::class_of::<Object>()).newInstance(null, null));
 			let r0 = 'try0: {
 				return callable.call() as T;
 				break 'try0 Ok(());
@@ -4819,24 +4819,24 @@ impl DefaultFactory {
 			}
 		}
 		if cls.isInterface() {
-			if Collection.class.isAssignableFrom(cls) {
-				if List.class.isAssignableFrom(cls) {
+			if java::lang::class_of::<Collection>().isAssignableFrom(cls) {
+				if java::lang::class_of::<List>().isAssignableFrom(cls) {
 					return cls.cast(ArrayList<Object>::new());
-				} else if SortedSet.class.isAssignableFrom(cls) {
+				} else if java::lang::class_of::<SortedSet>().isAssignableFrom(cls) {
 					return cls.cast(TreeSet<Object>::new());
-				} else if Set.class.isAssignableFrom(cls) {
+				} else if java::lang::class_of::<Set>().isAssignableFrom(cls) {
 					return cls.cast(LinkedHashSet<Object>::new());
-				} else if Queue.class.isAssignableFrom(cls) {
+				} else if java::lang::class_of::<Queue>().isAssignableFrom(cls) {
 					// ArrayDeque is only available since 1.6
 					return cls.cast(LinkedList<Object>::new());
 				} else {
 					return cls.cast(ArrayList<Object>::new());
 				}
 			}
-			if SortedMap.class.isAssignableFrom(cls) {
+			if java::lang::class_of::<SortedMap>().isAssignableFrom(cls) {
 				return cls.cast(TreeMap<Object, Object>::new());
 			}
-			if Map.class.isAssignableFrom(cls) {
+			if java::lang::class_of::<Map>().isAssignableFrom(cls) {
 				return cls.cast(LinkedHashMap<Object, Object>::new());
 			}
 		}
@@ -4970,7 +4970,7 @@ impl Range {
 	}
 
 	fn option_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		return if member.is_annotation_present(Option.class) { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(Option.class).arity()), member) } else { Range::new(0, 0, false, true, "0") };
+		return if member.is_annotation_present(java::lang::class_of::<Option>()) { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(java::lang::class_of::<Option>()).arity()), member) } else { Range::new(0, 0, false, true, "0") };
 	}
 
 	/// Returns a new {@code Range} based on the {@link Parameters#arity()} annotation on the specified field,
@@ -4982,8 +4982,8 @@ impl Range {
 	}
 
 	fn parameter_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		if member.is_annotation_present(Parameters.class) {
-			return crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(Parameters.class).arity()), member);
+		if member.is_annotation_present(java::lang::class_of::<Parameters>()) {
+			return crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(java::lang::class_of::<Parameters>()).arity()), member);
 		} else {
 			return if member.is_method_parameter() { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(""), member) } else { Range::new(0, 0, false, true, "0") };
 		}
@@ -4997,8 +4997,8 @@ impl Range {
 	}
 
 	fn parameter_index(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		if member.is_annotation_present(Parameters.class) {
-			let result: Range = Range::value_of(&member.get_annotation(Parameters.class).index());
+		if member.is_annotation_present(java::lang::class_of::<Parameters>()) {
+			let result: Range = Range::value_of(&member.get_annotation(java::lang::class_of::<Parameters>()).index());
 			if !result.isUnspecified {
 				return result;
 			}
@@ -5041,7 +5041,7 @@ impl Range {
 			return Range::value_of("0").unspecified(true);
 		}
 		let info: ITypeInfo = member.get_type_info();
-		if member.is_annotation_present(Option.class) {
+		if member.is_annotation_present(java::lang::class_of::<Option>()) {
 			let zero_args: bool = info.is_boolean() || (info.is_multi_value() && info.get_auxiliary_type_infos().get(0).is_boolean());
 			return if zero_args { Range::value_of("0").unspecified(true) } else { Range::value_of("1").unspecified(true) };
 		}
@@ -5385,13 +5385,13 @@ impl<K, V> CaseAwareLinkedMap {
 	}
 
 	fn is_case_convertible(clazz: &java::lang::Class) -> bool {
-		return clazz == String.class || clazz == Character.class;
+		return clazz == java::lang::class_of::<String>() || clazz == java::lang::class_of::<Character>();
 	}
 
 	fn to_lower_case(&self, case_sensitive_key: &java::lang::Object) -> K {
-		if case_sensitive_key.getClass() == String.class {
+		if case_sensitive_key.getClass() == java::lang::class_of::<String>() {
 			return (case_sensitive_key as String).toLowerCase(self.locale) as K;
-		} else if case_sensitive_key.getClass() == Character.class {
+		} else if case_sensitive_key.getClass() == java::lang::class_of::<Character>() {
 			return Character::toLowerCase(case_sensitive_key as Character) as Character as K;
 		} else {
 			return Err(UnsupportedOperationException::new("Unsupported case-conversion for key " + case_sensitive_key.getClass()));
@@ -6625,12 +6625,12 @@ impl CommandSpec {
 		let auto_help_mixin: CommandSpec = self.mixins.get(crate::picocli::command_line::AutoHelpMixin::KEY);
 		let mut arg_index: i32 = if auto_help_mixin == null || auto_help_mixin.inherited() { 0 } else { 2 };
 		for i in 0..self.method_params.length {
-			if self.method_params[i].is_annotation_present(Mixin.class) {
-				let name: String = self.method_params[i].get_annotation(Mixin.class).name();
+			if self.method_params[i].is_annotation_present(java::lang::class_of::<Mixin>()) {
+				let name: String = self.method_params[i].get_annotation(java::lang::class_of::<Mixin>()).name();
 				let mixin: CommandSpec = self.mixins.get(if crate::picocli::command_line::CommandLine::empty(name) { self.method_params[i].name } else { name });
 				values[i] = mixin.userObject.get_instance()?;
 				arg_index += mixin.args.size();
-			} else if self.method_params[i].is_annotation_present(ArgGroup.class) {
+			} else if self.method_params[i].is_annotation_present(java::lang::class_of::<ArgGroup>()) {
 				values[i] = null;
 				for group in self.groups {
 					if group.typeInfo.equals(self.method_params[i].typeInfo) {
@@ -7070,7 +7070,7 @@ impl CommandSpec {
 	}
 
 	fn init_default_value_provider(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::initializable(self.default_value_provider, value, NoDefaultProvider.class) {
+		if crate::picocli::command_line::Model::initializable(self.default_value_provider, value, java::lang::class_of::<NoDefaultProvider>()) {
 			self.default_value_provider = (DefaultFactory::create_default_value_provider(factory, value)?);
 		}
 	}
@@ -7124,7 +7124,7 @@ impl CommandSpec {
 	}
 
 	fn update_model_transformer(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, NoOpModelTransformer.class)? {
+		if crate::picocli::command_line::Model::is_non_default(value, java::lang::class_of::<NoOpModelTransformer>())? {
 			self.modelTransformer = DefaultFactory::create(factory, value)?;
 		}
 	}
@@ -7136,7 +7136,7 @@ impl CommandSpec {
 	}
 
 	fn update_preprocessor(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, NoOpParameterPreprocessor.class)? {
+		if crate::picocli::command_line::Model::is_non_default(value, java::lang::class_of::<NoOpParameterPreprocessor>())? {
 			self.preprocessor = DefaultFactory::create(factory, value)?;
 		}
 	}
@@ -7166,7 +7166,7 @@ impl CommandSpec {
 	}
 
 	fn update_version_provider(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, NoVersionProvider.class)? {
+		if crate::picocli::command_line::Model::is_non_default(value, java::lang::class_of::<NoVersionProvider>())? {
 			self.version_provider = (DefaultFactory::create_version_provider(factory, value)?);
 		}
 	}
@@ -7591,7 +7591,7 @@ impl UsageMessageSpec {
 				//proc = Runtime.getRuntime().exec(new String[] { "sh", "-c", "tput cols 2> /dev/tty" });
 				let redirect_class: Class<?> = Class::forName("java.lang.ProcessBuilder$Redirect");
 				let INHERIT: Object = redirect_class.getField("INHERIT").get(null);
-				let redirect_error: Method = ProcessBuilder.class.getDeclaredMethod("redirectError", redirect_class);
+				let redirect_error: Method = java::lang::class_of::<ProcessBuilder>().getDeclaredMethod("redirectError", redirect_class);
 				redirect_error.invoke(pb, INHERIT);
 				proc = pb.start();
 				reader = BufferedReader::new(InputStreamReader::new(&proc.getInputStream()));
@@ -9005,7 +9005,7 @@ impl ArgSpec {
 		}
 		self.arity = temp_arity;
 		if builder.typeInfo == null {
-			self.typeInfo = RuntimeTypeInfo::create(builder.type, builder.auxiliaryTypes, &Collections<String>::emptyList(), self.arity, (if self.is_option() { bool.class } else { String.class }), self.interactive);
+			self.typeInfo = RuntimeTypeInfo::create(builder.type, builder.auxiliaryTypes, &Collections<String>::emptyList(), self.arity, (if self.is_option() { java::lang::class_of::<bool>() } else { java::lang::class_of::<String>() }), self.interactive);
 		} else {
 			self.typeInfo = builder.typeInfo;
 		}
@@ -9933,7 +9933,7 @@ impl<T> Builder {
 		self.scope = annotated_element.scope();
 		self.has_initial_value = annotated_element.has_initial_value();
 		if java::lang::instance_of::<IExtensible>(annotated_element) {
-			self.initial_value_state = (annotated_element as IExtensible).get_extension(InitialValueState.class);
+			self.initial_value_state = (annotated_element as IExtensible).get_extension(java::lang::class_of::<InitialValueState>());
 		}
 	}
 
@@ -9960,13 +9960,13 @@ impl<T> Builder {
 		self.inherited = false;
 		if factory != null {
 			self.converters = DefaultFactory::create_converter(factory, &option.converter());
-			if !NoCompletionCandidates.class.equals(&option.completion_candidates()) {
+			if !java::lang::class_of::<NoCompletionCandidates>().equals(&option.completion_candidates()) {
 				self.completion_candidates = DefaultFactory::create_completion_candidates(factory, &option.completion_candidates());
 			}
-			if !NullParameterConsumer.class.equals(&option.parameter_consumer()) {
+			if !java::lang::class_of::<NullParameterConsumer>().equals(&option.parameter_consumer()) {
 				self.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &option.parameter_consumer());
 			}
-			if !NoOpParameterPreprocessor.class.equals(&option.preprocessor()) {
+			if !java::lang::class_of::<NoOpParameterPreprocessor>().equals(&option.preprocessor()) {
 				self.preprocessor = DefaultFactory::create(factory, &option.preprocessor());
 			}
 		}
@@ -10001,13 +10001,13 @@ impl<T> Builder {
 			if factory != null {
 				// annotation processors will pass a null factory
 				self.converters = DefaultFactory::create_converter(factory, &parameters.converter());
-				if !NoCompletionCandidates.class.equals(&parameters.completion_candidates()) {
+				if !java::lang::class_of::<NoCompletionCandidates>().equals(&parameters.completion_candidates()) {
 					self.completion_candidates = DefaultFactory::create_completion_candidates(factory, &parameters.completion_candidates());
 				}
-				if !NullParameterConsumer.class.equals(&parameters.parameter_consumer()) {
+				if !java::lang::class_of::<NullParameterConsumer>().equals(&parameters.parameter_consumer()) {
 					self.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &parameters.parameter_consumer());
 				}
-				if !NoOpParameterPreprocessor.class.equals(&parameters.preprocessor()) {
+				if !java::lang::class_of::<NoOpParameterPreprocessor>().equals(&parameters.preprocessor()) {
 					self.preprocessor = DefaultFactory::create(factory, &parameters.preprocessor());
 				}
 			}
@@ -10029,7 +10029,7 @@ impl<T> Builder {
 			}
 		} else {
 			let dollar: i32 = name.indexOf('$');
-			if dollar >= 0 && Method.class.equals(&annotated_element.user_object().getClass()) {
+			if dollar >= 0 && java::lang::class_of::<Method>().equals(&annotated_element.user_object().getClass()) {
 				// #1984 Kotlin internal members have mangled names with "$" followed by random postfix
 				name = name.substring(0, dollar);
 			}
@@ -10742,8 +10742,8 @@ impl Builder {
 	}
 
 	fn new(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
-		super(&member.get_annotation(Option.class), member, factory);
-		let option: Option = member.get_annotation(Option.class);
+		super(&member.get_annotation(java::lang::class_of::<Option>()), member, factory);
+		let option: Option = member.get_annotation(java::lang::class_of::<Option>());
 		self.names = option.names();
 		self.help = option.help();
 		self.usage_help = option.usage_help();
@@ -11009,7 +11009,7 @@ impl Builder {
 	}
 
 	fn new(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
-		super(&member.get_annotation(Parameters.class), member, factory);
+		super(&member.get_annotation(java::lang::class_of::<Parameters>()), member, factory);
 		self.index = Range::parameter_index(member);
 		self.capacity = Range::parameter_capacity(member);
 	}
@@ -12051,7 +12051,7 @@ impl MethodParam {
 		self.paramIndex = param_index;
 		let mut tmp: String = "arg" + param_index;
 		let r0 = 'try0: {
-			let get_parameters: Method = Method.class.getMethod("getParameters");
+			let get_parameters: Method = java::lang::class_of::<Method>().getMethod("getParameters");
 			let parameters: Object = get_parameters.invoke(method);
 			let parameter: Object = Array::get(parameters, param_index);
 			tmp = Class::forName("java.lang.reflect.Parameter").getDeclaredMethod("getName").invoke(parameter) as String;
@@ -12176,7 +12176,7 @@ impl RuntimeTypeInfo {
 	}
 
 	fn create_for_aux_type(r#type: &java::lang::Class) -> crate::picocli::command_line::ITypeInfo {
-		return crate::picocli::command_line::RuntimeTypeInfo::create(r#type, : [Option<Class<?>>; 0] = [None; 0], null as Type, &Range::value_of("1"), String.class, false);
+		return crate::picocli::command_line::RuntimeTypeInfo::create(r#type, : [Option<Class<?>>; 0] = [None; 0], null as Type, &Range::value_of("1"), java::lang::class_of::<String>(), false);
 	}
 
 	pub fn create(r#type: &java::lang::Class, annotation_types: &[java::lang::Class], generic_type: &java::lang::reflect::Type, arity: &crate::picocli::command_line::Range, default_type: &java::lang::Class, interactive: bool) -> crate::picocli::command_line::ITypeInfo {
@@ -12195,11 +12195,11 @@ impl RuntimeTypeInfo {
 		if r#type == null {
 			if auxiliary_types == null || auxiliary_types.length == 0 {
 				if interactive {
-					r#type = [char; _].class;
+					r#type = java::lang::class_of::<[char; _]>();
 				} else if arity.isVariable || arity.max > 1 {
-					r#type = [String; _].class;
+					r#type = java::lang::class_of::<[String; _]>();
 				} else if arity.max == 1 {
-					r#type = String.class;
+					r#type = java::lang::class_of::<String>();
 				} else {
 					r#type = default_type;
 				}
@@ -12209,17 +12209,17 @@ impl RuntimeTypeInfo {
 		}
 		if auxiliary_types == null || auxiliary_types.length == 0 {
 			if r#type.isArray() {
-				if r#type.equals([char; _].class) {
+				if r#type.equals(java::lang::class_of::<[char; _]>()) {
 					// TODO is this still needed?
 					auxiliary_types = : [Option<Class<?>>; ] = [None; ];
 				} else {
 					auxiliary_types = : [Option<Class<?>>; ] = [None; ];
 				}
-			} else if Collection.class.isAssignableFrom(r#type) {
+			} else if java::lang::class_of::<Collection>().isAssignableFrom(r#type) {
 				// type is a collection but element type is unspecified
 				// use String elements
 				auxiliary_types = : [Option<Class<?>>; ] = [None; ];
-			} else if Map.class.isAssignableFrom(r#type) {
+			} else if java::lang::class_of::<Map>().isAssignableFrom(r#type) {
 				// type is a map but element type is unspecified
 				// use String keys and String values
 				auxiliary_types = : [Option<Class<?>>; ] = [None; ];
@@ -12301,8 +12301,8 @@ impl RuntimeTypeInfo {
 				}
 			} else if java::lang::instance_of::<GenericArrayType>(param_types[i]) {
 				let gat: GenericArrayType = param_types[i] as GenericArrayType;
-				if char.class.equals(&gat.getGenericComponentType()) {
-					result.add([char; _].class);
+				if java::lang::class_of::<char>().equals(&gat.getGenericComponentType()) {
+					result.add(java::lang::class_of::<[char; _]>());
 					continue;
 				}
 			}
@@ -12317,7 +12317,7 @@ impl RuntimeTypeInfo {
 	}
 
 	pub fn is_boolean(&self) -> bool {
-		return self.auxiliary_types[0] == bool.class || self.auxiliary_types[0] == Boolean.class;
+		return self.auxiliary_types[0] == java::lang::class_of::<bool>() || self.auxiliary_types[0] == java::lang::class_of::<Boolean>();
 	}
 
 	pub fn is_multi_value(&self) -> bool {
@@ -12325,15 +12325,15 @@ impl RuntimeTypeInfo {
 	}
 
 	pub fn is_array(&self) -> bool {
-		return self.r#type.isArray() && self.r#type != [char; _].class;
+		return self.r#type.isArray() && self.r#type != java::lang::class_of::<[char; _]>();
 	}
 
 	pub fn is_collection(&self) -> bool {
-		return Collection.class.isAssignableFrom(self.r#type);
+		return java::lang::class_of::<Collection>().isAssignableFrom(self.r#type);
 	}
 
 	pub fn is_map(&self) -> bool {
-		return Map.class.isAssignableFrom(self.r#type);
+		return java::lang::class_of::<Map>().isAssignableFrom(self.r#type);
 	}
 
 	pub fn is_optional(&self) -> bool {
@@ -12489,7 +12489,7 @@ impl TypedMember {
 	}
 
 	fn is_annotated(e: &java::lang::reflect::AnnotatedElement) -> bool {
-		return false || e.isAnnotationPresent(Option.class) || e.isAnnotationPresent(Parameters.class) || e.isAnnotationPresent(ArgGroup.class) || e.isAnnotationPresent(Unmatched.class) || e.isAnnotationPresent(Mixin.class) || e.isAnnotationPresent(Spec.class) || e.isAnnotationPresent(ParentCommand.class);
+		return false || e.isAnnotationPresent(java::lang::class_of::<Option>()) || e.isAnnotationPresent(java::lang::class_of::<Parameters>()) || e.isAnnotationPresent(java::lang::class_of::<ArgGroup>()) || e.isAnnotationPresent(java::lang::class_of::<Unmatched>()) || e.isAnnotationPresent(java::lang::class_of::<Mixin>()) || e.isAnnotationPresent(java::lang::class_of::<Spec>()) || e.isAnnotationPresent(java::lang::class_of::<ParentCommand>());
 	}
 
 	fn new(field: &java::lang::reflect::Field) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
@@ -12529,7 +12529,7 @@ impl TypedMember {
 			self.setter = binding;
 			// arg is setter method;
 			self.initial_value_state = InitialValueState::UNAVAILABLE;
-		} else if method.getReturnType() == Void::TYPE || method.getReturnType() == Void.class {
+		} else if method.getReturnType() == Void::TYPE || method.getReturnType() == java::lang::class_of::<Void>() {
 			// neither accepts arguments, nor returns non-void, so cannot be a setter or a getter, respectively
 			return Err(InitializationException::new("Invalid method, must be either getter or setter: " + method));
 		} else {
@@ -12573,10 +12573,10 @@ impl TypedMember {
 	fn create_type_info(&self, r#type: &java::lang::Class, generic_type: &java::lang::reflect::Type) -> crate::picocli::command_line::ITypeInfo {
 		let mut arity: Range = null;
 		if self.is_option() {
-			arity = Range::value_of(&self.get_annotation(Option.class).arity());
+			arity = Range::value_of(&self.get_annotation(java::lang::class_of::<Option>()).arity());
 		}
 		if self.is_parameter() {
-			arity = Range::value_of(&self.get_annotation(Parameters.class).arity());
+			arity = Range::value_of(&self.get_annotation(java::lang::class_of::<Parameters>()).arity());
 		}
 		if arity == null || arity.isUnspecified {
 			if self.is_option() {
@@ -12586,7 +12586,7 @@ impl TypedMember {
 			}
 			arity = arity.unspecified(true);
 		}
-		return RuntimeTypeInfo::create(r#type, &self.annotation_types(), generic_type, arity, (if self.is_option() { bool.class } else { String.class }), &self.is_interactive());
+		return RuntimeTypeInfo::create(r#type, &self.annotation_types(), generic_type, arity, (if self.is_option() { java::lang::class_of::<bool>() } else { java::lang::class_of::<String>() }), &self.is_interactive());
 	}
 
 	fn initialize_initial_value(&self, arg: &java::lang::Object) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
@@ -12670,31 +12670,31 @@ impl TypedMember {
 	}
 
 	pub fn is_option(&self) -> bool {
-		return self.is_annotation_present(Option.class);
+		return self.is_annotation_present(java::lang::class_of::<Option>());
 	}
 
 	pub fn is_parameter(&self) -> bool {
-		return self.is_annotation_present(Parameters.class);
+		return self.is_annotation_present(java::lang::class_of::<Parameters>());
 	}
 
 	pub fn is_arg_group(&self) -> bool {
-		return self.is_annotation_present(ArgGroup.class);
+		return self.is_annotation_present(java::lang::class_of::<ArgGroup>());
 	}
 
 	pub fn is_mixin(&self) -> bool {
-		return self.is_annotation_present(Mixin.class);
+		return self.is_annotation_present(java::lang::class_of::<Mixin>());
 	}
 
 	pub fn is_unmatched(&self) -> bool {
-		return self.is_annotation_present(Unmatched.class);
+		return self.is_annotation_present(java::lang::class_of::<Unmatched>());
 	}
 
 	pub fn is_spec(&self) -> bool {
-		return self.is_annotation_present(Spec.class);
+		return self.is_annotation_present(java::lang::class_of::<Spec>());
 	}
 
 	pub fn is_parent_command(&self) -> bool {
-		return self.is_annotation_present(ParentCommand.class);
+		return self.is_annotation_present(java::lang::class_of::<ParentCommand>());
 	}
 
 	pub fn is_multi_value(&self) -> bool {
@@ -12702,7 +12702,7 @@ impl TypedMember {
 	}
 
 	pub fn is_interactive(&self) -> bool {
-		return (self.is_option() && self.get_annotation(Option.class).interactive()) || (self.is_parameter() && self.get_annotation(Parameters.class).interactive());
+		return (self.is_option() && self.get_annotation(java::lang::class_of::<Option>()).interactive()) || (self.is_parameter() && self.get_annotation(java::lang::class_of::<Parameters>()).interactive());
 	}
 
 	pub fn scope(&self) -> crate::picocli::command_line::IScope {
@@ -12731,10 +12731,10 @@ impl TypedMember {
 
 	fn annotation_types(&self) -> &[java::lang::Class] {
 		if self.is_option() {
-			return self.get_annotation(Option.class).r#type();
+			return self.get_annotation(java::lang::class_of::<Option>()).r#type();
 		}
 		if self.is_parameter() {
-			return self.get_annotation(Parameters.class).r#type();
+			return self.get_annotation(java::lang::class_of::<Parameters>()).r#type();
 		}
 		return : [Option<Class<?>>; 0] = [None; 0];
 	}
@@ -12767,7 +12767,7 @@ impl TypedMember {
 	}
 
 	pub fn get_mixin_name(&self) -> java::lang::String {
-		let annotation_name: String = self.get_annotation(Mixin.class).name();
+		let annotation_name: String = self.get_annotation(java::lang::class_of::<Mixin>()).name();
 		return if crate::picocli::command_line::CommandLine::empty(annotation_name) { self.get_name() } else { annotation_name };
 	}
 
@@ -12792,7 +12792,7 @@ impl TypedMember {
 	}
 
 	pub fn get_extension<T>(&self, cls: &java::lang::Class) -> T {
-		if cls == InitialValueState.class {
+		if cls == java::lang::class_of::<InitialValueState>() {
 			return cls.cast(self.initial_value_state);
 		}
 		unimplemented!();
@@ -12896,7 +12896,7 @@ impl Messages {
 	fn extract_name(rb: &java::util::ResourceBundle) -> java::lang::String {
 		let r0 = 'try0: {
 			// ResourceBundle.getBaseBundleName was introduced in Java 8
-			return ResourceBundle.class.getDeclaredMethod("getBaseBundleName").invoke(rb) as String;
+			return java::lang::class_of::<ResourceBundle>().getDeclaredMethod("getBaseBundleName").invoke(rb) as String;
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -12908,7 +12908,7 @@ impl Messages {
 			},
 			Ok(_) => {
 				// ResourceBundle.getBaseBundleName was introduced in Java 8
-				return ResourceBundle.class.getDeclaredMethod("getBaseBundleName").invoke(rb) as String;
+				return java::lang::class_of::<ResourceBundle>().getDeclaredMethod("getBaseBundleName").invoke(rb) as String;
 			}
 		}
 	}
@@ -13118,7 +13118,7 @@ impl CommandReflection {
 			Err(e) => break 'try0 Err(e),
 			Ok(s) => s,
 		};
-		builder.update_arg_group_attributes(&member.get_annotation(ArgGroup.class));
+		builder.update_arg_group_attributes(&member.get_annotation(java::lang::class_of::<ArgGroup>()));
 		if member.is_option() || member.is_parameter() {
 			if java::lang::instance_of::<TypedMember>(member) {
 				if let Err(e) = crate::picocli::command_line::CommandReflection::validate_arg_spec_member(member as TypedMember) {
@@ -13161,7 +13161,7 @@ impl CommandReflection {
 			let method: Method = command as Method;
 			t.debug("Using method %s as command ", method);
 			method.setAccessible(true);
-			let cmd: Command = method.getAnnotation(Command.class);
+			let cmd: Command = method.getAnnotation(java::lang::class_of::<Command>());
 			result.update_command_attributes(cmd, factory);
 			crate::picocli::command_line::CommandReflection::inject_spec_into_version_provider(result, cmd, factory);
 			// method commands don't have method subcommands
@@ -13185,7 +13185,7 @@ impl CommandReflection {
 			let mut mixin_standard_help_options: bool = false;
 			while !hierarchy.isEmpty() {
 				cls = hierarchy.pop();
-				let cmd: Command = cls.getAnnotation(Command.class);
+				let cmd: Command = cls.getAnnotation(java::lang::class_of::<Command>());
 				if cmd != null {
 					result.update_command_attributes(cmd, factory);
 					crate::picocli::command_line::CommandReflection::inject_spec_into_version_provider(result, cmd, factory);
@@ -13230,8 +13230,8 @@ impl CommandReflection {
 				return Err(InitializationException::new(cmd.name() + " (" + cls.getName() + ") has a subcommand (" + sub.getName() + ") that is a subclass of itself"));
 			}
 			let r0 = 'try0: {
-				if Help.class == sub {
-					break 'try0 Err(InitializationException::new(Help.class.getName() + " is not a valid subcommand. Did you mean " + HelpCommand.class.getName() + "?"));
+				if java::lang::class_of::<Help>() == sub {
+					break 'try0 Err(InitializationException::new(java::lang::class_of::<Help>().getName() + " is not a valid subcommand. Did you mean " + java::lang::class_of::<HelpCommand>().getName() + "?"));
 				}
 				let subcommand_line: CommandLine = crate::picocli::command_line::CommandLine::to_command_line(sub, factory);
 				parent.add_subcommand(&crate::picocli::command_line::CommandReflection::subcommand_name(sub)?, subcommand_line)?;
@@ -13266,7 +13266,7 @@ impl CommandReflection {
 	}
 
 	fn subcommand_name(sub: &java::lang::Class) -> java::lang::String {
-		let sub_command: Command = sub.getAnnotation(Command.class);
+		let sub_command: Command = sub.getAnnotation(java::lang::class_of::<Command>());
 		if sub_command == null || crate::picocli::command_line::Help::DEFAULT_COMMAND_NAME.equals(&sub_command.name()) {
 			return Err(InitializationException::new("Subcommand " + sub.getName() + " is missing the mandatory @Command annotation with a 'name' attribute"));
 		}
@@ -13290,7 +13290,7 @@ impl CommandReflection {
 		}
 		let mut result: bool = false;
 		if member.is_mixin() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, Mixin.class, Option.class, Parameters.class, Unmatched.class, Spec.class, ArgGroup.class)?;
+			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Mixin>(), java::lang::class_of::<Option>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 			if group_builder != null {
 				return Err(InitializationException::new("@Mixins are not supported on @ArgGroups"));
 			// TODO groupBuilder.addMixin(member.getMixinName(), buildMixinForMember(member, factory));
@@ -13298,7 +13298,7 @@ impl CommandReflection {
 				let mixin: CommandSpec = crate::picocli::command_line::CommandReflection::build_mixin_for_member(member, factory)?;
 				command_spec.add_mixin(&member.get_mixin_name(), mixin, member);
 				for spec_element in mixin.specElements {
-					if spec_element.get_annotation(Spec.class).value() == Spec::Target::MIXEE {
+					if spec_element.get_annotation(java::lang::class_of::<Spec>()).value() == Spec::Target::MIXEE {
 						let r0 = 'try0: {
 							match spec_element.setter().set(command_spec) {
 								Err(e) => break 'try0 Err(e),
@@ -13319,7 +13319,7 @@ impl CommandReflection {
 			result = true;
 		}
 		if member.is_arg_group() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, ArgGroup.class, Spec.class, Parameters.class, Option.class, Unmatched.class, Mixin.class)?;
+			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<ArgGroup>(), java::lang::class_of::<Spec>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>())?;
 			if group_builder != null {
 				group_builder.add_subgroup(&crate::picocli::command_line::CommandReflection::build_arg_group_for_member(member, factory, command_spec)?);
 			} else {
@@ -13328,7 +13328,7 @@ impl CommandReflection {
 			return true;
 		}
 		if member.is_unmatched() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, Unmatched.class, Mixin.class, Option.class, Parameters.class, Spec.class, ArgGroup.class)?;
+			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Option>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 			if group_builder != null {
 				// we don't support @Unmatched on @ArgGroup class members...
 				return Err(InitializationException::new("@Unmatched are not supported on @ArgGroups"));
@@ -13352,7 +13352,7 @@ impl CommandReflection {
 			// for ArgGroups, injecting the command spec is postponed until the user object is created
 			} else {
 				command_spec.add_spec_element(member);
-				if member.get_annotation(Spec.class).value() == Spec::Target::SELF {
+				if member.get_annotation(java::lang::class_of::<Spec>()).value() == Spec::Target::SELF {
 					let r0 = 'try0: {
 						match member.setter().set(command_spec) {
 							Err(e) => break 'try0 Err(e),
@@ -13385,7 +13385,7 @@ impl CommandReflection {
 			let mut count: i32 = members.length;
 			while i < count {
 				let param: MethodParam = MethodParam::new(method, i);
-				if param.isAnnotationPresent(Option.class) || param.isAnnotationPresent(Mixin.class) || param.isAnnotationPresent(ArgGroup.class) {
+				if param.isAnnotationPresent(java::lang::class_of::<Option>()) || param.isAnnotationPresent(java::lang::class_of::<Mixin>()) || param.isAnnotationPresent(java::lang::class_of::<ArgGroup>()) {
 					option_count += 1;
 				} else {
 					param.position = i - option_count;
@@ -13404,15 +13404,15 @@ impl CommandReflection {
 			return Err(IllegalStateException::new("Bug: validateArgSpecMember() should only be called with an @Option or @Parameters member"));
 		}
 		if member.is_option() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, Option.class, Unmatched.class, Mixin.class, Parameters.class, Spec.class, ArgGroup.class)?;
+			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 		} else {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, Parameters.class, Option.class, Unmatched.class, Mixin.class, Spec.class, ArgGroup.class)?;
+			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 		}
 		if !(java::lang::instance_of::<Field>(member.accessible)) {
 			return;
 		}
 		let field: Field = member.accessible as Field;
-		if Modifier::isFinal(&field.getModifiers()) && (field.getType().isPrimitive() || String.class.isAssignableFrom(&field.getType())) {
+		if Modifier::isFinal(&field.getModifiers()) && (field.getType().isPrimitive() || java::lang::class_of::<String>().isAssignableFrom(&field.getType())) {
 			return Err(InitializationException::new("Constant (final) primitive and String fields like " + field + " cannot be used as " + (if member.is_option() { "an @Option" } else { "a @Parameter" }) + ": compile-time constant inlining may hide new values written to it."));
 		}
 	}
@@ -13433,9 +13433,9 @@ impl CommandReflection {
 		if !member.is_spec() {
 			return Err(IllegalStateException::new("Bug: validateInjectSpec() should only be called with @Spec members"));
 		}
-		crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, Spec.class, Parameters.class, Option.class, Unmatched.class, Mixin.class, ArgGroup.class)?;
-		if !CommandSpec.class.getName().equals(&member.get_type_info().get_class_name()) {
-			return Err(InitializationException::new("@picocli.CommandLine.Spec annotation is only supported on fields of type " + CommandSpec.class.getName()));
+		crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Spec>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<ArgGroup>())?;
+		if !java::lang::class_of::<CommandSpec>().getName().equals(&member.get_type_info().get_class_name()) {
+			return Err(InitializationException::new("@picocli.CommandLine.Spec annotation is only supported on fields of type " + java::lang::class_of::<CommandSpec>().getName()));
 		}
 	}
 
@@ -13515,10 +13515,10 @@ impl CommandReflection {
 
 	fn build_unmatched_for_member(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::UnmatchedArgsBinding {
 		let info: ITypeInfo = member.get_type_info();
-		if !(info.get_class_name().equals(&[String; _].class.getName()) || (info.is_collection() && info.get_actual_generic_type_arguments().equals(&Collections::singletonList(&String.class.getName())))) {
+		if !(info.get_class_name().equals(&java::lang::class_of::<[String; _]>().getName()) || (info.is_collection() && info.get_actual_generic_type_arguments().equals(&Collections::singletonList(&java::lang::class_of::<String>().getName())))) {
 			return Err(InitializationException::new("Invalid type for " + member + ": must be either String[] or List<String>"));
 		}
-		if info.get_class_name().equals(&[String; _].class.getName()) {
+		if info.get_class_name().equals(&java::lang::class_of::<[String; _]>().getName()) {
 			return UnmatchedArgsBinding::for_string_array_consumer(&member.setter());
 		} else {
 			return UnmatchedArgsBinding::for_string_collection_supplier(&member.getter());
@@ -15276,46 +15276,46 @@ impl Interpreter {
 
 	/// Value displayed in trace logs for options with echo=false.
 	fn register_built_in_converters(&self) {
-		self.converter_registry.put(Object.class, StringConverter::new());
-		self.converter_registry.put(String.class, StringConverter::new());
-		self.converter_registry.put(StringBuilder.class, StringBuilderConverter::new());
-		self.converter_registry.put([char; _].class, CharArrayConverter::new());
-		self.converter_registry.put(CharSequence.class, CharSequenceConverter::new());
-		self.converter_registry.put(Byte.class, ByteConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Object>(), StringConverter::new());
+		self.converter_registry.put(java::lang::class_of::<String>(), StringConverter::new());
+		self.converter_registry.put(java::lang::class_of::<StringBuilder>(), StringBuilderConverter::new());
+		self.converter_registry.put(java::lang::class_of::<[char; _]>(), CharArrayConverter::new());
+		self.converter_registry.put(java::lang::class_of::<CharSequence>(), CharSequenceConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Byte>(), ByteConverter::new());
 		self.converter_registry.put(Byte::TYPE, ByteConverter::new());
-		self.converter_registry.put(Boolean.class, BooleanConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Boolean>(), BooleanConverter::new());
 		self.converter_registry.put(Boolean::TYPE, BooleanConverter::new());
-		self.converter_registry.put(Character.class, CharacterConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Character>(), CharacterConverter::new());
 		self.converter_registry.put(Character::TYPE, CharacterConverter::new());
-		self.converter_registry.put(Short.class, ShortConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Short>(), ShortConverter::new());
 		self.converter_registry.put(Short::TYPE, ShortConverter::new());
-		self.converter_registry.put(Integer.class, IntegerConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Integer>(), IntegerConverter::new());
 		self.converter_registry.put(Integer::TYPE, IntegerConverter::new());
-		self.converter_registry.put(Long.class, LongConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Long>(), LongConverter::new());
 		self.converter_registry.put(Long::TYPE, LongConverter::new());
-		self.converter_registry.put(Float.class, FloatConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Float>(), FloatConverter::new());
 		self.converter_registry.put(Float::TYPE, FloatConverter::new());
-		self.converter_registry.put(Double.class, DoubleConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Double>(), DoubleConverter::new());
 		self.converter_registry.put(Double::TYPE, DoubleConverter::new());
-		self.converter_registry.put(File.class, FileConverter::new());
-		self.converter_registry.put(URI.class, URIConverter::new());
-		self.converter_registry.put(URL.class, URLConverter::new());
-		self.converter_registry.put(Date.class, ISO8601DateConverter::new());
-		self.converter_registry.put(BigDecimal.class, BigDecimalConverter::new());
-		self.converter_registry.put(BigInteger.class, BigIntegerConverter::new());
-		self.converter_registry.put(Charset.class, CharsetConverter::new());
-		self.converter_registry.put(InetAddress.class, InetAddressConverter::new());
-		self.converter_registry.put(Pattern.class, PatternConverter::new());
-		self.converter_registry.put(UUID.class, UUIDConverter::new());
-		self.converter_registry.put(Currency.class, CurrencyConverter::new());
-		self.converter_registry.put(TimeZone.class, TimeZoneConverter::new());
-		self.converter_registry.put(ByteOrder.class, ByteOrderConverter::new());
-		self.converter_registry.put(Class.class, ClassConverter::new());
-		self.converter_registry.put(NetworkInterface.class, NetworkInterfaceConverter::new());
+		self.converter_registry.put(java::lang::class_of::<File>(), FileConverter::new());
+		self.converter_registry.put(java::lang::class_of::<URI>(), URIConverter::new());
+		self.converter_registry.put(java::lang::class_of::<URL>(), URLConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Date>(), ISO8601DateConverter::new());
+		self.converter_registry.put(java::lang::class_of::<BigDecimal>(), BigDecimalConverter::new());
+		self.converter_registry.put(java::lang::class_of::<BigInteger>(), BigIntegerConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Charset>(), CharsetConverter::new());
+		self.converter_registry.put(java::lang::class_of::<InetAddress>(), InetAddressConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Pattern>(), PatternConverter::new());
+		self.converter_registry.put(java::lang::class_of::<UUID>(), UUIDConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Currency>(), CurrencyConverter::new());
+		self.converter_registry.put(java::lang::class_of::<TimeZone>(), TimeZoneConverter::new());
+		self.converter_registry.put(java::lang::class_of::<ByteOrder>(), ByteOrderConverter::new());
+		self.converter_registry.put(java::lang::class_of::<Class>(), ClassConverter::new());
+		self.converter_registry.put(java::lang::class_of::<NetworkInterface>(), NetworkInterfaceConverter::new());
 		// to allow GraalVM static analysis to resolve the target elements
 		if !self.excl("java.sql.Time") {
 			let r0 = 'try0: {
-				self.reg(&Class::forName("java.sql.Time"), ISO8601TimeConverter::new(&Class::forName("java.sql.Time").getDeclaredConstructor(i64.class)));
+				self.reg(&Class::forName("java.sql.Time"), ISO8601TimeConverter::new(&Class::forName("java.sql.Time").getDeclaredConstructor(java::lang::class_of::<i64>())));
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -15328,7 +15328,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.sql.Connection") {
 			let r1 = 'try1: {
-				self.reg(&Class::forName("java.sql.Connection"), &Class::forName("java.sql.DriverManager").getDeclaredMethod("getConnection", String.class), String.class);
+				self.reg(&Class::forName("java.sql.Connection"), &Class::forName("java.sql.DriverManager").getDeclaredMethod("getConnection", java::lang::class_of::<String>()), java::lang::class_of::<String>());
 				break 'try1 Ok(());
 			};
 			match r1 {
@@ -15341,7 +15341,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.sql.Driver") {
 			let r2 = 'try2: {
-				self.reg(&Class::forName("java.sql.Driver"), &Class::forName("java.sql.DriverManager").getDeclaredMethod("getDriver", String.class), String.class);
+				self.reg(&Class::forName("java.sql.Driver"), &Class::forName("java.sql.DriverManager").getDeclaredMethod("getDriver", java::lang::class_of::<String>()), java::lang::class_of::<String>());
 				break 'try2 Ok(());
 			};
 			match r2 {
@@ -15354,7 +15354,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.sql.Timestamp") {
 			let r3 = 'try3: {
-				self.reg(&Class::forName("java.sql.Timestamp"), &Class::forName("java.sql.Timestamp").getDeclaredMethod("valueOf", String.class), String.class);
+				self.reg(&Class::forName("java.sql.Timestamp"), &Class::forName("java.sql.Timestamp").getDeclaredMethod("valueOf", java::lang::class_of::<String>()), java::lang::class_of::<String>());
 				break 'try3 Ok(());
 			};
 			match r3 {
@@ -15367,7 +15367,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.Duration") {
 			let r4 = 'try4: {
-				self.reg(&Class::forName("java.time.Duration"), &Class::forName("java.time.Duration").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.Duration"), &Class::forName("java.time.Duration").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try4 Ok(());
 			};
 			match r4 {
@@ -15380,7 +15380,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.Instant") {
 			let r5 = 'try5: {
-				self.reg(&Class::forName("java.time.Instant"), &Class::forName("java.time.Instant").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.Instant"), &Class::forName("java.time.Instant").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try5 Ok(());
 			};
 			match r5 {
@@ -15393,7 +15393,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.LocalDate") {
 			let r6 = 'try6: {
-				self.reg(&Class::forName("java.time.LocalDate"), &Class::forName("java.time.LocalDate").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.LocalDate"), &Class::forName("java.time.LocalDate").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try6 Ok(());
 			};
 			match r6 {
@@ -15406,7 +15406,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.LocalDateTime") {
 			let r7 = 'try7: {
-				self.reg(&Class::forName("java.time.LocalDateTime"), &Class::forName("java.time.LocalDateTime").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.LocalDateTime"), &Class::forName("java.time.LocalDateTime").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try7 Ok(());
 			};
 			match r7 {
@@ -15419,7 +15419,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.LocalTime") {
 			let r8 = 'try8: {
-				self.reg(&Class::forName("java.time.LocalTime"), &Class::forName("java.time.LocalTime").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.LocalTime"), &Class::forName("java.time.LocalTime").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try8 Ok(());
 			};
 			match r8 {
@@ -15432,7 +15432,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.MonthDay") {
 			let r9 = 'try9: {
-				self.reg(&Class::forName("java.time.MonthDay"), &Class::forName("java.time.MonthDay").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.MonthDay"), &Class::forName("java.time.MonthDay").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try9 Ok(());
 			};
 			match r9 {
@@ -15445,7 +15445,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.OffsetDateTime") {
 			let r10 = 'try10: {
-				self.reg(&Class::forName("java.time.OffsetDateTime"), &Class::forName("java.time.OffsetDateTime").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.OffsetDateTime"), &Class::forName("java.time.OffsetDateTime").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try10 Ok(());
 			};
 			match r10 {
@@ -15458,7 +15458,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.OffsetTime") {
 			let r11 = 'try11: {
-				self.reg(&Class::forName("java.time.OffsetTime"), &Class::forName("java.time.OffsetTime").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.OffsetTime"), &Class::forName("java.time.OffsetTime").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try11 Ok(());
 			};
 			match r11 {
@@ -15471,7 +15471,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.Period") {
 			let r12 = 'try12: {
-				self.reg(&Class::forName("java.time.Period"), &Class::forName("java.time.Period").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.Period"), &Class::forName("java.time.Period").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try12 Ok(());
 			};
 			match r12 {
@@ -15484,7 +15484,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.Year") {
 			let r13 = 'try13: {
-				self.reg(&Class::forName("java.time.Year"), &Class::forName("java.time.Year").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.Year"), &Class::forName("java.time.Year").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try13 Ok(());
 			};
 			match r13 {
@@ -15497,7 +15497,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.YearMonth") {
 			let r14 = 'try14: {
-				self.reg(&Class::forName("java.time.YearMonth"), &Class::forName("java.time.YearMonth").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.YearMonth"), &Class::forName("java.time.YearMonth").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try14 Ok(());
 			};
 			match r14 {
@@ -15510,7 +15510,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.ZonedDateTime") {
 			let r15 = 'try15: {
-				self.reg(&Class::forName("java.time.ZonedDateTime"), &Class::forName("java.time.ZonedDateTime").getDeclaredMethod("parse", CharSequence.class), CharSequence.class);
+				self.reg(&Class::forName("java.time.ZonedDateTime"), &Class::forName("java.time.ZonedDateTime").getDeclaredMethod("parse", java::lang::class_of::<CharSequence>()), java::lang::class_of::<CharSequence>());
 				break 'try15 Ok(());
 			};
 			match r15 {
@@ -15523,7 +15523,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.ZoneId") {
 			let r16 = 'try16: {
-				self.reg(&Class::forName("java.time.ZoneId"), &Class::forName("java.time.ZoneId").getDeclaredMethod("of", String.class), String.class);
+				self.reg(&Class::forName("java.time.ZoneId"), &Class::forName("java.time.ZoneId").getDeclaredMethod("of", java::lang::class_of::<String>()), java::lang::class_of::<String>());
 				break 'try16 Ok(());
 			};
 			match r16 {
@@ -15536,7 +15536,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.time.ZoneOffset") {
 			let r17 = 'try17: {
-				self.reg(&Class::forName("java.time.ZoneOffset"), &Class::forName("java.time.ZoneOffset").getDeclaredMethod("of", String.class), String.class);
+				self.reg(&Class::forName("java.time.ZoneOffset"), &Class::forName("java.time.ZoneOffset").getDeclaredMethod("of", java::lang::class_of::<String>()), java::lang::class_of::<String>());
 				break 'try17 Ok(());
 			};
 			match r17 {
@@ -15549,7 +15549,7 @@ impl Interpreter {
 		}
 		if !self.excl("java.nio.file.Path") {
 			let r18 = 'try18: {
-				self.reg(&Class::forName("java.nio.file.Path"), &Class::forName("java.nio.file.Paths").getDeclaredMethod("get", String.class, [String; _].class), String.class, [String; _].class);
+				self.reg(&Class::forName("java.nio.file.Path"), &Class::forName("java.nio.file.Paths").getDeclaredMethod("get", java::lang::class_of::<String>(), java::lang::class_of::<[String; _]>()), java::lang::class_of::<String>(), java::lang::class_of::<[String; _]>());
 				break 'try18 Ok(());
 			};
 			match r18 {
@@ -16442,7 +16442,7 @@ impl Interpreter {
 			let mut optional_value_exists: bool = true;
 			consumed = 1;
 			// special logic for booleans: BooleanConverter accepts only "true" or "false".
-			if cls == Boolean.class || cls == Boolean::TYPE {
+			if cls == java::lang::class_of::<Boolean>() || cls == Boolean::TYPE {
 				// boolean option with arity = 0..1 or 0..*: value MAY be a param
 				let optional_with_boolean_value: bool = arity.max > 0 && ("true".equalsIgnoreCase(value) || "false".equalsIgnoreCase(value));
 				if !optional_with_boolean_value && look_behind != LookBehind::ATTACHED_WITH_SEPARATOR {
@@ -16512,7 +16512,7 @@ impl Interpreter {
 				overwrite_value_message = "Overwriting %s value with %3$s (interactive value) for %s on %5$s";
 			}
 			// #1642 Negatable options should negate explicit values
-			if (cls == Boolean.class || cls == Boolean::TYPE) && arity.min >= 1 {
+			if (cls == java::lang::class_of::<Boolean>() || cls == Boolean::TYPE) && arity.min >= 1 {
 				let bool_value: Boolean = self.boolean_value(arg_spec, value)?;
 				// note: we ignore commandSpec.parser().toggleBooleanFlags() for explicit non-optional params
 				if arg_spec.is_option() && (arg_spec as OptionSpec).negatable() && negated {
@@ -16521,7 +16521,7 @@ impl Interpreter {
 					actual_value = String::valueOf(bool_value);
 				}
 			}
-			if ![char; _].class.equals(cls) && ![char; _].class.equals(&arg_spec.r#type()) {
+			if !java::lang::class_of::<[char; _]>().equals(cls) && !java::lang::class_of::<[char; _]>().equals(&arg_spec.r#type()) {
 				if interactive_value != null {
 					actual_value = String::new(interactive_value);
 				}
@@ -16921,7 +16921,7 @@ impl Interpreter {
 		let masked_value: String = self.get_masked_value(arg_spec, input_string);
 		self.parse_result_builder.add_string_value(arg_spec, masked_value);
 		self.parse_result_builder.add_original_string_value(arg_spec, masked_value);
-		if ![char; _].class.equals(arg_spec.auxiliary_types()[0]) && ![char; _].class.equals(&arg_spec.r#type()) {
+		if !java::lang::class_of::<[char; _]>().equals(arg_spec.auxiliary_types()[0]) && !java::lang::class_of::<[char; _]>().equals(&arg_spec.r#type()) {
 			let value: Object = self.try_convert(arg_spec, consumed, &self.get_type_converter(&arg_spec.auxiliary_types(), arg_spec, 0)?, String::new(input), 0)?;
 			result.add(value);
 		} else {
@@ -16955,7 +16955,7 @@ impl Interpreter {
 	}
 
 	fn can_consume_one_argument(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String, arg_description: &java::lang::String) -> bool {
-		if [char; _].class.equals(arg_spec.auxiliary_types()[0]) || [char; _].class.equals(&arg_spec.r#type()) {
+		if java::lang::class_of::<[char; _]>().equals(arg_spec.auxiliary_types()[0]) || java::lang::class_of::<[char; _]>().equals(&arg_spec.r#type()) {
 			return true;
 		}
 		let converter: ITypeConverter<?> = self.get_type_converter(&arg_spec.auxiliary_types(), arg_spec, 0)?;
@@ -17107,7 +17107,7 @@ impl Interpreter {
 	}
 
 	fn create_collection(&self, collection_class: &java::lang::Class, element_type: &[java::lang::Class]) -> java::util::Collection {
-		if EnumSet.class.isAssignableFrom(collection_class) && Enum.class.isAssignableFrom(element_type[0]) {
+		if java::lang::class_of::<EnumSet>().isAssignableFrom(collection_class) && java::lang::class_of::<Enum>().isAssignableFrom(element_type[0]) {
 			let enum_set: Object = EnumSet::noneOf(element_type[0] as Class<Enum>);
 			return enum_set as Collection<Object>;
 		}
@@ -17121,7 +17121,7 @@ impl Interpreter {
 
 	fn get_type_converter(&self, types: &[java::lang::Class], arg_spec: &crate::picocli::command_line::ArgSpec, index: i32) -> crate::picocli::command_line::ITypeConverter {
 		// use custom converters if defined
-		if arg_spec.converters().length > index && !arg_spec.converters()[index].getClass().equals(UseDefaultConverter.class) {
+		if arg_spec.converters().length > index && !arg_spec.converters()[index].getClass().equals(java::lang::class_of::<UseDefaultConverter>()) {
 			return arg_spec.converters()[index];
 		}
 		let r#type: Class<?> = types[index];
@@ -17140,8 +17140,8 @@ impl Interpreter {
 
 	fn get_actual_type_converter(&self, r#type: &java::lang::Class, arg_spec: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::ITypeConverter {
 		// TBD: what to do with multiple values? Append or overwrite?
-		if [char; _].class.equals(&arg_spec.r#type()) && arg_spec.interactive() {
-			return self.converter_registry.get([char; _].class);
+		if java::lang::class_of::<[char; _]>().equals(&arg_spec.r#type()) && arg_spec.interactive() {
+			return self.converter_registry.get(java::lang::class_of::<[char; _]>());
 		}
 		if self.converter_registry.containsKey(r#type) {
 			return self.converter_registry.get(r#type);
@@ -17196,7 +17196,7 @@ impl Interpreter {
 		}
 		if crate::picocli::command_line::CommandLine::is_optional(&value.getClass()) {
 			let r0 = 'try0: {
-				value = value.getClass().getMethod("orElse", Object.class).invoke(value, "null");
+				value = value.getClass().getMethod("orElse", java::lang::class_of::<Object>()).invoke(value, "null");
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -17272,8 +17272,8 @@ impl Interpreter {
 
 	fn read_password(&self, prompt: &java::lang::String) -> &[u16] {
 		let r0 = 'try0: {
-			let console: Object = System.class.getDeclaredMethod("console").invoke(null);
-			let method: Method = Class::forName("java.io.Console").getDeclaredMethod("readPassword", String.class, [Object; _].class);
+			let console: Object = java::lang::class_of::<System>().getDeclaredMethod("console").invoke(null);
+			let method: Method = Class::forName("java.io.Console").getDeclaredMethod("readPassword", java::lang::class_of::<String>(), java::lang::class_of::<[Object; _]>());
 			return method.invoke(console, prompt, : [Option<Object>; 0] = [None; 0]) as [char; _];
 			break 'try0 Ok(());
 		};
@@ -19963,7 +19963,7 @@ impl TextTable {
 		this(&Help::default_color_scheme(ansi), columns);
 	}
 
-	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TextTable {
+	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::TextTable {
 		self.colorScheme = Assert::not_null(color_scheme, "ansi")?;
 		self.columns = Assert::not_null(columns, "columns")?.clone();
 		if columns.length == 0 {
@@ -21579,7 +21579,7 @@ impl ParameterException {
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::ParameterException {
 		super(msg, t);
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 		if arg_spec == null && value == null {
@@ -21589,7 +21589,7 @@ impl ParameterException {
 		self.value = value;
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::ParameterException {
 		super(msg);
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 		if arg_spec == null && value == null {

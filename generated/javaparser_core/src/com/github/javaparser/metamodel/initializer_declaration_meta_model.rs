@@ -16,6 +16,6 @@ pub struct InitializerDeclarationMetaModel {
 
 impl InitializerDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::initializer_declaration_meta_model::InitializerDeclarationMetaModel {
-		super(super_base_node_meta_model, InitializerDeclaration.class, "InitializerDeclaration", "com.github.javaparser.ast.body", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<InitializerDeclaration>(), "InitializerDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

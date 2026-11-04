@@ -244,7 +244,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldAccessExpr {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
@@ -621,11 +621,11 @@ impl crate::com::github::javaparser::ast::node::Node for FieldAccessExpr {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
+	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
-	fn has_scope(&self) -> bool { (NodeWithOptionalScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (NodeWithScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
+	fn has_scope(&self) -> bool { (java::lang::class_of::<NodeWithOptionalScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (java::lang::class_of::<NodeWithScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
@@ -1005,7 +1005,7 @@ impl crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessEx
 	/// @see MethodCallExpr#resolve()
 	/// @see ObjectCreationExpr#resolve()
 	/// @see ExplicitConstructorInvocationStmt#resolve()
-	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedValueDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration { self.get_symbol_resolver().resolve_declaration(self, java::lang::class_of::<ResolvedValueDeclaration>()) }
 	/// Indicate if this FieldAccessExpr is an element directly contained in a larger FieldAccessExpr.
 	fn is_internal(&self) -> bool { self.get_parent_node().isPresent() && java::lang::instance_of::<FieldAccessExpr>(self.get_parent_node().get()) }
 	/// Indicate if this FieldAccessExpr is top level, i.e., it is not directly contained in a larger FieldAccessExpr.

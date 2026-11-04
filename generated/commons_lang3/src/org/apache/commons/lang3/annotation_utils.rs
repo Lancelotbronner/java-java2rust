@@ -212,7 +212,7 @@ impl AnnotationUtils {
 		if r#type.isArray() {
 			r#type = r#type.getComponentType();
 		}
-		return r#type.isPrimitive() || r#type.isEnum() || r#type.isAnnotation() || String.class.equals(r#type) || Class.class.equals(r#type);
+		return r#type.isPrimitive() || r#type.isEnum() || r#type.isAnnotation() || java::lang::class_of::<String>().equals(r#type) || java::lang::class_of::<Class>().equals(r#type);
 	}
 
 	/// Helper method for checking whether two objects of the given type are

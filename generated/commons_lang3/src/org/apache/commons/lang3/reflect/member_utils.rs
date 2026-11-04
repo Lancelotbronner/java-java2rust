@@ -132,7 +132,7 @@ impl MemberUtils {
 			/* final */ let dest_class: Class<?> = dest_args[dest_args.length - 1].getComponentType();
 			if no_var_args_passed {
 				// When no varargs passed, the best match is the most generic matching type, not the most specific.
-				total_cost += crate::org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_object_transformation_cost(dest_class, Object.class) + var_args_cost;
+				total_cost += crate::org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_object_transformation_cost(dest_class, java::lang::class_of::<Object>()) + var_args_cost;
 			} else if explicit_array_for_varargs {
 				/* final */ let source_class: Class<?> = src_args[src_args.length - 1].getComponentType();
 				total_cost += crate::org::apache::commons::lang3::reflect::member_utils::MemberUtils::get_object_transformation_cost(source_class, dest_class) + var_args_cost;

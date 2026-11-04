@@ -15,6 +15,6 @@ pub struct NameMetaModel {
 
 impl NameMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::name_meta_model::NameMetaModel {
-		super(super_base_node_meta_model, Name.class, "Name", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<Name>(), "Name", "com.github.javaparser.ast.expr", false, false);
 	}
 }

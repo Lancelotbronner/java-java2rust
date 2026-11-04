@@ -14,7 +14,7 @@ pub struct CommonValidators;
 
 impl CommonValidators {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::common_validators::CommonValidators {
-		super(SimpleValidator::new(ClassOrInterfaceDeclaration.class, |n| !n.is_interface() && n.get_extended_types().size() > 1, |n, reporter| reporter.report(&n.get_extended_types(1), "A class cannot extend more than one other class.")), SimpleValidator::new(ClassOrInterfaceDeclaration.class, |n| n.is_interface() && !n.get_implemented_types().is_empty(), |n, reporter| reporter.report(&n.get_implemented_types(0), "An interface cannot implement other interfaces.")), SingleNodeTypeValidator::new(ClassOrInterfaceDeclaration.class, |n, reporter| {
+		super(SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| !n.is_interface() && n.get_extended_types().size() > 1, |n, reporter| reporter.report(&n.get_extended_types(1), "A class cannot extend more than one other class.")), SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| n.is_interface() && !n.get_implemented_types().is_empty(), |n, reporter| reporter.report(&n.get_implemented_types(0), "An interface cannot implement other interfaces.")), SingleNodeTypeValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n, reporter| {
 			if n.is_interface() {
 				n.get_members().for_each(|mem| {
 					if java::lang::instance_of::<InitializerDeclaration>(mem) {
@@ -22,7 +22,7 @@ impl CommonValidators {
 					}
 				});
 			}
-		}), SingleNodeTypeValidator::new(AssignExpr.class, |n, reporter| {
+		}), SingleNodeTypeValidator::new(java::lang::class_of::<AssignExpr>(), |n, reporter| {
 			// https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.26
 			let mut target: Expression = n.get_target();
 			while java::lang::instance_of::<EnclosedExpr>(target) {

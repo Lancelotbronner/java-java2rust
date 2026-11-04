@@ -14,6 +14,6 @@ pub struct VarTypeMetaModel {
 
 impl VarTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::var_type_meta_model::VarTypeMetaModel {
-		super(super_base_node_meta_model, VarType.class, "VarType", "com.github.javaparser.ast.type", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<VarType>(), "VarType", "com.github.javaparser.ast.type", false, false);
 	}
 }

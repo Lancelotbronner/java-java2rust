@@ -181,7 +181,7 @@ impl LeastUpperBoundLogic {
 	     * Provides concrete type of Lazy type
 	     */
 	fn concrete_type(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		return if java::lang::instance_of::<LazyType>(r#type) { LazyType.class.cast(r#type).get_type() } else { r#type };
+		return if java::lang::instance_of::<LazyType>(r#type) { java::lang::class_of::<LazyType>().cast(r#type).get_type() } else { r#type };
 	}
 
 	/*

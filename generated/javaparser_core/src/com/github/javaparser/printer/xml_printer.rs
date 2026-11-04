@@ -234,7 +234,7 @@ impl XmlPrinter {
 	}
 }
 
-static TYPE_CLASS: java::lang::Class = Type.class;
+static TYPE_CLASS: java::lang::Class = java::lang::class_of::<Type>();
 
 /// RuntimeException subclass encapsulationg XMLStreamException.
 /// <p>

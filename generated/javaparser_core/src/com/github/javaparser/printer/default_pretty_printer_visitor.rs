@@ -596,7 +596,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_name().accept(self, arg);
-		n.find_ancestor(NodeWithVariables.class).if_present(|ancestor| (ancestor as NodeWithVariables<?>).get_maximum_common_type().ifPresent(|common_type| {
+		n.find_ancestor(java::lang::class_of::<NodeWithVariables>()).if_present(|ancestor| (ancestor as NodeWithVariables<?>).get_maximum_common_type().ifPresent(|common_type| {
 			/* final */ let r#type: Type = n.get_type();
 			let mut array_type: ArrayType = null;
 			for i in common_type.get_array_level()..r#type.get_array_level() {
@@ -895,16 +895,16 @@ impl DefaultPrettyPrinterVisitor {
 		let column_align_first_method_chain: AtomicBoolean = AtomicBoolean::new();
 		if self.get_option(ConfigOption::COLUMN_ALIGN_FIRST_METHOD_CHAIN).isPresent() {
 			// pick the kind of expressions where vertically aligning method calls is okay.
-			if n.find_ancestor(Statement.class).map(|p| p.is_return_stmt() || p.is_throw_stmt() || p.is_assert_stmt() || p.is_expression_stmt()).or_else(false) {
+			if n.find_ancestor(java::lang::class_of::<Statement>()).map(|p| p.is_return_stmt() || p.is_throw_stmt() || p.is_assert_stmt() || p.is_expression_stmt()).or_else(false) {
 				// search for first parent that does not have its child as scope
 				let mut c: Node = n;
 				let mut p: Optional<Node> = c.get_parent_node();
-				while p.isPresent() && p.filter(NodeWithTraversableScope.class::isInstance).map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope).map(c::equals).orElse(false) {
+				while p.isPresent() && p.filter(java::lang::class_of::<NodeWithTraversableScope>()::isInstance).map(java::lang::class_of::<NodeWithTraversableScope>()::cast).flatMap(NodeWithTraversableScope::traverseScope).map(c::equals).orElse(false) {
 					c = p.get();
 					p = c.get_parent_node();
 				}
 				// check if the parent is a method call and thus we are in an argument list
-				column_align_first_method_chain.set(!p.filter(MethodCallExpr.class::isInstance).isPresent());
+				column_align_first_method_chain.set(!p.filter(java::lang::class_of::<MethodCallExpr>()::isInstance).isPresent());
 			}
 		}
 		// we are at the last method call of a call chain
@@ -912,7 +912,7 @@ impl DefaultPrettyPrinterVisitor {
 		let last_method_in_call_chain: AtomicBoolean = AtomicBoolean::new(true);
 		if column_align_first_method_chain.get() {
 			let mut node: Node = n;
-			while node.get_parent_node().filter(NodeWithTraversableScope.class::isInstance).map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope).map(node::equals).orElse(false) {
+			while node.get_parent_node().filter(java::lang::class_of::<NodeWithTraversableScope>()::isInstance).map(java::lang::class_of::<NodeWithTraversableScope>()::cast).flatMap(NodeWithTraversableScope::traverseScope).map(node::equals).orElse(false) {
 				node = node.get_parent_node().orElseThrow(AssertionError::new);
 				if java::lang::instance_of::<MethodCallExpr>(node) {
 					last_method_in_call_chain.set(false);
@@ -925,9 +925,9 @@ impl DefaultPrettyPrinterVisitor {
 		let method_call_with_scope_in_scope: AtomicBoolean = AtomicBoolean::new();
 		if column_align_first_method_chain.get() {
 			let mut s: Optional<Expression> = n.get_scope();
-			while s.filter(NodeWithTraversableScope.class::isInstance).isPresent() {
-				let parent_scope: Optional<Expression> = s.map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope);
-				if s.filter(MethodCallExpr.class::isInstance).isPresent() && parent_scope.isPresent() {
+			while s.filter(java::lang::class_of::<NodeWithTraversableScope>()::isInstance).isPresent() {
+				let parent_scope: Optional<Expression> = s.map(java::lang::class_of::<NodeWithTraversableScope>()::cast).flatMap(NodeWithTraversableScope::traverseScope);
+				if s.filter(java::lang::class_of::<MethodCallExpr>()::isInstance).isPresent() && parent_scope.isPresent() {
 					method_call_with_scope_in_scope.set(true);
 					break;
 				}
@@ -1177,7 +1177,7 @@ impl DefaultPrettyPrinterVisitor {
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
-		if n.get_parent_node().map(ExpressionStmt.class::isInstance).orElse(false) {
+		if n.get_parent_node().map(java::lang::class_of::<ExpressionStmt>()::isInstance).orElse(false) {
 			self.print_member_annotations(&n.get_annotations(), arg);
 		} else {
 			self.print_annotations(&n.get_annotations(), false, arg);

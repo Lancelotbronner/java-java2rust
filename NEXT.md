@@ -1,17 +1,6 @@
 # Next Tasks
 
 
-## Bug: Java `X.class` is printed verbatim
-
-1,585 live lines (1,736 occurrences) in 346 files — `.class` is not Rust, and it is usually an argument that should
-become a `Class` value.
-
-- `generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs:8251`: `return crate::org::apache::commons::lang3::array_utils::ArrayUtils::map(array, String.class, |e| Objects::toString(e, value_for_null_elements))?;`
-- `generated/javaparser_symbol_solver_core/src/com/github/javaparser/symbolsolver/javaparsermodel/java_parser_facade.rs:154`: `let cu: Optional<CompilationUnit> = node.find_ancestor(CompilationUnit.class);`
-
-Suspected site: `RustVisitor.visit(ClassExpr)` (line 273). `STDERR.md` already lists `X.class` as an open item.
-stderr.log: not reported.
-
 ## Bug: Unqualified JDK type names still carry Java type arguments
 
 3,165 occurrences of `let x: SomeType<…>` in 295 files: D-JDK printed the name as a `java`-crate path but kept the
@@ -78,6 +67,11 @@ Suspected site: `RustVisitor.visit(ArrayCreationExpr)` (lines 67-80). stderr.log
 Suspected site: `src/java2rust/InitInfo.java` line 23 (`return "init %s".formatted(java.getBody())`) — the body goes
 through the Java `toString`. `STDERR.md` already lists "Initializer blocks still print as invalid Rust".
 stderr.log: no line names `ClassUtils.java`.
+
+Scope note from the `X.class` fix: this item also owns the **131** `.class` tokens that survive it, because
+they are statements inside these blocks (`class_utils.rs:47-55`: `PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class);`)
+and a `getBody()` `toString` never reaches `RustVisitor.visit(ClassExpr)`. After that fix the corpus's remaining
+`.class` is 192 lines in 27 files: 131 here, 58 doc-comment prose, 3 string literals.
 
 ## Bug: A solver failure message pasted into type position
 
@@ -190,4 +184,35 @@ lines and 3 `.rs` files the task did not cause; read a line-count change as sign
 diagnostic **family appears that was previously empty**, or the movement is well outside ~11 lines
 and **not** a count inside the ambiguous-overload family; re-run the same tree before attributing a
 count to a change in `src/`.
+
+## Finding: `transpile` needs `--maven`, and a bare `--sources` file emits nothing
+
+`--maven` is optional in the docs but not in code: omitting it throws
+`java.lang.NullPointerException: Cannot read the array length because "<local7>" is null` at
+`src/cli/Main.java:57` (`for (String dep : maven)`) before one source file is parsed, so a probe run
+cannot leave it out. A cheap stub that costs almost nothing to parse:
+`--maven org.junit.jupiter:junit-jupiter:6.0.0` (its `-sources.jar` holds only two `module-info.java`s).
+
+`--sources <one.java>` is accepted, creates the crate (`Cargo.toml` + an empty `src/`), writes **no**
+`.rs` and reports **no** diagnostic — measured with `/tmp/j2r_t12/C.java`. Pass the project directory
+(its `src/` subfolder is what gets read) when probing a single snippet.
+
+## Finding: a call named `new` on a type aborts the run instead of reporting
+
+`Registry.put(String.class, Helper.new());` in a source file kills `preanalyze`:
+
+```
+java.lang.IllegalStateException: Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration
+        at com.github.javaparser.ast.body.ClassOrInterfaceDeclaration.resolve(ClassOrInterfaceDeclaration.java:485)
+        at java2rust.TranspilerTypeSolver.visit(TranspilerTypeSolver.java:63)
+        at java2rust.TranspilerTypeSolver.reload(TranspilerTypeSolver.java:56)
+        at java2rust.JavaTranspiler.preanalyze(JavaTranspiler.java:148)
+```
+
+No crates are written and no `stderr.log` appears, so the failure is invisible downstream. javaparser parks
+the receiver `Helper` in a **type** slot for the invocation `new()`, and `resolve()` there reaches a
+`CompilationUnit` that has no symbol resolver attached — the same type-slot shape `RustVisitor` already
+works around for a method reference's left-hand side. Unrelated to `X.class` (found while probing it), so
+recorded rather than fixed.
+
 

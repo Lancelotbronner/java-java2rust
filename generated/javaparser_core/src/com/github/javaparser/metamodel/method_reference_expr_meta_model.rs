@@ -17,6 +17,6 @@ pub struct MethodReferenceExprMetaModel {
 
 impl MethodReferenceExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::method_reference_expr_meta_model::MethodReferenceExprMetaModel {
-		super(super_base_node_meta_model, MethodReferenceExpr.class, "MethodReferenceExpr", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<MethodReferenceExpr>(), "MethodReferenceExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

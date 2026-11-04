@@ -15,6 +15,6 @@ pub struct CastExprMetaModel {
 
 impl CastExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel {
-		super(super_base_node_meta_model, CastExpr.class, "CastExpr", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<CastExpr>(), "CastExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

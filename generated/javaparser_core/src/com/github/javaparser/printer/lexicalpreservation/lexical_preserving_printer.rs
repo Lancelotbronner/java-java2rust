@@ -367,9 +367,9 @@ impl LexicalPreservingPrinter {
 	}
 }
 
-static JAVA_UTIL_OPTIONAL: java::lang::String = Optional.class.getCanonicalName();
+static JAVA_UTIL_OPTIONAL: java::lang::String = java::lang::class_of::<Optional>().getCanonicalName();
 
-static JAVAPARSER_AST_NODELIST: java::lang::String = NodeList.class.getCanonicalName();
+static JAVAPARSER_AST_NODELIST: java::lang::String = java::lang::class_of::<NodeList>().getCanonicalName();
 
 static observer: crate::com::github::javaparser::ast::observer::ast_observer::AstObserver;
 

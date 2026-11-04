@@ -16,6 +16,6 @@ pub struct BinaryExprMetaModel {
 
 impl BinaryExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::binary_expr_meta_model::BinaryExprMetaModel {
-		super(super_base_node_meta_model, BinaryExpr.class, "BinaryExpr", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<BinaryExpr>(), "BinaryExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -15,6 +15,6 @@ pub struct ModuleRequiresDirectiveMetaModel {
 
 impl ModuleRequiresDirectiveMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_requires_directive_meta_model::ModuleRequiresDirectiveMetaModel {
-		super(super_base_node_meta_model, ModuleRequiresDirective.class, "ModuleRequiresDirective", "com.github.javaparser.ast.modules", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<ModuleRequiresDirective>(), "ModuleRequiresDirective", "com.github.javaparser.ast.modules", false, false);
 	}
 }

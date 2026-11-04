@@ -12,7 +12,7 @@ impl CodeGenerationUtils {
 	fn new() -> crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils {}
 
 	pub fn getter_name(r#type: &java::lang::Class, name: &java::lang::String) -> java::lang::String {
-		if name.startsWith("is") && bool.class.equals(r#type) {
+		if name.startsWith("is") && java::lang::class_of::<bool>().equals(r#type) {
 			return name;
 		}
 		if Boolean::TYPE.equals(r#type) {

@@ -1180,4 +1180,4 @@ impl MethodResolutionLogic {
 	}
 }
 
-static JAVA_LANG_OBJECT: java::lang::String = Object.class.getCanonicalName();
+static JAVA_LANG_OBJECT: java::lang::String = java::lang::class_of::<Object>().getCanonicalName();

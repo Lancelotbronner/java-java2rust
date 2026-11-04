@@ -276,7 +276,7 @@ impl NormalCompletionVisitor {
 	/// @param statement should be one of: SwitchStatement, WhileStatement, DoStatement, ForStatement
 	/// @return true if a break corresponding to the statement is found; false otherwise
 	pub fn contains_corresponding_break(statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
-		let break_statements: List<BreakStmt> = statement.find_all(BreakStmt.class, |break_stmt| !break_stmt.get_label().isPresent())?;
+		let break_statements: List<BreakStmt> = statement.find_all(java::lang::class_of::<BreakStmt>(), |break_stmt| !break_stmt.get_label().isPresent())?;
 		for break_stmt in break_statements {
 			let mut maybe_parent_node: Optional<Node> = break_stmt.get_parent_node();
 			while true {

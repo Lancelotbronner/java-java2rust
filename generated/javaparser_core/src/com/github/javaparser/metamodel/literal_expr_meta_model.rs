@@ -13,7 +13,7 @@ pub struct LiteralExprMetaModel;
 
 impl LiteralExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::literal_expr_meta_model::LiteralExprMetaModel {
-		super(super_base_node_meta_model, LiteralExpr.class, "LiteralExpr", "com.github.javaparser.ast.expr", true, false);
+		super(super_base_node_meta_model, java::lang::class_of::<LiteralExpr>(), "LiteralExpr", "com.github.javaparser.ast.expr", true, false);
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::literal_expr_meta_model::LiteralExprMetaModel {

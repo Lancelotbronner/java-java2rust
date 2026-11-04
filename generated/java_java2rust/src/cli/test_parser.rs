@@ -86,7 +86,7 @@ impl TestParser {
 				let mut k: i32 = 0;
 				let vars = HashMap<String, Snippet>::new();
 				let name: String = method.get_name_as_string();
-				for v in match method.find_all(VariableDeclarator.class) {
+				for v in match method.find_all(java::lang::class_of::<VariableDeclarator>()) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				} {
@@ -98,7 +98,7 @@ impl TestParser {
 						}
 					}
 				}
-				for call in match method.find_all(MethodCallExpr.class) {
+				for call in match method.find_all(java::lang::class_of::<MethodCallExpr>()) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				} {

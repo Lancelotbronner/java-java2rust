@@ -90,6 +90,6 @@ impl FunctionalInterfaceLogic {
 	}
 }
 
-static JAVA_LANG_FUNCTIONAL_INTERFACE: java::lang::String = FunctionalInterface.class.getCanonicalName();
+static JAVA_LANG_FUNCTIONAL_INTERFACE: java::lang::String = java::lang::class_of::<FunctionalInterface>().getCanonicalName();
 
-static OBJECT_PUBLIC_METHODS_SIGNATURES: java::util::List = Arrays::stream(&Object.class.getDeclaredMethods()).filter(|m| Modifier::isPublic(&m.getModifiers())).map(|method| crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_signature(method)).collect(&Collectors::toList());
+static OBJECT_PUBLIC_METHODS_SIGNATURES: java::util::List = Arrays::stream(&java::lang::class_of::<Object>().getDeclaredMethods()).filter(|m| Modifier::isPublic(&m.getModifiers())).map(|method| crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_signature(method)).collect(&Collectors::toList());

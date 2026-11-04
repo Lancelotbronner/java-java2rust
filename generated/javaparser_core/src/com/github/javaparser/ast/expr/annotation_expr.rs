@@ -213,7 +213,7 @@ impl crate::com::github::javaparser::ast::node::Node for AnnotationExpr {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
@@ -556,11 +556,11 @@ impl crate::com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
+	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
-	fn has_scope(&self) -> bool { (NodeWithOptionalScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (NodeWithScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
+	fn has_scope(&self) -> bool { (java::lang::class_of::<NodeWithOptionalScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (java::lang::class_of::<NodeWithScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
@@ -901,7 +901,7 @@ impl crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr 
 	/// @return a {@link ResolvedAnnotationDeclaration} representing the declaration of the annotation expression.
 	/// @throws UnsolvedSymbolException if the declaration corresponding to the annotation expression could not be
 	/// resolved.
-	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration { self.get_symbol_resolver().resolve_declaration(self, java::lang::class_of::<ResolvedAnnotationDeclaration>()) }
 }
 
 impl AnnotationExpr {

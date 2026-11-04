@@ -14,6 +14,6 @@ pub struct EnclosedExprMetaModel {
 
 impl EnclosedExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::enclosed_expr_meta_model::EnclosedExprMetaModel {
-		super(super_base_node_meta_model, EnclosedExpr.class, "EnclosedExpr", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<EnclosedExpr>(), "EnclosedExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

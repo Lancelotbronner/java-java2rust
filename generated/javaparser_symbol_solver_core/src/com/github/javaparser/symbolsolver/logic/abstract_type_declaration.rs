@@ -82,7 +82,7 @@ impl AbstractTypeDeclaration {
 	/// not be a record for the reason explained above.
 	pub fn is_record_type(clazz: &java::lang::Class) -> bool {
 		let r0 = 'try0: {
-			let is_record: Method = Class.class.getMethod("isRecord");
+			let is_record: Method = java::lang::class_of::<Class>().getMethod("isRecord");
 			return is_record.invoke(clazz) as Boolean;
 			break 'try0 Ok(());
 		};

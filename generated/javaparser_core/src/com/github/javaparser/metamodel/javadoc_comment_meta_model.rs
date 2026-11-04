@@ -15,7 +15,7 @@ pub struct JavadocCommentMetaModel {
 
 impl JavadocCommentMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel {
-		super(super_base_node_meta_model, JavadocComment.class, "JavadocComment", "com.github.javaparser.ast.comments", true, false);
+		super(super_base_node_meta_model, java::lang::class_of::<JavadocComment>(), "JavadocComment", "com.github.javaparser.ast.comments", true, false);
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel {

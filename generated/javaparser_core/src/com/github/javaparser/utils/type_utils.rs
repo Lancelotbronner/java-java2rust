@@ -38,7 +38,7 @@ impl TypeUtils {
 	}
 
 	pub fn get_primitive_type_descriptor(clazz: &java::lang::Class) -> java::lang::String {
-		if clazz == Void::TYPE || clazz == Void.class {
+		if clazz == Void::TYPE || clazz == java::lang::class_of::<Void>() {
 			return VoidType::new().to_descriptor();
 		}
 		let class_name: String = clazz.getSimpleName();

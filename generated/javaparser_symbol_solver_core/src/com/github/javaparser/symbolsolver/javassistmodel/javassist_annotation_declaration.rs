@@ -120,7 +120,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_ann
 	fn get_annotation_members(&self) -> java::util::List { Stream::of(&self.ct_class.get_declared_methods()).map(|m| JavassistAnnotationMemberDeclaration::new(m, self.type_solver)).collect(&Collectors::toList()) }
 	fn is_inheritable(&self) -> bool {
 		let r0 = 'try0: {
-			return self.ct_class.get_annotation(Inherited.class) != null;
+			return self.ct_class.get_annotation(java::lang::class_of::<Inherited>()) != null;
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -131,7 +131,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_ann
 				return false;
 			},
 			Ok(_) => {
-				return self.ct_class.get_annotation(Inherited.class) != null;
+				return self.ct_class.get_annotation(java::lang::class_of::<Inherited>()) != null;
 			}
 		}
 	}

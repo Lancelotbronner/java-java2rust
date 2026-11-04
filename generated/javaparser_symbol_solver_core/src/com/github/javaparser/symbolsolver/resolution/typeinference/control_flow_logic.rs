@@ -191,11 +191,11 @@ struct Anon;
 impl Anon {
 	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Void) -> java::lang::Boolean {
 		// An empty block that is not a switch block can complete normally iff it is reachable
-		if n.is_empty() && !self.parent_is(statement, SwitchStmt.class) {
+		if n.is_empty() && !self.parent_is(statement, java::lang::class_of::<SwitchStmt>()) {
 			return self.is_reachable(statement);
 		}
 		// it can complete normally.
-		if !n.is_empty() && !self.parent_is(statement, SwitchStmt.class) {
+		if !n.is_empty() && !self.parent_is(statement, java::lang::class_of::<SwitchStmt>()) {
 			return self.can_complete_normally(&n.get_statement(n.get_statements().size() - 1));
 		}
 		return Err(UnsupportedOperationException::new());

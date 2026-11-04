@@ -40,7 +40,7 @@ impl Removed {
 			let csm_child: CsmChild = self.element as CsmChild;
 			return csm_child.get_child();
 		}
-		return Err(IllegalStateException::new("Removed is not a " + CsmChild.class.getSimpleName()));
+		return Err(IllegalStateException::new("Removed is not a " + java::lang::class_of::<CsmChild>().getSimpleName()));
 	}
 
 	pub fn get_token_type(&self) -> i32 {
@@ -48,7 +48,7 @@ impl Removed {
 			let csm_token: CsmToken = self.element as CsmToken;
 			return csm_token.get_token_type();
 		}
-		return Err(IllegalStateException::new("Removed is not a " + CsmToken.class.getSimpleName()));
+		return Err(IllegalStateException::new("Removed is not a " + java::lang::class_of::<CsmToken>().getSimpleName()));
 	}
 
 	pub fn is_added(&self) -> bool {

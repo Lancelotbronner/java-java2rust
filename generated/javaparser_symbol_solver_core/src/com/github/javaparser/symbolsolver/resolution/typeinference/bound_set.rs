@@ -646,7 +646,7 @@ impl BoundSet {
 	}
 }
 
-static JAVA_LANG_RUNTIME_EXCEPTION: java::lang::String = RuntimeException.class.getCanonicalName();
+static JAVA_LANG_RUNTIME_EXCEPTION: java::lang::String = java::lang::class_of::<RuntimeException>().getCanonicalName();
 
 static EMPTY: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet = BoundSet::new();
 

@@ -970,7 +970,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if scope == null {
 			return false;
 		}
-		return !scope.find_all(Node.class, |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
+		return !scope.find_all(java::lang::class_of::<Node>(), |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
 	}
 	/// /// How far up the composed superclass chain a field’s declaring class sits
 	/// /// from the class being printed: 0 for its own field, n for n `base.` hops,

@@ -212,7 +212,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
 			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
-				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
+				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &java::lang::class_of::<TypeVariableResolutionCapability>().getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
 			return Optional::of(method_usage);

@@ -459,7 +459,7 @@ impl ClassUtils {
 	/// @throws ClassNotFoundException if the class is not found
 	pub fn get_class(class_name: &java::lang::String, initialize: bool) -> java::lang::Class {
 		/* final */ let context_c_l: ClassLoader = Thread::currentThread().getContextClassLoader();
-		/* final */ let loader: ClassLoader = if context_c_l == null { ClassUtils.class.getClassLoader() } else { context_c_l };
+		/* final */ let loader: ClassLoader = if context_c_l == null { java::lang::class_of::<ClassUtils>().getClassLoader() } else { context_c_l };
 		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_class(loader, class_name, initialize)?;
 	}
 

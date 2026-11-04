@@ -633,7 +633,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 				if last_actual_param_type.is_array() {
 					let component_type: ResolvedType = last_actual_param_type.as_array_type()?.get_component_type();
 					// then the actual type is the component type (in the example above 'int')
-					if (component_type.is_reference_type() && ResolvedTypeVariable.class.isInstance(expected_type)) || (!component_type.is_reference_type() && !ResolvedTypeVariable.class.isInstance(expected_type)) || (component_type.is_reference_type() && expected_type.is_assignable_by(component_type)) {
+					if (component_type.is_reference_type() && java::lang::class_of::<ResolvedTypeVariable>().isInstance(expected_type)) || (!component_type.is_reference_type() && !java::lang::class_of::<ResolvedTypeVariable>().isInstance(expected_type)) || (component_type.is_reference_type() && expected_type.is_assignable_by(component_type)) {
 						actual_type = last_actual_param_type.as_array_type()?.get_component_type();
 					}
 				}

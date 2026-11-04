@@ -15,6 +15,6 @@ pub struct ModuleOpensDirectiveMetaModel {
 
 impl ModuleOpensDirectiveMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_opens_directive_meta_model::ModuleOpensDirectiveMetaModel {
-		super(super_base_node_meta_model, ModuleOpensDirective.class, "ModuleOpensDirective", "com.github.javaparser.ast.modules", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<ModuleOpensDirective>(), "ModuleOpensDirective", "com.github.javaparser.ast.modules", false, false);
 	}
 }

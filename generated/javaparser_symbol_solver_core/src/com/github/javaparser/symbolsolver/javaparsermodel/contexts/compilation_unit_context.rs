@@ -259,7 +259,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
 			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
-				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
+				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &java::lang::class_of::<TypeVariableResolutionCapability>().getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
 			return Optional::of(method_usage);
@@ -408,7 +408,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 				if found {
 					let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(q_name);
 					if r#ref != null && r#ref.is_solved() {
-						return SymbolReference::adapt(r#ref, ResolvedTypeDeclaration.class);
+						return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 					}
 				}
 			}
@@ -418,7 +418,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 			let q_name: String = self.base.wrappedNode.get_package_declaration().get().get_name_as_string() + "." + name;
 			let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(q_name);
 			if r#ref != null && r#ref.is_solved() {
-				return SymbolReference::adapt(r#ref, ResolvedTypeDeclaration.class);
+				return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 			}
 		} else {
 			// look for classes in the default package
@@ -431,7 +431,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 				let q_name: String = name;
 				let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(q_name);
 				if r#ref != null && r#ref.is_solved() {
-					return SymbolReference::adapt(r#ref, ResolvedTypeDeclaration.class);
+					return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 				}
 			}
 		}
@@ -441,7 +441,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 				let q_name: String = import_decl.get_name_as_string() + "." + name;
 				let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(q_name);
 				if r#ref != null && r#ref.is_solved() {
-					return SymbolReference::adapt(r#ref, ResolvedTypeDeclaration.class);
+					return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 				}
 			}
 		}
@@ -450,17 +450,17 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 			if import_decl.is_module() {
 				let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type_in_module(&import_decl.get_name_as_string(), name);
 				if r#ref != null && r#ref.is_solved() {
-					return SymbolReference::adapt(r#ref, ResolvedTypeDeclaration.class);
+					return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 				}
 			}
 		}
 		// Look in the java.lang package
 		let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(self.DEFAULT_PACKAGE + "." + name);
 		if r#ref != null && r#ref.is_solved() {
-			return SymbolReference::adapt(r#ref, ResolvedTypeDeclaration.class);
+			return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 		}
 		if self.is_composite_name(name) {
-			return SymbolReference::adapt(&self.base.type_solver.try_to_solve_type(name), ResolvedTypeDeclaration.class);
+			return SymbolReference::adapt(&self.base.type_solver.try_to_solve_type(name), java::lang::class_of::<ResolvedTypeDeclaration>());
 		}
 		return SymbolReference::unsolved();
 	}

@@ -418,7 +418,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
@@ -843,11 +843,11 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
+	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
-	fn has_scope(&self) -> bool { (NodeWithOptionalScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (NodeWithScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
+	fn has_scope(&self) -> bool { (java::lang::class_of::<NodeWithOptionalScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (java::lang::class_of::<NodeWithScope>().isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
@@ -1106,7 +1106,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	fn get_class_by_name(&self, class_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(class_name) && java::lang::instance_of::<ClassOrInterfaceDeclaration>(r#type) && !(r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
 	/// Try to get all local class declarations ending by its name (top level or inner class)
 	/// @param className the class name (case-sensitive)
-	fn get_local_declaration_from_classname(&self, class_name: &java::lang::String) -> java::util::List { self.find_all(ClassOrInterfaceDeclaration.class).stream().filter(|cid| cid.get_fully_qualified_name().get().endsWith(class_name)).collect(&Collectors::toList()) }
+	fn get_local_declaration_from_classname(&self, class_name: &java::lang::String) -> java::util::List { self.find_all(java::lang::class_of::<ClassOrInterfaceDeclaration>()).stream().filter(|cid| cid.get_fully_qualified_name().get().endsWith(class_name)).collect(&Collectors::toList()) }
 	/// Try to get a top level interface declaration by its name
 	/// @param interfaceName the interface name (case-sensitive)
 	fn get_interface_by_name(&self, interface_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(interface_name) && java::lang::instance_of::<ClassOrInterfaceDeclaration>(r#type) && (r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }

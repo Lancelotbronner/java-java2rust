@@ -244,7 +244,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
 			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
-				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
+				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &java::lang::class_of::<TypeVariableResolutionCapability>().getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
 			return Optional::of(method_usage);
@@ -452,7 +452,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 					}
 					if java::lang::instance_of::<ReturnStmt>(parent_node) {
 						let return_stmt: ReturnStmt = parent_node as ReturnStmt;
-						let opt_declaration: Optional<MethodDeclaration> = return_stmt.find_ancestor(MethodDeclaration.class);
+						let opt_declaration: Optional<MethodDeclaration> = return_stmt.find_ancestor(java::lang::class_of::<MethodDeclaration>());
 						if opt_declaration.isPresent() {
 							let t: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).convert_to_usage(&opt_declaration.get().as_method_declaration().get_type());
 							return self.solve_lambda_parameter(t, index).map(|resolved_lamdba_type_parametre| Optional::of(Value::new(resolved_lamdba_type_parametre, name))).orElseThrow(|| UnsupportedOperationException::new("functional method is not present in return expression"));

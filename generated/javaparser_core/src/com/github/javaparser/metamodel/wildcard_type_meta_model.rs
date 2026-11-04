@@ -16,6 +16,6 @@ pub struct WildcardTypeMetaModel {
 
 impl WildcardTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel {
-		super(super_base_node_meta_model, WildcardType.class, "WildcardType", "com.github.javaparser.ast.type", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<WildcardType>(), "WildcardType", "com.github.javaparser.ast.type", false, false);
 	}
 }

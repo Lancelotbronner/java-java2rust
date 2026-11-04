@@ -23,7 +23,7 @@ impl AarTypeSolver {
 		this(&aar_file.toFile());
 	}
 
-	pub fn new(aar_file: &java::io::File) /* thrown(java.lang.IllegalArgumentException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
+	pub fn new(aar_file: &java::io::File) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
 		let jar_file: JarFile = JarFile::new(aar_file);
 		let classes_jar_entry: ZipEntry = jar_file.getEntry("classes.jar");
 		if classes_jar_entry == null {

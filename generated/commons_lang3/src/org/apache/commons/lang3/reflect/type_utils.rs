@@ -583,7 +583,7 @@ impl TypeUtils {
 		}
 		// are class Object and array classes
 		if java::lang::instance_of::<GenericArrayType>(r#type) {
-			return to_class.equals(Object.class) || to_class.isArray() && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), &to_class.getComponentType())?;
+			return to_class.equals(java::lang::class_of::<Object>()) || to_class.isArray() && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), &to_class.getComponentType())?;
 		}
 		// "? super Object" would be assignable to Object)
 		if java::lang::instance_of::<WildcardType>(r#type) {
@@ -1112,7 +1112,7 @@ impl TypeUtils {
 	fn type_variable_to_string(type_variable: &java::lang::reflect::TypeVariable) -> java::lang::String {
 		/* final */ let builder: StringBuilder = StringBuilder::new(&type_variable.getName());
 		/* final */ let bounds: [Type; _] = type_variable.getBounds();
-		if bounds.length > 0 && !(bounds.length == 1 && Object.class.equals(bounds[0])) {
+		if bounds.length > 0 && !(bounds.length == 1 && java::lang::class_of::<Object>().equals(bounds[0])) {
 			// https://issues.apache.org/jira/projects/LANG/issues/LANG-1698
 			// There must be a better way to avoid a stack overflow on Java 17 and up.
 			// Bounds are different in Java 17 and up where instead of Object you can get an interface like Comparable.
@@ -1228,7 +1228,7 @@ impl TypeUtils {
 		/* final */ let upper_bounds: [Type; _] = wildcard_type.getUpperBounds();
 		if lower_bounds.length > 1 || lower_bounds.length == 1 && lower_bounds[0] != null {
 			self.AMP_JOINER.join(&builder.append(" super "), lower_bounds)?;
-		} else if upper_bounds.length > 1 || upper_bounds.length == 1 && !Object.class.equals(upper_bounds[0]) {
+		} else if upper_bounds.length > 1 || upper_bounds.length == 1 && !java::lang::class_of::<Object>().equals(upper_bounds[0]) {
 			self.AMP_JOINER.join(&builder.append(" extends "), upper_bounds)?;
 		}
 		return builder.toString();
@@ -1262,7 +1262,7 @@ static CTJ_JOINER: crate::org::apache::commons::lang3::appendable_joiner::Append
 
 static GT_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner::builder().set_prefix("<").set_suffix(">").set_delimiter(", ").set_element_appender(|a, e| a.append(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
 
-pub static WILDCARD_ALL: java::lang::reflect::WildcardType = crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type().with_upper_bounds(Object.class).build();
+pub static WILDCARD_ALL: java::lang::reflect::WildcardType = crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::wildcard_type().with_upper_bounds(java::lang::class_of::<Object>()).build();
 
 /// GenericArrayType implementation class.
 struct GenericArrayTypeImpl {
@@ -1312,7 +1312,7 @@ impl ParameterizedTypeImpl {
 	fn new(raw_class: &java::lang::Class, use_owner: &java::lang::reflect::Type, type_arguments: &[java::lang::reflect::Type]) -> crate::org::apache::commons::lang3::reflect::type_utils::ParameterizedTypeImpl {
 		self.raw = raw_class;
 		self.useOwner = use_owner;
-		self.typeArguments = Arrays::copyOf(type_arguments, type_arguments.length, [Type; _].class);
+		self.typeArguments = Arrays::copyOf(type_arguments, type_arguments.length, java::lang::class_of::<[Type; _]>());
 	}
 
 	/// {@inheritDoc}

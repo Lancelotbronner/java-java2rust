@@ -156,7 +156,7 @@ impl BaseNodeMetaModel {
 	/// This should at least contain a pair for every required property for this node.
 	pub fn construct(&self, parameters: &java::util::Map) -> crate::com::github::javaparser::ast::node::Node {
 		for constructor in self.get_type().getConstructors() {
-			if constructor.getAnnotation(AllFieldsConstructor.class) != null {
+			if constructor.getAnnotation(java::lang::class_of::<AllFieldsConstructor>()) != null {
 				let r0 = 'try0: {
 					let param_array: [Option<Object>; constructor.getParameterCount()] = [None; constructor.getParameterCount()];
 					let mut i: i32 = 0;

@@ -387,13 +387,13 @@ impl AutoComplete {
 			if param.completion_candidates() != null {
 				buff.append(&java::lang::String::format("%s    %s (( currIndex >= %d && currIndex <= %d )); then\n", indent, if_or_elif, min, max));
 				buff.append(&java::lang::String::format("%s      positionals=$( compReplyArray \"${%s_pos_param_args[@]}\" )\n", indent, param_name));
-			} else if r#type.equals(File.class) || "java.nio.file.Path".equals(&r#type.getName()) {
+			} else if r#type.equals(java::lang::class_of::<File>()) || "java.nio.file.Path".equals(&r#type.getName()) {
 				buff.append(&java::lang::String::format("%s    %s (( currIndex >= %d && currIndex <= %d )); then\n", indent, if_or_elif, min, max));
 				buff.append(&java::lang::String::format("%s      local IFS=$'\\n'\n", indent));
 				// #1464 workaround for old bash
 				buff.append(&java::lang::String::format("%s      type compopt &>/dev/null && compopt -o filenames\n", indent));
 				buff.append(&java::lang::String::format("%s      positionals=$( compgen -f -- \"%s\" ) # files\n", indent, curr_word));
-			} else if r#type.equals(InetAddress.class) {
+			} else if r#type.equals(java::lang::class_of::<InetAddress>()) {
 				buff.append(&java::lang::String::format("%s    %s (( currIndex >= %d && currIndex <= %d )); then\n", indent, if_or_elif, min, max));
 				// #1464 workaround for old bash
 				buff.append(&java::lang::String::format("%s      type compopt &>/dev/null && compopt -o filenames\n", indent));
@@ -433,7 +433,7 @@ impl AutoComplete {
 				buff.append(&java::lang::String::format("%s      COMPREPLY=( $( compReplyArray \"${%s_option_args[@]}\" ) )\n", indent, &crate::picocli::auto_complete::AutoComplete::bashify(&option.param_label())));
 				buff.append(&java::lang::String::format("%s      return $?\n", indent));
 				buff.append(&java::lang::String::format("%s      ;;\n", indent));
-			} else if r#type.equals(File.class) || "java.nio.file.Path".equals(&r#type.getName()) {
+			} else if r#type.equals(java::lang::class_of::<File>()) || "java.nio.file.Path".equals(&r#type.getName()) {
 				// "    -f|--file)\n"
 				buff.append(&java::lang::String::format("%s    %s)\n", indent, &crate::picocli::auto_complete::AutoComplete::concat("|", &option.names(), null, SingleQuoteFunction::new())));
 				buff.append(&java::lang::String::format("%s      local IFS=$'\\n'\n", indent));
@@ -442,7 +442,7 @@ impl AutoComplete {
 				buff.append(&java::lang::String::format("%s      COMPREPLY=( $( compgen -f -- \"%s\" ) ) # files\n", indent, curr_word));
 				buff.append(&java::lang::String::format("%s      return $?\n", indent));
 				buff.append(&java::lang::String::format("%s      ;;\n", indent));
-			} else if r#type.equals(InetAddress.class) {
+			} else if r#type.equals(java::lang::class_of::<InetAddress>()) {
 				// "    -h|--host)\n"
 				buff.append(&java::lang::String::format("%s    %s)\n", indent, &crate::picocli::auto_complete::AutoComplete::concat("|", &option.names(), null, SingleQuoteFunction::new())));
 				// #1464 workaround for old bash
@@ -811,7 +811,7 @@ struct BooleanArgFilter;
 
 impl BooleanArgFilter {
 	pub fn test(&self, f: &crate::picocli::command_line::ArgSpec) -> bool {
-		return f.r#type() == Boolean::TYPE || f.r#type() == Boolean.class;
+		return f.r#type() == Boolean::TYPE || f.r#type() == java::lang::class_of::<Boolean>();
 	}
 }
 

@@ -14,6 +14,6 @@ pub struct UnknownTypeMetaModel {
 
 impl UnknownTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::unknown_type_meta_model::UnknownTypeMetaModel {
-		super(super_base_node_meta_model, UnknownType.class, "UnknownType", "com.github.javaparser.ast.type", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<UnknownType>(), "UnknownType", "com.github.javaparser.ast.type", false, false);
 	}
 }

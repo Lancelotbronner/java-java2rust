@@ -46,7 +46,7 @@ impl TextElement {
 	pub fn is_child_of_class(&self, node_class: &java::lang::Class) -> bool {}
 
 	pub fn is_child(&self) -> bool {
-		return self.is_child_of_class(Node.class);
+		return self.is_child_of_class(java::lang::class_of::<Node>());
 	}
 
 	fn get_range(&self) -> java::util::Optional {}

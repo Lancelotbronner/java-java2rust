@@ -194,7 +194,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		}
 		// when candidateSolvedMethods is empty.
 		if candidate_solved_methods.isEmpty() {
-			return SymbolReference::unsolved(ResolvedMethodDeclaration.class);
+			return SymbolReference::unsolved(java::lang::class_of::<ResolvedMethodDeclaration>());
 		}
 		return MethodResolutionLogic::find_most_applicable(candidate_solved_methods, name, arguments_types, self.type_solver)?;
 	}
@@ -262,7 +262,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 				return SymbolReference::solved(ReflectionFieldDeclaration::new(field, type_solver));
 			}
 		}
-		return SymbolReference::unsolved(ResolvedValueDeclaration.class);
+		return SymbolReference::unsolved(java::lang::class_of::<ResolvedValueDeclaration>());
 	}
 	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool { self.reflection_class_adapter.has_directly_annotation(canonical_name) }
 	fn has_field(&self, name: &java::lang::String) -> bool { self.reflection_class_adapter.has_field(name) }

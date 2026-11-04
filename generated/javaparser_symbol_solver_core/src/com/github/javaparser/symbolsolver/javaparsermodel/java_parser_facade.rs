@@ -105,7 +105,7 @@ impl JavaParserFacade {
 
 	pub fn solve(&self, explicit_constructor_invocation_stmt: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Constructor invocation must exist within a class (not interface).
-		let opt_ancestor_class_or_interface_node: Optional<ClassOrInterfaceDeclaration> = explicit_constructor_invocation_stmt.find_ancestor(ClassOrInterfaceDeclaration.class);
+		let opt_ancestor_class_or_interface_node: Optional<ClassOrInterfaceDeclaration> = explicit_constructor_invocation_stmt.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
 		if !opt_ancestor_class_or_interface_node.isPresent() {
 			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
 		}
@@ -151,7 +151,7 @@ impl JavaParserFacade {
 				return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&clazz.get_corresponding_declaration());
 			}
 			// Attempt to resolve locally in Compilation unit
-			let cu: Optional<CompilationUnit> = node.find_ancestor(CompilationUnit.class);
+			let cu: Optional<CompilationUnit> = node.find_ancestor(java::lang::class_of::<CompilationUnit>());
 			if cu.isPresent() {
 				let class_by_name: Optional<ClassOrInterfaceDeclaration> = cu.get().get_class_by_name(class_name);
 				if class_by_name.isPresent() {
@@ -199,7 +199,7 @@ impl JavaParserFacade {
 				if !lambda_expr.get_body().is_block_stmt() {
 					body_block_has_explicit_non_void_return = Optional::empty();
 				} else {
-					let explicit_return: Optional<ReturnStmt> = lambda_expr.get_body().find_first(ReturnStmt.class)?;
+					let explicit_return: Optional<ReturnStmt> = lambda_expr.get_body().find_first(java::lang::class_of::<ReturnStmt>())?;
 					if explicit_return.isPresent() {
 						body_block_has_explicit_non_void_return = Optional::of(&explicit_return.get().get_expression().isPresent());
 					} else {
@@ -733,4 +733,4 @@ static TYPE_WITHOUT_LAMBDAS_RESOLVED: javaparser_core::com::github::javaparser::
 
 static instances: java::util::Map = WeakHashMap::new();
 
-static JAVA_LANG_STRING: java::lang::String = String.class.getCanonicalName();
+static JAVA_LANG_STRING: java::lang::String = java::lang::class_of::<String>().getCanonicalName();

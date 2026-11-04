@@ -184,7 +184,7 @@ impl ExceptionUtils {
 	fn get_cause_using_method_name(throwable: &java::lang::Throwable, method_name: &java::lang::String) -> java::lang::Throwable {
 		if method_name != null {
 			/* final */ let method: Method = MethodUtils::get_method_object(&throwable.getClass(), method_name);
-			if method != null && Throwable.class.isAssignableFrom(&method.getReturnType()) {
+			if method != null && java::lang::class_of::<Throwable>().isAssignableFrom(&method.getReturnType()) {
 				let r0 = 'try0: {
 					return method.invoke(throwable) as Throwable;
 					break 'try0 Ok(());

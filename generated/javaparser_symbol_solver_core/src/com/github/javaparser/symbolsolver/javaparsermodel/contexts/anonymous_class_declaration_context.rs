@@ -229,7 +229,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
 			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
-				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
+				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &java::lang::class_of::<TypeVariableResolutionCapability>().getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
 			return Optional::of(method_usage);
@@ -308,7 +308,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::an
 		}
 		// if is interface and candidate method list is empty, we should check the Object Methods
 		if candidate_methods.isEmpty() && self.my_declaration.get_super_type_declaration().is_interface() {
-			let res: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(ReflectionClassDeclaration::new(Object.class, self.base.type_solver), name, arguments_types, false)?;
+			let res: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), self.base.type_solver), name, arguments_types, false)?;
 			if res.is_solved() {
 				candidate_methods.add(&res.get_corresponding_declaration());
 			}
@@ -316,7 +316,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::an
 		return MethodResolutionLogic::find_most_applicable(candidate_methods, name, arguments_types, self.base.type_solver)?;
 	}
 	fn solve_type(&self, name: &java::lang::String, type_arguments: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let type_declarations: List<TypeDeclaration> = self.my_declaration.find_members_of_kind(TypeDeclaration.class);
+		let type_declarations: List<TypeDeclaration> = self.my_declaration.find_members_of_kind(java::lang::class_of::<TypeDeclaration>());
 		let exact_match: Optional<SymbolReference<ResolvedTypeDeclaration>> = type_declarations.stream().filter(|internal_type| internal_type.get_name().get_id().equals(name)).findFirst().map(|internal_type| SymbolReference::solved(&JavaParserFacade::get(self.base.type_solver).get_type_declaration(internal_type)));
 		if exact_match.isPresent() {
 			return exact_match.get();

@@ -17,6 +17,6 @@ pub struct ForStmtMetaModel {
 
 impl ForStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::for_stmt_meta_model::ForStmtMetaModel {
-		super(super_base_node_meta_model, ForStmt.class, "ForStmt", "com.github.javaparser.ast.stmt", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<ForStmt>(), "ForStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

@@ -15,6 +15,6 @@ pub struct MemberValuePairMetaModel {
 
 impl MemberValuePairMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel {
-		super(super_base_node_meta_model, MemberValuePair.class, "MemberValuePair", "com.github.javaparser.ast.expr", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<MemberValuePair>(), "MemberValuePair", "com.github.javaparser.ast.expr", false, false);
 	}
 }

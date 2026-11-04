@@ -202,7 +202,7 @@ impl MethodInfo {
 		if self.attributes.contains("#[test]") {
 			self.base.params.self = null;
 		}
-		self.is_gen = java.get_body().isPresent() && !java.get_body().get().find_all(YieldStmt.class)?.isEmpty();
+		self.is_gen = java.get_body().isPresent() && !java.get_body().get().find_all(java::lang::class_of::<YieldStmt>())?.isEmpty();
 	}
 
 	/// /// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.

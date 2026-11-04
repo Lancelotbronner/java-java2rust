@@ -15,6 +15,6 @@ pub struct UnionTypeMetaModel {
 
 impl UnionTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::union_type_meta_model::UnionTypeMetaModel {
-		super(super_base_node_meta_model, UnionType.class, "UnionType", "com.github.javaparser.ast.type", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<UnionType>(), "UnionType", "com.github.javaparser.ast.type", false, false);
 	}
 }

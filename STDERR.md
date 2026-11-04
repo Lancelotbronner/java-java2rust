@@ -286,6 +286,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the increment-in-expression fix (`++`/`--` block expressions) | 1,333 | 1,000 | 46 |
 | the member-path fix (a member reached through its type prints its whole path) | 1,332 | 999 | 46 |
 | the instanceof fix (`x instanceof T` -> `java::lang::instance_of::<T>(x)`) | 1,343 | 1,010 | 46 |
+| the class-literal fix (`X.class` -> `java::lang::class_of::<T>()`) | 1,345 | 1,012 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -354,6 +355,10 @@ impl A {
 `InitInfo` renders an `init { … }` block (not a Rust construct) and the `throw` inside it prints raw. The
 `DeclVisitor.visit(ThrowStmt)` guard above makes such a throw record on the initializer's frame instead of
 reporting an NPE; rendering initializer blocks correctly is separate work.
+
+Because the whole body goes through Java's `toString`, an expression fix cannot reach it: after `X.class`
+began printing `java::lang::class_of::<T>()`, 131 of the corpus's 192 remaining `.class` lines still sit inside
+these blocks (`class_utils.rs:47-55` `PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class);`).
 
 ### A crate root spliced into the middle of a path (resolved 2026-11-05)
 
@@ -462,3 +467,48 @@ first). Covered by `PatternSwitchTest`: canPrintAnInstanceOfAsTheJavaCrateFuncti
 canPrintAnInstanceOfInsideACompoundCondition, plus the two re-pinned pattern pins; `cli.Main tests
 tests` went 150 valid / 6 invalid -> **154 valid / 4 invalid**, the first change in that 6 the
 documented history has ever seen, because the two re-pinned snippets became parseable Rust.
+
+### A Java class literal printed `.class` verbatim (resolved 2026-11-04)
+
+```
+generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs:8251:  return crate::org::apache::commons::lang3::array_utils::ArrayUtils::map(array, String.class, |e| Objects::toString(e, value_for_null_elements))?;
+generated/javaparser_symbol_solver_core/src/com/github/javaparser/symbolsolver/javaparsermodel/java_parser_facade.rs:154:  let cu: Optional<CompilationUnit> = node.find_ancestor(CompilationUnit.class);
+```
+
+`RustVisitor.visit(ClassExpr)` printed `<type>.class` — the Java token itself, not Rust: **1,224 lines /
+1,443 occurrences in 341 files**, and **no diagnostic named any of them** (`stderr.log` mentions `.class`
+49 times, always inside another family's message text), so the corpus — not the log — measures this item.
+
+The same sites now read
+
+```
+generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs:8251:  return crate::org::apache::commons::lang3::array_utils::ArrayUtils::map(array, java::lang::class_of::<String>(), |e| Objects::toString(e, value_for_null_elements))?;
+generated/javaparser_symbol_solver_core/src/com/github/javaparser/symbolsolver/javaparsermodel/java_parser_facade.rs:154:  let cu: Optional<CompilationUnit> = node.find_ancestor(java::lang::class_of::<CompilationUnit>());
+```
+
+Rust has no class literal, so the assumed `java` crate is assumed to declare that free function — D-JDK's
+contract, the same style as `instance_of` and the `Add` operators on `String`.
+
+Scope choices worth keeping in mind for the neighbouring items:
+
+- The type argument still prints through `n.getType().accept(this, arg)`, so it keeps D1 source-syntax
+  rendering: `A.class` -> `class_of::<A>()`, `Object.class` -> `class_of::<Object>()`, and no diagnostic
+  appears for the JDK types among them.
+- A primitive's class literal rides `visit(PrimitiveType)` and keeps the alias table's name — `int.class` ->
+  `class_of::<i32>()`, `boolean.class` -> `class_of::<bool>()` — which is what the pin
+  `LiteralTest.canConvertPrimitiveAndArrayClassLiterals` records.
+- An array's class literal keeps the array-creation fragment inside the brackets (`String[].class` ->
+  `class_of::<[String; _]>()`); that fragment is the array item's own business. rustfmt accepts both it
+  and the call, as it already accepts `ArrayTest`'s `[i32; _]`, so `cli.Main tests tests` stayed at
+  **156 valid / 4 invalid**.
+- The `Class` value a class literal *produces* is never printed: a local declared `Class<String>` is the
+  JDK-type-arguments item, and a statement inside `init { … }` still carries Java `.class` — 131 of the 192
+  lines that remain, the other 61 being javadoc prose (58) and string literals that are data, not code (3).
+
+Measured with the direct `java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main transpile …` route: 349
+files, **1,241 insertions / 1,241 deletions** in `.rs`; 1,443 `java::lang::class_of::` calls in 341 files;
+`stderr.log` 1,343 -> **1,345** with **no family added** (call-of 1,010 -> 1,012 and "several overloads"
+243 -> 245, both inside the drift band measured on an unchanged tree); `array_utils.rs` keeps its 46
+`ArrayUtils::clone(` paths; the 7 changed `.rs` files that carry no class literal are all `fn new` lines
+whose `/* thrown(…) */` list reversed — `FunctionInfo.thrown` is a `HashSet` and `ConstructorInfo.render`
+has no `.sorted()`, while `MethodInfo.render` does.

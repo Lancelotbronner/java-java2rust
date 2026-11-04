@@ -272,8 +272,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ClassExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
+		// D-JDK: Rust has no class literal, so the assumed `java` crate is assumed to declare
+		// this free function — the same contract already stated for `instance_of` and the `Add`
+		// operators on `String`. The type argument prints as it would in source syntax (D1),
+		// which is what keeps a primitive's alias, a class's simple name and an array's
+		// `[T; _]` fragment (a separate item) intact inside the angle brackets.
+		printer.print("java::lang::class_of::<");
 		n.getType().accept(this, arg);
-		printer.print(".class");
+		printer.print(">()");
 	}
 
 	@Override

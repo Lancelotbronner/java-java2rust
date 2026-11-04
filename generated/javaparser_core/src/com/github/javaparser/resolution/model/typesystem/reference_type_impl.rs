@@ -155,7 +155,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 				return true;
 			}
 			// All numeric types extend Number
-			return other.is_numeric_type() && self.is_reference_type() && self.as_reference_type().get_qualified_name().equals(&Number.class.getCanonicalName());
+			return other.is_numeric_type() && self.is_reference_type() && self.as_reference_type().get_qualified_name().equals(&java::lang::class_of::<Number>().getCanonicalName());
 		}
 		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return FunctionalInterfaceLogic::is_functional_interface_type(self)?;

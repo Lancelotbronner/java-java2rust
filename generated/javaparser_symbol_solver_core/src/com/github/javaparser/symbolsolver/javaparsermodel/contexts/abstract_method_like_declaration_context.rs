@@ -227,7 +227,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
 			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
-				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
+				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &java::lang::class_of::<TypeVariableResolutionCapability>().getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
 			return Optional::of(method_usage);
@@ -327,7 +327,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			}
 		}
 		// Local types
-		let local_types: List<TypeDeclaration> = self.base.wrapped_node.find_all(TypeDeclaration.class)?;
+		let local_types: List<TypeDeclaration> = self.base.wrapped_node.find_all(java::lang::class_of::<TypeDeclaration>())?;
 		for local_type in local_types {
 			if local_type.get_name().get_id().equals(name) {
 				return SymbolReference::solved(&JavaParserFacade::get(self.base.type_solver).get_type_declaration(local_type));

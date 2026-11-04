@@ -71,7 +71,7 @@ impl Providers {
 	/// Provide a Provider from the resource found in the current class loader with the provided encoding.<br> As
 	/// resource is accessed through a class loader, a leading "/" is not allowed in pathToResource
 	pub fn resource_provider(path_to_resource: &java::lang::String, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::provider::Provider {
-		let class_loader: ClassLoader = Provider.class.getClassLoader();
+		let class_loader: ClassLoader = java::lang::class_of::<Provider>().getClassLoader();
 		return crate::com::github::javaparser::providers::Providers::resource_provider(class_loader, path_to_resource, encoding)?;
 	}
 

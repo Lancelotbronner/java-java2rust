@@ -653,7 +653,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 			// Accept fields from the getIncludeFieldNames list. {@code null} or empty means all fields are included. All fields are included by default.
 			return Arrays::binarySearch(self.includeFieldNames, &field.getName()) >= 0;
 		}
-		return !field.isAnnotationPresent(ToStringExclude.class);
+		return !field.isAnnotationPresent(java::lang::class_of::<ToStringExclude>());
 	}
 	/// Appends the fields and values defined by the given object of the given Class.
 	/// <p>
@@ -678,7 +678,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 					// for primitive types.
 					/* final */ let field_value: Object = self.get_value(field);
 					if !self.exclude_null_values || field_value != null {
-						self.append(field_name, field_value, !field.isAnnotationPresent(ToStringSummary.class));
+						self.append(field_name, field_value, !field.isAnnotationPresent(java::lang::class_of::<ToStringSummary>()));
 					}
 					break 'try0 Ok(());
 				};

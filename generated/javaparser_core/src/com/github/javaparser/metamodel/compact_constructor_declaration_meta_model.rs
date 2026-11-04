@@ -19,6 +19,6 @@ pub struct CompactConstructorDeclarationMetaModel {
 
 impl CompactConstructorDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::compact_constructor_declaration_meta_model::CompactConstructorDeclarationMetaModel {
-		super(super_base_node_meta_model, CompactConstructorDeclaration.class, "CompactConstructorDeclaration", "com.github.javaparser.ast.body", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<CompactConstructorDeclaration>(), "CompactConstructorDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

@@ -131,7 +131,7 @@ impl Navigator {
 	}
 
 	pub fn demand_return_stmt(method: &crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		return crate::com::github::javaparser::resolution::navigator::Navigator::demand_node_of_given_class(method, ReturnStmt.class)?;
+		return crate::com::github::javaparser::resolution::navigator::Navigator::demand_node_of_given_class(method, java::lang::class_of::<ReturnStmt>())?;
 	}
 
 	pub fn demand_switch(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
@@ -139,15 +139,15 @@ impl Navigator {
 	}
 
 	pub fn demand_variable_declaration(node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::util::Optional {
-		return node.find_first(VariableDeclarator.class, |n| n.get_name_as_string().equals(name))?;
+		return node.find_first(java::lang::class_of::<VariableDeclarator>(), |n| n.get_name_as_string().equals(name))?;
 	}
 
 	pub fn find_method_call(node: &crate::com::github::javaparser::ast::node::Node, method_name: &java::lang::String) -> java::util::Optional {
-		return node.find_first(MethodCallExpr.class, |n| n.get_name_as_string().equals(method_name))?;
+		return node.find_first(java::lang::class_of::<MethodCallExpr>(), |n| n.get_name_as_string().equals(method_name))?;
 	}
 
 	pub fn find_name_expression(node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::util::Optional {
-		return node.find_first(NameExpr.class, |n| n.get_name_as_string().equals(name))?;
+		return node.find_first(java::lang::class_of::<NameExpr>(), |n| n.get_name_as_string().equals(name))?;
 	}
 
 	/// @deprecated Use {@link #demandNodeOfGivenClass(Node, Class)}
@@ -161,7 +161,7 @@ impl Navigator {
 	}
 
 	pub fn find_simple_name(node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::util::Optional {
-		return node.find_first(SimpleName.class, |n| n.as_string().equals(name))?;
+		return node.find_first(java::lang::class_of::<SimpleName>(), |n| n.as_string().equals(name))?;
 	}
 
 	/// @deprecated Use {@link #demandSwitch(Node)}
@@ -173,7 +173,7 @@ impl Navigator {
 		if java::lang::instance_of::<SwitchStmt>(node) {
 			return Optional::of(node as SwitchStmt);
 		}
-		return node.find_first(SwitchStmt.class)?;
+		return node.find_first(java::lang::class_of::<SwitchStmt>())?;
 	}
 
 	/// Looks among the type declared in the Compilation Unit for one having the specified name.

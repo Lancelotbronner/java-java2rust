@@ -312,7 +312,7 @@ impl EventCountCircuitBreaker {
 	/// state.
 	/// @return the strategy map
 	fn create_strategy_map() -> java::util::Map {
-		/* final */ let map: Map<State, AbstractStateStrategy> = EnumMap::new(State.class);
+		/* final */ let map: Map<State, AbstractStateStrategy> = EnumMap::new(java::lang::class_of::<State>());
 		map.put(State::CLOSED, StateStrategyClosed::new());
 		map.put(State::OPEN, StateStrategyOpen::new());
 		return map;

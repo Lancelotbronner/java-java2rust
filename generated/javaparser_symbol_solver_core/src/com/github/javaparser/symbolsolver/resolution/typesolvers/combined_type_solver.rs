@@ -214,8 +214,8 @@ pub static IGNORE_NONE: java::util::function::Predicate = |e| false;
 
 pub static IGNORE_ALL: java::util::function::Predicate = |e| true;
 
-pub static IGNORE_UNSUPPORTED_OPERATION: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(UnsupportedOperationException.class);
+pub static IGNORE_UNSUPPORTED_OPERATION: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsupportedOperationException>());
 
-pub static IGNORE_UNSOLVED_SYMBOL: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(UnsolvedSymbolException.class);
+pub static IGNORE_UNSOLVED_SYMBOL: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsolvedSymbolException>());
 
-pub static IGNORE_UNSUPPORTED_AND_UNSOLVED: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(UnsupportedOperationException.class, UnsolvedSymbolException.class);
+pub static IGNORE_UNSUPPORTED_AND_UNSOLVED: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsupportedOperationException>(), java::lang::class_of::<UnsolvedSymbolException>());

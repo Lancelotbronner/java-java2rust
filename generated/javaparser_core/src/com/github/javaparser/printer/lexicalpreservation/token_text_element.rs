@@ -36,7 +36,7 @@ impl crate::com::github::javaparser::printer::lexicalpreservation::text_element:
 	fn is_primitive(&self) -> bool { Kind::value_of(&self.get_token_kind())?.is_primitive() }
 	fn is_white_space_or_comment(&self) -> bool { self.is_white_space() || self.is_comment() }
 	fn is_child_of_class(&self, node_class: &java::lang::Class) -> bool { false }
-	fn is_child(&self) -> bool { self.is_child_of_class(Node.class) }
+	fn is_child(&self) -> bool { self.is_child_of_class(java::lang::class_of::<Node>()) }
 	fn get_range(&self) -> java::util::Optional { self.token.get_range() }
 	/// Creates a {@link TextElementMatcher} that matches any TextElement with the same range as this TextElement.<br>
 	/// This can be used to curry another TextElementMatcher.<br>

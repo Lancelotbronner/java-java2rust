@@ -17,6 +17,6 @@ pub struct ClassOrInterfaceTypeMetaModel {
 
 impl ClassOrInterfaceTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_or_interface_type_meta_model::ClassOrInterfaceTypeMetaModel {
-		super(super_base_node_meta_model, ClassOrInterfaceType.class, "ClassOrInterfaceType", "com.github.javaparser.ast.type", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<ClassOrInterfaceType>(), "ClassOrInterfaceType", "com.github.javaparser.ast.type", false, false);
 	}
 }

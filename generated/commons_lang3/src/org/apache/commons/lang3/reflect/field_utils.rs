@@ -508,7 +508,7 @@ impl FieldUtils {
 		let r0 = 'try0: {
 			if Modifier::isFinal(&field.getModifiers()) {
 				// Do all JREs implement Field with a private ivar called "modifiers"?
-				/* final */ let modifiers_field: Field = Field.class.getDeclaredField("modifiers");
+				/* final */ let modifiers_field: Field = java::lang::class_of::<Field>().getDeclaredField("modifiers");
 				/* final */ let do_force_access: bool = force_access && !modifiers_field.isAccessible();
 				if do_force_access {
 					modifiers_field.setAccessible(true);

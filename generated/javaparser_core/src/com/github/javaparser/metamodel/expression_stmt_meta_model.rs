@@ -14,6 +14,6 @@ pub struct ExpressionStmtMetaModel {
 
 impl ExpressionStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::expression_stmt_meta_model::ExpressionStmtMetaModel {
-		super(super_base_node_meta_model, ExpressionStmt.class, "ExpressionStmt", "com.github.javaparser.ast.stmt", false, false);
+		super(super_base_node_meta_model, java::lang::class_of::<ExpressionStmt>(), "ExpressionStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }
