@@ -456,7 +456,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				}
 			} else if value instanceof [i64; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i64; _]);
+					self.append_detail(buffer, field_name, value as [i64; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i64; _]);
 				}
@@ -464,25 +464,25 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				if detail {
 					.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [i32; _]);
+					.append_summary(buffer, field_name, value as [i32; _]);
 				}
 			} else if value instanceof [i16; _] {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [i16; _]);
+					.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i8; _]);
+					self.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
 			} else if value instanceof [char; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [char; _]);
+					self.append_detail(buffer, field_name, value as [char; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [char; _]);
+					.append_summary(buffer, field_name, value as [char; _]);
 				}
 			} else if value instanceof [f64; _] {
 				if detail {
@@ -492,9 +492,9 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				}
 			} else if value instanceof [f32; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [f32; _]);
+					.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [f32; _]);
+					.append_summary(buffer, field_name, value as [f32; _]);
 				}
 			} else if value instanceof [bool; _] {
 				if detail {

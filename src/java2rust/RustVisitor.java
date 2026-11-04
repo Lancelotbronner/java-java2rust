@@ -814,6 +814,24 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			// Unresolved call: fall back to the raw name through the same
 			// snake_case/keyword path as resolved names.
 			name = toSnakeIfNecessary(name);
+			// The failed resolution still knows its scope: a scope that names a type
+			// makes this a static call, which prints the way a resolved one does (D2) — the
+			// type stripped to its simple name, then `::`. A variable's scope resolves to
+			// its declared type, whose name is not the scope's own, so an instance call keeps
+			// the dot.
+			if (n.getScope().isPresent())
+				try {
+					String dotted = fullDottedName(n.getScope().get());
+					ResolvedType named = n.getScope().get().calculateResolvedType();
+					String qualified = named.isReferenceType() ? named.asReferenceType().getQualifiedName() : "";
+					String last = dotted == null ? "" : dotted.substring(dotted.lastIndexOf('.') + 1);
+					if (!last.isEmpty() && (qualified.equals(dotted) || qualified.endsWith("." + last))) {
+						staticCall = true;
+						access = "::";
+					}
+				} catch (Throwable _) {
+					// The scope does not resolve either: leave the call as it printed.
+				}
 		}
 
 		if (isWithinTry && thrown != null)

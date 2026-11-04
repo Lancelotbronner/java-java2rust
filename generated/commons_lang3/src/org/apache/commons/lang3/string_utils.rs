@@ -2288,7 +2288,7 @@ impl StringUtils {
 	/// @since 2.0
 	/// @since 3.0 Changed signature from indexOfAny(String, char[]) to indexOfAny(CharSequence, char...)
 	pub fn index_of_any(cs: &java::lang::CharSequence, cs_start: i32, search_chars: &[u16]) -> i32 {
-		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(cs) || ArrayUtils.is_empty(search_chars) {
+		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(cs) || ArrayUtils::is_empty(search_chars) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let cs_len: i32 = cs.length();
@@ -3247,7 +3247,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
+		return .join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3695,7 +3695,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return .join(array, separator, 0, array.length);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, separator, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.

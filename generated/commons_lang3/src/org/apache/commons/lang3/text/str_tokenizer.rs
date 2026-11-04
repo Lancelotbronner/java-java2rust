@@ -171,7 +171,7 @@ impl StrTokenizer {
 	}
 
 	pub fn new(input: &[u16]) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		self.chars = ArrayUtils.clone(input);
+		self.chars = ArrayUtils::clone(input);
 	}
 
 	pub fn new(input: &[u16], delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {

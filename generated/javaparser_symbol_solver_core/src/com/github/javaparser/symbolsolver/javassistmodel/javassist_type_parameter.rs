@@ -71,10 +71,10 @@ impl JavassistTypeParameter {
 		let bounds: List<Bound> = ArrayList::new();
 		let class_bound: SignatureAttribute.ObjectType = self.wrapped.get_class_bound();
 		if class_bound != null {
-			bounds.add(&Bound.extends_bound(&JavassistUtils.signature_type_to_type(class_bound, self.type_solver, &self.get_container())));
+			bounds.add(&Bound::extends_bound(&JavassistUtils::signature_type_to_type(class_bound, self.type_solver, &self.get_container())));
 		}
 		for ot in self.wrapped.get_interface_bound() {
-			bounds.add(&Bound.extends_bound(&JavassistUtils.signature_type_to_type(ot, self.type_solver, &self.get_container())));
+			bounds.add(&Bound::extends_bound(&JavassistUtils::signature_type_to_type(ot, self.type_solver, &self.get_container())));
 		}
 		return bounds;
 	}

@@ -37,7 +37,7 @@ impl JavassistConstructorDeclaration {
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		return JavassistFactory.to_type_declaration(&self.ct_constructor.get_declaring_class(), self.type_solver);
+		return JavassistFactory::to_type_declaration(&self.ct_constructor.get_declaring_class(), self.type_solver);
 	}
 
 	pub fn get_number_of_params(&self) -> i32 {
@@ -53,7 +53,7 @@ impl JavassistConstructorDeclaration {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return JavassistFactory.modifiers_to_access_level(&self.ct_constructor.get_modifiers());
+		return JavassistFactory::modifiers_to_access_level(&self.ct_constructor.get_modifiers());
 	}
 
 	pub fn get_number_of_specified_exceptions(&self) -> i32 {

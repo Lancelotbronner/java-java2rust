@@ -23,7 +23,7 @@ impl JavassistFieldDeclaration {
 				signature = self.ct_field.get_signature();
 			}
 			let generic_signature_type: SignatureAttribute.Type = SignatureAttribute.to_type_signature(signature);
-			return JavassistUtils.signature_type_to_type(generic_signature_type, self.type_solver, self.declaring_type() as ResolvedTypeParametrizable);
+			return JavassistUtils::signature_type_to_type(generic_signature_type, self.type_solver, self.declaring_type() as ResolvedTypeParametrizable);
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -32,17 +32,17 @@ impl JavassistFieldDeclaration {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return JavassistUtils.signature_type_to_type(generic_signature_type, self.type_solver, self.declaring_type() as ResolvedTypeParametrizable);
+				return JavassistUtils::signature_type_to_type(generic_signature_type, self.type_solver, self.declaring_type() as ResolvedTypeParametrizable);
 			}
 		}
 	}
 
 	pub fn is_static(&self) -> bool {
-		return Modifier.is_static(&self.ct_field.get_modifiers());
+		return Modifier::is_static(&self.ct_field.get_modifiers());
 	}
 
 	pub fn is_volatile(&self) -> bool {
-		return Modifier.is_volatile(&self.ct_field.get_modifiers());
+		return Modifier::is_volatile(&self.ct_field.get_modifiers());
 	}
 
 	pub fn get_name(&self) -> java::lang::String {
@@ -62,11 +62,11 @@ impl JavassistFieldDeclaration {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return JavassistFactory.modifiers_to_access_level(&self.ct_field.get_modifiers());
+		return JavassistFactory::modifiers_to_access_level(&self.ct_field.get_modifiers());
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
-		return JavassistFactory.to_type_declaration(&self.ct_field.get_declaring_class(), self.type_solver);
+		return JavassistFactory::to_type_declaration(&self.ct_field.get_declaring_class(), self.type_solver);
 	}
 }
 

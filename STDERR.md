@@ -274,6 +274,9 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | that code plus one inert comment at the top of `Diagnostics.java` | 1,341 | 1,008 | 33 |
 | that code plus one inert field and method on `Diagnostics` | 1,333 | 1,000 | 36 |
 | this task's code (`sourceRoot`/`display`) | 1,349 | 1,016 | 33 |
+| the `::` fix (an unresolved call's type scope) | 1,336 | 1,003 | 32 |
+
+The last row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
 A comment — a semantics-free change to the corpus's own sources — moves the log by eleven lines and adds seven
 unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a

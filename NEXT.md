@@ -1,18 +1,5 @@
 # Next Tasks
 
-## Bug: Some static functions are no longer called with `::` 
-
-See `generated/commons_lang3/src/org/apache/commons/lang3/builder/diff_builder.rs`:
-
-```diff
--	return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils::to_object(lhs), || ArrayUtils.to_object(rhs), [Byte; _].class) };
-+	return if self.equals || Arrays::equals(lhs, rhs) { self } else { self.add(field_name, || ArrayUtils.to_object(lhs), || ArrayUtils.to_object(rhs), [Byte; _].class) };
-```
-
-The correct answer is `ArrayUtils::to_object` in **both** expressions, so it was already half-broken before.
-
-Across the corpus: 546 live lines in 97 files call a static method through `.` (1,161 occurrences), e.g. `generated/java_java2rust/src/java2rust/java_transpiler.rs:105` (`FilenameUtils.remove_extension(&input.getName())`) and `generated/java_java2rust/src/java2rust/java2_rust.rs:43` (`ArrayUtils.to_object(&java.toCharArray())`). Suspected site: `RustVisitor.printScope` (line 345) versus `printTypeScope` (line 356); the call sites that choose between them are 825, 827 and 998. stderr.log: not reported as such — these calls resolve, they just print wrong.
-
 ## Bug: Some impl methods print `null` values
 
 See the diff from `generated/commons_lang3/src/org/apache/commons/lang3/builder/diff.rs` where these `null` obviously come from the transpiler.
@@ -30,7 +17,13 @@ Quantified: 4,922 parameters print `: null` and 10,398 `)null` occurrences — t
 
 Here are some diffs introduced in the last few patches, they've reverted to incorrect (and invalid Rust) expressions.
 
-Quantified: 99 live sites. `generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs:5608` (`.reverse(array, 0, array.length);`) starts a **statement**, right after `if array != null {` — so the lost receiver was `this`, not a method chain. Suspected site: `RustVisitor.printScope` (line 345) prints nothing when `getScope()` is empty. stderr.log: not reported.
+Quantified: 99 live sites. `generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs:5608` (`.reverse(array, 0, array.length);`) starts a **statement**, right after `if array != null {`.
+
+While fixing the `::` item this turned out **not** to be a dropped `this`: the Java call is unqualified — stderr logs
+`ArrayUtils.java:1193:54 in ArrayUtils#addFirst: Cannot resolve this call of 'insert' (3 argument(s)): several overloads match these arguments… —
+so `n.getScope()` is genuinely empty and `RustVisitor.printScope` (line 345) has nothing to print. The receiver has to come
+from the call's enclosing `TypeDeclaration` (a static enclosing member → `Type::member`, an instance one → `self.`), which the
+`visit(MethodCallExpr)` fallback does not consult today: it now recovers the separator for an **explicit** type scope, and leaves an empty scope empty.
 
 ```diff
 -	return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };

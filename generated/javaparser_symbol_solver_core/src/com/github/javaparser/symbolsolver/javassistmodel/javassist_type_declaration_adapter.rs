@@ -47,10 +47,10 @@ impl JavassistTypeDeclarationAdapter {
 			}
 			if self.ct_class.get_generic_signature() == null {
 				// If it is absent, then no further work is needed and we can return a reference type without generics.
-				return Optional::of(ReferenceTypeImpl::new(&self.type_solver.solve_type(&JavassistUtils.internal_name_to_canonical_name(&self.ct_class.get_class_file().get_superclass()))));
+				return Optional::of(ReferenceTypeImpl::new(&self.type_solver.solve_type(&JavassistUtils::internal_name_to_canonical_name(&self.ct_class.get_class_file().get_superclass()))));
 			}
 			let class_signature: SignatureAttribute.ClassSignature = SignatureAttribute.to_class_signature(&self.ct_class.get_generic_signature());
-			return Optional.of_nullable(&JavassistUtils.signature_type_to_type(&class_signature.get_super_class(), self.type_solver, self.type_declaration).as_reference_type());
+			return Optional::of_nullable(&JavassistUtils::signature_type_to_type(&class_signature.get_super_class(), self.type_solver, self.type_declaration).as_reference_type());
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -59,7 +59,7 @@ impl JavassistTypeDeclarationAdapter {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return Optional.of_nullable(&JavassistUtils.signature_type_to_type(&class_signature.get_super_class(), self.type_solver, self.type_declaration).as_reference_type());
+				return Optional::of_nullable(&JavassistUtils::signature_type_to_type(&class_signature.get_super_class(), self.type_solver, self.type_declaration).as_reference_type());
 			}
 		}
 	}
@@ -95,7 +95,7 @@ impl JavassistTypeDeclarationAdapter {
 				let class_signature: SignatureAttribute.ClassSignature = SignatureAttribute.to_class_signature(&self.ct_class.get_generic_signature());
 				for interface_type in class_signature.get_interfaces() {
 					let r1 = 'try1: {
-						interfaces.add(&JavassistUtils.signature_type_to_type(interface_type, self.type_solver, self.type_declaration).as_reference_type());
+						interfaces.add(&JavassistUtils::signature_type_to_type(interface_type, self.type_solver, self.type_declaration).as_reference_type());
 						break 'try1 Ok(());
 					};
 					match r1 {
@@ -144,11 +144,11 @@ impl JavassistTypeDeclarationAdapter {
 	}
 
 	pub fn get_declared_methods(&self) -> java::util::Set {
-		return Arrays.stream(&self.ct_class.get_declared_methods()).filter(|m| ((m.get_method_info().get_access_flags() & AccessFlag.BRIDGE) == 0) && ((m.get_method_info().get_access_flags() & AccessFlag.SYNTHETIC) == 0)).map(|m| JavassistMethodDeclaration::new(m, self.type_solver)).collect(&Collectors::toSet());
+		return Arrays::stream(&self.ct_class.get_declared_methods()).filter(|m| ((m.get_method_info().get_access_flags() & AccessFlag.BRIDGE) == 0) && ((m.get_method_info().get_access_flags() & AccessFlag.SYNTHETIC) == 0)).map(|m| JavassistMethodDeclaration::new(m, self.type_solver)).collect(&Collectors::toSet());
 	}
 
 	pub fn get_constructors(&self) -> java::util::List {
-		return Arrays.stream(&self.ct_class.get_constructors()).filter(|m| (m.get_method_info().get_access_flags() & AccessFlag.SYNTHETIC) == 0).map(|m| JavassistConstructorDeclaration::new(m, self.type_solver)).collect(&Collectors::toList());
+		return Arrays::stream(&self.ct_class.get_constructors()).filter(|m| (m.get_method_info().get_access_flags() & AccessFlag.SYNTHETIC) == 0).map(|m| JavassistConstructorDeclaration::new(m, self.type_solver)).collect(&Collectors::toList());
 	}
 
 	pub fn get_declared_fields(&self) -> java::util::List {
@@ -219,7 +219,7 @@ impl JavassistTypeDeclarationAdapter {
 		}
 		let r0 = 'try0: {
 			let class_signature: SignatureAttribute.ClassSignature = SignatureAttribute.to_class_signature(&self.ct_class.get_generic_signature());
-			return Arrays<SignatureAttribute.TypeParameter>.stream(&class_signature.get_parameters()).map(|tp| JavassistTypeParameter::new(tp, &JavassistFactory.to_type_declaration(self.ct_class, self.type_solver), self.type_solver)).collect(&Collectors::toList());
+			return Arrays<SignatureAttribute.TypeParameter>::stream(&class_signature.get_parameters()).map(|tp| JavassistTypeParameter::new(tp, &JavassistFactory::to_type_declaration(self.ct_class, self.type_solver), self.type_solver)).collect(&Collectors::toList());
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -228,14 +228,14 @@ impl JavassistTypeDeclarationAdapter {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return Arrays<SignatureAttribute.TypeParameter>.stream(&class_signature.get_parameters()).map(|tp| JavassistTypeParameter::new(tp, &JavassistFactory.to_type_declaration(self.ct_class, self.type_solver), self.type_solver)).collect(&Collectors::toList());
+				return Arrays<SignatureAttribute.TypeParameter>::stream(&class_signature.get_parameters()).map(|tp| JavassistTypeParameter::new(tp, &JavassistFactory::to_type_declaration(self.ct_class, self.type_solver), self.type_solver)).collect(&Collectors::toList());
 			}
 		}
 	}
 
 	pub fn container_type(&self) -> java::util::Optional {
 		let r0 = 'try0: {
-			return if self.ct_class.get_declaring_class() == null { Optional::empty() } else { Optional.of(&JavassistFactory.to_type_declaration(&self.ct_class.get_declaring_class(), self.type_solver)) };
+			return if self.ct_class.get_declaring_class() == null { Optional::empty() } else { Optional::of(&JavassistFactory::to_type_declaration(&self.ct_class.get_declaring_class(), self.type_solver)) };
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -244,7 +244,7 @@ impl JavassistTypeDeclarationAdapter {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return if self.ct_class.get_declaring_class() == null { Optional::empty() } else { Optional.of(&JavassistFactory.to_type_declaration(&self.ct_class.get_declaring_class(), self.type_solver)) };
+				return if self.ct_class.get_declaring_class() == null { Optional::empty() } else { Optional::of(&JavassistFactory::to_type_declaration(&self.ct_class.get_declaring_class(), self.type_solver)) };
 			}
 		}
 	}
@@ -289,7 +289,7 @@ impl JavassistTypeDeclarationAdapter {
 	/// @return The nested classes.
 	pub fn internal_types(&self) -> java::util::Set {
 		let r0 = 'try0: {
-			return Stream.of(&self.ct_class.get_nested_classes()).map(|clazz| JavassistFactory.to_type_declaration(clazz, self.type_solver)).collect(&Collectors::toSet());
+			return Stream::of(&self.ct_class.get_nested_classes()).map(|clazz| JavassistFactory::to_type_declaration(clazz, self.type_solver)).collect(&Collectors::toSet());
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -299,7 +299,7 @@ impl JavassistTypeDeclarationAdapter {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return Stream.of(&self.ct_class.get_nested_classes()).map(|clazz| JavassistFactory.to_type_declaration(clazz, self.type_solver)).collect(&Collectors::toSet());
+				return Stream::of(&self.ct_class.get_nested_classes()).map(|clazz| JavassistFactory::to_type_declaration(clazz, self.type_solver)).collect(&Collectors::toSet());
 			}
 		}
 	}

@@ -110,8 +110,8 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_int
 		return class_name;
 	}
 	fn get_qualified_name(&self) -> java::lang::String { self.ct_class.get_name().replace('$', '.') }
-	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional { JavassistUtils.solve_method_as_usage(name, arguments_types, self.type_solver, invokation_context, type_parameter_values, self, self.ct_class) }
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { JavassistUtils.solve_method(name, arguments_types, static_only, self.type_solver, self, self.ct_class) }
+	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional { JavassistUtils::solve_method_as_usage(name, arguments_types, self.type_solver, invokation_context, type_parameter_values, self, self.ct_class) }
+	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { JavassistUtils::solve_method(name, arguments_types, static_only, self.type_solver, self, self.ct_class) }
 	fn get_all_fields(&self) -> java::util::List { self.javassist_type_declaration_adapter.get_declared_fields() }
 	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { self.javassist_type_declaration_adapter.is_assignable_by(r#type) }
 	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { self.javassist_type_declaration_adapter.is_assignable_by(r#type) }
@@ -142,7 +142,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_int
 		return false;
 	}
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List { self.javassist_type_declaration_adapter.get_ancestors(accept_incomplete_list)? }
-	fn get_declared_methods(&self) -> java::util::Set { Arrays.stream(&self.ct_class.get_declared_methods()).map(|m| JavassistMethodDeclaration::new(m, self.type_solver)).collect(&Collectors::toSet()) }
+	fn get_declared_methods(&self) -> java::util::Set { Arrays::stream(&self.ct_class.get_declared_methods()).map(|m| JavassistMethodDeclaration::new(m, self.type_solver)).collect(&Collectors::toSet()) }
 	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool { self.ct_class.has_annotation(canonical_name) }
 	/*
 	     * Returns a set of the declared annotation on this type
@@ -153,7 +153,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_int
 		return name_elements[name_elements.length - 1];
 	}
 	fn get_type_parameters(&self) -> java::util::List { self.javassist_type_declaration_adapter.get_type_parameters()? }
-	fn access_specifier(&self) -> AccessSpecifier { JavassistFactory.modifiers_to_access_level(&self.ct_class.get_modifiers()) }
+	fn access_specifier(&self) -> AccessSpecifier { JavassistFactory::modifiers_to_access_level(&self.ct_class.get_modifiers()) }
 	fn as_interface(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration { self }
 	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		for field in self.ct_class.get_declared_fields() {

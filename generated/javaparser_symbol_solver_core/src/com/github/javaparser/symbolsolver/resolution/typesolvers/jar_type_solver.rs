@@ -132,7 +132,7 @@ impl JarTypeSolver {
 	fn register_module_info(&mut self) {
 		if self.known_classes.containsKey(MODULE_INFO_CLASS_NAME) {
 			let module_info: CtClass = .get_class_from_pool(MODULE_INFO_CLASS_NAME);
-			self.module_to_exported_packages = JavassistModuleHelper.get_module_with_exported_packages(module_info);
+			self.module_to_exported_packages = JavassistModuleHelper::get_module_with_exported_packages(module_info);
 		}
 	}
 
@@ -240,7 +240,7 @@ impl JarTypeSolver {
 			return SymbolReference::unsolved();
 		}
 		let r0 = 'try0: {
-			return SymbolReference.solved(&JavassistFactory.to_type_declaration(&self.class_pool.get(stored_key), &self.get_root()));
+			return SymbolReference::solved(&JavassistFactory::to_type_declaration(&self.class_pool.get(stored_key), &self.get_root()));
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -250,7 +250,7 @@ impl JarTypeSolver {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return SymbolReference.solved(&JavassistFactory.to_type_declaration(&self.class_pool.get(stored_key), &self.get_root()));
+				return SymbolReference::solved(&JavassistFactory::to_type_declaration(&self.class_pool.get(stored_key), &self.get_root()));
 			}
 		}
 	}

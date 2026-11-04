@@ -4970,7 +4970,7 @@ impl Range {
 	}
 
 	fn option_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		return if member.is_annotation_present(Option.class) { .adjust_for_type(&Range.value_of(&member.get_annotation(Option.class).arity()), member) } else { Range::new(0, 0, false, true, "0") };
+		return if member.is_annotation_present(Option.class) { .adjust_for_type(&Range::value_of(&member.get_annotation(Option.class).arity()), member) } else { Range::new(0, 0, false, true, "0") };
 	}
 
 	/// Returns a new {@code Range} based on the {@link Parameters#arity()} annotation on the specified field,
@@ -4983,7 +4983,7 @@ impl Range {
 
 	fn parameter_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
 		if member.is_annotation_present(Parameters.class) {
-			return .adjust_for_type(&Range.value_of(&member.get_annotation(Parameters.class).arity()), member);
+			return .adjust_for_type(&Range::value_of(&member.get_annotation(Parameters.class).arity()), member);
 		} else {
 			return if member.is_method_parameter() { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(""), member) } else { Range::new(0, 0, false, true, "0") };
 		}
@@ -4998,7 +4998,7 @@ impl Range {
 
 	fn parameter_index(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
 		if member.is_annotation_present(Parameters.class) {
-			let result: Range = Range.value_of(&member.get_annotation(Parameters.class).index());
+			let result: Range = Range::value_of(&member.get_annotation(Parameters.class).index());
 			if !result.isUnspecified {
 				return result;
 			}
@@ -9005,7 +9005,7 @@ impl ArgSpec {
 		}
 		self.arity = temp_arity;
 		if builder.typeInfo == null {
-			self.typeInfo = RuntimeTypeInfo.create(builder.type, builder.auxiliaryTypes, &Collections<String>::emptyList(), self.arity, (if self.is_option() { bool.class } else { String.class }), self.interactive);
+			self.typeInfo = RuntimeTypeInfo::create(builder.type, builder.auxiliaryTypes, &Collections<String>::emptyList(), self.arity, (if self.is_option() { bool.class } else { String.class }), self.interactive);
 		} else {
 			self.typeInfo = builder.typeInfo;
 		}
@@ -9959,15 +9959,15 @@ impl<T> Builder {
 		self.scope_type = option.scope();
 		self.inherited = false;
 		if factory != null {
-			self.converters = DefaultFactory.create_converter(factory, &option.converter());
+			self.converters = DefaultFactory::create_converter(factory, &option.converter());
 			if !NoCompletionCandidates.class.equals(&option.completion_candidates()) {
-				self.completion_candidates = DefaultFactory.create_completion_candidates(factory, &option.completion_candidates());
+				self.completion_candidates = DefaultFactory::create_completion_candidates(factory, &option.completion_candidates());
 			}
 			if !NullParameterConsumer.class.equals(&option.parameter_consumer()) {
-				self.parameter_consumer = DefaultFactory.create_parameter_consumer(factory, &option.parameter_consumer());
+				self.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &option.parameter_consumer());
 			}
 			if !NoOpParameterPreprocessor.class.equals(&option.preprocessor()) {
-				self.preprocessor = DefaultFactory.create(factory, &option.preprocessor());
+				self.preprocessor = DefaultFactory::create(factory, &option.preprocessor());
 			}
 		}
 	}
@@ -10000,15 +10000,15 @@ impl<T> Builder {
 			self.inherited = false;
 			if factory != null {
 				// annotation processors will pass a null factory
-				self.converters = DefaultFactory.create_converter(factory, &parameters.converter());
+				self.converters = DefaultFactory::create_converter(factory, &parameters.converter());
 				if !NoCompletionCandidates.class.equals(&parameters.completion_candidates()) {
-					self.completion_candidates = DefaultFactory.create_completion_candidates(factory, &parameters.completion_candidates());
+					self.completion_candidates = DefaultFactory::create_completion_candidates(factory, &parameters.completion_candidates());
 				}
 				if !NullParameterConsumer.class.equals(&parameters.parameter_consumer()) {
-					self.parameter_consumer = DefaultFactory.create_parameter_consumer(factory, &parameters.parameter_consumer());
+					self.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &parameters.parameter_consumer());
 				}
 				if !NoOpParameterPreprocessor.class.equals(&parameters.preprocessor()) {
-					self.preprocessor = DefaultFactory.create(factory, &parameters.preprocessor());
+					self.preprocessor = DefaultFactory::create(factory, &parameters.preprocessor());
 				}
 			}
 		}
@@ -12573,10 +12573,10 @@ impl TypedMember {
 	fn create_type_info(&self, r#type: &java::lang::Class, generic_type: &java::lang::reflect::Type) -> crate::picocli::command_line::ITypeInfo {
 		let mut arity: Range = null;
 		if self.is_option() {
-			arity = Range.value_of(&self.get_annotation(Option.class).arity());
+			arity = Range::value_of(&self.get_annotation(Option.class).arity());
 		}
 		if self.is_parameter() {
-			arity = Range.value_of(&self.get_annotation(Parameters.class).arity());
+			arity = Range::value_of(&self.get_annotation(Parameters.class).arity());
 		}
 		if arity == null || arity.isUnspecified {
 			if self.is_option() {
@@ -12586,7 +12586,7 @@ impl TypedMember {
 			}
 			arity = arity.unspecified(true);
 		}
-		return RuntimeTypeInfo.create(r#type, &self.annotation_types(), generic_type, arity, (if self.is_option() { bool.class } else { String.class }), &self.is_interactive());
+		return RuntimeTypeInfo::create(r#type, &self.annotation_types(), generic_type, arity, (if self.is_option() { bool.class } else { String.class }), &self.is_interactive());
 	}
 
 	fn initialize_initial_value(&self, arg: &java::lang::Object) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {

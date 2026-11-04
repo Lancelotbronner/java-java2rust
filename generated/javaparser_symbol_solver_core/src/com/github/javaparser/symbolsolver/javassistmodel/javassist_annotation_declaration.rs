@@ -117,7 +117,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_ann
 		return Err(UnsupportedOperationException::new("containerType() is not supported for " + self.getClass().getCanonicalName()));
 	}
 	fn get_constructors(&self) -> java::util::List { Collections::emptyList() }
-	fn get_annotation_members(&self) -> java::util::List { Stream.of(&self.ct_class.get_declared_methods()).map(|m| JavassistAnnotationMemberDeclaration::new(m, self.type_solver)).collect(&Collectors::toList()) }
+	fn get_annotation_members(&self) -> java::util::List { Stream::of(&self.ct_class.get_declared_methods()).map(|m| JavassistAnnotationMemberDeclaration::new(m, self.type_solver)).collect(&Collectors::toList()) }
 	fn is_inheritable(&self) -> bool {
 		let r0 = 'try0: {
 			return self.ct_class.get_annotation(Inherited.class) != null;

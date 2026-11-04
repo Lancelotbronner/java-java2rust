@@ -2315,7 +2315,7 @@ impl StrBuilder {
 		if self.size == 0 {
 			return ArrayUtils::EMPTY_CHAR_ARRAY;
 		}
-		return ArrayUtils.arraycopy(self.buffer, 0, 0, self.size, [char; _]::new);
+		return ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, [char; _]::new);
 	}
 
 	/// Copies part of the builder's character array into a new character array.
@@ -2331,7 +2331,7 @@ impl StrBuilder {
 		if len == 0 {
 			return ArrayUtils::EMPTY_CHAR_ARRAY;
 		}
-		return ArrayUtils.arraycopy(self.buffer, start_index, 0, len, [char; _]::new);
+		return ArrayUtils::arraycopy(self.buffer, start_index, 0, len, [char; _]::new);
 	}
 
 	/// Gets a String version of the string builder, creating a new instance

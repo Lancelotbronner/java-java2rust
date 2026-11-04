@@ -27,7 +27,7 @@ impl JavassistMethodDeclaration {
 	}
 
 	pub fn is_static(&self) -> bool {
-		return Modifier.is_static(&self.ct_method.get_modifiers());
+		return Modifier::is_static(&self.ct_method.get_modifiers());
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -51,7 +51,7 @@ impl JavassistMethodDeclaration {
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		return JavassistFactory.to_type_declaration(&self.ct_method.get_declaring_class(), self.type_solver);
+		return JavassistFactory::to_type_declaration(&self.ct_method.get_declaring_class(), self.type_solver);
 	}
 
 	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
@@ -75,7 +75,7 @@ impl JavassistMethodDeclaration {
 	}
 
 	pub fn is_abstract(&self) -> bool {
-		return Modifier.is_abstract(&self.ct_method.get_modifiers());
+		return Modifier::is_abstract(&self.ct_method.get_modifiers());
 	}
 
 	pub fn get_type_parameters(&self) -> java::util::List {
@@ -83,7 +83,7 @@ impl JavassistMethodDeclaration {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return JavassistFactory.modifiers_to_access_level(&self.ct_method.get_modifiers());
+		return JavassistFactory::modifiers_to_access_level(&self.ct_method.get_modifiers());
 	}
 
 	pub fn get_number_of_specified_exceptions(&self) -> i32 {

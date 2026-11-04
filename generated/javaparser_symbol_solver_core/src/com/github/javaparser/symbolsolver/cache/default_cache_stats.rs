@@ -167,7 +167,7 @@ impl DefaultCacheStats {
 	/// and {@code other}. Negative values, which aren't supported by {@code ICacheStats} will be
 	/// rounded up to zero.
 	pub fn minus(&self, other: &javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
-		return DefaultCacheStats::new(&Math.max(0, &.saturated_subtract(self.hit_count, &other.hit_count())), &Math.max(0, &.saturated_subtract(self.miss_count, &other.miss_count())), &Math.max(0, &.saturated_subtract(self.load_success_count, &other.load_success_count())), &Math.max(0, &.saturated_subtract(self.load_exception_count, &other.load_exception_count())), &Math.max(0, &.saturated_subtract(self.total_load_time, &other.total_load_time())), &Math.max(0, &.saturated_subtract(self.eviction_count, &other.eviction_count())));
+		return DefaultCacheStats::new(&Math::max(0, &.saturated_subtract(self.hit_count, &other.hit_count())), &Math::max(0, &.saturated_subtract(self.miss_count, &other.miss_count())), &Math::max(0, &.saturated_subtract(self.load_success_count, &other.load_success_count())), &Math::max(0, &.saturated_subtract(self.load_exception_count, &other.load_exception_count())), &Math::max(0, &.saturated_subtract(self.total_load_time, &other.total_load_time())), &Math::max(0, &.saturated_subtract(self.eviction_count, &other.eviction_count())));
 	}
 
 	/// Returns a new {@code ICacheStats} representing the sum of this {@code ICacheStats} and {@code

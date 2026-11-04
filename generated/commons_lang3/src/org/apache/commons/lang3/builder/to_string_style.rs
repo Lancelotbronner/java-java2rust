@@ -155,7 +155,7 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
 			.append_summary(buffer, field_name, array);
 		}
@@ -182,9 +182,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			self.append_detail(buffer, field_name, array);
+			.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -290,7 +290,7 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
 			self.append_summary(buffer, field_name, array);
 		}
@@ -349,7 +349,7 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			self.append_detail(buffer, field_name, array);
+			.append_detail(buffer, field_name, array);
 		} else {
 			.append_summary(buffer, field_name, array);
 		}
@@ -724,13 +724,13 @@ impl ToStringStyle {
 				if detail {
 					.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i16; _]);
+					self.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i8; _]);
+					self.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i8; _]);
+					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
 			} else if value instanceof [char; _] {
 				if detail {
@@ -746,7 +746,7 @@ impl ToStringStyle {
 				}
 			} else if value instanceof [f32; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [f32; _]);
+					.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [f32; _]);
 				}

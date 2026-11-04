@@ -46,7 +46,7 @@ impl ArraySorter {
 	/// @see Arrays#sort(float[])
 	pub fn sort(array: &[f32]) -> &[f32] {
 		if array != null {
-			Arrays.sort(array);
+			Arrays::sort(array);
 		}
 		return array;
 	}
@@ -57,7 +57,7 @@ impl ArraySorter {
 	/// @see Arrays#sort(int[])
 	pub fn sort(array: &[i32]) -> &[i32] {
 		if array != null {
-			Arrays.sort(array);
+			Arrays::sort(array);
 		}
 		return array;
 	}

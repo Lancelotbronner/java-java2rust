@@ -38,7 +38,7 @@ impl JavassistAnnotationMemberDeclaration {
 		let member_value: MemberValue = default_attribute.get_default_value();
 		let r#fn: Function<MemberValue, ? extends Expression> = self.member_value_as_exression_converter.get(&member_value.get_class());
 		if r#fn == null {
-			return Err(UnsupportedOperationException::new(&String.format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_name())));
+			return Err(UnsupportedOperationException::new(&String::format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_name())));
 		}
 		return r#fn.apply(member_value);
 	}
@@ -61,7 +61,7 @@ impl JavassistAnnotationMemberDeclaration {
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		return Err(UnsupportedOperationException::new(&String.format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_long_name())));
+		return Err(UnsupportedOperationException::new(&String::format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_long_name())));
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

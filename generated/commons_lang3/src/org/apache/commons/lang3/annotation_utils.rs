@@ -52,7 +52,7 @@ impl AnnotationUtils {
 			return Arrays::equals(o1 as [i16; _], o2 as [i16; _]);
 		}
 		if component_type.equals(Integer::TYPE) {
-			return Arrays.equals(o1 as [i32; _], o2 as [i32; _]);
+			return Arrays::equals(o1 as [i32; _], o2 as [i32; _]);
 		}
 		if component_type.equals(Character::TYPE) {
 			return Arrays::equals(o1 as [char; _], o2 as [char; _]);
@@ -61,7 +61,7 @@ impl AnnotationUtils {
 			return Arrays::equals(o1 as [i64; _], o2 as [i64; _]);
 		}
 		if component_type.equals(Float::TYPE) {
-			return Arrays.equals(o1 as [f32; _], o2 as [f32; _]);
+			return Arrays::equals(o1 as [f32; _], o2 as [f32; _]);
 		}
 		if component_type.equals(Double::TYPE) {
 			return Arrays::equals(o1 as [f64; _], o2 as [f64; _]);
@@ -84,7 +84,7 @@ impl AnnotationUtils {
 			return Arrays::hashCode(o as [i16; _]);
 		}
 		if component_type.equals(Integer::TYPE) {
-			return Arrays.hash_code(o as [i32; _]);
+			return Arrays::hash_code(o as [i32; _]);
 		}
 		if component_type.equals(Character::TYPE) {
 			return Arrays::hashCode(o as [char; _]);
@@ -93,7 +93,7 @@ impl AnnotationUtils {
 			return Arrays::hashCode(o as [i64; _]);
 		}
 		if component_type.equals(Float::TYPE) {
-			return Arrays.hash_code(o as [f32; _]);
+			return Arrays::hash_code(o as [f32; _]);
 		}
 		if component_type.equals(Double::TYPE) {
 			return Arrays::hashCode(o as [f64; _]);

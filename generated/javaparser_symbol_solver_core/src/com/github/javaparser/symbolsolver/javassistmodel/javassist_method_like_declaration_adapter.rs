@@ -29,8 +29,8 @@ impl JavassistMethodLikeDeclarationAdapter {
 		if (self.ct_behavior.get_modifiers() & javassist.Modifier.VARARGS) > 0 {
 			variadic = i == (self.method_signature.get_parameter_types().length - 1);
 		}
-		let param_name: Optional<String> = JavassistUtils.extract_parameter_name(self.ct_behavior, i);
-		let r#type: ResolvedType = JavassistUtils.signature_type_to_type(self.method_signature.get_parameter_types()[i], self.type_solver, self.declaration);
+		let param_name: Optional<String> = JavassistUtils::extract_parameter_name(self.ct_behavior, i);
+		let r#type: ResolvedType = JavassistUtils::signature_type_to_type(self.method_signature.get_parameter_types()[i], self.type_solver, self.declaration);
 		return JavassistParameterDeclaration::new(r#type, self.type_solver, variadic, &param_name.orElse(null));
 	}
 
@@ -38,7 +38,7 @@ impl JavassistMethodLikeDeclarationAdapter {
 		if self.ct_behavior.get_generic_signature() == null {
 			return ArrayList::new();
 		}
-		return Arrays.stream(&self.method_signature.get_type_parameters()).map(|jas_tp| JavassistTypeParameter::new(jas_tp, self.declaration, self.type_solver)).collect(&Collectors::toList());
+		return Arrays::stream(&self.method_signature.get_type_parameters()).map(|jas_tp| JavassistTypeParameter::new(jas_tp, self.declaration, self.type_solver)).collect(&Collectors::toList());
 	}
 
 	pub fn get_number_of_specified_exceptions(&self) -> i32 {
@@ -67,6 +67,6 @@ impl JavassistMethodLikeDeclarationAdapter {
 	}
 
 	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		return JavassistUtils.signature_type_to_type(&self.method_signature.get_return_type(), self.type_solver, self.declaration);
+		return JavassistUtils::signature_type_to_type(&self.method_signature.get_return_type(), self.type_solver, self.declaration);
 	}
 }

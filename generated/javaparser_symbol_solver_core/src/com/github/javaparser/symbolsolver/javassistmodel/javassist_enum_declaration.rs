@@ -99,7 +99,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 }
 
 impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_enum_declaration::JavassistEnumDeclaration for JavassistEnumDeclaration {
-	fn access_specifier(&self) -> AccessSpecifier { JavassistFactory.modifiers_to_access_level(&self.ct_class.get_modifiers()) }
+	fn access_specifier(&self) -> AccessSpecifier { JavassistFactory::modifiers_to_access_level(&self.ct_class.get_modifiers()) }
 	fn get_package_name(&self) -> java::lang::String { self.ct_class.get_package_name() }
 	fn get_class_name(&self) -> java::lang::String {
 		let name: String = self.ct_class.get_name().replace('$', '.');
@@ -144,8 +144,8 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_enu
 	}
 	fn get_type_parameters(&self) -> java::util::List { self.javassist_type_declaration_adapter.get_type_parameters()? }
 	fn container_type(&self) -> java::util::Optional { self.javassist_type_declaration_adapter.container_type()? }
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { JavassistUtils.solve_method(name, arguments_types, static_only, self.type_solver, self, self.ct_class) }
-	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional { JavassistUtils.solve_method_as_usage(name, arguments_types, self.type_solver, invokation_context, type_parameter_values, self, self.ct_class) }
+	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { JavassistUtils::solve_method(name, arguments_types, static_only, self.type_solver, self, self.ct_class) }
+	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional { JavassistUtils::solve_method_as_usage(name, arguments_types, self.type_solver, invokation_context, type_parameter_values, self, self.ct_class) }
 	fn internal_types(&self) -> java::util::Set { self.javassist_type_declaration_adapter.internal_types()? }
 	fn get_internal_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
 		/* 
@@ -179,7 +179,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_enu
 		return SymbolSolver::new(self.type_solver).solve_symbol_in_type(fqn_type_declaration, symbol_name);
 	}
 	fn get_interface_f_q_ns(&self) -> &[java::lang::String] { self.ct_class.get_class_file().get_interfaces() }
-	fn get_enum_constants(&self) -> java::util::List { Arrays.stream(&self.ct_class.get_fields()).filter(|f| (f.get_field_info2().get_access_flags() & AccessFlag.ENUM) != 0).map(|f| JavassistEnumConstantDeclaration::new(f, self.type_solver)).collect(&Collectors::toList()) }
+	fn get_enum_constants(&self) -> java::util::List { Arrays::stream(&self.ct_class.get_fields()).filter(|f| (f.get_field_info2().get_access_flags() & AccessFlag.ENUM) != 0).map(|f| JavassistEnumConstantDeclaration::new(f, self.type_solver)).collect(&Collectors::toList()) }
 	fn get_constructors(&self) -> java::util::List { self.javassist_type_declaration_adapter.get_constructors() }
 	fn to_string(&self) -> java::lang::String { self.getClass().getSimpleName() + "{" + "ctClass=" + self.ct_class.get_name() + ", typeSolver=" + self.type_solver + '}' }
 }

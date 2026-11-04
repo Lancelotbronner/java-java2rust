@@ -154,7 +154,7 @@ impl<T> AppendableJoiner {
 		self.prefix = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(prefix);
 		self.suffix = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(suffix);
 		self.delimiter = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(delimiter);
-		self.appender = if appender != null { appender } else { |a, e| a.append(&String.value_of(e)) };
+		self.appender = if appender != null { appender } else { |a, e| a.append(&String::value_of(e)) };
 	}
 
 	/// Joins stringified objects from the given Iterable into a StringBuilder.

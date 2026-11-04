@@ -27,7 +27,7 @@ impl StrMatcher {
 	/// @param chars  the characters to match, null or empty matches nothing.
 	/// @return a new matcher for the given char[].
 	pub fn char_set_matcher(chars: &[u16]) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		if ArrayUtils.is_empty(chars) {
+		if ArrayUtils::is_empty(chars) {
 			return self.NONE_MATCHER;
 		}
 		if chars.length == 1 {
@@ -215,7 +215,7 @@ struct CharSetMatcher {
 
 impl CharSetMatcher {
 	fn new(chars: &[u16]) -> crate::org::apache::commons::lang3::text::str_matcher::CharSetMatcher {
-		self.chars = ArraySorter.sort(&chars.clone());
+		self.chars = ArraySorter::sort(&chars.clone());
 	}
 
 	/// Returns whether or not the given character matches.

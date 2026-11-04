@@ -16,7 +16,7 @@ impl<K, V> GuavaCache {
 	}
 
 	pub fn get(&self, key: K) -> java::util::Optional {
-		return Optional.of_nullable(&self.guava_cache.get_if_present(key));
+		return Optional::of_nullable(&self.guava_cache.get_if_present(key));
 	}
 
 	pub fn remove(&self, key: K) {
