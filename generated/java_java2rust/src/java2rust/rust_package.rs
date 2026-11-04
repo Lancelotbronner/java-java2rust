@@ -68,16 +68,26 @@ pub struct RustPackage {
 }
 
 impl crate::java2rust::rust_item::RustItem for RustPackage {
-	fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		super.analyze(transpiler);
+	fn analyze_members(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		super.analyze_members(transpiler);
 		for item in self.items {
-			item.analyze(transpiler);
+			item.analyze_members(transpiler);
 		}
+		// Imports only locate their module, so they belong to phase 1.
 		for imp in self.imports {
 			imp.analyze(transpiler);
 		}
 		for r#mod in self.subpackages {
-			r#mod.analyze(transpiler);
+			r#mod.analyze_members(transpiler);
+		}
+	}
+	fn analyze_types(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		super.analyze_types(transpiler);
+		for item in self.items {
+			item.analyze_types(transpiler);
+		}
+		for r#mod in self.subpackages {
+			r#mod.analyze_types(transpiler);
 		}
 	}
 	fn id(&self) -> java::lang::String { self.path }

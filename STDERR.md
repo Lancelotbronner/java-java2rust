@@ -275,8 +275,11 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | that code plus one inert field and method on `Diagnostics` | 1,333 | 1,000 | 36 |
 | this task's code (`sourceRoot`/`display`) | 1,349 | 1,016 | 33 |
 | the `::` fix (an unresolved call's type scope) | 1,336 | 1,003 | 32 |
+| the analyze-order fix (`analyzeMembers`/`analyzeTypes`) | 1,345 | 1,012 | 30 |
 
 The last row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
+
+The analyze-order row is different in kind: it moves `array_utils.rs` by 2 (32 -> 30 there, 37 -> 35 tree-wide) and adds nine unresolvable calls, because a crate's method bodies are now analyzed while no crate has done its type-level pass, so a few resolutions that used an earlier crate's type data fall back. Its `generated/` diff is large (192 files) but is mostly signature rewriting — 6,130 parameters printing `: null` and 10,398 `)null` return types became real types, counted on both trees with the same recipe — so read that diff as output, not noise.
 
 A comment — a semantics-free change to the corpus's own sources — moves the log by eleven lines and adds seven
 unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a

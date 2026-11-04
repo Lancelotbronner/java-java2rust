@@ -9,7 +9,7 @@ pub struct JavaUnicodeEscaper;
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for JavaUnicodeEscaper {
 	/// {@inheritDoc}
-	fn translate(&self, code_point: null, out: null)null {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.base.between {
 			if code_point < self.base.below || code_point > self.base.above {
 				return false;
@@ -30,7 +30,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 		return true;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: null, out: null)null {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.base.between {
 			if code_point < self.base.below || code_point > self.base.above {
 				return false;
@@ -51,7 +51,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 		return true;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: null, out: null)null {
+	fn translate(&self, code_point: i32, out: &java::io::Writer) -> bool {
 		if self.base.between {
 			if code_point < self.base.below || code_point > self.base.above {
 				return false;

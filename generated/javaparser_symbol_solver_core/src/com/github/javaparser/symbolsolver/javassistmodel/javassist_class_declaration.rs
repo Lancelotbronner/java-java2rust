@@ -77,7 +77,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self)null {
+	fn get_all_methods(&self) -> java::util::Set {
 		let methods: Set<MethodUsage> = HashSet::new();
 		let methods_signatures: Set<String> = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -107,15 +107,15 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 		}
 		return methods;
 	}
-	fn is_functional_interface(&self)null { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
+	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
 impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration for JavassistClassDeclaration {
 	/// ///
 	/// /// Public
 	/// ///
-	fn has_name(&self)null { self.get_qualified_name() != null }
-	fn get_all_super_classes(&self)null {
+	fn has_name(&self) -> bool { self.get_qualified_name() != null }
+	fn get_all_super_classes(&self) -> java::util::List {
 		let superclasses: List<ResolvedReferenceType> = ArrayList::new();
 		self.get_super_class().ifPresent(|super_class| {
 			superclasses.add(super_class);
@@ -126,7 +126,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		}
 		return superclasses;
 	}
-	fn get_all_interfaces(&self)null {
+	fn get_all_interfaces(&self) -> java::util::List {
 		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
 		for interface_declaration in self.get_interfaces() {
 			interfaces.add(interface_declaration);
@@ -137,7 +137,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		});
 		return interfaces;
 	}
-	fn as_class(&self)null { self }
+	fn as_class(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration { self }
 	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?) }
 }
 

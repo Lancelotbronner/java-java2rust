@@ -90,9 +90,14 @@ public final class RustJar {
 			unit.preanalyze(transpiler);
 	}
 
-	public void analyze(JavaTranspiler transpiler) {
-		lib.analyze(transpiler);
-		main.analyze(transpiler);
+	public void analyzeMembers(JavaTranspiler transpiler) {
+		lib.analyzeMembers(transpiler);
+		main.analyzeMembers(transpiler);
+	}
+
+	public void analyzeTypes(JavaTranspiler transpiler) {
+		lib.analyzeTypes(transpiler);
+		main.analyzeTypes(transpiler);
 	}
 
 	public void generate(Path path) throws IOException {

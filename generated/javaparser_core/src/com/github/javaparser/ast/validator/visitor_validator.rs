@@ -11,721 +11,721 @@ pub trait VisitorValidator: crate::com::github::javaparser::ast::visitor::void_v
 pub struct VisitorValidator;
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for VisitorValidator {
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
-	fn visit(&self, n: null, arg: null)null {
+	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {
 		n.get_members().forEach(|p| p.accept(self, arg));
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_name().accept(self, arg);

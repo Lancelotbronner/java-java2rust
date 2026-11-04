@@ -72,9 +72,14 @@ impl RustJar {
 		}
 	}
 
-	pub fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		self.lib.analyze(transpiler);
-		self.main.analyze(transpiler);
+	pub fn analyze_members(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		self.lib.analyze_members(transpiler);
+		self.main.analyze_members(transpiler);
+	}
+
+	pub fn analyze_types(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		self.lib.analyze_types(transpiler);
+		self.main.analyze_types(transpiler);
 	}
 
 	pub fn generate(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException) */ {

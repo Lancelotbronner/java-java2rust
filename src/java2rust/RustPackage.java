@@ -241,14 +241,23 @@ public final class RustPackage extends RustItem {
 		return item;
 	}
 
-	public void analyze(JavaTranspiler transpiler) {
-		super.analyze(transpiler);
+	public void analyzeMembers(JavaTranspiler transpiler) {
+		super.analyzeMembers(transpiler);
 		for (RustItem item : items)
-			item.analyze(transpiler);
+			item.analyzeMembers(transpiler);
+		// Imports only locate their module, so they belong to phase 1.
 		for (RustImport imp : imports)
 			imp.analyze(transpiler);
 		for (RustPackage mod : subpackages)
-			mod.analyze(transpiler);
+			mod.analyzeMembers(transpiler);
+	}
+
+	public void analyzeTypes(JavaTranspiler transpiler) {
+		super.analyzeTypes(transpiler);
+		for (RustItem item : items)
+			item.analyzeTypes(transpiler);
+		for (RustPackage mod : subpackages)
+			mod.analyzeTypes(transpiler);
 	}
 
 	@Override

@@ -145,10 +145,16 @@ impl JavaTranspiler {
 	pub fn analyze(&mut self) {
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		self.propagate_self_mut();
+		// declared after its subclass renders `null` parameters and return types.
 		for jar in self.crates {
 			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
 			self.registry.printing = jar.name;
-			jar.analyze(self);
+			jar.analyze_members(self);
+		}
+		for jar in self.crates {
+			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
+			self.registry.printing = jar.name;
+			jar.analyze_types(self);
 		//TODO: infer dependencies between crates?
 		}
 	}

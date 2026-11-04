@@ -61,7 +61,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self)null {
+	fn get_all_methods(&self) -> java::util::Set {
 		let methods: Set<MethodUsage> = HashSet::new();
 		let methods_signatures: Set<String> = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -91,7 +91,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 		}
 		return methods;
 	}
-	fn is_functional_interface(&self)null { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
+	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_parameter::JavaParserTypeParameter for JavaParserTypeParameter {

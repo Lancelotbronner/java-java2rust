@@ -65,7 +65,7 @@ JUnit 6 via surefire (`junit-jupiter` is `test` scope):
 mvn -q test
 ```
 
-> **Current state (2026-11-05, `mvn test`): 153 run, 153 pass, 0 fail, 0 errors.** The baseline failure set is empty: the 23 pins that carried it predated D-JDK (`185b885`, which replaced the JDK aliases with `java::` crate paths) and the raw-identifier keyword escaping (`r#loop`/`r#in`), and were re-pinned to the model's documented output — no generator change was needed, which is why the remaining gap is the type arguments of a resolved JDK generic (`List<String>` → `java::util::List`) rather than a failing test. Any new failure is therefore a regression on sight; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
+> **Current state (2026-11-05, `mvn test`): 154 run, 154 pass, 0 fail, 0 errors.** The baseline failure set is empty: the 23 pins that carried it predated D-JDK (`185b885`, which replaced the JDK aliases with `java::` crate paths) and the raw-identifier keyword escaping (`r#loop`/`r#in`), and were re-pinned to the model's documented output — no generator change was needed, which is why the remaining gap is the type arguments of a resolved JDK generic (`List<String>` → `java::util::List`) rather than a failing test. Any new failure is therefore a regression on sight; `tests/Coverage.md` is the canonical, kept-current map of which constructs are exercised (32 test classes) and which of those pass/fail. Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 

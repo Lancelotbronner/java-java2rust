@@ -279,11 +279,11 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 }
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext for ArrayAccessExprContext {
-	fn solve_symbol_as_value(&self, name: null)null {
-		let solved_symbol: SymbolReference<? extends ResolvedValueDeclaration> = self.solve_symbol(name);
+	fn solve_symbol_as_value(&self, name: &java::lang::String) -> java::util::Optional {
+		let solved_symbol: SymbolReference<? extends ResolvedValueDeclaration> = self.solve_symbol(name)?;
 		return solved_symbol.get_declaration().map(Value::from);
 	}
-	fn solve_symbol(&self, name: null)null {
+	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let maybe_parent: Optional<Node> = self.get_parent()?.map(Context::getWrappedNode);
 		if maybe_parent.isPresent() {
 			let symbol_from_pattern: SymbolReference<? extends ResolvedValueDeclaration> = self.find_exposed_pattern_in_parent_context(&maybe_parent.get(), name)?;

@@ -149,12 +149,12 @@ impl crate::com::github::javaparser::ast::node::Node for AssertStmt {
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
-	fn add_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) {
+	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
@@ -212,7 +212,7 @@ impl crate::com::github::javaparser::ast::node::Node for AssertStmt {
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -338,7 +338,7 @@ impl crate::com::github::javaparser::ast::node::Node for AssertStmt {
 		}
 	}
 	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -563,7 +563,7 @@ impl crate::com::github::javaparser::ast::node::Node for AssertStmt {
 		if !self.has_range() {
 			return Optional::empty();
 		}
-		if !self.get_range().get().contains(range) {
+		if !self.get_range().get().contains(range)? {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
@@ -598,134 +598,134 @@ impl crate::com::github::javaparser::ast::node::Node for AssertStmt {
 impl crate::com::github::javaparser::ast::stmt::statement::Statement for AssertStmt {
 	fn is_assert_stmt(&self) -> bool { true }
 	fn as_assert_stmt(&self) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt { self }
-	fn is_block_stmt(&self)null { false }
-	fn as_block_stmt(&self)null {
+	fn is_block_stmt(&self) -> bool { false }
+	fn as_block_stmt(&self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BlockStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_break_stmt(&self)null { false }
-	fn as_break_stmt(&self)null {
+	fn is_break_stmt(&self) -> bool { false }
+	fn as_break_stmt(&self) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BreakStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_continue_stmt(&self)null { false }
-	fn as_continue_stmt(&self)null {
+	fn is_continue_stmt(&self) -> bool { false }
+	fn as_continue_stmt(&self) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ContinueStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_do_stmt(&self)null { false }
-	fn as_do_stmt(&self)null {
+	fn is_do_stmt(&self) -> bool { false }
+	fn as_do_stmt(&self) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not DoStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_empty_stmt(&self)null { false }
-	fn as_empty_stmt(&self)null {
+	fn is_empty_stmt(&self) -> bool { false }
+	fn as_empty_stmt(&self) -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EmptyStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_explicit_constructor_invocation_stmt(&self)null { false }
-	fn as_explicit_constructor_invocation_stmt(&self)null {
+	fn is_explicit_constructor_invocation_stmt(&self) -> bool { false }
+	fn as_explicit_constructor_invocation_stmt(&self) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ExplicitConstructorInvocationStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_expression_stmt(&self)null { false }
-	fn as_expression_stmt(&self)null {
+	fn is_expression_stmt(&self) -> bool { false }
+	fn as_expression_stmt(&self) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ExpressionStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_for_stmt(&self)null { false }
-	fn as_for_stmt(&self)null {
+	fn is_for_stmt(&self) -> bool { false }
+	fn as_for_stmt(&self) -> crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ForStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_if_stmt(&self)null { false }
-	fn as_if_stmt(&self)null {
+	fn is_if_stmt(&self) -> bool { false }
+	fn as_if_stmt(&self) -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IfStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_labeled_stmt(&self)null { false }
-	fn as_labeled_stmt(&self)null {
+	fn is_labeled_stmt(&self) -> bool { false }
+	fn as_labeled_stmt(&self) -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LabeledStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_local_class_declaration_stmt(&self)null { false }
-	fn is_local_record_declaration_stmt(&self)null { false }
-	fn as_local_class_declaration_stmt(&self)null {
+	fn is_local_class_declaration_stmt(&self) -> bool { false }
+	fn is_local_record_declaration_stmt(&self) -> bool { false }
+	fn as_local_class_declaration_stmt(&self) -> crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LocalClassDeclarationStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn as_local_record_declaration_stmt(&self)null {
+	fn as_local_record_declaration_stmt(&self) -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LocalRecordDeclarationStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_return_stmt(&self)null { false }
-	fn as_return_stmt(&self)null {
+	fn is_return_stmt(&self) -> bool { false }
+	fn as_return_stmt(&self) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ReturnStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_switch_stmt(&self)null { false }
-	fn as_switch_stmt(&self)null {
+	fn is_switch_stmt(&self) -> bool { false }
+	fn as_switch_stmt(&self) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SwitchStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_synchronized_stmt(&self)null { false }
-	fn as_synchronized_stmt(&self)null {
+	fn is_synchronized_stmt(&self) -> bool { false }
+	fn as_synchronized_stmt(&self) -> crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SynchronizedStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_throw_stmt(&self)null { false }
-	fn as_throw_stmt(&self)null {
+	fn is_throw_stmt(&self) -> bool { false }
+	fn as_throw_stmt(&self) -> crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ThrowStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_try_stmt(&self)null { false }
-	fn as_try_stmt(&self)null {
+	fn is_try_stmt(&self) -> bool { false }
+	fn as_try_stmt(&self) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TryStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_unparsable_stmt(&self)null { false }
-	fn as_unparsable_stmt(&self)null {
+	fn is_unparsable_stmt(&self) -> bool { false }
+	fn as_unparsable_stmt(&self) -> crate::com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnparsableStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_while_stmt(&self)null { false }
-	fn as_while_stmt(&self)null {
+	fn is_while_stmt(&self) -> bool { false }
+	fn as_while_stmt(&self) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not WhileStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn if_assert_stmt(&self, action: &java::util::function::Consumer) { action.accept(self) }
-	fn if_block_stmt(&self, action: null)null {}
-	fn if_break_stmt(&self, action: null)null {}
-	fn if_continue_stmt(&self, action: null)null {}
-	fn if_do_stmt(&self, action: null)null {}
-	fn if_empty_stmt(&self, action: null)null {}
-	fn if_explicit_constructor_invocation_stmt(&self, action: null)null {}
-	fn if_expression_stmt(&self, action: null)null {}
-	fn if_for_stmt(&self, action: null)null {}
-	fn if_if_stmt(&self, action: null)null {}
-	fn if_labeled_stmt(&self, action: null)null {}
-	fn if_local_class_declaration_stmt(&self, action: null)null {}
-	fn if_local_record_declaration_stmt(&self, action: null)null {}
-	fn if_return_stmt(&self, action: null)null {}
-	fn if_switch_stmt(&self, action: null)null {}
-	fn if_synchronized_stmt(&self, action: null)null {}
-	fn if_throw_stmt(&self, action: null)null {}
-	fn if_try_stmt(&self, action: null)null {}
-	fn if_unparsable_stmt(&self, action: null)null {}
-	fn if_while_stmt(&self, action: null)null {}
+	fn if_block_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_break_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_continue_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_do_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_empty_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_explicit_constructor_invocation_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_expression_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_for_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_if_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_labeled_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_local_class_declaration_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_local_record_declaration_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_return_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_switch_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_synchronized_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_throw_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_try_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_unparsable_stmt(&self, action: &java::util::function::Consumer) {}
+	fn if_while_stmt(&self, action: &java::util::function::Consumer) {}
 	fn to_assert_stmt(&self) -> java::util::Optional { Optional::of(self) }
-	fn to_block_stmt(&self)null { Optional::empty() }
-	fn to_break_stmt(&self)null { Optional::empty() }
-	fn to_continue_stmt(&self)null { Optional::empty() }
-	fn to_do_stmt(&self)null { Optional::empty() }
-	fn to_empty_stmt(&self)null { Optional::empty() }
-	fn to_explicit_constructor_invocation_stmt(&self)null { Optional::empty() }
-	fn to_expression_stmt(&self)null { Optional::empty() }
-	fn to_for_stmt(&self)null { Optional::empty() }
-	fn to_if_stmt(&self)null { Optional::empty() }
-	fn to_labeled_stmt(&self)null { Optional::empty() }
-	fn to_local_class_declaration_stmt(&self)null { Optional::empty() }
-	fn to_local_record_declaration_stmt(&self)null { Optional::empty() }
-	fn to_return_stmt(&self)null { Optional::empty() }
-	fn to_switch_stmt(&self)null { Optional::empty() }
-	fn to_synchronized_stmt(&self)null { Optional::empty() }
-	fn to_throw_stmt(&self)null { Optional::empty() }
-	fn to_try_stmt(&self)null { Optional::empty() }
-	fn to_unparsable_stmt(&self)null { Optional::empty() }
-	fn to_while_stmt(&self)null { Optional::empty() }
-	fn is_for_each_stmt(&self)null { false }
-	fn as_for_each_stmt(&self)null {
+	fn to_block_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_break_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_continue_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_do_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_empty_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_explicit_constructor_invocation_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_expression_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_for_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_if_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_labeled_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_local_class_declaration_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_local_record_declaration_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_return_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_switch_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_synchronized_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_throw_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_try_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_unparsable_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn to_while_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn is_for_each_stmt(&self) -> bool { false }
+	fn as_for_each_stmt(&self) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ForEachStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_for_each_stmt(&self)null { Optional::empty() }
-	fn if_for_each_stmt(&self, action: null)null {}
-	fn is_yield_stmt(&self)null { false }
-	fn as_yield_stmt(&self)null {
+	fn to_for_each_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn if_for_each_stmt(&self, action: &java::util::function::Consumer) {}
+	fn is_yield_stmt(&self) -> bool { false }
+	fn as_yield_stmt(&self) -> crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not YieldStmt, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_yield_stmt(&self)null { Optional::empty() }
-	fn if_yield_stmt(&self, action: null)null {}
+	fn to_yield_stmt(&self) -> java::util::Optional { Optional::empty() }
+	fn if_yield_stmt(&self, action: &java::util::function::Consumer) {}
 }
 
 impl crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt for AssertStmt {

@@ -18,7 +18,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -27,7 +27,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -36,7 +36,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -45,7 +45,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -54,7 +54,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -63,7 +63,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -72,7 +72,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -81,7 +81,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -90,7 +90,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -99,7 +99,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -108,7 +108,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -117,7 +117,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -126,7 +126,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -135,7 +135,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -144,7 +144,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -153,7 +153,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -162,7 +162,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -171,7 +171,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
 	/// @param value     the value to add to the {@code toString}.
-	fn append(&self, buffer: null, field_name: null, value: null)null {
+	fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) {
 		self.append_field_start(buffer, field_name);
 		self.append_detail(buffer, field_name, value);
 		self.append_field_end(buffer, field_name);
@@ -179,7 +179,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// Appends to the {@code toString} the class name.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} whose name to output.
-	fn append_class_name(&self, buffer: null, object: null)null {
+	fn append_class_name(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if self.is_use_class_name() && object != null {
 			crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
 			if self.is_use_short_class_name() {
@@ -191,126 +191,126 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	}
 	/// Appends to the {@code toString} the content end.
 	/// @param buffer the {@link StringBuffer} to populate.
-	fn append_content_end(&self, buffer: null)null { buffer.append(&self.get_content_end()) }
+	fn append_content_end(&self, buffer: &java::lang::StringBuffer) { buffer.append(&self.get_content_end()) }
 	/// Appends to the {@code toString} the content start.
 	/// @param buffer the {@link StringBuffer} to populate.
-	fn append_content_start(&self, buffer: null)null { buffer.append(&self.get_content_start()) }
+	fn append_content_start(&self, buffer: &java::lang::StringBuffer) { buffer.append(&self.get_content_start()) }
 	/// Appends to the {@code toString} an {@link Object} value that has been detected to participate in a cycle. This implementation will print the standard
 	/// string value of the value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @since 2.2
-	fn append_cyclic_object(&self, buffer: null, field_name: null, value: null)null { ObjectUtils::identity_to_string(buffer, value) }
+	fn append_cyclic_object(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object) { ObjectUtils::identity_to_string(buffer, value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}.
-	fn append_detail(&self, buffer: null, field_name: null, value: null)null { buffer.append(value) }
+	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: bool) { buffer.append(value) }
 	/// Appends to the {@code toString} the end of data indicator.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} to build a {@code toString} for.
-	fn append_end(&self, buffer: null, object: null)null {
+	fn append_end(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if !self.is_field_separator_at_end() {
 			self.remove_last_field_separator(buffer);
 		}
@@ -320,14 +320,14 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// Appends to the {@code toString} the field end.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
-	fn append_field_end(&self, buffer: null, field_name: null)null { self.append_field_separator(buffer) }
+	fn append_field_end(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) { self.append_field_separator(buffer) }
 	/// Appends to the {@code toString} the field separator.
 	/// @param buffer the {@link StringBuffer} to populate.
-	fn append_field_separator(&self, buffer: null)null { buffer.append(&self.get_field_separator()) }
+	fn append_field_separator(&self, buffer: &java::lang::StringBuffer) { buffer.append(&self.get_field_separator()) }
 	/// Appends to the {@code toString} the field start.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
-	fn append_field_start(&self, buffer: null, field_name: null)null {
+	fn append_field_start(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) {
 		if self.is_use_field_names() && field_name != null {
 			buffer.append(field_name);
 			buffer.append(&self.get_field_name_value_separator());
@@ -336,7 +336,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// Appends the {@link System#identityHashCode(java.lang.Object)}.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} whose id to output.
-	fn append_identity_hash_code(&self, buffer: null, object: null)null {
+	fn append_identity_hash_code(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if self.is_use_identity_hash_code() && object != null {
 			crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
 			buffer.append('@');
@@ -358,7 +358,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @param detail    output detail or not.
-	fn append_internal(&self, buffer: null, field_name: null, value: null, detail: null)null {
+	fn append_internal(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, detail: bool) {
 		if crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(value instanceof Number || value instanceof Boolean || value instanceof Character) {
 			self.append_cyclic_object(buffer, field_name, value);
 			return;
@@ -379,13 +379,13 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				}
 			} else if value instanceof [i64; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [i64; _]);
+					.append_detail(buffer, field_name, value as [i64; _]);
 				} else {
 					.append_summary(buffer, field_name, value as [i64; _]);
 				}
 			} else if value instanceof [i32; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [i32; _]);
+					.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i32; _]);
 				}
@@ -393,19 +393,19 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				if detail {
 					.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i16; _]);
+					self.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
 					.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i8; _]);
+					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
 			} else if value instanceof [char; _] {
 				if detail {
 					self.append_detail(buffer, field_name, value as [char; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [char; _]);
+					self.append_summary(buffer, field_name, value as [char; _]);
 				}
 			} else if value instanceof [f64; _] {
 				if detail {
@@ -415,9 +415,9 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				}
 			} else if value instanceof [f32; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [f32; _]);
+					.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [f32; _]);
+					self.append_summary(buffer, field_name, value as [f32; _]);
 				}
 			} else if value instanceof [bool; _] {
 				if detail {
@@ -451,11 +451,11 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// </p>
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
-	fn append_null_text(&self, buffer: null, field_name: null)null { buffer.append(&self.get_null_text()) }
+	fn append_null_text(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) { buffer.append(&self.get_null_text()) }
 	/// Appends to the {@code toString} the start of data indicator.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @param object the {@link Object} to build a {@code toString} for.
-	fn append_start(&self, buffer: null, object: null)null {
+	fn append_start(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if object != null {
 			self.append_class_name(buffer, object);
 			self.append_identity_hash_code(buffer, object);
@@ -469,52 +469,52 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a summary of a {@code boolean} array.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
-	fn append_summary(&self, buffer: null, field_name: null, array: null)null { self.append_summary_size(buffer, field_name, array.length) }
+	fn append_summary(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) { self.append_summary_size(buffer, field_name, array.length) }
 	/// Appends to the {@code toString} a size summary.
 	/// <p>
 	/// The size summary is used to summarize the contents of {@link Collection}s, {@link Map}s and arrays.
@@ -528,7 +528,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param size      the size to append.
-	fn append_summary_size(&self, buffer: null, field_name: null, size: null)null {
+	fn append_summary_size(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, size: i32) {
 		buffer.append(&self.get_size_start_text());
 		buffer.append(size);
 		buffer.append(&self.get_size_end_text());
@@ -543,7 +543,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer        the {@link StringBuffer} to populate.
 	/// @param superToString the {@code super.toString()}.
 	/// @since 2.0
-	fn append_super(&self, buffer: null, super_to_string: null)null { self.append_to_string(buffer, super_to_string) }
+	fn append_super(&self, buffer: &java::lang::StringBuffer, super_to_string: &java::lang::String) { self.append_to_string(buffer, super_to_string) }
 	/// Appends to the {@code toString} another toString.
 	/// <p>
 	/// NOTE: It assumes that the toString has been created from the same ToStringStyle.
@@ -554,7 +554,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer   the {@link StringBuffer} to populate.
 	/// @param toString the additional {@code toString}.
 	/// @since 2.0
-	fn append_to_string(&self, buffer: null, to_string: null)null {
+	fn append_to_string(&self, buffer: &java::lang::StringBuffer, to_string: &java::lang::String) {
 		if to_string != null {
 			/* final */ let pos1: i32 = to_string.indexOf(&self.get_content_start()) + self.get_content_start().length();
 			/* final */ let pos2: i32 = to_string.lastIndexOf(&self.get_content_end());
@@ -597,7 +597,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// </p>
 	/// @param cls the {@link Class} to get the short name of.
 	/// @return the short name.
-	fn get_short_class_name(&self, cls: null)null { ClassUtils::get_short_class_name(cls) }
+	fn get_short_class_name(&self, cls: &java::lang::Class) -> java::lang::String { ClassUtils::get_short_class_name(cls) }
 	/// Gets the end text to output when a {@link Collection},
 	/// {@link Map} or {@link Array} size is output.
 	/// <p>This is output after the size value.</p>
@@ -643,7 +643,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// </p>
 	/// @param fullDetailRequest the detail level requested.
 	/// @return whether full detail is to be shown.
-	fn is_full_detail(&self, full_detail_request: null)null {
+	fn is_full_detail(&self, full_detail_request: &java::lang::Boolean) -> bool {
 		if full_detail_request == null {
 			return self.is_default_full_detail();
 		}
@@ -667,7 +667,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param fieldName the field name, typically not used as already appended.
 	/// @param array     the array to add to the {@code toString}, not {@code null}.
 	/// @since 2.0
-	fn reflection_append_array_detail(&self, buffer: null, field_name: null, array: null)null {
+	fn reflection_append_array_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &java::lang::Object) {
 		buffer.append(&self.get_array_start());
 		/* final */ let length: i32 = Array::getLength(array);
 		for i in 0..length {
@@ -678,7 +678,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// Remove the last field separator from the buffer.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
-	fn remove_last_field_separator(&self, buffer: null)null {
+	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
 		if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}

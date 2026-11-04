@@ -20,8 +20,8 @@ pub struct ChildTextElement {
 impl crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement for ChildTextElement {
 	fn expand(&self) -> java::lang::String { LexicalPreservingPrinter::print(self.child) }
 	fn is_token(&self, token_kind: i32) -> bool { false }
-	fn is_comment_token(&self)null { self.is_token(GeneratedJavaParserConstants.JAVADOC_COMMENT) || self.is_token(GeneratedJavaParserConstants.SINGLE_LINE_COMMENT) || self.is_token(GeneratedJavaParserConstants.MULTI_LINE_COMMENT) }
-	fn r#match(&self, text_element: null)null { self.equals(text_element) }
+	fn is_comment_token(&self) -> bool { self.is_token(GeneratedJavaParserConstants.JAVADOC_COMMENT) || self.is_token(GeneratedJavaParserConstants.SINGLE_LINE_COMMENT) || self.is_token(GeneratedJavaParserConstants.MULTI_LINE_COMMENT) }
+	fn r#match(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool { self.equals(text_element) }
 	fn is_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool { node == self.child }
 	fn is_literal(&self) -> bool { false }
 	fn is_white_space(&self) -> bool { false }
@@ -32,15 +32,15 @@ impl crate::com::github::javaparser::printer::lexicalpreservation::text_element:
 	fn is_identifier(&self) -> bool { false }
 	fn is_keyword(&self) -> bool { false }
 	fn is_primitive(&self) -> bool { false }
-	fn is_white_space_or_comment(&self)null { self.is_white_space() || self.is_comment() }
+	fn is_white_space_or_comment(&self) -> bool { self.is_white_space() || self.is_comment() }
 	fn is_child_of_class(&self, node_class: &java::lang::Class) -> bool { node_class.isInstance(self.child) }
-	fn is_child(&self)null { self.is_child_of_class(Node.class) }
+	fn is_child(&self) -> bool { self.is_child_of_class(Node.class) }
 	fn get_range(&self) -> java::util::Optional { self.child.get_range() }
 	/// Creates a {@link TextElementMatcher} that matches any TextElement with the same range as this TextElement.<br>
 	/// This can be used to curry another TextElementMatcher.<br>
 	/// e.g. {@code someTextElementMatcher.and(textElement.matchByRange());}
 	/// @return TextElementMatcher that matches any TextElement with the same Range
-	fn match_by_range(&self)null { |// harsh on that:
+	fn match_by_range(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher { |// harsh on that:
 	text_element: &TextElement| self.get_range().flatMap(|r1| text_element.get_range().map(r1::equals)).or_else(true) }
 }
 

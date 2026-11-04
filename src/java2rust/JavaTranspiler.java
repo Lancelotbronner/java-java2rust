@@ -154,10 +154,19 @@ public final class JavaTranspiler {
 	public void analyze() {
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		propagateSelfMut();
+		// Signatures are printed inside other items’ type-level blocks (an `impl <super> for <sub>`
+		// block re-prints the superclass’s methods, wherever that class was declared), so every
+		// item analyzes its members before any item analyzes its types: otherwise a superclass
+		// declared after its subclass renders `null` parameters and return types.
 		for (RustJar jar : crates) {
 			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
 			registry.printing = jar.name;
-			jar.analyze(this);
+			jar.analyzeMembers(this);
+		}
+		for (RustJar jar : crates) {
+			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
+			registry.printing = jar.name;
+			jar.analyzeTypes(this);
 			//TODO: infer dependencies between crates?
 		}
 	}

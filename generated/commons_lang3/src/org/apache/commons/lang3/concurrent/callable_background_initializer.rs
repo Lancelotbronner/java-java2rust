@@ -60,7 +60,12 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	fn close(&self) /* thrown(java.lang.Throwable | org.apache.commons.lang3.concurrent.ConcurrentException) */ {
 		if self.is_initialized() {
 			let r0 = 'try0: {
-				self.base.base.closer.accept(&self.get());
+				if let Err(e) = self.base.base.closer.accept(&match self.get() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}) {
+					return Err(e);
+				};
 				break 'try0 Ok(());
 			};
 			match r0 {

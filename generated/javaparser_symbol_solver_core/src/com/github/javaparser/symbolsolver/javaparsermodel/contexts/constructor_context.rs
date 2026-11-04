@@ -271,7 +271,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_method_like_declaration_context::AbstractMethodLikeDeclarationContext for ConstructorContext {
 	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		for parameter in self.base.base.wrapped_node.get_parameters() {
-			let sb: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(parameter, self.base.base.type_solver);
+			let sb: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(parameter, self.base.base.type_solver)?;
 			let symbol_reference: SymbolReference<? extends ResolvedValueDeclaration> = AbstractJavaParserContext::solve_with(sb, name);
 			if symbol_reference.is_solved() {
 				return symbol_reference;
@@ -292,7 +292,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	}
 	fn solve_symbol_as_value(&self, name: &java::lang::String) -> java::util::Optional {
 		for parameter in self.base.base.wrapped_node.get_parameters() {
-			let sb: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(parameter, self.base.base.type_solver);
+			let sb: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(parameter, self.base.base.type_solver)?;
 			let symbol_reference: Optional<Value> = self.solve_with_as_value(sb, name);
 			if symbol_reference.isPresent() {
 				// Perform parameter type substitution as needed

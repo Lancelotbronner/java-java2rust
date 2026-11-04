@@ -3310,7 +3310,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return .join(array, delimiter, 0, array.length);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3436,7 +3436,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
+		return .join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3695,7 +3695,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, separator, 0, array.length);
+		return .join(array, separator, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3856,7 +3856,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
+		return .join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.

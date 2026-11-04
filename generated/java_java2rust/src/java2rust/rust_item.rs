@@ -32,7 +32,8 @@ impl RustItem {
 		self.resolved = resolved;
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	/// /// Phase 1: this item’s statics, methods and fields.
+	pub fn analyze_members(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for field in self.statics {
 			field.analyze(transpiler);
 		}
@@ -45,6 +46,13 @@ impl RustItem {
 				field.analyze(transpiler);
 			}
 		}
+	}
+
+	/// /// Phase 2: the type-level analysis, which renders signature data phase 1
+	/// /// produced - an `impl <super> for <sub>` block re-prints another
+	/// /// item’s methods, so that item must be through phase 1 first (see
+	/// /// {@link JavaTranspiler.analyze}, which orders the phases crate-wide).
+	pub fn analyze_types(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.info.analyze(self, transpiler);
 	}
 

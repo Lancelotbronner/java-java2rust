@@ -26,23 +26,23 @@ pub struct Java22Validator {
 }
 
 impl crate::com::github::javaparser::ast::validator::validators::Validators for Java22Validator {
-	fn get_validators(&self)null { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators }
-	fn remove(&self, validator: null)null {
+	fn get_validators(&self) -> java::util::List { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators }
+	fn remove(&self, validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		if !self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.remove(validator) {
 			return Err(AssertionError::new("Trying to remove a validator that isn't there."));
 		}
 		return self;
 	}
-	fn replace(&self, old_validator: null, new_validator: null)null {
+	fn replace(&self, old_validator: &crate::com::github::javaparser::ast::validator::validator::Validator, new_validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		self.remove(old_validator)?;
 		self.add(new_validator);
 		return self;
 	}
-	fn add(&self, new_validator: null)null {
+	fn add(&self, new_validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.add(new_validator);
 		return self;
 	}
-	fn accept(&self, node: null, problem_reporter: null)null { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.forEach(|v| v.accept(node, problem_reporter)) }
+	fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.forEach(|v| v.accept(node, problem_reporter)) }
 }
 
 impl crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator for Java22Validator {

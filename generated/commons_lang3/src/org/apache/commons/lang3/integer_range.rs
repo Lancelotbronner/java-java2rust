@@ -19,7 +19,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Checks whether the specified element occurs within this range.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
-	fn contains(&self, element: null)null {
+	fn contains(&self, element: T) -> bool {
 		if element == null {
 			return false;
 		}
@@ -30,7 +30,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range contains the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn contains_range(&self, other_range: null)null {
+	fn contains_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -43,7 +43,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param element  the element to check for, not null.
 	/// @return -1, 0 or +1 depending on the element's location relative to the range.
 	/// @throws NullPointerException if {@code element} is {@code null}.
-	fn element_compare_to(&self, element: null)null {
+	fn element_compare_to(&self, element: T) -> i32 {
 		// Comparable API says throw NPE on null
 		Objects::requireNonNull(element, "element");
 		if self.is_after(element) {
@@ -59,7 +59,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// ignores any differences in the comparator.</p>
 	/// @param obj the reference object with which to compare.
 	/// @return true if this object is equal.
-	fn equals(&self, obj: null)null {
+	fn equals(&self, obj: &java::lang::Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -91,16 +91,16 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method never returns null. See {@link #isNaturalOrdering()}.</p>
 	/// @return the comparator being used, not null.
-	fn get_comparator(&self)null { self.base.base.comparator }
+	fn get_comparator(&self) -> java::util::Comparator { self.base.base.comparator }
 	/// Gets the maximum value in this range.
 	/// @return the maximum value in this range, not null.
-	fn get_maximum(&self)null { self.base.base.maximum }
+	fn get_maximum(&self) -> T { self.base.base.maximum }
 	/// Gets the minimum value in this range.
 	/// @return the minimum value in this range, not null.
-	fn get_minimum(&self)null { self.base.base.minimum }
+	fn get_minimum(&self) -> T { self.base.base.minimum }
 	/// Gets a suitable hash code for the range.
 	/// @return a hash code value for this object.
-	fn hash_code(&mut self)null {
+	fn hash_code(&mut self) -> i32 {
 		let mut result: i32 = self.base.base.hash_code;
 		if self.base.base.hash_code == 0 {
 			result = 17;
@@ -116,7 +116,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @return range representing the intersection of {@code this} and {@code other} ({@code this} if equal).
 	/// @throws IllegalArgumentException if {@code other} does not overlap {@code this}.
 	/// @since 3.0.1
-	fn intersection_with(&self, other: null)null {
+	fn intersection_with(&self, other: &crate::org::apache::commons::lang3::range::Range) -> crate::org::apache::commons::lang3::range::Range {
 		if !self.is_overlapped_by(other) {
 			return Err(IllegalArgumentException::new(&String::format("Cannot calculate intersection with non-overlapping range %s", other)));
 		}
@@ -130,7 +130,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Checks whether this range is after the specified element.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if this range is entirely after the specified element.
-	fn is_after(&self, element: null)null {
+	fn is_after(&self, element: T) -> bool {
 		if element == null {
 			return false;
 		}
@@ -141,7 +141,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely after the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_after_range(&self, other_range: null)null {
+	fn is_after_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -150,7 +150,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Checks whether this range is before the specified element.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if this range is entirely before the specified element.
-	fn is_before(&self, element: null)null {
+	fn is_before(&self, element: T) -> bool {
 		if element == null {
 			return false;
 		}
@@ -161,7 +161,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely before the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_before_range(&self, other_range: null)null {
+	fn is_before_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -170,7 +170,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Checks whether this range ends with the specified element.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
-	fn is_ended_by(&self, element: null)null {
+	fn is_ended_by(&self, element: T) -> bool {
 		if element == null {
 			return false;
 		}
@@ -180,7 +180,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method is the only way to check if a null comparator was specified.</p>
 	/// @return true if using natural ordering.
-	fn is_natural_ordering(&self)null { self.base.base.comparator == ComparableComparator::INSTANCE }
+	fn is_natural_ordering(&self) -> bool { self.base.base.comparator == ComparableComparator::INSTANCE }
 	/// Tests whether this range is overlapped by the specified range.
 	/// <p>Two ranges overlap if there is at least one element in common.</p>
 	/// <p>This method may fail if the ranges have two different comparators or element types.</p>
@@ -188,7 +188,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @return true if the specified range overlaps with this
 	/// range; otherwise, {@code false}.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_overlapped_by(&self, other_range: null)null {
+	fn is_overlapped_by(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -197,7 +197,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Tests whether this range starts with the specified element.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
-	fn is_started_by(&self, element: null)null {
+	fn is_started_by(&self, element: T) -> bool {
 		if element == null {
 			return false;
 		}
@@ -206,7 +206,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	fn to_string(&mut self)null {
+	fn to_string(&mut self) -> java::lang::String {
 		if self.base.base.to_string == null {
 			self.base.base.to_string = "[" + self.base.base.minimum + ".." + self.base.base.maximum + "]";
 		}
@@ -215,7 +215,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	fn to_string(&mut self)null {
+	fn to_string(&mut self) -> java::lang::String {
 		if self.base.base.to_string == null {
 			self.base.base.to_string = "[" + self.base.base.minimum + ".." + self.base.base.maximum + "]";
 		}

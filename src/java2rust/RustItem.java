@@ -47,7 +47,8 @@ public class RustItem {
 		this.resolved = resolved;
 	}
 
-	public void analyze(JavaTranspiler transpiler) {
+	/// Phase 1: this item’s statics, methods and fields.
+	public void analyzeMembers(JavaTranspiler transpiler) {
 		for (StaticInfo field : statics)
 			field.analyze(transpiler);
 		for (FunctionInfo method : methods)
@@ -56,6 +57,13 @@ public class RustItem {
 		if (anon == null)
 			for (FieldInfo field : fields)
 				field.analyze(transpiler);
+	}
+
+	/// Phase 2: the type-level analysis, which renders signature data phase 1
+	/// produced - an `impl <super> for <sub>` block re-prints another
+	/// item’s methods, so that item must be through phase 1 first (see
+	/// {@link JavaTranspiler.analyze}, which orders the phases crate-wide).
+	public void analyzeTypes(JavaTranspiler transpiler) {
 		info.analyze(this, transpiler);
 	}
 

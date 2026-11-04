@@ -1,18 +1,5 @@
 # Next Tasks
 
-## Bug: Some impl methods print `null` values
-
-See the diff from `generated/commons_lang3/src/org/apache/commons/lang3/builder/diff.rs` where these `null` obviously come from the transpiler.
-
-```diff
--	fn apply(&self, function: null)nullnull
-+	fn apply(&self, function: null)null { function.apply(&self.get_key(), &self.get_value()) }
-```
-
-It again seems like it was broken before-hand.
-
-Quantified: 4,922 parameters print `: null` and 10,398 `)null` occurrences — the parameter **and** the return type are missing, and the return type's text is swallowed into the body (`name_expr.rs:72` (`fn set_token_range(&mut self, token_range: null)null {`), `immutable_pair.rs:40` (`fn apply(&self, function: null)null { … }`)). Suspected chain: `TypeMapper.describe` (line 17) → `RustParam.analyze`/`toString` (24-26, 40) → `MethodInfo.toString` (line 150). stderr.log: yes, 7 lines read `Cannot analyze this constructor: 'CtClass' …`, and the same unknown type also prints as `-> /* Unsolved symbol : CtClass */ CtClass {` (`jar_type_solver.rs:266`).
-
 ## Bug: Some expressions lose their qualifiers
 
 Here are some diffs introduced in the last few patches, they've reverted to incorrect (and invalid Rust) expressions.

@@ -66,8 +66,45 @@ public class InheritanceTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
+	// Analysis order: an `impl <super> for <sub>` block re-prints the superclass
+	// signatures, so they must already be analyzed when the subclass is declared first —
+	// an unanalyzed signature prints `null` for its parameters and return type.
+	@Test
+	public void canConvertSubclassDeclaredBeforeItsSuperclass() {
+		String java = """
+			class B extends A { void g(); }
+			class A { int f(int x) { return x; } }
+			""";
+		String expected = """
+			trait B: A {
+				fn g(&self);
+			}
+
+			struct B;
+
+			impl A for B {
+				fn f(&self, x: i32) -> i32 { x }
+			}
+
+			impl B for B {
+				fn g(&self) {}
+			}
+
+			trait A {
+				fn f(&self, x: i32) -> i32;
+			}
+
+			struct A;
+
+			impl A for A {
+				fn f(&self, x: i32) -> i32 { x }
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
 	// Output decision: superclasses get a trait that subclasses implement
-	// (via supertraits); each class re-implements its ancestors' traits.
+	// (via supertraits); each class re-implements its ancestors’ traits.
 
 	@Test
 	public void canConvertClassWithDefaultMethods() {

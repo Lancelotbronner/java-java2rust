@@ -87,7 +87,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		return parent_context.solve_symbol(name);
 	}
-	fn solve_with_as_value(&self, symbol_declarator: null, name: null)null { super.solve_with_as_value(symbol_declarator, name) }
+	fn solve_with_as_value(&self, symbol_declarator: &javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator, name: &java::lang::String) -> java::util::Optional { super.solve_with_as_value(symbol_declarator, name) }
 	fn find_type_declarations(&self, opt_scope: &java::util::Optional) -> java::util::Collection {
 		if opt_scope.isPresent() {
 			let scope: Expression = opt_scope.get();
@@ -267,9 +267,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 }
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext for ForEachStatementContext {
-	fn solve_symbol_as_value(&self, name: null)null {
+	fn solve_symbol_as_value(&self, name: &java::lang::String) -> java::util::Optional {
 		// if we're in a multiple Variable declaration line (for ex: double a=0, b=a;)
-		let mut symbol_declarator: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(self.base.base.wrapped_node, self.base.base.type_solver);
+		let mut symbol_declarator: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(self.base.base.wrapped_node, self.base.base.type_solver)?;
 		let mut symbol_reference: Optional<Value> = self.solve_with_as_value(symbol_declarator, name);
 		if symbol_reference.isPresent() {
 			return symbol_reference;
@@ -309,7 +309,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 			let mut statement_index: i32 = position - 1;
 			while statement_index >= 0 {
 				let statement: Statement = node_with_stmt.get_statements().get(statement_index);
-				symbol_declarator = JavaParserFactory::get_symbol_declarator(statement, self.base.base.type_solver);
+				symbol_declarator = JavaParserFactory::get_symbol_declarator(statement, self.base.base.type_solver)?;
 				symbol_reference = self.solve_with_as_value(symbol_declarator, name);
 				if symbol_reference.isPresent() {
 					return symbol_reference;
@@ -347,7 +347,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 		return self.solve_symbol_in_parent_context(name)?;
 	}
 	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.solve_method_in_parent_context(name, arguments_types, false) }
-	fn get_introduced_type_patterns(&self)null { Collections::emptyList() }
+	fn get_introduced_type_patterns(&self) -> java::util::List { Collections::emptyList() }
 }
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::for_each_statement_context::ForEachStatementContext for ForEachStatementContext {

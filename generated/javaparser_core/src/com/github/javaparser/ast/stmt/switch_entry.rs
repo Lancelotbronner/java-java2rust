@@ -219,12 +219,12 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.child_nodes) }
-	fn add_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) {
+	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
@@ -282,7 +282,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -428,7 +428,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 		}
 	}
 	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -673,7 +673,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 		if !self.has_range() {
 			return Optional::empty();
 		}
-		if !self.get_range().get().contains(range) {
+		if !self.get_range().get().contains(range)? {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {

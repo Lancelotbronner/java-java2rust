@@ -239,7 +239,7 @@ impl GeneratedJavaParserBase {
 	/// Propagate expansion of the range on the right to the parent. This is necessary when the right border of the child
 	/// is determining the right border of the parent (i.e., the child is the last element of the parent). In this case
 	/// when we "enlarge" the child we should enlarge also the parent.
-	fn propagate_range_growth_on_right(&self, node: &mut crate::com::github::javaparser::ast::node::Node, end_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn propagate_range_growth_on_right(&self, node: &crate::com::github::javaparser::ast::node::Node, end_node: &crate::com::github::javaparser::ast::node::Node) {
 		if self.store_tokens {
 			node.get_parent_node().ifPresent(|node_parent| {
 				let is_child_on_the_right_border_of_parent: bool = node.get_token_range().get().get_end().equals(&node_parent.get_token_range().get().get_end());

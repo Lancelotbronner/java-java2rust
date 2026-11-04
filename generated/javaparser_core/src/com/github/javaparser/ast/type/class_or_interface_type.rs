@@ -187,12 +187,12 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.base.child_nodes) }
-	fn add_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) {
+	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.base.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.base.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
@@ -250,7 +250,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -392,7 +392,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		}
 	}
 	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -633,7 +633,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 		if !self.has_range() {
 			return Optional::empty();
 		}
-		if !self.get_range().get().contains(range) {
+		if !self.get_range().get().contains(range)? {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
@@ -666,17 +666,17 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 }
 
 impl crate::com::github::javaparser::ast::r#type::r#type::Type for ClassOrInterfaceType {
-	fn get_annotations(&self)null { self.base.base.annotations }
-	fn get_annotation(&self, i: null)null { self.get_annotations().get(i) }
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.base.annotations }
+	fn get_annotation(&self, i: i32) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.get_annotations().get(i) }
 	fn set_annotations(&self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType { super.set_annotations(annotations) as ClassOrInterfaceType }
 	/// Finds the element type, meaning: the type without ArrayTypes around it.
 	/// <p>
 	/// In "{@code int[] a[];}", the element type is int.
-	fn get_element_type(&self)null { self }
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::r#type::r#type::Type { self }
 	/*
 	     * returns the array level that is 0 for non array type.
 	     */
-	fn get_array_level(&self)null { 0 }
+	fn get_array_level(&self) -> i32 { 0 }
 	/*
 	     * Note that the internal forms of the binary names of object are used.
 	     * for example java/lang/Object
@@ -689,69 +689,69 @@ impl crate::com::github::javaparser::ast::r#type::r#type::Type for ClassOrInterf
 		self.get_type_arguments().ifPresent(|ta| str.append(&ta.stream().map(Type::asString).collect(&java::util::stream::Collectors::joining(",", "<", ">"))));
 		return str.toString();
 	}
-	fn is_array_type(&self)null { false }
-	fn as_array_type(&self)null {
+	fn is_array_type(&self) -> bool { false }
+	fn as_array_type(&self) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_or_interface_type(&self) -> bool { true }
 	fn as_class_or_interface_type(&self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType { self }
-	fn is_intersection_type(&self)null { false }
-	fn as_intersection_type(&self)null {
+	fn is_intersection_type(&self) -> bool { false }
+	fn as_intersection_type(&self) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntersectionType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_primitive_type(&self)null { false }
-	fn as_primitive_type(&self)null {
+	fn is_primitive_type(&self) -> bool { false }
+	fn as_primitive_type(&self) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PrimitiveType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_reference_type(&self)null { true }
-	fn as_reference_type(&self)null { self }
-	fn is_type_parameter(&self)null { false }
-	fn as_type_parameter(&self)null {
+	fn is_reference_type(&self) -> bool { true }
+	fn as_reference_type(&self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType { self }
+	fn is_type_parameter(&self) -> bool { false }
+	fn as_type_parameter(&self) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeParameter, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_union_type(&self)null { false }
-	fn as_union_type(&self)null {
+	fn is_union_type(&self) -> bool { false }
+	fn as_union_type(&self) -> crate::com::github::javaparser::ast::r#type::union_type::UnionType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnionType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_unknown_type(&self)null { false }
-	fn as_unknown_type(&self)null {
+	fn is_unknown_type(&self) -> bool { false }
+	fn as_unknown_type(&self) -> crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnknownType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_void_type(&self)null { false }
-	fn as_void_type(&self)null {
+	fn is_void_type(&self) -> bool { false }
+	fn as_void_type(&self) -> crate::com::github::javaparser::ast::r#type::void_type::VoidType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VoidType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn is_wildcard_type(&self)null { false }
-	fn as_wildcard_type(&self)null {
+	fn is_wildcard_type(&self) -> bool { false }
+	fn as_wildcard_type(&self) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not WildcardType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_array_type(&self, action: null)null {}
+	fn if_array_type(&self, action: &java::util::function::Consumer) {}
 	fn if_class_or_interface_type(&self, action: &java::util::function::Consumer) { action.accept(self) }
-	fn if_intersection_type(&self, action: null)null {}
-	fn if_primitive_type(&self, action: null)null {}
-	fn if_reference_type(&self, action: null)null { action.accept(self) }
-	fn if_type_parameter(&self, action: null)null {}
-	fn if_union_type(&self, action: null)null {}
-	fn if_unknown_type(&self, action: null)null {}
-	fn if_void_type(&self, action: null)null {}
-	fn if_wildcard_type(&self, action: null)null {}
+	fn if_intersection_type(&self, action: &java::util::function::Consumer) {}
+	fn if_primitive_type(&self, action: &java::util::function::Consumer) {}
+	fn if_reference_type(&self, action: &java::util::function::Consumer) { action.accept(self) }
+	fn if_type_parameter(&self, action: &java::util::function::Consumer) {}
+	fn if_union_type(&self, action: &java::util::function::Consumer) {}
+	fn if_unknown_type(&self, action: &java::util::function::Consumer) {}
+	fn if_void_type(&self, action: &java::util::function::Consumer) {}
+	fn if_wildcard_type(&self, action: &java::util::function::Consumer) {}
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedType.class) }
-	fn to_array_type(&self)null { Optional::empty() }
+	fn to_array_type(&self) -> java::util::Optional { Optional::empty() }
 	fn to_class_or_interface_type(&self) -> java::util::Optional { Optional::of(self) }
-	fn to_intersection_type(&self)null { Optional::empty() }
-	fn to_primitive_type(&self)null { Optional::empty() }
-	fn to_reference_type(&self)null { Optional::of(self) }
-	fn to_type_parameter(&self)null { Optional::empty() }
-	fn to_union_type(&self)null { Optional::empty() }
-	fn to_unknown_type(&self)null { Optional::empty() }
-	fn to_void_type(&self)null { Optional::empty() }
-	fn to_wildcard_type(&self)null { Optional::empty() }
-	fn is_var_type(&self)null { false }
-	fn as_var_type(&self)null {
+	fn to_intersection_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_primitive_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_reference_type(&self) -> java::util::Optional { Optional::of(self) }
+	fn to_type_parameter(&self) -> java::util::Optional { Optional::empty() }
+	fn to_union_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_unknown_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_void_type(&self) -> java::util::Optional { Optional::empty() }
+	fn to_wildcard_type(&self) -> java::util::Optional { Optional::empty() }
+	fn is_var_type(&self) -> bool { false }
+	fn as_var_type(&self) -> crate::com::github::javaparser::ast::r#type::var_type::VarType {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VarType, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_var_type(&self)null { Optional::empty() }
-	fn if_var_type(&self, action: null)null {}
+	fn to_var_type(&self) -> java::util::Optional { Optional::empty() }
+	fn if_var_type(&self, action: &java::util::function::Consumer) {}
 }
 
 impl crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType for ClassOrInterfaceType {
