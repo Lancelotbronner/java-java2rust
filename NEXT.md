@@ -149,22 +149,45 @@ enclosing-type segments from member paths. stderr.log: not reported.
 
 ## Finding: `generated/stderr.log` is not reproducible launch to launch
 
-Measured 2026-11-05 with **no code change between two runs** of the tracked route
-(`mvn -q compile exec:java`): the first printed 1,337 lines / 1,004 `Cannot resolve this
-call of` lines / 237 `several overloads` lines, the second 1,343 / 1,010 / 243. The set of line
-**wordings is identical** — `cut -c1-66 | sort -u` on the two logs diffs empty — so only *which
-nodes get reported* moves, and only inside the resolution-failure families. The generated sources
-drift too: those two runs diffed 317 files (2,120 insertions / 2,117 deletions) against the same
-HEAD, the second 313 files (2,117 / 2,106); the run1-vs-run2 file set itself was not captured,
-so "a few files" is the strongest claim those measurements support.
+Measured 2026-11-05 with **no code change between two runs**, on both routes. Tracked route
+(`mvn -q compile exec:java`): 1,337 lines / 1,004 `Cannot resolve this call of` lines / 237
+`several overloads` lines, then 1,343 / 1,010 / 243. Direct route, at the same unchanged
+`43a65da`: 1,347 / 247 then 1,339 / 239. The drift belongs to the run, not to how it was launched.
 
-Suspected cause, **not verified**: report order follows javaparser resolution attempts whose order
-depends on iteration over declaration objects with no `hashCode` of their own, and a print-time resolution
-that caches (or gives up) in one launch can do the opposite in the next. Print-only changes (a comment,
-the member-path fix) move the same families.
+Measured line by line (`sort -u` + `comm -23`/`comm -13` over whole lines), **every** one-sided
+line sits in the `Cannot resolve this call of 'm' (N argument(s)): several overloads match
+these arguments …` family — 28 + 34 one-sided lines on the tracked route, 36 + 28 on the direct
+one — while every other line is identical between launches (1,100 of the direct route's
+`stderr.log`; the two `exec:java` captures share their 2,149 non-family lines, maven noise among
+them). Everything outside that family is stable; the family alone is not a usable count.
+(The earlier "wordings are identical, `cut -c1-66 | sort -u` diffs empty" was an artifact: char
+66 lands *inside the file path* of a jar-sourced line, so that recipe never compared a position
+or a message. The earlier 317/313-file numbers were each launch diffed against the committed
+snapshot, so they carried the task's own diff; a launch-to-launch pair of `generated/` trees is
+compared below instead.)
 
-What that means for the workflow in this file: every `generated/` diff carries ~200 log lines and a
-few source lines the task did not cause; read a line-count change as signal only when a diagnostic
-**family appears that was previously empty** or the movement is well outside ~11 lines; re-run the
-same tree before attributing a count to a change in `src/`.
+The generated sources drift for the same reason, and that pair is now captured: two direct launches
+of one unchanged HEAD write `generated/` trees differing in **3 `.rs` files** (4 with `stderr.log`)
+— `array_utils.rs` puts the trailing `?` on a different `insert(0, array, element)` in each launch,
+and `command_line.rs` plus `jar_type_solver.rs` reverse the two names inside a `/* thrown(…) */`
+comment on two `fn new` lines each.
+
+The thrown-list order is a **verified** cause: `FunctionInfo.thrown` is a `HashSet<ResolvedType>`
+(`src/java2rust/FunctionInfo.java:21`) and javaparser's resolved types hash by identity, while
+`ConstructorInfo.render` joins that set straight away (`src/java2rust/ConstructorInfo.java:54-56`)
+and `MethodInfo.render`'s identical chain sorts it first (`src/java2rust/MethodInfo.java:81-86`) —
+which is why only `fn new(…)` lines flip, and why one `.sorted()` there would close that half of
+the drift. The `?` half stays open.
+
+What remains **unverified** is why an ambiguous call resolves in one launch and not the next: report
+order follows javaparser's resolution attempts, which iterate over declaration objects with no
+`hashCode` of their own, and a print-time resolution that caches (or gives up) in one launch can
+do the opposite in the next. Print-only changes (a comment, the member-path fix) move the same
+families.
+
+What that means for the workflow in this file: every `generated/` diff carries ~60 one-sided `stderr.log`
+lines and 3 `.rs` files the task did not cause; read a line-count change as signal only when a
+diagnostic **family appears that was previously empty**, or the movement is well outside ~11 lines
+and **not** a count inside the ambiguous-overload family; re-run the same tree before attributing a
+count to a change in `src/`.
 

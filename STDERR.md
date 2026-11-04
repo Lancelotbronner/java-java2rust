@@ -261,7 +261,11 @@ it is the solver's wording, not ours, and it still stops short of the reason (se
 
 ### Generated output depends on what was analysed earlier in the run
 
-Two runs of the same build are byte-identical, but changing an unrelated file of *this* project — itself in the
+Two runs of the same build are near-byte-identical — measured later the same day, two launches of one
+unchanged HEAD through the direct recipe differ in 3 `.rs` files: `array_utils.rs` moves a trailing
+`?` and two `fn new` lines reverse their `/* thrown(…) */` order (the thrown-list order comes from `FunctionInfo.thrown`'s `HashSet` printed unsorted by
+`ConstructorInfo.render` — full numbers and the rest of the drift analysis in `NEXT.md`) — but changing an unrelated file
+of *this* project — itself in the
 corpus — moved 12 `commons_lang3` files between `ArrayUtils::clone(input)` and `ArrayUtils.clone(input)` (the
 `::`/`.` choice comes from `resolved.isStatic()` in `RustVisitor.visit(MethodCallExpr)`; the dot form is the unresolved
 fallback). The shared `CombinedTypeSolver` + `TranspilerTypeSolver` state spans crates, so a crate's output is not a
@@ -304,19 +308,24 @@ as diagnostics, so `stderr.log` moved by one line (-1 overall, -1 unresolvable c
 `array_utils.rs` keeps its 46 `ArrayUtils::clone(` paths. Measured with the same recipe on
 both trees: the direct route went 1,334 -> 1,330 lines / 1,001 -> 997 call lines and the
 `mvn -q compile exec:java` route that writes the tracked snapshot went 1,333 -> 1,332 /
-1,000 -> 999. **The route itself moves the count** — two byte-identical HEAD runs of the
-direct recipe both print 1,334, while that same HEAD measured 1,333 through `exec:java`, and
+1,000 -> 999. **The route itself moves the count** — two launches of the direct recipe at one HEAD both
+printed 1,334 that afternoon (a later pair at an unchanged HEAD gave 1,347 then 1,339 — the drift below),
+while that same HEAD measured 1,333 through `exec:java`, and
 the gap is not a fixed offset (HEAD: direct 1 higher; after the fix: direct 2 lower). It is
 the same phase-interaction effect as the analyze-order row: the call graph and the printer
 share one message wording (quick win 7), so whether a node is reported at analysis time or
 at print time — and therefore which `<Type>#<member>` prefix and which duplicate survives
 `Diagnostics`' dedup — depends on what the run printed around it. Always compare a change
-route to route — and expect a few lines of drift *inside* one route: two launches of
-the same code, with no edit between them, regenerated 1,337 then 1,343 lines through
-`exec:java` (call-of 1,004 then 1,010, "several overloads" 237 then 243), while the
-set of line wordings stayed identical. The tracked `generated/stderr.log` is not
-reproducible launch to launch; only a family that was previously empty, or a
-movement outside that drift, is signal.
+route to route — and expect drift *inside* one route: two launches of the same code, with
+no edit between them, regenerated 1,337 then 1,343 lines through `exec:java` (call-of
+1,004 then 1,010, "several overloads" 237 then 243) and 1,347 then 1,339 through the direct
+recipe at one unchanged `43a65da`, so the drift belongs to the run, not to the route. Measured
+over whole lines (`sort -u` + `comm -23`/`comm -13`), **every** one-sided line is in the
+"several overloads match these arguments" family — 28 + 34 one-sided lines on the tracked route,
+36 + 28 on the direct one — while all other lines are identical between launches (2,149 of the `exec:java` capture, maven noise
+among them, and 1,100 of the direct route's `stderr.log`). Everything the log says outside that family is stable and the
+family's own count is not usable: only a family that was previously empty, or a movement outside
+the rest of that band and never a count of ambiguous calls, is signal.
 
 The corpus itself, not the log, is where that fix shows: 111 lines in 32 files carried a
 `::crate::` root spliced behind a scope, and 0 lines in 0 files do now; the `generated/`
@@ -446,7 +455,7 @@ and `pretty_print_visitor.rs:728`, javaparser's own printer printing the operato
 correct output for that corpus — the rest being doc-comment prose carried from Java sources and
 `stderr.log` lines. The `)?,` propagation markers are unchanged (412 occurrences in 191 files) and
 `array_utils.rs` keeps its 46 `ArrayUtils::clone(` paths. `stderr.log` 1,332 -> 1,343 with **no
-family added**: the set of line wordings is identical on both trees, only positions and counts moved
+family added**: both trees carry the same diagnostic families, only positions and counts moved
 inside the call-of (999 -> 1,010) and "several overloads" (232 -> 243) families — and that spread is the
 launch-to-launch drift measured directly (the same code, no edit between runs, gave 1,337 / 1,004 / 237
 first). Covered by `PatternSwitchTest`: canPrintAnInstanceOfAsTheJavaCrateFunction,
