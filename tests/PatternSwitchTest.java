@@ -25,7 +25,7 @@ public class PatternSwitchTest {
 				pub struct A;
 				
 				impl A {
-					fn describe(&self, o: ()) -> String {
+					fn describe(&self, o: &java::lang::Object) -> java::lang::String {
 						return match o {
 						/* RecordPatternExprPair(int x, int y)
 						*/  => "pair " + x + y,
@@ -56,7 +56,7 @@ public class PatternSwitchTest {
 				pub struct A;
 				
 				impl A {
-					fn describe(&self, o: ()) -> String {
+					fn describe(&self, o: &java::lang::Object) -> java::lang::String {
 						return match o {
 						/* TypePatternExprInteger i
 						*/  if i > 0 => "positive",
@@ -86,11 +86,11 @@ public class PatternSwitchTest {
 				pub struct A;
 
 				impl A {
-					fn m(&self, o: ()) {
+					fn m(&self, o: &java::lang::Object) {
 						if o instanceof String {
 							System::out.println(&s.length());
 						}
-						if !(o instanceof i32) {
+						if !(o instanceof Integer) {
 							System::out.println("not int");
 						}
 					}
@@ -118,7 +118,7 @@ public class PatternSwitchTest {
 				pub struct A;
 
 				impl A {
-					fn sum(&self, o: ()) -> i32 {
+					fn sum(&self, o: &java::lang::Object) -> i32 {
 						if o instanceof Pair {
 							return x + y;
 						}

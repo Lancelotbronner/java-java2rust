@@ -39,7 +39,7 @@ public class LambdaTest {
 
 			impl A {
 				fn process(&self) {
-					let f: Function<i32, i32> = |x| x * 2;
+					let f: Function<Integer, Integer> = |x| x * 2;
 				}
 			}
 			""";
@@ -84,15 +84,15 @@ public class LambdaTest {
 				}
 				""", """
 				pub struct A {
-					s: /* Java */ java::util::function::Supplier /**/ = || "x",
-					c: /* Java */ java::util::function::Consumer /**/ = |v| System::out.println(v),
-					p: /* Java */ java::util::function::Predicate /**/ = |x| x.isEmpty(),
-					b: /* Java */ java::util::function::BiFunction /**/ = |x, y| x + y,
+					s: java::util::function::Supplier = || "x",
+					c: java::util::function::Consumer = |v| System::out.println(v),
+					p: java::util::function::Predicate = |x| x.isEmpty(),
+					b: java::util::function::BiFunction = |x, y| x + y,
 					conv: crate::Converter = |x| "n" + x,
 				}
 
 				trait Converter {
-					fn convert(&self, x: i32) -> String;
+					fn convert(&self, x: i32) -> java::lang::String;
 				}""");
 	}
 
@@ -145,8 +145,8 @@ public class LambdaTest {
 				}
 
 				impl A {
-					fn m(&self) -> i32 {
-						let s: Supplier<i32> = || {
+					fn m(&mut self) -> i32 {
+						let s: Supplier<Integer> = || {
 							self.x = 1;
 							return self.x;
 						};

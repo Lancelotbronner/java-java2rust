@@ -12,9 +12,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ImportPackageTest {
 
 	// TODO: the expectation drops the field initializers (E0658 field defaults; a
-	// constructor is pending) and restores the type parameter the generator drops
-	// (Vec -> Vec<String>). `List::of` / `StringWriter::new()` and the `java::...`
-	// paths are unresolved names: the name-mapping design (see Coverage.md).
+	// constructor is pending). The JDK types print as `java::...` crate paths with
+	// their type parameters dropped (a generics gap); `List::of` /
+	// `StringWriter::new()` keep the JDK crate model's factory/constructor shapes.
 	@Test
 	public void canConvertPackageAndImportsToRust() {
 		Java2Rust.assertConversion(
@@ -33,8 +33,8 @@ public class ImportPackageTest {
 				use java::io::StringWriter;
 				
 				pub struct A {
-					l: Vec<String>,
-					w: /* Java */ java::io::StringWriter /**/,
+					l: java::util::List,
+					w: java::io::StringWriter,
 				}""");
 	}
 

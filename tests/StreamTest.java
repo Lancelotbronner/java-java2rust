@@ -19,7 +19,7 @@ public class StreamTest {
 				pub struct A;
 				
 				impl A {
-					fn out(&self) -> Vec<String> {
+					fn out(&self) -> java::util::List {
 						return List::of("a", "b", "c").stream().filter(|s| s.length() > 0).map(|s| s + "!").collect(&Collectors::toList());
 					}
 				}""");

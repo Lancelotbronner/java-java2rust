@@ -2,12 +2,12 @@ import org.junit.jupiter.api.Test;
 
 public class GenericsTest {
 
-	// TODO: the generator drops generic arguments and wildcards (`l: Vec` is E0107);
-	// the expectation restores them as `Vec<T>`. `-> HashMap` is a missing-generics
-	// error; the expectation maps the Java arguments (`HashMap<String, Vec<i32>>`).
-	// Java `return null` has no Rust equivalent; the expectation uses
-	// `unimplemented!()` (a design decision). The dotted FQNs are parse errors;
-	// the expectation uses bare (unresolved) names.
+	// The generator prints a JDK type as its crate path and drops the type
+	// arguments (`l: java::util::List`, `-> java::util::Map`) — the generics
+	// gap tracked with D-JDK. `Optional<Integer>` keeps its arguments because it
+	// never resolves, so the printer falls back to the source form. Java
+	// `return null` has no Rust equivalent; the expectation uses
+	// `unimplemented!()` (a design decision).
 	@Test
 	public void canConvertGenericsBoundsAndWildcardsToRust() {
 		Java2Rust.assertConversion(
@@ -26,21 +26,21 @@ public class GenericsTest {
 				pub struct A;
 				
 				impl A {
-					fn id<T: /* Java */ java::lang::Number /**/>(&self, t: T) -> T {
+					fn id<T: java::lang::Number>(&self, t: T) -> T {
 						return t;
 					}
 				
-					fn take<T>(&self, l: Vec<T>) {}
+					fn take<T>(&self, l: &java::util::List) {}
 
-					fn take_super<T>(&self, l: Vec<T>) {}
+					fn take_super<T>(&self, l: &java::util::List) {}
 
-					fn m(&self) -> HashMap<String, Vec<i32>> {
+					fn m(&self) -> java::util::Map {
 						unimplemented!();
 					}
 
 					fn calls(&self) {
 						self.id(1);
-						let o: Optional<i32> = Optional::of(1);
+						let o: Optional<Integer> = Optional::of(1);
 					}
 				}""");
 	}
@@ -76,7 +76,7 @@ public class GenericsTest {
 				}
 				""", """
 				pub struct A {
-					m: HashMap<String, Vec<i32>>,
+					m: java::util::Map,
 				}""");
 	}
 

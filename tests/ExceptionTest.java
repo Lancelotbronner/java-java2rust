@@ -298,8 +298,8 @@ public class ExceptionTest {
 	}
 	// TODO: the generator wraps the two resource `let`s in a parenthesized
 	// expression (a parse error); the expectation uses a block so the resources
-	// drop at its end. `in` is a Rust keyword; the expectation renames it to
-	// `in_` (a keyword-escaping convention is a design decision). The FQNs are
+	// drop at its end. `in` is a Rust keyword; the generator escapes it as the
+	// raw identifier `r#in`. The FQNs are
 	// parse errors; the bare names are unresolved (E0433). The rethrow arm is
 	// invalid in an `i32` fn; the expectation drops it.
 	@Test
@@ -321,8 +321,8 @@ public class ExceptionTest {
 		impl A {
 			fn m(&self) -> i32 {
 				let r0 = 'try0: {
-					{ let in_: Reader = StringReader::new("a");
-					let out: Writer = StringWriter::new(); out.write(&in_.toString()); }
+					{ let r#in: Reader = StringReader::new("a");
+					let out: Writer = StringWriter::new(); out.write(&r#in.toString()); }
 					break 'try0 Ok(());
 				};
 				match r0 {

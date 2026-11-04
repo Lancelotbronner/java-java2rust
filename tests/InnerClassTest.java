@@ -109,7 +109,7 @@ public class InnerClassTest {
 			pub struct A;
 
 			impl A {
-				fn m(&self, o: ()) -> () {
+				fn m(&self, o: &java::lang::Object) -> java::lang::Object {
 					return Anon::new(o);
 				}
 			}
@@ -117,7 +117,7 @@ public class InnerClassTest {
 			struct Anon;
 
 			impl Anon {
-				pub fn to_string(&self) -> String {
+				pub fn to_string(&self) -> java::lang::String {
 					return "anon";
 				}
 			}""";

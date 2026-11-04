@@ -39,7 +39,7 @@ public class NameTest {
 		struct A;
 
 		impl A {
-			fn method_m_is(&self) -> String {}
+			fn method_m_is(&self) -> java::lang::String {}
 		}
 		""";
 		Java2Rust.assertConversion(java, expected);

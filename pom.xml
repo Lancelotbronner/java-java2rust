@@ -80,6 +80,10 @@
                         <argument>com.github.javaparser:javaparser-core:3.28.2</argument>
                         <argument>--maven</argument>
                         <argument>org.apache.commons:commons-lang3:3.20.0</argument>
+                        <argument>--maven</argument>
+                        <argument>com.github.javaparser:javaparser-symbol-solver-core:3.28.2</argument>
+                        <argument>--maven</argument>
+                        <argument>info.picocli:picocli:4.7.7</argument>
                     </arguments>
                 </configuration>
             </plugin>

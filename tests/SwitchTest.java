@@ -19,7 +19,7 @@ public class SwitchTest {
 			struct A;
 			
 			impl A {
-				fn day_name(&self, day: i32) -> String {
+				fn day_name(&self, day: i32) -> java::lang::String {
 					match day {
 						1 => "Monday",
 						2 => "Tuesday",
@@ -122,7 +122,7 @@ public class SwitchTest {
 				pub struct A;
 
 				impl A {
-					fn switch_string(&self, s: String) -> i32 {
+					fn switch_string(&self, s: &java::lang::String) -> i32 {
 						match s {
 							"a" => 1,
 							_ => 0,
@@ -150,7 +150,7 @@ public class SwitchTest {
 				pub struct A;
 
 				impl A {
-					gen fn m(&self, s: String) -> i32 {
+					gen fn m(&self, s: &java::lang::String) -> i32 {
 						return match s {
 							"a" => yield 1,
 							_ => 0,

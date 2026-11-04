@@ -101,7 +101,7 @@ public class ExpressionTest {
 			struct A;
 			
 			impl A {
-				fn greet(&self, name: String) {
+				fn greet(&self, name: &java::lang::String) {
 					System::out.println("Hello, " + name + "!");
 				}
 			}

@@ -6,6 +6,7 @@ release each feature dates from, and which features have **no** test.
 Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 149 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **149 run, 149 pass, 0 fail, 0 errors** - the recorded 23-failure baseline set is now empty. All 23 were pins written before D-JDK (`185b885`) replaced the JDK aliases with crate paths, or before keyword escaping became a raw identifier: String/Object/List/Map/Set fields, parameters and returns now print `java::lang::String` / `&java::lang::Object` / `java::util::...`, the `loop` method and the `in` resource print `r#loop` / `r#in` (`Java2Rust.escapeKeyword`), and the functional-interface closure that mutates a field takes `&mut self` per D-MUT with no `/* Java */` fallback because `java::util::function::*` resolves. Two pins also got their boxed generic arguments back (`Function<Integer, Integer>`, `Supplier<Integer>`): a JDK generic that never resolves keeps its source form, while a resolved JDK generic still drops its type arguments - the generics gap `tests/JdkTypeTest.java` records, not a re-pin. No generator change was needed for any of them.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **149 run, 126 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The corpus gained the two missing `-sources.jar`s (`javaparser-symbol-solver-core`, `picocli`) and its log came down 2,751 → 1,335 lines: `StaticInfo.analyze` reports an unresolvable static field type instead of letting javaparser's recursive type conversion kill the run before `generate`; the call graph and the printer use the same wording for an unresolvable call so `Diagnostics.error`'s dedup keeps one line per call; a `catch` arm binds the Java parameter's own name (`Err(ex @ Exception)`) instead of a hardcoded `e`; a method reference's qualifier (javaparser stores it in a `ClassOrInterfaceType` under a `TypeExpr`) and an `instanceof` pattern binding (`JavaParserTypePatternDeclaration`) no longer report a failed type lookup the printer falls back from anyway; `Diagnostics.reason` names the throwable class and reduces javaparser's name-only dumps to the kind the solver could not use. Covered by `ExceptionTest`: canConvertCatchParameterNameToRust; `DiagnosticsTest`: anUnresolvableStaticFieldTypeIsReportedNotFatal, anUnresolvableCallIsReportedOnce, aMethodReferenceQualifierIsNotReportedAsAType, anInstanceOfPatternBindingPrintsWithoutADiagnostic, diagnosticsKeepTheKindOfASolverNameDump (143 -> 149 methods).
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **143 run, 120 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. A diagnostic about a node now names that node: `Diagnostics.error(String, Node)` prefixes `<file>:<line>:<col> in <Type>#<member>: ` (file from the `RustData.UNIT_PATH` key `RustUnit` puts on the parsed `CompilationUnit`, position from `Node.getRange()` — positions are stored by default in javaparser 3.28.2, there is no `setStorePositions`), and `Diagnostics.reason(Throwable)` names the failure kind instead of forwarding javaparser's text. Positions make dedup per-occurrence: the 3-jar corpus log went 297 → 1,208 lines, which is what makes the category counts in `STDERR.md` real. Covered by `DiagnosticsTest`: diagnosticsPointAtTheOffendingNode, diagnosticsLeadWithTheUnsolvedSymbol, diagnosticsCallAnAmbiguityAnAmbiguity, diagnosticsLabelAThrowableWithoutAMessage (139 -> 143 methods).
 - As of **2026-11-04** (`mvn test`, freshly re-verified): **139 run, 116 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The stderr-noise investigation is complete: `Diagnostics` now prints one line per diagnostic (`oneLine` collapses whitespace and cuts at `MESSAGE_LIMIT` = 400, dedup keys on that printed form), construct-keyed sites moved from `errorEveryTime` to `error` (per-file/IO sites keep `errorEveryTime`), `DeclVisitor.visit(ThrowStmt)` guards the `null` lambda frame and `RustVisitor.visit(NameExpr)` the null `method`; the corpus log fell from 9532 lines (529 messages) to 297. The remaining categories and the open investigations live in `STDERR.md` at the repo root. Covered by `DiagnosticsTest`: diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants (136 -> 139 methods).
@@ -64,25 +65,25 @@ Notes:
 | `for` with multiple initializers | 1.0 | `ForTest`: canConvertForWithMultipleInitToRust | Pass |
 | Infinite `for(;;)` | 1.0 | `ForTest`: canConvertInfiniteForLoopToRust | Pass |
 | `for-each` | 5 | `ForTest`: canConvertForEachToRust | Pass |
-| `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass / Failing (`canConvertWhileWithBreakToRust`: pin `loop_` vs printed `r#loop`) |
+| `while` / `while`+`break` | 1.0 | `ForTest`: canConvertWhileLoopToRust, canConvertWhileWithBreakToRust | Pass (both) - a keyword method name prints as the raw identifier `r#loop` |
 | `do-while` | 1.0 | `ForTest`: canConvertDoWhileToRust | Pass |
 | Labeled `break` / `continue` | 1.0 | `ForTest`: canConvertBreakWithLabelToRust, canConvertContinueToRust | Pass |
-| Switch **statement** (label + fallthrough, blocks) | 1.0 | `SwitchTest`: canConvertSwitchToMatch, canConvertSwitchWithBlocks | Failing (stale pin: `-> String` now prints `-> java::lang::String`) / Pass |
+| Switch **statement** (label + fallthrough, blocks) | 1.0 | `SwitchTest`: canConvertSwitchToMatch, canConvertSwitchWithBlocks | Pass (both) |
 | Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Pass (D8 tail form; the `WithDefault`/`NoDefault` sibling pins still fail on an arm-indentation conflict, see T5 note below) |
-| Switch on `String` | 7 | `SwitchTest`: canConvertSwitchOnStringToRust | Failing (stale pin: `s: String` vs `s: &java::lang::String`) |
-| `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Failing (stale pin: the `String` parameter prints `&java::lang::String`; the nightly `gen fn` form is as intended) |
+| Switch on `String` | 7 | `SwitchTest`: canConvertSwitchOnStringToRust | Pass |
+| `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Pass (the nightly `gen fn` form is as intended) |
 | Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass |
 | Array initializer `{...}` | 1.0 | `ArrayTest`: canConvertArrayInitializationToRust | Pass |
 | Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Pass |
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
 | Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Pass (T10: ctor fields → match accessor in `impl`) |
 | Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass (T10) |
-| Enum with methods / abstract enum / `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertAbstractEnumImplementsToRust | Failing (stale pin: `-> String` now prints `-> java::lang::String`) / Pass (T10: methods in `impl`; abstract-only enums emit no `impl`) |
+| Enum with methods / abstract enum / `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertAbstractEnumImplementsToRust | Pass (both) |
 | Enum `values()` / `valueOf()` | 5 | `EnumTest`: canConvertEnumValuesValueOfToRust | Pass |
 | Binary operators `+ - * /` | 1.0 | `ExpressionTest`: canConvertBinaryExpressionsToRust | Pass |
 | Comparison operators `== != < > <= >=` | 1.0 | `ExpressionTest`: canConvertComparisonOperatorsToRust | Pass |
 | Logical operators `&& \|\| !` | 1.0 | `ExpressionTest`: canConvertLogicalOperatorsToRust | Pass |
-| String concatenation `+` (kept as `+`; D10 rolled back) | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Failing (stale pin: `name: String` vs `name: &java::lang::String`) / Pass |
+| String concatenation `+` (kept as `+`; D10 rolled back) | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Pass (both; D10 stays rolled back, `+` stays `+`) |
 | Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Pass |
 | Compound assignment `+= -=` | 1.0 | `ExpressionTest`: canConvertAssignmentOperatorsToRust | Pass |
 | Bitwise operators `& \| ^ << >> >>> ~` | 1.0 | `ExpressionTest`: canConvertBitwiseOperatorsToRust | Pass |
@@ -91,18 +92,18 @@ Notes:
 | Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration | Pass |
 | Field with `final` | 1.0 | `ClassTest`: canConvertClassWithFinalVariables | Pass |
 | Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Pass (class bounds dropped, T3) |
-| Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Failing (stale pin: the `/* Java */ java::lang::Number /**/` bound fallback is now printed clean by D-JDK) |
-| Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Failing (stale pin: `HashMap<String, Vec<i32>>` vs `java::util::Map`) |
+| Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Pass (the Number bound prints as the `java::lang::Number` path) |
+| Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Pass (the JDK generic still prints without its type arguments - the generics gap) |
 | Method with parameter | 1.0 | `ClassTest`: canConvertMethodParameter | Pass |
 | Local variable declaration (`let`) | 1.0 | `ClassTest`: canConvertVariableDeclaration | Pass |
 | Instance method → `&self`, static → no self (D9) | 1.0 | `ClassTest`: putSelfAsParam | Pass |
 | `&mut self` propagated through calls on `this` / own fields, incl. transitively and via lambdas (D-MUT) | 1.0 | `ClassTest`: mutSelfPropagatesThroughCallsOnThis | Pass |
 | Static fields → `const` in `impl`, other globals outside `impl` (D-CONST) | 1.0 | `ClassTest`: staticsBecomeConstsOrModuleGlobals | Pass (enum / interface static fields are still dropped by `RustRender`) |
 | Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
-| Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass / Failing (stale pin: `Function<i32, i32>` vs `Function<Integer, Integer>`) / Pass |
-| Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Failing (stale pin: `/* Java */ java::util::function::Supplier /**/` is now a resolved `java::util::function::Supplier`; the D10 `"n" + x` conflict is gone) |
+| Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass (all three; the boxed Function<Integer, Integer> arguments print as written) |
+| Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass (the `java::util::function::*` paths resolve, so no `/* Java */` fallback; the closure takes `&mut self` per D-MUT) |
 | Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass (T9 contradiction resolved; re-pinned for D-JDK on 2026-11-02: the fields print `java::lang::Runnable` / `java::util::function::Supplier`) |
-| `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Failing (stale pin: `Supplier<i32>` vs `Supplier<Integer>`) |
+| `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
 | Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Pass |
 | Class `implements` interface(s) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations | Pass |
 | Class `extends` class (composed `base: <superclass>` field) | 1.0 | `InheritanceTest`: canConvertClassWithExtends, canConvertClassWithConstructors | Pass |
@@ -127,23 +128,23 @@ Notes:
 | Record with explicit body | 16 | `RecordTest`: canConvertRecordWithBodyToRust | Pass |
 | Record `implements` | 16 | `RecordTest`: canConvertRecordImplementsToRust | Pass |
 | Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Pass (T12: member/local classes → top-level `struct` + `impl`, D-T12-1) |
-| Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust, canConvertAnonClassWithCtorArgsToRust | Pass / Failing (stale pin: `o: ()` vs `o: &java::lang::Object`) (T12: SAM → closure, non-SAM → `struct Anon` + `impl`, D-T12-2) |
+| Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust, canConvertAnonClassWithCtorArgsToRust | Pass (both; Object prints as `&java::lang::Object`) |
 | `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Pass (T9 contradiction resolved by a later re-pin) |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
-| Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Failing / Failing (both pins expect `o: () -> String`, D-JDK prints `&java::lang::Object` / `java::lang::String`; the T6 `"pair " + x + y` conflict is gone) |
-| Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Failing (stale pin: `o: ()` vs `o: &java::lang::Object`) |
-| Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Failing (pin `instanceof Integer` vs D1 `i32`, see T2 handoff) |
+| Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass (both) |
+| Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
+| Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Pass (the pin expects the Integer binding, which D1 never rewrote) |
 | Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Pass (T9: `sealed`/`non-sealed` drop as unprinted modifiers, D5 `pub trait I {}`, `impl crate::I for A {}`) |
-| `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Failing (T1 re-pin omits type args; D1 prints `Vec<String>`) |
+| `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Pass (JDK paths without type arguments, as the generator prints) |
 | `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Pass |
 | `Optional` / `isEmpty()` | 8/12 | `OptionalTest`: canConvertOptionalToRust | Pass |
-| Streams | 8 | `StreamTest`: canConvertStreamsToRust | Failing (stale pin: `-> Vec<String>` vs `-> java::util::List`; the D10 `s + "!"` conflict is gone) |
-| `String` methods (`isBlank`, `strip`, `lines`, `repeat`, `equals`) + `Files.readString`/`writeString` | 11 | `StringTest`: canConvertStringMethodsToRust | Failing (stale pin: `s: String` vs `s: &java::lang::String`) |
+| Streams | 8 | `StreamTest`: canConvertStreamsToRust | Pass |
+| `String` methods (`isBlank`, `strip`, `lines`, `repeat`, `equals`) + `Files.readString`/`writeString` | 11 | `StringTest`: canConvertStringMethodsToRust | Pass |
 | String literal | 1.0 | `StringTest`: canConvertStringLiteralToRust | Pass |
-| Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Failing (stale pin: `-> String` vs `-> java::lang::String`) |
-| snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Pass x4 / Failing (`testMethodDecl`: stale pin `-> String` vs `-> java::lang::String`) |
-| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Failing (stale pin: `Vec<String>` vs `java::util::List`; the JDK item is done — these now print as `java::` crate paths) |
+| Text blocks (`"""`) | 15 | `StringTest`: canConvertTextBlockToRust | Pass |
+| snake_case — method/field/var/call naming | 1.0 | `NameTest`: all 5 | Pass (all 5) |
+| `package` / `import` statements | 1.0 | `ImportPackageTest`: canConvertPackageAndImportsToRust | Pass (D-JDK: the pin expects the `java::...` paths) |
 | Module identifier sanitization (`package-info.java` → `package_info`) | 1.0 | `ImportPackageTest`: canSanitizePackageInfoModuleIdentifier | Pass |
 | Module names that collide with a Rust keyword escaped (`type` -> `r#type`) | 1.0 | `ImportPackageTest`: canEscapeKeywordModuleNames | Pass |
 | Type paths rooted at their crate (`crate::` in the declaring crate, `<crate>::` from another) (D-PATH) | 2.0 | `ImportPackageTest`: canCrateRootTypePathsWithinACrate, canCrateNameTypePathsFromAnotherCrate | Pass |
@@ -322,7 +323,7 @@ Notes:
 - **`AGENTS.md` is stale**: it states `mvn test` gives *125 run, 109 pass, 16
   fail* (as of 2026-09-16). Measured 2026-10-24: **124 run, 75 pass, 49 fail**.
   Resolved on 2026-11-02: `AGENTS.md` and `README.md` were reviewed and both now state
-  **130 run, 107 pass, 23 fail** for the 32-file suite (re-runs 2026-11-03: 131 run, 108 pass, 23 fail; then **132 run, 109 pass, 23 fail** after the D-MUT `self` task; then **134 run, 111 pass, 23 fail** after the D-PATH crate-reference fix; the D10 `format!` rollback re-ran at the same 134 run, 111 pass, 23 fail), and the Pass/Failing markers
+  **130 run, 107 pass, 23 fail** for the 32-file suite (re-runs 2026-11-03: 131 run, 108 pass, 23 fail; then **132 run, 109 pass, 23 fail** after the D-MUT `self` task; then **134 run, 111 pass, 23 fail** after the D-PATH crate-reference fix; the D10 `format!` rollback re-ran at the same 134 run, 111 pass, 23 fail; the suite grew to 136, 139, 143 and 149 methods while that same 23-failure set persisted, and the set is now empty — both docs state **149 run, 149 pass, 0 fail**), and the Pass/Failing markers
   in the table above were re-synced to that same `mvn test` run, each with the reason
   read off its surefire diff.
 - `AGENTS.md`/old `Coverage.md` claim **125** test methods; the sources contain

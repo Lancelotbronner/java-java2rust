@@ -67,7 +67,7 @@ public class StringTest {
 				pub struct A;
 
 				impl A {
-					fn m(&self, s: String) /* thrown(java.io.IOException) */ {
+					fn m(&self, s: &java::lang::String) /* thrown(java.io.IOException) */ {
 						let b: bool = s.isBlank();
 						let t: String = s.strip();
 						let lines: i64 = s.lines().count();
@@ -97,7 +97,7 @@ public class StringTest {
 				pub struct A;
 
 				impl A {
-					fn m(&self) -> String {
+					fn m(&self) -> java::lang::String {
 						let s: String = r#"
 						line1
 						line2

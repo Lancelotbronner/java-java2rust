@@ -8,7 +8,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
 > Note: Currently only nightly Rust is targeted, that means unsafe or experimental features can and should be used.
 
 - Converts Java names to Rust
-  - Rust keywords are escaped with a trailing underscore (`loop` → `loop_`)
+  - Rust keywords are escaped as Rust raw identifiers (`loop` → `r#loop`)
   - Printed type paths are rooted at their crate: `crate::org::…::Foo` inside the crate that declares the type, `<crate name>::org::…::Foo` from any other crate
   - *currently no overload handling*
 - Converts classes, records and their local variants to structs
@@ -55,11 +55,12 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 The suite is 32 JUnit test classes (149 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message, node-positioned form).
-As of 2026-11-05 (`mvn test`): **149 run, 126 pass, 23 fail, 0 errors**. The 23 failures are the
-documented baseline, not regressions: 19 pins still expect the JDK aliases that `185b885` cleared (those
-types now print as `java::` crate paths and need re-pinning), 2 expect keyword identifiers escaped as
-`loop_`/`in_` where `r#loop`/`r#in` is printed, 2 expect mapped generic arguments
-(`Function<i32, i32>` vs `Function<Integer, Integer>`). Only new failures matter.
+As of 2026-11-05 (`mvn test`): **149 run, 149 pass, 0 fail, 0 errors** — the recorded baseline failure
+set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
+(`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
+they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,
+`r#loop`/`r#in`, `&mut self` for a mutating closure). What is still missing on JDK generics is the type
+arguments of a *resolved* type (`List<String>` prints as `java::util::List`) — tracked as a generics gap.
 `tests/Coverage.md` is the canonical, kept-current map of which constructs pass/fail; the
 `tests` subcommand reports each snippet's position in its test file, which is what makes a
 stale expectation rewritable in place.

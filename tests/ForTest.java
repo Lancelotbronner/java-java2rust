@@ -260,9 +260,8 @@ public class ForTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// TODO: `loop` is a Rust keyword; the method name is a parse error as emitted.
-	// The expectation suffixes it with `_` (a keyword-escaping convention is a
-	// design decision).
+	// `loop` is a Rust keyword; the generator escapes the method name as the
+	// raw identifier `r#loop`, so the expectation matches the emitted name.
 	@Test
 	public void canConvertWhileWithBreakToRust() {
 		String java = """
@@ -280,7 +279,7 @@ public class ForTest {
 			struct A;
 
 			impl A {
-				fn loop_(&self) {
+				fn r#loop(&self) {
 					let mut i: i32 = 0;
 					while i < 10 {
 						i += 1;

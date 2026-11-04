@@ -91,11 +91,11 @@ public class EnumTest {
 			}
 			
 			impl Color {
-				pub fn desc(&self) -> String {
+				pub fn desc(&self) -> java::lang::String {
 					return "c";
 				}
 
-				pub fn find(s: String) -> Color {
+				pub fn find(s: &java::lang::String) -> Color {
 					return Color::Red
 				}
 			}
