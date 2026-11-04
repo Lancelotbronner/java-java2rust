@@ -9,12 +9,13 @@ use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolExceptio
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserEnumConstantDeclaration;
-use javaparser_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserFieldDeclaration;
-use javaparser_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserParameterDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserEnumConstantDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserFieldDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserParameterDeclaration;
 use javaparser_core::com::github::javaparser::quality::NotNull;
-use javaparser_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserVariableDeclaration;
-use javaparser_core::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionEnumConstantDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserVariableDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserTypePatternDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionEnumConstantDeclaration;
 use commons_lang3::org::apache::commons::lang3::StringUtils;
 use commons_lang3::org::apache::commons::lang3::Strings;
 use commons_lang3::org::jspecify::annotations::Nullable;
@@ -945,7 +946,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(t @ Throwable) => {
 				return -1;
 			},
 			Err(_) => {
@@ -972,8 +973,8 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
-				self.transpiler.diagnostics.error(&"In printEnumConstant: %s".formatted(&t.getLocalizedMessage()));
+			Err(t @ Throwable) => {
+				self.transpiler.diagnostics.error(&"Cannot find the enum this constant belongs to: %s".formatted(&Diagnostics::reason(t)));
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -1042,7 +1043,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			};
 			match r0 {
 				Err(e @ Throwable) => {
-					self.transpiler.diagnostics.error(&"In printResource: %s".formatted(&e.getLocalizedMessage()));
+					self.transpiler.diagnostics.error(&"Cannot resolve this resource's type: %s".formatted(&Diagnostics::reason(e)), v);
 				},
 				Err(_) => (),
 				Ok(_) => (),
@@ -1254,7 +1255,7 @@ impl RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(t @ Throwable) => {
 				return false;
 			},
 			Err(_) => {

@@ -94,7 +94,7 @@ impl ConstructorUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NoSuchMethodException) => {// ignore
+			Err(ignored @ NoSuchMethodException) => {// ignore
 			},
 			Err(_) => (),
 			Ok(_) => {

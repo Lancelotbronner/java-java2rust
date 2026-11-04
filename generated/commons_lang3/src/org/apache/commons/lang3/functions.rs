@@ -199,7 +199,7 @@ impl Functions {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(t @ Throwable) => {
 				break 'try0 Err(crate::org::apache::commons::lang3::functions::Functions::rethrow(t)?);
 			},
 			Err(_) => (),
@@ -219,7 +219,7 @@ impl Functions {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(t @ Throwable) => {
 				break 'try0 Err(crate::org::apache::commons::lang3::functions::Functions::rethrow(t)?);
 			},
 			Err(_) => (),
@@ -265,7 +265,7 @@ impl Functions {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(t @ Throwable) => {
 				break 'try0 Err(crate::org::apache::commons::lang3::functions::Functions::rethrow(t)?);
 			},
 			Err(_) => (),

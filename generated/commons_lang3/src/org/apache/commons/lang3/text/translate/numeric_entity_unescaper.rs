@@ -63,7 +63,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ NumberFormatException) => {
+				Err(nfe @ NumberFormatException) => {
 					return 0;
 				},
 				Err(_) => {
@@ -122,7 +122,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ NumberFormatException) => {
+				Err(nfe @ NumberFormatException) => {
 					return 0;
 				},
 				Err(_) => {
@@ -181,7 +181,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ NumberFormatException) => {
+				Err(nfe @ NumberFormatException) => {
 					return 0;
 				},
 				Err(_) => {

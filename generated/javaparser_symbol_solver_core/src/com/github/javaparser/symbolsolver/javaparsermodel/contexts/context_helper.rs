@@ -1,0 +1,22 @@
+use javaparser_core::com::github::javaparser::resolution::Context;
+use javaparser_core::com::github::javaparser::resolution::MethodUsage;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::core::resolution::MethodUsageResolutionCapability;
+use java::util::List;
+use java::util::Optional;
+
+/// @author Federico Tomassetti
+pub struct ContextHelper;
+
+impl ContextHelper {
+	fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::context_helper::ContextHelper {// prevent instantiation
+	}
+
+	pub fn solve_method_as_usage(type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional {
+		if type_declaration instanceof MethodUsageResolutionCapability {
+			return (type_declaration as MethodUsageResolutionCapability).solve_method_as_usage(name, arguments_types, invokation_context, type_parameters);
+		}
+		return Err(UnsupportedOperationException::new(&type_declaration.toString()));
+	}
+}

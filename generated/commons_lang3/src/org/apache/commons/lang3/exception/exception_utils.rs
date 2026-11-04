@@ -190,7 +190,7 @@ impl ExceptionUtils {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ ReflectiveOperationException) => {// exception ignored
+					Err(ignored @ ReflectiveOperationException) => {// exception ignored
 					},
 					Err(_) => (),
 					Ok(_) => {

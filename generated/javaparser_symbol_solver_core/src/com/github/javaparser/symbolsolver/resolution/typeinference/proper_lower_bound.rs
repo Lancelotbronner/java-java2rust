@@ -1,0 +1,46 @@
+use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+
+/// @author Federico Tomassetti
+pub struct ProperLowerBound {
+	inference_variable: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable,
+	proper_type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+}
+
+impl ProperLowerBound {
+	pub fn new(inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, proper_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::proper_lower_bound::ProperLowerBound {
+		self.inferenceVariable = inference_variable;
+		self.properType = proper_type;
+	}
+
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
+		if self == o {
+			return true;
+		}
+		if o == null || self.getClass() != o.getClass() {
+			return false;
+		}
+		let that: ProperLowerBound = o as ProperLowerBound;
+		if !self.inference_variable.equals(that.inferenceVariable) {
+			return false;
+		}
+		return self.proper_type.equals(that.properType);
+	}
+
+	pub fn hash_code(&self) -> i32 {
+		let mut result: i32 = self.inference_variable.hash_code();
+		result = 31 * result + self.proper_type.hashCode();
+		return result;
+	}
+
+	pub fn to_string(&self) -> java::lang::String {
+		return "ProperLowerBound{" + "inferenceVariable=" + self.inference_variable + ", properType=" + self.proper_type + '}';
+	}
+
+	pub fn get_inference_variable(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+		return self.inference_variable;
+	}
+
+	pub fn get_proper_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		return self.proper_type;
+	}
+}

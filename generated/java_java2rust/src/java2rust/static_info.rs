@@ -38,12 +38,41 @@ impl StaticInfo {
 		self.id = self.resolved.declaring_type().get_id() + "." + declarator.get_name_as_string();
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
-		self.rustType = transpiler.typeMapper.describe(&self.resolved.get_type())?;
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		self.rustType = self.describe_type(transpiler);
 		if self.java.get_initializer().isPresent() {
 			self.rustInitializer = transpiler.describe(&self.java.get_initializer().get());
 		}
 		self.isConst = self.promotable(transpiler);
+	}
+
+	/// /// The static's type in Rust. javaparser converts a field type's arguments recursively
+	/// /// and throws when one of them is unknown, so the solver's answer is taken inside a
+	/// /// catch: the run keeps going, the crate is still generated, and the field falls back
+	/// /// to the type as printed from the AST.
+	fn describe_type(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
+		let r0 = 'try0: {
+			return match transpiler.typeMapper.describe(&self.resolved.get_type()) {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			};
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ Throwable) => {
+				transpiler.diagnostics.error(&"Cannot resolve the declared type of this static field: %s".formatted(&Diagnostics::reason(e)), self.java);
+				return transpiler.typeMapper.describe(&self.java.get_type());
+			},
+			Err(_) => {
+				return transpiler.typeMapper.describe(&self.java.get_type());
+			},
+			Ok(_) => {
+				return match transpiler.typeMapper.describe(&self.resolved.get_type()) {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				};
+			}
+		}
 	}
 
 	/// /// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it
@@ -118,7 +147,7 @@ impl StaticInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(t @ Throwable) => {
 				unimplemented!();
 			},
 			Err(_) => {

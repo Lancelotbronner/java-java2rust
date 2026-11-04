@@ -1,8 +1,12 @@
+use javaparser_core::com::github::javaparser::ast::CompilationUnit;
 use javaparser_core::com::github::javaparser::ast::DataKey;
+use javaparser_core::com::github::javaparser::ast::Node;
 use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::InitializerDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
+use java::nio::file::Path;
+use commons_lang3::org::jspecify::annotations::Nullable;
 
 /// /// Keys and accessors for the Rust info attached to Java AST nodes.
 /// /// javaparser stores node data in an identity-keyed map, so each kind of
@@ -29,6 +33,12 @@ impl RustData {
 	pub fn static_field(node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::java2rust::static_info::StaticInfo {
 		return node.find_data(self.STATIC)?.orElse(null);
 	}
+
+	/// /// The source file of the unit a node belongs to, or null for a node the
+	/// /// transpiler built itself instead of parsing.
+	pub fn unit_path(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::nio::file::Path {
+		return node.find_compilation_unit().flatMap(|unit: &CompilationUnit| unit.find_data(self.UNIT_PATH)?).orElse(null);
+	}
 }
 
 pub static METHOD: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
@@ -42,3 +52,5 @@ pub static FIELD: javaparser_core::com::github::javaparser::ast::data_key::DataK
 pub static STATIC: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
 
 pub static ANON_NAME: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+
+pub static UNIT_PATH: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();

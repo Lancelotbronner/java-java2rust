@@ -96,7 +96,7 @@ impl CharSequenceTranslator {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(ioe @ IOException) => {
 				// this should never ever happen while writing to a StringWriter
 				break 'try0 Err(RuntimeException::new(ioe));
 			},
@@ -314,7 +314,7 @@ impl UnicodeUnescaper {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ NumberFormatException) => {
+					Err(nfe @ NumberFormatException) => {
 						break 'try0 Err(IllegalArgumentException::new("Unable to parse unicode value: " + unicode, nfe));
 					},
 					Err(_) => (),

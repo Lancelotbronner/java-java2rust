@@ -237,7 +237,7 @@ impl MemberUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ SecurityException) => {// Ignore in favor of subsequent IllegalAccessException
+				Err(ignored @ SecurityException) => {// Ignore in favor of subsequent IllegalAccessException
 				},
 				Err(_) => (),
 				Ok(_) => {

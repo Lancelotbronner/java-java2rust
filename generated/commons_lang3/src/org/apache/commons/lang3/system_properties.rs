@@ -2201,7 +2201,7 @@ impl SystemProperties {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ SecurityException) => {
+			Err(ignore @ SecurityException) => {
 				// + "'; the SystemUtils property value will default to null.");
 				return default_if_absent.get();
 			},

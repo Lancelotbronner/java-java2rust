@@ -1,0 +1,55 @@
+use javaparser_core::com::github::javaparser::ast::Node;
+use javaparser_core::com::github::javaparser::ast::body::AnnotationMemberDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::Expression;
+use javaparser_core::com::github::javaparser::resolution::Context;
+use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedAnnotationMemberDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFactory;
+use java::util::Optional;
+
+/// @author Federico Tomassetti
+pub struct JavaParserAnnotationMemberDeclaration {
+	wrapped_node: javaparser_core::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration,
+	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+}
+
+impl JavaParserAnnotationMemberDeclaration {
+	pub fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return self.wrapped_node;
+	}
+
+	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_annotation_member_declaration::JavaParserAnnotationMemberDeclaration {
+		self.wrappedNode = wrapped_node;
+		self.typeSolver = type_solver;
+	}
+
+	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
+		return self.wrapped_node.get_default_value().orElse(null);
+	}
+
+	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		return JavaParserFacade::get(self.type_solver).convert(&self.wrapped_node.get_type(), &self.get_context());
+	}
+
+	pub fn get_name(&self) -> java::lang::String {
+		return self.wrapped_node.get_name_as_string();
+	}
+
+	fn get_context(&self) -> javaparser_core::com::github::javaparser::resolution::context::Context {
+		return JavaParserFactory::get_context(self.wrapped_node, self.type_solver)?;
+	}
+
+	pub fn to_ast(&self) -> java::util::Optional {
+		return Optional::of(self.wrapped_node);
+	}
+}
+
+impl crate::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration for JavaParserAnnotationMemberDeclaration {}
+
+impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserAnnotationMemberDeclaration {}
+
+impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserAnnotationMemberDeclaration {}
+
+impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserAnnotationMemberDeclaration {}

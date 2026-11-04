@@ -3404,7 +3404,7 @@ impl GeneratedJavaParserTokenManager {
 						break 'try1 Ok(());
 					};
 					match r1 {
-						Err(e @ IOException) => {},
+						Err(e1 @ IOException) => {},
 						Err(_) => (),
 						Ok(_) => (),
 					}
@@ -3424,7 +3424,7 @@ impl GeneratedJavaParserTokenManager {
 					break 'try2 Ok(());
 				};
 				match r2 {
-					Err(e @ IOException) => {
+					Err(e1 @ IOException) => {
 						EOFSeen = true;
 						error_after = if cur_pos <= 1 { "" } else { self.input_stream.get_image() };
 						if self.cur_char == '\n' || self.cur_char == '\r' {

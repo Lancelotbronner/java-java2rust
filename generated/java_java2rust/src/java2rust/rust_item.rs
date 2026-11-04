@@ -32,9 +32,9 @@ impl RustItem {
 		self.resolved = resolved;
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for field in self.statics {
-			field.analyze(transpiler)?;
+			field.analyze(transpiler);
 		}
 		for method in self.methods {
 			method.analyze(transpiler);

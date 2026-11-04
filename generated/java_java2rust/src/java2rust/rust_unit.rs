@@ -28,6 +28,9 @@ impl RustUnit {
 		self.path = path;
 		self.pkg = pkg;
 		self.java = java;
+		// The parsed unit carries its file, so a diagnostic about any node in it
+		// can name the source the node was printed from.
+		java.get_result().ifPresent(|unit: &CompilationUnit| unit.set_data(RustData::UNIT_PATH, path));
 	}
 
 	pub fn preanalyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

@@ -127,7 +127,7 @@ impl crate::org::apache::commons::lang3::concurrent::atomic_safe_initializer::At
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ Throwable) => {
+					Err(t @ Throwable) => {
 						// Allow retry on failure; otherwise callers spin forever.
 						self.factory.set(null);
 						// Rethrow preserving original semantics: unchecked as-is, checked wrapped.

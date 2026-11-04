@@ -4,8 +4,8 @@ use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::cache::Cache;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use javaparser_core::com::github::javaparser::symbolsolver::cache::GuavaCache;
-use javaparser_core::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::cache::GuavaCache;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
 use javaparser_core::com::github::javaparser::utils::SourceZip;
 use javaparser_core::com::google::common::cache::CacheBuilder;
 use commons_lang3::org::apache::commons::lang3::StringUtils;
@@ -61,7 +61,7 @@ impl SourceZipTypeSolver {
 		if td == null {
 			return SymbolReference::unsolved();
 		}
-		return SymbolReference.solved(&JavaParserFacade.get(self).get_type_declaration(td));
+		return SymbolReference::solved(&JavaParserFacade::get(self).get_type_declaration(td));
 	}
 
 	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {

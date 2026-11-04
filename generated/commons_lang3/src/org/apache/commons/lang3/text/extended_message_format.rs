@@ -338,7 +338,7 @@ impl ExtendedMessageFormat {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(e @ NumberFormatException) => {// we've already ensured only digits, so unless something
+						Err(ignored @ NumberFormatException) => {// we've already ensured only digits, so unless something
 						// outlandishly large was specified we should be okay.
 						},
 						Err(_) => (),

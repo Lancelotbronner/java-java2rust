@@ -140,7 +140,7 @@ impl MethodUtils {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(e @ NoSuchMethodException) => {/* 
+						Err(ignored @ NoSuchMethodException) => {/* 
 	                     * Swallow, if no method is found after the loop then this method returns null.
 	                     */ 
 						},

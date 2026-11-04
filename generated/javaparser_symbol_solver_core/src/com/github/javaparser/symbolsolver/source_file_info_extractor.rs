@@ -1,0 +1,219 @@
+use javaparser_core::com::github::javaparser::StaticJavaParser::parse;
+use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
+use java::util::Comparator::comparing;
+use javaparser_core::com::github::javaparser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::ast::CompilationUnit;
+use javaparser_core::com::github::javaparser::ast::ImportDeclaration;
+use javaparser_core::com::github::javaparser::ast::Node;
+use javaparser_core::com::github::javaparser::ast::PackageDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::expr::Expression;
+use javaparser_core::com::github::javaparser::ast::expr::MethodCallExpr;
+use javaparser_core::com::github::javaparser::ast::stmt::Statement;
+use javaparser_core::com::github::javaparser::ast::stmt::SwitchEntry;
+use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
+use java::io::IOException;
+use java::io::PrintStream;
+use java::nio::file::FileVisitResult;
+use java::nio::file::Files;
+use java::nio::file::Path;
+use java::nio::file::SimpleFileVisitor;
+use java::nio::file::attribute::BasicFileAttributes;
+use java::util::ArrayList;
+use java::util::List;
+
+/// Resolves resolvable nodes from one or more source files, and reports the results.
+/// It is mainly intended as an example usage of JavaSymbolSolver.
+/// @author Federico Tomassetti
+pub struct SourceFileInfoExtractor {
+	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	successes: i32 = 0,
+	failures: i32 = 0,
+	unsupported: i32 = 0,
+	print_file_name: bool = true,
+	out: java::io::PrintStream = System::out,
+	err: java::io::PrintStream = System::err,
+	verbose: bool = false,
+}
+
+impl SourceFileInfoExtractor {
+	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::source_file_info_extractor::SourceFileInfoExtractor {
+		self.typeSolver = type_solver;
+		// We must initialise the symbol resolver in the parser configuration in order to resolve expressions.
+		StaticJavaParser::get_parser_configuration().set_symbol_resolver(JavaSymbolSolver::new(type_solver));
+	}
+
+	pub fn set_verbose(&mut self, verbose: bool) {
+		self.verbose = verbose;
+	}
+
+	pub fn set_print_file_name(&mut self, print_file_name: bool) {
+		self.printFileName = print_file_name;
+	}
+
+	pub fn set_out(&mut self, out: &java::io::PrintStream) {
+		self.out = out;
+	}
+
+	pub fn set_err(&mut self, err: &java::io::PrintStream) {
+		self.err = err;
+	}
+
+	pub fn get_successes(&self) -> i32 {
+		return self.successes;
+	}
+
+	pub fn get_unsupported(&self) -> i32 {
+		return self.unsupported;
+	}
+
+	pub fn get_failures(&self) -> i32 {
+		return self.failures;
+	}
+
+	fn solve_type_decl(&self, node: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) /* thrown(java.lang.UnsupportedOperationException) */ {
+		let type_declaration: ResolvedTypeDeclaration = JavaParserFacade::get(self.type_solver).get_type_declaration(node);
+		if type_declaration.is_class() {
+			self.out.println("\n[ Class " + type_declaration.get_qualified_name() + " ]");
+			for sc in type_declaration.as_class()?.get_all_super_classes() {
+				self.out.println("  superclass: " + sc.get_qualified_name());
+			}
+			for sc in type_declaration.as_class()?.get_all_interfaces() {
+				self.out.println("  interface: " + sc.get_qualified_name());
+			}
+		}
+	}
+
+	fn solve(&mut self, node: &javaparser_core::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
+		if node instanceof ClassOrInterfaceDeclaration {
+			self.solve_type_decl(node as ClassOrInterfaceDeclaration)?;
+		} else if node instanceof Expression {
+			let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node);
+			if parent_node instanceof ImportDeclaration || parent_node instanceof Expression || parent_node instanceof MethodDeclaration || parent_node instanceof PackageDeclaration {
+				// skip
+				return;
+			}
+			if parent_node instanceof Statement || parent_node instanceof VariableDeclarator || parent_node instanceof SwitchEntry {
+				let r0 = 'try0: {
+					let r#ref: ResolvedType = match JavaParserFacade::get(self.type_solver).get_type(node) {
+						Err(e) => break 'try0 Err(e),
+						Ok(s) => s,
+					};
+					self.out.println("  Line " + self.line_nr(node) + ") " + node + " ==> " + r#ref.describe());
+					self.successes += 1;
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(upe @ UnsupportedOperationException) => {
+						self.unsupported += 1;
+						self.err.println(&upe.getMessage());
+						break 'try0 Err(upe);
+					},
+					Err(re @ RuntimeException) => {
+						self.failures += 1;
+						self.err.println(&re.getMessage());
+						return Err(re);
+					},
+					Err(_) => (),
+					Ok(_) => (),
+				}
+			}
+		}
+	}
+
+	fn solve_method_calls(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
+		if node instanceof MethodCallExpr {
+			self.out.println("  Line " + self.line_nr(node) + ") " + node + " ==> " + self.to_string(node as MethodCallExpr));
+		}
+		for child in node.get_child_nodes() {
+			self.solve_method_calls(child);
+		}
+	}
+
+	fn to_string(&self, node: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> java::lang::String {
+		let r0 = 'try0: {
+			return self.to_string(&JavaParserFacade::get(self.type_solver).solve(node));
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ Exception) => {
+				if self.verbose {
+					System::err.println("Error resolving call at L" + self.line_nr(node) + ": " + node);
+					e.printStackTrace();
+				}
+				return "ERROR";
+			},
+			Err(_) => {
+				return "ERROR";
+			},
+			Ok(_) => {
+				return self.to_string(&JavaParserFacade::get(self.type_solver).solve(node));
+			}
+		}
+	}
+
+	fn to_string(&self, method_declaration_symbol_reference: &javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference) -> java::lang::String {
+		if method_declaration_symbol_reference.is_solved() {
+			return method_declaration_symbol_reference.get_corresponding_declaration().get_qualified_signature();
+		}
+		return "UNSOLVED";
+	}
+
+	fn collect_all_nodes(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List {
+		let nodes: List<Node> = ArrayList::new();
+		node.walk(nodes::add)?;
+		nodes.sort(&java::util::Comparator::comparing(|n| n.get_begin().get()));
+		return nodes;
+	}
+
+	pub fn solve(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+		Files::walkFileTree(path, Anon::new());
+	}
+
+	pub fn solve_method_calls(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+		Files::walkFileTree(path, Anon_2::new());
+	}
+
+	fn line_nr(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> i32 {
+		return node.get_range().map(|range| range.begin.line).orElseThrow(IllegalStateException::new);
+	}
+}
+
+struct Anon;
+
+impl Anon {
+	pub fn visit_file(&mut self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+		if file.toString().endsWith(".java") {
+			if print_file_name {
+				out.println("- parsing " + file.toAbsolutePath());
+			}
+			let cu: CompilationUnit = javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser::parse(file)?;
+			let nodes: List<Node> = self.collect_all_nodes(cu)?;
+			nodes.forEach(|n| self.solve(n)?);
+		}
+		return FileVisitResult::CONTINUE;
+	}
+}
+
+struct Anon_2;
+
+impl Anon_2 {
+	pub fn visit_file(&self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+		if file.toString().endsWith(".java") {
+			if print_file_name {
+				out.println("- parsing " + file.toAbsolutePath());
+			}
+			let cu: CompilationUnit = javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser::parse(file)?;
+			self.solve_method_calls(cu);
+		}
+		return FileVisitResult::CONTINUE;
+	}
+}

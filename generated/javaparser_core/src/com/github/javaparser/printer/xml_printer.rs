@@ -57,7 +57,7 @@ impl XmlPrinter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ XMLStreamException) => {
+			Err(ex @ XMLStreamException) => {
 				break 'try0 Err(RuntimeXMLStreamException::new(ex));
 			},
 			Err(_) => (),
@@ -163,7 +163,7 @@ impl XmlPrinter {
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(e @ XMLStreamException) => {
+					Err(ex @ XMLStreamException) => {
 						break 'try1 Err(RuntimeXMLStreamException::new(ex));
 					},
 					Err(_) => (),
@@ -184,7 +184,7 @@ impl XmlPrinter {
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(e @ XMLStreamException) => {
+					Err(ex @ XMLStreamException) => {
 						break 'try1 Err(RuntimeXMLStreamException::new(ex));
 					},
 					Err(_) => (),
@@ -210,7 +210,7 @@ impl XmlPrinter {
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(e @ XMLStreamException) => {
+					Err(ex @ XMLStreamException) => {
 						break 'try1 Err(RuntimeXMLStreamException::new(ex));
 					},
 					Err(_) => (),
@@ -220,7 +220,7 @@ impl XmlPrinter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ RuntimeXMLStreamException) => {
+			Err(ex @ RuntimeXMLStreamException) => {
 				break 'try0 Err(ex.get_x_m_l_stream_cause());
 			},
 			Err(_) => (),

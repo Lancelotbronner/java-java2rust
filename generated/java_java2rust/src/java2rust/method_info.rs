@@ -119,8 +119,8 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
-				transpiler.diagnostics.error(&"In inlineBody: %s".formatted(&t.getLocalizedMessage()));
+			Err(t @ Throwable) => {
+				transpiler.diagnostics.error(&"Cannot print this inlined body: %s".formatted(&Diagnostics::reason(t)), expr);
 				unimplemented!();
 			},
 			Err(_) => {

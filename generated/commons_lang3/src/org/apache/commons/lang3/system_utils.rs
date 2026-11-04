@@ -70,7 +70,7 @@ impl SystemUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ SecurityException) => {
+			Err(ex @ SecurityException) => {
 				// System.err.println("Caught a SecurityException reading the environment variable '" + name + "'.");
 				return default_value;
 			},

@@ -1,0 +1,173 @@
+use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
+use javaparser_core::com::github::javaparser::ast::CompilationUnit;
+use javaparser_core::com::github::javaparser::ast::Node;
+use javaparser_core::com::github::javaparser::ast::body;
+use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::stmt;
+use javaparser_core::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use javaparser_core::com::github::javaparser::resolution::Context;
+use javaparser_core::com::github::javaparser::resolution::SymbolDeclarator;
+use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators;
+use java::util::Optional;
+
+/// @author Federico Tomassetti
+pub struct JavaParserFactory;
+
+impl JavaParserFactory {
+	pub fn get_context(node: &javaparser_core::com::github::javaparser::ast::node::Node, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::context::Context {
+		if node == null {
+			return Err(NullPointerException::new("Node should not be null"));
+		}
+		if node instanceof ArrayAccessExpr {
+			return ArrayAccessExprContext::new(node as ArrayAccessExpr, type_solver);
+		}
+		if node instanceof AnnotationDeclaration {
+			return AnnotationDeclarationContext::new(node as AnnotationDeclaration, type_solver);
+		}
+		if node instanceof BinaryExpr {
+			return BinaryExprContext::new(node as BinaryExpr, type_solver);
+		}
+		if node instanceof BlockStmt {
+			return BlockStmtContext::new(node as BlockStmt, type_solver);
+		}
+		if node instanceof CompilationUnit {
+			return CompilationUnitContext::new(node as CompilationUnit, type_solver);
+		}
+		if node instanceof EnclosedExpr {
+			return EnclosedExprContext::new(node as EnclosedExpr, type_solver);
+		}
+		if node instanceof ForEachStmt {
+			return ForEachStatementContext::new(node as ForEachStmt, type_solver);
+		}
+		if node instanceof ForStmt {
+			return ForStatementContext::new(node as ForStmt, type_solver);
+		}
+		if node instanceof IfStmt {
+			return IfStatementContext::new(node as IfStmt, type_solver);
+		}
+		if node instanceof WhileStmt {
+			return WhileStatementContext::new(node as WhileStmt, type_solver);
+		}
+		if node instanceof DoStmt {
+			return DoStatementContext::new(node as DoStmt, type_solver);
+		}
+		if node instanceof InstanceOfExpr {
+			return InstanceOfExprContext::new(node as InstanceOfExpr, type_solver);
+		}
+		if node instanceof LambdaExpr {
+			return LambdaExprContext::new(node as LambdaExpr, type_solver);
+		}
+		if node instanceof MethodDeclaration {
+			return MethodContext::new(node as MethodDeclaration, type_solver);
+		}
+		if node instanceof ConstructorDeclaration {
+			return ConstructorContext::new(node as ConstructorDeclaration, type_solver);
+		}
+		if node instanceof ClassOrInterfaceDeclaration {
+			return ClassOrInterfaceDeclarationContext::new(node as ClassOrInterfaceDeclaration, type_solver);
+		}
+		if node instanceof MethodCallExpr {
+			return MethodCallExprContext::new(node as MethodCallExpr, type_solver);
+		}
+		if node instanceof MethodReferenceExpr {
+			return MethodReferenceExprContext::new(node as MethodReferenceExpr, type_solver);
+		}
+		if node instanceof EnumDeclaration {
+			return EnumDeclarationContext::new(node as EnumDeclaration, type_solver);
+		}
+		if node instanceof RecordDeclaration {
+			return RecordDeclarationContext::new(node as RecordDeclaration, type_solver);
+		}
+		if node instanceof FieldAccessExpr {
+			return FieldAccessContext::new(node as FieldAccessExpr, type_solver);
+		}
+		if node instanceof SwitchEntry {
+			return SwitchEntryContext::new(node as SwitchEntry, type_solver);
+		}
+		if node instanceof TryStmt {
+			return TryWithResourceContext::new(node as TryStmt, type_solver);
+		}
+		if node instanceof Statement {
+			return StatementContext::new(node as Statement, type_solver);
+		}
+		if node instanceof CatchClause {
+			return CatchClauseContext::new(node as CatchClause, type_solver);
+		}
+		if node instanceof UnaryExpr {
+			return UnaryExprContext::new(node as UnaryExpr, type_solver);
+		}
+		if node instanceof VariableDeclarator {
+			return VariableDeclaratorContext::new(node as VariableDeclarator, type_solver);
+		}
+		if node instanceof VariableDeclarationExpr {
+			return VariableDeclarationExprContext::new(node as VariableDeclarationExpr, type_solver);
+		}
+		if node instanceof ObjectCreationExpr && (node as ObjectCreationExpr).get_anonymous_class_body().isPresent() {
+			return AnonymousClassDeclarationContext::new(node as ObjectCreationExpr, type_solver);
+		}
+		if node instanceof ObjectCreationExpr {
+			return ObjectCreationContext::new(node as ObjectCreationExpr, type_solver);
+		}
+		if node instanceof ConditionalExpr {
+			return ConditionalExprContext::new(node as ConditionalExpr, type_solver);
+		}
+		if node instanceof NameExpr {
+			// in order to prevent a infinite loop if the name is the same as the field (ie x.x, x.y.x, or x.y.z.x)
+			if node.get_parent_node().isPresent() && node.get_parent_node().get() instanceof FieldAccessExpr {
+				let mut ancestor: Node = node.get_parent_node().get();
+				while ancestor.get_parent_node().isPresent() {
+					ancestor = ancestor.get_parent_node().get();
+					if !(ancestor instanceof FieldAccessExpr) {
+						break;
+					}
+				}
+				return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory::get_context(ancestor, type_solver)?;
+			}
+			if node.get_parent_node().isPresent() && node.get_parent_node().get() instanceof ObjectCreationExpr && node.get_parent_node().get().get_parent_node().isPresent() {
+				return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory::get_context(&node.get_parent_node().get().get_parent_node().get(), type_solver)?;
+			}
+		}
+		/* final */ let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node);
+		if node instanceof ClassOrInterfaceType && parent_node instanceof ClassOrInterfaceDeclaration {
+			let parent_declaration: ClassOrInterfaceDeclaration = parent_node as ClassOrInterfaceDeclaration;
+			if parent_declaration.get_implemented_types().contains(node) || parent_declaration.get_extended_types().contains(node) {
+				// should not be searched so use limited context.
+				return ClassOrInterfaceDeclarationExtendsContext::new(parent_declaration, type_solver);
+			}
+		}
+		return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory::get_context(parent_node, type_solver)?;
+	}
+
+	pub fn get_symbol_declarator(node: &javaparser_core::com::github::javaparser::ast::node::Node, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator {
+		if node instanceof FieldDeclaration {
+			return FieldSymbolDeclarator::new(node as FieldDeclaration, type_solver);
+		}
+		if node instanceof Parameter {
+			return ParameterSymbolDeclarator::new(node as Parameter, type_solver);
+		}
+		if node instanceof TypePatternExpr {
+			return TypePatternSymbolDeclarator::new(node as TypePatternExpr, type_solver);
+		}
+		if node instanceof ExpressionStmt {
+			let expression_stmt: ExpressionStmt = node as ExpressionStmt;
+			if expression_stmt.get_expression().is_variable_declaration_expr() {
+				return VariableSymbolDeclarator::new(&expression_stmt.get_expression().as_variable_declaration_expr()?, type_solver);
+			}
+			return NoSymbolDeclarator::new(expression_stmt, type_solver);
+		}
+		if node instanceof ForEachStmt {
+			let foreach_stmt: ForEachStmt = node as ForEachStmt;
+			return VariableSymbolDeclarator::new(&foreach_stmt.get_variable(), type_solver);
+		}
+		if node instanceof ForStmt {
+			let for_stmt: ForStmt = node as ForStmt;
+			let variable_decl: Optional<VariableDeclarationExpr> = for_stmt.get_initialization().stream().filter(|expr| expr.is_variable_declaration_expr()).map(|expr| expr.as_variable_declaration_expr()?).findFirst();
+			if variable_decl.isPresent() {
+				return VariableSymbolDeclarator::new(&variable_decl.get(), type_solver);
+			}
+		}
+		return NoSymbolDeclarator::new(node, type_solver);
+	}
+}

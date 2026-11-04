@@ -5,9 +5,9 @@ use javaparser_core::com::github::javaparser::StaticJavaParser;
 use javaparser_core::com::github::javaparser::ast::CompilationUnit;
 use crate::java2rust::JavaTranspiler;
 use crate::java2rust::RustJar;
-use picocli::CommandLine;
-use picocli::CommandLine::Option;
-use picocli::CommandLine::Parameters;
+use picocli::picocli::CommandLine;
+use picocli::picocli::CommandLine::Option;
+use picocli::picocli::CommandLine::Parameters;
 use java::io::File;
 use java::io::IOException;
 use java::nio::file::Paths;
@@ -24,15 +24,15 @@ impl Main {
 		System::exit(exit_code);
 	}
 
-	fn transpile(&self, output: &java::io::File, sources: &mut [java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalArgumentException) */ {
+	fn transpile(&self, output: &java::io::File, sources: &mut [java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalArgumentException | picocli.CommandLine.ParameterException) */ {
 		if output == null {
-			return Err(CommandLine.ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
+			return Err(ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
 		}
 		let config: ParserConfiguration = ParserConfiguration::new();
 		config.set_language_level(self.language_level);
 		StaticJavaParser::set_configuration(config)?;
 		let transpiler: JavaTranspiler = JavaTranspiler::new();
-		config.set_symbol_resolver(transpiler::solver);
+		config.set_symbol_resolver(transpiler.solver);
 		for i in 0..sources.length {
 			let r0 = 'try0: {
 				sources[i] = sources[i].getCanonicalFile();

@@ -4,10 +4,10 @@ use javaparser_core::com::github::javaparser::ast::expr::Expression;
 use javaparser_core::com::github::javaparser::ast::expr::Name;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
-use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::CombinedTypeSolver;
-use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::JarTypeSolver;
-use javaparser_core::com::github::javaparser::symbolsolver::resolution::typesolvers::ReflectionTypeSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::CombinedTypeSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::JarTypeSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::ReflectionTypeSolver;
 use javaparser_core::com::github::javaparser::utils::SourceZip;
 use crate::javaparser::SourceZipTypeSolver;
 use commons_lang3::org::apache::commons::io::FilenameUtils;
@@ -24,16 +24,16 @@ pub struct JavaTranspiler {
 	registry: crate::java2rust::name_registry::NameRegistry,
 	type_mapper: /* Java */ java2rust::TypeMapper /**/,
 	crates: java::util::List,
-	solver: /* Unsolved symbol : JavaSymbolSolver */ JavaSymbolSolver,
+	solver: javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::java_symbol_solver::JavaSymbolSolver,
 	external_type_solver: crate::java2rust::transpiler_type_solver::TranspilerTypeSolver,
-	solvers: /* Unsolved symbol : CombinedTypeSolver */ CombinedTypeSolver,
+	solvers: javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver,
 	directories: java::util::Set,
 }
 
 impl JavaTranspiler {
 	pub fn new() -> crate::java2rust::java_transpiler::JavaTranspiler {
-		self::solver = JavaSymbolSolver::new(self.solvers);
-		self.solvers.set_exception_handler(CombinedTypeSolver.ExceptionHandlers.IGNORE_ALL);
+		self.solver = JavaSymbolSolver::new(self.solvers);
+		self.solvers.set_exception_handler(CombinedTypeSolver::javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_ALL);
 		self.solvers.add(ReflectionTypeSolver::new());
 		self.external_type_solver = TranspilerTypeSolver::new(self);
 		self.solvers.add(self.external_type_solver);
@@ -198,7 +198,7 @@ impl JavaTranspiler {
 		let transpiler: JavaTranspiler = JavaTranspiler::new();
 		let config: ParserConfiguration = ParserConfiguration::new();
 		config.set_language_level(language_level);
-		config.set_symbol_resolver(transpiler::solver);
+		config.set_symbol_resolver(transpiler.solver);
 		StaticJavaParser::set_configuration(config)?;
 		transpiler.add_source_code("test.java", java);
 		transpiler.preanalyze();

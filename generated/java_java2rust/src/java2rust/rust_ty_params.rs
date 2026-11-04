@@ -51,7 +51,7 @@ impl RustTyParams {
 			};
 			match r0 {
 				Err(e @ Throwable) => {
-					transpiler.diagnostics.error(&e.toString());
+					transpiler.diagnostics.error(&"Cannot resolve the bounds of type parameter '%s': %s".formatted(&param.get_name(), &Diagnostics::reason(e)));
 					self.params.add(Pair::new(&param.get_name(), &"/* %s */".formatted(&e.getMessage())));
 				},
 				Err(_) => (),

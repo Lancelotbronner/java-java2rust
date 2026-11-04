@@ -1,0 +1,115 @@
+use crate::com::github::javaparser::symbolsolver::logic::AbstractTypeDeclaration::isRecordType;
+use javaparser_core::com::github::javaparser::ast::AccessSpecifier;
+use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types;
+use java::lang::reflect::GenericArrayType;
+use java::lang::reflect::Modifier;
+use java::lang::reflect::ParameterizedType;
+use java::lang::reflect::WildcardType;
+use java::util::ArrayList;
+use java::util::Arrays;
+use java::util::List;
+
+/// @author Federico Tomassetti
+pub struct ReflectionFactory;
+
+impl ReflectionFactory {
+	pub fn type_declaration_for(clazz: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+		if clazz.isArray() {
+			return Err(IllegalArgumentException::new("No type declaration available for an Array"));
+		}
+		if clazz.isPrimitive() {
+			return Err(IllegalArgumentException::new());
+		}
+		if clazz.isAnnotation() {
+			return ReflectionAnnotationDeclaration::new(clazz, type_solver);
+		}
+		if clazz.isInterface() {
+			return ReflectionInterfaceDeclaration::new(clazz, type_solver);
+		}
+		if clazz.isEnum() {
+			return ReflectionEnumDeclaration::new(clazz, type_solver);
+		}
+		if crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::is_record_type(clazz) {
+			return ReflectionRecordDeclaration::new(clazz, type_solver);
+		}
+		return ReflectionClassDeclaration::new(clazz, type_solver);
+	}
+
+	pub fn type_usage_for(r#type: &java::lang::reflect::Type, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		if r#type instanceof TypeVariable {
+			let tv: TypeVariable<?> = r#type as TypeVariable<?>;
+			let declared_on_class: bool = tv.getGenericDeclaration() instanceof Type;
+			let type_parameter: ResolvedTypeParameterDeclaration = ReflectionTypeParameter::new(tv, declared_on_class, type_solver);
+			return ResolvedTypeVariable::new(type_parameter);
+		}
+		if r#type instanceof ParameterizedType {
+			let pt: ParameterizedType = r#type as ParameterizedType;
+			let mut raw_type: ResolvedReferenceType = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&pt.getRawType(), type_solver)?.as_reference_type()?;
+			let actual_types: List<Type> = ArrayList::new();
+			actual_types.addAll(&Arrays::asList(&pt.getActualTypeArguments()));
+			// we consume the actual types
+			raw_type = raw_type.transform_type_parameters(|tp| crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&actual_types.remove(0), type_solver)?).as_reference_type()?;
+			return raw_type;
+		}
+		if r#type instanceof Class {
+			let c: Class<?> = r#type as Class<?>;
+			if c.isPrimitive() {
+				if c.getName().equals(&Void::TYPE.getName()) {
+					return ResolvedVoidType::INSTANCE;
+				}
+				return ResolvedPrimitiveType::by_name(&c.getName())?;
+			}
+			if c.isArray() {
+				return ResolvedArrayType::new(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&c.getComponentType(), type_solver)?);
+			}
+			return ReferenceTypeImpl::new(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_declaration_for(c, type_solver)?);
+		}
+		if r#type instanceof GenericArrayType {
+			let generic_array_type: GenericArrayType = r#type as GenericArrayType;
+			return ResolvedArrayType::new(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&generic_array_type.getGenericComponentType(), type_solver)?);
+		}
+		if r#type instanceof WildcardType {
+			let wildcard_type: WildcardType = r#type as WildcardType;
+			if wildcard_type.getLowerBounds().length > 0 && wildcard_type.getUpperBounds().length > 0 {
+				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(self.JAVA_LANG_OBJECT) {// ok, it does not matter
+				}
+			}
+			if wildcard_type.getLowerBounds().length > 0 {
+				if wildcard_type.getLowerBounds().length > 1 {
+					return Err(UnsupportedOperationException::new());
+				}
+				return ResolvedWildcard::super_bound(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(wildcard_type.getLowerBounds()[0], type_solver)?);
+			}
+			if wildcard_type.getUpperBounds().length > 0 {
+				if wildcard_type.getUpperBounds().length > 1 {
+					return Err(UnsupportedOperationException::new());
+				}
+				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(self.JAVA_LANG_OBJECT) {
+					return ResolvedWildcard::crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+				}
+				return ResolvedWildcard::extends_bound(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(wildcard_type.getUpperBounds()[0], type_solver)?);
+			}
+			return ResolvedWildcard::crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+		}
+		return Err(UnsupportedOperationException::new(r#type.getClass().getCanonicalName() + " " + r#type));
+	}
+
+	fn modifiers_to_access_level(modifiers: i32) -> AccessSpecifier {
+		if Modifier::isPublic(modifiers) {
+			return AccessSpecifier::PUBLIC;
+		}
+		if Modifier::isProtected(modifiers) {
+			return AccessSpecifier::PROTECTED;
+		}
+		if Modifier::isPrivate(modifiers) {
+			return AccessSpecifier::PRIVATE;
+		}
+		return AccessSpecifier::NONE;
+	}
+}
+
+static JAVA_LANG_OBJECT: java::lang::String = Object.class.getCanonicalName();

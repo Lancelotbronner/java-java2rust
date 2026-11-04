@@ -297,7 +297,7 @@ impl NumberUtils {
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(e @ NumberFormatException) => {// Too big for a long
+							Err(ignored @ NumberFormatException) => {// Too big for a long
 							},
 							Err(_) => (),
 							Ok(_) => {
@@ -323,7 +323,7 @@ impl NumberUtils {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(e @ NumberFormatException) => {// ignore the bad number
+						Err(ignored @ NumberFormatException) => {// ignore the bad number
 						},
 						Err(_) => (),
 						Ok(_) => (),
@@ -341,7 +341,7 @@ impl NumberUtils {
 						break 'try1 Ok(());
 					};
 					match r1 {
-						Err(e @ NumberFormatException) => {// ignore the bad number
+						Err(ignored @ NumberFormatException) => {// ignore the bad number
 						},
 						Err(_) => (),
 						Ok(_) => (),
@@ -354,7 +354,7 @@ impl NumberUtils {
 						break 'try2 Ok(());
 					};
 					match r2 {
-						Err(e @ NumberFormatException) => {// ignore the bad number
+						Err(ignored @ NumberFormatException) => {// ignore the bad number
 						},
 						Err(_) => (),
 						Ok(_) => {
@@ -384,7 +384,7 @@ impl NumberUtils {
 				break 'try2 Ok(());
 			};
 			match r2 {
-				Err(e @ NumberFormatException) => {// ignore the bad number
+				Err(ignored @ NumberFormatException) => {// ignore the bad number
 				},
 				Err(_) => (),
 				Ok(_) => {
@@ -396,7 +396,7 @@ impl NumberUtils {
 				break 'try3 Ok(());
 			};
 			match r3 {
-				Err(e @ NumberFormatException) => {// ignore the bad number
+				Err(ignored @ NumberFormatException) => {// ignore the bad number
 				},
 				Err(_) => (),
 				Ok(_) => {
@@ -428,7 +428,7 @@ impl NumberUtils {
 			break 'try4 Ok(());
 		};
 		match r4 {
-			Err(e @ NumberFormatException) => {// ignore the bad number
+			Err(ignored @ NumberFormatException) => {// ignore the bad number
 			},
 			Err(_) => (),
 			Ok(_) => (),

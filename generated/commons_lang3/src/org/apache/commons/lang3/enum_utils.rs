@@ -112,7 +112,7 @@ impl EnumUtils {
 		for /* final */ value in condensed {
 			result[value.ordinal() / Long::SIZE] |= 1 << value.ordinal() % Long::SIZE;
 		}
-		ArrayUtils.reverse(result);
+		ArrayUtils::reverse(result);
 		return result;
 	}
 
@@ -136,7 +136,7 @@ impl EnumUtils {
 		for /* final */ value in condensed {
 			result[value.ordinal() / Long::SIZE] |= 1 << value.ordinal() % Long::SIZE;
 		}
-		ArrayUtils::reverse(result);
+		ArrayUtils.reverse(result);
 		return result;
 	}
 
@@ -347,8 +347,8 @@ impl EnumUtils {
 	/// @since 3.2
 	pub fn process_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &[i64]) -> java::util::EnumSet {
 		/* final */ let results: EnumSet<E> = EnumSet::noneOf(&crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?);
-		/* final */ let lvalues: [i64; _] = ArrayUtils.clone(&Objects::requireNonNull(values, "values"));
-		ArrayUtils::reverse(lvalues);
+		/* final */ let lvalues: [i64; _] = ArrayUtils::clone(&Objects::requireNonNull(values, "values"));
+		ArrayUtils.reverse(lvalues);
 		crate::org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).forEach(|constant| {
 			/* final */ let block: i32 = constant.ordinal() / Long::SIZE;
 			if block < lvalues.length && (lvalues[block] & 1 << constant.ordinal() % Long::SIZE) != 0 {

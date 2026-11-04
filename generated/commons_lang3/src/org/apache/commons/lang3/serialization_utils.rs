@@ -45,7 +45,7 @@ impl SerializationUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (ClassNotFoundException | IOException)) => {
+			Err(ex @ (ClassNotFoundException | IOException)) => {
 				break 'try0 Err(SerializationException::new(&String::format("%s while reading cloned object data", &ex.getClass().getSimpleName()), ex));
 			},
 			Err(_) => (),
@@ -101,7 +101,7 @@ impl SerializationUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (ClassNotFoundException | IOException | NegativeArraySizeException)) => {
+			Err(ex @ (ClassNotFoundException | IOException | NegativeArraySizeException)) => {
 				break 'try0 Err(SerializationException::new(ex));
 			},
 			Err(_) => (),
@@ -151,7 +151,7 @@ impl SerializationUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(ex @ IOException) => {
 				break 'try0 Err(SerializationException::new(ex));
 			},
 			Err(_) => (),
@@ -196,13 +196,13 @@ impl ClassLoaderAwareObjectInputStream {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ClassNotFoundException) => {
+			Err(ex @ ClassNotFoundException) => {
 				let r1 = 'try1: {
 					return Class::forName(name, false, &Thread::currentThread().getContextClassLoader());
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(e @ ClassNotFoundException) => {
+					Err(cnfe @ ClassNotFoundException) => {
 						/* final */ let cls: Class<?> = ClassUtils::get_primitive_class(name);
 						if cls != null {
 							return cls;

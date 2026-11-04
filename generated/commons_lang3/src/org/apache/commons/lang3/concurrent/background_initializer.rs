@@ -271,14 +271,14 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ExecutionException) => {
+			Err(execex @ ExecutionException) => {
 				if let Err(e) = ConcurrentUtils::handle_cause(execex) {
 					return Err(e);
 				};
 				// should not be reached
 				unimplemented!();
 			},
-			Err(e @ InterruptedException) => {
+			Err(iex @ InterruptedException) => {
 				// reset interrupted state
 				Thread::currentThread().interrupt();
 				break 'try0 Err(ConcurrentException::new(iex));

@@ -307,7 +307,7 @@ impl ThreadUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ InterruptedException) => {// Ignore & be quiet.
+			Err(ignore @ InterruptedException) => {// Ignore & be quiet.
 			},
 			Err(_) => (),
 			Ok(_) => (),

@@ -68,16 +68,16 @@ pub struct RustPackage {
 }
 
 impl crate::java2rust::rust_item::RustItem for RustPackage {
-	fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
-		super.analyze(transpiler)?;
+	fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		super.analyze(transpiler);
 		for item in self.items {
-			item.analyze(transpiler)?;
+			item.analyze(transpiler);
 		}
 		for imp in self.imports {
 			imp.analyze(transpiler);
 		}
 		for r#mod in self.subpackages {
-			r#mod.analyze(transpiler)?;
+			r#mod.analyze(transpiler);
 		}
 	}
 	fn id(&self) -> java::lang::String { self.path }

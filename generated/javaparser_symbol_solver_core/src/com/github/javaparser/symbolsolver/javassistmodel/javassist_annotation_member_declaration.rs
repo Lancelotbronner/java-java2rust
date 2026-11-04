@@ -1,0 +1,80 @@
+use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedAnnotationMemberDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use java::util::HashMap;
+use java::util::Map;
+use java::util::function::Function;
+use javassist::CtMethod;
+use javassist::bytecode::AnnotationDefaultAttribute;
+use javassist::bytecode::BadBytecode;
+use javassist::bytecode::SignatureAttribute;
+use javassist::bytecode::annotation;
+
+/// @author Malte Skoruppa
+pub struct JavassistAnnotationMemberDeclaration {
+	annotation_member: /* Unsolved symbol : CtMethod */ CtMethod,
+	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+}
+
+impl JavassistAnnotationMemberDeclaration {
+	init {
+	    memberValueAsExressionConverter.put(BooleanMemberValue.class, (memberValue) -> new BooleanLiteralExpr(BooleanMemberValue.class.cast(memberValue).getValue()));
+	    memberValueAsExressionConverter.put(CharMemberValue.class, (memberValue) -> new CharLiteralExpr(CharMemberValue.class.cast(memberValue).getValue()));
+	    memberValueAsExressionConverter.put(DoubleMemberValue.class, (memberValue) -> new DoubleLiteralExpr(DoubleMemberValue.class.cast(memberValue).getValue()));
+	    memberValueAsExressionConverter.put(IntegerMemberValue.class, (memberValue) -> new IntegerLiteralExpr(IntegerMemberValue.class.cast(memberValue).getValue()));
+	    memberValueAsExressionConverter.put(LongMemberValue.class, (memberValue) -> new LongLiteralExpr(LongMemberValue.class.cast(memberValue).getValue()));
+	    memberValueAsExressionConverter.put(StringMemberValue.class, (memberValue) -> new StringLiteralExpr(StringMemberValue.class.cast(memberValue).getValue()));
+	}
+
+	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
+		let default_attribute: AnnotationDefaultAttribute = self.annotation_member.get_method_info().get_attribute(AnnotationDefaultAttribute.tag) as AnnotationDefaultAttribute;
+		if default_attribute == null {
+			unimplemented!();
+		}
+		let member_value: MemberValue = default_attribute.get_default_value();
+		let r#fn: Function<MemberValue, ? extends Expression> = self.member_value_as_exression_converter.get(&member_value.get_class());
+		if r#fn == null {
+			return Err(UnsupportedOperationException::new(&String.format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_name())));
+		}
+		return r#fn.apply(member_value);
+	}
+
+	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+		let r0 = 'try0: {
+			let descriptor: String = self.annotation_member.get_method_info().get_descriptor();
+			let signature: SignatureAttribute.MethodSignature = SignatureAttribute.to_method_signature(descriptor);
+			let return_type: SymbolReference<ResolvedReferenceTypeDeclaration> = self.type_solver.try_to_solve_type(&signature.get_return_type().jvm_type_name());
+			if return_type.is_solved() {
+				return ReferenceTypeImpl::new(&return_type.get_corresponding_declaration());
+			}
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ BadBytecode) => {
+				// We don't expect this to happen, but we handle it anyway.
+				break 'try0 Err(IllegalStateException::new("An invalid descriptor was received from JavaAssist.", e));
+			},
+			Err(_) => (),
+			Ok(_) => (),
+		}
+		return Err(UnsupportedOperationException::new(&String.format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_long_name())));
+	}
+
+	pub fn get_name(&self) -> java::lang::String {
+		return self.annotation_member.get_name();
+	}
+}
+
+impl crate::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration for JavassistAnnotationMemberDeclaration {}
+
+impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavassistAnnotationMemberDeclaration {}
+
+impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistAnnotationMemberDeclaration {}
+
+impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistAnnotationMemberDeclaration {}
+
+static memberValueAsExressionConverter: /* Unsolved symbol : MemberValue */ Map<Class<? extends MemberValue>, Function<MemberValue, ? extends Expression>> = HashMap::new();

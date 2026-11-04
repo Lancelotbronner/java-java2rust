@@ -102,7 +102,7 @@ impl FieldUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NoSuchFieldException) => {// ignore
+			Err(ignored @ NoSuchFieldException) => {// ignore
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -164,7 +164,7 @@ impl FieldUtils {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ NoSuchFieldException) => {// ignore
+					Err(ignored @ NoSuchFieldException) => {// ignore
 					},
 					Err(_) => (),
 					Ok(_) => {
@@ -188,7 +188,7 @@ impl FieldUtils {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(e @ NoSuchFieldException) => {// ignore
+				Err(ignored @ NoSuchFieldException) => {// ignore
 				},
 				Err(_) => (),
 				Ok(_) => (),

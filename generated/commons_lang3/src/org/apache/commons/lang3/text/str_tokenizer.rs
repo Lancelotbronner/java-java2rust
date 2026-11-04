@@ -278,7 +278,7 @@ impl StrTokenizer {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ CloneNotSupportedException) => {
+			Err(ex @ CloneNotSupportedException) => {
 				unimplemented!();
 			},
 			Err(_) => {

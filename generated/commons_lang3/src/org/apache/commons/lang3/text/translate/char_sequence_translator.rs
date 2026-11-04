@@ -41,7 +41,7 @@ impl CharSequenceTranslator {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(ioe @ IOException) => {
 				// this should never ever happen while writing to a StringWriter
 				break 'try0 Err(UncheckedIOException::new(ioe));
 			},

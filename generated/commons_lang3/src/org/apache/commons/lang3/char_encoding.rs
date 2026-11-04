@@ -33,7 +33,7 @@ impl CharEncoding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IllegalCharsetNameException) => {
+			Err(ex @ IllegalCharsetNameException) => {
 				return false;
 			},
 			Err(_) => {
