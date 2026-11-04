@@ -260,10 +260,10 @@ impl StrTokenizer {
 			if self.chars == null {
 				// still call tokenize as subclass may do some work
 				/* final */ let split: List<String> = self.tokenize(null, 0, 0);
-				self.tokens = split.toArray(ArrayUtils::EMPTY_STRING_ARRAY);
+				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
 			} else {
 				/* final */ let split: List<String> = self.tokenize(self.chars, 0, self.chars.length);
-				self.tokens = split.toArray(ArrayUtils::EMPTY_STRING_ARRAY);
+				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
 			}
 		}
 	}
@@ -484,13 +484,13 @@ impl StrTokenizer {
 		}
 		// handle reaching end
 		if start >= len {
-			self.add_token(token_list, StringUtils::EMPTY);
+			self.add_token(token_list, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 			return -1;
 		}
 		// handle empty token
 		/* final */ let delim_len: i32 = self.get_delimiter_matcher().is_match(src_chars, start, start, len);
 		if delim_len > 0 {
-			self.add_token(token_list, StringUtils::EMPTY);
+			self.add_token(token_list, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 			return start + delim_len;
 		}
 		// handle found token
@@ -777,7 +777,7 @@ impl StrTokenizer {
 			pos = self.read_next_token(src_chars, pos, count, buf, token_list);
 			// handle case where end of string is a delimiter
 			if pos >= count {
-				self.add_token(token_list, StringUtils::EMPTY);
+				self.add_token(token_list, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 			}
 		}
 		return token_list;

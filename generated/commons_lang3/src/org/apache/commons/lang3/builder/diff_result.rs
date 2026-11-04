@@ -22,7 +22,7 @@ pub struct DiffResult<T> {
 }
 
 impl<T> DiffResult {
-	pub const OBJECTS_SAME_STRING: java::lang::String = StringUtils::EMPTY;
+	pub const OBJECTS_SAME_STRING: java::lang::String = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 
 	fn new(lhs: T, rhs: T, diff_list: &java::util::List, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_result::DiffResult {
 		self.diffList = Objects::requireNonNull(diff_list, "diffList");

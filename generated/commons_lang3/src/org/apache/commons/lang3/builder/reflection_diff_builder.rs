@@ -63,7 +63,7 @@ impl<T> ReflectionDiffBuilder {
 
 	fn to_exclude_field_names(exclude_field_names: &[java::lang::String]) -> &[java::lang::String] {
 		if exclude_field_names == null {
-			return ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
 		}
 		// clone and remove nulls
 		return ArraySorter::sort(&ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
@@ -79,7 +79,7 @@ impl<T> ReflectionDiffBuilder {
 	}
 
 	fn accept(&self, field: &java::lang::reflect::Field) -> bool {
-		if field.getName().indexOf(ClassUtils::INNER_CLASS_SEPARATOR_CHAR) != -1 {
+		if field.getName().indexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR) != -1 {
 			return false;
 		}
 		if Modifier::isTransient(&field.getModifiers()) {
@@ -172,7 +172,7 @@ impl<T> crate::org::apache::commons::lang3::builder::builder::Builder for Reflec
 /// @param <T> type of the left and right object.
 /// @since 3.15.0
 pub struct Builder<T> {
-	exclude_field_names: &[java::lang::String] = ArrayUtils::EMPTY_STRING_ARRAY,
+	exclude_field_names: &[java::lang::String] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY,
 	diff_builder: crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder,
 }
 

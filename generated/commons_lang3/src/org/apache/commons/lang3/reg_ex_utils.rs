@@ -64,7 +64,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Pattern
 	/// @since 3.18.0
 	pub fn remove_all(text: &java::lang::CharSequence, regex: &java::util::regex::Pattern) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes each substring of the text String that matches the given regular expression pattern.
@@ -94,7 +94,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Pattern
 	/// @deprecated Use {@link #removeAll(CharSequence, Pattern)}.
 	pub fn remove_all(text: &java::lang::String, regex: &java::util::regex::Pattern) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text as CharSequence, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text as CharSequence, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes each substring of the text String that matches the given regular expression.
@@ -131,7 +131,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Pattern
 	/// @see java.util.regex.Pattern#DOTALL
 	pub fn remove_all(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_all(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes the first substring of the text string that matches the given regular expression pattern.
@@ -161,7 +161,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Pattern
 	/// @since 3.18.0
 	pub fn remove_first(text: &java::lang::CharSequence, regex: &java::util::regex::Pattern) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes the first substring of the text string that matches the given regular expression pattern.
@@ -191,7 +191,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Pattern
 	/// @deprecated Use {@link #removeFirst(CharSequence, Pattern)}.
 	pub fn remove_first(text: &java::lang::String, regex: &java::util::regex::Pattern) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes the first substring of the text string that matches the given regular expression.
@@ -227,7 +227,7 @@ impl RegExUtils {
 	/// @see java.util.regex.Pattern
 	/// @see java.util.regex.Pattern#DOTALL
 	pub fn remove_first(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_first(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes each substring of the source String that matches the given regular expression using the DOTALL option.
@@ -253,7 +253,7 @@ impl RegExUtils {
 	/// @see Pattern#DOTALL
 	/// @since 3.18.0
 	pub fn remove_pattern(text: &java::lang::CharSequence, regex: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Removes each substring of the source String that matches the given regular expression using the DOTALL option.
@@ -279,7 +279,7 @@ impl RegExUtils {
 	/// @see Pattern#DOTALL
 	/// @deprecated Use {@link #removePattern(CharSequence, String)}.
 	pub fn remove_pattern(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text as CharSequence, regex, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils::replace_pattern(text as CharSequence, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Replaces each substring of the text String that matches the given regular expression pattern with the given replacement.

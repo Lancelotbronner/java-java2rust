@@ -633,7 +633,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// The Field to test.
 	/// @return Whether or not to append the given {@link Field}.
 	fn accept(&self, field: &java::lang::reflect::Field) -> bool {
-		if field.getName().indexOf(ClassUtils::INNER_CLASS_SEPARATOR_CHAR) != -1 {
+		if field.getName().indexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR) != -1 {
 			// Reject field from inner class.
 			return false;
 		}
@@ -803,7 +803,7 @@ impl ReflectionToStringBuilder {
 	/// @return A new array of Strings.
 	fn to_no_null_string_array(collection: &java::util::Collection) -> &[java::lang::String] {
 		if collection == null {
-			return ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
 		}
 		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(&collection.toArray());
 	}

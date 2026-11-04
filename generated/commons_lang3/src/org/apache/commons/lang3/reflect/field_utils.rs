@@ -32,7 +32,7 @@ impl FieldUtils {
 	/// if the class is {@code null}.
 	/// @since 3.2
 	pub fn get_all_fields(cls: &java::lang::Class) -> &[java::lang::reflect::Field] {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).toArray(ArrayUtils::EMPTY_FIELD_ARRAY);
+		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_FIELD_ARRAY);
 	}
 
 	/// Gets all fields of the given class and its parents (if any).
@@ -221,7 +221,7 @@ impl FieldUtils {
 	/// if the class or annotation are {@code null}.
 	/// @since 3.4
 	pub fn get_fields_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class) -> &[java::lang::reflect::Field] {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_fields_list_with_annotation(cls, annotation_cls).toArray(ArrayUtils::EMPTY_FIELD_ARRAY);
+		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_fields_list_with_annotation(cls, annotation_cls).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_FIELD_ARRAY);
 	}
 
 	/// Reads the named {@code public} {@link Field}. Only the class of the specified object will be considered.

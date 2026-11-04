@@ -52,7 +52,7 @@ impl TokenRange {
 
 impl java::lang::Iterable for TokenRange {}
 
-pub static INVALID: crate::com::github::javaparser::token_range::TokenRange = TokenRange::new(JavaToken::crate::com::github::javaparser::java_token::JavaToken::INVALID, JavaToken::crate::com::github::javaparser::java_token::JavaToken::INVALID);
+pub static INVALID: crate::com::github::javaparser::token_range::TokenRange = TokenRange::new(crate::com::github::javaparser::java_token::JavaToken::INVALID, crate::com::github::javaparser::java_token::JavaToken::INVALID);
 
 struct Anon;
 

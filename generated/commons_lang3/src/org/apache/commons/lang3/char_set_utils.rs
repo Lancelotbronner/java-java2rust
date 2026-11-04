@@ -115,7 +115,7 @@ impl CharSetUtils {
 			unimplemented!();
 		}
 		if str.isEmpty() || crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::modify(str, set, true);
 	}

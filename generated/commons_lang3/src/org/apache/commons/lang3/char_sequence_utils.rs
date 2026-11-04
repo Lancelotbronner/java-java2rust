@@ -31,7 +31,7 @@ impl CharSequenceUtils {
 	/// @return the index where the search sequence was found, or {@code -1} if there is no such occurrence.
 	fn index_of(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, start: i32) -> i32 {
 		if cs == null || search_char == null {
-			return StringUtils::INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		if cs instanceof String {
 			return (cs as String).indexOf(&search_char.toString(), start);
@@ -314,7 +314,7 @@ impl CharSequenceUtils {
 	pub fn to_char_array(source: &java::lang::CharSequence) -> &[u16] {
 		/* final */ let len: i32 = StringUtils::length(source);
 		if len == 0 {
-			return ArrayUtils::EMPTY_CHAR_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
 		}
 		if source instanceof String {
 			return (source as String).toCharArray();

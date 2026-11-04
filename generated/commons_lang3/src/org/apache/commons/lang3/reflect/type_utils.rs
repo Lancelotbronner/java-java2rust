@@ -920,7 +920,7 @@ impl TypeUtils {
 				types.add(type1);
 			}
 		}
-		return types.toArray(ArrayUtils::EMPTY_TYPE_ARRAY);
+		return types.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
 	}
 
 	/// Delegates to {@link #normalizeUpperBounds(Type[])} unless {@code bounds} is empty in which case return an array with the element {@code Object.class}.
@@ -1398,8 +1398,8 @@ struct WildcardTypeImpl {
 
 impl WildcardTypeImpl {
 	fn new(upper_bounds: &[java::lang::reflect::Type], lower_bounds: &[java::lang::reflect::Type]) -> crate::org::apache::commons::lang3::reflect::type_utils::WildcardTypeImpl {
-		self.upperBounds = ObjectUtils::get_if_null(upper_bounds, ArrayUtils::EMPTY_TYPE_ARRAY);
-		self.lowerBounds = ObjectUtils::get_if_null(lower_bounds, ArrayUtils::EMPTY_TYPE_ARRAY);
+		self.upperBounds = ObjectUtils::get_if_null(upper_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
+		self.lowerBounds = ObjectUtils::get_if_null(lower_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
 	}
 
 	/// {@inheritDoc}

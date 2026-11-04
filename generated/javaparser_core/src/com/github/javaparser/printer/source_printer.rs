@@ -160,7 +160,7 @@ impl SourcePrinter {
 	pub fn println(&mut self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.buf.append(self.end_of_line_character);
 		// Start before the first column
-		self.cursor = Position::new(self.cursor.line + 1, Position::FIRST_COLUMN - 1);
+		self.cursor = Position::new(self.cursor.line + 1, crate::com::github::javaparser::position::Position::FIRST_COLUMN - 1);
 		self.indented = false;
 		return self;
 	}

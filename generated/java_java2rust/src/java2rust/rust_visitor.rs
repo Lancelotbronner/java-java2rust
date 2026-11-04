@@ -53,6 +53,15 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
 	fn print_ternary_branch(&mut self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object);
 	fn remove_plus_and_suffix(&self, value: &mut java::lang::String, search_strings: &[java::lang::CharSequence]) -> java::lang::String;
+	/// /// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
+	/// /// keys a static field: its declaring type. Null for the declaration kinds that have none.
+	fn declaring_type(&self, value: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> java::lang::String;
+	/// /// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
+	/// /// registered under its declaring type’s path plus the member (see
+	/// /// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// /// printing the scope as well splices the crate root into the middle of it. An id registered with
+	/// /// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
+	fn member_path(&self, id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
@@ -923,7 +932,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if value.startsWith(".") {
 			value = "0" + value;
 		}
-		if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with_any(value, search_strings) {
+		if commons_lang3::org::apache::commons::lang3::strings::Strings::CS.ends_with_any(value, search_strings) {
 			value = value.substring(0, value.length() - 1);
 		}
 		if value.endsWith(".") {
@@ -931,6 +940,23 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		value = value.replace("d.", ".");
 		return value;
+	}
+	/// /// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
+	/// /// keys a static field: its declaring type. Null for the declaration kinds that have none.
+	fn declaring_type(&self, value: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> java::lang::String {
+		if !value.is_field() {
+			unimplemented!();
+		}
+		return value.as_field()?.declaring_type().get_id();
+	}
+	/// /// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
+	/// /// registered under its declaring type’s path plus the member (see
+	/// /// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// /// printing the scope as well splices the crate root into the middle of it. An id registered with
+	/// /// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
+	fn member_path(&self, id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
+		/* final */ let found: String = self.transpiler.registry.name_of(id);
+		return if found != null && !found.equals(bare) { found } else { null };
 	}
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof NameExpr && ne.get_name_as_string().equals(var_name) }
 	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }

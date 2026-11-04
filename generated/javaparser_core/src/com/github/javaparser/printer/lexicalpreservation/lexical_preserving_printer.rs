@@ -151,7 +151,7 @@ impl LexicalPreservingPrinter {
 		// fields or variable declaration that are, of course, an exception...
 		let parent_node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&node.get_parent_node().get());
 		let index: i32 = parent_node_text.try_to_find_child(node);
-		if index == NodeText::NOT_FOUND {
+		if index == crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText::NOT_FOUND {
 			if node.get_parent_node().get() instanceof VariableDeclarator {
 				return crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(&node.get_parent_node().get());
 			}

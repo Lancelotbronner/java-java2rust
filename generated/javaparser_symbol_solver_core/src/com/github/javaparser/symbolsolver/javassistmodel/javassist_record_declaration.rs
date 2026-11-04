@@ -129,7 +129,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_rec
 			return false;
 		}
 		let that: JavassistRecordDeclaration = o as JavassistRecordDeclaration;
-		return self.ct_class.equals(that::ct_class);
+		return self.ct_class.equals(that.ctClass);
 	}
 	fn hash_code(&self) -> i32 { self.ct_class.hash_code() }
 	fn get_package_name(&self) -> java::lang::String { self.ct_class.get_package_name() }

@@ -192,7 +192,7 @@ impl RandomStringUtils {
 	/// @since 2.0
 	pub fn random(mut count: i32, mut start: i32, mut end: i32, letters: bool, numbers: bool, chars: &[u16], random: &java::util::Random) -> java::lang::String {
 		if count == 0 {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if count < 0 {
 			return Err(IllegalArgumentException::new("Requested random string length " + count + " is less than 0."));

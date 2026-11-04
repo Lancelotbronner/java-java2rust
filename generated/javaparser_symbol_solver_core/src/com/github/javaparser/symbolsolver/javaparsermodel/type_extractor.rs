@@ -1038,10 +1038,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 				// Get all the return statements in the lambda block
 				let return_stmts: List<ReturnStmt> = block_stmt.find_all(ReturnStmt.class)?;
 				if return_stmts.size() > 0 {
-					let resolved_types: Set<ResolvedType> = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(ResolvedVoidType::INSTANCE)).collect(&Collectors::toSet());
+					let resolved_types: Set<ResolvedType> = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE)).collect(&Collectors::toSet());
 					actual_type = LeastUpperBoundLogic::of().lub(resolved_types)?;
 				} else {
-					actual_type = ResolvedVoidType::INSTANCE;
+					actual_type = javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE;
 				}
 			} else {
 				return Err(UnsupportedOperationException::new("Cannot resolve the type of lambda expression body " + lambda_expr.get_body()));

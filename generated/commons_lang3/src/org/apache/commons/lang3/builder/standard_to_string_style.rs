@@ -679,7 +679,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
 	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
-		if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
+		if crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}
 	}

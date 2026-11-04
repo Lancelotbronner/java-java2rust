@@ -18,7 +18,7 @@ pub struct RustUnit {
 }
 
 impl RustUnit {
-	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> crate::java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.io.IOException) */ -> crate::java2rust::rust_unit::RustUnit {
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
 		this(jar, path, pkg, &parser.parse(path)?);
 	}
@@ -30,7 +30,7 @@ impl RustUnit {
 		self.java = java;
 		// The parsed unit carries its file, so a diagnostic about any node in it
 		// can name the source the node was printed from.
-		java.get_result().ifPresent(|unit: &CompilationUnit| unit.set_data(RustData::UNIT_PATH, path));
+		java.get_result().ifPresent(|unit: &CompilationUnit| unit.set_data(crate::java2rust::rust_data::RustData::UNIT_PATH, path));
 	}
 
 	pub fn preanalyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

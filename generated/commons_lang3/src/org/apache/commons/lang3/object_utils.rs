@@ -933,7 +933,7 @@ impl ObjectUtils {
 	/// @see String#valueOf(Object)
 	/// @since 2.0
 	pub fn to_string(obj: &java::lang::Object) -> java::lang::String {
-		return Objects::toString(obj, StringUtils::EMPTY);
+		return Objects::toString(obj, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Gets the {@code toString} of an {@link Object} returning

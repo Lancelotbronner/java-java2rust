@@ -334,7 +334,7 @@ static INSECURE: crate::org::apache::commons::lang3::random_utils::RandomUtils =
 
 static SECURE: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SecureRandom::new);
 
-static SECURE_STRONG_SUPPLIER: java::util::function::Supplier = || RandomUtils::SECURE_RANDOM_STRONG.get();
+static SECURE_STRONG_SUPPLIER: java::util::function::Supplier = || crate::org::apache::commons::lang3::random_utils::RandomUtils::SECURE_RANDOM_STRONG.get();
 
 static SECURE_STRONG: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SECURE_STRONG_SUPPLIER);
 

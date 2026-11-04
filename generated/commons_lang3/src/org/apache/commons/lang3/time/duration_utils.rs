@@ -191,4 +191,4 @@ impl DurationUtils {
 	}
 }
 
-static LONG_TO_INT_RANGE: crate::org::apache::commons::lang3::long_range::LongRange = LongRange::of(NumberUtils::LONG_INT_MIN_VALUE, NumberUtils::LONG_INT_MAX_VALUE);
+static LONG_TO_INT_RANGE: crate::org::apache::commons::lang3::long_range::LongRange = LongRange::of(crate::org::apache::commons::lang3::math::number_utils::NumberUtils::LONG_INT_MIN_VALUE, crate::org::apache::commons::lang3::math::number_utils::NumberUtils::LONG_INT_MAX_VALUE);

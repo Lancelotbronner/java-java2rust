@@ -200,7 +200,7 @@ impl WordUtils {
 			return str;
 		}
 		if delimiters != null && delimiters.length == 0 {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let str_len: i32 = str.length();
 		/* final */ let buf: [Option<char>; str_len / 2 + 1] = [None; str_len / 2 + 1];

@@ -1121,7 +1121,7 @@ impl ToStringStyle {
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
 	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
-		if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
+		if crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}
 	}
@@ -1632,8 +1632,8 @@ impl SimpleToStringStyle {
 		self.set_use_class_name(false);
 		self.set_use_identity_hash_code(false);
 		self.set_use_field_names(false);
-		self.set_content_start(StringUtils::EMPTY);
-		self.set_content_end(StringUtils::EMPTY);
+		self.set_content_start(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
+		self.set_content_end(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Ensure <code>Singleton</ode> after serialization.

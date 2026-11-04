@@ -360,7 +360,7 @@ impl CsvEscaper {
 			out.write(&input.toString());
 		} else {
 			out.write(self.CSV_QUOTE);
-			out.write(&Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace(&input.toString(), self.CSV_QUOTE_STR, self.CSV_QUOTE_STR + self.CSV_QUOTE_STR));
+			out.write(&crate::org::apache::commons::lang3::strings::Strings::CS.replace(&input.toString(), self.CSV_QUOTE_STR, self.CSV_QUOTE_STR + self.CSV_QUOTE_STR));
 			out.write(self.CSV_QUOTE);
 		}
 		return Character::codePointCount(input, 0, &input.length());
@@ -369,7 +369,7 @@ impl CsvEscaper {
 
 static CSV_QUOTE_STR: java::lang::String = String::valueOf(CSV_QUOTE);
 
-static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, CharUtils::CR, CharUtils::LF];
+static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, crate::org::apache::commons::lang3::char_utils::CharUtils::CR, crate::org::apache::commons::lang3::char_utils::CharUtils::LF];
 
 struct CsvUnescaper;
 
@@ -390,7 +390,7 @@ impl CsvUnescaper {
 		/* final */ let quoteless: String = input.subSequence(1, input.length() - 1).toString();
 		if StringUtils::contains_any(quoteless, self.CSV_SEARCH_CHARS) {
 			// deal with escaped quotes; ie) ""
-			out.write(&Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace(quoteless, self.CSV_QUOTE_STR + self.CSV_QUOTE_STR, self.CSV_QUOTE_STR));
+			out.write(&crate::org::apache::commons::lang3::strings::Strings::CS.replace(quoteless, self.CSV_QUOTE_STR + self.CSV_QUOTE_STR, self.CSV_QUOTE_STR));
 		} else {
 			out.write(&input.toString());
 		}
@@ -400,4 +400,4 @@ impl CsvUnescaper {
 
 static CSV_QUOTE_STR: java::lang::String = String::valueOf(CSV_QUOTE);
 
-static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, CharUtils::CR, CharUtils::LF];
+static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, crate::org::apache::commons::lang3::char_utils::CharUtils::CR, crate::org::apache::commons::lang3::char_utils::CharUtils::LF];

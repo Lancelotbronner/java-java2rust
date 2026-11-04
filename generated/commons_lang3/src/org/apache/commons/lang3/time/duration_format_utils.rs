@@ -209,20 +209,20 @@ impl DurationFormatUtils {
 		let mut seconds: i64 = 0;
 		let mut milliseconds: i64 = duration_millis;
 		if Token::contains_token_with_value(tokens, self.d) {
-			days = milliseconds / DateUtils::MILLIS_PER_DAY;
-			milliseconds -= days * DateUtils::MILLIS_PER_DAY;
+			days = milliseconds / crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_DAY;
+			milliseconds -= days * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_DAY;
 		}
 		if Token::contains_token_with_value(tokens, self.H) {
-			hours = milliseconds / DateUtils::MILLIS_PER_HOUR;
-			milliseconds -= hours * DateUtils::MILLIS_PER_HOUR;
+			hours = milliseconds / crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_HOUR;
+			milliseconds -= hours * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_HOUR;
 		}
 		if Token::contains_token_with_value(tokens, self.m) {
-			minutes = milliseconds / DateUtils::MILLIS_PER_MINUTE;
-			milliseconds -= minutes * DateUtils::MILLIS_PER_MINUTE;
+			minutes = milliseconds / crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_MINUTE;
+			milliseconds -= minutes * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_MINUTE;
 		}
 		if Token::contains_token_with_value(tokens, self.s) {
-			seconds = milliseconds / DateUtils::MILLIS_PER_SECOND;
-			milliseconds -= seconds * DateUtils::MILLIS_PER_SECOND;
+			seconds = milliseconds / crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND;
+			milliseconds -= seconds * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND;
 		}
 		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format(tokens, 0, 0, days, hours, minutes, seconds, milliseconds, pad_with_zeros);
 	}
@@ -264,15 +264,15 @@ impl DurationFormatUtils {
 			// this is a temporary marker on the front. Like ^ in regexp.
 			duration = " " + duration;
 			/* final */ let text: String = duration;
-			let mut tmp: String = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, " 0 days", StringUtils::EMPTY);
+			let mut tmp: String = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, " 0 days", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 			if tmp.length() != duration.length() {
 				duration = tmp;
 				/* final */ let text1: String = duration;
-				tmp = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text1, " 0 hours", StringUtils::EMPTY);
+				tmp = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text1, " 0 hours", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 				if tmp.length() != duration.length() {
 					duration = tmp;
 					/* final */ let text2: String = duration;
-					tmp = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text2, " 0 minutes", StringUtils::EMPTY);
+					tmp = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text2, " 0 minutes", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 					duration = tmp;
 				}
 			}
@@ -283,18 +283,18 @@ impl DurationFormatUtils {
 		}
 		if suppress_trailing_zero_elements {
 			/* final */ let text: String = duration;
-			let mut tmp: String = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, " 0 seconds", StringUtils::EMPTY);
+			let mut tmp: String = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, " 0 seconds", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 			if tmp.length() != duration.length() {
 				duration = tmp;
 				/* final */ let text1: String = duration;
-				tmp = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text1, " 0 minutes", StringUtils::EMPTY);
+				tmp = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text1, " 0 minutes", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 				if tmp.length() != duration.length() {
 					duration = tmp;
 					/* final */ let text2: String = duration;
-					tmp = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text2, " 0 hours", StringUtils::EMPTY);
+					tmp = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text2, " 0 hours", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 					if tmp.length() != duration.length() {
 						/* final */ let text3: String = tmp;
-						duration = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text3, " 0 days", StringUtils::EMPTY);
+						duration = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text3, " 0 days", crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 					}
 				}
 			}
@@ -302,13 +302,13 @@ impl DurationFormatUtils {
 		// handle plurals
 		duration = " " + duration;
 		/* final */ let text: String = duration;
-		duration = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, " 1 seconds", " 1 second");
+		duration = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, " 1 seconds", " 1 second");
 		/* final */ let text1: String = duration;
-		duration = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text1, " 1 minutes", " 1 minute");
+		duration = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text1, " 1 minutes", " 1 minute");
 		/* final */ let text2: String = duration;
-		duration = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text2, " 1 hours", " 1 hour");
+		duration = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text2, " 1 hours", " 1 hour");
 		/* final */ let text3: String = duration;
-		duration = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text3, " 1 days", " 1 day");
+		duration = crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text3, " 1 days", " 1 day");
 		return duration.trim();
 	}
 
@@ -366,7 +366,7 @@ impl DurationFormatUtils {
 		let mut years: i32 = end.get(Calendar::YEAR) - start.get(Calendar::YEAR);
 		// each initial estimate is adjusted in case it is under 0
 		while milliseconds < 0 {
-			milliseconds += DateUtils::MILLIS_PER_SECOND;
+			milliseconds += crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND;
 			seconds -= 1;
 		}
 		while seconds < 0 {
@@ -439,7 +439,7 @@ impl DurationFormatUtils {
 			minutes = 0;
 		}
 		if !Token::contains_token_with_value(tokens, self.s) {
-			milliseconds += DateUtils::MILLIS_PER_SECOND * seconds;
+			milliseconds += crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND * seconds;
 			seconds = 0;
 		}
 		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format(tokens, years, months, days, hours, minutes, seconds, milliseconds, pad_with_zeros);
@@ -548,7 +548,7 @@ impl DurationFormatUtils {
 			// i.e. we have not found the end of the literal
 			return Err(IllegalArgumentException::new("Unmatched optional in format: " + format));
 		}
-		return list.toArray(Token::EMPTY_ARRAY);
+		return list.toArray(crate::org::apache::commons::lang3::time::duration_format_utils::Token::EMPTY_ARRAY);
 	}
 
 	/// Converts a {@code long} to a {@link String} with optional

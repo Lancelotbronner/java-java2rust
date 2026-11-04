@@ -27,7 +27,7 @@ impl CombinedTypeSolver {
 	}
 
 	pub fn new(elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		this(ExceptionHandlers::IGNORE_NONE, elements);
+		this(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_NONE, elements);
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {

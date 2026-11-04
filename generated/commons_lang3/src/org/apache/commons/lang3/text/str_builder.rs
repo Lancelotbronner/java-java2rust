@@ -554,7 +554,7 @@ impl StrBuilder {
 			self.ensure_capacity(self.size + width);
 			let mut str: String = ObjectUtils::to_string(obj, self::getNullText);
 			if str == null {
-				str = StringUtils::EMPTY;
+				str = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 			}
 			/* final */ let str_len: i32 = str.length();
 			if str_len >= width {
@@ -594,7 +594,7 @@ impl StrBuilder {
 			self.ensure_capacity(self.size + width);
 			let mut str: String = ObjectUtils::to_string(obj, self::getNullText);
 			if str == null {
-				str = StringUtils::EMPTY;
+				str = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 			}
 			/* final */ let str_len: i32 = str.length();
 			if str_len >= width {
@@ -1543,7 +1543,7 @@ impl StrBuilder {
 	/// @param startIndex  the index to start at, invalid index rounded to edge
 	/// @return the first index of the string, or -1 if not found
 	pub fn index_of(&self, str: &java::lang::String, start_index: i32) -> i32 {
-		return Strings::crate::org::apache::commons::lang3::strings::Strings::CS.index_of(self, str, start_index);
+		return crate::org::apache::commons::lang3::strings::Strings::CS.index_of(self, str, start_index);
 	}
 
 	/// Searches the string builder using the matcher to find the first match.
@@ -1815,7 +1815,7 @@ impl StrBuilder {
 	/// @param startIndex  the index to start at, invalid index rounded to edge
 	/// @return the last index of the string, or -1 if not found
 	pub fn last_index_of(&self, str: &java::lang::String, start_index: i32) -> i32 {
-		return Strings::crate::org::apache::commons::lang3::strings::Strings::CS.last_index_of(self, str, start_index);
+		return crate::org::apache::commons::lang3::strings::Strings::CS.last_index_of(self, str, start_index);
 	}
 
 	/// Searches the string builder using the matcher to find the last match.
@@ -1871,7 +1871,7 @@ impl StrBuilder {
 	/// @return the new string
 	pub fn left_string(&self, length: i32) -> java::lang::String {
 		if length <= 0 {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if length >= self.size {
 			return String::new(self.buffer, 0, self.size);
@@ -1904,7 +1904,7 @@ impl StrBuilder {
 			index = 0;
 		}
 		if length <= 0 || index >= self.size {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if self.size <= index + length {
 			return String::new(self.buffer, index, self.size - index);
@@ -2174,7 +2174,7 @@ impl StrBuilder {
 	/// @return the new string
 	pub fn right_string(&self, length: i32) -> java::lang::String {
 		if length <= 0 {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if length >= self.size {
 			return String::new(self.buffer, 0, self.size);
@@ -2210,7 +2210,7 @@ impl StrBuilder {
 			self.size = length;
 		} else if length > self.size {
 			self.ensure_capacity(length);
-			Arrays::fill(self.buffer, self.size, length, CharUtils::NUL);
+			Arrays::fill(self.buffer, self.size, length, crate::org::apache::commons::lang3::char_utils::CharUtils::NUL);
 			self.size = length;
 		}
 		return self;
@@ -2313,7 +2313,7 @@ impl StrBuilder {
 	/// @return a new array that represents the contents of the builder
 	pub fn to_char_array(&self) -> &[u16] {
 		if self.size == 0 {
-			return ArrayUtils::EMPTY_CHAR_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
 		}
 		return ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, [char; _]::new);
 	}
@@ -2329,7 +2329,7 @@ impl StrBuilder {
 		end_index = self.validate_range(start_index, end_index)?;
 		/* final */ let len: i32 = end_index - start_index;
 		if len == 0 {
-			return ArrayUtils::EMPTY_CHAR_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
 		}
 		return ArrayUtils::arraycopy(self.buffer, start_index, 0, len, [char; _]::new);
 	}

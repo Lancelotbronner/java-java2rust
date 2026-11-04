@@ -71,8 +71,8 @@ impl JavaToken {
 		self.text = text;
 		if !tokens.isEmpty() {
 			/* final */ let previous_token: JavaToken = tokens.get(tokens.size() - 1);
-			self.previous_token = previous_token;
-			previous_token.next_token = self;
+			self.previousToken = previous_token;
+			previous_token.nextToken = self;
 		} else {
 			self.previous_token = null;
 		}
@@ -97,8 +97,8 @@ impl JavaToken {
 		self.range = range;
 		self.kind = kind;
 		self.text = text;
-		self.previous_token = previous_token;
-		self.next_token = next_token;
+		self.previousToken = previous_token;
+		self.nextToken = next_token;
 	}
 
 	pub fn get_range(&self) -> java::util::Optional {
@@ -172,42 +172,42 @@ impl JavaToken {
 	pub fn insert(&mut self, new_token: &mut crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_previous_token().ifPresent(|p| {
-			p.next_token = new_token;
-			new_token.previous_token = p;
+			p.nextToken = new_token;
+			new_token.previousToken = p;
 		});
 		self.previous_token = new_token;
-		new_token.next_token = self;
+		new_token.nextToken = self;
 	}
 
 	/// Inserts newToken into the token list just after this token.
 	pub fn insert_after(&mut self, new_token: &mut crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_next_token().ifPresent(|n| {
-			n.previous_token = new_token;
-			new_token.next_token = n;
+			n.previousToken = new_token;
+			new_token.nextToken = n;
 		});
 		self.next_token = new_token;
-		new_token.previous_token = self;
+		new_token.previousToken = self;
 	}
 
 	/// Links the tokens around the current token together, making the current token disappear from the list.
 	pub fn delete_token(&self) {
 		/* final */ let next_token: Optional<JavaToken> = self.get_next_token();
 		/* final */ let previous_token: Optional<JavaToken> = self.get_previous_token();
-		previous_token.ifPresent(|p| p.next_token = next_token.orElse(null));
-		next_token.ifPresent(|n| n.previous_token = previous_token.orElse(null));
+		previous_token.ifPresent(|p| p.nextToken = next_token.orElse(null));
+		next_token.ifPresent(|n| n.previousToken = previous_token.orElse(null));
 	}
 
 	/// Replaces the current token with newToken.
 	pub fn replace_token(&self, new_token: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_previous_token().ifPresent(|p| {
-			p.next_token = new_token;
-			new_token.previous_token = p;
+			p.nextToken = new_token;
+			new_token.previousToken = p;
 		});
 		self.get_next_token().ifPresent(|n| {
-			n.previous_token = new_token;
-			new_token.next_token = n;
+			n.previousToken = new_token;
+			new_token.nextToken = n;
 		});
 	}
 

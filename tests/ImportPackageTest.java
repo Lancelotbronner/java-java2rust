@@ -164,7 +164,113 @@ public class ImportPackageTest {
 			Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
 	}
 
-	/// Runs the pipeline over source directories, with the symbol resolver configured
+	// A static member belongs to its declaring type, so a qualified access prints that type’s D-PATH
+	// plus the member: the scope expression is never printed, because printing both put the
+	// crate root in the middle of a path (`A::crate::A::SHARED`), which resolves
+	// nowhere. The registry lookup used the member’s own type as its key, so only the self-typed
+	// static below reached it; the other two printed a bare `A::NAME`.
+	@Test
+	public void canPrintAStaticMemberThroughItsDeclaringType() throws Exception {
+		Java2Rust.assertConversion(
+			"""
+				package p;
+
+				public class A {
+					public static A SHARED = null;
+					public static String NAME = "x";
+					public static final int COUNT = 3;
+
+					public void m(A a) {
+						if (a == A.SHARED) {}
+						if (A.NAME == null) {}
+						if (A.COUNT == 3) {}
+					}
+				}
+				""", """
+				pub struct A;
+
+				impl A {
+					pub const COUNT: i32 = 3;
+
+					pub fn m(&self, a: &crate::A) {
+						if a == crate::A::SHARED {}
+						if crate::A::NAME == null {}
+						if crate::A::COUNT == 3 {}
+					}
+				}
+
+				pub static SHARED: crate::A = null;
+
+				pub static NAME: java::lang::String = "x";
+				""");
+	}
+
+	// D-PATH inside the declaring crate: rooted at `crate` plus that module path,
+	// whichever module the access sits in.
+	@Test
+	public void canPrintAStaticMemberOfAnotherModuleInTheSameCrate() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("static_src");
+		Files.createDirectories(source.resolve("src/org/other"));
+		Files.createDirectories(source.resolve("src/com/app"));
+		Files.writeString(
+			source.resolve("src/org/other/Helper.java"),
+			"package org.other;\npublic class Helper {\n\tpublic static Helper SHARED = null;\n\tpublic static String NAME = \"x\";\n\tpublic static final int COUNT = 3;\n}\n");
+		Files.writeString(
+			source.resolve("src/com/app/A.java"),
+			"package com.app;\nimport org.other.Helper;\npublic class A {\n\tpublic void m(Helper h) {\n\t\tif (h == Helper.SHARED) {}\n\t\tif (Helper.NAME == null) {}\n\t\tif (Helper.COUNT == 3) {}\n\t}\n}\n");
+		Path output = source.resolve("out");
+		generate(output, source);
+
+		assertEquals(
+			"""
+				use crate::org::other::Helper;
+
+				pub struct A;
+
+				impl A {
+					pub fn m(&self, h: &crate::org::other::helper::Helper) {
+						if h == crate::org::other::helper::Helper::SHARED {}
+						if crate::org::other::helper::Helper::NAME == null {}
+						if crate::org::other::helper::Helper::COUNT == 3 {}
+					}
+				}
+				""".trim(),
+			Files.readString(output.resolve("static_src/src/com/app/a.rs")).trim());
+	}
+
+	// D-PATH from another crate: that member path is rooted at the declaring crate’s name,
+	// not at `crate` — the root a static’s registered name used to keep.
+	@Test
+	public void canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("xstatic_src");
+		Files.createDirectories(source.resolve("app_src/src/com/app"));
+		Files.createDirectories(source.resolve("lib_src/src/org/other"));
+		Files.writeString(
+			source.resolve("lib_src/src/org/other/Helper.java"),
+			"package org.other;\npublic class Helper {\n\tpublic static Helper SHARED = null;\n\tpublic static String NAME = \"x\";\n\tpublic static final int COUNT = 3;\n}\n");
+		Files.writeString(
+			source.resolve("app_src/src/com/app/A.java"),
+			"package com.app;\nimport org.other.Helper;\npublic class A {\n\tpublic void m(Helper h) {\n\t\tif (h == Helper.SHARED) {}\n\t\tif (Helper.NAME == null) {}\n\t\tif (Helper.COUNT == 3) {}\n\t}\n}\n");
+		Path output = source.resolve("out");
+		generate(output, source.resolve("app_src"), source.resolve("lib_src"));
+
+		assertEquals(
+			"""
+				use lib_src::org::other::Helper;
+
+				pub struct A;
+
+				impl A {
+					pub fn m(&self, h: &lib_src::org::other::helper::Helper) {
+						if h == lib_src::org::other::helper::Helper::SHARED {}
+						if lib_src::org::other::helper::Helper::NAME == null {}
+						if lib_src::org::other::helper::Helper::COUNT == 3 {}
+					}
+				}
+				""".trim(),
+			Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
+	}
+		/// Runs the pipeline over source directories, with the symbol resolver configured
 	/// the way {@link JavaTranspiler.transpile} does it for a single snippet.
 	private static void generate(Path output, Path... crates) throws Exception {
 		JavaTranspiler transpiler = new JavaTranspiler();

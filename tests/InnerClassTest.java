@@ -123,4 +123,51 @@ public class InnerClassTest {
 			}""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// D14/T12 + D-PATH: a member reached through the type that declares it prints that
+	// type’s registered path on its own; printing the scope as well spliced the crate
+	// root into the middle of the path (`A::crate::B::crate::C::COUNT`, `A::crate::B::E::FIRST`).
+	@Test
+	public void canPrintNestedTypeMembersByTheirPath() {
+		Java2Rust.assertConversion(
+			"""
+			public class A {
+				public static class B {
+					public enum E { FIRST, SECOND }
+					public static class C {
+						public static int COUNT = 3;
+					}
+					public static int N = 1;
+				}
+				public void m(int k) {
+					if (A.B.C.COUNT == 3) {}
+					if (A.B.N == 1) {}
+					if (A.B.E.FIRST == A.B.E.SECOND) {}
+				}
+			}
+			""", """
+			pub struct A;
+
+			impl A {
+				pub fn m(&self, k: i32) {
+					if crate::C::COUNT == 3 {}
+					if crate::B::N == 1 {}
+					if crate::B::E::FIRST == crate::B::E::SECOND {}
+				}
+			}
+
+			pub struct B;
+
+			pub static N: i32 = 1;
+
+			pub enum E {
+				First,
+				Second
+			}
+
+			pub struct C;
+
+			pub static COUNT: i32 = 3;
+			""");
+	}
 }

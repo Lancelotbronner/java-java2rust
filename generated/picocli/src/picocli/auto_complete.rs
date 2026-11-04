@@ -160,7 +160,7 @@ impl AutoComplete {
 		}
 		script_name = crate::picocli::auto_complete::AutoComplete::sanitize_script_name(script_name);
 		let result: StringBuilder = StringBuilder::new();
-		result.append(&java::lang::String::format(self.SCRIPT_HEADER, script_name, CommandLine::VERSION));
+		result.append(&java::lang::String::format(self.SCRIPT_HEADER, script_name, crate::picocli::command_line::CommandLine::VERSION));
 		let hierarchy: List<CommandDescriptor> = crate::picocli::auto_complete::AutoComplete::create_hierarchy(script_name, command_line);
 		result.append(&crate::picocli::auto_complete::AutoComplete::generate_entry_point_function(script_name, command_line, hierarchy));
 		for descriptor in hierarchy {
@@ -710,7 +710,7 @@ impl App {
 		if self.command_name == null {
 			//new CommandLine.Help(commandLine.commandDescriptor).commandName;
 			self.command_name = command_line.get_command_name();
-			if CommandLine::crate::picocli::command_line::Help::DEFAULT_COMMAND_NAME.equals(self.command_name) {
+			if crate::picocli::command_line::Help::DEFAULT_COMMAND_NAME.equals(self.command_name) {
 				self.command_name = cls.getSimpleName().toLowerCase();
 			}
 		}

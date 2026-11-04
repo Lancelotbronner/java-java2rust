@@ -424,7 +424,7 @@ impl LeastUpperBoundLogic {
 		if type1.get_bounded_type()?.equals(&type2.get_bounded_type()?) {
 			return type1.get_bounded_type()?;
 		}
-		return ResolvedWildcard::crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+		return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
 	}
 
 	// Replace all type parameters in generic types with their bounds or Object if the type parameters are unbounded.

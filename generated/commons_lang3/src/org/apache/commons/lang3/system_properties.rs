@@ -2465,7 +2465,7 @@ impl SystemProperties {
 	}
 
 	fn to_key(clazz: &java::lang::Class, key: &java::lang::String, simple_key: bool) -> java::lang::String {
-		return ClassUtils::get_name(clazz, StringUtils::EMPTY, simple_key) + "." + key;
+		return ClassUtils::get_name(clazz, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, simple_key) + "." + key;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::system_properties::SystemProperties {// empty

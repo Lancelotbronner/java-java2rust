@@ -116,7 +116,7 @@ impl GeneratedJavaParserTokenManager {
 		// Use an intermediary stack to avoid recursion, see issue 1003
 		loop {
 			self.token_work_stack.push(token);
-			token = token.special_token;
+			token = token.specialToken;
 			if !(token != null) {
 				break;
 			}
@@ -3312,7 +3312,7 @@ impl GeneratedJavaParserTokenManager {
 					self.jjmatched_kind = 0;
 					self.jjmatched_pos = -1;
 					matched_token = self.jj_fill_token();
-					matched_token.special_token = special_token;
+					matched_token.specialToken = special_token;
 					if let Err(e) = self.common_token_action(matched_token) {
 						return Err(e);
 					};
@@ -3363,7 +3363,7 @@ impl GeneratedJavaParserTokenManager {
 					}
 					if (self.jjto_token[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
 						matched_token = self.jj_fill_token();
-						matched_token.special_token = special_token;
+						matched_token.specialToken = special_token;
 						self.token_lexical_actions(matched_token);
 						if self.jjnew_lex_state[self.jjmatched_kind] != -1 {
 							self.cur_lex_state = self.jjnew_lex_state[self.jjmatched_kind];
@@ -3378,7 +3378,7 @@ impl GeneratedJavaParserTokenManager {
 							if special_token == null {
 								special_token = matched_token;
 							}else {
-								matched_token.special_token = special_token;
+								matched_token.specialToken = special_token;
 								special_token = (special_token.next = matched_token);
 							}
 							self.skip_lexical_actions(matched_token);

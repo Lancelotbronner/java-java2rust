@@ -134,7 +134,7 @@ impl ClassUtils {
 	/// @since 3.4
 	pub fn get_abbreviated_name(cls: &java::lang::Class, length_hint: i32) -> java::lang::String {
 		if cls == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_abbreviated_name(&cls.getName(), length_hint)?;
 	}
@@ -210,7 +210,7 @@ impl ClassUtils {
 			return Err(IllegalArgumentException::new("len must be > 0"));
 		}
 		if class_name == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if class_name.length() <= length_hint {
 			return class_name;
@@ -290,7 +290,7 @@ impl ClassUtils {
 	/// @since 3.7
 	/// @see Class#getCanonicalName()
 	pub fn get_canonical_name(cls: &java::lang::Class) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(cls, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(cls, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Gets the canonical name for a {@link Class}.
@@ -313,7 +313,7 @@ impl ClassUtils {
 	/// @since 3.7
 	/// @see Class#getCanonicalName()
 	pub fn get_canonical_name(object: &java::lang::Object) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(object, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(object, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Gets the canonical name for an {@link Object}.
@@ -479,7 +479,7 @@ impl ClassUtils {
 	/// @since 3.7
 	/// @see Class#getSimpleName()
 	pub fn get_name(cls: &java::lang::Class) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_name(cls, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_name(cls, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Null-safe version of {@code cls.getName()}
@@ -502,7 +502,7 @@ impl ClassUtils {
 	/// @since 3.7
 	/// @see Class#getSimpleName()
 	pub fn get_name(object: &java::lang::Object) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_name(object, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_name(object, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Null-safe version of {@code object.getClass().getSimpleName()}
@@ -521,7 +521,7 @@ impl ClassUtils {
 	/// @since 2.4
 	pub fn get_package_canonical_name(cls: &java::lang::Class) -> java::lang::String {
 		if cls == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_package_canonical_name(&cls.getName());
 	}
@@ -557,7 +557,7 @@ impl ClassUtils {
 	/// @return the package name or an empty string
 	pub fn get_package_name(cls: &java::lang::Class) -> java::lang::String {
 		if cls == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_package_name(&cls.getName());
 	}
@@ -584,7 +584,7 @@ impl ClassUtils {
 	/// @return the package name or an empty string.
 	pub fn get_package_name(class_name: &mut java::lang::String) -> java::lang::String {
 		if StringUtils::is_empty(class_name) {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		let mut i: i32 = 0;
 		// Strip array encoding
@@ -598,7 +598,7 @@ impl ClassUtils {
 		}
 		i = class_name.lastIndexOf(self.PACKAGE_SEPARATOR_CHAR);
 		if i == -1 {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return class_name.substring(0, i);
 	}
@@ -662,7 +662,7 @@ impl ClassUtils {
 	/// @since 2.4
 	/// @see Class#getCanonicalName()
 	pub fn get_short_canonical_name(cls: &java::lang::Class) -> java::lang::String {
-		return if cls == null { StringUtils::EMPTY } else { crate::org::apache::commons::lang3::class_utils::ClassUtils::get_short_canonical_name(&cls.getCanonicalName()) };
+		return if cls == null { crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY } else { crate::org::apache::commons::lang3::class_utils::ClassUtils::get_short_canonical_name(&cls.getCanonicalName()) };
 	}
 
 	/// Gets the canonical name minus the package name for an {@link Object}.
@@ -775,7 +775,7 @@ impl ClassUtils {
 	/// value will contain the outer class or classes separated with {@code .} (dot) character.
 	pub fn get_short_class_name(cls: &java::lang::Class) -> java::lang::String {
 		if cls == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_short_class_name(&cls.getName());
 	}
@@ -822,7 +822,7 @@ impl ClassUtils {
 	/// value contains the outer class or classes and the separator is replaced to be {@code .} (dot) character.
 	pub fn get_short_class_name(class_name: &mut java::lang::String) -> java::lang::String {
 		if StringUtils::is_empty(class_name) {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let array_prefix: StringBuilder = StringBuilder::new();
 		// Handle array encoding
@@ -854,7 +854,7 @@ impl ClassUtils {
 	/// @since 3.0
 	/// @see Class#getSimpleName()
 	pub fn get_simple_name(cls: &java::lang::Class) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_simple_name(cls, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_simple_name(cls, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Null-safe version of {@code cls.getSimpleName()}
@@ -880,7 +880,7 @@ impl ClassUtils {
 	/// @since 3.7
 	/// @see Class#getSimpleName()
 	pub fn get_simple_name(object: &java::lang::Object) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_simple_name(object, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_simple_name(object, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Null-safe version of {@code object.getClass().getSimpleName()}
@@ -1210,7 +1210,7 @@ impl ClassUtils {
 			unimplemented!();
 		}
 		if array.length == 0 {
-			return ArrayUtils::EMPTY_CLASS_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CLASS_ARRAY;
 		}
 		return ArrayUtils::set_all(: [Option<Class>; array.length] = [None; array.length], |i| if array[i] == null { null } else { array[i].getClass() });
 	}

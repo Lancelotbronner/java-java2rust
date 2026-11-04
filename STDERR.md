@@ -20,7 +20,7 @@ java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main transpile /tmp/j2r_out \
 wc -l /tmp/j2r_out/stderr.log
 ```
 
-Corpus = this project + the four Maven crates whose `-sources.jar`s the README command passes: `javaparser-core`, `commons-lang3`, `javaparser-symbol-solver-core`, `picocli`. The transpiler transpiles itself, so its own sources are part of the input — relevant below. (The tracked `generated/` snapshot predates the two extra sources: measure with this recipe, don't read `generated/stderr.log` as current.)
+Corpus = this project + the four Maven crates whose `-sources.jar`s the README command passes: `javaparser-core`, `commons-lang3`, `javaparser-symbol-solver-core`, `picocli`. The transpiler transpiles itself, so its own sources are part of the input — relevant below. (The tracked `generated/` snapshot is re-generated on every task that touches `src/` by the command the pom itself configures — `mvn -q compile exec:java`, the same four `-sources.jar`s — so `generated/stderr.log` is current with `src/`; that route is not byte-identical to the recipe above, though, so compare route to route.)
 
 
 `wc -l` only counts diagnostics while each line still names a construct once. Since 2026-11-05 a line also names
@@ -40,6 +40,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | corpus with all 4 sources, before the noise fixes | 2751 | 2751 |
 | after the noise fixes (2026-11-05, 4 sources) | 1335 | 1335 |
 | after relative paths (2026-11-05, 4 sources) | 1333 | 1333 |
+| after a member's path printed whole (2026-11-05, 4 sources) | 1332 | 1332 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -152,7 +153,7 @@ most frequent "lines" in the old log.
 |---|---|---|---|
 | 406 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
-| 233 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open |
+| 232 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (was 233, see the member-path section) |
 | 91 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
@@ -278,6 +279,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the analyze-order fix (`analyzeMembers`/`analyzeTypes`) | 1,345 | 1,012 | 30 |
 | the enclosing-member receiver fix (unqualified unresolved calls) | 1,337 | 1,004 | 46 |
 | the increment-in-expression fix (`++`/`--` block expressions) | 1,333 | 1,000 | 46 |
+| the member-path fix (a member reached through its type prints its whole path) | 1,332 | 999 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -295,6 +297,26 @@ unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtil
 family that was previously empty, is worth chasing. Investigate before trusting `generated/` diffs that cross
 crate boundaries: the per-crate totals in this file come from one run over this project's sources plus the `--maven` jars, never an isolated per-crate run.
 
+The member-path row is the first fix whose whole effect is invisible in the log: the paths it repairs were never reported
+as diagnostics, so `stderr.log` moved by one line (-1 overall, -1 unresolvable call) and
+`array_utils.rs` keeps its 46 `ArrayUtils::clone(` paths. Measured with the same recipe on
+both trees: the direct route went 1,334 -> 1,330 lines / 1,001 -> 997 call lines and the
+`mvn -q compile exec:java` route that writes the tracked snapshot went 1,333 -> 1,332 /
+1,000 -> 999. **The route itself moves the count** — two byte-identical HEAD runs of the
+direct recipe both print 1,334, while that same HEAD measured 1,333 through `exec:java`, and
+the gap is not a fixed offset (HEAD: direct 1 higher; after the fix: direct 2 lower). It is
+the same phase-interaction effect as the analyze-order row: the call graph and the printer
+share one message wording (quick win 7), so whether a node is reported at analysis time or
+at print time — and therefore which `<Type>#<member>` prefix and which duplicate survives
+`Diagnostics`' dedup — depends on what the run printed around it. Always compare a change
+route to route.
+
+The corpus itself, not the log, is where that fix shows: 111 lines in 32 files carried a
+`::crate::` root spliced behind a scope, and 0 lines in 0 files do now; the `generated/`
+diff is 206 files, 1,182 insertions / 1,141 deletions. The `)?,` error-propagation marker
+count is identical on both trees (412 occurrences in 191 files), so none of that large
+diff is a propagation change.
+
 ### Initializer blocks still print as invalid Rust
 
 ```
@@ -311,3 +333,46 @@ impl A {
 `InitInfo` renders an `init { … }` block (not a Rust construct) and the `throw` inside it prints raw. The
 `DeclVisitor.visit(ThrowStmt)` guard above makes such a throw record on the initializer's frame instead of
 reporting an NPE; rendering initializer blocks correctly is separate work.
+
+### A crate root spliced into the middle of a path (resolved 2026-11-05)
+
+`Name::crate::…` — a generated path whose crate root sat *after* the scope that already
+named the type:
+
+```
+generated/java_java2rust/src/java2rust/rust_visitor.rs:904: if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with_any(value, search_strings) {
+generated/java_java2rust/src/java2rust/rust_item.rs:75:  return if self.visibility == RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name };
+```
+
+111 live lines in 32 files, and not one of them reported a diagnostic: the printed form is
+syntactically valid Rust that names nothing, which is why the whole family sat outside `stderr.log`
+and why `NEXT.md` — not this file — was carrying it. The site is `RustVisitor.visit(FieldAccessExpr)`,
+reached two ways:
+
+1. The scope resolves to a static field (`Strings.CS`, `RustVisibility.PUB`). The member
+lookup was keyed by the member's **own** type, which only matches a static whose type *is* its
+declaring type — exactly the spliced cases — and it returned the declaring type's D-PATH while the
+scope printed in front of it.
+2. The scope is a type rather than a value, so resolution throws first and the `UnsolvedSymbolException`
+fallback looks `<scope.describe()>.<member>` up: a nested class hop, or the enum constant that follows
+its enum (`ParseResult.GroupValidationResult.Type.FAILURE_PRESENT`, `Help.Column.Overflow.WRAP`,
+`A.B.C.COUNT`). The first hop already printed that nested type's registered path, scope still included.
+
+Both branches now look the member up under its **declaring** type — `<declaring type id>.<member>`,
+the key `StaticInfo.id` uses (`RustVisitor.declaringType`) — and when the registered name is a path rather
+than the bare member name (`RustVisitor.memberPath`) that path prints **alone**: no scope, no separator.
+An id registered with the bare member name (a D1 enum, an instance field) keeps its `<scope>.<member>`
+form, and `NameRegistry.qualified` re-roots a member id from its declaring type's item so another crate
+gets `<crate>::…::Type::member`. `RustVisitor.printTypeScope` (D2), which `NEXT.md` first suspected,
+was not the site: it already strips a type scope to its simple name and cannot splice.
+
+Covered by `ImportPackageTest`: canPrintAStaticMemberThroughItsDeclaringType,
+canPrintAStaticMemberOfAnotherModuleInTheSameCrate, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate;
+`InnerClassTest`: canPrintNestedTypeMembersByTheirPath.
+
+Open *behind* the fix, out of this item's scope: a repaired path still may not resolve, because a
+nested type **flattens to module level** — `struct GroupValidationResult` prints at
+`generated/picocli/src/picocli/command_line.rs:14613` while its nested `enum Type` lands at 14659, so
+`crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PRESENT` (line 11665) names an
+intermediate that does not exist; the same constant prints bare as `Type::FAILURE_PRESENT` (line 14638),
+where its declared constants are `FailurePresent`, not `FAILURE_PRESENT`. Recorded at the end of `NEXT.md`.

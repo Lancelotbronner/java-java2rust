@@ -689,7 +689,7 @@ impl Strings {
 	/// @param remove the String to search for and remove, may be null
 	/// @return the substring with the string removed if found, {@code null} if null String input
 	pub fn remove(&self, str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return self.replace(str, remove, StringUtils::EMPTY, -1);
+		return self.replace(str, remove, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, -1);
 	}
 
 	/// Case-insensitive removal of a substring if it is at the end of a source string, otherwise returns the source string.

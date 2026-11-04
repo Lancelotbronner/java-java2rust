@@ -497,7 +497,7 @@ impl crate::com::github::javaparser::ast::node::Node for ObjectCreationExpr {
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr { self.accept(CloneVisitor::new(), null) as ObjectCreationExpr }
-	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel { JavaParserMetaModel::objectCreationExprMetaModel }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::objectCreationExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.base.base.parsed }
@@ -569,15 +569,15 @@ impl crate::com::github::javaparser::ast::node::Node for ObjectCreationExpr {
 	fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.

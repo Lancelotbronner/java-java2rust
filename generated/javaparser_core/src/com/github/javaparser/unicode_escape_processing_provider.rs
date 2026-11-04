@@ -272,7 +272,7 @@ impl PositionMapping {
 		let insert_index: i32 = -result - 1;
 		if insert_index == 0 {
 			// Before the first delta info, identity mapping.
-			return PositionUpdate.crate::com::github::javaparser::unicode_escape_processing_provider::PositionUpdate::NONE;
+			return PositionUpdate.NONE;
 		}
 		return self._deltas.get(insert_index - 1);
 	}

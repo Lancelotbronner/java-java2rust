@@ -52,7 +52,7 @@ pub struct ExtendedMessageFormat {
 impl ExtendedMessageFormat {
 	const serialVersionUID: i64 = -2362048321261811743;
 
-	const EMPTY_PATTERN: java::lang::String = StringUtils::EMPTY;
+	const EMPTY_PATTERN: java::lang::String = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 
 	const START_FMT: u16 = ',';
 

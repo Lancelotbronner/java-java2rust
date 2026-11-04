@@ -803,7 +803,7 @@ impl DefaultPrettyPrinterVisitor {
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
-		self.printer.print(MatchAllPatternExpr::UNNAMED_PLACEHOLDER);
+		self.printer.print(crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER);
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {

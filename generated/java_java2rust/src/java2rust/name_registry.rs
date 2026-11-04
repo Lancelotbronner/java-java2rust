@@ -48,14 +48,30 @@ impl NameRegistry {
 	}
 
 	/// /// D-PATH: a registered path that crosses crates is rooted at the declaring crate’s
-	/// /// name instead of `crate`. Only an id registered as its item’s own path qualifies:
-	/// /// an id re-registered with a bare simple name (D1 enums) keeps printing bare.
+	/// /// name instead of `crate`. Only a name that is itself a registered path qualifies:
+	/// /// an id re-registered with a bare simple name (D1 enums, instance fields) keeps printing bare.
+	/// /// A static member’s id is `<declaring type id>.<member>` (see {@link StaticInfo.id})
+	/// /// and its registered name is the declaring type’s path plus the member (see
+	/// /// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the owner supplies the path
+	/// /// whose root gets swapped.
 	fn qualified(&self, id: &java::lang::String, name: &java::lang::String) -> java::lang::String {
-		let item: RustItem = self.items.get(id);
-		if item == null || item.module == null || self.printing == null || item.module.crate.name.equals(self.printing) {
+		let mut item: RustItem = self.items.get(id);
+		let mut path: String = if item == null { null } else { item.path() };
+		// name carries that type’s path, so the root can be re-rooted from the owner.
+		if path == null {
+			/* final */ let dot: i32 = id.lastIndexOf('.');
+			if dot > 0 {
+				let owner: RustItem = self.items.get(&id.substring(0, dot));
+				if owner != null && name.startsWith(owner.path() + "::") {
+					item = owner;
+					path = owner.path();
+				}
+			}
+		}
+		if item == null || item.module == null || self.printing == null || item.module.crate.name.equals(self.printing) || !name.equals(path) && !name.startsWith(path + "::") {
 			return name;
 		}
-		return if name.equals(&item.path()) { item.absolute_path() } else { name };
+		return item.absolute_path() + name.substring(&path.length());
 	}
 
 	pub fn register(&self, method: &crate::java2rust::function_info::FunctionInfo) {
@@ -86,7 +102,7 @@ impl NameRegistry {
 		let mut method: MethodInfo = RustData::method(decl)?;
 		if method == null {
 			method = MethodInfo::new(null, decl, &decl.resolve());
-			decl.set_data(RustData::METHOD, method);
+			decl.set_data(crate::java2rust::rust_data::RustData::METHOD, method);
 			self.methods.put(method.id, method);
 		}
 		return method;

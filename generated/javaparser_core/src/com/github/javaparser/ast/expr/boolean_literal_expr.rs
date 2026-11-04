@@ -367,7 +367,7 @@ impl crate::com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr { self.accept(CloneVisitor::new(), null) as BooleanLiteralExpr }
-	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel { JavaParserMetaModel::booleanLiteralExprMetaModel }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::booleanLiteralExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.base.base.base.parsed }
@@ -410,15 +410,15 @@ impl crate::com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
 	fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.

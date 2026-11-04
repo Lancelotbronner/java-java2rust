@@ -317,7 +317,7 @@ impl SystemUtils {
 		if os_name == null {
 			return false;
 		}
-		return Strings::crate::org::apache::commons::lang3::strings::Strings::CI.starts_with(os_name, os_name_prefix);
+		return crate::org::apache::commons::lang3::strings::Strings::CI.starts_with(os_name, os_name_prefix);
 	}
 
 	/// Tests whether the operating system version matches.
@@ -418,7 +418,7 @@ pub static OS_VERSION: java::lang::String = SystemProperties::get_os_version();
 
 pub static PATH_SEPARATOR: java::lang::String = SystemProperties::get_path_separator();
 
-pub static USER_COUNTRY: java::lang::String = SystemProperties::get_property(SystemProperties::USER_COUNTRY, || SystemProperties::get_property(SystemProperties::USER_REGION));
+pub static USER_COUNTRY: java::lang::String = SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_COUNTRY, || SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_REGION));
 
 pub static USER_DIR: java::lang::String = SystemProperties::get_user_dir();
 
@@ -486,7 +486,7 @@ pub static IS_JAVA_26: bool = crate::org::apache::commons::lang3::system_utils::
 
 pub static IS_OS_AIX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("AIX");
 
-pub static IS_OS_ANDROID: bool = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.contains(&SystemProperties::get_java_vendor(), "Android");
+pub static IS_OS_ANDROID: bool = crate::org::apache::commons::lang3::strings::Strings::CS.contains(&SystemProperties::get_java_vendor(), "Android");
 
 pub static IS_OS_HP_UX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("HP-UX");
 

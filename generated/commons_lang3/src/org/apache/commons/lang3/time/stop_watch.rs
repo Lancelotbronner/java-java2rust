@@ -484,9 +484,9 @@ impl StopWatch {
 	/// @since 2.1
 	/// @since 3.10 Returns the prefix {@code "message "} if the message is set.
 	pub fn to_split_string(&self) -> java::lang::String {
-		/* final */ let msg_str: String = Objects::toString(self.message, StringUtils::EMPTY);
+		/* final */ let msg_str: String = Objects::toString(self.message, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 		/* final */ let formatted_time: String = self.format_split_time();
-		return if msg_str.isEmpty() { formatted_time } else { msg_str + StringUtils::SPACE + formatted_time };
+		return if msg_str.isEmpty() { formatted_time } else { msg_str + crate::org::apache::commons::lang3::string_utils::StringUtils::SPACE + formatted_time };
 	}
 
 	/// Gets a summary of the time that this StopWatch recorded as a string.
@@ -496,9 +496,9 @@ impl StopWatch {
 	/// @return the time as a String.
 	/// @since 3.10 Returns the prefix {@code "message "} if the message is set.
 	pub fn to_string(&self) -> java::lang::String {
-		/* final */ let msg_str: String = Objects::toString(self.message, StringUtils::EMPTY);
+		/* final */ let msg_str: String = Objects::toString(self.message, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 		/* final */ let formatted_time: String = self.format_time();
-		return if msg_str.isEmpty() { formatted_time } else { msg_str + StringUtils::SPACE + formatted_time };
+		return if msg_str.isEmpty() { formatted_time } else { msg_str + crate::org::apache::commons::lang3::string_utils::StringUtils::SPACE + formatted_time };
 	}
 
 	/// Removes the split.

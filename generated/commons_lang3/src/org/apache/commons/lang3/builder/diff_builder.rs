@@ -78,7 +78,7 @@ impl<T> DiffBuilder {
 		self.right = Objects::requireNonNull(right, "right");
 		self.diffs = ArrayList::new();
 		self.toStringFormat = to_string_format;
-		self.style = if style != null { style } else { ToStringStyle::crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
+		self.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
 		// Don't compare any fields if objects equal
 		self.equals = test_objects_equals && Objects::equals(left, right);
 	}
@@ -395,7 +395,7 @@ impl<T> Builder {
 	/// @param style the style to use when outputting the objects, {@code null} uses the default.
 	/// @return {@code this} instance.
 	pub fn set_style(&mut self, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::diff_builder::Builder {
-		self.style = if style != null { style } else { ToStringStyle::crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
+		self.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
 		return self;
 	}
 

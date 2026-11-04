@@ -109,9 +109,9 @@ pub struct Node {
 impl Node {
 	const LEVELS_TO_EXPLORE: i32 = 3;
 
-	pub const ABSOLUTE_BEGIN_LINE: i32 = Position::ABSOLUTE_BEGIN_LINE;
+	pub const ABSOLUTE_BEGIN_LINE: i32 = crate::com::github::javaparser::position::Position::ABSOLUTE_BEGIN_LINE;
 
-	pub const ABSOLUTE_END_LINE: i32 = Position::ABSOLUTE_END_LINE;
+	pub const ABSOLUTE_END_LINE: i32 = crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE;
 
 	fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
 		self.set_token_range(token_range);
@@ -565,7 +565,7 @@ impl Node {
 
 	/// @return get JavaParser specific node introspection information.
 	pub fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel {
-		return JavaParserMetaModel::nodeMetaModel;
+		return crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::nodeMetaModel;
 	}
 
 	/// @return whether this node was successfully parsed or not.
@@ -621,15 +621,15 @@ impl Node {
 	pub fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.

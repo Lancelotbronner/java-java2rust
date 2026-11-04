@@ -749,7 +749,7 @@ impl Difference {
 	}
 
 	fn add_indent(&self) {
-		for i in 0..IndentationConstants::STANDARD_INDENTATION_SIZE {
+		for i in 0..crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE {
 			self.indentation.add(TokenTextElement::new(GeneratedJavaParserConstants.SPACE));
 		}
 	}
@@ -757,7 +757,7 @@ impl Difference {
 	fn remove_indent(&self) {
 		{
 			let mut i: i32 = 0;
-			while i < IndentationConstants::STANDARD_INDENTATION_SIZE && !self.indentation.isEmpty() {
+			while i < crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE && !self.indentation.isEmpty() {
 				self.indentation.remove(self.indentation.size() - 1);
 				i += 1;
 			}
@@ -881,9 +881,9 @@ impl Difference {
 	fn adjust_indentation(&self, indentation: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {
 		let mut indentation_adj: List<TextElement> = self.process_indentation(indentation, &node_text.get_elements().subList(0, node_text_index - 1));
 		if node_text_index < node_text.number_of_elements() && node_text.get_text_element(node_text_index).is_token(RBRACE) {
-			indentation_adj = indentation_adj.subList(0, indentation_adj.size() - Math::min(IndentationConstants::STANDARD_INDENTATION_SIZE, &indentation_adj.size()));
+			indentation_adj = indentation_adj.subList(0, indentation_adj.size() - Math::min(crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE, &indentation_adj.size()));
 		} else if followed_by_unindent {
-			indentation_adj = indentation_adj.subList(0, &Math::max(0, indentation_adj.size() - IndentationConstants::STANDARD_INDENTATION_SIZE));
+			indentation_adj = indentation_adj.subList(0, &Math::max(0, indentation_adj.size() - crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE));
 		}
 		for e in indentation_adj {
 			if (node_text_index < node_text.number_of_elements()) && node_text.get_text_element(node_text_index).is_space_or_tab() {

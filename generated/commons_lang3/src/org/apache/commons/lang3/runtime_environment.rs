@@ -42,7 +42,7 @@ impl RuntimeEnvironment {
 	/// @return whether we are running in a container like Docker or Podman. Never null.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
 	pub fn in_container() -> java::lang::Boolean {
-		return crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::in_container(StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::in_container(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Tests whether we are running in a container like Docker or Podman.
@@ -90,7 +90,7 @@ impl RuntimeEnvironment {
 			/* final */ let bytes: [i8; _] = Files::readAllBytes(&Paths::get(env_var_file));
 			/* final */ let content: String = String::new(bytes, &Charset::defaultCharset());
 			// Split by null byte character
-			/* final */ let lines: [String; _] = content.split(&String::valueOf(CharUtils::NUL));
+			/* final */ let lines: [String; _] = content.split(&String::valueOf(crate::org::apache::commons::lang3::char_utils::CharUtils::NUL));
 			/* final */ let prefix: String = key + "=";
 			// @formatter:off
 			return Arrays::stream(lines).filter(|line| line.startsWith(prefix)).map(|line| line.split("=", 2)).map(|key_value| key_value[1]).findFirst().orElse(null);

@@ -159,7 +159,7 @@ impl CharSet {
 	//       It may be replaced when CharSet moves to Range.
 	/*public*/
 	fn get_char_ranges(&self) -> &[crate::org::apache::commons::lang3::char_range::CharRange] {
-		return self.set.toArray(CharRange::EMPTY_ARRAY);
+		return self.set.toArray(crate::org::apache::commons::lang3::char_range::CharRange::EMPTY_ARRAY);
 	}
 
 	/// Gets a hash code compatible with the equals method.

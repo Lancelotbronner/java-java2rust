@@ -749,4 +749,4 @@ impl ToStringBuilder {
 
 impl crate::org::apache::commons::lang3::builder::builder::Builder for ToStringBuilder {}
 
-static defaultStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = ToStringStyle::crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE;
+static defaultStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE;

@@ -415,7 +415,7 @@ impl MethodUtils {
 	/// @throws NullPointerException if the class or annotation are {@code null}.
 	/// @since 3.6
 	pub fn get_methods_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class, search_supers: bool, ignore_access: bool) -> &[java::lang::reflect::Method] {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_methods_list_with_annotation(cls, annotation_cls, search_supers, ignore_access).toArray(ArrayUtils::EMPTY_METHOD_ARRAY);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_methods_list_with_annotation(cls, annotation_cls, search_supers, ignore_access).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_METHOD_ARRAY);
 	}
 
 	/// Gets the hierarchy of overridden methods down to {@code result} respecting generics.
@@ -481,7 +481,7 @@ impl MethodUtils {
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @since 3.4
 	pub fn invoke_exact_method(object: &java::lang::Object, method_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_exact_method(object, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_exact_method(object, method_name, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a method whose parameter types match exactly the object types.
@@ -628,7 +628,7 @@ impl MethodUtils {
 	/// @see SecurityManager#checkPermission
 	/// @since 3.5
 	pub fn invoke_method(object: &java::lang::Object, force_access: bool, method_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, force_access, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, force_access, method_name, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.
@@ -723,7 +723,7 @@ impl MethodUtils {
 	/// @see SecurityManager#checkPermission
 	/// @since 3.4
 	pub fn invoke_method(object: &java::lang::Object, method_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, method_name, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.

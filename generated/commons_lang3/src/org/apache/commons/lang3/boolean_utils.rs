@@ -727,7 +727,7 @@ impl BooleanUtils {
 	/// @param bool  the boolean to convert
 	/// @return one if {@code true}, zero if {@code false}
 	pub fn to_integer_object(bool: bool) -> java::lang::Integer {
-		return if bool { NumberUtils::INTEGER_ONE } else { NumberUtils::INTEGER_ZERO };
+		return if bool { crate::org::apache::commons::lang3::math::number_utils::NumberUtils::INTEGER_ONE } else { crate::org::apache::commons::lang3::math::number_utils::NumberUtils::INTEGER_ZERO };
 	}
 
 	/// Converts a boolean to an Integer specifying the conversion values.
@@ -756,7 +756,7 @@ impl BooleanUtils {
 		if bool == null {
 			unimplemented!();
 		}
-		return if bool.booleanValue() { NumberUtils::INTEGER_ONE } else { NumberUtils::INTEGER_ZERO };
+		return if bool.booleanValue() { crate::org::apache::commons::lang3::math::number_utils::NumberUtils::INTEGER_ONE } else { crate::org::apache::commons::lang3::math::number_utils::NumberUtils::INTEGER_ZERO };
 	}
 
 	/// Converts a Boolean to an Integer specifying the conversion values.

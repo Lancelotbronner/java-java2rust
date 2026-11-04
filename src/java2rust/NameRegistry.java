@@ -52,14 +52,32 @@ public final class NameRegistry {
 	}
 
 	/// D-PATH: a registered path that crosses crates is rooted at the declaring crate’s
-	/// name instead of `crate`. Only an id registered as its item’s own path qualifies:
-	/// an id re-registered with a bare simple name (D1 enums) keeps printing bare.
+	/// name instead of `crate`. Only a name that is itself a registered path qualifies:
+	/// an id re-registered with a bare simple name (D1 enums, instance fields) keeps printing bare.
+	/// A static member’s id is `<declaring type id>.<member>` (see {@link StaticInfo.id})
+	/// and its registered name is the declaring type’s path plus the member (see
+	/// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the owner supplies the path
+	/// whose root gets swapped.
 	private @Nullable String qualified(String id, @NonNull String name) {
 		RustItem item = items.get(id);
+		String path = item == null ? null : item.path();
+		// A member id has no item of its own: its declaring type does, and the registered
+		// name carries that type’s path, so the root can be re-rooted from the owner.
+		if (path == null) {
+			final int dot = id.lastIndexOf('.');
+			if (dot > 0) {
+				RustItem owner = items.get(id.substring(0, dot));
+				if (owner != null && name.startsWith(owner.path() + "::")) {
+					item = owner;
+					path = owner.path();
+				}
+			}
+		}
 		if (item == null || item.module == null || printing == null
-			|| item.module.crate.name.equals(printing))
+			|| item.module.crate.name.equals(printing)
+			|| !name.equals(path) && !name.startsWith(path + "::"))
 			return name;
-		return name.equals(item.path()) ? item.absolutePath() : name;
+		return item.absolutePath() + name.substring(path.length());
 	}
 
 	public void register(FunctionInfo method) {

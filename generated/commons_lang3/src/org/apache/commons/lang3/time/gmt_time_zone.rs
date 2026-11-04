@@ -32,7 +32,7 @@ impl GmtTimeZone {
 		/* final */ let milliseconds: i32 = (minutes + hours * self.MINUTES_PER_HOUR) * self.MILLISECONDS_PER_MINUTE;
 		self.offset = if negate { -milliseconds } else { milliseconds };
 		// @formatter:off
-		self.zone_id = crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
+		self.zone_id = crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
 	// @formatter:on
 	}
 

@@ -417,7 +417,7 @@ impl crate::com::github::javaparser::ast::node::Node for WildcardType {
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType { self.accept(CloneVisitor::new(), null) as WildcardType }
-	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel { JavaParserMetaModel::wildcardTypeMetaModel }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::wildcardTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.base.base.parsed }
@@ -469,15 +469,15 @@ impl crate::com::github::javaparser::ast::node::Node for WildcardType {
 	fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
@@ -763,7 +763,7 @@ impl crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType fo
 			return ResolvedWildcard::super_bound(&self.get_super_type().get().convert_to_usage(context));
 		}
 		if !self.get_extended_type().isPresent() && !self.get_super_type().isPresent() {
-			return ResolvedWildcard::crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+			return crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
 		}
 		return Err(UnsupportedOperationException::new(&self.to_string()?));
 	}

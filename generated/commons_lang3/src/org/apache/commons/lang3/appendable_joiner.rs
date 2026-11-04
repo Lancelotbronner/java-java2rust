@@ -147,7 +147,7 @@ impl<T> AppendableJoiner {
 	}
 
 	fn non_null(value: &java::lang::CharSequence) -> java::lang::CharSequence {
-		return if value != null { value } else { StringUtils::EMPTY };
+		return if value != null { value } else { crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY };
 	}
 
 	fn new(prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) -> crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner {

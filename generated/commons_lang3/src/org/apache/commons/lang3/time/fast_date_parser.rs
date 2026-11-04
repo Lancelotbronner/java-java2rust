@@ -253,7 +253,7 @@ impl FastDateParser {
 			'X' => ISO8601TimeZoneStrategy::get_strategy(width)?,
 			'Z' => {
 				if width == 2 {
-					return ISO8601TimeZoneStrategy::ISO_8601_3_STRATEGY;
+					return crate::org::apache::commons::lang3::time::fast_date_parser::ISO8601TimeZoneStrategy::ISO_8601_3_STRATEGY;
 				}
 			},
 			// falls-through
@@ -758,7 +758,7 @@ struct TimeZoneStrategy {
 impl TimeZoneStrategy {
 	const RFC_822_TIME_ZONE: java::lang::String = "[+-]\\d{4}";
 
-	const GMT_OPTION: java::lang::String = TimeZones::GMT_ID + "[+-]\\d{1,2}:\\d{2}";
+	const GMT_OPTION: java::lang::String = crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID + "[+-]\\d{1,2}:\\d{2}";
 
 	const ID: i32 = 0;
 
@@ -772,7 +772,7 @@ impl TimeZoneStrategy {
 	/// @param tzId the ID to test.
 	/// @return Whether to skip the given time zone ID.
 	fn skip_time_zone(tz_id: &java::lang::String) -> bool {
-		return tz_id.equalsIgnoreCase(TimeZones::GMT_ID);
+		return tz_id.equalsIgnoreCase(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID);
 	}
 
 	fn new(locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy {

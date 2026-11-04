@@ -25,8 +25,8 @@ impl RustJar {
 		self.name = Java2Rust::camel_case_to_snake_case(name).replace("-", "_");
 		self.path = path;
 		self.diagnostics = diagnostics;
-		self.lib = RustPackage::new(self.name, null, RustVisibility::crate::java2rust::rust_visibility::RustVisibility::INFERRED, self);
-		self.main = RustPackage::new(self.name, null, RustVisibility::crate::java2rust::rust_visibility::RustVisibility::INFERRED, self);
+		self.lib = RustPackage::new(self.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self);
+		self.main = RustPackage::new(self.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self);
 	}
 
 	/// /// Parses a source jar, creating units for each source file within.
@@ -36,7 +36,7 @@ impl RustJar {
 		jar.parse(|relative_zip_entry_path, result| {
 			let mut pkg: RustPackage = r#crate.lib;
 			for trunk in relative_zip_entry_path {
-				pkg = pkg.submodule(&FilenameUtils.remove_extension(&trunk.toFile().getName()), RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB);
+				pkg = pkg.submodule(&FilenameUtils.remove_extension(&trunk.toFile().getName()), crate::java2rust::rust_visibility::RustVisibility::PUB);
 			}
 			let unit: RustUnit = RustUnit::new(r#crate, &jar.get_zip_path().resolve(relative_zip_entry_path), pkg, result);
 			r#crate.units.add(unit);

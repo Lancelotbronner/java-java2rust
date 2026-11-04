@@ -33,7 +33,7 @@ pub struct JavaTranspiler {
 impl JavaTranspiler {
 	pub fn new() -> crate::java2rust::java_transpiler::JavaTranspiler {
 		self.solver = JavaSymbolSolver::new(self.solvers);
-		self.solvers.set_exception_handler(CombinedTypeSolver::javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_ALL);
+		self.solvers.set_exception_handler(javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_ALL);
 		self.solvers.add(ReflectionTypeSolver::new());
 		self.external_type_solver = TranspilerTypeSolver::new(self);
 		self.solvers.add(self.external_type_solver);
@@ -197,7 +197,7 @@ impl JavaTranspiler {
 	/// /// crates, so a run's errors can be reviewed after its stderr is gone.
 	pub fn write_diagnostics(&self, output: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
 		Files::createDirectories(output);
-		Files::writeString(&output.resolve(Diagnostics::LOG_FILE), &self.diagnostics.log());
+		Files::writeString(&output.resolve(crate::java2rust::diagnostics::Diagnostics::LOG_FILE), &self.diagnostics.log());
 	}
 
 	/// /// Runs the full pipeline (preanalyze + analyze) on a single Java source
@@ -252,7 +252,7 @@ impl JavaTranspiler {
 
 	fn add_sub_item(&self, input: &java::io::File, root: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, parent_module: &crate::java2rust::rust_package::RustPackage) -> bool {
 		let module_name: String = FilenameUtils.remove_extension(&input.getName());
-		let module: RustPackage = parent_module.submodule(module_name, RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB);
+		let module: RustPackage = parent_module.submodule(module_name, crate::java2rust::rust_visibility::RustVisibility::PUB);
 		let added: bool = self.add_item(input, root, jar, module);
 		if !added {
 			module.delete();

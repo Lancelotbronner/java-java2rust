@@ -17,7 +17,7 @@ impl Position {
 	pub const ABSOLUTE_END_LINE: i32 = -2;
 
 	pub fn new(line: i32, column: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::position::Position {
-		if line < Position::ABSOLUTE_END_LINE {
+		if line < crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE {
 			return Err(IllegalArgumentException::new("Can't position at line " + line));
 		}
 		if column < -1 {
@@ -86,7 +86,7 @@ impl Position {
 		if self.line == other_position.line {
 			return self.column > other_position.column;
 		}
-		return self.line > other_position.line || other_position.line == Position::ABSOLUTE_BEGIN_LINE;
+		return self.line > other_position.line || other_position.line == crate::com::github::javaparser::position::Position::ABSOLUTE_BEGIN_LINE;
 	}
 
 	pub fn is_after_or_equal(&self, other_position: &crate::com::github::javaparser::position::Position) -> bool {
@@ -100,7 +100,7 @@ impl Position {
 		if self.line == other_position.line {
 			return self.column < other_position.column;
 		}
-		return self.line < other_position.line || other_position.line == Position::ABSOLUTE_END_LINE;
+		return self.line < other_position.line || other_position.line == crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE;
 	}
 
 	pub fn is_before_or_equal(&self, other_position: &crate::com::github::javaparser::position::Position) -> bool {

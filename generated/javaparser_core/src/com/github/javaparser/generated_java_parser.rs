@@ -2691,7 +2691,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	/// Get the token that starts the NodeList l
 	fn node_list_begin(&self, l: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::java_token::JavaToken {
 		if !self.base.store_tokens || l.is_empty() {
-			return JavaToken::crate::com::github::javaparser::java_token::JavaToken::INVALID;
+			return crate::com::github::javaparser::java_token::JavaToken::INVALID;
 		}
 		return l.get(0).get_token_range().get().get_begin();
 	}

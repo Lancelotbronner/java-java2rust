@@ -525,11 +525,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final FieldAccessExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		n.getScope().accept(this, arg);
 
 		String access = ".";
 		String name = n.getNameAsString();
 		String hops = "";
+		// Whether the scope expression must not be printed: a static member reached through a
+		// registered type prints that type’s D-PATH plus the member, and that path already names
+		// the scope — printing both spliced the crate root into the middle of it
+		// (`Strings::crate::org::…::Strings::CS`).
+		boolean throughType = false;
 		try {
 			ResolvedValueDeclaration value = n.resolve();
 			boolean isStatic;
@@ -562,17 +566,31 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (value.isField() && n.getScope() instanceof ThisExpr)
 				hops = "base.".repeat(Math.max(0, baseDepth(value.asField().declaringType().getId())));
 
-			ResolvedType ty = value.getType();
-			if (ty.isReferenceType()) {
-				String id = "%s.%s".formatted(ty.asReferenceType().getId(), n.getNameAsString());
-				name = transpiler.registry.nameOf(id, name);
+			// A registered static member is keyed by its declaring type (see {@link StaticInfo.id}),
+			// never by the member’s own type: that key only matched a static whose type is its
+			// declaring type (`Strings.CS`), where the spliced paths came from.
+			final @Nullable String declaring = declaringType(value);
+			if (isStatic && declaring != null) {
+				final @Nullable String path =
+					memberPath("%s.%s".formatted(declaring, n.getNameAsString()), name);
+				if (path != null) {
+					name = path;
+					throughType = true;
+				}
 			}
 		} catch (UnsolvedSymbolException _) {
 			// Assume it's a local type instead
 			try {
 				ResolvedType scope = n.getScope().calculateResolvedType();
 				access = "::";
-				name = transpiler.registry.nameOf(scope.describe() + "." + name, name);
+				// A member reached through a type that is not a value: a nested class or the enum
+				// whose constant follows it (`ParseResult.GroupValidationResult.Type.FAILURE_PRESENT`,
+				// `Help.Column.Overflow.WRAP`). Its registered path already names the scope.
+				final @Nullable String path = memberPath(scope.describe() + "." + name, name);
+				if (path != null) {
+					name = path;
+					throughType = true;
+				}
 			} catch (Throwable e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this scoped name '%s': %s".formatted(name, Diagnostics.reason(e)),
@@ -584,7 +602,31 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				n);
 		}
 
-		printer.print(access + hops + name);
+		if (throughType) {
+			// The registered name is the whole path: no scope, no separator in front of it.
+			printer.print(name);
+		} else {
+			n.getScope().accept(this, arg);
+			printer.print(access + hops + name);
+		}
+	}
+
+	/// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
+	/// keys a static field: its declaring type. Null for the declaration kinds that have none.
+	private @Nullable String declaringType(ResolvedValueDeclaration value) {
+		if (!value.isField())
+			return null;
+		return value.asField().declaringType().getId();
+	}
+
+	/// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
+	/// registered under its declaring type’s path plus the member (see
+	/// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// printing the scope as well splices the crate root into the middle of it. An id registered with
+	/// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
+	private @Nullable String memberPath(String id, String bare) {
+		final @Nullable String found = transpiler.registry.nameOf(id);
+		return found != null && !found.equals(bare) ? found : null;
 	}
 
 	@Override

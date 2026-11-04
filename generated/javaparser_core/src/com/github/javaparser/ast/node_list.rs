@@ -203,7 +203,7 @@ impl<N> NodeList {
 	/// @param parentNode the parentNode
 	/// @return this, the NodeList
 	pub fn set_parent_node(&mut self, parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node_list::NodeList {
-		self.parent_node = parent_node;
+		self.parentNode = parent_node;
 		self.set_as_parent_node_of(self.inner_list);
 		return self;
 	}

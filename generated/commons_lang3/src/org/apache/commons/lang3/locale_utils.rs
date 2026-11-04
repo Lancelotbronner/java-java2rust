@@ -34,7 +34,7 @@ impl LocaleUtils {
 	/// </p>
 	/// @return the unmodifiable and sorted list of available locales.
 	pub fn available_locale_list() -> java::util::List {
-		return SyncAvoid::AVAILABLE_LOCALE_ULIST;
+		return crate::org::apache::commons::lang3::locale_utils::SyncAvoid::AVAILABLE_LOCALE_ULIST;
 	}
 
 	fn available_locale_list(predicate: &java::util::function::Predicate) -> java::util::List {
@@ -48,7 +48,7 @@ impl LocaleUtils {
 	/// </p>
 	/// @return the unmodifiable set of available locales.
 	pub fn available_locale_set() -> java::util::Set {
-		return SyncAvoid::AVAILABLE_LOCALE_USET;
+		return crate::org::apache::commons::lang3::locale_utils::SyncAvoid::AVAILABLE_LOCALE_USET;
 	}
 
 	/// Obtains the list of countries supported for a given language.
@@ -177,7 +177,7 @@ impl LocaleUtils {
 				list.add(Locale::new(&locale.getLanguage(), &locale.getCountry()));
 			}
 			if !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_country(locale) {
-				list.add(Locale::new(&locale.getLanguage(), StringUtils::EMPTY));
+				list.add(Locale::new(&locale.getLanguage(), crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY));
 			}
 			if !list.contains(default_locale) {
 				list.add(default_locale);
@@ -193,7 +193,7 @@ impl LocaleUtils {
 	/// @return a new new Locale for the given country.
 	/// @see Locale#Locale(String, String)
 	fn of_country(country: &java::lang::String) -> java::util::Locale {
-		return Locale::new(StringUtils::EMPTY, country);
+		return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, country);
 	}
 
 	/// Tries to parse a Locale from the given String.
@@ -225,7 +225,7 @@ impl LocaleUtils {
 			}
 		}
 		if ArrayUtils::contains(&Locale::getISOCountries(), str) {
-			return Locale::new(StringUtils::EMPTY, str);
+			return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, str);
 		}
 		return Err(IllegalArgumentException::new("Invalid locale format: " + str));
 	}
@@ -271,7 +271,7 @@ impl LocaleUtils {
 		}
 		if str.isEmpty() {
 			// LANG-941 - JDK 8 introduced an empty locale where all fields are blank
-			return Locale::new(StringUtils::EMPTY, StringUtils::EMPTY);
+			return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 		}
 		if str.contains("#") {
 			// LANG-879 - Cannot handle Java 7 script & extensions
@@ -292,7 +292,7 @@ impl LocaleUtils {
 				return Err(IllegalArgumentException::new("Invalid locale format: " + str));
 			}
 			if len == 3 {
-				return Locale::new(StringUtils::EMPTY, &str.substring(1, 3));
+				return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, &str.substring(1, 3));
 			}
 			if len < 5 {
 				return Err(IllegalArgumentException::new("Invalid locale format: " + str));
@@ -300,7 +300,7 @@ impl LocaleUtils {
 			if str.charAt(3) != ch0 {
 				return Err(IllegalArgumentException::new("Invalid locale format: " + str));
 			}
-			return Locale::new(StringUtils::EMPTY, &str.substring(1, 3), &str.substring(4));
+			return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, &str.substring(1, 3), &str.substring(4));
 		}
 		return crate::org::apache::commons::lang3::locale_utils::LocaleUtils::parse_locale(str)?;
 	}

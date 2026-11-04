@@ -1,15 +1,5 @@
 # Next Tasks
 
-## Bug: The crate root is spliced into the middle of a path
-
-`Name::crate::…` — 111 live lines in 32 files. Invalid Rust, and it buries the real module path behind a value path.
-
-- `generated/java_java2rust/src/java2rust/rust_visitor.rs:904`: `if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with_any(value, search_strings) {`
-- `generated/java_java2rust/src/java2rust/rust_item.rs:75`: `self.visibility == RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB`
-
-Suspected site: `RustVisitor.printTypeScope` (line 356), which prints `RustItem.absolutePath` / `RustPackage.absolute`
-after a scope that already ends in the type's own name. stderr.log: not reported.
-
 ## Bug: Java `instanceof` is printed verbatim
 
 1,998 live lines (2,204 occurrences) in 320 files — invalid Rust that no diagnostic mentions.
@@ -142,3 +132,28 @@ Two symptoms of one gap — the transpiler never asks whether the *enclosing mem
 
 - the static field read prints `self.f` in a method with no `self` parameter (`visit(NameExpr)`'s field path, around `baseDepth`, assumes an instance receiver; a static enclosing member should print the declaring type the way `RustVisitor.typeReceiver` now does for calls).
 - the static method `g` takes `&self`, though no caller can pass one (`TypeMapper.needsRef`/`RustCalls.selfCalls` decide self-ness without consulting `FunctionInfo.isStatic()`).
+
+
+## Bug: A nested type's registered path does not match where it is printed
+
+The crate-root splice is fixed, and the paths it now prints are syntactically whole - but they still
+do not resolve, because a nested type is *printed* at module level while its registered name keeps
+the enclosing type as a path segment.
+
+- `generated/picocli/src/picocli/command_line.rs:14613`: `struct GroupValidationResult {` with field
+  `r#type: Type,`; its nested `enum Type` prints at `:14659`, at module level, while members are reached
+  as `crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PRESENT` (`:11665`, `:11669`,
+  `:11674`) - an intermediate that does not exist.
+- The same constant is reached by a shorter route inside the type: `:14638`: `self.r#type == Type::FAILURE_PRESENT`
+  - and that enum's constants are declared `FailurePresent`, not `FAILURE_PRESENT`, so neither form resolves.
+- `:20292`: `pub enum Overflow` at module level, reached as `crate::picocli::command_line::Column::Overflow::SPAN`
+  (`:19045`, `:19071`) and as `Overflow::Span` (`:19917`). The `use` lines at `:32-34` carry the Java nesting
+  (`crate::picocli::CommandLine::Help::Column::Overflow::SPAN`) - that is the `use`-roots item, not this one.
+
+Two registration shapes are involved: `NameRegistry.register` stores `item.path()` - the *module* path plus
+the type's own name, so a nested class registers as `crate::C` - while `registerName(id, item.name)` re-registers
+an enum bare (D1) and `NameRegistry.qualified` then re-roots that id at its declaring type's item, so a nested
+enum prints as `crate::B::E`. Both name a namespace that the flattening (T12: member classes become top-level
+items) never emits. Pick one: print a nested type inside a `mod` matching its Java nesting, or strip the
+enclosing-type segments from member paths. stderr.log: not reported.
+

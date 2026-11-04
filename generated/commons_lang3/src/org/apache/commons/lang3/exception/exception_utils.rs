@@ -221,7 +221,7 @@ impl ExceptionUtils {
 	/// @since 2.2
 	pub fn get_message(th: &java::lang::Throwable) -> java::lang::String {
 		if th == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let cls_name: String = ClassUtils::get_short_class_name(th, null);
 		return cls_name + ": " + StringUtils::default_string(&th.getMessage());
@@ -266,7 +266,7 @@ impl ExceptionUtils {
 	/// @return an array of stack trace frames, never null.
 	/// @since 2.0
 	pub fn get_root_cause_stack_trace(throwable: &java::lang::Throwable) -> &[java::lang::String] {
-		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).toArray(ArrayUtils::EMPTY_STRING_ARRAY);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Gets a compact stack trace for the root cause of the supplied {@link Throwable}.
@@ -350,7 +350,7 @@ impl ExceptionUtils {
 	/// @return an array of strings describing each stack frame, never null.
 	pub fn get_stack_frames(throwable: &java::lang::Throwable) -> &[java::lang::String] {
 		if throwable == null {
-			return ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
 		}
 		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frames(&crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable));
 	}
@@ -365,7 +365,7 @@ impl ExceptionUtils {
 	/// {@code printStackTrace(PrintWriter)} method, or an empty String if {@code null} input.
 	pub fn get_stack_trace(throwable: &java::lang::Throwable) -> java::lang::String {
 		if throwable == null {
-			return StringUtils::EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let sw: StringWriter = StringWriter::new();
 		throwable.printStackTrace(PrintWriter::new(sw, true));
@@ -425,7 +425,7 @@ impl ExceptionUtils {
 	/// @return the array of throwables, never null.
 	/// @see #getThrowableList(Throwable)
 	pub fn get_throwables(throwable: &java::lang::Throwable) -> &[java::lang::Throwable] {
-		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).toArray(ArrayUtils::EMPTY_THROWABLE_ARRAY);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_THROWABLE_ARRAY);
 	}
 
 	/// Tests if the throwable's causal chain have an immediate or wrapped exception

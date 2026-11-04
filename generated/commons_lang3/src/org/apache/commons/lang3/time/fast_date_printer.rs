@@ -452,7 +452,7 @@ impl FastDatePrinter {
 				// week year
 				'Y' => {
 					if token_len == 2 {
-						rule = TwoDigitYearField::crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField::INSTANCE;
 					} else {
 						rule = self.select_number_rule(Calendar::YEAR, &Math::max(token_len, 4));
 					}
@@ -467,9 +467,9 @@ impl FastDatePrinter {
 					} else if token_len == 3 {
 						rule = TextField::new(Calendar::MONTH, short_months);
 					} else if token_len == 2 {
-						rule = TwoDigitMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
 					} else {
-						rule = UnpaddedMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
 					}
 				},
 				// month in year (text and number)
@@ -479,9 +479,9 @@ impl FastDatePrinter {
 					} else if token_len == 3 {
 						rule = TextField::new(Calendar::MONTH, &CalendarUtils::get_instance(self.locale).get_standalone_short_month_names());
 					} else if token_len == 2 {
-						rule = TwoDigitMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
 					} else {
-						rule = UnpaddedMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
 					}
 				},
 				// day in month (number)
@@ -555,11 +555,11 @@ impl FastDatePrinter {
 				// time zone (value)
 				'Z' => {
 					if token_len == 1 {
-						rule = TimeZoneNumberRule::crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_NO_COLON;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_NO_COLON;
 					} else if token_len == 2 {
-						rule = Iso8601_Rule::crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule::ISO8601_HOURS_COLON_MINUTES;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule::ISO8601_HOURS_COLON_MINUTES;
 					} else {
-						rule = TimeZoneNumberRule::crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_COLON;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_COLON;
 					}
 				},
 				// literal text
