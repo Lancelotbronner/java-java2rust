@@ -8,6 +8,8 @@ use javaparser_core::com::github::javaparser::ast::expr::ObjectCreationExpr;
 use javaparser_core::com::github::javaparser::resolution::MethodAmbiguityException;
 use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
 use java::nio::file::Path;
+use java::util::ArrayList;
+use java::util::List;
 use java::util::regex::Pattern;
 use commons_lang3::org::jspecify::annotations::Nullable;
 use java::util::LinkedHashSet;
@@ -20,12 +22,44 @@ use java::util::Set;
 /// /// writes into {@link LOG_FILE} beside the generated sources.
 pub struct Diagnostics {
 	seen: java::util::Set,
+	roots: java::util::List,
 }
 
 impl Diagnostics {
 	pub const LOG_FILE: java::lang::String = "stderr.log";
 
 	pub const MESSAGE_LIMIT: i32 = 400;
+
+	/// /// Registers where a `--sources` entry or a sources jar was read from, so a
+	/// /// diagnostic about a unit under it names that unit relative to the root:
+	/// /// `src/java2rust/RustCalls.java` for a source directory, `picocli-4.7.7-sources.jar/picocli/CommandLine.java`
+	/// /// for a jar entry — the jar's own file name is what identifies the dependency, the
+	/// /// repository layout above it is not information.
+	pub fn source_root(&self, root: &java::nio::file::Path) {
+		self.roots.add(root);
+	}
+
+	/// /// `file` as a diagnostic prints it: the subpath under the longest registered root
+	/// /// that contains it — prefixed with that root's own file name when the root is a jar
+	/// /// entry, since the entry alone would not say which dependency it came from — or the
+	/// /// path unchanged when no root matches (a unit parsed from a string, for one).
+	pub fn display(&self, file: &java::nio::file::Path) -> java::lang::String {
+		let path: String = file.toString();
+		let mut sub: String = null;
+		let mut prefix: String = null;
+		let mut jar: String = "";
+		for root in self.roots {
+			let root_path: String = root.toString();
+			if !path.startsWith(root_path + "/") || (prefix != null && root_path.length() <= prefix.length()) {
+				continue;
+			}
+			prefix = root_path;
+			sub = path.substring(root_path.length() + 1);
+			let name: String = root.getFileName().toString();
+			jar = if name.endsWith(".jar") { name + "/" } else { "" };
+		}
+		return if sub == null { path } else { jar + sub };
+	}
 
 	/// /// Prints the message to stderr the first time this message is seen; later
 	/// /// duplicates are recorded but not printed.
@@ -48,7 +82,7 @@ impl Diagnostics {
 	/// /// javaparser's resolution failures only name what stayed unknown, which is not
 	/// /// enough to go back and read the source.
 	pub fn error(&self, message: &java::lang::String, at: &javaparser_core::com::github::javaparser::ast::node::Node) {
-		let r#where: String = crate::java2rust::diagnostics::Diagnostics::locate(at);
+		let r#where: String = self.locate(at);
 		if r#where.isEmpty() {
 			self.error(message);
 		}else {self.error(r#where + message);
@@ -101,14 +135,14 @@ impl Diagnostics {
 	/// /// Where a node is, as `<file>:<line>:<col> in <Type>#<member>`; empty when
 	/// /// neither the file nor the node's range is known, which leaves the message
 	/// /// with its old, construct-only shape.
-	fn locate(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::lang::String {
+	fn locate(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::lang::String {
 		if node == null {
 			return "";
 		}
 		let sb: StringBuilder = StringBuilder::new();
 		let file: Path = RustData::unit_path(node)?;
 		if file != null {
-			sb.append(file);
+			sb.append(&self.display(file));
 		}
 		let range: Range = node.get_range().orElse(null);
 		if range != null {

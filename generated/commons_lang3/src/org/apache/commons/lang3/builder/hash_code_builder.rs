@@ -640,9 +640,9 @@ impl HashCodeBuilder {
 		if object instanceof [i64; _] {
 			self.append(object as [i64; _]);
 		} else if object instanceof [i32; _] {
-			self.append(object as [i32; _]);
+			.append(object as [i32; _]);
 		} else if object instanceof [i16; _] {
-			.append(object as [i16; _]);
+			self.append(object as [i16; _]);
 		} else if object instanceof [char; _] {
 			.append(object as [char; _]);
 		} else if object instanceof [i8; _] {

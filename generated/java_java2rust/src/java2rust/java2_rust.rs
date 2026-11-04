@@ -40,7 +40,7 @@ impl Java2Rust {
 
 	pub fn pascal_case_to_snake_case(java: &java::lang::String) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
-		let chars: [Character; _] = ArrayUtils::to_object(&java.toCharArray());
+		let chars: [Character; _] = ArrayUtils.to_object(&java.toCharArray());
 		let mut i: i32 = 0;
 		for c in chars {
 			if Character::isUpperCase(c) {

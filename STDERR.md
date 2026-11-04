@@ -263,7 +263,22 @@ Two runs of the same build are byte-identical, but changing an unrelated file of
 corpus — moved 12 `commons_lang3` files between `ArrayUtils::clone(input)` and `ArrayUtils.clone(input)` (the
 `::`/`.` choice comes from `resolved.isStatic()` in `RustVisitor.visit(MethodCallExpr)`; the dot form is the unresolved
 fallback). The shared `CombinedTypeSolver` + `TranspilerTypeSolver` state spans crates, so a crate's output is not a
-function of its own sources alone. Investigate before trusting `generated/` diffs that cross crate boundaries.
+function of its own sources alone.
+
+Measured on 2026-11-05 across four code states of this project, always the same four sources jars and the same command:
+
+| code state | log lines | unresolvable-call lines | `ArrayUtils::clone(` in `array_utils.rs` |
+|---|---:|---:|---:|
+| the committed `generated/` snapshot | 1,330 | not counted | 33 |
+| `d04cebb` re-run in a clean worktree | 1,334 | 1,001 | 33 |
+| that code plus one inert comment at the top of `Diagnostics.java` | 1,341 | 1,008 | 33 |
+| that code plus one inert field and method on `Diagnostics` | 1,333 | 1,000 | 36 |
+| this task's code (`sourceRoot`/`display`) | 1,349 | 1,016 | 33 |
+
+A comment — a semantics-free change to the corpus's own sources — moves the log by eleven lines and adds seven
+unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a
+family that was previously empty, is worth chasing. Investigate before trusting `generated/` diffs that cross
+crate boundaries: the per-crate totals in this file come from one run over this project's sources plus the `--maven` jars, never an isolated per-crate run.
 
 ### Initializer blocks still print as invalid Rust
 

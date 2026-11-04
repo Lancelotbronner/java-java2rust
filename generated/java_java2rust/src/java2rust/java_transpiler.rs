@@ -78,6 +78,9 @@ impl JavaTranspiler {
 	}
 
 	pub fn add_source_zip(&self, id: &java::lang::String, name: &java::lang::String, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.RuntimeException) */ {
+		// A unit inside the jar is addressed as <jar path>/<entry>; the log shortens it to
+		// <jar file name>/<entry> (see {@link Diagnostics.sourceRoot}).
+		self.diagnostics.source_root(path);
 		let zip: SourceZip = SourceZip::new(path, &StaticJavaParser::get_parser_configuration());
 		let solver: SourceZipTypeSolver = SourceZipTypeSolver::new(zip);
 		self.solvers.add(solver);
@@ -104,6 +107,7 @@ impl JavaTranspiler {
 		if self.directories.contains(src) {
 			return;
 		}
+		self.diagnostics.source_root(&input.toPath());
 		if !self.add_item(src, src, jar, jar.lib) {
 			return;
 		}

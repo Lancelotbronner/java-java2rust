@@ -73,7 +73,7 @@ impl JavaParserTypeSolver {
 		return GuavaCache::new(&cache_builder.build());
 	}
 
-	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration, cache_size_limit: i64) /* thrown(java.lang.RuntimeException | java.lang.IllegalStateException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration, cache_size_limit: i64) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
 		if !Files::exists(src_dir) || !Files::isDirectory(src_dir) {
 			return Err(IllegalStateException::new("SrcDir does not exist or is not a directory: " + src_dir));
 		}
@@ -112,7 +112,7 @@ impl JavaParserTypeSolver {
 		}
 	}
 
-	pub fn new(src_dir: &java::nio::file::Path, java_parser: &javaparser_core::com::github::javaparser::java_parser::JavaParser, parsed_files_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, parsed_directories_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, found_types_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) /* thrown(java.lang.RuntimeException | java.lang.IllegalStateException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &java::nio::file::Path, java_parser: &javaparser_core::com::github::javaparser::java_parser::JavaParser, parsed_files_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, parsed_directories_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, found_types_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
 		Objects::requireNonNull(src_dir, "The srcDir can't be null.");
 		Objects::requireNonNull(java_parser, "The javaParser can't be null.");
 		Objects::requireNonNull(parsed_files_cache, "The parsedFilesCache can't be null.");

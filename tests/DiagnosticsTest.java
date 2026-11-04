@@ -144,6 +144,56 @@ public class DiagnosticsTest {
 			!log.contains(dir.toString()),
 			"expected the repository directory itself not to be printed in " + log);
 	}
+	// One unit can match two roots — a sources jar sitting inside a `--sources`
+	// directory — and the longer match must win: the jar's name is what identifies
+	// the dependency, so the entry may not be printed against the directory that merely
+	// holds the jar.
+	@Test
+	public void diagnosticsPreferTheLongestMatchingRoot() throws Exception {
+		Path dir = Files.createTempDirectory("j2r");
+		Path zip = dir.resolve("probe-1.0-sources.jar");
+		String java = """
+			package a;
+
+			public class A {
+				void m() { missingCall(); }
+			}
+			"""
+			;
+		try (ZipOutputStream entries = new ZipOutputStream(Files.newOutputStream(zip))) {
+			entries.putNextEntry(new ZipEntry("a/A.java"));
+			entries.write(java.getBytes());
+		}
+		Files.createDirectories(dir.resolve("src/a"));
+		Files.writeString(dir.resolve("src/a/B.java"), java.replace("class A", "class B"));
+
+		JavaTranspiler transpiler = new JavaTranspiler();
+		ParserConfiguration config = new ParserConfiguration();
+		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
+		config.setSymbolResolver(transpiler.solver);
+		StaticJavaParser.setConfiguration(config);
+		transpiler.addSourceZip("probe:probe:1.0", "probe", zip);
+		transpiler.addSourceDirectory(dir.toFile());
+
+		Path output = dir.resolve("out");
+		PrintStream original = System.err;
+		try {
+			System.setErr(new PrintStream(new ByteArrayOutputStream()));
+			transpiler.preanalyze();
+			transpiler.analyze();
+			transpiler.generate(output);
+		} finally {
+			System.setErr(original);
+		}
+
+		String log = Files.readString(output.resolve(Diagnostics.LOG_FILE));
+		assertTrue(
+			log.contains("probe-1.0-sources.jar/a/A.java:4:13 in A#m: "),
+			"expected the jar entry against the jar that holds it in " + log);
+		assertTrue(
+			log.contains("src/a/B.java:4:13 in B#m: "),
+			"expected the plain unit against its sources directory in " + log);
+	}
 	// A diagnostic about a printed construct says where it came from: the unit's
 	// path, the node's line and column, and the declaration being printed, so it
 	// can be read against the source rather than against the visitor that caught

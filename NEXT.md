@@ -1,12 +1,5 @@
 # Next Tasks
 
-## Task: Re-generate `generated`
-
-Delete the `generated` folder and use `mvn -q compile exec:java` to re-generate it.
-From now on, you should do this on every task you achieve.
-
-You should also skim the diff in `generated` to make sure you did not introduce regressions.
-
 ## Investigation: Look in `generated` for potential missed issues
 
 The 3 following bugs were found by skimming `generated`.
