@@ -38,12 +38,18 @@ public final class RustPackage extends RustItem {
 		// D-PATH: a printed module path is crate-rooted: `ancestors()` keeps the crate
 		// package, whose {@link RustPackage#use} is `crate`, so a nested package no longer
 		// drops the crate segment (see {@link NameRegistry.nameOf}).
+		// A module name may collide with a Rust keyword (`type` is a legal Java
+		// identifier): the printed segments are escaped as `r#type` — `id` and the file on
+		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root
+		// is a path qualifier, not an identifier, so it never escapes.
 		List<String> rooted = ancestors().map(RustPackage::use).toList().reversed();
-		path = StringUtils.join(rooted, "::");
-		List<String> foreign = rooted.subList(1, rooted.size());
+		List<String> printed = rooted.stream().map(s -> s.equals("crate") ? s : Java2Rust.escapeKeyword(s)).toList();
+		path = StringUtils.join(printed, "::");
+		List<String> foreign = printed.subList(1, printed.size());
+		String root = Java2Rust.escapeKeyword(crate.name);
 		absolute = foreign.isEmpty()
-			? crate.name
-			: "%s::%s".formatted(crate.name, StringUtils.join(foreign, "::"));
+			? root
+			: "%s::%s".formatted(root, StringUtils.join(foreign, "::"));
 	}
 
 	public boolean isEmpty() {
@@ -290,7 +296,7 @@ public final class RustPackage extends RustItem {
 
 		if (!subpackages.isEmpty()) {
 			for (RustPackage submodule : subpackages)
-				sb.append("%smod %s;\n".formatted(submodule.visibility, submodule.name));
+				sb.append("%smod %s;\n".formatted(submodule.visibility, Java2Rust.escapeKeyword(submodule.name)));
 		}
 
 		if (!imports.isEmpty()) {

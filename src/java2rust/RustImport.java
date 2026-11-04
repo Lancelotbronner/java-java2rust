@@ -2,6 +2,8 @@ package java2rust;
 
 import com.github.javaparser.ast.ImportDeclaration;
 
+import java.util.StringJoiner;
+
 public final class RustImport {
 	public final ImportDeclaration java;
 
@@ -13,7 +15,11 @@ public final class RustImport {
 	public RustImport(ImportDeclaration java, RustPackage mod) {
 		this.java = java;
 		this.module = mod;
-		path = java.getNameAsString().replace(".", "::");
+		// Keyword collisions are escaped per segment (`type.Holder` -> `r#type::Holder`).
+		StringJoiner segments = new StringJoiner("::");
+		for (String segment : java.getNameAsString().split("\\."))
+			segments.add(Java2Rust.escapeKeyword(segment));
+		path = segments.toString();
 	}
 
 	public void analyze(JavaTranspiler transpiler) {

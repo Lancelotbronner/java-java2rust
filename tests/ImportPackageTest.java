@@ -64,6 +64,47 @@ public class ImportPackageTest {
 			"expected the generated package_info.rs module file");
 	}
 
+	// A Java package may be named after a Rust keyword (`type` is a legal Java
+	// identifier): every printed module path must escape the collision as `r#type`
+	// — the parent’s `mod` declaration, an imported name, a type path — while the
+	// module file on disk keeps the bare name, because `mod r#type;` reads `type.rs`.
+	// The import keeps the package-level path shape of the import model; only
+	// its keyword segment is escaped.
+	@Test
+	public void canEscapeKeywordModuleNames() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("kw_src");
+		Files.createDirectories(source.resolve("src/type"));
+		Files.createDirectories(source.resolve("src/other"));
+		Files.writeString(
+			source.resolve("src/type/Holder.java"),
+			"package type;\npublic class Holder {\n\tpublic int value;\n}\n");
+		Files.writeString(
+			source.resolve("src/other/A.java"),
+			"package other;\nimport type.Holder;\npublic class A {\n\tprivate Holder h;\n}\n");
+		Path output = source.resolve("out");
+		generate(output, source);
+		
+		assertEquals(
+			"""
+				pub mod other;
+				pub mod r#type;
+				""".trim(),
+			Files.readString(output.resolve("kw_src/src/lib.rs")).trim());
+		assertTrue(
+			Files.exists(output.resolve("kw_src/src/type/holder.rs")),
+			"expected the module file on disk to keep the unescaped name");
+		
+		assertEquals(
+			"""
+				use crate::r#type::Holder;
+				
+				pub struct A {
+					h: crate::r#type::holder::Holder,
+				}
+				""".trim(),
+			Files.readString(output.resolve("kw_src/src/other/a.rs")).trim());
+	}
+
 	// D-PATH: a printed type path is crate-rooted — `crate::` followed by the module
 	// path from the crate root — so a nested Java package cannot drop the crate segment
 	// (it used to print `org::apache::commons::lang3::…`, which resolves nowhere).
