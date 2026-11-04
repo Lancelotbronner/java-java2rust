@@ -21,7 +21,7 @@ impl MemoryTypeSolver {
 		if self == o {
 			return true;
 		}
-		if !(o instanceof MemoryTypeSolver) {
+		if !(java::lang::instance_of::<MemoryTypeSolver>(o)) {
 			return false;
 		}
 		let that: MemoryTypeSolver = o as MemoryTypeSolver;

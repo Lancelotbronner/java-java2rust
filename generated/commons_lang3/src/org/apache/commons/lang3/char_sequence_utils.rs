@@ -33,13 +33,13 @@ impl CharSequenceUtils {
 		if cs == null || search_char == null {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
-		if cs instanceof String {
+		if java::lang::instance_of::<String>(cs) {
 			return (cs as String).indexOf(&search_char.toString(), start);
 		}
-		if cs instanceof StringBuilder {
+		if java::lang::instance_of::<StringBuilder>(cs) {
 			return (cs as StringBuilder).indexOf(&search_char.toString(), start);
 		}
-		if cs instanceof StringBuffer {
+		if java::lang::instance_of::<StringBuffer>(cs) {
 			return (cs as StringBuffer).indexOf(&search_char.toString(), start);
 		}
 		return cs.toString().indexOf(&search_char.toString(), start);
@@ -86,7 +86,7 @@ impl CharSequenceUtils {
 	/// @return the index where the search char was found, -1 if not found
 	/// @since 3.6 updated to behave more like {@link String}
 	fn index_of(cs: &java::lang::CharSequence, search_char: i32, mut start: i32) -> i32 {
-		if cs instanceof String {
+		if java::lang::instance_of::<String>(cs) {
 			return (cs as String).indexOf(search_char, start);
 		}
 		/* final */ let sz: i32 = cs.length();
@@ -124,14 +124,14 @@ impl CharSequenceUtils {
 		if search_char == null || cs == null {
 			return self.NOT_FOUND;
 		}
-		if search_char instanceof String {
-			if cs instanceof String {
+		if java::lang::instance_of::<String>(search_char) {
+			if java::lang::instance_of::<String>(cs) {
 				return (cs as String).lastIndexOf(search_char as String, start);
 			}
-			if cs instanceof StringBuilder {
+			if java::lang::instance_of::<StringBuilder>(cs) {
 				return (cs as StringBuilder).lastIndexOf(search_char as String, start);
 			}
-			if cs instanceof StringBuffer {
+			if java::lang::instance_of::<StringBuffer>(cs) {
 				return (cs as StringBuffer).lastIndexOf(search_char as String, start);
 			}
 		}
@@ -147,13 +147,13 @@ impl CharSequenceUtils {
 			return start;
 		}
 		if len2 <= self.TO_STRING_LIMIT {
-			if cs instanceof String {
+			if java::lang::instance_of::<String>(cs) {
 				return (cs as String).lastIndexOf(&search_char.toString(), start);
 			}
-			if cs instanceof StringBuilder {
+			if java::lang::instance_of::<StringBuilder>(cs) {
 				return (cs as StringBuilder).lastIndexOf(&search_char.toString(), start);
 			}
-			if cs instanceof StringBuffer {
+			if java::lang::instance_of::<StringBuffer>(cs) {
 				return (cs as StringBuffer).lastIndexOf(&search_char.toString(), start);
 			}
 		}
@@ -203,7 +203,7 @@ impl CharSequenceUtils {
 	/// @return the index where the search char was found, -1 if not found.
 	/// @since 3.6 updated to behave more like {@link String}
 	fn last_index_of(cs: &java::lang::CharSequence, search_char: i32, mut start: i32) -> i32 {
-		if cs instanceof String {
+		if java::lang::instance_of::<String>(cs) {
 			return (cs as String).lastIndexOf(search_char, start);
 		}
 		/* final */ let sz: i32 = cs.length();
@@ -257,7 +257,7 @@ impl CharSequenceUtils {
 	/// @return whether the region matched
 	/// @see String#regionMatches(boolean, int, String, int, int)
 	fn region_matches(cs: &java::lang::CharSequence, ignore_case: bool, this_start: i32, substring: &java::lang::CharSequence, start: i32, length: i32) -> bool {
-		if cs instanceof String && substring instanceof String {
+		if java::lang::instance_of::<String>(cs) && java::lang::instance_of::<String>(substring) {
 			return (cs as String).regionMatches(ignore_case, this_start, substring as String, start, length);
 		}
 		let mut index1: i32 = this_start;
@@ -316,7 +316,7 @@ impl CharSequenceUtils {
 		if len == 0 {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
 		}
-		if source instanceof String {
+		if java::lang::instance_of::<String>(source) {
 			return (source as String).toCharArray();
 		}
 		/* final */ let array: [Option<char>; len] = [None; len];

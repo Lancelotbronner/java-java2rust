@@ -1191,7 +1191,7 @@ impl CsStrings {
 		if cs1.length() != cs2.length() {
 			return false;
 		}
-		if cs1 instanceof String && cs2 instanceof String {
+		if java::lang::instance_of::<String>(cs1) && java::lang::instance_of::<String>(cs2) {
 			return cs1.equals(cs2);
 		}
 		// Step-wise comparison

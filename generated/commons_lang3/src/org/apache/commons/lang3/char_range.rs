@@ -103,7 +103,7 @@ impl CharRange {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof CharRange) {
+		if !(java::lang::instance_of::<CharRange>(obj)) {
 			return false;
 		}
 		/* final */ let other: CharRange = obj as CharRange;

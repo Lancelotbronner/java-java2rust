@@ -61,12 +61,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	fn get_parent(&self) -> java::util::Optional {
 		let parent_node: Node = self.base.base.wrapped_node.get_parent_node().orElse(null);
 		// context.
-		if parent_node instanceof MethodCallExpr {
+		if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 			let parent_call: MethodCallExpr = parent_node as MethodCallExpr;
 			let found: bool = parent_call.get_arguments().contains(self.base.base.wrapped_node);
 			if found {
 				let mut not_method: Node = parent_node;
-				while not_method instanceof MethodCallExpr {
+				while java::lang::instance_of::<MethodCallExpr>(not_method) {
 					not_method = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(not_method);
 				}
 				return Optional::of(&JavaParserFactory::get_context(not_method, self.base.base.type_solver)?);
@@ -74,7 +74,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		let mut not_method_node: Node = parent_node;
 		// a receiver (i.e., outer.new Inner()), as identified by hasScope.
-		while not_method_node instanceof MethodCallExpr || not_method_node instanceof FieldAccessExpr || (not_method_node instanceof ObjectCreationExpr && not_method_node.has_scope()) || (not_method_node != null && not_method_node.has_scope() && self.get_scope(not_method_node).equals(self.base.base.wrapped_node)) {
+		while java::lang::instance_of::<MethodCallExpr>(not_method_node) || java::lang::instance_of::<FieldAccessExpr>(not_method_node) || (java::lang::instance_of::<ObjectCreationExpr>(not_method_node) && not_method_node.has_scope()) || (not_method_node != null && not_method_node.has_scope() && self.get_scope(not_method_node).equals(self.base.base.wrapped_node)) {
 			not_method_node = not_method_node.get_parent_node().orElse(null);
 		}
 		if not_method_node == null {
@@ -92,7 +92,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		// First check if there are any pattern expressions available to this node.
 		let parent_context: Context = optional_parent_context.get();
-		if parent_context instanceof BinaryExprContext || parent_context instanceof IfStatementContext || parent_context instanceof SwitchEntryContext {
+		if java::lang::instance_of::<BinaryExprContext>(parent_context) || java::lang::instance_of::<IfStatementContext>(parent_context) || java::lang::instance_of::<SwitchEntryContext>(parent_context) {
 			let type_pattern_exprs: List<TypePatternExpr> = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
 			let local_resolution_results: List<TypePatternExpr> = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
 			match local_resolution_results.size() {
@@ -127,7 +127,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			match r0 {
 				Err(e @ Exception) => {
 					// If the scope corresponds to a type we should treat it differently
-					if scope instanceof FieldAccessExpr {
+					if java::lang::instance_of::<FieldAccessExpr>(scope) {
 						let scope_name: FieldAccessExpr = scope as FieldAccessExpr;
 						if self.solve_type(&match scope_name.to_string() {
 							Err(e) => break 'try0 Err(e),
@@ -234,7 +234,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		let method_solved: SymbolReference<ResolvedMethodDeclaration> = self.solve_method(name, arguments_types, false);
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
-			if !(method_declaration instanceof TypeVariableResolutionCapability) {
+			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
 				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
@@ -344,7 +344,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 	/// /// Private methods
 	/// ///
 	fn infer_argument_types(&self) -> java::util::List {
-		if javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) instanceof MethodCallExpr {
+		if java::lang::instance_of::<MethodCallExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node)) {
 			let method_call_expr: MethodCallExpr = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) as MethodCallExpr;
 			let method_usage: MethodUsage = JavaParserFacade::get(self.base.base.type_solver).solve_method_as_usage(method_call_expr)?;
 			let pos: i32 = method_call_expr.get_argument_position(self.base.base.wrapped_node)?;
@@ -355,7 +355,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			let lambda_type: ResolvedType = if (rmd.has_variadic_parameter() && pos >= rmd.get_number_of_params() - 1) { rmd.get_last_param()?.get_type().as_array_type()?.get_component_type() } else { method_usage.get_param_type(pos) };
 			return self.resolve_lambda_types(lambda_type)?;
 		}
-		if javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) instanceof ObjectCreationExpr {
+		if java::lang::instance_of::<ObjectCreationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node)) {
 			let object_creation_expr: ObjectCreationExpr = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) as ObjectCreationExpr;
 			let rcd: ResolvedConstructorDeclaration = JavaParserFacade::get(self.base.base.type_solver).solve(object_creation_expr).get_corresponding_declaration();
 			let pos: i32 = object_creation_expr.get_argument_position(self.base.base.wrapped_node)?;
@@ -365,7 +365,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			let lambda_type: ResolvedType = if (rcd.has_variadic_parameter() && pos >= rcd.get_number_of_params() - 1) { rcd.get_last_param()?.get_type().as_array_type()?.get_component_type() } else { rcd.get_param(pos).get_type() };
 			return self.resolve_lambda_types(lambda_type)?;
 		}
-		if javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) instanceof VariableDeclarator {
+		if java::lang::instance_of::<VariableDeclarator>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node)) {
 			let variable_declarator: VariableDeclarator = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) as VariableDeclarator;
 			let t: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).convert_to_usage(&variable_declarator.get_type());
 			let functional_method: Optional<MethodUsage> = FunctionalInterfaceLogic::get_functional_method(t)?;
@@ -390,7 +390,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			}
 			return Err(UnsupportedOperationException::new());
 		}
-		if javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) instanceof ReturnStmt {
+		if java::lang::instance_of::<ReturnStmt>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node)) {
 			let return_stmt: ReturnStmt = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) as ReturnStmt;
 			let opt_declaration: Optional<MethodDeclaration> = return_stmt.find_ancestor(MethodDeclaration.class);
 			if opt_declaration.isPresent() {

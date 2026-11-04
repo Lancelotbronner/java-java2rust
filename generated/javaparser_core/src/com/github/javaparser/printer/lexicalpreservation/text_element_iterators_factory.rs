@@ -7,10 +7,10 @@ struct TextElementIteratorsFactory;
 impl TextElementIteratorsFactory {
 	fn reverse_iterator(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) -> java::util::Iterator {
 		let text_element: TextElement = node_text.get_text_element(index);
-		if text_element instanceof TokenTextElement {
+		if java::lang::instance_of::<TokenTextElement>(text_element) {
 			return Anon::new(text_element as TokenTextElement);
 		}
-		if text_element instanceof ChildTextElement {
+		if java::lang::instance_of::<ChildTextElement>(text_element) {
 			let child_text_element: ChildTextElement = text_element as ChildTextElement;
 			let text_for_child: NodeText = child_text_element.get_node_text_for_wrapped_node();
 			return crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::reverse_iterator(text_for_child);

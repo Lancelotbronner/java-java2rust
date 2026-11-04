@@ -54,11 +54,11 @@ impl ReflectionAnnotationMemberDeclaration {
 	}
 
 	fn transform_default_value(&self, value: &java::lang::Object) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
-		if value instanceof Enum<?> {
+		if java::lang::instance_of::<Enum<?>>(value) {
 			/* final */ let declaring_class: Class<?> = (value as Enum<?>).getDeclaringClass();
 			/* final */ let name: String = (value as Enum<?>).name();
 			return FieldAccessExpr::new(NameExpr::new(&declaring_class.getSimpleName()), name);
-		} else if value instanceof Annotation {
+		} else if java::lang::instance_of::<Annotation>(value) {
 			/* final */ let annotation_type: Class<? extends Annotation> = (value as Annotation).annotationType();
 			/* final */ let declared_methods: [Method; _] = annotation_type.getDeclaredMethods();
 			/* final */ let pairs: NodeList<MemberValuePair> = Arrays::stream(declared_methods).map(|m| {

@@ -50,7 +50,7 @@ impl CsmAttribute {
 				return Err(RuntimeException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), token_text)));
 			},
 			ObservableProperty::Value => {
-				if node instanceof IntegerLiteralExpr {
+				if java::lang::instance_of::<IntegerLiteralExpr>(node) {
 					return GeneratedJavaParserConstants.INTEGER_LITERAL;
 				}
 			},

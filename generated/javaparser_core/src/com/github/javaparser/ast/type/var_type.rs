@@ -113,7 +113,7 @@ impl crate::com::github::javaparser::ast::node::Node for VarType {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -129,7 +129,7 @@ impl crate::com::github::javaparser::ast::node::Node for VarType {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -142,7 +142,7 @@ impl crate::com::github::javaparser::ast::node::Node for VarType {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -419,7 +419,7 @@ impl crate::com::github::javaparser::ast::node::Node for VarType {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -676,7 +676,7 @@ impl crate::com::github::javaparser::ast::r#type::var_type::VarType for VarType 
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn convert_to_usage(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let parent: Node = self.get_parent_node().get();
-		if !(parent instanceof VariableDeclarator) {
+		if !(java::lang::instance_of::<VariableDeclarator>(parent)) {
 			return Err(IllegalStateException::new("Trying to resolve a `var` which is not in a variable declaration."));
 		}
 		/* final */ let variable_declarator: VariableDeclarator = parent as VariableDeclarator;
@@ -688,7 +688,7 @@ impl crate::com::github::javaparser::ast::r#type::var_type::VarType for VarType 
 			if for_each_stmt.isPresent() {
 				let iterable: Expression = for_each_stmt.get().get_iterable();
 				let iter_type: ResolvedType = iterable.calculate_resolved_type();
-				if iter_type instanceof ResolvedArrayType {
+				if java::lang::instance_of::<ResolvedArrayType>(iter_type) {
 					// is the component type of the array.
 					return (iter_type as ResolvedArrayType).get_component_type();
 				}
@@ -708,11 +708,11 @@ impl crate::com::github::javaparser::ast::r#type::var_type::VarType for VarType 
 	}
 	fn for_each_stmt_with_variable_declarator(&self, variable_declarator: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java::util::Optional {
 		let mut node: Optional<Node> = variable_declarator.get_parent_node();
-		if !node.isPresent() || !(node.get() instanceof VariableDeclarationExpr) {
+		if !node.isPresent() || !(java::lang::instance_of::<VariableDeclarationExpr>(node.get())) {
 			return Optional::empty();
 		}
 		node = node.get().get_parent_node();
-		if !node.isPresent() || !(node.get() instanceof ForEachStmt) {
+		if !node.isPresent() || !(java::lang::instance_of::<ForEachStmt>(node.get())) {
 			return Optional::empty();
 		}
 		return Optional::of(node.get() as ForEachStmt);

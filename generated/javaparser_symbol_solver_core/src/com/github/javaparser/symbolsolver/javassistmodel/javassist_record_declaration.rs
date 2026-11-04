@@ -174,7 +174,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_rec
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List { self.javassist_type_declaration_adapter.get_ancestors(accept_incomplete_list)? }
 	fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType { ReferenceTypeImpl::new(self) }
 	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
-		if other instanceof LambdaArgumentTypePlaceholder {
+		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return self.is_functional_interface();
 		}
 		if other.get_qualified_name().equals(&self.get_qualified_name()) {

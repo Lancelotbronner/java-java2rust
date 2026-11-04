@@ -16,7 +16,7 @@ pub trait NodeWithJavadoc<N: crate::com::github::javaparser::ast::node::Node> {
 	/// JavadocComment.
 	/// @return The JavadocComment for this node wrapped in an optional as it may be absent.
 	fn get_javadoc_comment(&self) -> java::util::Optional {
-		return self.get_comment().filter(|comment| comment instanceof JavadocComment).map(|comment| comment as JavadocComment);
+		return self.get_comment().filter(|comment| java::lang::instance_of::<JavadocComment>(comment)).map(|comment| comment as JavadocComment);
 	}
 
 	/// Gets the Javadoc for this node. You can set the Javadoc by calling setJavadocComment passing a Javadoc.
@@ -54,6 +54,6 @@ pub trait NodeWithJavadoc<N: crate::com::github::javaparser::ast::node::Node> {
 	}
 
 	fn has_java_doc_comment(&self) -> bool {
-		return self.get_comment().isPresent() && self.get_comment().get() instanceof JavadocComment;
+		return self.get_comment().isPresent() && java::lang::instance_of::<JavadocComment>(self.get_comment().get());
 	}
 }

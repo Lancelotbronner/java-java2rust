@@ -183,7 +183,7 @@ impl FastDateParser {
 	/// @param obj the object to compare to
 	/// @return {@code true}if equal to this instance
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof FastDateParser) {
+		if !(java::lang::instance_of::<FastDateParser>(obj)) {
 			return false;
 		}
 		/* final */ let other: FastDateParser = obj as FastDateParser;

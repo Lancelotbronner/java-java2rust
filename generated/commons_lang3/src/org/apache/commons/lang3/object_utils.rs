@@ -118,7 +118,7 @@ impl ObjectUtils {
 	/// @throws CloneFailedException if the object is cloneable and the clone operation fails.
 	/// @since 3.0
 	pub fn clone<T>(obj: T) -> T {
-		if obj instanceof Cloneable {
+		if java::lang::instance_of::<Cloneable>(obj) {
 			/* final */ let mut result: Object;
 			/* final */ let obj_class: Class<? extends Object> = obj.getClass();
 			if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_array(obj) {
@@ -699,19 +699,19 @@ impl ObjectUtils {
 		if object == null {
 			return true;
 		}
-		if object instanceof CharSequence {
+		if java::lang::instance_of::<CharSequence>(object) {
 			return (object as CharSequence).length() == 0;
 		}
 		if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_array(object) {
 			return Array::getLength(object) == 0;
 		}
-		if object instanceof Collection<?> {
+		if java::lang::instance_of::<Collection<?>>(object) {
 			return (object as Collection<?>).isEmpty();
 		}
-		if object instanceof Map<?, ?> {
+		if java::lang::instance_of::<Map<?, ?>>(object) {
 			return (object as Map<?, ?>).isEmpty();
 		}
-		if object instanceof Optional<?> {
+		if java::lang::instance_of::<Optional<?>>(object) {
 			// TODO Java 11 Use Optional#isEmpty()
 			return !(object as Optional<?>).isPresent();
 		}

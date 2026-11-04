@@ -107,7 +107,7 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 			unimplemented!();
 		}
 		let s: Statement = b.get_statements().get(0);
-		let expr: Expression = if s instanceof ReturnStmt { r.get_expression().orElse(null) } else { if s instanceof ExpressionStmt { e.get_expression() } else { null } };
+		let expr: Expression = if java::lang::instance_of::<ReturnStmt>(s) { r.get_expression().orElse(null) } else { if java::lang::instance_of::<ExpressionStmt>(s) { e.get_expression() } else { null } };
 		if expr == null {
 			unimplemented!();
 		}

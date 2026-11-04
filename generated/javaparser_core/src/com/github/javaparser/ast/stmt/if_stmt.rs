@@ -124,7 +124,7 @@ impl crate::com::github::javaparser::ast::node::Node for IfStmt {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -140,7 +140,7 @@ impl crate::com::github::javaparser::ast::node::Node for IfStmt {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -153,7 +153,7 @@ impl crate::com::github::javaparser::ast::node::Node for IfStmt {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -446,7 +446,7 @@ impl crate::com::github::javaparser::ast::node::Node for IfStmt {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -799,11 +799,11 @@ impl crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt for IfStmt {
 	}
 	fn remove_else_stmt(&mut self) -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt { self.set_else_stmt(null as Statement) }
 	/// This method returns true if the then branch (which should be always present) is a block statement.
-	fn has_then_block(&self) -> bool { self.then_stmt instanceof BlockStmt }
+	fn has_then_block(&self) -> bool { java::lang::instance_of::<BlockStmt>(self.then_stmt) }
 	/// This method returns true if the If Statement has an else branch and that branch is a block statement.
-	fn has_else_block(&self) -> bool { self.else_stmt instanceof BlockStmt }
+	fn has_else_block(&self) -> bool { java::lang::instance_of::<BlockStmt>(self.else_stmt) }
 	/// This method returns true if the If Statement has an else branch and that branch is another If Statement.
-	fn has_cascading_if_stmt(&self) -> bool { self.else_stmt instanceof IfStmt }
+	fn has_cascading_if_stmt(&self) -> bool { java::lang::instance_of::<IfStmt>(self.else_stmt) }
 	/// This method returns true if the If Statement has an else branch.
 	fn has_else_branch(&self) -> bool { self.else_stmt != null }
 }

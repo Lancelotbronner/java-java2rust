@@ -22,17 +22,17 @@ pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::reso
 
 	/// Is the type parameter been defined on a type?
 	fn declared_on_type(&self) -> bool {
-		return (self.get_container() instanceof ResolvedReferenceTypeDeclaration);
+		return (java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.get_container()));
 	}
 
 	/// Is the type parameter been defined on a method?
 	fn declared_on_method(&self) -> bool {
-		return (self.get_container() instanceof ResolvedMethodDeclaration);
+		return (java::lang::instance_of::<ResolvedMethodDeclaration>(self.get_container()));
 	}
 
 	/// Is the type parameter been defined on a constructor?
 	fn declared_on_constructor(&self) -> bool {
-		return (self.get_container() instanceof ResolvedConstructorDeclaration);
+		return (java::lang::instance_of::<ResolvedConstructorDeclaration>(self.get_container()));
 	}
 
 	/// The package name of the type bound(s).

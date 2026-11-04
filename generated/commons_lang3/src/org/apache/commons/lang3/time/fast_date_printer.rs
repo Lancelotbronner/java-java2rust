@@ -233,7 +233,7 @@ impl FastDatePrinter {
 	/// @param obj  the object to compare to.
 	/// @return {@code true} if equal.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof FastDatePrinter) {
+		if !(java::lang::instance_of::<FastDatePrinter>(obj)) {
 			return false;
 		}
 		/* final */ let other: FastDatePrinter = obj as FastDatePrinter;
@@ -328,13 +328,13 @@ impl FastDatePrinter {
 	/// @return The formatted value.
 	/// @since 3.5
 	fn format(&self, obj: &java::lang::Object) -> java::lang::String {
-		if obj instanceof Date {
+		if java::lang::instance_of::<Date>(obj) {
 			return self.format(obj as Date)?;
 		}
-		if obj instanceof Calendar {
+		if java::lang::instance_of::<Calendar>(obj) {
 			return self.format(obj as Calendar);
 		}
-		if obj instanceof Long {
+		if java::lang::instance_of::<Long>(obj) {
 			return self.format(&(obj as Long).longValue())?;
 		}
 		return Err(IllegalArgumentException::new("Unknown class: " + ClassUtils::get_name(obj, "<null>")));
@@ -348,13 +348,13 @@ impl FastDatePrinter {
 	/// @param pos  the position; ignored.
 	/// @return the buffer passed in.
 	pub fn format(&self, obj: &java::lang::Object, to_append_to: &java::lang::StringBuffer, pos: &java::text::FieldPosition) -> java::lang::StringBuffer {
-		if obj instanceof Date {
+		if java::lang::instance_of::<Date>(obj) {
 			return self.format(obj as Date, to_append_to)?;
 		}
-		if obj instanceof Calendar {
+		if java::lang::instance_of::<Calendar>(obj) {
 			return self.format(obj as Calendar, to_append_to);
 		}
-		if obj instanceof Long {
+		if java::lang::instance_of::<Long>(obj) {
 			return self.format(&(obj as Long).longValue(), to_append_to)?;
 		}
 		return Err(IllegalArgumentException::new("Unknown class: " + ClassUtils::get_name(obj, "<null>")));
@@ -926,7 +926,7 @@ impl TimeZoneDisplayKey {
 		if self == obj {
 			return true;
 		}
-		if obj instanceof TimeZoneDisplayKey {
+		if java::lang::instance_of::<TimeZoneDisplayKey>(obj) {
 			/* final */ let other: TimeZoneDisplayKey = obj as TimeZoneDisplayKey;
 			return self.time_zone.equals(other.timeZone) && self.style == other.style && self.locale.equals(other.locale);
 		}

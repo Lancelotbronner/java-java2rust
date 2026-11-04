@@ -41,7 +41,7 @@ impl Navigator {
 		let mut found: ConstructorDeclaration = null;
 		let mut i: i32 = 0;
 		for bd in td.get_members() {
-			if bd instanceof ConstructorDeclaration {
+			if java::lang::instance_of::<ConstructorDeclaration>(bd) {
 				let cd: ConstructorDeclaration = bd as ConstructorDeclaration;
 				if i == index {
 					found = cd;
@@ -61,7 +61,7 @@ impl Navigator {
 		if !res.isPresent() {
 			return Err(IllegalStateException::new("No type found"));
 		}
-		if !(res.get() instanceof EnumDeclaration) {
+		if !(java::lang::instance_of::<EnumDeclaration>(res.get())) {
 			return Err(IllegalStateException::new("Type is not an enum"));
 		}
 		return res.get() as EnumDeclaration;
@@ -69,7 +69,7 @@ impl Navigator {
 
 	pub fn demand_field(cd: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		for bd in cd.get_members() {
-			if bd instanceof FieldDeclaration {
+			if java::lang::instance_of::<FieldDeclaration>(bd) {
 				let fd: FieldDeclaration = bd as FieldDeclaration;
 				for vd in fd.get_variables() {
 					if vd.get_name().get_id().equals(name) {
@@ -92,7 +92,7 @@ impl Navigator {
 	pub fn demand_method(cd: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let mut found: MethodDeclaration = null;
 		for bd in cd.get_members() {
-			if bd instanceof MethodDeclaration {
+			if java::lang::instance_of::<MethodDeclaration>(bd) {
 				let md: MethodDeclaration = bd as MethodDeclaration;
 				if md.get_name_as_string().equals(name) {
 					if found != null {
@@ -170,7 +170,7 @@ impl Navigator {
 	}
 
 	fn find_switch_helper(node: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
-		if node instanceof SwitchStmt {
+		if java::lang::instance_of::<SwitchStmt>(node) {
 			return Optional::of(node as SwitchStmt);
 		}
 		return node.find_first(SwitchStmt.class)?;
@@ -201,7 +201,7 @@ impl Navigator {
 		/* final */ let type_name: String = crate::com::github::javaparser::resolution::navigator::Navigator::get_outer_type_name(qualified_name);
 		let mut r#type: Optional<TypeDeclaration<?>> = Optional::empty();
 		for n in td.get_members() {
-			if n instanceof TypeDeclaration && (n as TypeDeclaration<?>).get_name().get_id().equals(type_name) {
+			if java::lang::instance_of::<TypeDeclaration>(n) && (n as TypeDeclaration<?>).get_name().get_id().equals(type_name) {
 				r#type = Optional::of(n as TypeDeclaration<?>);
 				break;
 			}

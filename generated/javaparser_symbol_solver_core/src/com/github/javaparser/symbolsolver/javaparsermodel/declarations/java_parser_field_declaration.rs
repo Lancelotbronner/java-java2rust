@@ -25,7 +25,7 @@ impl JavaParserFieldDeclaration {
 		}
 		self.variableDeclarator = variable_declarator;
 		self.typeSolver = type_solver;
-		if !(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator) instanceof FieldDeclaration) {
+		if !(java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator))) {
 			return Err(IllegalStateException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator).getClass().getCanonicalName()));
 		}
 		self.wrappedNode = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator) as FieldDeclaration;

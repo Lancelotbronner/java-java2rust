@@ -20,7 +20,7 @@ impl ReshuffledDiffElementExtractor {
 		let iterator: IndexTrackingIterator<DifferenceElement> = IndexTrackingIterator::new(diff_elements);
 		while iterator.has_next() {
 			let diff_element: DifferenceElement = iterator.next();
-			if diff_element instanceof Reshuffled {
+			if java::lang::instance_of::<Reshuffled>(diff_element) {
 				let reshuffled: Reshuffled = diff_element as Reshuffled;
 				// First, let's see how many tokens we need to attribute to the previous version of the of the CsmMix
 				let elements_from_previous_order: CsmMix = reshuffled.get_previous_order();
@@ -196,7 +196,7 @@ impl ReshuffledDiffElementExtractor {
 		if csm_element.is_corresponding_element(text_element) {
 			return false;
 		}
-		return text_element.is_white_space() && csm_element instanceof CsmToken && (csm_element as CsmToken).is_white_space();
+		return text_element.is_white_space() && java::lang::instance_of::<CsmToken>(csm_element) && (csm_element as CsmToken).is_white_space();
 	}
 }
 

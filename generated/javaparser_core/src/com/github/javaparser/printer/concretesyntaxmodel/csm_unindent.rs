@@ -13,7 +13,7 @@ impl CsmUnindent {
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof CsmUnindent;
+		return java::lang::instance_of::<CsmUnindent>(obj);
 	}
 }
 

@@ -76,9 +76,9 @@ impl InferenceContext {
 					}
 				}
 			}
-		} else if formal_type instanceof InferenceVariableType && !actual_type.is_primitive() {
+		} else if java::lang::instance_of::<InferenceVariableType>(formal_type) && !actual_type.is_primitive() {
 			(formal_type as InferenceVariableType).register_equivalent_type(actual_type);
-			if actual_type instanceof InferenceVariableType {
+			if java::lang::instance_of::<InferenceVariableType>(actual_type) {
 				(actual_type as InferenceVariableType).register_equivalent_type(formal_type);
 			}
 		} else if actual_type.is_null() {// nothing to do
@@ -87,16 +87,16 @@ impl InferenceContext {
 			self.register_correspondance(&formal_type.as_array_type()?.get_component_type(), &actual_type.as_array_type()?.get_component_type())?;
 		} else if formal_type.is_wildcard() {
 			// nothing to do
-			if (actual_type instanceof InferenceVariableType) && formal_type.as_wildcard()?.is_bounded() {
+			if (java::lang::instance_of::<InferenceVariableType>(actual_type)) && formal_type.as_wildcard()?.is_bounded() {
 				(actual_type as InferenceVariableType).register_equivalent_type(&formal_type.as_wildcard()?.get_bounded_type()?);
-				if formal_type.as_wildcard()?.get_bounded_type()? instanceof InferenceVariableType {
+				if java::lang::instance_of::<InferenceVariableType>(formal_type.as_wildcard()?.get_bounded_type()?) {
 					(formal_type.as_wildcard()?.get_bounded_type()? as InferenceVariableType).register_equivalent_type(actual_type);
 				}
 			}
 			if actual_type.is_wildcard() {
 				let formal_wildcard: ResolvedWildcard = formal_type.as_wildcard()?;
 				let actual_wildcard: ResolvedWildcard = actual_type.as_wildcard()?;
-				if formal_wildcard.is_bounded() && formal_wildcard.get_bounded_type()? instanceof InferenceVariableType {
+				if formal_wildcard.is_bounded() && java::lang::instance_of::<InferenceVariableType>(formal_wildcard.get_bounded_type()?) {
 					if formal_wildcard.is_super() && actual_wildcard.is_super() {
 						(formal_type.as_wildcard()?.get_bounded_type()? as InferenceVariableType).register_equivalent_type(&actual_wildcard.get_bounded_type()?);
 					} else if formal_wildcard.is_extends() && actual_wildcard.is_extends() {
@@ -109,15 +109,15 @@ impl InferenceContext {
 					self.register_correspondance(&formal_type.as_wildcard()?.get_bounded_type()?, actual_type)?;
 				}
 			}
-		} else if actual_type instanceof InferenceVariableType {
-			if formal_type instanceof ResolvedReferenceType {
+		} else if java::lang::instance_of::<InferenceVariableType>(actual_type) {
+			if java::lang::instance_of::<ResolvedReferenceType>(formal_type) {
 				(actual_type as InferenceVariableType).register_equivalent_type(formal_type);
-			} else if formal_type instanceof InferenceVariableType {
+			} else if java::lang::instance_of::<InferenceVariableType>(formal_type) {
 				(actual_type as InferenceVariableType).register_equivalent_type(formal_type);
 			}
 		} else if actual_type.is_constraint() {
 			let constraint_type: ResolvedLambdaConstraintType = actual_type.as_constraint_type()?;
-			if constraint_type.get_bound() instanceof InferenceVariableType {
+			if java::lang::instance_of::<InferenceVariableType>(constraint_type.get_bound()) {
 				(constraint_type.get_bound() as InferenceVariableType).register_equivalent_type(formal_type);
 			}
 		} else if actual_type.is_primitive() {
@@ -171,14 +171,14 @@ impl InferenceContext {
 		if r#type.is_constraint() {
 			return ResolvedLambdaConstraintType::bound(&self.place_inference_variables(&r#type.as_constraint_type()?.get_bound())?);
 		}
-		if r#type instanceof InferenceVariableType {
+		if java::lang::instance_of::<InferenceVariableType>(r#type) {
 			return r#type;
 		}
 		return Err(UnsupportedOperationException::new(&r#type.describe()));
 	}
 
 	pub fn resolve(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if r#type instanceof InferenceVariableType {
+		if java::lang::instance_of::<InferenceVariableType>(r#type) {
 			let inference_variable_type: InferenceVariableType = r#type as InferenceVariableType;
 			return inference_variable_type.equivalent_type()?;
 		}

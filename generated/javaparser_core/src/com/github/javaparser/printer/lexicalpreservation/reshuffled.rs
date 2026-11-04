@@ -90,7 +90,7 @@ impl Reshuffled {
 	}
 
 	fn is_token(&self, element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
-		return element instanceof CsmToken;
+		return java::lang::instance_of::<CsmToken>(element);
 	}
 }
 

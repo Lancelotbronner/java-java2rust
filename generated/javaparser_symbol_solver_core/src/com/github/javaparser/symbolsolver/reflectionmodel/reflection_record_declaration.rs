@@ -236,7 +236,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		return r#ref;
 	}
 	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
-		if other instanceof LambdaArgumentTypePlaceholder {
+		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return self.is_functional_interface();
 		}
 		if other.get_qualified_name().equals(&self.get_qualified_name()) {

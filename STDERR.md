@@ -41,6 +41,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after the noise fixes (2026-11-05, 4 sources) | 1335 | 1335 |
 | after relative paths (2026-11-05, 4 sources) | 1333 | 1333 |
 | after a member's path printed whole (2026-11-05, 4 sources) | 1332 | 1332 |
+| after Java `instanceof` printed as a java-crate call (2026-11-05, 4 sources) | 1343 | 1343 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -280,6 +281,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the enclosing-member receiver fix (unqualified unresolved calls) | 1,337 | 1,004 | 46 |
 | the increment-in-expression fix (`++`/`--` block expressions) | 1,333 | 1,000 | 46 |
 | the member-path fix (a member reached through its type prints its whole path) | 1,332 | 999 | 46 |
+| the instanceof fix (`x instanceof T` -> `java::lang::instance_of::<T>(x)`) | 1,343 | 1,010 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -309,13 +311,23 @@ the same phase-interaction effect as the analyze-order row: the call graph and t
 share one message wording (quick win 7), so whether a node is reported at analysis time or
 at print time — and therefore which `<Type>#<member>` prefix and which duplicate survives
 `Diagnostics`' dedup — depends on what the run printed around it. Always compare a change
-route to route.
+route to route — and expect a few lines of drift *inside* one route: two launches of
+the same code, with no edit between them, regenerated 1,337 then 1,343 lines through
+`exec:java` (call-of 1,004 then 1,010, "several overloads" 237 then 243), while the
+set of line wordings stayed identical. The tracked `generated/stderr.log` is not
+reproducible launch to launch; only a family that was previously empty, or a
+movement outside that drift, is signal.
 
 The corpus itself, not the log, is where that fix shows: 111 lines in 32 files carried a
 `::crate::` root spliced behind a scope, and 0 lines in 0 files do now; the `generated/`
 diff is 206 files, 1,182 insertions / 1,141 deletions. The `)?,` error-propagation marker
 count is identical on both trees (412 occurrences in 191 files), so none of that large
 diff is a propagation change.
+
+The instanceof row is the second fix whose effect the log cannot see: the operator it
+repairs was never reported, so `stderr.log` shows only the launch drift named above
+(1,332 -> 1,343, no family added, call-of 999 -> 1,010 and overloads 232 -> 243 inside
+the pre-existing families) while 2,062 corpus lines of invalid Rust became valid.
 
 ### Initializer blocks still print as invalid Rust
 
@@ -376,3 +388,68 @@ nested type **flattens to module level** — `struct GroupValidationResult` prin
 `crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PRESENT` (line 11665) names an
 intermediate that does not exist; the same constant prints bare as `Type::FAILURE_PRESENT` (line 14638),
 where its declared constants are `FailurePresent`, not `FAILURE_PRESENT`. Recorded at the end of `NEXT.md`.
+
+### Java `instanceof` printed the operator verbatim (resolved 2026-11-05)
+
+```
+$ Java2Rust.test("public class A {\n\tpublic static boolean m(Object o) {\n\t\tif (o instanceof String s) { return s.isEmpty(); }\n\t\tif (o instanceof Integer) { return true; }\n\t\treturn !(o instanceof Runnable r);\n\t}\n}\n")
+pub struct A;
+
+impl A {
+        pub fn m(o: &java::lang::Object) -> bool {
+                if o instanceof String {
+                        return s.isEmpty();
+                }
+                if o instanceof Integer {
+                        return true;
+                }
+                return !(o instanceof Runnable);
+        }
+}
+```
+
+`RustVisitor.visit(InstanceOfExpr)` printed `<expression> instanceof <type>`: the Java
+operator, which Rust reads as a comparison against an undefined name `instanceof`. 2,062
+lines / 2,268 occurrences in 320 files of the corpus were invalid and **no diagnostic
+mentioned any of them** — an item invisible in `stderr.log`, which is why the corpus,
+not the log, is the measurement here.
+
+The same expression now prints `java::lang::instance_of::<String>(o)`. Rust has no
+`instanceof`, so the assumed `java` crate is assumed to declare that free function —
+the same style of contract as the `Add` operators on `String` (README, AGENTS) and D-JDK's
+"a JDK binary name already is the path into that crate". The item's three example sites
+read `if java::lang::instance_of::<StackOverflowError>(e) {` (`diagnostics.rs:97`),
+`if java::lang::instance_of::<Cloneable>(obj) {` (`object_utils.rs:121`) and
+`if java::lang::instance_of::<IHelpCommandInitializable2>((parsed.get_command() as Object)) {`
+(`command_line.rs:1526`).
+
+Scope choices worth keeping in mind when the neighbouring items are worked:
+
+- The type argument still prints through `n.getType().accept(this, arg)`, so it keeps D1
+  source-syntax rendering — a bare simple name, and `instanceof Collection<?>` still carries
+  Java type arguments (the separate JDK-type-arguments item). Printing it via `TypeMapper.describe`
+  would crate-root the name *and* add an "Unknown identifier" line per JDK type, i.e. ~2,200 renderings
+  turned into log noise for no gain in resolvability.
+- The operand moved inside the call's own parentheses, which settles precedence for free:
+  `a && b instanceof T` no longer depends on the operator surviving into Rust text.
+- A **pattern binding** (`o instanceof String s`) still prints the type-only test with the binding
+  dropped, so a use of `s` prints bare and stays undefined. That is the pattern print, not the
+  operator: the existing decision not to report it once per use stays pinned by
+  `DiagnosticsTest.anInstanceOfPatternBindingPrintsWithoutADiagnostic`, and the two pins that carry
+  a pattern (`canConvertInstanceofPatternToRust`, `canConvertRecordPatternToRust`) re-pinned to the
+  call form.
+
+Measured on both trees with the `mvn -q compile exec:java` route: 313 files, 2,117
+insertions / 2,106 deletions; 2,212 `java::lang::instance_of::` calls in 312 files; ` instanceof `
+down to 57 occurrences in 19 files of which only **2 are live code** — `default_pretty_printer_visitor.rs:781`
+and `pretty_print_visitor.rs:728`, javaparser's own printer printing the operator string, which is
+correct output for that corpus — the rest being doc-comment prose carried from Java sources and
+`stderr.log` lines. The `)?,` propagation markers are unchanged (412 occurrences in 191 files) and
+`array_utils.rs` keeps its 46 `ArrayUtils::clone(` paths. `stderr.log` 1,332 -> 1,343 with **no
+family added**: the set of line wordings is identical on both trees, only positions and counts moved
+inside the call-of (999 -> 1,010) and "several overloads" (232 -> 243) families — and that spread is the
+launch-to-launch drift measured directly (the same code, no edit between runs, gave 1,337 / 1,004 / 237
+first). Covered by `PatternSwitchTest`: canPrintAnInstanceOfAsTheJavaCrateFunction,
+canPrintAnInstanceOfInsideACompoundCondition, plus the two re-pinned pattern pins; `cli.Main tests
+tests` went 150 valid / 6 invalid -> **154 valid / 4 invalid**, the first change in that 6 the
+documented history has ever seen, because the two re-pinned snippets became parseable Rust.

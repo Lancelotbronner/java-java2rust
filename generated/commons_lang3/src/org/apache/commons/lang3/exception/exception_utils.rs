@@ -439,7 +439,7 @@ impl ExceptionUtils {
 	/// @since 3.5
 	/// @see #wrapAndThrow(Throwable)
 	pub fn has_cause(chain: &mut java::lang::Throwable, r#type: &java::lang::Class) -> bool {
-		if chain instanceof UndeclaredThrowableException {
+		if java::lang::instance_of::<UndeclaredThrowableException>(chain) {
 			chain = chain.getCause();
 		}
 		return r#type.isInstance(chain);
@@ -542,7 +542,7 @@ impl ExceptionUtils {
 	/// @return True if the given Throwable is a checked exception.
 	/// @since 3.13.0
 	pub fn is_checked(throwable: &java::lang::Throwable) -> bool {
-		return throwable != null && !(throwable instanceof Error) && !(throwable instanceof RuntimeException);
+		return throwable != null && !(java::lang::instance_of::<Error>(throwable)) && !(java::lang::instance_of::<RuntimeException>(throwable));
 	}
 
 	/// Checks if a throwable represents an unchecked exception
@@ -551,7 +551,7 @@ impl ExceptionUtils {
 	/// @return True if the given Throwable is an unchecked exception.
 	/// @since 3.13.0
 	pub fn is_unchecked(throwable: &java::lang::Throwable) -> bool {
-		return throwable != null && (throwable instanceof Error || throwable instanceof RuntimeException);
+		return throwable != null && (java::lang::instance_of::<Error>(throwable) || java::lang::instance_of::<RuntimeException>(throwable));
 	}
 
 	/// Prints a compact stack trace for the root cause of a throwable
@@ -833,10 +833,10 @@ impl ExceptionUtils {
 	/// @since 3.13.0
 	/// @deprecated Use {@link #throwUnchecked(Throwable)}.
 	pub fn throw_unchecked<T>(throwable: T) -> T {
-		if throwable instanceof RuntimeException {
+		if java::lang::instance_of::<RuntimeException>(throwable) {
 			return Err(throwable as RuntimeException);
 		}
-		if throwable instanceof Error {
+		if java::lang::instance_of::<Error>(throwable) {
 			return Err(throwable as Error);
 		}
 		return throwable;

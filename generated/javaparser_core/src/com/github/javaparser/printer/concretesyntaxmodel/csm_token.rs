@@ -93,7 +93,7 @@ impl CsmToken {
 	     * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
 	     */
 	pub fn is_corresponding_element(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
-		return (text_element instanceof TokenTextElement) && (text_element as TokenTextElement).get_token_kind() == self.get_token_type() && (text_element as TokenTextElement).get_text().equals(&self.get_content());
+		return (java::lang::instance_of::<TokenTextElement>(text_element)) && (text_element as TokenTextElement).get_token_kind() == self.get_token_type() && (text_element as TokenTextElement).get_text().equals(&self.get_content());
 	}
 }
 

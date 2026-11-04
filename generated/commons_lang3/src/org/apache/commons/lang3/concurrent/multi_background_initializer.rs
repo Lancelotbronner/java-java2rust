@@ -105,7 +105,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 					if exception == null {
 						exception = ConcurrentException::new();
 					}
-					if e instanceof ConcurrentException {
+					if java::lang::instance_of::<ConcurrentException>(e) {
 						// Because ConcurrentException is only created by classes in this package
 						// we can safely unwrap it.
 						exception.addSuppressed(&e.getCause());

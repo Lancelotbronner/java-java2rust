@@ -63,12 +63,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	fn get_parent(&self) -> java::util::Optional {
 		let parent_node: Node = self.base.base.wrapped_node.get_parent_node().orElse(null);
 		// context.
-		if parent_node instanceof MethodCallExpr {
+		if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 			let parent_call: MethodCallExpr = parent_node as MethodCallExpr;
 			let found: bool = parent_call.get_arguments().contains(self.base.base.wrapped_node);
 			if found {
 				let mut not_method: Node = parent_node;
-				while not_method instanceof MethodCallExpr {
+				while java::lang::instance_of::<MethodCallExpr>(not_method) {
 					not_method = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(not_method);
 				}
 				return Optional::of(&JavaParserFactory::get_context(not_method, self.base.base.type_solver)?);
@@ -76,7 +76,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		let mut not_method_node: Node = parent_node;
 		// a receiver (i.e., outer.new Inner()), as identified by hasScope.
-		while not_method_node instanceof MethodCallExpr || not_method_node instanceof FieldAccessExpr || (not_method_node instanceof ObjectCreationExpr && not_method_node.has_scope()) || (not_method_node != null && not_method_node.has_scope() && self.get_scope(not_method_node).equals(self.base.base.wrapped_node)) {
+		while java::lang::instance_of::<MethodCallExpr>(not_method_node) || java::lang::instance_of::<FieldAccessExpr>(not_method_node) || (java::lang::instance_of::<ObjectCreationExpr>(not_method_node) && not_method_node.has_scope()) || (not_method_node != null && not_method_node.has_scope() && self.get_scope(not_method_node).equals(self.base.base.wrapped_node)) {
 			not_method_node = not_method_node.get_parent_node().orElse(null);
 		}
 		if not_method_node == null {
@@ -94,7 +94,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		// First check if there are any pattern expressions available to this node.
 		let parent_context: Context = optional_parent_context.get();
-		if parent_context instanceof BinaryExprContext || parent_context instanceof IfStatementContext || parent_context instanceof SwitchEntryContext {
+		if java::lang::instance_of::<BinaryExprContext>(parent_context) || java::lang::instance_of::<IfStatementContext>(parent_context) || java::lang::instance_of::<SwitchEntryContext>(parent_context) {
 			let type_pattern_exprs: List<TypePatternExpr> = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
 			let local_resolution_results: List<TypePatternExpr> = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
 			match local_resolution_results.size() {
@@ -136,7 +136,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			match r0 {
 				Err(e @ Exception) => {
 					// If the scope corresponds to a type we should treat it differently
-					if scope instanceof FieldAccessExpr {
+					if java::lang::instance_of::<FieldAccessExpr>(scope) {
 						let scope_name: FieldAccessExpr = scope as FieldAccessExpr;
 						if self.solve_type(&match scope_name.to_string() {
 							Err(e) => break 'try0 Err(e),
@@ -243,7 +243,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		let method_solved: SymbolReference<ResolvedMethodDeclaration> = self.solve_method(name, arguments_types, false);
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
-			if !(method_declaration instanceof TypeVariableResolutionCapability) {
+			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
 				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
@@ -309,7 +309,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 			for decl in sb.get_symbol_declarations() {
 				if decl.get_name().equals(name) {
 					let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node, IS_NOT_ENCLOSED_EXPR);
-					if parent_node instanceof MethodCallExpr {
+					if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 						let method_call_expr: MethodCallExpr = parent_node as MethodCallExpr;
 						let method_usage: MethodUsage = JavaParserFacade::get(self.base.base.type_solver).solve_method_as_usage(method_call_expr)?;
 						let i: i32 = method_call_expr.get_argument_position(self.base.base.wrapped_node, EXCLUDE_ENCLOSED_EXPR)?;
@@ -334,7 +334,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 							// fallback) instead of crashing.
 							let r0 = 'try0: {
 								let outer_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(method_call_expr, IS_NOT_ENCLOSED_EXPR);
-								if outer_node instanceof MethodCallExpr {
+								if java::lang::instance_of::<MethodCallExpr>(outer_node) {
 									let outer_call: MethodCallExpr = outer_node as MethodCallExpr;
 									// Find the position of methodCallExpr in the outer call's arguments
 									// so we can retrieve the corresponding formal parameter type.
@@ -445,12 +445,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 						}
 						return Optional::empty();
 					}
-					if parent_node instanceof VariableDeclarator {
+					if java::lang::instance_of::<VariableDeclarator>(parent_node) {
 						let variable_declarator: VariableDeclarator = parent_node as VariableDeclarator;
 						let t: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).convert_to_usage(&variable_declarator.get_type());
 						return self.solve_lambda_parameter(t, index).map(|resolved_lamdba_type_parametre| Optional::of(Value::new(resolved_lamdba_type_parametre, name))).orElseThrow(|| UnsupportedOperationException::new("functional method is not present in variable declarator"));
 					}
-					if parent_node instanceof ReturnStmt {
+					if java::lang::instance_of::<ReturnStmt>(parent_node) {
 						let return_stmt: ReturnStmt = parent_node as ReturnStmt;
 						let opt_declaration: Optional<MethodDeclaration> = return_stmt.find_ancestor(MethodDeclaration.class);
 						if opt_declaration.isPresent() {
@@ -458,12 +458,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 							return self.solve_lambda_parameter(t, index).map(|resolved_lamdba_type_parametre| Optional::of(Value::new(resolved_lamdba_type_parametre, name))).orElseThrow(|| UnsupportedOperationException::new("functional method is not present in return expression"));
 						}
 					}
-					if parent_node instanceof CastExpr {
+					if java::lang::instance_of::<CastExpr>(parent_node) {
 						let cast_expr: CastExpr = parent_node as CastExpr;
 						let t: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).convert_to_usage(&cast_expr.get_type());
 						return self.solve_lambda_parameter(t, index).map(|resolved_lamdba_type_parametre| Optional::of(Value::new(resolved_lamdba_type_parametre, name))).orElseThrow(|| UnsupportedOperationException::new("functional method is not present in cast expression"));
 					}
-					if parent_node instanceof AssignExpr {
+					if java::lang::instance_of::<AssignExpr>(parent_node) {
 						let expr: AssignExpr = parent_node as AssignExpr;
 						let t: ResolvedType = expr.calculate_resolved_type();
 						return self.solve_lambda_parameter(t, index).map(|resolved_lamdba_type_parametre| Optional::of(Value::new(resolved_lamdba_type_parametre, name))).orElseThrow(|| UnsupportedOperationException::new("Unknown node type: " + parent_node.getClass().getSimpleName()));

@@ -35,7 +35,7 @@ impl<T> ConstantInitializer {
 		if self == obj {
 			return true;
 		}
-		if !(obj instanceof ConstantInitializer<?>) {
+		if !(java::lang::instance_of::<ConstantInitializer<?>>(obj)) {
 			return false;
 		}
 		/* final */ let c: ConstantInitializer<?> = obj as ConstantInitializer<?>;

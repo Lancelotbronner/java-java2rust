@@ -22,7 +22,7 @@ impl DefaultConfigurationOption {
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
-		if o == null || !(o instanceof DefaultConfigurationOption) {
+		if o == null || !(java::lang::instance_of::<DefaultConfigurationOption>(o)) {
 			return false;
 		}
 		let other: DefaultConfigurationOption = o as DefaultConfigurationOption;

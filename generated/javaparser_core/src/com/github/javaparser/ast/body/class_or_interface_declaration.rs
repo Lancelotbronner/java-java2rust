@@ -143,7 +143,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -159,7 +159,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -172,7 +172,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -521,7 +521,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -837,9 +837,9 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 	}
 	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.base.name }
 	/// @return is this type's parent a CompilationUnit?
-	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof CompilationUnit).orElse(false) }
+	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<CompilationUnit>(p)).orElse(false) }
 	/// @return methods or constructors whose signatures match the passed signature.
-	fn get_callables_with_signature(&self, signature: &crate::com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| m instanceof CallableDeclaration).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
+	fn get_callables_with_signature(&self, signature: &crate::com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| java::lang::instance_of::<CallableDeclaration>(m)).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
 	fn get_fully_qualified_name(&self) -> java::util::Optional {
 		if self.is_local_class_declaration() {
 			return Optional::empty();
@@ -848,7 +848,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 	}
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
-	fn is_nested_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof TypeDeclaration).orElse(false) }
+	fn is_nested_type(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<TypeDeclaration>(p)).orElse(false) }
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedReferenceTypeDeclaration.class) }
 }
 
@@ -939,7 +939,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		return self;
 	}
 	/// @return is this class's parent a LocalClassDeclarationStmt ?
-	fn is_local_class_declaration(&self) -> bool { self.get_parent_node().map(|p| p instanceof LocalClassDeclarationStmt).orElse(false) }
+	fn is_local_class_declaration(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<LocalClassDeclarationStmt>(p)).orElse(false) }
 	/// @return is this an inner class?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_inner_class(&self) -> bool { self.is_nested_type() && !self.is_interface && !self.is_static() }
@@ -1053,7 +1053,7 @@ struct Anon;
 
 impl Anon {
 	pub fn property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.IllegalStateException) */ {
-		if !(observed_node instanceof ClassOrInterfaceDeclaration) {
+		if !(java::lang::instance_of::<ClassOrInterfaceDeclaration>(observed_node)) {
 			return Err(IllegalStateException::new("It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration"));
 		}
 		if property.equals(ObservableProperty::NAME) {

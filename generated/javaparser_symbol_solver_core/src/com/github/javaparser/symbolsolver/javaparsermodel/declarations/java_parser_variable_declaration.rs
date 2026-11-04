@@ -22,7 +22,7 @@ impl JavaParserVariableDeclaration {
 		}
 		self.variableDeclarator = variable_declarator;
 		self.typeSolver = type_solver;
-		if !(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator) instanceof VariableDeclarationExpr) {
+		if !(java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator))) {
 			return Err(IllegalStateException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator).getClass().getCanonicalName()));
 		}
 		self.wrappedNode = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator) as VariableDeclarationExpr;

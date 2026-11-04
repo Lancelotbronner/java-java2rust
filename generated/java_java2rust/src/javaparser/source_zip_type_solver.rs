@@ -98,7 +98,7 @@ impl SourceZipTypeSolver {
 	}
 
 	fn accept(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
-		if node instanceof TypeDeclaration<?> {
+		if java::lang::instance_of::<TypeDeclaration<?>>(node) {
 			self.types.put(&td.get_fully_qualified_name().orElse(&td.get_name_as_string()), td);
 		}
 		node.get_child_nodes().forEach(self::accept);

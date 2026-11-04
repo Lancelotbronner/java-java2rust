@@ -81,7 +81,7 @@ impl JavaParserTypeDeclarationAdapter {
 			return symbol_ref;
 		}
 		// Check if is a type parameter
-		if self.wrapped_node instanceof NodeWithTypeParameters {
+		if java::lang::instance_of::<NodeWithTypeParameters>(self.wrapped_node) {
 			let node_with_type_parameters: NodeWithTypeParameters<?> = self.wrapped_node as NodeWithTypeParameters<?>;
 			for ast_tp_raw in node_with_type_parameters.get_type_parameters() {
 				if ast_tp_raw.get_name().get_id().equals(name) {
@@ -90,7 +90,7 @@ impl JavaParserTypeDeclarationAdapter {
 			}
 		}
 		// Check if the node implements other types
-		if self.wrapped_node instanceof NodeWithImplements {
+		if java::lang::instance_of::<NodeWithImplements>(self.wrapped_node) {
 			let node_with_implements: NodeWithImplements<?> = self.wrapped_node as NodeWithImplements<?>;
 			for implemented_type in node_with_implements.get_implemented_types() {
 				if implemented_type.get_name().get_id().equals(name) {
@@ -99,7 +99,7 @@ impl JavaParserTypeDeclarationAdapter {
 			}
 		}
 		// Check if the node extends other types
-		if self.wrapped_node instanceof NodeWithExtends {
+		if java::lang::instance_of::<NodeWithExtends>(self.wrapped_node) {
 			let node_with_extends: NodeWithExtends<?> = self.wrapped_node as NodeWithExtends<?>;
 			for extended_type in node_with_extends.get_extended_types() {
 				if extended_type.get_name().get_id().equals(name) && self.compare_type_arguments(extended_type, type_arguments) {
@@ -145,7 +145,7 @@ impl JavaParserTypeDeclarationAdapter {
 	}
 
 	fn compare_type_parameters(&self, type_declaration: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, resolved_type_arguments: &java::util::List) -> bool {
-		if type_declaration instanceof NodeWithTypeParameters {
+		if java::lang::instance_of::<NodeWithTypeParameters>(type_declaration) {
 			return self.compare_type_parameters(type_declaration as NodeWithTypeParameters<?>, resolved_type_arguments);
 		}
 		return true;
@@ -165,12 +165,12 @@ impl JavaParserTypeDeclarationAdapter {
 					Ok(s) => s,
 				} {
 					let mut visible: bool = true;
-					if internal_type_declaration instanceof ResolvedReferenceTypeDeclaration {
+					if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(internal_type_declaration) {
 						let resolved_reference_type_declaration: ResolvedReferenceTypeDeclaration = match internal_type_declaration.as_reference_type() {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
 						};
-						if resolved_reference_type_declaration instanceof HasAccessSpecifier {
+						if java::lang::instance_of::<HasAccessSpecifier>(resolved_reference_type_declaration) {
 							visible = (resolved_reference_type_declaration as HasAccessSpecifier).access_specifier() != AccessSpecifier::PRIVATE;
 						}
 					}
@@ -241,7 +241,7 @@ impl JavaParserTypeDeclarationAdapter {
 	}
 
 	pub fn solve_constructor(&self, arguments_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		if self.type_declaration instanceof ResolvedClassDeclaration {
+		if java::lang::instance_of::<ResolvedClassDeclaration>(self.type_declaration) {
 			return ConstructorResolutionLogic::find_most_applicable(&self.type_declaration.get_constructors(), arguments_types, self.type_solver)?;
 		}
 		return SymbolReference::unsolved();

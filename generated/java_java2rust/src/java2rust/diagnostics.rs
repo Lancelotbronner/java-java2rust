@@ -94,13 +94,13 @@ impl Diagnostics {
 	/// /// {@link MESSAGE_LIMIT} cuts it off — embeds whole node dumps nobody reads, and
 	/// /// is empty for some failures, which used to print as "null".
 	pub fn reason(e: &java::lang::Throwable) -> java::lang::String {
-		if e instanceof StackOverflowError {
+		if java::lang::instance_of::<StackOverflowError>(e) {
 			return "the resolution recursed until the stack ran out: a type that ends up referring to itself";
 		}
-		if e instanceof MethodAmbiguityException {
+		if java::lang::instance_of::<MethodAmbiguityException>(e) {
 			return "several overloads match these arguments and javaparser cannot pick the most applicable one: a null or numeric literal argument, or a type parameter that stayed unbound";
 		}
-		if e instanceof UnsolvedSymbolException {
+		if java::lang::instance_of::<UnsolvedSymbolException>(e) {
 			return crate::java2rust::diagnostics::Diagnostics::explain(&unsolved.get_name());
 		}
 		let message: String = e.getLocalizedMessage();
@@ -174,22 +174,22 @@ impl Diagnostics {
 		{
 			let mut p: Node = node;
 			while p != null {
-				if p instanceof TypeDeclaration {
+				if java::lang::instance_of::<TypeDeclaration>(p) {
 					r#type = declared.get_name().as_string();
 					if member != null {
 						break;
 					}
-				} else if p instanceof ObjectCreationExpr {
+				} else if java::lang::instance_of::<ObjectCreationExpr>(p) {
 					r#type = created.get_type().get_name().as_string();
 					if member != null {
 						break;
 					}
 				} else if member == null {
-					if p instanceof MethodDeclaration {
+					if java::lang::instance_of::<MethodDeclaration>(p) {
 						member = method.get_name().as_string();
-					}else if p instanceof ConstructorDeclaration {
+					}else if java::lang::instance_of::<ConstructorDeclaration>(p) {
 						member = "new";
-					}else if p instanceof InitializerDeclaration {
+					}else if java::lang::instance_of::<InitializerDeclaration>(p) {
 						member = "init";
 					}
 				}

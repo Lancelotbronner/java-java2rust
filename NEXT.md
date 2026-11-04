@@ -1,15 +1,5 @@
 # Next Tasks
 
-## Bug: Java `instanceof` is printed verbatim
-
-1,998 live lines (2,204 occurrences) in 320 files — invalid Rust that no diagnostic mentions.
-
-- `generated/java_java2rust/src/java2rust/diagnostics.rs:97`: `if e instanceof StackOverflowError {`
-- `generated/commons_lang3/src/org/apache/commons/lang3/object_utils.rs:121`: `if obj instanceof Cloneable {`
-- `generated/picocli/src/picocli/command_line.rs:1526`: `if (parsed.get_command() as Object) instanceof IHelpCommandInitializable2 {`
-
-Suspected site: `RustVisitor.visit(InstanceOfExpr)` (line 738) — it renders the operator name instead of a real Rust
-test. stderr.log: not reported.
 
 ## Bug: Java `X.class` is printed verbatim
 
@@ -156,4 +146,25 @@ an enum bare (D1) and `NameRegistry.qualified` then re-roots that id at its decl
 enum prints as `crate::B::E`. Both name a namespace that the flattening (T12: member classes become top-level
 items) never emits. Pick one: print a nested type inside a `mod` matching its Java nesting, or strip the
 enclosing-type segments from member paths. stderr.log: not reported.
+
+## Finding: `generated/stderr.log` is not reproducible launch to launch
+
+Measured 2026-11-05 with **no code change between two runs** of the tracked route
+(`mvn -q compile exec:java`): the first printed 1,337 lines / 1,004 `Cannot resolve this
+call of` lines / 237 `several overloads` lines, the second 1,343 / 1,010 / 243. The set of line
+**wordings is identical** — `cut -c1-66 | sort -u` on the two logs diffs empty — so only *which
+nodes get reported* moves, and only inside the resolution-failure families. The generated sources
+drift too: those two runs diffed 317 files (2,120 insertions / 2,117 deletions) against the same
+HEAD, the second 313 files (2,117 / 2,106); the run1-vs-run2 file set itself was not captured,
+so "a few files" is the strongest claim those measurements support.
+
+Suspected cause, **not verified**: report order follows javaparser resolution attempts whose order
+depends on iteration over declaration objects with no `hashCode` of their own, and a print-time resolution
+that caches (or gives up) in one launch can do the opposite in the next. Print-only changes (a comment,
+the member-path fix) move the same families.
+
+What that means for the workflow in this file: every `generated/` diff carries ~200 log lines and a
+few source lines the task did not cause; read a line-count change as signal only when a diagnostic
+**family appears that was previously empty** or the movement is well outside ~11 lines; re-run the
+same tree before attributing a count to a change in `src/`.
 

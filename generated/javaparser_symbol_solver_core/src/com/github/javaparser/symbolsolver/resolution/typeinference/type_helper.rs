@@ -23,17 +23,17 @@ pub struct TypeHelper;
 impl TypeHelper {
 	/// The term proper type excludes such "types" that mention inference variables.
 	pub fn is_proper_type(r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if r#type instanceof InferenceVariable {
+		if java::lang::instance_of::<InferenceVariable>(r#type) {
 			return false;
 		}
-		if r#type instanceof ResolvedReferenceType {
+		if java::lang::instance_of::<ResolvedReferenceType>(r#type) {
 			let reference_type: ResolvedReferenceType = r#type as ResolvedReferenceType;
 			return reference_type.type_parameters_values().stream().allMatch(|it| crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(it)?);
 		}
-		if r#type instanceof LazyType {
+		if java::lang::instance_of::<LazyType>(r#type) {
 			return r#type.as_reference_type()?.type_parameters_values().stream().allMatch(|it| crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(it)?);
 		}
-		if r#type instanceof ResolvedWildcard {
+		if java::lang::instance_of::<ResolvedWildcard>(r#type) {
 			let wildcard: ResolvedWildcard = r#type as ResolvedWildcard;
 			if wildcard.is_bounded() {
 				return crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&wildcard.get_bounded_type()?)?;

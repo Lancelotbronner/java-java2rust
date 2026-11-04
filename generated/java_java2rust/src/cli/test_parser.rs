@@ -79,7 +79,7 @@ impl TestParser {
 		// `contents` — which is what makes a snippet rewritable in place.
 		let line_start: [i32; _] = crate::cli::test_parser::TestParser::line_offsets(contents);
 		for r#type in cu.get_types() {
-			if !(r#type instanceof ClassOrInterfaceDeclaration) {
+			if !(java::lang::instance_of::<ClassOrInterfaceDeclaration>(r#type)) {
 				continue;
 			}
 			for method in cl.get_methods() {
@@ -91,9 +91,9 @@ impl TestParser {
 					Ok(s) => s,
 				} {
 					if v.get_initializer().isPresent() {
-						if v.get_initializer().get() instanceof TextBlockLiteralExpr {
+						if java::lang::instance_of::<TextBlockLiteralExpr>(v.get_initializer().get()) {
 							vars.put(&v.get_name_as_string(), &crate::cli::test_parser::TestParser::snippet(t.get_value() + "\n", t, contents, line_start));
-						}else if v.get_initializer().get() instanceof StringLiteralExpr {
+						}else if java::lang::instance_of::<StringLiteralExpr>(v.get_initializer().get()) {
 							vars.put(&v.get_name_as_string(), &crate::cli::test_parser::TestParser::snippet(s.get_value() + "\n", s, contents, line_start));
 						}
 					}
@@ -127,17 +127,17 @@ impl TestParser {
 	/// /// Resolves a call argument to the snippet it holds, following a local variable back to the
 	/// /// literal its value came from.
 	fn arg_snippet(arg: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#where: &/* Java */ cli::TestParser::Where /**/, kind: &java::lang::String, vars: &java::util::Map, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
-		if arg instanceof NameExpr {
+		if java::lang::instance_of::<NameExpr>(arg) {
 			let v: Snippet = vars.get(&n.get_name_as_string());
 			if v == null {
 				System::err.printf("%s (%s): unresolved variable: %s%n", &r#where.describe(), kind, &n.get_name_as_string());
 			}
 			return v;
 		}
-		if arg instanceof TextBlockLiteralExpr {
+		if java::lang::instance_of::<TextBlockLiteralExpr>(arg) {
 			return crate::cli::test_parser::TestParser::snippet(t.translate_escapes() + "\n", t, contents, line_start);
 		}
-		if arg instanceof StringLiteralExpr {
+		if java::lang::instance_of::<StringLiteralExpr>(arg) {
 			return crate::cli::test_parser::TestParser::snippet(TextBlockLiteralExpr::new(&s.get_value()).translate_escapes() + "\n", s, contents, line_start);
 		}
 		System::err.printf("%s (%s): non-literal arg: %s%n", &r#where.describe(), kind, &arg.getClass().getSimpleName());

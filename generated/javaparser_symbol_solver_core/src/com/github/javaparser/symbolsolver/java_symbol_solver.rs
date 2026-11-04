@@ -45,57 +45,57 @@ impl JavaSymbolSolver {
 	}
 
 	pub fn resolve_declaration<T>(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, result_class: &java::lang::Class) -> T {
-		if node instanceof MethodDeclaration {
+		if java::lang::instance_of::<MethodDeclaration>(node) {
 			return result_class.cast(JavaParserMethodDeclaration::new(node as MethodDeclaration, self.type_solver));
 		}
-		if node instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			let resolved: ResolvedReferenceTypeDeclaration = self.to_type_declaration(node)?;
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(node) {
 			let resolved: ResolvedReferenceTypeDeclaration = self.to_type_declaration(node)?;
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(node) {
 			let resolved: ResolvedReferenceTypeDeclaration = self.to_type_declaration(node)?;
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof EnumConstantDeclaration {
+		if java::lang::instance_of::<EnumConstantDeclaration>(node) {
 			let enum_declaration: ResolvedEnumDeclaration = node.find_ancestor(EnumDeclaration.class).get().resolve().as_enum();
 			let resolved: ResolvedEnumConstantDeclaration = enum_declaration.get_enum_constants().stream().filter(|c| (c as JavaParserEnumConstantDeclaration).get_wrapped_node() == node).findFirst().get();
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof ConstructorDeclaration {
+		if java::lang::instance_of::<ConstructorDeclaration>(node) {
 			let constructor_declaration: ConstructorDeclaration = node as ConstructorDeclaration;
 			let type_declaration: TypeDeclaration<?> = node.get_parent_node().get() as TypeDeclaration<?>;
 			let resolved_type_declaration: ResolvedReferenceTypeDeclaration = self.resolve_declaration(type_declaration, ResolvedReferenceTypeDeclaration.class)?;
-			let resolved: ResolvedConstructorDeclaration = resolved_type_declaration.get_constructors().stream().filter(|c| c instanceof JavaParserConstructorDeclaration).filter(|c| (c as JavaParserConstructorDeclaration<?>).get_wrapped_node() == constructor_declaration).findFirst().orElseThrow(|| RuntimeException::new("This constructor cannot be found in its parent. This seems wrong"));
+			let resolved: ResolvedConstructorDeclaration = resolved_type_declaration.get_constructors().stream().filter(|c| java::lang::instance_of::<JavaParserConstructorDeclaration>(c)).filter(|c| (c as JavaParserConstructorDeclaration<?>).get_wrapped_node() == constructor_declaration).findFirst().orElseThrow(|| RuntimeException::new("This constructor cannot be found in its parent. This seems wrong"));
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof AnnotationDeclaration {
+		if java::lang::instance_of::<AnnotationDeclaration>(node) {
 			let resolved: ResolvedReferenceTypeDeclaration = self.to_type_declaration(node)?;
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof AnnotationMemberDeclaration {
+		if java::lang::instance_of::<AnnotationMemberDeclaration>(node) {
 			let annotation_declaration: ResolvedAnnotationDeclaration = node.find_ancestor(AnnotationDeclaration.class).get().resolve();
 			let resolved: ResolvedAnnotationMemberDeclaration = annotation_declaration.get_annotation_members().stream().filter(|c| (c as JavaParserAnnotationMemberDeclaration).get_wrapped_node() == node).findFirst().get();
 			if result_class.isInstance(resolved) {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof FieldDeclaration {
+		if java::lang::instance_of::<FieldDeclaration>(node) {
 			let field_declaration: FieldDeclaration = node as FieldDeclaration;
 			if field_declaration.get_variables().size() != 1 {
 				return Err(RuntimeException::new("Cannot resolve a Field Declaration including multiple variable declarators. Resolve the single variable declarators"));
@@ -105,11 +105,11 @@ impl JavaSymbolSolver {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof VariableDeclarator {
+		if java::lang::instance_of::<VariableDeclarator>(node) {
 			let mut resolved: ResolvedValueDeclaration;
-			if node.get_parent_node().isPresent() && node.get_parent_node().get() instanceof FieldDeclaration {
+			if node.get_parent_node().isPresent() && java::lang::instance_of::<FieldDeclaration>(node.get_parent_node().get()) {
 				resolved = JavaParserFieldDeclaration::new(node as VariableDeclarator, self.type_solver);
-			} else if node.get_parent_node().isPresent() && node.get_parent_node().get() instanceof VariableDeclarationExpr {
+			} else if node.get_parent_node().isPresent() && java::lang::instance_of::<VariableDeclarationExpr>(node.get_parent_node().get()) {
 				resolved = JavaParserVariableDeclaration::new(node as VariableDeclarator, self.type_solver);
 			} else {
 				return Err(UnsupportedOperationException::new("Parent of VariableDeclarator is: " + node.get_parent_node()));
@@ -118,7 +118,7 @@ impl JavaSymbolSolver {
 				return result_class.cast(resolved);
 			}
 		}
-		if node instanceof MethodCallExpr {
+		if java::lang::instance_of::<MethodCallExpr>(node) {
 			let result: SymbolReference<ResolvedMethodDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as MethodCallExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -128,7 +128,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the method declaration corresponding to " + node));
 			}
 		}
-		if node instanceof ObjectCreationExpr {
+		if java::lang::instance_of::<ObjectCreationExpr>(node) {
 			let result: SymbolReference<ResolvedConstructorDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ObjectCreationExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -138,7 +138,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the constructor declaration corresponding to " + node));
 			}
 		}
-		if node instanceof NameExpr {
+		if java::lang::instance_of::<NameExpr>(node) {
 			let result: SymbolReference<? extends ResolvedValueDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as NameExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -148,7 +148,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the value declaration corresponding to " + node));
 			}
 		}
-		if node instanceof MethodReferenceExpr {
+		if java::lang::instance_of::<MethodReferenceExpr>(node) {
 			let result: SymbolReference<ResolvedMethodDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as MethodReferenceExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -158,7 +158,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the method declaration corresponding to " + node));
 			}
 		}
-		if node instanceof FieldAccessExpr {
+		if java::lang::instance_of::<FieldAccessExpr>(node) {
 			let result: SymbolReference<? extends ResolvedValueDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as FieldAccessExpr)?;
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -176,7 +176,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the value declaration corresponding to " + node));
 			}
 		}
-		if node instanceof ThisExpr {
+		if java::lang::instance_of::<ThisExpr>(node) {
 			let result: SymbolReference<ResolvedTypeDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ThisExpr)?;
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -186,7 +186,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the type declaration corresponding to " + node));
 			}
 		}
-		if node instanceof ExplicitConstructorInvocationStmt {
+		if java::lang::instance_of::<ExplicitConstructorInvocationStmt>(node) {
 			let result: SymbolReference<ResolvedConstructorDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ExplicitConstructorInvocationStmt)?;
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -196,7 +196,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the constructor declaration corresponding to " + node));
 			}
 		}
-		if node instanceof Parameter {
+		if java::lang::instance_of::<Parameter>(node) {
 			if ResolvedParameterDeclaration.class.equals(result_class) {
 				let parameter: Parameter = node as Parameter;
 				let parent_node: Optional<Node> = node.get_parent_node();
@@ -204,19 +204,19 @@ impl JavaSymbolSolver {
 					return Err(UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				}
 				let parent: Node = parent_node.get() as Node;
-				if parent instanceof ConstructorDeclaration {
+				if java::lang::instance_of::<ConstructorDeclaration>(parent) {
 					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(&(parent as ConstructorDeclaration).resolve(), parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
-				} else if parent instanceof MethodDeclaration {
+				} else if java::lang::instance_of::<MethodDeclaration>(parent) {
 					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(&(parent as MethodDeclaration).resolve(), parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
-				} else if parent instanceof RecordDeclaration {
+				} else if java::lang::instance_of::<RecordDeclaration>(parent) {
 					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(&(parent as RecordDeclaration).resolve(), parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
-				} else if parent instanceof LambdaExpr {
+				} else if java::lang::instance_of::<LambdaExpr>(parent) {
 					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
-				} else if parent instanceof CatchClause {
+				} else if java::lang::instance_of::<CatchClause>(parent) {
 					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				} else {
@@ -224,7 +224,7 @@ impl JavaSymbolSolver {
 				}
 			}
 		}
-		if node instanceof AnnotationExpr {
+		if java::lang::instance_of::<AnnotationExpr>(node) {
 			let result: SymbolReference<ResolvedAnnotationDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as AnnotationExpr)?;
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -234,7 +234,7 @@ impl JavaSymbolSolver {
 				return Err(UnsolvedSymbolException::new("We are unable to find the annotation declaration corresponding to " + node));
 			}
 		}
-		if node instanceof TypePatternExpr {
+		if java::lang::instance_of::<TypePatternExpr>(node) {
 			let result: SymbolReference<? extends ResolvedValueDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as TypePatternExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
@@ -279,7 +279,7 @@ impl JavaSymbolSolver {
 	fn resolve_parameter_declaration(&self, parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> java::util::Optional {
 		let resolved_parameter_declaration: ResolvedParameterDeclaration = || {
 			let parent_node: Node = parameter.get_parent_node().get();
-			if parameter.get_type().is_unknown_type() && parent_node instanceof LambdaExpr {
+			if parameter.get_type().is_unknown_type() && java::lang::instance_of::<LambdaExpr>(parent_node) {
 				let value: Optional<Value> = JavaParserFactory::get_context(parent_node, self.type_solver)?.solve_symbol_as_value(&parameter.get_name_as_string());
 				return value.map(|v| v.get_type()).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + parameter));
 			}
@@ -301,25 +301,25 @@ impl JavaSymbolSolver {
 	}
 
 	pub fn to_type_declaration(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		if node instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			if (node as ClassOrInterfaceDeclaration).is_interface() {
 				return JavaParserInterfaceDeclaration::new(node as ClassOrInterfaceDeclaration, self.type_solver);
 			}
 			return JavaParserClassDeclaration::new(node as ClassOrInterfaceDeclaration, self.type_solver);
 		}
-		if node instanceof TypeParameter {
+		if java::lang::instance_of::<TypeParameter>(node) {
 			return JavaParserTypeParameter::new(node as TypeParameter, self.type_solver);
 		}
-		if node instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(node) {
 			return JavaParserEnumDeclaration::new(node as EnumDeclaration, self.type_solver);
 		}
-		if node instanceof AnnotationDeclaration {
+		if java::lang::instance_of::<AnnotationDeclaration>(node) {
 			return JavaParserAnnotationDeclaration::new(node as AnnotationDeclaration, self.type_solver);
 		}
-		if node instanceof EnumConstantDeclaration {
+		if java::lang::instance_of::<EnumConstantDeclaration>(node) {
 			return JavaParserEnumDeclaration::new(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node) as EnumDeclaration, self.type_solver);
 		}
-		if node instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(node) {
 			return JavaParserRecordDeclaration::new(node as RecordDeclaration, self.type_solver);
 		}
 		return Err(IllegalArgumentException::new("Cannot get a reference type declaration from " + node.getClass().getCanonicalName()));

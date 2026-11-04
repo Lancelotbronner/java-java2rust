@@ -23,14 +23,14 @@ impl ClassLoaderUtils {
 	}
 
 	fn get_u_r_ls(cl: &java::lang::ClassLoader) -> &[java::net::URL] {
-		return if cl instanceof URLClassLoader { (cl as URLClassLoader).getURLs() } else { self.EMPTY_URL_ARRAY };
+		return if java::lang::instance_of::<URLClassLoader>(cl) { (cl as URLClassLoader).getURLs() } else { self.EMPTY_URL_ARRAY };
 	}
 
 	/// Converts the given class loader to a String calling {@link #toString(URLClassLoader)}.
 	/// @param classLoader to URLClassLoader to convert.
 	/// @return the formatted string.
 	pub fn to_string(class_loader: &java::lang::ClassLoader) -> java::lang::String {
-		if class_loader instanceof URLClassLoader {
+		if java::lang::instance_of::<URLClassLoader>(class_loader) {
 			return crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::to_string(class_loader as URLClassLoader);
 		}
 		return Objects::toString(class_loader);

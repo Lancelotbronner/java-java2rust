@@ -36,7 +36,7 @@ impl InferenceVariableType {
 		if self == o {
 			return true;
 		}
-		if !(o instanceof InferenceVariableType) {
+		if !(java::lang::instance_of::<InferenceVariableType>(o)) {
 			return false;
 		}
 		let that: InferenceVariableType = o as InferenceVariableType;
@@ -63,8 +63,8 @@ impl InferenceVariableType {
 	fn concrete_equivalent_types_also_indirectly(&self, considered: &java::util::Set, inference_variable_type: &crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType) -> java::util::Set {
 		considered.add(inference_variable_type);
 		let result: Set<ResolvedType> = HashSet::new();
-		result.addAll(&inference_variable_type.equivalentTypes.stream().filter(|t| !t.is_type_variable() && !(t instanceof InferenceVariableType)).collect(&Collectors::toSet()));
-		inference_variable_type.equivalentTypes.stream().filter(|t| t instanceof InferenceVariableType).forEach(|t| {
+		result.addAll(&inference_variable_type.equivalentTypes.stream().filter(|t| !t.is_type_variable() && !(java::lang::instance_of::<InferenceVariableType>(t))).collect(&Collectors::toSet()));
+		inference_variable_type.equivalentTypes.stream().filter(|t| java::lang::instance_of::<InferenceVariableType>(t)).forEach(|t| {
 			let ivt: InferenceVariableType = t as InferenceVariableType;
 			if !considered.contains(ivt) {
 				result.addAll(&self.concrete_equivalent_types_also_indirectly(considered, ivt));
@@ -98,7 +98,7 @@ impl InferenceVariableType {
 	}
 
 	fn has_inference_variables(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if r#type instanceof InferenceVariableType {
+		if java::lang::instance_of::<InferenceVariableType>(r#type) {
 			return true;
 		}
 		if r#type.is_reference_type() {

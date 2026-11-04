@@ -8,7 +8,7 @@ impl PropagatingAstObserver {
 	/// Wrap a given observer to make it self-propagating. If the given observer is an instance of PropagatingAstObserver
 	/// the observer is returned without changes.
 	pub fn transform_in_propagating_observer(observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> crate::com::github::javaparser::ast::observer::propagating_ast_observer::PropagatingAstObserver {
-		if observer instanceof PropagatingAstObserver {
+		if java::lang::instance_of::<PropagatingAstObserver>(observer) {
 			return observer as PropagatingAstObserver;
 		}
 		return Anon::new();
@@ -51,7 +51,7 @@ impl PropagatingAstObserver {
 	}
 
 	fn consider_removing(&self, element: &java::lang::Object) {
-		if element instanceof Observable {
+		if java::lang::instance_of::<Observable>(element) {
 			if (element as Observable).is_registered(self) {
 				(element as Observable).unregister(self);
 			}
@@ -59,9 +59,9 @@ impl PropagatingAstObserver {
 	}
 
 	fn consider_adding(&self, element: &java::lang::Object) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
-		if element instanceof Node {
+		if java::lang::instance_of::<Node>(element) {
 			(element as Node).register_for_subtree(self)?;
-		} else if element instanceof Observable {
+		} else if java::lang::instance_of::<Observable>(element) {
 			(element as Observable).register(self);
 		}
 	}

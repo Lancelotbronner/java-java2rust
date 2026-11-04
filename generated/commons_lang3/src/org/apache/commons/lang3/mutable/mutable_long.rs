@@ -101,7 +101,7 @@ impl MutableLong {
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if obj instanceof MutableLong {
+		if java::lang::instance_of::<MutableLong>(obj) {
 			return self.value == (obj as MutableLong).long_value();
 		}
 		return false;

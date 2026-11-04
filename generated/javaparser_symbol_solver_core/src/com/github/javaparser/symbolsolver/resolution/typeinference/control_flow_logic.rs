@@ -236,7 +236,7 @@ impl Anon {
 
 	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt, arg: &java::lang::Void) -> java::lang::Boolean {
 		// A local variable declaration statement can complete normally iff it is reachable.
-		if n.get_expression() instanceof VariableDeclarationExpr {
+		if java::lang::instance_of::<VariableDeclarationExpr>(n.get_expression()) {
 			let expr: VariableDeclarationExpr = n.get_expression() as VariableDeclarationExpr;
 			return self.is_reachable(n);
 		}
@@ -251,13 +251,13 @@ impl Anon_2 {
 	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Void) -> java::lang::Boolean {
 		// reachable
 		if statement.get_parent_node().isPresent() {
-			if statement.get_parent_node().get() instanceof ConstructorDeclaration {
+			if java::lang::instance_of::<ConstructorDeclaration>(statement.get_parent_node().get()) {
 				return true;
 			}
-			if statement.get_parent_node().get() instanceof MethodDeclaration {
+			if java::lang::instance_of::<MethodDeclaration>(statement.get_parent_node().get()) {
 				return true;
 			}
-			if statement.get_parent_node().get() instanceof InitializerDeclaration {
+			if java::lang::instance_of::<InitializerDeclaration>(statement.get_parent_node().get()) {
 				return true;
 			}
 		}

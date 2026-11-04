@@ -111,7 +111,7 @@ impl crate::com::github::javaparser::ast::node::Node for EnumDeclaration {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -127,7 +127,7 @@ impl crate::com::github::javaparser::ast::node::Node for EnumDeclaration {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -140,7 +140,7 @@ impl crate::com::github::javaparser::ast::node::Node for EnumDeclaration {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -441,7 +441,7 @@ impl crate::com::github::javaparser::ast::node::Node for EnumDeclaration {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -757,9 +757,9 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 	}
 	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.base.name }
 	/// @return is this type's parent a CompilationUnit?
-	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof CompilationUnit).orElse(false) }
+	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<CompilationUnit>(p)).orElse(false) }
 	/// @return methods or constructors whose signatures match the passed signature.
-	fn get_callables_with_signature(&self, signature: &crate::com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| m instanceof CallableDeclaration).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
+	fn get_callables_with_signature(&self, signature: &crate::com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| java::lang::instance_of::<CallableDeclaration>(m)).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
 	/// Returns the fully qualified name of this type, derived only from information available in this compilation unit. (So no symbol solving happens.)
 	/// If the declared type is a local class declaration, it will return Optional.empty().
 	/// If the declared type is a local record declaration, it will return Optional.empty().
@@ -774,7 +774,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 	}
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
-	fn is_nested_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof TypeDeclaration).orElse(false) }
+	fn is_nested_type(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<TypeDeclaration>(p)).orElse(false) }
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedEnumDeclaration.class) }
 }
 

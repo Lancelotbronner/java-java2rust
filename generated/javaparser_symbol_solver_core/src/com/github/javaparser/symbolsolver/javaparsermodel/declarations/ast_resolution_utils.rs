@@ -41,7 +41,7 @@ impl AstResolutionUtils {
 	}
 
 	fn get_class_name(base: &java::lang::String, container: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::lang::String {
-		if container instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(container) {
 			let b: String = crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::ast_resolution_utils::AstResolutionUtils::get_class_name(base, &container.get_parent_node().orElse(null));
 			let cn: String = (container as ClassOrInterfaceDeclaration).get_name().get_id();
 			if b.isEmpty() {
@@ -49,7 +49,7 @@ impl AstResolutionUtils {
 			}
 			return b + "." + cn;
 		}
-		if container instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(container) {
 			let b: String = crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::ast_resolution_utils::AstResolutionUtils::get_class_name(base, &container.get_parent_node().orElse(null));
 			let cn: String = (container as EnumDeclaration).get_name().get_id();
 			if b.isEmpty() {
@@ -57,7 +57,7 @@ impl AstResolutionUtils {
 			}
 			return b + "." + cn;
 		}
-		if container instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(container) {
 			let b: String = crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::ast_resolution_utils::AstResolutionUtils::get_class_name(base, &container.get_parent_node().orElse(null));
 			let cn: String = (container as RecordDeclaration).get_name().get_id();
 			if b.isEmpty() {
@@ -65,7 +65,7 @@ impl AstResolutionUtils {
 			}
 			return b + "." + cn;
 		}
-		if container instanceof AnnotationDeclaration {
+		if java::lang::instance_of::<AnnotationDeclaration>(container) {
 			let b: String = crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::ast_resolution_utils::AstResolutionUtils::get_class_name(base, &container.get_parent_node().orElse(null));
 			let cn: String = (container as AnnotationDeclaration).get_name().get_id();
 			if b.isEmpty() {

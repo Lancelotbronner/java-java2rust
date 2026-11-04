@@ -311,7 +311,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -327,7 +327,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -340,7 +340,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -689,7 +689,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -1103,16 +1103,16 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
 	/// Try to get a top level class declaration by its name
 	/// @param className the class name (case-sensitive)
-	fn get_class_by_name(&self, class_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(class_name) && r#type instanceof ClassOrInterfaceDeclaration && !(r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
+	fn get_class_by_name(&self, class_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(class_name) && java::lang::instance_of::<ClassOrInterfaceDeclaration>(r#type) && !(r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
 	/// Try to get all local class declarations ending by its name (top level or inner class)
 	/// @param className the class name (case-sensitive)
 	fn get_local_declaration_from_classname(&self, class_name: &java::lang::String) -> java::util::List { self.find_all(ClassOrInterfaceDeclaration.class).stream().filter(|cid| cid.get_fully_qualified_name().get().endsWith(class_name)).collect(&Collectors::toList()) }
 	/// Try to get a top level interface declaration by its name
 	/// @param interfaceName the interface name (case-sensitive)
-	fn get_interface_by_name(&self, interface_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(interface_name) && r#type instanceof ClassOrInterfaceDeclaration && (r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
+	fn get_interface_by_name(&self, interface_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(interface_name) && java::lang::instance_of::<ClassOrInterfaceDeclaration>(r#type) && (r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
 	/// Try to get a top level enum declaration by its name
 	/// @param enumName the enum name (case-sensitive)
-	fn get_enum_by_name(&self, enum_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(enum_name) && r#type instanceof EnumDeclaration).findFirst().map(|t| t as EnumDeclaration) }
+	fn get_enum_by_name(&self, enum_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(enum_name) && java::lang::instance_of::<EnumDeclaration>(r#type)).findFirst().map(|t| t as EnumDeclaration) }
 	/// @return the name that the primary type in this file should have, according to the filename in {@link Storage#getFileName()}.
 	/// Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
 	fn get_primary_type_name(&self) -> java::util::Optional { self.get_storage().map(Storage::getFileName).map(Utils::removeFileExtension) }
@@ -1122,10 +1122,10 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	fn get_primary_type(&self) -> java::util::Optional { self.get_primary_type_name().flatMap(|name| self.get_types().stream().filter(|t| t.get_name_as_string().equals(name)).findFirst()) }
 	/// Try to get a top level annotation type declaration by its name
 	/// @param annotationName the annotation name (case-sensitive)
-	fn get_annotation_declaration_by_name(&self, annotation_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(annotation_name) && r#type instanceof AnnotationDeclaration).findFirst().map(|t| t as AnnotationDeclaration) }
+	fn get_annotation_declaration_by_name(&self, annotation_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(annotation_name) && java::lang::instance_of::<AnnotationDeclaration>(r#type)).findFirst().map(|t| t as AnnotationDeclaration) }
 	/// Try to get a top level record declaration by its name
 	/// @param recordName the enum name (case-sensitive)
-	fn get_record_by_name(&self, record_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(record_name) && r#type instanceof RecordDeclaration).findFirst().map(|t| t as RecordDeclaration) }
+	fn get_record_by_name(&self, record_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(record_name) && java::lang::instance_of::<RecordDeclaration>(r#type)).findFirst().map(|t| t as RecordDeclaration) }
 	fn remove_package_declaration(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_package_declaration(null as PackageDeclaration) }
 	/// @return the module declared in this compilation unit.
 	fn get_module(&self) -> java::util::Optional { Optional::ofNullable(self.module) }

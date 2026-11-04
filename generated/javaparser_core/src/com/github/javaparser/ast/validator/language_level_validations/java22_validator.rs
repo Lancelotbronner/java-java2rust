@@ -58,10 +58,10 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 
 impl Java22Validator {
 	fn declares_named_pattern_var(expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> bool {
-		if expr instanceof TypePatternExpr {
+		if java::lang::instance_of::<TypePatternExpr>(expr) {
 			return !(expr as TypePatternExpr).get_name().get_identifier().equals("_");
 		}
-		if expr instanceof RecordPatternExpr {
+		if java::lang::instance_of::<RecordPatternExpr>(expr) {
 			return (expr as RecordPatternExpr).get_pattern_list().stream().anyMatch(Java22Validator::declaresNamedPatternVar);
 		}
 		return false;

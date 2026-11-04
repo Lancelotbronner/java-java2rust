@@ -201,10 +201,10 @@ impl DateUtils {
 	/// @since 2.5
 	pub fn ceiling(date: &java::lang::Object, field: i32) -> java::util::Date {
 		Objects::requireNonNull(date, "date");
-		if date instanceof Date {
+		if java::lang::instance_of::<Date>(date) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::ceiling(date as Date, field)?;
 		}
-		if date instanceof Calendar {
+		if java::lang::instance_of::<Calendar>(date) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::ceiling(date as Calendar, field)?.getTime();
 		}
 		return Err(ClassCastException::new("Could not find ceiling of for type: " + date.getClass()));
@@ -794,10 +794,10 @@ impl DateUtils {
 	/// @throws ClassCastException if the object type is not a {@link Date} or {@link Calendar}.
 	pub fn iterator(calendar: &java::lang::Object, range_style: i32) -> java::util::Iterator {
 		Objects::requireNonNull(calendar, "calendar");
-		if calendar instanceof Date {
+		if java::lang::instance_of::<Date>(calendar) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::iterator(calendar as Date, range_style)?;
 		}
-		if calendar instanceof Calendar {
+		if java::lang::instance_of::<Calendar>(calendar) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::iterator(calendar as Calendar, range_style)?;
 		}
 		return Err(ClassCastException::new("Could not iterate based on " + calendar));
@@ -1119,10 +1119,10 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn round(date: &java::lang::Object, field: i32) -> java::util::Date {
 		Objects::requireNonNull(date, "date");
-		if date instanceof Date {
+		if java::lang::instance_of::<Date>(date) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::round(date as Date, field)?;
 		}
-		if date instanceof Calendar {
+		if java::lang::instance_of::<Calendar>(date) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::round(date as Calendar, field)?.getTime();
 		}
 		return Err(ClassCastException::new("Could not round " + date));
@@ -1359,10 +1359,10 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn truncate(date: &java::lang::Object, field: i32) -> java::util::Date {
 		Objects::requireNonNull(date, "date");
-		if date instanceof Date {
+		if java::lang::instance_of::<Date>(date) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date as Date, field)?;
 		}
-		if date instanceof Calendar {
+		if java::lang::instance_of::<Calendar>(date) {
 			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date as Calendar, field)?.getTime();
 		}
 		return Err(ClassCastException::new("Could not truncate " + date));

@@ -126,7 +126,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_a
 		if self == o {
 			return true;
 		}
-		if !(o instanceof ReflectionAnnotationDeclaration) {
+		if !(java::lang::instance_of::<ReflectionAnnotationDeclaration>(o)) {
 			return false;
 		}
 		let that: ReflectionAnnotationDeclaration = o as ReflectionAnnotationDeclaration;

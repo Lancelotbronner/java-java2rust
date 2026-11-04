@@ -145,7 +145,7 @@ impl CharSet {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof CharSet) {
+		if !(java::lang::instance_of::<CharSet>(obj)) {
 			return false;
 		}
 		/* final */ let other: CharSet = obj as CharSet;

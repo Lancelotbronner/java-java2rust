@@ -233,7 +233,7 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// Find all methods in the members of this node.
 	/// @return the methods found. This list is immutable.
 	fn get_methods(&self) -> java::util::List {
-		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof MethodDeclaration).map(|m| m as MethodDeclaration).collect(&java::util::stream::Collectors::toList()));
+		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| java::lang::instance_of::<MethodDeclaration>(m)).map(|m| m as MethodDeclaration).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Try to find a {@link MethodDeclaration} by its parameter types. The given parameter types must <i>literally</i>
@@ -279,13 +279,13 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// are included in the output of this method.
 	/// @return the constructors found. This list is immutable.
 	fn get_constructors(&self) -> java::util::List {
-		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof ConstructorDeclaration).map(|m| m as ConstructorDeclaration).collect(&java::util::stream::Collectors::toList()));
+		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| java::lang::instance_of::<ConstructorDeclaration>(m)).map(|m| m as ConstructorDeclaration).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// Try to find a {@link ConstructorDeclaration} with no parameters.
 	/// @return the constructor found, if any.
 	fn get_default_constructor(&self) -> java::util::Optional {
-		return self.get_members().stream().filter(|m| m instanceof ConstructorDeclaration).map(|m| m as ConstructorDeclaration).filter(|cd| cd.get_parameters().is_empty()).findFirst();
+		return self.get_members().stream().filter(|m| java::lang::instance_of::<ConstructorDeclaration>(m)).map(|m| m as ConstructorDeclaration).filter(|cd| cd.get_parameters().is_empty()).findFirst();
 	}
 
 	/// Try to find a {@link ConstructorDeclaration} by its parameter types. The given parameter types must
@@ -322,13 +322,13 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// @param name the name of the field
 	/// @return null if not found, the FieldDeclaration otherwise
 	fn get_field_by_name(&self, name: &java::lang::String) -> java::util::Optional {
-		return self.get_members().stream().filter(|m| m instanceof FieldDeclaration).map(|f| f as FieldDeclaration).filter(|f| f.get_variables().stream().anyMatch(|var| var.get_name_as_string().equals(name))).findFirst();
+		return self.get_members().stream().filter(|m| java::lang::instance_of::<FieldDeclaration>(m)).map(|f| f as FieldDeclaration).filter(|f| f.get_variables().stream().anyMatch(|var| var.get_name_as_string().equals(name))).findFirst();
 	}
 
 	/// Find all fields in the members of this node.
 	/// @return the fields found. This list is immutable.
 	fn get_fields(&self) -> java::util::List {
-		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof FieldDeclaration).map(|m| m as FieldDeclaration).collect(&java::util::stream::Collectors::toList()));
+		return java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| java::lang::instance_of::<FieldDeclaration>(m)).map(|m| m as FieldDeclaration).collect(&java::util::stream::Collectors::toList()));
 	}
 
 	/// @return true if there are no members contained in this node.

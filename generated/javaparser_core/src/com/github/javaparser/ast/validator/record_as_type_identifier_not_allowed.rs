@@ -644,7 +644,7 @@ impl crate::com::github::javaparser::ast::validator::record_as_type_identifier_n
 			return true;
 		}
 		let parent: Node = node.get_parent_node().get();
-		return !(parent instanceof TypeDeclaration);
+		return !(java::lang::instance_of::<TypeDeclaration>(parent));
 	}
 }
 

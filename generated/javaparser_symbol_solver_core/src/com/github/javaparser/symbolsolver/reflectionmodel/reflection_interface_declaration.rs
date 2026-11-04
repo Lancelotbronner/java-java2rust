@@ -224,7 +224,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 		if self == o {
 			return true;
 		}
-		if !(o instanceof ReflectionInterfaceDeclaration) {
+		if !(java::lang::instance_of::<ReflectionInterfaceDeclaration>(o)) {
 			return false;
 		}
 		let that: ReflectionInterfaceDeclaration = o as ReflectionInterfaceDeclaration;
@@ -416,7 +416,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 		return Optional::of(method_usage);
 	}
 	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
-		if other instanceof LambdaArgumentTypePlaceholder {
+		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return self.is_functional_interface();
 		}
 		if other.get_qualified_name().equals(&self.get_qualified_name()) {

@@ -40,7 +40,7 @@ impl GmtTimeZone {
 		if self == obj {
 			return true;
 		}
-		if !(obj instanceof GmtTimeZone) {
+		if !(java::lang::instance_of::<GmtTimeZone>(obj)) {
 			return false;
 		}
 		/* final */ let other: GmtTimeZone = obj as GmtTimeZone;

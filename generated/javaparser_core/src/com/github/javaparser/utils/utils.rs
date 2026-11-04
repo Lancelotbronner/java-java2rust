@@ -142,14 +142,14 @@ impl Utils {
 		if value == null {
 			return true;
 		}
-		if value instanceof Optional {
+		if java::lang::instance_of::<Optional>(value) {
 			if (value as Optional).isPresent() {
 				value = (value as Optional).get();
 			} else {
 				return true;
 			}
 		}
-		if value instanceof Collection {
+		if java::lang::instance_of::<Collection>(value) {
 			if (value as Collection).isEmpty() {
 				return true;
 			}
@@ -163,7 +163,7 @@ impl Utils {
 			return true;
 		}
 		//        return false;
-		return if value instanceof Optional { !(value as Optional).isPresent() } else { false };
+		return if java::lang::instance_of::<Optional>(value) { !(value as Optional).isPresent() } else { false };
 	}
 
 	/// Like {@link List#set(int, Object)} at {@link List#indexOf(Object)}, but using ==, not equals.
@@ -229,6 +229,6 @@ impl Utils {
 
 	/// Checks, if the parent is a unary expression with a minus operator. Used to check for negative literals.
 	pub fn has_unary_minus_as_parent(n: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return n.get_parent_node().filter(|parent| parent instanceof UnaryExpr).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == UnaryExpr::Operator::MINUS).orElse(false);
+		return n.get_parent_node().filter(|parent| java::lang::instance_of::<UnaryExpr>(parent)).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == UnaryExpr::Operator::MINUS).orElse(false);
 	}
 }

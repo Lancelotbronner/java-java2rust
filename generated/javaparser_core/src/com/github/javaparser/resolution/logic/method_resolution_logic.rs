@@ -130,7 +130,7 @@ impl MethodResolutionLogic {
 		for i in 0..count_of_method_parameters_declared {
 			let mut expected_declared_type: ResolvedType = method_declaration.get_param(i).get_type();
 			let actual_argument_type: ResolvedType = needle_argument_types.get(i);
-			if actual_argument_type instanceof LambdaArgumentTypePlaceholder && crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_conflicting_lambda_type(actual_argument_type as LambdaArgumentTypePlaceholder, expected_declared_type)? {
+			if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(actual_argument_type) && crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_conflicting_lambda_type(actual_argument_type as LambdaArgumentTypePlaceholder, expected_declared_type)? {
 				return false;
 			}
 			if (expected_declared_type.is_type_variable() && !(expected_declared_type.is_wildcard())) && expected_declared_type.as_type_parameter()?.declared_on_method() {
@@ -1075,7 +1075,7 @@ impl MethodResolutionLogic {
 
 	// TODO: Replace TypeDeclaration.solveMethod
 	pub fn solve_method_in_type(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		if type_declaration instanceof MethodResolutionCapability {
+		if java::lang::instance_of::<MethodResolutionCapability>(type_declaration) {
 			return (type_declaration as MethodResolutionCapability).solve_method(name, arguments_types, static_only);
 		}
 		return Err(UnsupportedOperationException::new(&type_declaration.getClass().getCanonicalName()));

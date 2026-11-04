@@ -22,7 +22,7 @@ impl VarValidator {
 
 	pub fn accept(&self, node: &crate::com::github::javaparser::ast::r#type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		// };
-		if node.has_parent_node() && node.get_parent_node().get() instanceof TypePatternExpr {
+		if node.has_parent_node() && java::lang::instance_of::<TypePatternExpr>(node.get_parent_node().get()) {
 			return;
 		}
 		// All allowed locations are within a VariableDeclaration inside a VariableDeclarationExpr inside something
@@ -31,7 +31,7 @@ impl VarValidator {
 		if !variable_declarator.isPresent() {
 			// Java 11's var in lambda's
 			if self.var_allowed_in_lambda_parameters {
-				let valid: bool = node.find_ancestor(Parameter.class).flat_map(Node::getParentNode).map(|p: &Node| p instanceof LambdaExpr).or_else(false);
+				let valid: bool = node.find_ancestor(Parameter.class).flat_map(Node::getParentNode).map(|p: &Node| java::lang::instance_of::<LambdaExpr>(p)).or_else(false);
 				if valid {
 					return;
 				}
@@ -49,7 +49,7 @@ impl VarValidator {
 				return;
 			}
 			variable_declaration_expr.ifPresent(|vde_node| {
-				if !(vde_node instanceof VariableDeclarationExpr) {
+				if !(java::lang::instance_of::<VariableDeclarationExpr>(vde_node)) {
 					self.report_illegal_position(node, reporter);
 					return;
 				}
@@ -63,20 +63,20 @@ impl VarValidator {
 					return;
 				}
 				container.ifPresent(|c| {
-					let position_is_fine: bool = c instanceof ForStmt || c instanceof ForEachStmt || c instanceof ExpressionStmt || c instanceof TryStmt;
+					let position_is_fine: bool = java::lang::instance_of::<ForStmt>(c) || java::lang::instance_of::<ForEachStmt>(c) || java::lang::instance_of::<ExpressionStmt>(c) || java::lang::instance_of::<TryStmt>(c);
 					if !position_is_fine {
 						self.report_illegal_position(node, reporter);
 					}
 					// A local variable declaration ends up inside an ExpressionStmt.
-					if c instanceof ExpressionStmt {
+					if java::lang::instance_of::<ExpressionStmt>(c) {
 						if !vd.get_initializer().isPresent() {
 							reporter.report(node, "\"var\" needs an initializer.");
 						}
 						vd.get_initializer().ifPresent(|initializer| {
-							if initializer instanceof NullLiteralExpr {
+							if java::lang::instance_of::<NullLiteralExpr>(initializer) {
 								reporter.report(node, "\"var\" cannot infer type from just null.");
 							}
-							if initializer instanceof ArrayInitializerExpr {
+							if java::lang::instance_of::<ArrayInitializerExpr>(initializer) {
 								reporter.report(node, "\"var\" cannot infer array types.");
 							}
 						});

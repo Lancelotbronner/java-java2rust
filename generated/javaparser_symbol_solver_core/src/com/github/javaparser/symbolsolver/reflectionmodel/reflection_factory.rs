@@ -40,13 +40,13 @@ impl ReflectionFactory {
 	}
 
 	pub fn type_usage_for(r#type: &java::lang::reflect::Type, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if r#type instanceof TypeVariable {
+		if java::lang::instance_of::<TypeVariable>(r#type) {
 			let tv: TypeVariable<?> = r#type as TypeVariable<?>;
-			let declared_on_class: bool = tv.getGenericDeclaration() instanceof Type;
+			let declared_on_class: bool = java::lang::instance_of::<Type>(tv.getGenericDeclaration());
 			let type_parameter: ResolvedTypeParameterDeclaration = ReflectionTypeParameter::new(tv, declared_on_class, type_solver);
 			return ResolvedTypeVariable::new(type_parameter);
 		}
-		if r#type instanceof ParameterizedType {
+		if java::lang::instance_of::<ParameterizedType>(r#type) {
 			let pt: ParameterizedType = r#type as ParameterizedType;
 			let mut raw_type: ResolvedReferenceType = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&pt.getRawType(), type_solver)?.as_reference_type()?;
 			let actual_types: List<Type> = ArrayList::new();
@@ -55,7 +55,7 @@ impl ReflectionFactory {
 			raw_type = raw_type.transform_type_parameters(|tp| crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&actual_types.remove(0), type_solver)?).as_reference_type()?;
 			return raw_type;
 		}
-		if r#type instanceof Class {
+		if java::lang::instance_of::<Class>(r#type) {
 			let c: Class<?> = r#type as Class<?>;
 			if c.isPrimitive() {
 				if c.getName().equals(&Void::TYPE.getName()) {
@@ -68,11 +68,11 @@ impl ReflectionFactory {
 			}
 			return ReferenceTypeImpl::new(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_declaration_for(c, type_solver)?);
 		}
-		if r#type instanceof GenericArrayType {
+		if java::lang::instance_of::<GenericArrayType>(r#type) {
 			let generic_array_type: GenericArrayType = r#type as GenericArrayType;
 			return ResolvedArrayType::new(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&generic_array_type.getGenericComponentType(), type_solver)?);
 		}
-		if r#type instanceof WildcardType {
+		if java::lang::instance_of::<WildcardType>(r#type) {
 			let wildcard_type: WildcardType = r#type as WildcardType;
 			if wildcard_type.getLowerBounds().length > 0 && wildcard_type.getUpperBounds().length > 0 {
 				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(self.JAVA_LANG_OBJECT) {// ok, it does not matter

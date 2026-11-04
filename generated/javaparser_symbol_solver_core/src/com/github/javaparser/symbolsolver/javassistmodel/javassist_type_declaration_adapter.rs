@@ -250,10 +250,10 @@ impl JavassistTypeDeclarationAdapter {
 	}
 
 	pub fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if r#type instanceof NullType {
+		if java::lang::instance_of::<NullType>(r#type) {
 			return true;
 		}
-		if r#type instanceof LambdaArgumentTypePlaceholder {
+		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(r#type) {
 			return self.is_functional_interface();
 		}
 		if r#type.is_array() {
@@ -265,7 +265,7 @@ impl JavassistTypeDeclarationAdapter {
 		if r#type.describe().equals(&self.type_declaration.get_qualified_name()) {
 			return true;
 		}
-		if r#type instanceof ReferenceTypeImpl {
+		if java::lang::instance_of::<ReferenceTypeImpl>(r#type) {
 			let other_type_declaration: ReferenceTypeImpl = r#type as ReferenceTypeImpl;
 			if other_type_declaration.get_type_declaration().isPresent() {
 				return other_type_declaration.get_type_declaration().get().can_be_assigned_to(self.type_declaration);

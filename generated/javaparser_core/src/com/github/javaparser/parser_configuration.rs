@@ -374,7 +374,7 @@ struct Anon_3;
 impl Anon_3 {
 	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) {
 		configuration.get_symbol_resolver().ifPresent(|symbol_resolver| result.if_successful(|result_node| {
-			if result_node instanceof CompilationUnit {
+			if java::lang::instance_of::<CompilationUnit>(result_node) {
 				result_node.set_data(crate::com::github::javaparser::ast::node::Node::SYMBOL_RESOLVER_KEY, symbol_resolver);
 			}
 		}));

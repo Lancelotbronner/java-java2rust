@@ -124,7 +124,7 @@ impl MutableFloat {
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	/// @see Float#floatToIntBits(float)
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof MutableFloat && Float::floatToIntBits((obj as MutableFloat).value) == Float::floatToIntBits(self.value);
+		return java::lang::instance_of::<MutableFloat>(obj) && Float::floatToIntBits((obj as MutableFloat).value) == Float::floatToIntBits(self.value);
 	}
 
 	/// Returns the value of this MutableFloat as a float.

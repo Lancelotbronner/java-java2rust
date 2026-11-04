@@ -27,7 +27,7 @@ impl crate::com::github::javaparser::printer::lexicalpreservation::text_element:
 	fn is_white_space(&self) -> bool { false }
 	fn is_space_or_tab(&self) -> bool { false }
 	fn is_newline(&self) -> bool { false }
-	fn is_comment(&self) -> bool { self.child instanceof Comment }
+	fn is_comment(&self) -> bool { java::lang::instance_of::<Comment>(self.child) }
 	fn is_separator(&self) -> bool { false }
 	fn is_identifier(&self) -> bool { false }
 	fn is_keyword(&self) -> bool { false }

@@ -126,7 +126,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		// TODO #1841
 		return Err(UnsupportedOperationException::new("containerType is not supported for " + self.getClass().getCanonicalName()));
 	}
-	fn get_annotation_members(&self) -> java::util::List { self.wrapped_node.get_members().stream().filter(|m| m instanceof AnnotationMemberDeclaration).map(|m| JavaParserAnnotationMemberDeclaration::new(m as AnnotationMemberDeclaration, self.type_solver)).collect(&Collectors::toList()) }
+	fn get_annotation_members(&self) -> java::util::List { self.wrapped_node.get_members().stream().filter(|m| java::lang::instance_of::<AnnotationMemberDeclaration>(m)).map(|m| JavaParserAnnotationMemberDeclaration::new(m as AnnotationMemberDeclaration, self.type_solver)).collect(&Collectors::toList()) }
 	fn get_constructors(&self) -> java::util::List { Collections::emptyList() }
 	fn is_inheritable(&self) -> bool { self.wrapped_node.get_annotation_by_class(Inherited.class).isPresent() }
 	fn to_ast(&self) -> java::util::Optional { Optional::of(self.wrapped_node) }

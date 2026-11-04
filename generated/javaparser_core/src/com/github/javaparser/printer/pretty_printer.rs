@@ -38,7 +38,7 @@ impl PrettyPrinter {
 	     * set or update the PrettyPrinter configuration
 	     */
 	pub fn set_configuration(&mut self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::printer::Printer {
-		if !(configuration instanceof PrettyPrinterConfiguration) {
+		if !(java::lang::instance_of::<PrettyPrinterConfiguration>(configuration)) {
 			return Err(IllegalArgumentException::new("PrettyPrinter must be configured with a PrettyPrinterConfiguration class"));
 		}
 		self.configuration = configuration;

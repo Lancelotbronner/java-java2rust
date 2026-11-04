@@ -52,7 +52,7 @@ impl TranspilerTypeSolver {
 	}
 
 	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
-		if node instanceof TypeDeclaration<?> {
+		if java::lang::instance_of::<TypeDeclaration<?>>(node) {
 			let resolved: ResolvedReferenceTypeDeclaration = td.resolve();
 			self.types.put(&resolved.get_id(), &SymbolReference::solved(resolved));
 		}

@@ -48,22 +48,22 @@ impl Added {
 	}
 
 	pub fn is_indent(&self) -> bool {
-		return self.element instanceof CsmIndent;
+		return java::lang::instance_of::<CsmIndent>(self.element);
 	}
 
 	pub fn is_unindent(&self) -> bool {
-		return self.element instanceof CsmUnindent;
+		return java::lang::instance_of::<CsmUnindent>(self.element);
 	}
 
 	fn is_token(&self) -> bool {
-		return self.element instanceof CsmToken;
+		return java::lang::instance_of::<CsmToken>(self.element);
 	}
 
 	pub fn to_text_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
-		if self.element instanceof CsmChild {
+		if java::lang::instance_of::<CsmChild>(self.element) {
 			return ChildTextElement::new(&(self.element as CsmChild).get_child());
 		}
-		if self.element instanceof CsmToken {
+		if java::lang::instance_of::<CsmToken>(self.element) {
 			return TokenTextElement::new(&(self.element as CsmToken).get_token_type(), &(self.element as CsmToken).get_content());
 		}
 		return Err(UnsupportedOperationException::new("Unsupported element type: " + self.element.getClass().getSimpleName()));

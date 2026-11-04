@@ -113,7 +113,7 @@ impl crate::com::github::javaparser::ast::node::Node for ArrayType {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -129,7 +129,7 @@ impl crate::com::github::javaparser::ast::node::Node for ArrayType {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -142,7 +142,7 @@ impl crate::com::github::javaparser::ast::node::Node for ArrayType {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -415,7 +415,7 @@ impl crate::com::github::javaparser::ast::node::Node for ArrayType {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -766,7 +766,7 @@ impl ArrayType {
 	/// @return a pair of the element type, and the unwrapped ArrayTypes, if any.
 	pub fn unwrap_array_types(r#type: &mut crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::utils::pair::Pair {
 		/* final */ let array_bracket_pairs: List<ArrayBracketPair> = ArrayList::new(0);
-		while r#type instanceof ArrayType {
+		while java::lang::instance_of::<ArrayType>(r#type) {
 			let array_type: ArrayType = r#type as ArrayType;
 			array_bracket_pairs.add(ArrayBracketPair::new(&r#type.get_token_range().orElse(null), &array_type.get_origin(), &array_type.get_annotations()));
 			r#type = array_type.get_component_type();

@@ -27,7 +27,7 @@ impl<E> PeekingIterator {
 	/// @throws NullPointerException if the iterator is null
 	pub fn peeking_iterator<E>(&self, iterator: &java::util::ListIterator) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		Objects::requireNonNull(iterator, "iterator");
-		if iterator instanceof PeekingIterator<?> {
+		if java::lang::instance_of::<PeekingIterator<?>>(iterator) {
 			/* final */ let it: PeekingIterator<E> = iterator as PeekingIterator<E>;
 			return it;
 		}

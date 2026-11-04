@@ -92,7 +92,7 @@ impl TokenOwnerDetector {
 			return false;
 		}
 		// WORKAROUND: Multiple variable declarations share same type
-		if token_owner instanceof FieldDeclaration {
+		if java::lang::instance_of::<FieldDeclaration>(token_owner) {
 			let field: FieldDeclaration = token_owner as FieldDeclaration;
 			if field.get_variables().size() > 1 {
 				// Let LPP handle it normally
@@ -100,7 +100,7 @@ impl TokenOwnerDetector {
 			}
 		}
 		// Example: Set<Pair<...>> x; → replacing Pair type
-		if replaced_node instanceof Type {
+		if java::lang::instance_of::<Type>(replaced_node) {
 			return true;
 		}
 		// Case 3: Replaced node is contained within a Type
@@ -109,7 +109,7 @@ impl TokenOwnerDetector {
 		// Example: Set<Pair<String, String>> → replacing "String" inside Pair's type arguments
 		let mut current: Node = replaced_node.get_parent_node().orElse(null);
 		while current != null && current != parent {
-			if current instanceof Type {
+			if java::lang::instance_of::<Type>(current) {
 				// Found a Type node in the ancestry chain → regeneration needed
 				return true;
 			}

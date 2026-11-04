@@ -144,7 +144,7 @@ impl Main {
 		};
 		match r0 {
 			Err(e @ (IOException | InterruptedException)) => {
-				if e instanceof InterruptedException {
+				if java::lang::instance_of::<InterruptedException>(e) {
 					Thread::currentThread().interrupt();
 				}
 				System::err.printf("RUSTFMT %s (Rust snippet at line %d, column %d; positions are snippet-relative): %s%n", &test.where().describe(), &test.rust().line(), &test.rust().column(), e);

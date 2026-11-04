@@ -468,7 +468,7 @@ impl PrettyPrintVisitor {
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &java::lang::Void) {
 		/* final */ let array_type_buffer: List<ArrayType> = LinkedList::new();
 		let mut r#type: Type = n;
-		while r#type instanceof ArrayType {
+		while java::lang::instance_of::<ArrayType>(r#type) {
 			/* final */ let array_type: ArrayType = r#type as ArrayType;
 			array_type_buffer.add(array_type);
 			r#type = array_type.get_component_type();
@@ -861,7 +861,7 @@ impl PrettyPrintVisitor {
 			let mut node: Node = n;
 			while node.get_parent_node().filter(NodeWithTraversableScope.class::isInstance).map(NodeWithTraversableScope.class::cast).flatMap(NodeWithTraversableScope::traverseScope).map(node::equals).orElse(false) {
 				node = node.get_parent_node().orElseThrow(AssertionError::new);
-				if node instanceof MethodCallExpr {
+				if java::lang::instance_of::<MethodCallExpr>(node) {
 					last_method_in_call_chain.set(false);
 					break;
 				}
@@ -1377,7 +1377,7 @@ impl PrettyPrintVisitor {
 		self.print_comment(&n.get_comment(), arg);
 		self.printer.print("if (");
 		n.get_condition().accept(self, arg);
-		/* final */ let then_block: bool = n.get_then_stmt() instanceof BlockStmt;
+		/* final */ let then_block: bool = java::lang::instance_of::<BlockStmt>(n.get_then_stmt());
 		if // block statement should start on the same line
 		then_block {
 			self.printer.print(") ");
@@ -1394,8 +1394,8 @@ impl PrettyPrintVisitor {
 				self.printer.print(" ");
 			}else {self.printer.println();
 			}
-			/* final */ let else_if: bool = n.get_else_stmt().orElse(null) instanceof IfStmt;
-			/* final */ let else_block: bool = n.get_else_stmt().orElse(null) instanceof BlockStmt;
+			/* final */ let else_if: bool = java::lang::instance_of::<IfStmt>(n.get_else_stmt().orElse(null));
+			/* final */ let else_block: bool = java::lang::instance_of::<BlockStmt>(n.get_else_stmt().orElse(null));
 			if // put chained if and start of block statement on a same level
 			else_if || else_block {
 				self.printer.print("else ");
@@ -1692,7 +1692,7 @@ impl PrettyPrintVisitor {
 		}
 		self.printer.print(" -> ");
 		/* final */ let body: Statement = n.get_body();
-		if body instanceof ExpressionStmt {
+		if java::lang::instance_of::<ExpressionStmt>(body) {
 			// Print the expression directly
 			(body as ExpressionStmt).get_expression().accept(self, arg);
 		} else {
@@ -1724,7 +1724,7 @@ impl PrettyPrintVisitor {
 	}
 
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
-		if self.configuration.is_order_imports() && n.size() > 0 && n.get(0) instanceof ImportDeclaration {
+		if self.configuration.is_order_imports() && n.size() > 0 && java::lang::instance_of::<ImportDeclaration>(n.get(0)) {
 			// noinspection unchecked
 			let modifiable_list: NodeList<ImportDeclaration> = NodeList::new(n);
 			modifiable_list.sort(&java::util::Comparator::comparingInt(|i: &ImportDeclaration| if i.is_static() { 0 } else { 1 }).thenComparing(NodeWithName::getNameAsString));
@@ -1810,7 +1810,7 @@ impl PrettyPrintVisitor {
 		if self.configuration.is_ignore_comments() {
 			return;
 		}
-		if node instanceof Comment {
+		if java::lang::instance_of::<Comment>(node) {
 			return;
 		}
 		let parent: Node = node.get_parent_node().orElse(null);
@@ -1834,7 +1834,7 @@ impl PrettyPrintVisitor {
 		{
 			let mut i: i32 = position_of_the_child - 1;
 			while i >= 0 && position_of_previous_child == -1 {
-				if !(everything.get(i) instanceof Comment) {
+				if !(java::lang::instance_of::<Comment>(everything.get(i))) {
 					position_of_previous_child = i;
 				}
 				i -= 1;
@@ -1842,7 +1842,7 @@ impl PrettyPrintVisitor {
 		}
 		for i in position_of_previous_child + 1..position_of_the_child {
 			let node_to_print: Node = everything.get(i);
-			if !(node_to_print instanceof Comment) {
+			if !(java::lang::instance_of::<Comment>(node_to_print)) {
 				return Err(RuntimeException::new("Expected comment, instead " + node_to_print.getClass() + ". Position of previous child: " + position_of_previous_child + ", position of child " + position_of_the_child));
 			}
 			node_to_print.accept(self, null);
@@ -1863,7 +1863,7 @@ impl PrettyPrintVisitor {
 		let mut finding_comments: bool = true;
 		while finding_comments && comments_at_end < everything.size() {
 			let last: Node = everything.get(everything.size() - 1 - comments_at_end);
-			finding_comments = (last instanceof Comment);
+			finding_comments = (java::lang::instance_of::<Comment>(last));
 			if finding_comments {
 				comments_at_end += 1;
 			}

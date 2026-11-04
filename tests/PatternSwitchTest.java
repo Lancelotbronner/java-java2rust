@@ -87,10 +87,10 @@ public class PatternSwitchTest {
 
 				impl A {
 					fn m(&self, o: &java::lang::Object) {
-						if o instanceof String {
+						if java::lang::instance_of::<String>(o) {
 							System::out.println(&s.length());
 						}
-						if !(o instanceof Integer) {
+						if !(java::lang::instance_of::<Integer>(o)) {
 							System::out.println("not int");
 						}
 					}
@@ -119,10 +119,48 @@ public class PatternSwitchTest {
 
 				impl A {
 					fn sum(&self, o: &java::lang::Object) -> i32 {
-						if o instanceof Pair {
+						if java::lang::instance_of::<Pair>(o) {
 							return x + y;
 						}
 						return 0;
+					}
+				}""");
+	}
+
+	@Test
+	public void canPrintAnInstanceOfAsTheJavaCrateFunction() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					boolean m(Object o) {
+						return o instanceof String;
+					}
+				}
+				""", """
+				pub struct A;
+
+				impl A {
+					fn m(&self, o: &java::lang::Object) -> bool {
+						return java::lang::instance_of::<String>(o);
+					}
+				}""");
+	}
+
+	@Test
+	public void canPrintAnInstanceOfInsideACompoundCondition() {
+		Java2Rust.assertConversion(
+			"""
+				public class A {
+					boolean m(Object o, String s) {
+						return o instanceof Integer && !(s instanceof Comparable);
+					}
+				}
+				""", """
+				pub struct A;
+
+				impl A {
+					fn m(&self, o: &java::lang::Object, s: &java::lang::String) -> bool {
+						return java::lang::instance_of::<Integer>(o) && !(java::lang::instance_of::<Comparable>(s));
 					}
 				}""");
 	}

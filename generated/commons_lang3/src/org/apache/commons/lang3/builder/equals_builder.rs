@@ -690,21 +690,21 @@ impl EqualsBuilder {
 		// This handles multidimensional arrays of the same depth
 		if lhs.getClass() != rhs.getClass() {
 			self.set_equals(false);
-		} else if lhs instanceof [i64; _] {
+		} else if java::lang::instance_of::<[i64; _]>(lhs) {
 			self.append(lhs as [i64; _], rhs as [i64; _]);
-		} else if lhs instanceof [i32; _] {
+		} else if java::lang::instance_of::<[i32; _]>(lhs) {
 			self.append(lhs as [i32; _], rhs as [i32; _]);
-		} else if lhs instanceof [i16; _] {
+		} else if java::lang::instance_of::<[i16; _]>(lhs) {
 			self.append(lhs as [i16; _], rhs as [i16; _]);
-		} else if lhs instanceof [char; _] {
+		} else if java::lang::instance_of::<[char; _]>(lhs) {
 			self.append(lhs as [char; _], rhs as [char; _]);
-		} else if lhs instanceof [i8; _] {
+		} else if java::lang::instance_of::<[i8; _]>(lhs) {
 			self.append(lhs as [i8; _], rhs as [i8; _]);
-		} else if lhs instanceof [f64; _] {
+		} else if java::lang::instance_of::<[f64; _]>(lhs) {
 			self.append(lhs as [f64; _], rhs as [f64; _]);
-		} else if lhs instanceof [f32; _] {
+		} else if java::lang::instance_of::<[f32; _]>(lhs) {
 			self.append(lhs as [f32; _], rhs as [f32; _]);
-		} else if lhs instanceof [bool; _] {
+		} else if java::lang::instance_of::<[bool; _]>(lhs) {
 			self.append(lhs as [bool; _], rhs as [bool; _]);
 		} else {
 			// Not an array of primitives

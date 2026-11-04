@@ -912,7 +912,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// (yields the old value), so it is inlined as "capture, mutate, yield the
 	/// /// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
 	fn print_ternary_branch(&mut self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object) {
-		if e instanceof UnaryExpr {
+		if java::lang::instance_of::<UnaryExpr>(e) {
 			/* final */ let op: Operator = ue.get_operator();
 			if op == UnaryExpr::Operator::POSTFIX_INCREMENT || op == UnaryExpr::Operator::PREFIX_INCREMENT || op == UnaryExpr::Operator::POSTFIX_DECREMENT || op == UnaryExpr::Operator::PREFIX_DECREMENT {
 				self.printer.print("let v = ");
@@ -958,19 +958,19 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		/* final */ let found: String = self.transpiler.registry.name_of(id);
 		return if found != null && !found.equals(bare) { found } else { null };
 	}
-	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof NameExpr && ne.get_name_as_string().equals(var_name) }
-	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
-	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { e instanceof UnaryExpr && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<NameExpr>(e) && ne.get_name_as_string().equals(var_name) }
+	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
 	/// /// True if the local binding is mutated (assigned / ++ / --) anywhere in its
 	/// /// enclosing block, so the `let` must be rendered `let mut`.
 	fn is_local_mutated(&self, name_node: &javaparser_core::com::github::javaparser::ast::expr::simple_name::SimpleName) -> bool {
 		let name: String = name_node.get_identifier();
 		let mut scope: Node = name_node;
-		while scope != null && !(scope instanceof BlockStmt) scope = scope.get_parent_node().orElse(null);
+		while scope != null && !(java::lang::instance_of::<BlockStmt>(scope)) scope = scope.get_parent_node().orElse(null);
 		if scope == null {
 			return false;
 		}
-		return !scope.find_all(Node.class, |node| (node instanceof AssignExpr && self.is_name_expr(&a.get_target(), name)) || (node instanceof UnaryExpr && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
+		return !scope.find_all(Node.class, |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
 	}
 	/// /// How far up the composed superclass chain a field’s declaring class sits
 	/// /// from the class being printed: 0 for its own field, n for n `base.` hops,
@@ -1032,7 +1032,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// D-T12-2: renders a single-abstract-method anonymous class as a
 	/// /// closure; the SAM method's body statements become the closure body.
 	fn print_anon_closure(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Object) {
-		let m: MethodDeclaration = n.get_anonymous_class_body().get().stream().filter(|x| x instanceof MethodDeclaration && !md.is_static() && md.get_body().isPresent()).map(|x| x as MethodDeclaration).findFirst().orElse(null);
+		let m: MethodDeclaration = n.get_anonymous_class_body().get().stream().filter(|x| java::lang::instance_of::<MethodDeclaration>(x) && !md.is_static() && md.get_body().isPresent()).map(|x| x as MethodDeclaration).findFirst().orElse(null);
 		let params: String = if m == null { "" } else { m.get_parameters().stream().map(|p| self.to_snake_if_necessary(&p.get_name_as_string())).collect(&Collectors::joining(", ")) };
 		if m == null || m.get_body().get().get_statements().is_empty() {
 			self.printer.print("|");
@@ -1078,7 +1078,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		self.printer.print("let ");
 		self.printer.print(&Java2Rust::escape_keyword(&v.get_name().as_string()));
 		self.printer.print(": ");
-		if v.get_type() instanceof VarType && v.get_initializer().isPresent() {
+		if java::lang::instance_of::<VarType>(v.get_type()) && v.get_initializer().isPresent() {
 			let r0 = 'try0: {
 				/* final */ let ty: ResolvedType = v.get_initializer().get().calculate_resolved_type();
 				if ty.is_reference_type() {
@@ -1104,7 +1104,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	}
 	fn is_embedded_in_stmt(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> bool {
 		let parent: Node = n.get_parent_node().get();
-		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
+		return !(java::lang::instance_of::<ExpressionStmt>(parent)) && !(java::lang::instance_of::<ForStmt>(parent));
 	}
 	/// /// The temp an embedded postfix increment parks the old value in: the target's own name plus
 	/// /// `_` (`index1` -> `index1_`) so the block reads like the variable it came from; a target without
@@ -1112,9 +1112,9 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	fn increment_temp(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> java::lang::String {
 		/* final */ let target: Expression = n.get_expression();
 		let mut name: String = "value";
-		if target instanceof NameExpr {
+		if java::lang::instance_of::<NameExpr>(target) {
 			name = ne.get_name_as_string();
-		}else if target instanceof FieldAccessExpr {
+		}else if java::lang::instance_of::<FieldAccessExpr>(target) {
 			name = fa.get_name_as_string();
 		}
 		return Java2Rust::identifier(name) + "_";
@@ -1127,7 +1127,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		return Java2Rust::escape_keyword(&Java2Rust::identifier(n));
 	}
 	fn encapsulate_if_not_block(&mut self, n: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object) {
-		if n instanceof BlockStmt {
+		if java::lang::instance_of::<BlockStmt>(n) {
 			n.accept(self, arg);
 		} else {
 			self.printer.println("{");
@@ -1145,7 +1145,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 				/* final */ let mut i: Iterator<Expression> = args.iterator();
 				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
-					if e instanceof MethodCallExpr {
+					if java::lang::instance_of::<MethodCallExpr>(e) {
 						self.printer.print("&");
 					}
 					e.accept(self, arg);
@@ -1158,7 +1158,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		self.printer.print(")");
 	}
 	fn print_body_unwrapped(&mut self, n: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object) {
-		if n instanceof BlockStmt {
+		if java::lang::instance_of::<BlockStmt>(n) {
 			for /* final */ s in bs.get_statements() {
 				s.accept(self, arg);
 				self.printer.println();
@@ -1169,7 +1169,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 	}
 	fn print_orphan_comments_before_this_child_node(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) /* thrown(java.lang.RuntimeException) */ {
-		if node instanceof Comment {
+		if java::lang::instance_of::<Comment>(node) {
 			return;
 		}
 		if node.get_parent_node().isEmpty() {
@@ -1192,7 +1192,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		{
 			let mut i: i32 = position_of_the_child - 1;
 			while i >= 0 && position_of_previous_child == -1 {
-				if !(everything.get(i) instanceof Comment) {
+				if !(java::lang::instance_of::<Comment>(everything.get(i))) {
 					position_of_previous_child = i;
 				}
 				i -= 1;
@@ -1200,7 +1200,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		for i in position_of_previous_child + 1..position_of_the_child {
 			let node_to_print: Node = everything.get(i);
-			if !(node_to_print instanceof Comment) {
+			if !(java::lang::instance_of::<Comment>(node_to_print)) {
 				return Err(RuntimeException::new(&"Expected comment, instead %s. Position of previous child: %d, position of child %d".formatted(&node_to_print.getClass(), position_of_previous_child, position_of_the_child)));
 			}
 			node_to_print.accept(self, null);
@@ -1216,7 +1216,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		let mut finding_comments: bool = true;
 		while finding_comments && comments_at_end < everything.size() {
 			let last: Node = everything.get(everything.size() - 1 - comments_at_end);
-			finding_comments = (last instanceof Comment);
+			finding_comments = (java::lang::instance_of::<Comment>(last));
 			if finding_comments {
 				comments_at_end += 1;
 			}
@@ -1254,7 +1254,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			javacomment.accept(self, arg);
 		}
 	}
-	fn stop_history_search(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node) -> bool { n instanceof VariableDeclarator || n instanceof MethodCallExpr || n instanceof Statement || n instanceof ArrayAccessExpr }
+	fn stop_history_search(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node) -> bool { java::lang::instance_of::<VariableDeclarator>(n) || java::lang::instance_of::<MethodCallExpr>(n) || java::lang::instance_of::<Statement>(n) || java::lang::instance_of::<ArrayAccessExpr>(n) }
 }
 
 impl RustVisitor {
@@ -1348,7 +1348,7 @@ impl RustVisitor {
 	fn last_return(stmts: &java::util::List) -> javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
 		let mut r: ReturnStmt = null;
 		for s in stmts {
-			if s instanceof ReturnStmt {
+			if java::lang::instance_of::<ReturnStmt>(s) {
 				r = rs;
 			}
 		}

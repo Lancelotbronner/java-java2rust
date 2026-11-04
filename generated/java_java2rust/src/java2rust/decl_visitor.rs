@@ -684,10 +684,10 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List {
 		// orphans (parity with the old per-class rendering).
-		if item.java instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java) {
 			return d.get_orphan_comments();
 		}
-		if item.java instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(item.java) {
 			return e.get_orphan_comments();
 		}
 		return List::of();
@@ -749,13 +749,13 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			return true;
 		}
 		while scope != null {
-			if scope instanceof ThisExpr {
+			if java::lang::instance_of::<ThisExpr>(scope) {
 				return true;
 			}
-			if scope instanceof NameExpr {
+			if java::lang::instance_of::<NameExpr>(scope) {
 				return self.instance_field(name);
 			}
-			if !(scope instanceof FieldAccessExpr) {
+			if !(java::lang::instance_of::<FieldAccessExpr>(scope)) {
 				return false;
 			}
 			scope = access.get_scope();
@@ -834,7 +834,7 @@ impl DeclVisitor {
 
 	/// /// The direct superclass declaration (`java.lang.Object` may still match).
 	fn superclass(c: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
-		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| d instanceof ResolvedClassDeclaration);
+		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| java::lang::instance_of::<ResolvedClassDeclaration>(d));
 	}
 
 	fn offset(source: &java::lang::String, p: &javaparser_core::com::github::javaparser::position::Position) -> i32 {

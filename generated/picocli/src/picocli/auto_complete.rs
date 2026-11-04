@@ -298,7 +298,7 @@ impl AutoComplete {
 			}
 		}
 		// If the command is a HelpCommand, append parent subcommands to the autocompletion list.
-		if command_line.get_parent() != null && (command_line.get_command() as Object) instanceof HelpCommand {
+		if command_line.get_parent() != null && java::lang::instance_of::<HelpCommand>((command_line.get_command() as Object)) {
 			sub_commands = LinkedHashSet<String>::new(sub_commands);
 			for sub_command_line in command_line.get_parent().get_subcommands().values() {
 				// Skip the HelpCommand itself
@@ -506,10 +506,10 @@ impl AutoComplete {
 				crate::picocli::auto_complete::AutoComplete::add_candidates_for_args_following(start_point, candidates);
 			} else {
 				let obj: Object = parse_result.tentativeMatch.get(arg_index);
-				if obj instanceof CommandSpec {
+				if java::lang::instance_of::<CommandSpec>(obj) {
 					// subcommand
 					crate::picocli::auto_complete::AutoComplete::add_candidates_for_args_following(&(obj as CommandSpec).parent(), candidates);
-				} else if obj instanceof OptionSpec {
+				} else if java::lang::instance_of::<OptionSpec>(obj) {
 					// option
 					let sep: i32 = current_arg.indexOf(&spec.parser().separator());
 					if sep < 0 || position_in_arg < sep {
@@ -529,7 +529,7 @@ impl AutoComplete {
 							committed_prefix = current_arg.substring(sep + sep_length, position_in_arg);
 						}
 					}
-				} else if obj instanceof PositionalParamSpec {
+				} else if java::lang::instance_of::<PositionalParamSpec>(obj) {
 					// positional
 					//addCandidatesForArgsFollowing(obj, candidates);
 					crate::picocli::auto_complete::AutoComplete::add_candidates_for_args_following(&crate::picocli::auto_complete::AutoComplete::find_command_for(obj as PositionalParamSpec, spec), candidates);
@@ -564,10 +564,10 @@ impl AutoComplete {
 			let mut i: i32 = 1;
 			while i <= tentative_matches.size() {
 				let found: Object = tentative_matches.get(tentative_matches.size() - i);
-				if found instanceof CommandSpec {
+				if java::lang::instance_of::<CommandSpec>(found) {
 					return found;
 				}
-				if found instanceof ArgSpec {
+				if java::lang::instance_of::<ArgSpec>(found) {
 					let arity: Range = (found as ArgSpec).arity();
 					if i < arity.min() {
 						// not all parameters have been supplied yet
@@ -583,7 +583,7 @@ impl AutoComplete {
 	}
 
 	fn find_command_for(arg: &crate::picocli::command_line::ArgSpec, cmd: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec {
-		return if (arg instanceof OptionSpec) { crate::picocli::auto_complete::AutoComplete::find_command_for(arg as OptionSpec, cmd) } else { crate::picocli::auto_complete::AutoComplete::find_command_for(arg as PositionalParamSpec, cmd) };
+		return if (java::lang::instance_of::<OptionSpec>(arg)) { crate::picocli::auto_complete::AutoComplete::find_command_for(arg as OptionSpec, cmd) } else { crate::picocli::auto_complete::AutoComplete::find_command_for(arg as PositionalParamSpec, cmd) };
 	}
 
 	fn find_command_for(option: &crate::picocli::command_line::OptionSpec, command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec {
@@ -617,7 +617,7 @@ impl AutoComplete {
 	}
 
 	fn is_picocli_model_object(obj: &java::lang::Object) -> bool {
-		return obj instanceof CommandSpec || obj instanceof OptionSpec || obj instanceof PositionalParamSpec;
+		return java::lang::instance_of::<CommandSpec>(obj) || java::lang::instance_of::<OptionSpec>(obj) || java::lang::instance_of::<PositionalParamSpec>(obj);
 	}
 
 	fn filter_and_trim_matching_prefix(prefix: &java::lang::String, candidates: &java::util::List) {
@@ -635,11 +635,11 @@ impl AutoComplete {
 		if obj == null {
 			return;
 		}
-		if obj instanceof CommandSpec {
+		if java::lang::instance_of::<CommandSpec>(obj) {
 			crate::picocli::auto_complete::AutoComplete::add_candidates_for_args_following(obj as CommandSpec, candidates);
-		} else if obj instanceof OptionSpec {
+		} else if java::lang::instance_of::<OptionSpec>(obj) {
 			crate::picocli::auto_complete::AutoComplete::add_candidates_for_args_following(obj as OptionSpec, candidates);
-		} else if obj instanceof PositionalParamSpec {
+		} else if java::lang::instance_of::<PositionalParamSpec>(obj) {
 			crate::picocli::auto_complete::AutoComplete::add_candidates_for_args_following(obj as PositionalParamSpec, candidates);
 		}
 	}

@@ -152,7 +152,7 @@ impl LexicalPreservingPrinter {
 		let parent_node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&node.get_parent_node().get());
 		let index: i32 = parent_node_text.try_to_find_child(node);
 		if index == crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText::NOT_FOUND {
-			if node.get_parent_node().get() instanceof VariableDeclarator {
+			if java::lang::instance_of::<VariableDeclarator>(node.get_parent_node().get()) {
 				return crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(&node.get_parent_node().get());
 			}
 			return EmptyIterator<TokenTextElement>::new();
@@ -181,26 +181,26 @@ impl LexicalPreservingPrinter {
 	// Methods to handle transformations
 	//
 	fn pretty_printing_text_node(node: &crate::com::github::javaparser::ast::node::Node, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) /* thrown(java.lang.UnsupportedOperationException) */ {
-		if node instanceof PrimitiveType {
+		if java::lang::instance_of::<PrimitiveType>(node) {
 			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::interpret(node, &ConcreteSyntaxModel::for_class(&node.getClass())?, node_text)?;
 			return;
 		}
-		if node instanceof TraditionalJavadocComment {
+		if java::lang::instance_of::<TraditionalJavadocComment>(node) {
 			let comment: Comment = node as TraditionalJavadocComment;
 			node_text.add_token(JAVADOC_COMMENT, comment.get_header() + (node as TraditionalJavadocComment).get_content() + comment.get_footer());
 			return;
 		}
-		if node instanceof BlockComment {
+		if java::lang::instance_of::<BlockComment>(node) {
 			let comment: Comment = node as BlockComment;
 			node_text.add_token(MULTI_LINE_COMMENT, comment.get_header() + (node as BlockComment).get_content() + comment.get_footer());
 			return;
 		}
-		if node instanceof LineComment {
+		if java::lang::instance_of::<LineComment>(node) {
 			let comment: Comment = node as LineComment;
 			node_text.add_token(SINGLE_LINE_COMMENT, comment.get_header() + comment.get_content());
 			return;
 		}
-		if node instanceof Modifier {
+		if java::lang::instance_of::<Modifier>(node) {
 			let modifier: Modifier = node as Modifier;
 			node_text.add_token(&LexicalDifferenceCalculator::to_token(modifier)?, &modifier.get_keyword().as_string());
 			return;
@@ -224,38 +224,38 @@ impl LexicalPreservingPrinter {
 			}
 		});
 		for element in calculated_syntax_model.elements {
-			if element instanceof CsmIndent {
+			if java::lang::instance_of::<CsmIndent>(element) {
 				let index_current_element: i32 = calculated_syntax_model.elements.indexOf(element);
-				if calculated_syntax_model.elements.size() > index_current_element && !(calculated_syntax_model.elements.get(index_current_element + 1) instanceof CsmUnindent) {
+				if calculated_syntax_model.elements.size() > index_current_element && !(java::lang::instance_of::<CsmUnindent>(calculated_syntax_model.elements.get(index_current_element + 1))) {
 					indentation_context.increase();
 				}
-			} else if element instanceof CsmUnindent {
+			} else if java::lang::instance_of::<CsmUnindent>(element) {
 				indentation_context.decrease();
 			}
-			if pending_indentation && !(element instanceof CsmToken && (element as CsmToken).is_new_line()) {
+			if pending_indentation && !(java::lang::instance_of::<CsmToken>(element) && (element as CsmToken).is_new_line()) {
 				indentation_context.get_current().forEach(nodeText::addElement);
 			}
 			pending_indentation = false;
-			if element instanceof CsmChild {
+			if java::lang::instance_of::<CsmChild>(element) {
 				node_text.add_child(&(element as CsmChild).get_child());
-			} else if element instanceof CsmToken {
+			} else if java::lang::instance_of::<CsmToken>(element) {
 				let csm_token: CsmToken = element as CsmToken;
 				node_text.add_token(&csm_token.get_token_type(), &csm_token.get_content());
 				if csm_token.is_new_line() {
 					pending_indentation = true;
 				}
-			} else if element instanceof CsmMix {
+			} else if java::lang::instance_of::<CsmMix>(element) {
 				let csm_mix: CsmMix = element as CsmMix;
 				csm_mix.get_elements().forEach(|e| crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::interpret(node, e, node_text)?);
 			} else {
 				// following lines
-				if !(element instanceof CsmIndent) && !(element instanceof CsmUnindent) {
+				if !(java::lang::instance_of::<CsmIndent>(element)) && !(java::lang::instance_of::<CsmUnindent>(element)) {
 					return Err(UnsupportedOperationException::new("Unknown element type: " + element.getClass().getSimpleName()));
 				}
 			}
 		}
 		// so they have to be handled in a special way
-		if node instanceof VariableDeclarator {
+		if java::lang::instance_of::<VariableDeclarator>(node) {
 			let variable_declarator: VariableDeclarator = node as VariableDeclarator;
 			variable_declarator.get_parent_node().ifPresent(|parent| (parent as NodeWithVariables<?>).get_maximum_common_type().ifPresent(|mct| {
 				let extra_array_levels: i32 = variable_declarator.get_type().get_array_level() - mct.get_array_level();
@@ -305,7 +305,7 @@ impl LexicalPreservingPrinter {
 		if !m.getReturnType().getCanonicalName().equals(self.JAVA_UTIL_OPTIONAL) {
 			return false;
 		}
-		if !(m.getGenericReturnType() instanceof ParameterizedType) {
+		if !(java::lang::instance_of::<ParameterizedType>(m.getGenericReturnType())) {
 			return false;
 		}
 		let parameterized_type: ParameterizedType = m.getGenericReturnType() as ParameterizedType;
@@ -319,7 +319,7 @@ impl LexicalPreservingPrinter {
 			if m.getParameterCount() == 0 && m.getReturnType().getCanonicalName().equals(self.JAVAPARSER_AST_NODELIST) {
 				let r0 = 'try0: {
 					let raw: Object = m.invoke(parent);
-					if !(raw instanceof NodeList) {
+					if !(java::lang::instance_of::<NodeList>(raw)) {
 						break 'try0 Err(IllegalStateException::new("Expected NodeList, found " + raw.getClass().getCanonicalName()));
 					}
 					let result: NodeList<?> = raw as NodeList<?>;
@@ -389,7 +389,7 @@ impl Observer {
 			return;
 		}
 		// Handle node replacements with TokenOwnerDetector
-		if old_value instanceof Node && new_value instanceof Node {
+		if java::lang::instance_of::<Node>(old_value) && java::lang::instance_of::<Node>(new_value) {
 			let old_node: Node = old_value as Node;
 			let new_node: Node = new_value as Node;
 			// Find the actual token owner
@@ -445,14 +445,14 @@ impl Observer {
 				index += 1;
 				// Restore the indentation for the node that follows
 				for indent_element in existing_indent {
-					if indent_element instanceof TokenTextElement {
+					if java::lang::instance_of::<TokenTextElement>(indent_element) {
 						let token_element: TokenTextElement = indent_element as TokenTextElement;
 						node_text.add_element({ let index_ = index; index += 1; index_ }, TokenTextElement::new(&token_element.get_token_kind(), &token_element.get_text()));
 					}
 				}
 			} else if new_value == null {
 				// this case corresponds to a deletion of a comment
-				if old_value instanceof Comment {
+				if java::lang::instance_of::<Comment>(old_value) {
 					if (old_value as Comment).is_orphan() {
 						node_text = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(observed_node)?;
 					}
@@ -472,7 +472,7 @@ impl Observer {
 			} else {
 				// this is a replacement of a comment
 				let matching_tokens: List<TokenTextElement> = self.find_token_text_element_for_comment(old_value as Comment, node_text);
-				if (old_value instanceof MarkdownComment && matching_tokens.isEmpty()) || (!(old_value instanceof MarkdownComment) && matching_tokens.size() != 1) {
+				if (java::lang::instance_of::<MarkdownComment>(old_value) && matching_tokens.isEmpty()) || (!(java::lang::instance_of::<MarkdownComment>(old_value)) && matching_tokens.size() != 1) {
 					return Err(IllegalStateException::new("The matching comment to be replaced could not be found"));
 				}
 				let new_comment: Comment = new_value as Comment;
@@ -672,11 +672,11 @@ impl Observer {
 
 	fn find_token_text_element_for_comment(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
 		let mut matching_tokens: List<TokenTextElement>;
-		if old_value instanceof TraditionalJavadocComment {
+		if java::lang::instance_of::<TraditionalJavadocComment>(old_value) {
 			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(JAVADOC_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&java::util::stream::Collectors::toList());
-		} else if old_value instanceof BlockComment {
+		} else if java::lang::instance_of::<BlockComment>(old_value) {
 			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(MULTI_LINE_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&java::util::stream::Collectors::toList());
-		} else if old_value instanceof MarkdownComment {
+		} else if java::lang::instance_of::<MarkdownComment>(old_value) {
 			// Because a MarkdownComment consists of a sequence of tokens (as opposed to the other comment types
 			// which consist of a single token), all the tokens making up the MarkdownComment need to be found to
 			// be able to correctly replace or delete it.
@@ -755,7 +755,7 @@ impl Observer {
 		}
 		// The indentation elements are inserted at the given index.
 		for indent_element in existing_indent {
-			if indent_element instanceof TokenTextElement {
+			if java::lang::instance_of::<TokenTextElement>(indent_element) {
 				let token_element: TokenTextElement = indent_element as TokenTextElement;
 				node_text.add_element(index, TokenTextElement::new(&token_element.get_token_kind(), &token_element.get_text()));
 			}

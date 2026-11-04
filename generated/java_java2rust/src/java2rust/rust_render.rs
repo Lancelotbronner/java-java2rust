@@ -13,13 +13,13 @@ pub struct RustRender;
 
 impl RustRender {
 	pub fn render(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
-		if item.java instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java) {
 			return if d.is_interface() { crate::java2rust::rust_render::RustRender::render_trait(item) } else { crate::java2rust::rust_render::RustRender::render_class(item) };
 		}
-		if item.java instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(item.java) {
 			return crate::java2rust::rust_render::RustRender::render_enum(item);
 		}
-		if item.java instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(item.java) {
 			return crate::java2rust::rust_render::RustRender::render_record(item);
 		}
 		if item.anon != null {
@@ -67,7 +67,7 @@ impl RustRender {
 		}
 		for method in item.methods {
 			// Own-trait instance methods live in the impl-for blocks.
-			if info.ownTrait == null || !(method instanceof MethodInfo && !m.java.is_static()) {
+			if info.ownTrait == null || !(java::lang::instance_of::<MethodInfo>(method) && !m.java.is_static()) {
 				r#impl.add("\t" + RustItem::reindent(&method.toString()));
 			}
 		}
@@ -139,7 +139,7 @@ impl RustRender {
 				sb.append('\n');
 			}
 			first = false;
-			let rendered: String = if method instanceof MethodInfo { (if class_trait { rm.to_class_trait_method() } else { rm.to_trait_method() }) } else { method.toString() };
+			let rendered: String = if java::lang::instance_of::<MethodInfo>(method) { (if class_trait { rm.to_class_trait_method() } else { rm.to_trait_method() }) } else { method.toString() };
 			sb.append('\t');
 			sb.append(&rendered.replace("\n", "\n\t"));
 			sb.append('\n');
@@ -161,7 +161,7 @@ impl RustRender {
 		}
 		let rust_methods: List<MethodInfo> = ArrayList::new();
 		for method in item.methods {
-			if method instanceof MethodInfo {
+			if java::lang::instance_of::<MethodInfo>(method) {
 				rust_methods.add(m);
 			}
 		}

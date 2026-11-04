@@ -1523,10 +1523,10 @@ impl CommandLine {
 			} else if parsed.get_command_spec().help_command() {
 				let full_name: String = parsed.commandSpec.qualified_name();
 				let err: PrintWriter = parsed.get_err();
-				if (parsed.get_command() as Object) instanceof IHelpCommandInitializable2 {
+				if java::lang::instance_of::<IHelpCommandInitializable2>((parsed.get_command() as Object)) {
 					t.debug("Initializing helpCommand '%s' (IHelpCommandInitializable2::init)...", full_name);
 					(parsed.get_command() as IHelpCommandInitializable2).init(parsed, color_scheme, out, err);
-				} else if (parsed.get_command() as Object) instanceof IHelpCommandInitializable {
+				} else if java::lang::instance_of::<IHelpCommandInitializable>((parsed.get_command() as Object)) {
 					t.debug("Initializing helpCommand '%s' (IHelpCommandInitializable::init)...", full_name);
 					(parsed.get_command() as IHelpCommandInitializable).init(parsed, color_scheme.ansi, System::out, System::err);
 				} else {
@@ -1544,7 +1544,7 @@ impl CommandLine {
 	fn execute_user_object(parsed: &crate::picocli::command_line::CommandLine, execution_result_list: &java::util::List) -> java::util::List {
 		let tracer: Tracer = CommandLine::tracer();
 		let command: Object = parsed.get_command();
-		if command instanceof Callable {
+		if java::lang::instance_of::<Callable>(command) {
 			let r0 = 'try0: {
 				tracer.debug("Invoking Callable::call on user object %s@%s...", &command.getClass().getName(), &Integer::toHexString(&command.hashCode()));
 				let callable: Callable<Object> = command as Callable<Object>;
@@ -1569,7 +1569,7 @@ impl CommandLine {
 					return execution_result_list;
 				}
 			}
-		} else if command instanceof Runnable {
+		} else if java::lang::instance_of::<Runnable>(command) {
 			let r0 = 'try0: {
 				tracer.debug("Invoking Runnable::run on user object %s@%s...", &command.getClass().getName(), &Integer::toHexString(&command.hashCode()));
 				(command as Runnable).run();
@@ -1595,7 +1595,7 @@ impl CommandLine {
 					return execution_result_list;
 				}
 			}
-		} else if command instanceof Method {
+		} else if java::lang::instance_of::<Method>(command) {
 			let r0 = 'try0: {
 				let method: Method = command as Method;
 				let parsed_args: [Object; _] = parsed.get_command_spec().command_method_param_values();
@@ -1617,9 +1617,9 @@ impl CommandLine {
 			match r0 {
 				Err(ex @ InvocationTargetException) => {
 					let t: Throwable = ex.getTargetException();
-					if t instanceof ParameterException {
+					if java::lang::instance_of::<ParameterException>(t) {
 						break 'try0 Err(t as ParameterException);
-					} else if t instanceof ExecutionException {
+					} else if java::lang::instance_of::<ExecutionException>(t) {
 						return Err(t as ExecutionException);
 					} else {
 						return Err(ExecutionException::new(parsed, "Error while calling command (" + command + "): " + t, t));
@@ -1741,7 +1741,7 @@ impl CommandLine {
 			},
 			Err(ex @ ExecutionException) => {
 				let r2 = 'try2: {
-					let cause: Exception = if ex.getCause() instanceof Exception { ex.getCause() as Exception } else { ex };
+					let cause: Exception = if java::lang::instance_of::<Exception>(ex.getCause()) { ex.getCause() as Exception } else { ex };
 					return self.get_execution_exception_handler().handle_execution_exception(cause, &ex.get_command_line(), parse_result[0]);
 					break 'try2 Ok(());
 				};
@@ -1789,7 +1789,7 @@ impl CommandLine {
 
 	fn enrich_for_backwards_compatibility<T>(&mut self, obj: T) -> T {
 		// and the application called #useOut, #useErr or #useAnsi on it
-		if obj instanceof AbstractHandler<?, ?> {
+		if java::lang::instance_of::<AbstractHandler<?, ?>>(obj) {
 			let handler: AbstractHandler<?, ?> = obj as AbstractHandler<?, ?>;
 			if handler.out() != System::out {
 				self.set_out(&crate::picocli::command_line::CommandLine::new_print_writer(&handler.out(), &crate::picocli::command_line::CommandLine::get_stdout_encoding()))?;
@@ -2908,7 +2908,7 @@ impl CommandLine {
 	}
 
 	fn to_command_line(obj: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandLine {
-		return if obj instanceof CommandLine { obj as CommandLine } else { CommandLine::new(obj, factory, false) };
+		return if java::lang::instance_of::<CommandLine>(obj) { obj as CommandLine } else { CommandLine::new(obj, factory, false) };
 	}
 
 	fn is_multi_value(cls: &java::lang::Class) -> bool {
@@ -3768,7 +3768,7 @@ impl<R> AbstractParseResultHandler {
 		}
 		let t: Tracer = CommandLine::tracer();
 		t.debug("resolveExitCode: exit code generators resulted in exit code=%d", result);
-		if execution_result instanceof List {
+		if java::lang::instance_of::<List>(execution_result) {
 			let result_list: List<?> = execution_result as List<?>;
 			result = crate::picocli::command_line::AbstractParseResultHandler::resolve_execution_result_as_exit_code(result, execution_result as List<?>);
 		}
@@ -3779,7 +3779,7 @@ impl<R> AbstractParseResultHandler {
 
 	fn resolve_execution_result_as_exit_code(mut result: i32, execution_result_list: &java::util::List) -> java::lang::Integer {
 		for obj in execution_result_list {
-			if obj instanceof Integer {
+			if java::lang::instance_of::<Integer>(obj) {
 				let exit_code: i32 = obj as Integer;
 				if (exit_code > 0 && exit_code > result) || (exit_code < result && result <= 0) {
 					result = exit_code;
@@ -3858,7 +3858,7 @@ impl RunFirst {
 	}
 
 	fn extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
-		if parse_result.command_spec().user_object() instanceof IExitCodeGenerator {
+		if java::lang::instance_of::<IExitCodeGenerator>(parse_result.command_spec().user_object()) {
 			return Collections::singletonList(parse_result.command_spec().user_object() as IExitCodeGenerator);
 		}
 		return Collections::emptyList();
@@ -3992,7 +3992,7 @@ impl RunLast {
 		let result: List<IExitCodeGenerator> = ArrayList<IExitCodeGenerator>::new();
 		for i in start..parsed_commands.size() {
 			let user_object: Object = parsed_commands.get(i).get_command_spec().user_object();
-			if user_object instanceof IExitCodeGenerator {
+			if java::lang::instance_of::<IExitCodeGenerator>(user_object) {
 				result.add(user_object as IExitCodeGenerator);
 			}
 		}
@@ -4077,7 +4077,7 @@ impl RunAll {
 	}
 
 	fn recursively_extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult, result: &java::util::List) -> java::util::List {
-		if parse_result.command_spec().user_object() instanceof IExitCodeGenerator {
+		if java::lang::instance_of::<IExitCodeGenerator>(parse_result.command_spec().user_object()) {
 			result.add(parse_result.command_spec().user_object() as IExitCodeGenerator);
 		}
 		for pr in parse_result.subcommands() {
@@ -4471,7 +4471,7 @@ impl NoOpParameterPreprocessor {
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof NoOpParameterPreprocessor;
+		return java::lang::instance_of::<NoOpParameterPreprocessor>(obj);
 	}
 
 	pub fn hash_code(&self) -> i32 {
@@ -5230,7 +5230,7 @@ impl Range {
 	}
 
 	pub fn equals(&self, object: &java::lang::Object) -> bool {
-		if !(object instanceof Range) {
+		if !(java::lang::instance_of::<Range>(object)) {
 			return false;
 		}
 		let other: Range = object as Range;
@@ -7130,7 +7130,7 @@ impl CommandSpec {
 	}
 
 	fn init_preprocessor(&mut self, value: &crate::picocli::command_line::IParameterPreprocessor) /* thrown(java.lang.NullPointerException) */ {
-		if self.preprocessor instanceof NoOpParameterPreprocessor {
+		if java::lang::instance_of::<NoOpParameterPreprocessor>(self.preprocessor) {
 			self.preprocessor = Assert::not_null(value, "preprocessor")?;
 		}
 	}
@@ -9444,7 +9444,7 @@ impl ArgSpec {
 	/// Check whether the {@link #getValue()} method is able to get an actual value from the current {@link #getter()}.
 	/// @since 4.7
 	pub fn is_value_gettable(&self) -> bool {
-		if self.getter instanceof IScoped {
+		if java::lang::instance_of::<IScoped>(self.getter) {
 			let scoped: IScoped = self.getter as IScoped;
 			let scope: IScope = scoped.get_scope();
 			if scope == null {
@@ -9932,7 +9932,7 @@ impl<T> Builder {
 		self.setter = annotated_element.setter();
 		self.scope = annotated_element.scope();
 		self.has_initial_value = annotated_element.has_initial_value();
-		if annotated_element instanceof IExtensible {
+		if java::lang::instance_of::<IExtensible>(annotated_element) {
 			self.initial_value_state = (annotated_element as IExtensible).get_extension(InitialValueState.class);
 		}
 	}
@@ -10696,7 +10696,7 @@ impl OptionSpec {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof OptionSpec) {
+		if !(java::lang::instance_of::<OptionSpec>(obj)) {
 			return false;
 		}
 		let other: OptionSpec = obj as OptionSpec;
@@ -10983,7 +10983,7 @@ impl PositionalParamSpec {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof PositionalParamSpec) {
+		if !(java::lang::instance_of::<PositionalParamSpec>(obj)) {
 			return false;
 		}
 		let other: PositionalParamSpec = obj as PositionalParamSpec;
@@ -11354,7 +11354,7 @@ impl ArgGroupSpec {
 	pub fn positional_parameters(&self) -> java::util::List {
 		let result: List<PositionalParamSpec> = ArrayList<PositionalParamSpec>::new();
 		for arg in self.args() {
-			if arg instanceof PositionalParamSpec {
+			if java::lang::instance_of::<PositionalParamSpec>(arg) {
 				result.add(arg as PositionalParamSpec);
 			}
 		}
@@ -11366,7 +11366,7 @@ impl ArgGroupSpec {
 	pub fn options(&self) -> java::util::List {
 		let result: List<OptionSpec> = ArrayList<OptionSpec>::new();
 		for arg in self.args() {
-			if arg instanceof OptionSpec {
+			if java::lang::instance_of::<OptionSpec>(arg) {
 				result.add(arg as OptionSpec);
 			}
 		}
@@ -11458,7 +11458,7 @@ impl ArgGroupSpec {
 			let sortable_components: List<IOrdered> = ArrayList<IOrdered>::new();
 			let remainder: List<PositionalParamSpec> = ArrayList<PositionalParamSpec>::new();
 			for arg in self.args() {
-				if arg instanceof OptionSpec {
+				if java::lang::instance_of::<OptionSpec>(arg) {
 					sortable_components.add(arg as IOrdered);
 				} else {
 					remainder.add(arg as PositionalParamSpec);
@@ -11468,7 +11468,7 @@ impl ArgGroupSpec {
 			Collections::sort(sortable_components, SortByOrder<IOrdered>::new());
 			for ordered in sortable_components {
 				let prefix: String = if synopsis.length > 0 { infix } else { "" };
-				if ordered instanceof OptionSpec {
+				if java::lang::instance_of::<OptionSpec>(ordered) {
 					synopsis = self.concat_option_text(prefix, synopsis, color_scheme, ordered as OptionSpec);
 					outparam_group_args.add(ordered as OptionSpec);
 				} else {
@@ -11483,7 +11483,7 @@ impl ArgGroupSpec {
 		} else {
 			for arg in self.args() {
 				let prefix: String = if synopsis.length > 0 { infix } else { "" };
-				if arg instanceof OptionSpec {
+				if java::lang::instance_of::<OptionSpec>(arg) {
 					synopsis = self.concat_option_text(prefix, synopsis, color_scheme, arg as OptionSpec);
 				} else {
 					synopsis = self.concat_positional_text(prefix, synopsis, color_scheme, arg as PositionalParamSpec);
@@ -11541,7 +11541,7 @@ impl ArgGroupSpec {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof ArgGroupSpec) {
+		if !(java::lang::instance_of::<ArgGroupSpec>(obj)) {
 			return false;
 		}
 		let other: ArgGroupSpec = obj as ArgGroupSpec;
@@ -11940,7 +11940,7 @@ impl UnmatchedArgsBinding {
 		}
 		self.setter = setter;
 		self.getter = getter;
-		let initial_value_holder: IGetter = if (setter instanceof IGetter) { setter as IGetter } else { getter };
+		let initial_value_holder: IGetter = if (java::lang::instance_of::<IGetter>(setter)) { setter as IGetter } else { getter };
 		let r0 = 'try0: {
 			self.initial_value = match initial_value_holder.get() {
 				Err(e) => break 'try0 Err(e),
@@ -12012,7 +12012,7 @@ impl UnmatchedArgsBinding {
 	fn clear(&self) /* thrown(java.lang.Exception | picocli.CommandLine.PicocliException) */ {
 		let mut initial_value_holder: ISetter = self.setter;
 		if initial_value_holder == null {
-			if self.getter instanceof ISetter {
+			if java::lang::instance_of::<ISetter>(self.getter) {
 				initial_value_holder = self.getter as ISetter;
 			} else {
 				CommandLine::tracer().warn("Unable to clear %s: it does not implement ISetter", self.getter);
@@ -12182,7 +12182,7 @@ impl RuntimeTypeInfo {
 	pub fn create(r#type: &java::lang::Class, annotation_types: &[java::lang::Class], generic_type: &java::lang::reflect::Type, arity: &crate::picocli::command_line::Range, default_type: &java::lang::Class, interactive: bool) -> crate::picocli::command_line::ITypeInfo {
 		let auxiliary_types: [Class<?>; _] = RuntimeTypeInfo::infer_types(r#type, annotation_types, generic_type)?;
 		let actual_generic_type_arguments: List<String> = ArrayList<String>::new();
-		if generic_type instanceof ParameterizedType {
+		if java::lang::instance_of::<ParameterizedType>(generic_type) {
 			let declared_type_parameters: [Class<?>; _] = crate::picocli::command_line::RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
 			for c in declared_type_parameters {
 				actual_generic_type_arguments.add(&c.getName());
@@ -12248,7 +12248,7 @@ impl RuntimeTypeInfo {
 		}
 		if CommandLine::is_multi_value(property_type) || CommandLine::is_optional(property_type) {
 			// #1108
-			if generic_type instanceof ParameterizedType {
+			if java::lang::instance_of::<ParameterizedType>(generic_type) {
 				// e.g. Map<Long, ? extends Number>
 				return crate::picocli::command_line::RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
 			}
@@ -12264,15 +12264,15 @@ impl RuntimeTypeInfo {
 		let param_types: [Type; _] = generic_type.getActualTypeArguments();
 		let result: List<Class<?>> = ArrayList<Class<?>>::new();
 		for i in 0..param_types.length {
-			if param_types[i] instanceof Class {
+			if java::lang::instance_of::<Class>(param_types[i]) {
 				// e.g. Long
 				result.add(param_types[i] as Class<?>);
 				continue;
-			} else if param_types[i] instanceof ParameterizedType {
+			} else if java::lang::instance_of::<ParameterizedType>(param_types[i]) {
 				// e.g. Optional<Integer>
 				let parameterized_param_type: ParameterizedType = param_types[i] as ParameterizedType;
 				let raw: Type = parameterized_param_type.getRawType();
-				if raw instanceof Class {
+				if java::lang::instance_of::<Class>(raw) {
 					result.add(raw as Class);
 					if i == 1 && CommandLine::is_optional(raw as Class) {
 						// #1108 and #1214
@@ -12284,22 +12284,22 @@ impl RuntimeTypeInfo {
 					}
 					continue;
 				}
-			} else if param_types[i] instanceof WildcardType {
+			} else if java::lang::instance_of::<WildcardType>(param_types[i]) {
 				// e.g. ? extends Number
 				let wildcard_type: WildcardType = param_types[i] as WildcardType;
 				// e.g. []
 				let lower: [Type; _] = wildcard_type.getLowerBounds();
-				if lower.length > 0 && lower[0] instanceof Class {
+				if lower.length > 0 && java::lang::instance_of::<Class>(lower[0]) {
 					result.add(lower[0] as Class<?>);
 					continue;
 				}
 				// e.g. Number
 				let upper: [Type; _] = wildcard_type.getUpperBounds();
-				if upper.length > 0 && upper[0] instanceof Class {
+				if upper.length > 0 && java::lang::instance_of::<Class>(upper[0]) {
 					result.add(upper[0] as Class<?>);
 					continue;
 				}
-			} else if param_types[i] instanceof GenericArrayType {
+			} else if java::lang::instance_of::<GenericArrayType>(param_types[i]) {
 				let gat: GenericArrayType = param_types[i] as GenericArrayType;
 				if char.class.equals(&gat.getGenericComponentType()) {
 					result.add([char; _].class);
@@ -12387,7 +12387,7 @@ impl RuntimeTypeInfo {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof RuntimeTypeInfo) {
+		if !(java::lang::instance_of::<RuntimeTypeInfo>(obj)) {
 			return false;
 		}
 		let other: RuntimeTypeInfo = obj as RuntimeTypeInfo;
@@ -12747,11 +12747,11 @@ impl TypedMember {
 		if self.is_mixin() {
 			return crate::picocli::command_line::TypedMember::abbreviate("mixin from member " + self.to_generic_string());
 		}
-		return (if self.accessible instanceof Field { "field " } else { if self.accessible instanceof Method { "method " } else { self.accessible.getClass().getSimpleName() + " " } }) + crate::picocli::command_line::TypedMember::abbreviate(&self.to_generic_string());
+		return (if java::lang::instance_of::<Field>(self.accessible) { "field " } else { if java::lang::instance_of::<Method>(self.accessible) { "method " } else { self.accessible.getClass().getSimpleName() + " " } }) + crate::picocli::command_line::TypedMember::abbreviate(&self.to_generic_string());
 	}
 
 	pub fn to_generic_string(&self) -> java::lang::String {
-		return if self.accessible instanceof Field { (self.accessible as Field).toGenericString() } else { if self.accessible instanceof Method { (self.accessible as Method).toGenericString() } else { self.accessible.toString() } };
+		return if java::lang::instance_of::<Field>(self.accessible) { (self.accessible as Field).toGenericString() } else { if java::lang::instance_of::<Method>(self.accessible) { (self.accessible as Method).toGenericString() } else { self.accessible.toString() } };
 	}
 
 	pub fn has_initial_value(&self) -> bool {
@@ -12759,7 +12759,7 @@ impl TypedMember {
 	}
 
 	pub fn is_method_parameter(&self) -> bool {
-		return self.accessible instanceof MethodParam;
+		return java::lang::instance_of::<MethodParam>(self.accessible);
 	}
 
 	pub fn get_method_param_position(&self) -> i32 {
@@ -13120,7 +13120,7 @@ impl CommandReflection {
 		};
 		builder.update_arg_group_attributes(&member.get_annotation(ArgGroup.class));
 		if member.is_option() || member.is_parameter() {
-			if member instanceof TypedMember {
+			if java::lang::instance_of::<TypedMember>(member) {
 				if let Err(e) = crate::picocli::command_line::CommandReflection::validate_arg_spec_member(member as TypedMember) {
 					return Err(e);
 				};
@@ -13149,7 +13149,7 @@ impl CommandReflection {
 	fn extract_command_spec(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, annotations_are_mandatory: bool) -> crate::picocli::command_line::CommandSpec {
 		Assert::not_null(command, "command user object")?;
 		let t: Tracer = CommandLine::tracer();
-		if command instanceof CommandSpec {
+		if java::lang::instance_of::<CommandSpec>(command) {
 			t.debug("extractCommandSpec returning existing CommandSpec instance %s", command);
 			return command as CommandSpec;
 		}
@@ -13408,7 +13408,7 @@ impl CommandReflection {
 		} else {
 			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, Parameters.class, Option.class, Unmatched.class, Mixin.class, Spec.class, ArgGroup.class)?;
 		}
-		if !(member.accessible instanceof Field) {
+		if !(java::lang::instance_of::<Field>(member.accessible)) {
 			return;
 		}
 		let field: Field = member.accessible as Field;
@@ -13668,7 +13668,7 @@ impl MethodBinding {
 		};
 		match r0 {
 			Err(ex @ InvocationTargetException) => {
-				if ex.getTargetException() instanceof PicocliException {
+				if java::lang::instance_of::<PicocliException>(ex.getTargetException()) {
 					break 'try0 Err(ex.getTargetException() as PicocliException);
 				}
 				return Err(self.create_parameter_exception(value, &ex.getTargetException()));
@@ -13769,7 +13769,7 @@ impl ObjectScope {
 	}
 
 	pub fn is_proxy_class(scope: &crate::picocli::command_line::IScope) -> bool {
-		if scope instanceof CommandUserObject {
+		if java::lang::instance_of::<CommandUserObject>(scope) {
 			return (scope as CommandUserObject).is_proxy_class();
 		}
 		let obj: Object = ObjectScope::try_get(scope)?;
@@ -13777,7 +13777,7 @@ impl ObjectScope {
 	}
 
 	pub fn has_instance(scope: &crate::picocli::command_line::IScope) -> bool {
-		if scope instanceof CommandUserObject {
+		if java::lang::instance_of::<CommandUserObject>(scope) {
 			return (scope as CommandUserObject).instance != null;
 		}
 		return ObjectScope::try_get(scope)? != null;
@@ -13813,7 +13813,7 @@ impl ObjectScope {
 	}
 
 	fn as_scope(scope: &java::lang::Object) -> crate::picocli::command_line::IScope {
-		return if scope instanceof IScope { (scope as IScope) } else { ObjectScope::new(scope) };
+		return if java::lang::instance_of::<IScope>(scope) { (scope as IScope) } else { ObjectScope::new(scope) };
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -13837,13 +13837,13 @@ struct CommandUserObject {
 impl CommandUserObject {
 	fn new(object_or_class: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandUserObject {
 		self.factory = Assert::not_null(factory, "factory")?;
-		if object_or_class instanceof Class {
+		if java::lang::instance_of::<Class>(object_or_class) {
 			self.instance = null;
 			self.r#type = object_or_class as Class<?>;
 		} else {
 			self.instance = object_or_class;
 			self.r#type = if // don't mix in options/positional params from outer class @Command
-			object_or_class == null || object_or_class instanceof Method { null } else { object_or_class.getClass() };
+			object_or_class == null || java::lang::instance_of::<Method>(object_or_class) { null } else { object_or_class.getClass() };
 		}
 	}
 
@@ -13866,7 +13866,7 @@ impl CommandUserObject {
 	}
 
 	pub fn create(user_object: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandUserObject {
-		if user_object instanceof CommandUserObject {
+		if java::lang::instance_of::<CommandUserObject>(user_object) {
 			return user_object as CommandUserObject;
 		}
 		return CommandUserObject::new(user_object, factory);
@@ -13921,7 +13921,7 @@ impl CommandUserObject {
 	}
 
 	pub fn is_method(&self) -> bool {
-		return self.instance instanceof Method;
+		return java::lang::instance_of::<Method>(self.instance);
 	}
 
 	pub fn get<T>(&mut self) -> T {
@@ -16779,7 +16779,7 @@ impl Interpreter {
 		}
 		self.add_to_initialized(arg_spec, initialized);
 		for obj in converted {
-			if obj instanceof Collection<?> {
+			if java::lang::instance_of::<Collection<?>>(obj) {
 				new_values.addAll(obj as Collection<?>);
 			} else {
 				new_values.add(obj);
@@ -16813,7 +16813,7 @@ impl Interpreter {
 		}
 		self.add_to_initialized(arg_spec, initialized);
 		for element in converted {
-			if element instanceof Collection<?> {
+			if java::lang::instance_of::<Collection<?>>(element) {
 				collection.addAll(element as Collection<?>);
 			} else {
 				collection.add(element);
@@ -16888,7 +16888,7 @@ impl Interpreter {
 			if arg_spec.is_option() && (arg_spec as OptionSpec).negatable() {
 				let default_value: Object = arg_spec.calc_default_value(true)?;
 				let mut boolean_default: bool = false;
-				if default_value instanceof String {
+				if java::lang::instance_of::<String>(default_value) {
 					boolean_default = Boolean::parseBoolean(&String::valueOf(default_value));
 				}
 				if negated {
@@ -20275,7 +20275,7 @@ impl Column {
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof Column && (obj as Column).width == self.width && (obj as Column).indent == self.indent && (obj as Column).overflow == self.overflow;
+		return java::lang::instance_of::<Column>(obj) && (obj as Column).width == self.width && (obj as Column).indent == self.indent && (obj as Column).overflow == self.overflow;
 	}
 
 	pub fn hash_code(&self) -> i32 {
@@ -20474,7 +20474,7 @@ impl ColorScheme {
 		if self == obj {
 			return true;
 		}
-		if !(obj instanceof ColorScheme) {
+		if !(java::lang::instance_of::<ColorScheme>(obj)) {
 			return false;
 		}
 		let other: ColorScheme = obj as ColorScheme;
@@ -20970,7 +20970,7 @@ impl Palette256Color {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof Palette256Color) {
+		if !(java::lang::instance_of::<Palette256Color>(obj)) {
 			return false;
 		}
 		let other: Palette256Color = obj as Palette256Color;
@@ -21749,13 +21749,13 @@ impl UnmatchedArgumentException {
 	/// Returns {@code true} and prints suggested solutions to the specified stream if such solutions exist, otherwise returns {@code false}.
 	/// @since 3.3.0
 	pub fn print_suggestions(ex: &crate::picocli::command_line::ParameterException, out: &java::io::PrintStream) -> bool {
-		return ex instanceof UnmatchedArgumentException && (ex as UnmatchedArgumentException).print_suggestions(out);
+		return java::lang::instance_of::<UnmatchedArgumentException>(ex) && (ex as UnmatchedArgumentException).print_suggestions(out);
 	}
 
 	/// Returns {@code true} and prints suggested solutions to the specified writer if such solutions exist, otherwise returns {@code false}.
 	/// @since 4.0
 	pub fn print_suggestions(ex: &crate::picocli::command_line::ParameterException, writer: &java::io::PrintWriter) -> bool {
-		return ex instanceof UnmatchedArgumentException && (ex as UnmatchedArgumentException).print_suggestions(writer);
+		return java::lang::instance_of::<UnmatchedArgumentException>(ex) && (ex as UnmatchedArgumentException).print_suggestions(writer);
 	}
 
 	/// Returns the unmatched command line arguments.
@@ -22344,7 +22344,7 @@ impl<V> MatchResult {
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
-		if !(o instanceof MatchResult) {
+		if !(java::lang::instance_of::<MatchResult>(o)) {
 			return false;
 		}
 		let p: MatchResult<?> = o as MatchResult<?>;

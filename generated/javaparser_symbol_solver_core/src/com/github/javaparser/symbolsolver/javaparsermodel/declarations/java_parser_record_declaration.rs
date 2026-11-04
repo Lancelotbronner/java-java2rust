@@ -222,7 +222,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn get_all_interfaces(&self) -> java::util::List { null }
 	fn get_constructors(&self) -> java::util::List {
-		let constructors: List<ResolvedConstructorDeclaration> = AstResolutionUtils::get_constructors(self.wrappedNode, self.type_solver, self).stream().filter(|constructor| !(constructor instanceof DefaultConstructorDeclaration)).collect(&Collectors::toList());
+		let constructors: List<ResolvedConstructorDeclaration> = AstResolutionUtils::get_constructors(self.wrappedNode, self.type_solver, self).stream().filter(|constructor| !(java::lang::instance_of::<DefaultConstructorDeclaration>(constructor))).collect(&Collectors::toList());
 		if constructors.isEmpty() || !self.contains_canonical_constructor(constructors) {
 			constructors.add(CanonicalRecordConstructor::new(self.wrapped_node, self.type_solver));
 		}
@@ -373,7 +373,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	fn get_declared_methods(&self) -> java::util::Set {
 		let methods: Set<ResolvedMethodDeclaration> = HashSet::new();
 		for member in self.wrapped_node.get_members() {
-			if member instanceof MethodDeclaration {
+			if java::lang::instance_of::<MethodDeclaration>(member) {
 				methods.add(JavaParserMethodDeclaration::new(member as MethodDeclaration, self.type_solver));
 			}
 		}

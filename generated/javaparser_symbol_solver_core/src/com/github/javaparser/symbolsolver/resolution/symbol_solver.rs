@@ -73,7 +73,7 @@ impl SymbolSolver {
 	}
 
 	pub fn solve_type(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
-		if r#type instanceof ClassOrInterfaceType {
+		if java::lang::instance_of::<ClassOrInterfaceType>(r#type) {
 			// FIXME should call typesolver here!
 			let name: String = (r#type as ClassOrInterfaceType).get_name_with_scope();
 			let r#ref: SymbolReference<ResolvedTypeDeclaration> = JavaParserFactory::get_context(r#type, self.type_solver)?.solve_type(name);
@@ -99,7 +99,7 @@ impl SymbolSolver {
 	/// <p>
 	/// It should contain its own private fields but not inherited private fields.
 	pub fn solve_symbol_in_type(&self, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		if type_declaration instanceof SymbolResolutionCapability {
+		if java::lang::instance_of::<SymbolResolutionCapability>(type_declaration) {
 			return (type_declaration as SymbolResolutionCapability).solve_symbol(name, self.type_solver);
 		}
 		return SymbolReference::unsolved();
@@ -109,10 +109,10 @@ impl SymbolSolver {
 	/// @deprecated Similarly to solveType this should eventually disappear as the symbol resolution logic should be more general
 	/// and do not be specific to JavaParser classes like in this case.
 	pub fn solve_type_in_type(&self, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		if type_declaration instanceof JavaParserClassDeclaration {
+		if java::lang::instance_of::<JavaParserClassDeclaration>(type_declaration) {
 			return (type_declaration as JavaParserClassDeclaration).solve_type(name)?;
 		}
-		if type_declaration instanceof JavaParserInterfaceDeclaration {
+		if java::lang::instance_of::<JavaParserInterfaceDeclaration>(type_declaration) {
 			return (type_declaration as JavaParserInterfaceDeclaration).solve_type(name)?;
 		}
 		return SymbolReference::unsolved();

@@ -189,7 +189,7 @@ impl JavaParserFacade {
 	fn solve_arguments(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, args: &javaparser_core::com::github::javaparser::ast::node_list::NodeList, solve_lambdas: bool, argument_types: &java::util::List, placeholders: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		let mut i: i32 = 0;
 		for parameter_value in args {
-			while parameter_value instanceof EnclosedExpr {
+			while java::lang::instance_of::<EnclosedExpr>(parameter_value) {
 				parameter_value = (parameter_value as EnclosedExpr).get_inner();
 			}
 			// so this information is added to the `LambdaArgumentTypePlaceholder` in the block below.
@@ -300,13 +300,13 @@ impl JavaParserFacade {
 		};
 		match r0 {
 			Err(e @ UnsolvedSymbolException) => {
-				if node instanceof NameExpr {
+				if java::lang::instance_of::<NameExpr>(node) {
 					let name_expr: NameExpr = node as NameExpr;
 					let type_declaration: SymbolReference<ResolvedTypeDeclaration> = match JavaParserFactory::get_context(node, self.type_solver) {
 						Err(e) => break 'try0 Err(e),
 						Ok(s) => s,
 					}.solve_type(&name_expr.get_name_as_string());
-					if type_declaration.is_solved() && type_declaration.get_corresponding_declaration() instanceof ResolvedReferenceTypeDeclaration {
+					if type_declaration.is_solved() && java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(type_declaration.get_corresponding_declaration()) {
 						let resolved_reference_type_declaration: ResolvedReferenceTypeDeclaration = type_declaration.get_corresponding_declaration() as ResolvedReferenceTypeDeclaration;
 						return ReferenceTypeImpl::undetermined_parameters(resolved_reference_type_declaration);
 					}
@@ -329,7 +329,7 @@ impl JavaParserFacade {
 	pub fn get_type(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if solve_lambdas {
 			if !node.contains_data(self.TYPE_WITH_LAMBDAS_RESOLVED) {
-				if node instanceof MethodCallExpr {
+				if java::lang::instance_of::<MethodCallExpr>(node) {
 					let method_call_expr: MethodCallExpr = node as MethodCallExpr;
 					for arg in method_call_expr.get_arguments() {
 						if !arg.contains_data(self.TYPE_WITH_LAMBDAS_RESOLVED) {
@@ -542,7 +542,7 @@ impl JavaParserFacade {
 		let mut parent: Node = node;
 		while true {
 			parent = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
-			if parent instanceof TypeDeclaration {
+			if java::lang::instance_of::<TypeDeclaration>(parent) {
 				return parent as TypeDeclaration<?>;
 			}
 		}
@@ -576,13 +576,13 @@ impl JavaParserFacade {
 		let mut detach_flag: bool = false;
 		while true {
 			parent = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
-			if parent instanceof BodyDeclaration {
-				if parent instanceof TypeDeclaration {
+			if java::lang::instance_of::<BodyDeclaration>(parent) {
+				if java::lang::instance_of::<TypeDeclaration>(parent) {
 					return parent;
 				}
 				detach_flag = true;
 			}
-			if parent instanceof ObjectCreationExpr {
+			if java::lang::instance_of::<ObjectCreationExpr>(parent) {
 				if detach_flag {
 					return parent;
 				}
@@ -597,13 +597,13 @@ impl JavaParserFacade {
 		let mut detach_flag: bool = false;
 		while true {
 			parent = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
-			if parent instanceof BodyDeclaration {
-				if parent instanceof TypeDeclaration && (parent as TypeDeclaration<?>).get_fully_qualified_name().orElse("").endsWith(class_name) {
+			if java::lang::instance_of::<BodyDeclaration>(parent) {
+				if java::lang::instance_of::<TypeDeclaration>(parent) && (parent as TypeDeclaration<?>).get_fully_qualified_name().orElse("").endsWith(class_name) {
 					return parent;
 				}
 				detach_flag = true;
 			}
-			if parent instanceof ObjectCreationExpr && (parent as ObjectCreationExpr).get_type().get_name().as_string().equals(class_name) {
+			if java::lang::instance_of::<ObjectCreationExpr>(parent) && (parent as ObjectCreationExpr).get_type().get_name().as_string().equals(class_name) {
 				if detach_flag {
 					return parent;
 				}
@@ -631,11 +631,11 @@ impl JavaParserFacade {
 
 	fn for_each_stmt_with_variable_declarator(&self, variable_declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java::util::Optional {
 		let mut node: Optional<Node> = variable_declarator.get_parent_node();
-		if !node.isPresent() || !(node.get() instanceof VariableDeclarationExpr) {
+		if !node.isPresent() || !(java::lang::instance_of::<VariableDeclarationExpr>(node.get())) {
 			return Optional::empty();
 		}
 		node = node.get().get_parent_node();
-		if !node.isPresent() || !(node.get() instanceof ForEachStmt) {
+		if !node.isPresent() || !(java::lang::instance_of::<ForEachStmt>(node.get())) {
 			return Optional::empty();
 		}
 		return Optional::of(node.get() as ForEachStmt);
@@ -680,10 +680,10 @@ impl JavaParserFacade {
 	}
 
 	pub fn get_type_declaration(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		if node instanceof TypeDeclaration {
+		if java::lang::instance_of::<TypeDeclaration>(node) {
 			return self.get_type_declaration(node as TypeDeclaration);
 		}
-		if node instanceof ObjectCreationExpr {
+		if java::lang::instance_of::<ObjectCreationExpr>(node) {
 			return JavaParserAnonymousClassDeclaration::new(node as ObjectCreationExpr, self.type_solver);
 		}
 		return Err(IllegalArgumentException::new());
@@ -696,17 +696,17 @@ impl JavaParserFacade {
 	/// "this" inserted in the given point, which type would have?
 	pub fn get_type_of_this_in(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		// TODO consider static methods
-		if node instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			return ReferenceTypeImpl::new(&self.get_type_declaration(node as ClassOrInterfaceDeclaration));
 		}
-		if node instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(node) {
 			return ReferenceTypeImpl::new(&self.get_type_declaration(node as RecordDeclaration));
 		}
-		if node instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(node) {
 			let enum_declaration: JavaParserEnumDeclaration = JavaParserEnumDeclaration::new(node as EnumDeclaration, self.type_solver);
 			return ReferenceTypeImpl::new(enum_declaration);
 		}
-		if node instanceof ObjectCreationExpr && (node as ObjectCreationExpr).get_anonymous_class_body().isPresent() {
+		if java::lang::instance_of::<ObjectCreationExpr>(node) && (node as ObjectCreationExpr).get_anonymous_class_body().isPresent() {
 			let anonymous_declaration: JavaParserAnonymousClassDeclaration = JavaParserAnonymousClassDeclaration::new(node as ObjectCreationExpr, self.type_solver);
 			return ReferenceTypeImpl::new(anonymous_declaration);
 		}

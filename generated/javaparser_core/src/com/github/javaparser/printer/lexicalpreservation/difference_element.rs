@@ -23,7 +23,7 @@ pub trait DifferenceElement {
 	fn is_kept(&self) -> bool;
 
 	fn is_child(&self) -> bool {
-		return self.get_element() instanceof CsmChild;
+		return java::lang::instance_of::<CsmChild>(self.get_element());
 	}
 
 	/*

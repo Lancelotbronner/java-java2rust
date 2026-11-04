@@ -143,7 +143,7 @@ impl EqualsHashcodeOverridingFacade {
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if obj == null || !(obj instanceof EqualsHashcodeOverridingFacade) {
+		if obj == null || !(java::lang::instance_of::<EqualsHashcodeOverridingFacade>(obj)) {
 			return false;
 		}
 		return self.overridden.accept(equals_visitor, (obj as EqualsHashcodeOverridingFacade).overridden);

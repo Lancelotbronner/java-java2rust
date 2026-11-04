@@ -24,11 +24,11 @@ pub struct ReflectionTypeParameter {
 impl ReflectionTypeParameter {
 	pub fn new(type_variable: &java::lang::reflect::TypeVariable, declared_on_class: bool, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_type_parameter::ReflectionTypeParameter {
 		let generic_declaration: GenericDeclaration = type_variable.getGenericDeclaration();
-		if generic_declaration instanceof Class {
+		if java::lang::instance_of::<Class>(generic_declaration) {
 			self.container = ReflectionFactory::type_declaration_for(generic_declaration as Class, type_solver)?;
-		} else if generic_declaration instanceof Method {
+		} else if java::lang::instance_of::<Method>(generic_declaration) {
 			self.container = ReflectionMethodDeclaration::new(generic_declaration as Method, type_solver);
-		} else if generic_declaration instanceof Constructor {
+		} else if java::lang::instance_of::<Constructor>(generic_declaration) {
 			self.container = ReflectionConstructorDeclaration::new(generic_declaration as Constructor, type_solver);
 		}
 		self.typeVariable = type_variable;
@@ -39,7 +39,7 @@ impl ReflectionTypeParameter {
 		if self == o {
 			return true;
 		}
-		if !(o instanceof ResolvedTypeParameterDeclaration) {
+		if !(java::lang::instance_of::<ResolvedTypeParameterDeclaration>(o)) {
 			return false;
 		}
 		let that: ResolvedTypeParameterDeclaration = o as ResolvedTypeParameterDeclaration;
@@ -64,14 +64,14 @@ impl ReflectionTypeParameter {
 	}
 
 	pub fn get_container_qualified_name(&self) -> java::lang::String {
-		if self.container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return (self.container as ResolvedReferenceTypeDeclaration).get_qualified_name();
 		}
 		return (self.container as ResolvedMethodLikeDeclaration).get_qualified_signature();
 	}
 
 	pub fn get_container_id(&self) -> java::lang::String {
-		if self.container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return (self.container as ResolvedReferenceTypeDeclaration).get_id();
 		}
 		return (self.container as ResolvedMethodLikeDeclaration).get_qualified_signature();
@@ -90,7 +90,7 @@ impl ReflectionTypeParameter {
 	}
 
 	pub fn container_type(&self) -> java::util::Optional {
-		if self.container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return Optional::of(self.container as ResolvedReferenceTypeDeclaration);
 		}
 		return Optional::empty();

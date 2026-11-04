@@ -273,28 +273,28 @@ impl<T> DiffBuilder {
 		// rhs cannot be null, as lhs != rhs
 		/* final */ let test: Object = if lhs != null { lhs } else { rhs };
 		if ObjectUtils::is_array(test) {
-			if test instanceof [bool; _] {
+			if java::lang::instance_of::<[bool; _]>(test) {
 				return self.append(field_name, lhs as [bool; _], rhs as [bool; _]);
 			}
-			if test instanceof [i8; _] {
+			if java::lang::instance_of::<[i8; _]>(test) {
 				return self.append(field_name, lhs as [i8; _], rhs as [i8; _]);
 			}
-			if test instanceof [char; _] {
+			if java::lang::instance_of::<[char; _]>(test) {
 				return self.append(field_name, lhs as [char; _], rhs as [char; _]);
 			}
-			if test instanceof [f64; _] {
+			if java::lang::instance_of::<[f64; _]>(test) {
 				return self.append(field_name, lhs as [f64; _], rhs as [f64; _]);
 			}
-			if test instanceof [f32; _] {
+			if java::lang::instance_of::<[f32; _]>(test) {
 				return self.append(field_name, lhs as [f32; _], rhs as [f32; _]);
 			}
-			if test instanceof [i32; _] {
+			if java::lang::instance_of::<[i32; _]>(test) {
 				return self.append(field_name, lhs as [i32; _], rhs as [i32; _]);
 			}
-			if test instanceof [i64; _] {
+			if java::lang::instance_of::<[i64; _]>(test) {
 				return self.append(field_name, lhs as [i64; _], rhs as [i64; _]);
 			}
-			if test instanceof [i16; _] {
+			if java::lang::instance_of::<[i16; _]>(test) {
 				return self.append(field_name, lhs as [i16; _], rhs as [i16; _]);
 			}
 			return self.append(field_name, lhs as [Object; _], rhs as [Object; _]);

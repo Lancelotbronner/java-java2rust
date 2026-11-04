@@ -39,7 +39,7 @@ impl LeastUpperBoundLogic {
 		// The direct supertypes of the null type are all reference types other than the null type itself.
 		// One way to handle this case is to remove the type null from the list of types.
 		// Provides the concret type of Lazy type if needed
-		let resolved_types: Set<ResolvedType> = types.stream().filter(|r#type| !(r#type instanceof NullType)).map(|r#type| self.concrete_type(r#type)).collect(&Collectors::toSet());
+		let resolved_types: Set<ResolvedType> = types.stream().filter(|r#type| !(java::lang::instance_of::<NullType>(r#type))).map(|r#type| self.concrete_type(r#type)).collect(&Collectors::toSet());
 		// reduces the set in the presence of enumeration type because members are
 		// not equal and they do not have an explicit super type.
 		// So we only keep one enumeration for all the members of an enumeration
@@ -181,7 +181,7 @@ impl LeastUpperBoundLogic {
 	     * Provides concrete type of Lazy type
 	     */
 	fn concrete_type(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		return if r#type instanceof LazyType { LazyType.class.cast(r#type).get_type() } else { r#type };
+		return if java::lang::instance_of::<LazyType>(r#type) { LazyType.class.cast(r#type).get_type() } else { r#type };
 	}
 
 	/*

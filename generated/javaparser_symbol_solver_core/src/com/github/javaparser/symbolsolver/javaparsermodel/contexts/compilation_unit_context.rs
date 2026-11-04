@@ -85,12 +85,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	fn get_parent(&self) -> java::util::Optional {
 		let parent_node: Node = self.base.wrapped_node.get_parent_node().orElse(null);
 		// context.
-		if parent_node instanceof MethodCallExpr {
+		if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 			let parent_call: MethodCallExpr = parent_node as MethodCallExpr;
 			let found: bool = parent_call.get_arguments().contains(self.base.wrapped_node);
 			if found {
 				let mut not_method: Node = parent_node;
-				while not_method instanceof MethodCallExpr {
+				while java::lang::instance_of::<MethodCallExpr>(not_method) {
 					not_method = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(not_method);
 				}
 				return Optional::of(&JavaParserFactory::get_context(not_method, self.base.type_solver)?);
@@ -98,7 +98,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		let mut not_method_node: Node = parent_node;
 		// a receiver (i.e., outer.new Inner()), as identified by hasScope.
-		while not_method_node instanceof MethodCallExpr || not_method_node instanceof FieldAccessExpr || (not_method_node instanceof ObjectCreationExpr && not_method_node.has_scope()) || (not_method_node != null && not_method_node.has_scope() && self.get_scope(not_method_node).equals(self.base.wrapped_node)) {
+		while java::lang::instance_of::<MethodCallExpr>(not_method_node) || java::lang::instance_of::<FieldAccessExpr>(not_method_node) || (java::lang::instance_of::<ObjectCreationExpr>(not_method_node) && not_method_node.has_scope()) || (not_method_node != null && not_method_node.has_scope() && self.get_scope(not_method_node).equals(self.base.wrapped_node)) {
 			not_method_node = not_method_node.get_parent_node().orElse(null);
 		}
 		if not_method_node == null {
@@ -116,7 +116,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		// First check if there are any pattern expressions available to this node.
 		let parent_context: Context = optional_parent_context.get();
-		if parent_context instanceof BinaryExprContext || parent_context instanceof IfStatementContext || parent_context instanceof SwitchEntryContext {
+		if java::lang::instance_of::<BinaryExprContext>(parent_context) || java::lang::instance_of::<IfStatementContext>(parent_context) || java::lang::instance_of::<SwitchEntryContext>(parent_context) {
 			let type_pattern_exprs: List<TypePatternExpr> = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
 			let local_resolution_results: List<TypePatternExpr> = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
 			match local_resolution_results.size() {
@@ -151,7 +151,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			match r0 {
 				Err(e @ Exception) => {
 					// If the scope corresponds to a type we should treat it differently
-					if scope instanceof FieldAccessExpr {
+					if java::lang::instance_of::<FieldAccessExpr>(scope) {
 						let scope_name: FieldAccessExpr = scope as FieldAccessExpr;
 						if self.solve_type(&match scope_name.to_string() {
 							Err(e) => break 'try0 Err(e),
@@ -258,7 +258,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		let method_solved: SymbolReference<ResolvedMethodDeclaration> = self.solve_method(name, arguments_types, false);
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
-			if !(method_declaration instanceof TypeVariableResolutionCapability) {
+			if !(java::lang::instance_of::<TypeVariableResolutionCapability>(method_declaration)) {
 				return Err(UnsupportedOperationException::new(&String::format("Resolved method declarations must implement %s.", &TypeVariableResolutionCapability.class.getName())));
 			}
 			let method_usage: MethodUsage = (method_declaration as TypeVariableResolutionCapability).resolve_type_variables(self, arguments_types);
@@ -474,9 +474,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 	fn solve_type_from_outer_most_ref(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let mut r#ref: SymbolReference<ResolvedTypeDeclaration> = null;
 		let outer_most_ref: SymbolReference<ResolvedTypeDeclaration> = self.solve_type(&name.substring(0, &name.indexOf(".")));
-		if outer_most_ref != null && outer_most_ref.is_solved() && outer_most_ref.get_corresponding_declaration() instanceof JavaParserClassDeclaration {
+		if outer_most_ref != null && outer_most_ref.is_solved() && java::lang::instance_of::<JavaParserClassDeclaration>(outer_most_ref.get_corresponding_declaration()) {
 			r#ref = (outer_most_ref.get_corresponding_declaration() as JavaParserClassDeclaration).solve_type(&name.substring(name.indexOf(".") + 1));
-		} else if outer_most_ref != null && outer_most_ref.is_solved() && outer_most_ref.get_corresponding_declaration() instanceof JavaParserInterfaceDeclaration {
+		} else if outer_most_ref != null && outer_most_ref.is_solved() && java::lang::instance_of::<JavaParserInterfaceDeclaration>(outer_most_ref.get_corresponding_declaration()) {
 			r#ref = (outer_most_ref.get_corresponding_declaration() as JavaParserInterfaceDeclaration).solve_type(&name.substring(name.indexOf(".") + 1));
 		}
 		return r#ref;
@@ -487,9 +487,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 	fn solve_external_type_from_outer_most_ref(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let mut r#ref: SymbolReference<ResolvedTypeDeclaration> = null;
 		let outer_most_ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(&name.substring(0, &name.indexOf(".")));
-		if outer_most_ref != null && outer_most_ref.is_solved() && outer_most_ref.get_corresponding_declaration() instanceof JavaParserClassDeclaration {
+		if outer_most_ref != null && outer_most_ref.is_solved() && java::lang::instance_of::<JavaParserClassDeclaration>(outer_most_ref.get_corresponding_declaration()) {
 			r#ref = (outer_most_ref.get_corresponding_declaration() as JavaParserClassDeclaration).get_context().solve_type(&name.substring(name.indexOf(".") + 1));
-		} else if outer_most_ref != null && outer_most_ref.is_solved() && outer_most_ref.get_corresponding_declaration() instanceof JavaParserInterfaceDeclaration {
+		} else if outer_most_ref != null && outer_most_ref.is_solved() && java::lang::instance_of::<JavaParserInterfaceDeclaration>(outer_most_ref.get_corresponding_declaration()) {
 			r#ref = (outer_most_ref.get_corresponding_declaration() as JavaParserInterfaceDeclaration).get_context().solve_type(&name.substring(name.indexOf(".") + 1));
 		}
 		return r#ref;

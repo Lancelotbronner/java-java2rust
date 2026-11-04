@@ -72,7 +72,7 @@ impl<L, M, R> Triple {
 		if obj == self {
 			return true;
 		}
-		if obj instanceof Triple<?, ?, ?> {
+		if java::lang::instance_of::<Triple<?, ?, ?>>(obj) {
 			/* final */ let other: Triple<?, ?, ?> = obj as Triple<?, ?, ?>;
 			return Objects::equals(&self.get_left(), &other.get_left()) && Objects::equals(&self.get_middle(), &other.get_middle()) && Objects::equals(&self.get_right(), &other.get_right());
 		}

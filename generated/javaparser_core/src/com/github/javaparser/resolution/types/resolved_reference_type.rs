@@ -59,7 +59,7 @@ impl ResolvedReferenceType {
 		if o == null {
 			return false;
 		}
-		if o instanceof LazyType {
+		if java::lang::instance_of::<LazyType>(o) {
 			/* final */ let lazy_type: LazyType = o as LazyType;
 			if !lazy_type.is_reference_type() {
 				return false;
@@ -378,7 +378,7 @@ impl ResolvedReferenceType {
 				let this_param: ResolvedType = type_parameters_values.get(i);
 				let other_param: ResolvedType = other.type_parameters_values().get(i);
 				if !this_param.equals(other_param) {
-					if this_param instanceof ResolvedWildcard {
+					if java::lang::instance_of::<ResolvedWildcard>(this_param) {
 						let this_param_as_wildcard: ResolvedWildcard = this_param as ResolvedWildcard;
 						if this_param_as_wildcard.is_super() && other_param.is_assignable_by(&this_param_as_wildcard.get_bounded_type()?) {// ok
 						} else if this_param_as_wildcard.is_extends() && this_param_as_wildcard.get_bounded_type()?.is_assignable_by(other_param) {// ok
@@ -387,7 +387,7 @@ impl ResolvedReferenceType {
 							return false;
 						}
 					} else {
-						if this_param instanceof ResolvedTypeVariable && other_param instanceof ResolvedTypeVariable {
+						if java::lang::instance_of::<ResolvedTypeVariable>(this_param) && java::lang::instance_of::<ResolvedTypeVariable>(other_param) {
 							// Here we want to compare something like @{code C extends Comparable<C>} with @{code K
 							// extends Comparable<K>}
 							// we have to compare the type of the erased bound (in this example the type @{code
@@ -396,10 +396,10 @@ impl ResolvedReferenceType {
 							let other_bounds: List<ResolvedType> = other_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
 							return this_bounds.size() == other_bounds.size() && other_bounds.containsAll(this_bounds);
 						}
-						if !(this_param instanceof ResolvedTypeVariable) && other_param instanceof ResolvedTypeVariable {
+						if !(java::lang::instance_of::<ResolvedTypeVariable>(this_param)) && java::lang::instance_of::<ResolvedTypeVariable>(other_param) {
 							return self.compare_considering_variable_type_parameters(this_param, other_param as ResolvedTypeVariable);
 						}
-						if this_param instanceof ResolvedTypeVariable && !(other_param instanceof ResolvedTypeVariable) {
+						if java::lang::instance_of::<ResolvedTypeVariable>(this_param) && !(java::lang::instance_of::<ResolvedTypeVariable>(other_param)) {
 							return self.compare_considering_variable_type_parameters(other_param, this_param as ResolvedTypeVariable);
 						}
 						return false;

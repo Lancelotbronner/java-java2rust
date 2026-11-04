@@ -125,7 +125,7 @@ impl Helper {
 			return Optional::empty();
 		}
 		for i in ((level + 1)..(type.getArrayLevel() + 1)).rev() {
-			if !(r#type instanceof ArrayType) {
+			if !(java::lang::instance_of::<ArrayType>(r#type)) {
 				return Optional::empty();
 			}
 			r#type = (r#type as ArrayType).get_component_type();

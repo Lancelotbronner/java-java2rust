@@ -72,7 +72,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	/// work for JavaParser, Reflection and Javassist classes in the same way and not be specific to the three
 	/// implementations.
 	pub fn solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		if self.wrapped_node instanceof NodeWithTypeParameters<?> {
+		if java::lang::instance_of::<NodeWithTypeParameters<?>>(self.wrapped_node) {
 			let type_parameters: NodeList<TypeParameter> = (self.wrapped_node as NodeWithTypeParameters<?>).get_type_parameters();
 			for type_parameter in type_parameters {
 				if type_parameter.get_name().get_id().equals(name) {
@@ -82,38 +82,38 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		}
 		// Member classes & interfaces
 		for member in self.wrappedNode.get_members() {
-			if member instanceof TypeDeclaration {
+			if java::lang::instance_of::<TypeDeclaration>(member) {
 				let internal_type: TypeDeclaration<?> = member as TypeDeclaration<?>;
 				let prefix: String = internal_type.get_name().as_string() + ".";
 				if internal_type.get_name().get_id().equals(name) {
-					if internal_type instanceof ClassOrInterfaceDeclaration {
+					if java::lang::instance_of::<ClassOrInterfaceDeclaration>(internal_type) {
 						if (internal_type as ClassOrInterfaceDeclaration).is_interface() {
 							return SymbolReference::solved(JavaParserInterfaceDeclaration::new(internal_type as ClassOrInterfaceDeclaration, self.type_solver));
 						}
 						return SymbolReference::solved(JavaParserClassDeclaration::new(internal_type as ClassOrInterfaceDeclaration, self.type_solver));
 					}
-					if internal_type instanceof EnumDeclaration {
+					if java::lang::instance_of::<EnumDeclaration>(internal_type) {
 						return SymbolReference::solved(JavaParserEnumDeclaration::new(internal_type as EnumDeclaration, self.type_solver));
 					}
-					if internal_type instanceof AnnotationDeclaration {
+					if java::lang::instance_of::<AnnotationDeclaration>(internal_type) {
 						return SymbolReference::solved(JavaParserAnnotationDeclaration::new(internal_type as AnnotationDeclaration, self.type_solver));
 					}
-					if internal_type instanceof RecordDeclaration {
+					if java::lang::instance_of::<RecordDeclaration>(internal_type) {
 						return SymbolReference::solved(JavaParserRecordDeclaration::new(internal_type as RecordDeclaration, self.type_solver));
 					}
 					return Err(UnsupportedOperationException::new());
 				}
 				if name.startsWith(prefix) && name.length() > prefix.length() {
-					if internal_type instanceof ClassOrInterfaceDeclaration {
+					if java::lang::instance_of::<ClassOrInterfaceDeclaration>(internal_type) {
 						if (internal_type as ClassOrInterfaceDeclaration).is_interface() {
 							return JavaParserInterfaceDeclaration::new(internal_type as ClassOrInterfaceDeclaration, self.type_solver).solve_type(&name.substring(&prefix.length()))?;
 						}
 						return JavaParserClassDeclaration::new(internal_type as ClassOrInterfaceDeclaration, self.type_solver).solve_type(&name.substring(&prefix.length()))?;
 					}
-					if internal_type instanceof EnumDeclaration {
+					if java::lang::instance_of::<EnumDeclaration>(internal_type) {
 						return SymbolSolver::new(self.type_solver).solve_type_in_type(JavaParserEnumDeclaration::new(internal_type as EnumDeclaration, self.type_solver), &name.substring(&prefix.length()));
 					}
-					if internal_type instanceof AnnotationDeclaration {
+					if java::lang::instance_of::<AnnotationDeclaration>(internal_type) {
 						return SymbolReference::solved(JavaParserAnnotationDeclaration::new(internal_type as AnnotationDeclaration, self.type_solver));
 					}
 					return Err(UnsupportedOperationException::new());
@@ -124,7 +124,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	}
 
 	pub fn container_type(&self) -> java::util::Optional {
-		return self.wrapped_node.get_parent_node().filter(|parent_node| !(parent_node instanceof CompilationUnit)).map(|node| node.get_symbol_resolver()?.to_type_declaration(node));
+		return self.wrapped_node.get_parent_node().filter(|parent_node| !(java::lang::instance_of::<CompilationUnit>(parent_node))).map(|node| node.get_symbol_resolver()?.to_type_declaration(node));
 	}
 
 	pub fn get_fields_for_declared_variables(&self) -> java::util::List {
@@ -155,7 +155,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	pub fn get_declared_methods(&self) -> java::util::Set {
 		let methods: Set<ResolvedMethodDeclaration> = HashSet::new();
 		for member in self.wrapped_node.get_members() {
-			if member instanceof MethodDeclaration {
+			if java::lang::instance_of::<MethodDeclaration>(member) {
 				methods.add(JavaParserMethodDeclaration::new(member as MethodDeclaration, self.type_solver));
 			}
 		}
@@ -168,7 +168,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		// no duplicates in the members list.
 		let res: Set<ResolvedReferenceTypeDeclaration> = Collections::newSetFromMap(IdentityHashMap::new());
 		for member in self.wrappedNode.get_members() {
-			if member instanceof TypeDeclaration {
+			if java::lang::instance_of::<TypeDeclaration>(member) {
 				res.add(&JavaParserFacade::get(self.type_solver).get_type_declaration(member as TypeDeclaration));
 			}
 		}

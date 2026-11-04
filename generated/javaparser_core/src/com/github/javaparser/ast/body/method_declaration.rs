@@ -158,7 +158,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -174,7 +174,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -187,7 +187,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -472,7 +472,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -766,13 +766,13 @@ impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDe
 	}
 	fn get_signature(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::Signature { Signature::new(&self.get_name().get_identifier(), &self.get_parameters().stream().map(self::getTypeWithVarargsAsArray).map(self::stripGenerics).map(self::stripAnnotations).collect(&java::util::stream::Collectors::toList())) }
 	fn strip_annotations(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		if r#type instanceof NodeWithAnnotations {
+		if java::lang::instance_of::<NodeWithAnnotations>(r#type) {
 			(r#type as NodeWithAnnotations).set_annotations(NodeList::new());
 		}
 		return r#type;
 	}
 	fn strip_generics(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		if r#type instanceof NodeWithTypeArguments {
+		if java::lang::instance_of::<NodeWithTypeArguments>(r#type) {
 			(r#type as NodeWithTypeArguments).set_type_arguments(null as NodeList<Type>);
 		}
 		return r#type;
@@ -917,13 +917,13 @@ impl crate::com::github::javaparser::ast::body::method_declaration::MethodDeclar
 	     * https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.4
 	     */
 	fn is_public(&self) -> bool { self.has_modifier(Keyword::Public) || self.is_implicitly_public() }
-	fn is_implicitly_public(&self) -> bool { self.get_access_specifier() == AccessSpecifier::NONE && self.has_parent_node() && self.get_parent_node().get() instanceof ClassOrInterfaceDeclaration && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() }
+	fn is_implicitly_public(&self) -> bool { self.get_access_specifier() == AccessSpecifier::NONE && self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() }
 	/*
 	     * An interface method lacking a private, default, or static modifier is implicitly abstract.
 	     * https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.4
 	     */
 	fn is_abstract(&self) -> bool { super.is_abstract() || self.is_implicitly_abstract() }
-	fn is_implicitly_abstract(&self) -> bool { self.has_parent_node() && self.get_parent_node().get() instanceof ClassOrInterfaceDeclaration && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() && Arrays::asList(Keyword::STATIC, Keyword::DEFAULT, Keyword::PRIVATE).stream().noneMatch(|modifier| self.has_modifier(modifier)) }
+	fn is_implicitly_abstract(&self) -> bool { self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() && Arrays::asList(Keyword::STATIC, Keyword::DEFAULT, Keyword::PRIVATE).stream().noneMatch(|modifier| self.has_modifier(modifier)) }
 	fn is_native(&self) -> bool { self.has_modifier(Modifier::Keyword::NATIVE) }
 	fn is_synchronized(&self) -> bool { self.has_modifier(Modifier::Keyword::SYNCHRONIZED) }
 	fn is_default(&self) -> bool { self.has_modifier(Modifier::Keyword::DEFAULT) }

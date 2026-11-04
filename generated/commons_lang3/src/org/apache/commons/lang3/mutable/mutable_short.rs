@@ -101,7 +101,7 @@ impl MutableShort {
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if obj instanceof MutableShort {
+		if java::lang::instance_of::<MutableShort>(obj) {
 			return self.value == (obj as MutableShort).short_value();
 		}
 		return false;

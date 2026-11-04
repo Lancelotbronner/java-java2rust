@@ -58,21 +58,21 @@ impl Kept {
 	}
 
 	pub fn is_indent(&self) -> bool {
-		return self.element instanceof CsmIndent;
+		return java::lang::instance_of::<CsmIndent>(self.element);
 	}
 
 	pub fn is_unindent(&self) -> bool {
-		return self.element instanceof CsmUnindent;
+		return java::lang::instance_of::<CsmUnindent>(self.element);
 	}
 
 	pub fn is_token(&self) -> bool {
-		return self.element instanceof CsmToken;
+		return java::lang::instance_of::<CsmToken>(self.element);
 	}
 
 	pub fn is_primitive_type(&self) -> bool {
 		if self.is_child() {
 			let csm_child: CsmChild = self.element as CsmChild;
-			return csm_child.get_child() instanceof PrimitiveType;
+			return java::lang::instance_of::<PrimitiveType>(csm_child.get_child());
 		}
 		return false;
 	}

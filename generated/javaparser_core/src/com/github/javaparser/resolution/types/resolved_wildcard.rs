@@ -50,7 +50,7 @@ impl ResolvedWildcard {
 		if self == o {
 			return true;
 		}
-		if !(o instanceof ResolvedWildcard) {
+		if !(java::lang::instance_of::<ResolvedWildcard>(o)) {
 			return false;
 		}
 		let that: ResolvedWildcard = o as ResolvedWildcard;

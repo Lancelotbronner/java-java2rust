@@ -120,7 +120,7 @@ impl MutableDouble {
 	/// @param obj the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof MutableDouble && Double::doubleToLongBits((obj as MutableDouble).value) == Double::doubleToLongBits(self.value);
+		return java::lang::instance_of::<MutableDouble>(obj) && Double::doubleToLongBits((obj as MutableDouble).value) == Double::doubleToLongBits(self.value);
 	}
 
 	/// Returns the value of this MutableDouble as a float.

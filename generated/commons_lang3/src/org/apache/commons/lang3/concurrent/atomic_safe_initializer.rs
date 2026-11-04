@@ -143,7 +143,7 @@ impl crate::org::apache::commons::lang3::concurrent::atomic_safe_initializer::At
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
 						};
-						break 'try0 Err(if checked instanceof ConcurrentException { checked as ConcurrentException } else { ConcurrentException::new(checked) });
+						break 'try0 Err(if java::lang::instance_of::<ConcurrentException>(checked) { checked as ConcurrentException } else { ConcurrentException::new(checked) });
 					},
 					Err(_) => (),
 					Ok(_) => (),

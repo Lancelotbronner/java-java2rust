@@ -43,15 +43,15 @@ impl NameLogic {
 	/// Note that while most specific AST classes either always represent names or never represent names
 	/// there are exceptions as the FieldAccessExpr
 	pub fn is_a_name(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> bool {
-		if node instanceof FieldAccessExpr {
+		if java::lang::instance_of::<FieldAccessExpr>(node) {
 			let field_access_expr: FieldAccessExpr = node as FieldAccessExpr;
 			return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_a_name(&field_access_expr.get_scope());
 		}
-		return node instanceof SimpleName || node instanceof Name || node instanceof ClassOrInterfaceType || node instanceof NameExpr;
+		return java::lang::instance_of::<SimpleName>(node) || java::lang::instance_of::<Name>(node) || java::lang::instance_of::<ClassOrInterfaceType>(node) || java::lang::instance_of::<NameExpr>(node);
 	}
 
 	fn get_qualifier(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node {
-		if node instanceof FieldAccessExpr {
+		if java::lang::instance_of::<FieldAccessExpr>(node) {
 			let field_access_expr: FieldAccessExpr = node as FieldAccessExpr;
 			return field_access_expr.get_scope();
 		}
@@ -59,7 +59,7 @@ impl NameLogic {
 	}
 
 	fn get_right_most_name(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node {
-		if node instanceof FieldAccessExpr {
+		if java::lang::instance_of::<FieldAccessExpr>(node) {
 			let field_access_expr: FieldAccessExpr = node as FieldAccessExpr;
 			return field_access_expr.get_name();
 		}
@@ -331,7 +331,7 @@ impl NameLogic {
 			let scope_type_ref: SymbolReference<ResolvedTypeDeclaration> = JavaParserFactory::get_context(left_name, type_solver)?.solve_type(&NameLogic::name_as_string(left_name)?);
 			if scope_type_ref.is_solved() {
 				let scope_type: ResolvedTypeDeclaration = scope_type_ref.get_corresponding_declaration();
-				if scope_type instanceof ResolvedReferenceTypeDeclaration {
+				if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(scope_type) {
 					let scope_ref_type: ResolvedReferenceTypeDeclaration = scope_type.as_reference_type()?;
 					if scope_ref_type.get_all_methods().stream().anyMatch(|m| m.get_name().equals(right_name)) {
 						return NameCategory::EXPRESSION_NAME;
@@ -408,19 +408,19 @@ impl NameLogic {
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_package_name(name) {
 			return NameCategory::PACKAGE_NAME;
 		}
-		if name instanceof NameExpr {
+		if java::lang::instance_of::<NameExpr>(name) {
 			return NameCategory::EXPRESSION_NAME;
 		}
-		if name instanceof FieldAccessExpr {
+		if java::lang::instance_of::<FieldAccessExpr>(name) {
 			return NameCategory::EXPRESSION_NAME;
 		}
-		if name instanceof ClassOrInterfaceType {
+		if java::lang::instance_of::<ClassOrInterfaceType>(name) {
 			return NameCategory::TYPE_NAME;
 		}
-		if name.get_parent_node().isPresent() && name.get_parent_node().get() instanceof ClassOrInterfaceType {
+		if name.get_parent_node().isPresent() && java::lang::instance_of::<ClassOrInterfaceType>(name.get_parent_node().get()) {
 			return NameCategory::TYPE_NAME;
 		}
-		if name.get_parent_node().isPresent() && name.get_parent_node().get() instanceof FieldAccessExpr {
+		if name.get_parent_node().isPresent() && java::lang::instance_of::<FieldAccessExpr>(name.get_parent_node().get()) {
 			return NameCategory::EXPRESSION_NAME;
 		}
 		return Err(UnsupportedOperationException::new("Unable to classify category of name contained in " + name.get_parent_node().get().getClass().getSimpleName() + ". See " + name + " at " + name.get_range()));
@@ -611,23 +611,23 @@ impl NameLogic {
 		if !crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_a_name(name) {
 			return Err(IllegalArgumentException::new("A name was expected"));
 		}
-		if name instanceof Name {
+		if java::lang::instance_of::<Name>(name) {
 			return (name as Name).as_string();
 		}
-		if name instanceof SimpleName {
+		if java::lang::instance_of::<SimpleName>(name) {
 			return (name as SimpleName).get_identifier();
 		}
-		if name instanceof ClassOrInterfaceType {
+		if java::lang::instance_of::<ClassOrInterfaceType>(name) {
 			return (name as ClassOrInterfaceType).as_string();
 		}
-		if name instanceof FieldAccessExpr {
+		if java::lang::instance_of::<FieldAccessExpr>(name) {
 			let field_access_expr: FieldAccessExpr = name as FieldAccessExpr;
 			if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_a_name(&field_access_expr.get_scope()) {
 				return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::name_as_string(&field_access_expr.get_scope())? + "." + crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::name_as_string(&field_access_expr.get_name())?;
 			}
 			return Err(IllegalArgumentException::new());
 		}
-		if name instanceof NameExpr {
+		if java::lang::instance_of::<NameExpr>(name) {
 			return (name as NameExpr).get_name_as_string();
 		}
 		return Err(UnsupportedOperationException::new("Unknown type of name found: " + name + " (" + name.getClass().getCanonicalName() + ")"));

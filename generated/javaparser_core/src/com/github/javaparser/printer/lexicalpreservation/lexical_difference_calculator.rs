@@ -89,16 +89,16 @@ impl LexicalDifferenceCalculator {
 	}
 
 	fn calculated_syntax_model_for_node(&self, csm: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node: &crate::com::github::javaparser::ast::node::Node, elements: &java::util::List, change: &crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
-		if csm instanceof CsmSequence {
+		if java::lang::instance_of::<CsmSequence>(csm) {
 			let csm_sequence: CsmSequence = csm as CsmSequence;
 			csm_sequence.get_elements().forEach(|e| self.calculated_syntax_model_for_node(e, node, elements, change)?);
-		} else if csm instanceof CsmComment {// nothing to do
-		} else if csm instanceof CsmSingleReference {
+		} else if java::lang::instance_of::<CsmComment>(csm) {// nothing to do
+		} else if java::lang::instance_of::<CsmSingleReference>(csm) {
 			let csm_single_reference: CsmSingleReference = csm as CsmSingleReference;
 			let mut child: Node;
-			if change instanceof PropertyChange && (change as PropertyChange).get_property() == csm_single_reference.get_property() {
+			if java::lang::instance_of::<PropertyChange>(change) && (change as PropertyChange).get_property() == csm_single_reference.get_property() {
 				child = (change as PropertyChange).get_new_value() as Node;
-				if node instanceof LambdaExpr && child instanceof ExpressionStmt {
+				if java::lang::instance_of::<LambdaExpr>(node) && java::lang::instance_of::<ExpressionStmt>(child) {
 					// Same edge-case as in DefaultPrettyPrinterVisitor.visit(LambdaExpr, Void)
 					child = (child as ExpressionStmt).get_expression();
 				}
@@ -108,19 +108,19 @@ impl LexicalDifferenceCalculator {
 			if child != null {
 				elements.add(CsmChild::new(child));
 			}
-		} else if csm instanceof CsmNone {// nothing to do
-		} else if csm instanceof CsmToken {
+		} else if java::lang::instance_of::<CsmNone>(csm) {// nothing to do
+		} else if java::lang::instance_of::<CsmToken>(csm) {
 			elements.add(csm);
-		} else if csm instanceof CsmOrphanCommentsEnding {// nothing to do
-		} else if csm instanceof CsmList {
+		} else if java::lang::instance_of::<CsmOrphanCommentsEnding>(csm) {// nothing to do
+		} else if java::lang::instance_of::<CsmList>(csm) {
 			let csm_list: CsmList = csm as CsmList;
 			if csm_list.get_property().is_about_nodes() {
 				let raw_value: Object = change.get_value(&csm_list.get_property(), node);
 				let mut node_list: NodeList<?>;
-				if raw_value instanceof Optional {
+				if java::lang::instance_of::<Optional>(raw_value) {
 					let optional: Optional<?> = raw_value as Optional<?>;
 					if optional.isPresent() {
-						if !(optional.get() instanceof NodeList) {
+						if !(java::lang::instance_of::<NodeList>(optional.get())) {
 							return Err(IllegalStateException::new("Expected NodeList, found " + optional.get().getClass().getCanonicalName()));
 						}
 						node_list = optional.get() as NodeList<?>;
@@ -128,7 +128,7 @@ impl LexicalDifferenceCalculator {
 						node_list = NodeList::new();
 					}
 				} else {
-					if !(raw_value instanceof NodeList) {
+					if !(java::lang::instance_of::<NodeList>(raw_value)) {
 						return Err(IllegalStateException::new("Expected NodeList, found " + raw_value.getClass().getCanonicalName()));
 					}
 					node_list = raw_value as NodeList<?>;
@@ -158,7 +158,7 @@ impl LexicalDifferenceCalculator {
 								self.calculated_syntax_model_for_node(&csm_list.get_separator_pre(), node, elements, change)?;
 							}
 							let value: Object = it.next();
-							if value instanceof Modifier {
+							if java::lang::instance_of::<Modifier>(value) {
 								let modifier: Modifier = value as Modifier;
 								elements.add(CsmToken::new(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::LexicalDifferenceCalculator::to_token(modifier)?));
 							} else {
@@ -173,7 +173,7 @@ impl LexicalDifferenceCalculator {
 					self.calculated_syntax_model_for_node(&csm_list.get_following(), node, elements, change)?;
 				}
 			}
-		} else if csm instanceof CsmConditional {
+		} else if java::lang::instance_of::<CsmConditional>(csm) {
 			let csm_conditional: CsmConditional = csm as CsmConditional;
 			let satisfied: bool = change.evaluate(csm_conditional, node)?;
 			if satisfied {
@@ -181,47 +181,47 @@ impl LexicalDifferenceCalculator {
 			} else {
 				self.calculated_syntax_model_for_node(&csm_conditional.get_else_element(), node, elements, change)?;
 			}
-		} else if csm instanceof CsmIndent {
+		} else if java::lang::instance_of::<CsmIndent>(csm) {
 			elements.add(csm);
-		} else if csm instanceof CsmUnindent {
+		} else if java::lang::instance_of::<CsmUnindent>(csm) {
 			elements.add(csm);
-		} else if csm instanceof CsmAttribute {
+		} else if java::lang::instance_of::<CsmAttribute>(csm) {
 			let csm_attribute: CsmAttribute = csm as CsmAttribute;
 			let value: Object = change.get_value(&csm_attribute.get_property(), node);
 			let mut text: String = value.toString();
-			if value instanceof Stringable {
+			if java::lang::instance_of::<Stringable>(value) {
 				text = (value as Stringable).as_string();
 			}
 			elements.add(CsmToken::new(&csm_attribute.get_token_type(node, &value.toString(), text)?, text));
-		} else if (csm instanceof CsmString) && (node instanceof StringLiteralExpr) {
+		} else if (java::lang::instance_of::<CsmString>(csm)) && (java::lang::instance_of::<StringLiteralExpr>(node)) {
 			// contain the new value, otherwise the original/current value should be used.
-			if change instanceof PropertyChange {
+			if java::lang::instance_of::<PropertyChange>(change) {
 				elements.add(CsmToken::new(GeneratedJavaParserConstants.STRING_LITERAL, "\"" + (change as PropertyChange).get_new_value() + "\""));
 			} else {
 				elements.add(CsmToken::new(GeneratedJavaParserConstants.STRING_LITERAL, "\"" + (node as StringLiteralExpr).get_value() + "\""));
 			}
-		} else if (csm instanceof CsmString) && (node instanceof TextBlockLiteralExpr) {
+		} else if (java::lang::instance_of::<CsmString>(csm)) && (java::lang::instance_of::<TextBlockLiteralExpr>(node)) {
 			// Per https://openjdk.java.net/jeps/378#1--Line-terminators, any 'CRLF' and 'CR' are turned into 'LF'
 			// before interpreting the text
 			let eol: String = node.get_line_ending_style()?.to_string();
 			// FIXME: csm should be CsmTextBlock -- See also #2677
-			if change instanceof PropertyChange {
+			if java::lang::instance_of::<PropertyChange>(change) {
 				elements.add(CsmToken::new(GeneratedJavaParserConstants.TEXT_BLOCK_LITERAL, "\"\"\"" + eol + (change as PropertyChange).get_new_value() + "\"\"\""));
 			} else {
 				elements.add(CsmToken::new(GeneratedJavaParserConstants.TEXT_BLOCK_LITERAL, "\"\"\"" + eol + (node as TextBlockLiteralExpr).get_value() + "\"\"\""));
 			}
-		} else if (csm instanceof CsmChar) && (node instanceof CharLiteralExpr) {
-			if change instanceof PropertyChange {
+		} else if (java::lang::instance_of::<CsmChar>(csm)) && (java::lang::instance_of::<CharLiteralExpr>(node)) {
+			if java::lang::instance_of::<PropertyChange>(change) {
 				elements.add(CsmToken::new(GeneratedJavaParserConstants.CHAR, "'" + (change as PropertyChange).get_new_value() + "'"));
 			} else {
 				elements.add(CsmToken::new(GeneratedJavaParserConstants.CHAR, "'" + (node as CharLiteralExpr).get_value() + "'"));
 			}
-		} else if csm instanceof CsmMix {
+		} else if java::lang::instance_of::<CsmMix>(csm) {
 			let csm_mix: CsmMix = csm as CsmMix;
 			let mix_elements: List<CsmElement> = LinkedList::new();
 			csm_mix.get_elements().forEach(|e| self.calculated_syntax_model_for_node(e, node, mix_elements, change)?);
 			elements.add(CsmMix::new(mix_elements));
-		} else if csm instanceof CsmChild {
+		} else if java::lang::instance_of::<CsmChild>(csm) {
 			elements.add(csm);
 		} else {
 			return Err(UnsupportedOperationException::new("Not supported element type: " + csm.getClass().getSimpleName() + " " + csm));
@@ -283,7 +283,7 @@ impl LexicalDifferenceCalculator {
 	fn calculated_syntax_model_after_list_addition(&self, container: &crate::com::github::javaparser::ast::node::Node, observable_property: &ObservableProperty, index: i32, node_added: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
 		let csm: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
 		let raw_value: Object = observable_property.get_raw_value(container)?;
-		if !(raw_value instanceof NodeList) {
+		if !(java::lang::instance_of::<NodeList>(raw_value)) {
 			return Err(IllegalStateException::new("Expected NodeList, found " + raw_value.getClass().getCanonicalName()));
 		}
 		let node_list: NodeList<?> = raw_value as NodeList<?>;
@@ -294,7 +294,7 @@ impl LexicalDifferenceCalculator {
 	fn calculated_syntax_model_after_list_removal(&self, container: &crate::com::github::javaparser::ast::node::Node, observable_property: &ObservableProperty, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
 		let csm: CsmElement = ConcreteSyntaxModel::for_class(&container.getClass())?;
 		let raw_value: Object = observable_property.get_raw_value(container)?;
-		if !(raw_value instanceof NodeList) {
+		if !(java::lang::instance_of::<NodeList>(raw_value)) {
 			return Err(IllegalStateException::new("Expected NodeList, found " + raw_value.getClass().getCanonicalName()));
 		}
 		let node_list: NodeList<?> = raw_value as NodeList<?>;
@@ -334,7 +334,7 @@ impl CalculatedSyntaxModel {
 	}
 
 	fn remove_indentation_elements(&self) {
-		self.elements.removeIf(|el| el instanceof CsmIndent || el instanceof CsmUnindent);
+		self.elements.removeIf(|el| java::lang::instance_of::<CsmIndent>(el) || java::lang::instance_of::<CsmUnindent>(el));
 	}
 
 	pub fn hash_code(&self) -> i32 {
@@ -345,7 +345,7 @@ impl CalculatedSyntaxModel {
 		if other == null {
 			return false;
 		}
-		if !(other instanceof CalculatedSyntaxModel) {
+		if !(java::lang::instance_of::<CalculatedSyntaxModel>(other)) {
 			return false;
 		}
 		return self.elements.equals(other);
@@ -373,7 +373,7 @@ impl CsmChild {
 	         * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
 	         */
 	pub fn is_corresponding_element(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
-		return (text_element instanceof ChildTextElement) && (text_element as ChildTextElement).get_child() == self.get_child();
+		return (java::lang::instance_of::<ChildTextElement>(text_element)) && (text_element as ChildTextElement).get_child() == self.get_child();
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

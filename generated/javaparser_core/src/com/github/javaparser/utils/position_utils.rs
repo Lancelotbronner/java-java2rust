@@ -65,7 +65,7 @@ impl PositionUtils {
 	}
 
 	pub fn get_last_annotation(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		if node instanceof NodeWithAnnotations {
+		if java::lang::instance_of::<NodeWithAnnotations>(node) {
 			let annotations: NodeList<AnnotationExpr> = NodeList::node_list(&(node as NodeWithAnnotations<?>).get_annotations());
 			if annotations.is_empty() {
 				unimplemented!();
@@ -85,7 +85,7 @@ impl PositionUtils {
 	}
 
 	fn first_non_annotation_node(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
-		if node instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			// Modifiers appear before the class name --
 			let casted: ClassOrInterfaceDeclaration = node as ClassOrInterfaceDeclaration;
 			let earliest_modifier: Modifier = casted.get_modifiers().stream().filter(|modifier| modifier.has_range()).min(&Comparator::comparing(|o| o.get_range().get().begin)).orElse(null);
@@ -94,7 +94,7 @@ impl PositionUtils {
 			}
 			return earliest_modifier;
 		}
-		if node instanceof MethodDeclaration {
+		if java::lang::instance_of::<MethodDeclaration>(node) {
 			// Modifiers appear before the class name --
 			let casted: MethodDeclaration = node as MethodDeclaration;
 			let earliest_modifier: Modifier = casted.get_modifiers().stream().filter(|modifier| modifier.has_range()).min(&Comparator::comparing(|o| o.get_range().get().begin)).orElse(null);
@@ -103,7 +103,7 @@ impl PositionUtils {
 			}
 			return earliest_modifier;
 		}
-		if node instanceof FieldDeclaration {
+		if java::lang::instance_of::<FieldDeclaration>(node) {
 			// Modifiers appear before the class name --
 			let casted: FieldDeclaration = node as FieldDeclaration;
 			let earliest_modifier: Modifier = casted.get_modifiers().stream().filter(|modifier| modifier.has_range()).min(&Comparator::comparing(|o| o.get_range().get().begin)).orElse(null);
@@ -136,7 +136,7 @@ impl PositionUtils {
 		// // ... or both not within a CU (i.e. both are Optional.empty())
 		// return false;
 		// }
-		/* final */ let node_can_have_annotations: bool = container instanceof NodeWithAnnotations;
+		/* final */ let node_can_have_annotations: bool = java::lang::instance_of::<NodeWithAnnotations>(container);
 		// final boolean hasAnnotations = PositionUtils.getLastAnnotation(container) != null;
 		if !ignoring_annotations || PositionUtils::get_last_annotation(container) == null {
 			// No special consideration required - perform simple range check.

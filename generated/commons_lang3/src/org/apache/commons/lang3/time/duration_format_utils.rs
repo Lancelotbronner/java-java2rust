@@ -101,7 +101,7 @@ impl DurationFormatUtils {
 		let mut in_optional: bool = false;
 		for /* final */ token in tokens {
 			/* final */ let value: Object = token.get_value();
-			/* final */ let is_literal: bool = value instanceof StringBuilder;
+			/* final */ let is_literal: bool = java::lang::instance_of::<StringBuilder>(value);
 			/* final */ let count: i32 = token.get_count();
 			if optional_index != token.optionalIndex {
 				optional_index = token.optionalIndex;
@@ -407,7 +407,7 @@ impl DurationFormatUtils {
 				while start.get(Calendar::YEAR) != target {
 					days += start.getActualMaximum(Calendar::DAY_OF_YEAR) - start.get(Calendar::DAY_OF_YEAR);
 					// Not sure I grok why this is needed, but the brutal tests show it is
-					if start instanceof GregorianCalendar && start.get(Calendar::MONTH) == Calendar::FEBRUARY && start.get(Calendar::DAY_OF_MONTH) == 29 {
+					if java::lang::instance_of::<GregorianCalendar>(start) && start.get(Calendar::MONTH) == Calendar::FEBRUARY && start.get(Calendar::DAY_OF_MONTH) == 29 {
 						days += 1;
 					}
 					start.add(Calendar::YEAR, 1);
@@ -594,7 +594,7 @@ impl Token {
 	/// @param obj2 Object to consider equality of
 	/// @return boolean {@code true} if equal
 	pub fn equals(&self, obj2: &java::lang::Object) -> bool {
-		if obj2 instanceof Token {
+		if java::lang::instance_of::<Token>(obj2) {
 			/* final */ let tok2: Token = obj2 as Token;
 			if self.value.getClass() != tok2.value.getClass() {
 				return false;
@@ -602,10 +602,10 @@ impl Token {
 			if self.count != tok2.count {
 				return false;
 			}
-			if self.value instanceof StringBuilder {
+			if java::lang::instance_of::<StringBuilder>(self.value) {
 				return self.value.toString().equals(&tok2.value.toString());
 			}
-			if self.value instanceof Number {
+			if java::lang::instance_of::<Number>(self.value) {
 				return self.value.equals(tok2.value);
 			}
 			return self.value == tok2.value;

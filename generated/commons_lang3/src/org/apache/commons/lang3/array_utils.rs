@@ -963,7 +963,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[u16], element: u16) -> &[u16] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -4974,7 +4974,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[u16], element: u16) -> &[u16] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5082,7 +5082,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i64], element: i64) -> &[i64] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5109,7 +5109,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i16], element: i16) -> &[i16] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -7684,10 +7684,10 @@ impl ArrayUtils {
 		/* final */ let map: Map<Object, Object> = HashMap::new((array.length * 1.5) as i32);
 		for i in 0..array.length {
 			/* final */ let object: Object = array[i];
-			if object instanceof Entry<?, ?> {
+			if java::lang::instance_of::<Entry<?, ?>>(object) {
 				/* final */ let entry: Entry<?, ?> = object as Entry<?, ?>;
 				map.put(&entry.getKey(), &entry.getValue());
-			} else if object instanceof [Object; _] {
+			} else if java::lang::instance_of::<[Object; _]>(object) {
 				/* final */ let entry: [Object; _] = object as [Object; _];
 				if entry.length < 2 {
 					return Err(IllegalArgumentException::new("Array element " + i + ", '" + object + "', has a length less than 2"));

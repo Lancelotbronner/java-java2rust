@@ -19,7 +19,7 @@ impl IDKey {
 	/// @param other The other object to compare to
 	/// @return if the instances are for the same object
 	pub fn equals(&self, other: &java::lang::Object) -> bool {
-		if !(other instanceof IDKey) {
+		if !(java::lang::instance_of::<IDKey>(other)) {
 			return false;
 		}
 		/* final */ let id_key: IDKey = other as IDKey;

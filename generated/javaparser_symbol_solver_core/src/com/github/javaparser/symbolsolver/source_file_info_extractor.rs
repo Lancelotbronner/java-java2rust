@@ -93,15 +93,15 @@ impl SourceFileInfoExtractor {
 	}
 
 	fn solve(&mut self, node: &javaparser_core::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
-		if node instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			self.solve_type_decl(node as ClassOrInterfaceDeclaration)?;
-		} else if node instanceof Expression {
+		} else if java::lang::instance_of::<Expression>(node) {
 			let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node);
-			if parent_node instanceof ImportDeclaration || parent_node instanceof Expression || parent_node instanceof MethodDeclaration || parent_node instanceof PackageDeclaration {
+			if java::lang::instance_of::<ImportDeclaration>(parent_node) || java::lang::instance_of::<Expression>(parent_node) || java::lang::instance_of::<MethodDeclaration>(parent_node) || java::lang::instance_of::<PackageDeclaration>(parent_node) {
 				// skip
 				return;
 			}
-			if parent_node instanceof Statement || parent_node instanceof VariableDeclarator || parent_node instanceof SwitchEntry {
+			if java::lang::instance_of::<Statement>(parent_node) || java::lang::instance_of::<VariableDeclarator>(parent_node) || java::lang::instance_of::<SwitchEntry>(parent_node) {
 				let r0 = 'try0: {
 					let r#ref: ResolvedType = match JavaParserFacade::get(self.type_solver).get_type(node) {
 						Err(e) => break 'try0 Err(e),
@@ -130,7 +130,7 @@ impl SourceFileInfoExtractor {
 	}
 
 	fn solve_method_calls(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
-		if node instanceof MethodCallExpr {
+		if java::lang::instance_of::<MethodCallExpr>(node) {
 			self.out.println("  Line " + self.line_nr(node) + ") " + node + " ==> " + self.to_string(node as MethodCallExpr));
 		}
 		for child in node.get_child_nodes() {

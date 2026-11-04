@@ -791,9 +791,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final InstanceOfExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		n.getExpression().accept(this, arg);
-		printer.print(" instanceof ");
+		// D-JDK: Rust has no `instanceof`, so the assumed `java` crate is assumed to declare
+		// this free function — the same contract already stated for the `Add` operators on
+		// `String`. The operand sits in the call's own parentheses, so a compound expression
+		// stays one argument; the type prints as it would in source syntax (D1).
+		printer.print("java::lang::instance_of::<");
 		n.getType().accept(this, arg);
+		printer.print(">(");
+		n.getExpression().accept(this, arg);
+		printer.print(")");
 	}
 
 	@Override
@@ -995,7 +1001,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					|| resolved instanceof JavaParserTypePatternDeclaration) {
 				//TODO: Get their values and add later
 				// A pattern variable (`o instanceof String s`) has nowhere to be bound by the printed
-				// `instanceof`, so its uses print bare like a local's: the real gap is the pattern
+				// type-only test, so its uses print bare like a local's: the real gap is the pattern
 				// print itself, not something to report once per use.
 				printer.print(name);
 			} else {

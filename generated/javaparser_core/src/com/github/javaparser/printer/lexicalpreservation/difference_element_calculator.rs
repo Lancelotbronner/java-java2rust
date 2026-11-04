@@ -12,25 +12,25 @@ struct DifferenceElementCalculator {
 
 impl DifferenceElementCalculator {
 	fn matching(a: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, b: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
-		if a instanceof CsmChild {
-			if b instanceof CsmChild {
+		if java::lang::instance_of::<CsmChild>(a) {
+			if java::lang::instance_of::<CsmChild>(b) {
 				let child_a: CsmChild = a as CsmChild;
 				let child_b: CsmChild = b as CsmChild;
 				return child_a.get_child().equals(&child_b.get_child());
 			}
-			if b instanceof CsmToken {
+			if java::lang::instance_of::<CsmToken>(b) {
 				return false;
 			}
-			if b instanceof CsmIndent {
+			if java::lang::instance_of::<CsmIndent>(b) {
 				return false;
 			}
-			if b instanceof CsmUnindent {
+			if java::lang::instance_of::<CsmUnindent>(b) {
 				return false;
 			}
 			return Err(UnsupportedOperationException::new(a.getClass().getSimpleName() + " " + b.getClass().getSimpleName()));
 		}
-		if a instanceof CsmToken {
-			if b instanceof CsmToken {
+		if java::lang::instance_of::<CsmToken>(a) {
+			if java::lang::instance_of::<CsmToken>(b) {
 				// fix #2382:
 				// Tokens are described by their type AND their content
 				// and TokenContentCalculator. By using .equals(), all
@@ -39,22 +39,22 @@ impl DifferenceElementCalculator {
 				let child_b: CsmToken = b as CsmToken;
 				return child_a.equals(child_b);
 			}
-			if b instanceof CsmChild {
+			if java::lang::instance_of::<CsmChild>(b) {
 				return false;
 			}
-			if b instanceof CsmIndent {
+			if java::lang::instance_of::<CsmIndent>(b) {
 				return false;
 			}
-			if b instanceof CsmUnindent {
+			if java::lang::instance_of::<CsmUnindent>(b) {
 				return false;
 			}
 			return Err(UnsupportedOperationException::new(a.getClass().getSimpleName() + " " + b.getClass().getSimpleName()));
 		}
-		if a instanceof CsmIndent {
-			return b instanceof CsmIndent;
+		if java::lang::instance_of::<CsmIndent>(a) {
+			return java::lang::instance_of::<CsmIndent>(b);
 		}
-		if a instanceof CsmUnindent {
-			return b instanceof CsmUnindent;
+		if java::lang::instance_of::<CsmUnindent>(a) {
+			return java::lang::instance_of::<CsmUnindent>(b);
 		}
 		return Err(UnsupportedOperationException::new(a.getClass().getSimpleName() + " " + b.getClass().getSimpleName()));
 	}
@@ -62,7 +62,7 @@ impl DifferenceElementCalculator {
 	/// Remove from the difference all the elements related to indentation.
 	/// This is mainly intended for test purposes.
 	fn remove_indentation_elements(elements: &java::util::List) {
-		elements.removeIf(|el| el.get_element() instanceof CsmIndent || el.get_element() instanceof CsmUnindent);
+		elements.removeIf(|el| java::lang::instance_of::<CsmIndent>(el.get_element()) || java::lang::instance_of::<CsmUnindent>(el.get_element()));
 	}
 
 	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::DifferenceElementCalculator {
@@ -70,27 +70,27 @@ impl DifferenceElementCalculator {
 	}
 
 	fn replacement(&self, a: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, b: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
-		if a instanceof CsmIndent || b instanceof CsmIndent || a instanceof CsmUnindent || b instanceof CsmUnindent {
+		if java::lang::instance_of::<CsmIndent>(a) || java::lang::instance_of::<CsmIndent>(b) || java::lang::instance_of::<CsmUnindent>(a) || java::lang::instance_of::<CsmUnindent>(b) {
 			return false;
 		}
-		if a instanceof CsmChild {
-			if b instanceof CsmChild {
+		if java::lang::instance_of::<CsmChild>(a) {
+			if java::lang::instance_of::<CsmChild>(b) {
 				let child_a: CsmChild = a as CsmChild;
 				let child_b: CsmChild = b as CsmChild;
 				return child_a.get_child().getClass().equals(&child_b.get_child().getClass());
 			}
-			if b instanceof CsmToken {
+			if java::lang::instance_of::<CsmToken>(b) {
 				return false;
 			}
 			return Err(UnsupportedOperationException::new(a.getClass().getSimpleName() + " " + b.getClass().getSimpleName()));
 		}
-		if a instanceof CsmToken {
-			if b instanceof CsmToken {
+		if java::lang::instance_of::<CsmToken>(a) {
+			if java::lang::instance_of::<CsmToken>(b) {
 				let child_a: CsmToken = a as CsmToken;
 				let child_b: CsmToken = b as CsmToken;
 				return child_a.get_token_type() == child_b.get_token_type();
 			}
-			if b instanceof CsmChild {
+			if java::lang::instance_of::<CsmChild>(b) {
 				return false;
 			}
 		}
@@ -102,7 +102,7 @@ impl DifferenceElementCalculator {
 		let positions: List<ChildPositionInfo> = ArrayList::new();
 		for i in 0..calculated_syntax_model.elements.size() {
 			let element: CsmElement = calculated_syntax_model.elements.get(i);
-			if element instanceof CsmChild {
+			if java::lang::instance_of::<CsmChild>(element) {
 				positions.add(ChildPositionInfo::new(&(element as CsmChild).get_child(), i));
 			}
 		}
@@ -172,10 +172,10 @@ impl DifferenceElementCalculator {
 
 	fn consider_removal(&self, node_text_for_child: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, elements: &java::util::List) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for el in node_text_for_child.get_elements() {
-			if el instanceof ChildTextElement {
+			if java::lang::instance_of::<ChildTextElement>(el) {
 				let cte: ChildTextElement = el as ChildTextElement;
 				self.consider_removal(&LexicalPreservingPrinter::get_or_create_node_text(&cte.get_child()), elements)?;
-			} else if el instanceof TokenTextElement {
+			} else if java::lang::instance_of::<TokenTextElement>(el) {
 				let tte: TokenTextElement = el as TokenTextElement;
 				elements.add(Removed::new(CsmToken::new(&tte.get_token_kind(), &tte.get_text())));
 			} else {
@@ -186,9 +186,9 @@ impl DifferenceElementCalculator {
 
 	fn consider_removal(&self, removed_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, mut original_index: i32, elements: &java::util::List) -> i32 {
 		let mut dealt_with: bool = false;
-		if removed_element instanceof CsmChild {
+		if java::lang::instance_of::<CsmChild>(removed_element) {
 			let removed_child: CsmChild = removed_element as CsmChild;
-			if removed_child.get_child() instanceof Type && removed_child.get_child().get_parent_node().isPresent() && removed_child.get_child().get_parent_node().get() instanceof VariableDeclarator {
+			if java::lang::instance_of::<Type>(removed_child.get_child()) && removed_child.get_child().get_parent_node().isPresent() && java::lang::instance_of::<VariableDeclarator>(removed_child.get_child().get_parent_node().get()) {
 				let node_text_for_child: NodeText = LexicalPreservingPrinter::get_or_create_node_text(&removed_child.get_child());
 				self.consider_removal(node_text_for_child, elements)?;
 				original_index += 1;
@@ -231,7 +231,7 @@ impl DifferenceElementCalculator {
 			} else {
 				let next_original: CsmElement = original.elements.get(original_index);
 				let next_after: CsmElement = after.elements.get(after_index);
-				if (next_original instanceof CsmMix) && (next_after instanceof CsmMix) {
+				if (java::lang::instance_of::<CsmMix>(next_original)) && (java::lang::instance_of::<CsmMix>(next_after)) {
 					// If sub-elements are identical, mark everything as kept
 					if (next_after as CsmMix).get_elements().equals(&(next_original as CsmMix).get_elements()) {
 						// No reason to deal with a reshuffled, we are just going to keep everything as it is
@@ -281,7 +281,7 @@ impl DifferenceElementCalculator {
 	}
 
 	fn cost(&self, elements: &java::util::List) -> i64 {
-		return elements.stream().filter(|e| !(e instanceof Kept)).count();
+		return elements.stream().filter(|e| !(java::lang::instance_of::<Kept>(e))).count();
 	}
 }
 
@@ -298,7 +298,7 @@ impl ChildPositionInfo {
 	}
 
 	pub fn equals(&self, other: &java::lang::Object) -> bool {
-		if other == null || !(other instanceof ChildPositionInfo) {
+		if other == null || !(java::lang::instance_of::<ChildPositionInfo>(other)) {
 			return false;
 		}
 		let cpi: ChildPositionInfo = other as ChildPositionInfo;

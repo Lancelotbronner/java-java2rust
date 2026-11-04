@@ -284,7 +284,7 @@ impl NormalCompletionVisitor {
 					return Err(IllegalStateException::new("Found AST node without a parent in subtree of Statement"));
 				}
 				let parent_node: Node = maybe_parent_node.get();
-				if parent_node instanceof SwitchStmt || parent_node instanceof WhileStmt || parent_node instanceof DoStmt || parent_node instanceof ForStmt || parent_node instanceof ForEachStmt {
+				if java::lang::instance_of::<SwitchStmt>(parent_node) || java::lang::instance_of::<WhileStmt>(parent_node) || java::lang::instance_of::<DoStmt>(parent_node) || java::lang::instance_of::<ForStmt>(parent_node) || java::lang::instance_of::<ForEachStmt>(parent_node) {
 					if parent_node == statement {
 						return true;
 					} else {

@@ -190,7 +190,7 @@ impl ExtendedMessageFormat {
 		if !super.equals(obj) {
 			return false;
 		}
-		if !(obj instanceof ExtendedMessageFormat) {
+		if !(java::lang::instance_of::<ExtendedMessageFormat>(obj)) {
 			return false;
 		}
 		/* final */ let other: ExtendedMessageFormat = obj as ExtendedMessageFormat;

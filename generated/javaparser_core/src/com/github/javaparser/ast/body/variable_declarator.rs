@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -144,7 +144,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -157,7 +157,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -450,7 +450,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -741,7 +741,7 @@ impl Anon {
 	pub fn property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {
 		if property == ObservableProperty::TYPE {
 			let vd: VariableDeclarator = VariableDeclarator;
-			if vd.get_parent_node().isPresent() && vd.get_parent_node().get() instanceof NodeWithVariables {
+			if vd.get_parent_node().isPresent() && java::lang::instance_of::<NodeWithVariables>(vd.get_parent_node().get()) {
 				let node_with_variables: NodeWithVariables<?> = vd.get_parent_node().get() as NodeWithVariables<?>;
 				// We calculate the value the property will assume after the change will be completed
 				let current_max_common_type: Optional<Type> = node_with_variables.get_maximum_common_type();

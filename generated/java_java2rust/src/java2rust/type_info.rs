@@ -43,14 +43,14 @@ impl TypeInfo {
 	/// /// Runs this item's type-level analysis. The item's statics, methods,
 	/// /// and fields must have been analyzed already.
 	pub fn analyze(&mut self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		if item.java instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java) {
 			if d.is_interface() {
 				self.analyze_interface(item, d, transpiler);
 			}else {self.analyze_class(item, transpiler);
 			}
-		} else if item.java instanceof EnumDeclaration {
+		} else if java::lang::instance_of::<EnumDeclaration>(item.java) {
 			self.analyze_enum(item, transpiler);
-		} else if item.java instanceof RecordDeclaration {
+		} else if java::lang::instance_of::<RecordDeclaration>(item.java) {
 			self.analyze_record(item, transpiler);
 		}
 	}
@@ -59,7 +59,7 @@ impl TypeInfo {
 	fn instance_methods(item: &crate::java2rust::rust_item::RustItem) -> java::util::List {
 		let list: List<MethodInfo> = ArrayList::new();
 		for m in item.methods {
-			if m instanceof MethodInfo && !rm.java.is_static() {
+			if java::lang::instance_of::<MethodInfo>(m) && !rm.java.is_static() {
 				list.add(rm);
 			}
 		}
@@ -74,7 +74,7 @@ impl TypeInfo {
 		let mut sup: Optional<ResolvedClassDeclaration> = crate::java2rust::type_info::TypeInfo::superclass(decl);
 		while sup.isPresent() && !sup.get().get_qualified_name().equals("java.lang.Object") {
 			let item: RustItem = transpiler.registry.item(&sup.get().get_id());
-			if !(item != null && item.java instanceof ClassOrInterfaceDeclaration) || d.is_interface() {
+			if !(item != null && java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java)) || d.is_interface() {
 				break;
 			}
 			list.add(item);
@@ -85,13 +85,13 @@ impl TypeInfo {
 
 	/// /// The direct superclass declaration (`java.lang.Object` may still match).
 	fn superclass(c: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
-		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| d instanceof ResolvedClassDeclaration);
+		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| java::lang::instance_of::<ResolvedClassDeclaration>(d));
 	}
 
 	/// /// D-T12-1: true for member (in a class/enum/record body) or local
 	/// /// (in a method body) class declarations — i.e. not a top-level decl.
 	fn nested(d: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) -> bool {
-		return !(d.get_parent_node().orElse(null) instanceof CompilationUnit);
+		return !(java::lang::instance_of::<CompilationUnit>(d.get_parent_node().orElse(null)));
 	}
 
 	/// /// True if some other class in the same package extends this one (transitively).
@@ -100,7 +100,7 @@ impl TypeInfo {
 			if other == item {
 				continue;
 			}
-			if other.java instanceof ClassOrInterfaceDeclaration && !d.is_interface() {
+			if java::lang::instance_of::<ClassOrInterfaceDeclaration>(other.java) && !d.is_interface() {
 				// does not count as a subclass.
 				if crate::java2rust::type_info::TypeInfo::nested(d) {
 					continue;

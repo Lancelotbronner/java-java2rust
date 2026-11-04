@@ -690,67 +690,67 @@ impl ToStringStyle {
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @param detail    output detail or not.
 	fn append_internal(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, detail: bool) {
-		if crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(value instanceof Number || value instanceof Boolean || value instanceof Character) {
+		if crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(java::lang::instance_of::<Number>(value) || java::lang::instance_of::<Boolean>(value) || java::lang::instance_of::<Character>(value)) {
 			self.append_cyclic_object(buffer, field_name, value);
 			return;
 		}
 		crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(value);
 		let r0 = 'try0: {
-			if value instanceof Collection<?> {
+			if java::lang::instance_of::<Collection<?>>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as Collection<?>);
 				} else {
 					self.append_summary_size(buffer, field_name, &(value as Collection<?>).size());
 				}
-			} else if value instanceof Map<?, ?> {
+			} else if java::lang::instance_of::<Map<?, ?>>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as Map<?, ?>);
 				} else {
 					self.append_summary_size(buffer, field_name, &(value as Map<?, ?>).size());
 				}
-			} else if value instanceof [i64; _] {
+			} else if java::lang::instance_of::<[i64; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i64; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i64; _]);
 				}
-			} else if value instanceof [i32; _] {
+			} else if java::lang::instance_of::<[i32; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i32; _]);
 				}
-			} else if value instanceof [i16; _] {
+			} else if java::lang::instance_of::<[i16; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i16; _]);
 				}
-			} else if value instanceof [i8; _] {
+			} else if java::lang::instance_of::<[i8; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
-			} else if value instanceof [char; _] {
+			} else if java::lang::instance_of::<[char; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [char; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [char; _]);
 				}
-			} else if value instanceof [f64; _] {
+			} else if java::lang::instance_of::<[f64; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [f64; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [f64; _]);
 				}
-			} else if value instanceof [f32; _] {
+			} else if java::lang::instance_of::<[f32; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [f32; _]);
 				}
-			} else if value instanceof [bool; _] {
+			} else if java::lang::instance_of::<[bool; _]>(value) {
 				if detail {
 					self.append_detail(buffer, field_name, value as [bool; _]);
 				} else {
@@ -1464,11 +1464,11 @@ impl JsonToStringStyle {
 			self.append_null_text(buffer, field_name);
 			return;
 		}
-		if value instanceof String || value instanceof Character {
+		if java::lang::instance_of::<String>(value) || java::lang::instance_of::<Character>(value) {
 			self.append_value_as_string(buffer, &value.toString());
 			return;
 		}
-		if value instanceof Number || value instanceof Boolean {
+		if java::lang::instance_of::<Number>(value) || java::lang::instance_of::<Boolean>(value) {
 			buffer.append(value);
 			return;
 		}

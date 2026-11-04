@@ -253,19 +253,19 @@ impl GeneratedJavaParserBase {
 
 	/// Workaround for rather complex ambiguity that lambda's create
 	fn generate_lambda(&self, ret: &mut crate::com::github::javaparser::ast::expr::expression::Expression, lambda_body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::expr::expression::Expression {
-		if ret instanceof EnclosedExpr {
+		if java::lang::instance_of::<EnclosedExpr>(ret) {
 			let inner: Expression = (ret as EnclosedExpr).get_inner();
 			let id: SimpleName = (inner as NameExpr).get_name();
 			let params: NodeList<Parameter> = self.add(NodeList::new(), Parameter::new(&id.get_token_range().orElse(null), NodeList::new(), NodeList::new(), UnknownType::new(), false, NodeList::new(), id));
 			ret = LambdaExpr::new(&self.range(ret, lambda_body), params, lambda_body, true);
-		} else if ret instanceof NameExpr {
+		} else if java::lang::instance_of::<NameExpr>(ret) {
 			let id: SimpleName = (ret as NameExpr).get_name();
 			let params: NodeList<Parameter> = self.add(NodeList::new(), Parameter::new(&ret.get_token_range().orElse(null), NodeList::new(), NodeList::new(), UnknownType::new(), false, NodeList::new(), id));
 			ret = LambdaExpr::new(&self.range(ret, lambda_body), params, lambda_body, false);
-		} else if ret instanceof LambdaExpr {
+		} else if java::lang::instance_of::<LambdaExpr>(ret) {
 			(ret as LambdaExpr).set_body(lambda_body)?;
 			self.propagate_range_growth_on_right(ret, lambda_body);
-		} else if ret instanceof CastExpr {
+		} else if java::lang::instance_of::<CastExpr>(ret) {
 			let cast_expr: CastExpr = ret as CastExpr;
 			let inner: Expression = self.generate_lambda(&cast_expr.get_expression(), lambda_body)?;
 			cast_expr.set_expression(inner)?;

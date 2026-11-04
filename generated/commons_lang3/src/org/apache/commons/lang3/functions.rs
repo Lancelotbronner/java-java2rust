@@ -250,7 +250,7 @@ impl Functions {
 	pub fn rethrow(throwable: &java::lang::Throwable) -> java::lang::RuntimeException {
 		Objects::requireNonNull(throwable, "throwable");
 		ExceptionUtils::throw_unchecked(throwable)?;
-		if throwable instanceof IOException {
+		if java::lang::instance_of::<IOException>(throwable) {
 			return Err(UncheckedIOException::new(throwable as IOException));
 		}
 		return Err(UndeclaredThrowableException::new(throwable));

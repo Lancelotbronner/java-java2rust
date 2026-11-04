@@ -23,7 +23,7 @@ impl JavassistTypeParameter {
 		if self == o {
 			return true;
 		}
-		if !(o instanceof ResolvedTypeParameterDeclaration) {
+		if !(java::lang::instance_of::<ResolvedTypeParameterDeclaration>(o)) {
 			return false;
 		}
 		let that: ResolvedTypeParameterDeclaration = o as ResolvedTypeParameterDeclaration;
@@ -50,10 +50,10 @@ impl JavassistTypeParameter {
 	}
 
 	pub fn get_container_qualified_name(&self) -> java::lang::String {
-		if self.container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return (self.container as ResolvedReferenceTypeDeclaration).get_qualified_name();
 		}
-		if self.container instanceof ResolvedMethodLikeDeclaration {
+		if java::lang::instance_of::<ResolvedMethodLikeDeclaration>(self.container) {
 			return (self.container as ResolvedMethodLikeDeclaration).get_qualified_name();
 		}
 		return Err(UnsupportedOperationException::new());
@@ -80,7 +80,7 @@ impl JavassistTypeParameter {
 	}
 
 	pub fn container_type(&self) -> java::util::Optional {
-		if self.container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return Optional::of(self.container as ResolvedReferenceTypeDeclaration);
 		}
 		return Optional::empty();

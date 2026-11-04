@@ -101,7 +101,7 @@ impl MutableInt {
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if obj instanceof MutableInt {
+		if java::lang::instance_of::<MutableInt>(obj) {
 			return self.value == (obj as MutableInt).int_value();
 		}
 		return false;

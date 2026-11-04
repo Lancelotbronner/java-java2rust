@@ -34,7 +34,7 @@ impl ReflectionClassAdapter {
 			return Optional::empty();
 		}
 		let super_type: Type = self.clazz.getGenericSuperclass();
-		if super_type instanceof ParameterizedType {
+		if java::lang::instance_of::<ParameterizedType>(super_type) {
 			let parameterized_type: ParameterizedType = super_type as ParameterizedType;
 			let type_parameters: List<ResolvedType> = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
 			return Optional::of(ReferenceTypeImpl::new(ReflectionClassDeclaration::new(&self.clazz.getSuperclass(), self.type_solver), type_parameters));
@@ -45,7 +45,7 @@ impl ReflectionClassAdapter {
 	pub fn get_interfaces(&self) -> java::util::List {
 		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
 		for super_interface in self.clazz.getGenericInterfaces() {
-			if super_interface instanceof ParameterizedType {
+			if java::lang::instance_of::<ParameterizedType>(super_interface) {
 				let parameterized_type: ParameterizedType = super_interface as ParameterizedType;
 				let type_parameters: List<ResolvedType> = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
 				interfaces.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new((super_interface as ParameterizedType).getRawType() as Class<?>, self.type_solver), type_parameters));
@@ -134,10 +134,10 @@ impl ReflectionClassAdapter {
 	}
 
 	pub fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		if r#type instanceof NullType {
+		if java::lang::instance_of::<NullType>(r#type) {
 			return true;
 		}
-		if r#type instanceof LambdaArgumentTypePlaceholder {
+		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(r#type) {
 			return self.is_functional_interface();
 		}
 		if r#type.is_array() {
@@ -149,7 +149,7 @@ impl ReflectionClassAdapter {
 		if r#type.describe().equals(&self.type_declaration.get_qualified_name()) {
 			return true;
 		}
-		if r#type instanceof ReferenceTypeImpl {
+		if java::lang::instance_of::<ReferenceTypeImpl>(r#type) {
 			let other_type_declaration: ReferenceTypeImpl = r#type as ReferenceTypeImpl;
 			if other_type_declaration.get_type_declaration().isPresent() {
 				return other_type_declaration.get_type_declaration().get().can_be_assigned_to(self.type_declaration);

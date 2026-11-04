@@ -101,7 +101,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		if self == o {
 			return true;
 		}
-		if !(o instanceof JavaParserTypeParameter) {
+		if !(java::lang::instance_of::<JavaParserTypeParameter>(o)) {
 			return false;
 		}
 		let that: JavaParserTypeParameter = o as JavaParserTypeParameter;
@@ -116,35 +116,35 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool { self.is_assignable_by(ReferenceTypeImpl::new(other))? }
 	fn get_container_qualified_name(&self) -> java::lang::String {
 		let container: ResolvedTypeParametrizable = self.get_container()?;
-		if container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(container) {
 			return (container as ResolvedReferenceTypeDeclaration).get_qualified_name();
 		}
-		if container instanceof JavaParserConstructorDeclaration {
+		if java::lang::instance_of::<JavaParserConstructorDeclaration>(container) {
 			return (container as JavaParserConstructorDeclaration).get_qualified_signature();
 		}
 		return (container as JavaParserMethodDeclaration).get_qualified_signature();
 	}
 	fn get_container_id(&self) -> java::lang::String {
 		let container: ResolvedTypeParametrizable = self.get_container()?;
-		if container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(container) {
 			return (container as ResolvedReferenceTypeDeclaration).get_id();
 		}
-		if container instanceof JavaParserConstructorDeclaration {
+		if java::lang::instance_of::<JavaParserConstructorDeclaration>(container) {
 			return (container as JavaParserConstructorDeclaration).get_qualified_signature();
 		}
 		return (container as JavaParserMethodDeclaration).get_qualified_signature();
 	}
 	fn get_container(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable {
 		let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.wrapped_node);
-		if parent_node instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(parent_node) {
 			let jp_type_declaration: ClassOrInterfaceDeclaration = parent_node as ClassOrInterfaceDeclaration;
 			return JavaParserFacade::get(self.type_solver).get_type_declaration(jp_type_declaration);
 		}
-		if parent_node instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(parent_node) {
 			let jp_record_declaration: RecordDeclaration = parent_node as RecordDeclaration;
 			return JavaParserFacade::get(self.type_solver).get_type_declaration(jp_record_declaration);
 		}
-		if parent_node instanceof ConstructorDeclaration {
+		if java::lang::instance_of::<ConstructorDeclaration>(parent_node) {
 			let jp_constructor_declaration: ConstructorDeclaration = parent_node as ConstructorDeclaration;
 			let jp_type_declaration: Optional<ClassOrInterfaceDeclaration> = jp_constructor_declaration.find_ancestor(ClassOrInterfaceDeclaration.class);
 			if jp_type_declaration.isPresent() {
@@ -192,7 +192,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	fn to_string(&self) -> java::lang::String { "JPTypeParameter(" + self.wrapped_node.get_name() + ", bounds=" + self.wrapped_node.get_type_bound() + ")" }
 	fn container_type(&self) -> java::util::Optional {
 		let container: ResolvedTypeParametrizable = self.get_container()?;
-		if container instanceof ResolvedReferenceTypeDeclaration {
+		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(container) {
 			return Optional::of(container as ResolvedReferenceTypeDeclaration);
 		}
 		return Optional::empty();

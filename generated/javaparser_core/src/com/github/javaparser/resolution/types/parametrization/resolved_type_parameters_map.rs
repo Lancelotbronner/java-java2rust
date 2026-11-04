@@ -15,7 +15,7 @@ impl ResolvedTypeParametersMap {
 		if self == o {
 			return true;
 		}
-		if !(o instanceof ResolvedTypeParametersMap) {
+		if !(java::lang::instance_of::<ResolvedTypeParametersMap>(o)) {
 			return false;
 		}
 		let that: ResolvedTypeParametersMap = o as ResolvedTypeParametersMap;

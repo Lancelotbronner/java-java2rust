@@ -637,21 +637,21 @@ impl HashCodeBuilder {
 	/// the array to add to the {@code hashCode}
 	fn append_array(&mut self, object: &java::lang::Object) {
 		// This handles multidimensional arrays
-		if object instanceof [i64; _] {
+		if java::lang::instance_of::<[i64; _]>(object) {
 			self.append(object as [i64; _]);
-		} else if object instanceof [i32; _] {
+		} else if java::lang::instance_of::<[i32; _]>(object) {
 			self.append(object as [i32; _]);
-		} else if object instanceof [i16; _] {
+		} else if java::lang::instance_of::<[i16; _]>(object) {
 			self.append(object as [i16; _]);
-		} else if object instanceof [char; _] {
+		} else if java::lang::instance_of::<[char; _]>(object) {
 			self.append(object as [char; _]);
-		} else if object instanceof [i8; _] {
+		} else if java::lang::instance_of::<[i8; _]>(object) {
 			self.append(object as [i8; _]);
-		} else if object instanceof [f64; _] {
+		} else if java::lang::instance_of::<[f64; _]>(object) {
 			self.append(object as [f64; _]);
-		} else if object instanceof [f32; _] {
+		} else if java::lang::instance_of::<[f32; _]>(object) {
 			self.append(object as [f32; _]);
-		} else if object instanceof [bool; _] {
+		} else if java::lang::instance_of::<[bool; _]>(object) {
 			self.append(object as [bool; _]);
 		} else {
 			// Not an array of primitives
@@ -682,7 +682,7 @@ impl HashCodeBuilder {
 		if self == obj {
 			return true;
 		}
-		if !(obj instanceof HashCodeBuilder) {
+		if !(java::lang::instance_of::<HashCodeBuilder>(obj)) {
 			return false;
 		}
 		/* final */ let other: HashCodeBuilder = obj as HashCodeBuilder;

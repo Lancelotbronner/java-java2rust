@@ -40,17 +40,17 @@ impl TypeOwnerStrategy {
 	/// @param node the node to analyze
 	/// @return the Type node, or null if not found or not in a type context
 	fn find_type_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		if node instanceof Type {
+		if java::lang::instance_of::<Type>(node) {
 			return node as Type;
 		}
 		// Search ancestors, but stop at boundaries
 		let mut current: Node = node;
 		while current != null {
-			if current instanceof Type {
+			if java::lang::instance_of::<Type>(current) {
 				return current as Type;
 			}
 			// Stop at boundaries that indicate we're not in a type context
-			if current instanceof BodyDeclaration || current instanceof ExpressionStmt {
+			if java::lang::instance_of::<BodyDeclaration>(current) || java::lang::instance_of::<ExpressionStmt>(current) {
 				unimplemented!();
 			}
 			current = current.get_parent_node().orElse(null);
@@ -93,15 +93,15 @@ impl TypeOwnerStrategy {
 	/// @return the owner if this context applies
 	fn check_variable_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Local variable declaration
-		if parent instanceof VariableDeclarationExpr {
+		if java::lang::instance_of::<VariableDeclarationExpr>(parent) {
 			return Optional::of(parent);
 		}
 		// Field declaration
-		if parent instanceof FieldDeclaration {
+		if java::lang::instance_of::<FieldDeclaration>(parent) {
 			return Optional::of(parent);
 		}
 		// Enum constant declaration
-		if parent instanceof EnumConstantDeclaration {
+		if java::lang::instance_of::<EnumConstantDeclaration>(parent) {
 			return Optional::of(parent);
 		}
 		return Optional::empty();
@@ -113,11 +113,11 @@ impl TypeOwnerStrategy {
 	/// @return the owner if this context applies
 	fn check_parameter_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Method/constructor parameter
-		if parent instanceof Parameter {
+		if java::lang::instance_of::<Parameter>(parent) {
 			return Optional::of(parent);
 		}
 		// Receiver parameter (e.g., void method(MyClass MyClass.this))
-		if parent instanceof ReceiverParameter {
+		if java::lang::instance_of::<ReceiverParameter>(parent) {
 			return Optional::of(parent);
 		}
 		return Optional::empty();
@@ -129,7 +129,7 @@ impl TypeOwnerStrategy {
 	/// @return the owner if this context applies
 	fn check_method_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Method return type
-		if parent instanceof MethodDeclaration {
+		if java::lang::instance_of::<MethodDeclaration>(parent) {
 			let method: MethodDeclaration = parent as MethodDeclaration;
 			// Verify that current is actually the return type (not a parameter type)
 			if current.equals(&method.get_type()) || self.is_ancestor_of(&method.get_type(), current) {
@@ -137,14 +137,14 @@ impl TypeOwnerStrategy {
 			}
 		}
 		// Annotation member declaration
-		if parent instanceof AnnotationMemberDeclaration {
+		if java::lang::instance_of::<AnnotationMemberDeclaration>(parent) {
 			let member: AnnotationMemberDeclaration = parent as AnnotationMemberDeclaration;
 			if current.equals(&member.get_type()) || self.is_ancestor_of(&member.get_type(), current) {
 				return Optional::of(parent);
 			}
 		}
 		// Constructor declaration
-		if parent instanceof ConstructorDeclaration {
+		if java::lang::instance_of::<ConstructorDeclaration>(parent) {
 			return Optional::of(parent);
 		}
 		return Optional::empty();
@@ -156,7 +156,7 @@ impl TypeOwnerStrategy {
 	/// @return the owner if this context applies
 	fn check_class_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Class or interface declaration
-		if parent instanceof ClassOrInterfaceDeclaration {
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(parent) {
 			let class_decl: ClassOrInterfaceDeclaration = parent as ClassOrInterfaceDeclaration;
 			// Check extends clause
 			if self.is_in_type_list(&class_decl.get_extended_types(), current) {
@@ -172,7 +172,7 @@ impl TypeOwnerStrategy {
 			}
 		}
 		// Record declaration (Java 14+)
-		if parent instanceof RecordDeclaration {
+		if java::lang::instance_of::<RecordDeclaration>(parent) {
 			let record_decl: RecordDeclaration = parent as RecordDeclaration;
 			// Check implements clause
 			if self.is_in_type_list(&record_decl.get_implemented_types(), current) {
@@ -180,7 +180,7 @@ impl TypeOwnerStrategy {
 			}
 		}
 		// Enum declaration
-		if parent instanceof EnumDeclaration {
+		if java::lang::instance_of::<EnumDeclaration>(parent) {
 			let enum_decl: EnumDeclaration = parent as EnumDeclaration;
 			// Check implements clause
 			if self.is_in_type_list(&enum_decl.get_implemented_types(), current) {
@@ -196,7 +196,7 @@ impl TypeOwnerStrategy {
 	/// @return the owner if this context applies
 	fn check_expression_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Cast expression: (String) obj
-		if parent instanceof CastExpr {
+		if java::lang::instance_of::<CastExpr>(parent) {
 			let cast: CastExpr = parent as CastExpr;
 			// Verify current is the cast type
 			if current.equals(&cast.get_type()) || self.is_ancestor_of(&cast.get_type(), current) {
@@ -205,7 +205,7 @@ impl TypeOwnerStrategy {
 			}
 		}
 		// Instanceof expression: obj instanceof String
-		if parent instanceof InstanceOfExpr {
+		if java::lang::instance_of::<InstanceOfExpr>(parent) {
 			let instance_of: InstanceOfExpr = parent as InstanceOfExpr;
 			// Verify current is the type being checked
 			if current.equals(&instance_of.get_type()) || self.is_ancestor_of(&instance_of.get_type(), current) {
@@ -214,7 +214,7 @@ impl TypeOwnerStrategy {
 			}
 		}
 		// Record pattern expression
-		if parent instanceof RecordPatternExpr {
+		if java::lang::instance_of::<RecordPatternExpr>(parent) {
 			let pattern: RecordPatternExpr = parent as RecordPatternExpr;
 			if current.equals(&pattern.get_type()?) || self.is_ancestor_of(&pattern.get_type()?, current) {
 				return Optional::of(parent);
@@ -229,7 +229,7 @@ impl TypeOwnerStrategy {
 	/// @return the owner if this context applies
 	fn check_statement_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Explicit constructor invocation: this(...), super(...)
-		if parent instanceof ExplicitConstructorInvocationStmt {
+		if java::lang::instance_of::<ExplicitConstructorInvocationStmt>(parent) {
 			return Optional::of(parent);
 		}
 		return Optional::empty();

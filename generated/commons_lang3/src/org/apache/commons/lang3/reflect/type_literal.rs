@@ -66,7 +66,7 @@ impl<T> TypeLiteral {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof TypeLiteral) {
+		if !(java::lang::instance_of::<TypeLiteral>(obj)) {
 			return false;
 		}
 		/* final */ let other: TypeLiteral<?> = obj as TypeLiteral<?>;

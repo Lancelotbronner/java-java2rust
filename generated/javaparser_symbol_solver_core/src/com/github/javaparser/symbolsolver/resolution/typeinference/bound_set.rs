@@ -63,11 +63,11 @@ impl BoundSet {
 	fn find_pair_same_as(&self, condition: &java::util::function::Predicate) -> java::util::Optional {
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
-			if bi instanceof SameAsBound {
+			if java::lang::instance_of::<SameAsBound>(bi) {
 				let si: SameAsBound = bi as SameAsBound;
 				for j in i + 1..self.bounds.size() {
 					let bj: Bound = self.bounds.get(j);
-					if bj instanceof SameAsBound {
+					if java::lang::instance_of::<SameAsBound>(bj) {
 						let sj: SameAsBound = bj as SameAsBound;
 						let pair: Pair<SameAsBound, SameAsBound> = Pair<SameAsBound, SameAsBound>::new(si, sj);
 						if condition.test(pair) {
@@ -88,11 +88,11 @@ impl BoundSet {
 		let mut current_value: T = initial_value;
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
-			if bi instanceof SameAsBound {
+			if java::lang::instance_of::<SameAsBound>(bi) {
 				let si: SameAsBound = bi as SameAsBound;
 				for j in i + 1..self.bounds.size() {
 					let bj: Bound = self.bounds.get(j);
-					if bj instanceof SameAsBound {
+					if java::lang::instance_of::<SameAsBound>(bj) {
 						let sj: SameAsBound = bj as SameAsBound;
 						current_value = processor.process(si, sj, current_value);
 					}
@@ -106,11 +106,11 @@ impl BoundSet {
 		let mut current_value: T = initial_value;
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
-			if bi instanceof SameAsBound {
+			if java::lang::instance_of::<SameAsBound>(bi) {
 				let si: SameAsBound = bi as SameAsBound;
 				for j in i + 1..self.bounds.size() {
 					let bj: Bound = self.bounds.get(j);
-					if bj instanceof SubtypeOfBound {
+					if java::lang::instance_of::<SubtypeOfBound>(bj) {
 						let sj: SubtypeOfBound = bj as SubtypeOfBound;
 						current_value = processor.process(si, sj, current_value);
 					}
@@ -124,11 +124,11 @@ impl BoundSet {
 		let mut current_value: T = initial_value;
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
-			if bi instanceof SubtypeOfBound {
+			if java::lang::instance_of::<SubtypeOfBound>(bi) {
 				let si: SubtypeOfBound = bi as SubtypeOfBound;
 				for j in i + 1..self.bounds.size() {
 					let bj: Bound = self.bounds.get(j);
-					if bj instanceof SubtypeOfBound {
+					if java::lang::instance_of::<SubtypeOfBound>(bj) {
 						let sj: SubtypeOfBound = bj as SubtypeOfBound;
 						current_value = processor.process(si, sj, current_value);
 					}
@@ -329,7 +329,7 @@ impl BoundSet {
 			}
 			return current_constraint_set;
 		}, new_constraints_set);
-		for b in self.bounds.stream().filter(|b| b instanceof CapturesBound).collect(&Collectors::toList()) {
+		for b in self.bounds.stream().filter(|b| java::lang::instance_of::<CapturesBound>(b)).collect(&Collectors::toList()) {
 			let captures_bound: CapturesBound = b as CapturesBound;
 			return Err(UnsupportedOperationException::new());
 		// Let P1, ..., Pn represent the type parameters of G and let B1, ..., Bn represent the bounds of these type
@@ -383,7 +383,7 @@ impl BoundSet {
 	}
 
 	pub fn contains_false(&self) -> bool {
-		return self.bounds.stream().anyMatch(|it| it instanceof FalseBound);
+		return self.bounds.stream().anyMatch(|it| java::lang::instance_of::<FalseBound>(it));
 	}
 
 	fn all_inference_variables(&self) -> java::util::Set {
@@ -415,7 +415,7 @@ impl BoundSet {
 	fn there_is_some_j_such_thatβequal_alpha_j(&self, alphas: &java::util::Set, beta: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool {
 		for alpha_j in alphas {
 			for b in self.bounds {
-				if b instanceof SameAsBound {
+				if java::lang::instance_of::<SameAsBound>(b) {
 					let same_as_bound: SameAsBound = b as SameAsBound;
 					if same_as_bound.get_s().equals(alpha_j) && same_as_bound.get_t().equals(beta) {
 						return true;
@@ -486,12 +486,12 @@ impl BoundSet {
 		}
 		let dependencies: List<VariableDependency> = LinkedList::new();
 		for b in self.bounds {
-			if b instanceof CapturesBound {
+			if java::lang::instance_of::<CapturesBound>(b) {
 				return Err(UnsupportedOperationException::new());
 			}
 		}
 		for b in self.bounds {
-			if b instanceof CapturesBound {
+			if java::lang::instance_of::<CapturesBound>(b) {
 				return Err(UnsupportedOperationException::new());
 			}
 		}
@@ -631,7 +631,7 @@ impl BoundSet {
 
 	fn appear_in_left_part_of_capture(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool {
 		for b in self.bounds {
-			if b instanceof CapturesBound {
+			if java::lang::instance_of::<CapturesBound>(b) {
 				let captures_bound: CapturesBound = b as CapturesBound;
 				if captures_bound.get_inference_variables().contains(inference_variable) {
 					return true;

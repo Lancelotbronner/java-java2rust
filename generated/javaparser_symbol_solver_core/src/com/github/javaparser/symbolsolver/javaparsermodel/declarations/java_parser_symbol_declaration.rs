@@ -33,7 +33,7 @@ impl JavaParserSymbolDeclaration {
 			if node == parameter {
 				return pos;
 			}
-			if node instanceof Parameter {
+			if java::lang::instance_of::<Parameter>(node) {
 				pos += 1;
 			}
 		}

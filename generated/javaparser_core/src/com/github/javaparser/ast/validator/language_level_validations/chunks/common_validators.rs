@@ -17,7 +17,7 @@ impl CommonValidators {
 		super(SimpleValidator::new(ClassOrInterfaceDeclaration.class, |n| !n.is_interface() && n.get_extended_types().size() > 1, |n, reporter| reporter.report(&n.get_extended_types(1), "A class cannot extend more than one other class.")), SimpleValidator::new(ClassOrInterfaceDeclaration.class, |n| n.is_interface() && !n.get_implemented_types().is_empty(), |n, reporter| reporter.report(&n.get_implemented_types(0), "An interface cannot implement other interfaces.")), SingleNodeTypeValidator::new(ClassOrInterfaceDeclaration.class, |n, reporter| {
 			if n.is_interface() {
 				n.get_members().for_each(|mem| {
-					if mem instanceof InitializerDeclaration {
+					if java::lang::instance_of::<InitializerDeclaration>(mem) {
 						reporter.report(mem, "An interface cannot have initializers.");
 					}
 				});
@@ -25,10 +25,10 @@ impl CommonValidators {
 		}), SingleNodeTypeValidator::new(AssignExpr.class, |n, reporter| {
 			// https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.26
 			let mut target: Expression = n.get_target();
-			while target instanceof EnclosedExpr {
+			while java::lang::instance_of::<EnclosedExpr>(target) {
 				target = (target as EnclosedExpr).get_inner();
 			}
-			if target instanceof NameExpr || target instanceof ArrayAccessExpr || target instanceof FieldAccessExpr {
+			if java::lang::instance_of::<NameExpr>(target) || java::lang::instance_of::<ArrayAccessExpr>(target) || java::lang::instance_of::<FieldAccessExpr>(target) {
 				return;
 			}
 			reporter.report(&n.get_target(), "Illegal left hand side of an assignment.");

@@ -185,7 +185,7 @@ impl DefaultCacheStats {
 	}
 
 	pub fn equals(&self, object: &java::lang::Object) -> bool {
-		if object instanceof CacheStats {
+		if java::lang::instance_of::<CacheStats>(object) {
 			let other: CacheStats = object as CacheStats;
 			return self.hit_count == other.hit_count() && self.miss_count == other.miss_count() && self.load_success_count == other.load_success_count() && self.load_exception_count == other.load_exception_count() && self.total_load_time == other.total_load_time() && self.eviction_count == other.eviction_count();
 		}

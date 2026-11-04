@@ -236,8 +236,8 @@ impl Difference {
 					self.apply_added_diff_element(diff_element as Added);
 				} else {
 					let original_element: TextElement = self.original_elements.get(self.original_index);
-					let original_element_is_child: bool = original_element instanceof ChildTextElement;
-					let original_element_is_token: bool = original_element instanceof TokenTextElement;
+					let original_element_is_child: bool = java::lang::instance_of::<ChildTextElement>(original_element);
+					let original_element_is_token: bool = java::lang::instance_of::<TokenTextElement>(original_element);
 					if diff_element.is_kept() {
 						self.apply_kept_diff_element(diff_element as Kept, original_element, original_element_is_child, original_element_is_token)?;
 					} else if diff_element.is_removed() {
@@ -407,7 +407,7 @@ impl Difference {
 		removed.get_token_type()? == (original_element as TokenTextElement).get_token_kind() || ((original_element as TokenTextElement).get_token().get_category()?.is_end_of_line() && removed.is_new_line())) {
 			self.node_text.remove_element(self.original_index);
 			self.diff_index += 1;
-		} else if (removed.is_white_space_not_eol() || removed.get_element() instanceof CsmIndent || removed.get_element() instanceof CsmUnindent) && original_element.is_space_or_tab() {
+		} else if (removed.is_white_space_not_eol() || java::lang::instance_of::<CsmIndent>(removed.get_element()) || java::lang::instance_of::<CsmUnindent>(removed.get_element())) && original_element.is_space_or_tab() {
 			// remove the current space
 			self.node_text.remove_element(self.original_index);
 		} else if original_element_is_token && original_element.is_white_space_or_comment() {
@@ -426,7 +426,7 @@ impl Difference {
 			} else {
 				return Err(UnsupportedOperationException::new("removed " + removed.get_element() + " vs " + original_element));
 			}
-		} else if removed.is_white_space() || removed.get_element() instanceof CsmIndent || removed.get_element() instanceof CsmUnindent {
+		} else if removed.is_white_space() || java::lang::instance_of::<CsmIndent>(removed.get_element()) || java::lang::instance_of::<CsmUnindent>(removed.get_element()) {
 			self.diff_index += 1;
 		} else if original_element.is_white_space() {
 			self.original_index += 1;
@@ -487,7 +487,7 @@ impl Difference {
 	fn apply_kept_diff_element(&mut self, kept: &crate::com::github::javaparser::printer::lexicalpreservation::kept::Kept, original_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, original_element_is_child: bool, original_element_is_token: bool) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if original_element.is_comment() {
 			self.original_index += 1;
-		} else if kept.is_child() && (kept.get_element() as CsmChild).get_child() instanceof Comment {
+		} else if kept.is_child() && java::lang::instance_of::<Comment>((kept.get_element() as CsmChild).get_child()) {
 			self.diff_index += 1;
 		} else if kept.is_child() && original_element_is_child {
 			self.diff_index += 1;
@@ -589,7 +589,7 @@ impl Difference {
 	     */
 	fn is_array_type(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
 		let csm_elem: CsmElement = element.get_element();
-		return csm_elem instanceof CsmChild && (csm_elem as CsmChild).get_child() instanceof ArrayType;
+		return java::lang::instance_of::<CsmChild>(csm_elem) && java::lang::instance_of::<ArrayType>((csm_elem as CsmChild).get_child());
 	}
 
 	/*
@@ -784,7 +784,7 @@ impl Difference {
 			let elements: List<TextElement> = self.process_indentation(self.indentation, &self.original_elements.subList(0, self.original_index - 1));
 			let next_is_right_brace: bool = self.next_is_right_brace(self.original_index);
 			for e in elements {
-				if !next_is_right_brace && e instanceof TokenTextElement && self.original_elements.get(self.original_index).is_token(&(e as TokenTextElement).get_token_kind()) {
+				if !next_is_right_brace && java::lang::instance_of::<TokenTextElement>(e) && self.original_elements.get(self.original_index).is_token(&(e as TokenTextElement).get_token_kind()) {
 					self.original_index += 1;
 				} else {
 					self.node_text.add_element({ let original_index_ = self.original_index; self.original_index += 1; original_index_ }, e);
@@ -875,7 +875,7 @@ impl Difference {
 	     */
 	fn is_followed_by_unindent(&self, diff_elements: &java::util::List, diff_index: i32) -> bool {
 		let next_index_value: i32 = diff_index + 1;
-		return (next_index_value) < diff_elements.size() && diff_elements.get(next_index_value).is_added() && diff_elements.get(next_index_value).get_element() instanceof CsmUnindent;
+		return (next_index_value) < diff_elements.size() && diff_elements.get(next_index_value).is_added() && java::lang::instance_of::<CsmUnindent>(diff_elements.get(next_index_value).get_element());
 	}
 
 	fn adjust_indentation(&self, indentation: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {

@@ -37,7 +37,7 @@ impl JavaParserMethodDeclaration {
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		if javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.wrapped_node) instanceof ObjectCreationExpr {
+		if java::lang::instance_of::<ObjectCreationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.wrapped_node)) {
 			let parent_node: ObjectCreationExpr = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.wrapped_node) as ObjectCreationExpr;
 			return JavaParserAnonymousClassDeclaration::new(parent_node, self.type_solver);
 		}

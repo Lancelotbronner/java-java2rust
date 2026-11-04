@@ -19,7 +19,7 @@ impl CsmOrphanCommentsEnding {
 		let mut finding_comments: bool = true;
 		while finding_comments && comments_at_end < everything.size() {
 			let last: Node = everything.get(everything.size() - 1 - comments_at_end);
-			finding_comments = (last instanceof Comment);
+			finding_comments = (java::lang::instance_of::<Comment>(last));
 			if finding_comments {
 				comments_at_end += 1;
 			}

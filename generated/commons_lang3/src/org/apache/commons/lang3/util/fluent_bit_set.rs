@@ -126,7 +126,7 @@ impl FluentBitSet {
 		if self == obj {
 			return true;
 		}
-		if !(obj instanceof FluentBitSet) {
+		if !(java::lang::instance_of::<FluentBitSet>(obj)) {
 			return false;
 		}
 		/* final */ let other: FluentBitSet = obj as FluentBitSet;

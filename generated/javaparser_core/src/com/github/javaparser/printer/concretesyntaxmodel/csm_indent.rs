@@ -14,7 +14,7 @@ impl CsmIndent {
 	     * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
 	     */
 	pub fn is_corresponding_element(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
-		return (text_element instanceof TokenTextElement) && (text_element as TokenTextElement).is_space_or_tab();
+		return (java::lang::instance_of::<TokenTextElement>(text_element)) && (text_element as TokenTextElement).is_space_or_tab();
 	}
 
 	pub fn hash_code(&self) -> i32 {
@@ -22,7 +22,7 @@ impl CsmIndent {
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof CsmIndent;
+		return java::lang::instance_of::<CsmIndent>(obj);
 	}
 }
 

@@ -227,16 +227,16 @@ impl StrBuilder {
 		if seq == null {
 			return self.append_null();
 		}
-		if seq instanceof StrBuilder {
+		if java::lang::instance_of::<StrBuilder>(seq) {
 			return self.append(seq as StrBuilder);
 		}
-		if seq instanceof StringBuilder {
+		if java::lang::instance_of::<StringBuilder>(seq) {
 			return self.append(seq as StringBuilder);
 		}
-		if seq instanceof StringBuffer {
+		if java::lang::instance_of::<StringBuffer>(seq) {
 			return self.append(seq as StringBuffer);
 		}
-		if seq instanceof CharBuffer {
+		if java::lang::instance_of::<CharBuffer>(seq) {
 			return self.append(seq as CharBuffer);
 		}
 		return self.append(&seq.toString());
@@ -292,7 +292,7 @@ impl StrBuilder {
 		if obj == null {
 			return self.append_null();
 		}
-		if obj instanceof CharSequence {
+		if java::lang::instance_of::<CharSequence>(obj) {
 			return self.append(obj as CharSequence);
 		}
 		return self.append(&obj.toString());
@@ -977,13 +977,13 @@ impl StrBuilder {
 	/// @since 3.4
 	/// @see #readFrom(Readable)
 	pub fn append_to(&self, appendable: &java::lang::Appendable) /* thrown(java.io.IOException) */ {
-		if appendable instanceof Writer {
+		if java::lang::instance_of::<Writer>(appendable) {
 			(appendable as Writer).write(self.buffer, 0, self.size);
-		} else if appendable instanceof StringBuilder {
+		} else if java::lang::instance_of::<StringBuilder>(appendable) {
 			(appendable as StringBuilder).append(self.buffer, 0, self.size);
-		} else if appendable instanceof StringBuffer {
+		} else if java::lang::instance_of::<StringBuffer>(appendable) {
 			(appendable as StringBuffer).append(self.buffer, 0, self.size);
-		} else if appendable instanceof CharBuffer {
+		} else if java::lang::instance_of::<CharBuffer>(appendable) {
 			(appendable as CharBuffer).put(self.buffer, 0, self.size);
 		} else {
 			appendable.append(self);
@@ -1383,7 +1383,7 @@ impl StrBuilder {
 	/// @param obj  the object to check, null returns false
 	/// @return true if the builders contain the same characters in the same order
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		return obj instanceof StrBuilder && self.equals(obj as StrBuilder);
+		return java::lang::instance_of::<StrBuilder>(obj) && self.equals(obj as StrBuilder);
 	}
 
 	/// Checks the contents of this builder against another to see if they
@@ -1930,7 +1930,7 @@ impl StrBuilder {
 	/// @see #appendTo(Appendable)
 	pub fn read_from(&mut self, readable: &java::lang::Readable) -> i32 {
 		/* final */ let old_size: i32 = self.size;
-		if readable instanceof Reader {
+		if java::lang::instance_of::<Reader>(readable) {
 			/* final */ let r: Reader = readable as Reader;
 			self.ensure_capacity(self.size + 1);
 			let mut read: i32;
@@ -1938,7 +1938,7 @@ impl StrBuilder {
 				self.size += read;
 				self.ensure_capacity(self.size + 1);
 			}
-		} else if readable instanceof CharBuffer {
+		} else if java::lang::instance_of::<CharBuffer>(readable) {
 			/* final */ let cb: CharBuffer = readable as CharBuffer;
 			/* final */ let remaining: i32 = cb.remaining();
 			self.ensure_capacity(self.size + remaining);

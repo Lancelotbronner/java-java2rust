@@ -20,11 +20,11 @@ impl ListReplacementChange {
 	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		if property == self.observable_property {
 			let mut current_raw_value: Object = NoChange::new().get_value(property, node);
-			if current_raw_value instanceof Optional {
+			if java::lang::instance_of::<Optional>(current_raw_value) {
 				let optional: Optional<?> = current_raw_value as Optional<?>;
 				current_raw_value = optional.orElse(null);
 			}
-			if !(current_raw_value instanceof NodeList) {
+			if !(java::lang::instance_of::<NodeList>(current_raw_value)) {
 				return Err(IllegalStateException::new("Expected NodeList, found " + current_raw_value.getClass().getCanonicalName()));
 			}
 			let current_node_list: NodeList<Node> = current_raw_value as NodeList<Node>;

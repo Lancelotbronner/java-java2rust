@@ -112,7 +112,7 @@ impl crate::com::github::javaparser::ast::node::Node for UnaryExpr {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::ast::node::Node for UnaryExpr {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -141,7 +141,7 @@ impl crate::com::github::javaparser::ast::node::Node for UnaryExpr {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -408,7 +408,7 @@ impl crate::com::github::javaparser::ast::node::Node for UnaryExpr {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -811,7 +811,7 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for Unary
 	     * Verify if the parent node is an assignment context.
 	     */
 	fn appears_in_assignment_context(&self) -> bool {
-		if self.get_parent_node().isPresent() && self.get_parent_node().get() instanceof Expression {
+		if self.get_parent_node().isPresent() && java::lang::instance_of::<Expression>(self.get_parent_node().get()) {
 			return (self.get_parent_node().get() as Expression).is_assignment_context();
 		}
 		return false;
@@ -826,7 +826,7 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for Unary
 	     * Verify if the parent node is an invocation context.
 	     */
 	fn appears_in_invocation_context(&self) -> bool {
-		if self.get_parent_node().isPresent() && self.get_parent_node().get() instanceof Expression {
+		if self.get_parent_node().isPresent() && java::lang::instance_of::<Expression>(self.get_parent_node().get()) {
 			return (self.get_parent_node().get() as Expression).is_invocation_context();
 		}
 		return false;
@@ -847,7 +847,7 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for Unary
 	     * a<T>.m() ==> false because the type argument is not elided
 	     */
 	fn elides_type_arguments(&self) -> bool {
-		if !(self.has_scope() && self instanceof NodeWithTypeArguments) {
+		if !(self.has_scope() && java::lang::instance_of::<NodeWithTypeArguments>(self)) {
 			return true;
 		}
 		let scope: Expression = (self as NodeWithOptionalScope).get_scope().get() as Expression;

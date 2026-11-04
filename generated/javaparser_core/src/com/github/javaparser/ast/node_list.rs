@@ -242,7 +242,7 @@ impl<N> NodeList {
 
 	/// @see java.util.List#remove(java.lang.Object)
 	pub fn remove(&self, o: &java::lang::Object) -> bool {
-		if o instanceof Node {
+		if java::lang::instance_of::<Node>(o) {
 			return self.remove(o as Node);
 		}
 		return false;

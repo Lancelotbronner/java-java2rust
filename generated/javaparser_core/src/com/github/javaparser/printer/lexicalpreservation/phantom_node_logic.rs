@@ -17,7 +17,7 @@ impl PhantomNodeLogic {
 		if self.is_phantom_node_cache.containsKey(node) {
 			return self.is_phantom_node_cache.get(node);
 		}
-		if node instanceof UnknownType {
+		if java::lang::instance_of::<UnknownType>(node) {
 			return true;
 		}
 		let res: bool = (node.get_parent_node().isPresent() && node.get_parent_node().get().has_range() && node.has_range() && !node.get_parent_node().get().get_range().get().contains(&node.get_range().get()) || crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::PhantomNodeLogic::in_phantom_node(node, self.LEVELS_TO_EXPLORE));

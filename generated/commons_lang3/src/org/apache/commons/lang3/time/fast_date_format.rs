@@ -254,7 +254,7 @@ impl FastDateFormat {
 	/// @param obj the object to compare to.
 	/// @return {@code true} if equal.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof FastDateFormat) {
+		if !(java::lang::instance_of::<FastDateFormat>(obj)) {
 			return false;
 		}
 		/* final */ let other: FastDateFormat = obj as FastDateFormat;

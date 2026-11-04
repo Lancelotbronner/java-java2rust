@@ -108,7 +108,7 @@ impl MutableByte {
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
-		if obj instanceof MutableByte {
+		if java::lang::instance_of::<MutableByte>(obj) {
 			return self.value == (obj as MutableByte).byte_value();
 		}
 		return false;

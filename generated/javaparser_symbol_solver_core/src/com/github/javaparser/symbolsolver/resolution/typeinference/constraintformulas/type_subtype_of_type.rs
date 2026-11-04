@@ -29,10 +29,10 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 			}
 			return ReductionResult::false_result();
 		}
-		if self.S instanceof NullType {
+		if java::lang::instance_of::<NullType>(self.S) {
 			return ReductionResult::true_result();
 		}
-		if self.T instanceof NullType {
+		if java::lang::instance_of::<NullType>(self.T) {
 			return ReductionResult::false_result();
 		}
 		if self.S.is_inference_variable() {
@@ -42,7 +42,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 			return ReductionResult::one_bound(SubtypeOfBound::new(self.S, self.T));
 		}
 		if self.T.is_type_variable() {
-			if self.S instanceof ResolvedIntersectionType {
+			if java::lang::instance_of::<ResolvedIntersectionType>(self.S) {
 				return Err(UnsupportedOperationException::new());
 			}
 			if self.T.as_type_variable()?.as_type_parameter().has_lower_bound() {

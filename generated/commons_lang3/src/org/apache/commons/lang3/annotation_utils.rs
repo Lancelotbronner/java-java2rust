@@ -192,7 +192,7 @@ impl AnnotationUtils {
 		if ObjectUtils::is_array(value) {
 			return part1 ^ crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_hash(&value.getClass().getComponentType(), value);
 		}
-		if value instanceof Annotation {
+		if java::lang::instance_of::<Annotation>(value) {
 			return part1 ^ crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_code(value as Annotation)?;
 		}
 		return part1 ^ value.hashCode();

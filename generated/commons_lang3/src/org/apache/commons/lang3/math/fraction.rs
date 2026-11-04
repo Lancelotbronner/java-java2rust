@@ -484,7 +484,7 @@ impl Fraction {
 		if obj == self {
 			return true;
 		}
-		if !(obj instanceof Fraction) {
+		if !(java::lang::instance_of::<Fraction>(obj)) {
 			return false;
 		}
 		/* final */ let other: Fraction = obj as Fraction;

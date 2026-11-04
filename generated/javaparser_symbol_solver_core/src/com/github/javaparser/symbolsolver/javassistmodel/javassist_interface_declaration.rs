@@ -120,7 +120,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_int
 			// Everything can be assigned to {@code java.lang.Object}
 			return true;
 		}
-		if other instanceof LambdaArgumentTypePlaceholder {
+		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return self.is_functional_interface();
 		}
 		if other.get_qualified_name().equals(&self.get_qualified_name()) {

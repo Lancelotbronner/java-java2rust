@@ -301,7 +301,7 @@ public class DiagnosticsTest {
 	// `if (o instanceof String s)` binds a pattern variable, and javaparser resolves a
 	// use of it to a kind of declaration the printer has no branch for: the fallthrough
 	// reported the *type* (`ReferenceType{…String…}`) and no kind at all, one line per
-	// use. The binding has nowhere to live in Rust's `instanceof`, so the use prints
+	// use. The binding has nowhere to live in the printed type-only test, so the use prints
 	// bare like a local and the failed lookup is not reported per use.
 	@Test
 	public void anInstanceOfPatternBindingPrintsWithoutADiagnostic() throws Exception {

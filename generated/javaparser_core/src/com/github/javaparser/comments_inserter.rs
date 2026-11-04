@@ -48,7 +48,7 @@ impl CommentsInserter {
 		if comments_to_attribute.isEmpty() {
 			return;
 		}
-		if node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(node) {
 			self.insert_comments(node as CompilationUnit, comments_to_attribute)?;
 		}
 		/*  the comment can...
@@ -58,7 +58,7 @@ impl CommentsInserter {
 	        */ 
 		// Never attribute comments to modifiers.
 		// Never attribute comments to modifiers.
-		let children: List<Node> = node.get_child_nodes().stream().filter(|n| !(n instanceof Modifier)).collect(&java::util::stream::Collectors::toList());
+		let children: List<Node> = node.get_child_nodes().stream().filter(|n| !(java::lang::instance_of::<Modifier>(n))).collect(&java::util::stream::Collectors::toList());
 		let attribute_to_annotation: bool = !(self.configuration.is_ignore_annotations_when_attributing_comments());
 		for child in children {
 			// in question does have a range.
@@ -90,7 +90,7 @@ impl CommentsInserter {
 		children_and_comments.addAll(comments_to_attribute);
 		PositionUtils::sort_by_begin_position(children_and_comments, &self.configuration.is_ignore_annotations_when_attributing_comments());
 		for thing in children_and_comments {
-			if thing instanceof Comment {
+			if java::lang::instance_of::<Comment>(thing) {
 				previous_comment = thing as Comment;
 				if !previous_comment.is_orphan() {
 					previous_comment = null;
@@ -134,7 +134,7 @@ impl CommentsInserter {
 		}
 		// let's give to it the comment
 		if node.get_begin().get().line == line_comment.get_begin().get().line && !node.get_comment().isPresent() {
-			if !(node instanceof Comment) {
+			if !(java::lang::instance_of::<Comment>(node)) {
 				node.set_comment(line_comment)?;
 			}
 			return true;

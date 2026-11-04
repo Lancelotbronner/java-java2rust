@@ -177,7 +177,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -193,7 +193,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
-			if printer instanceof ConfigurablePrinter {
+			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
@@ -206,7 +206,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
 	fn equals(&self, obj: &java::lang::Object) -> bool {
-		if !(obj instanceof Node) {
+		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
@@ -555,7 +555,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
 	fn find_compilation_unit(&self) -> java::util::Optional {
 		let root_node: Node = self.find_root_node();
-		if root_node instanceof CompilationUnit {
+		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
@@ -871,9 +871,9 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 	}
 	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.base.name }
 	/// @return is this type's parent a CompilationUnit?
-	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof CompilationUnit).orElse(false) }
+	fn is_top_level_type(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<CompilationUnit>(p)).orElse(false) }
 	/// @return methods or constructors whose signatures match the passed signature.
-	fn get_callables_with_signature(&self, signature: &crate::com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| m instanceof CallableDeclaration).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
+	fn get_callables_with_signature(&self, signature: &crate::com::github::javaparser::ast::body::callable_declaration::Signature) -> java::util::List { self.get_members().stream().filter(|m| java::lang::instance_of::<CallableDeclaration>(m)).map(|m| (m as CallableDeclaration<?>)).filter(|m| m.get_signature().equals(signature)).collect(&java::util::stream::Collectors::toList()) }
 	// TODO document and remove duplication between here and com.github.javaparser.ast.body.ClassOrInterfaceDeclaration
 	fn get_fully_qualified_name(&self) -> java::util::Optional {
 		if self.is_local_record_declaration() {
@@ -883,7 +883,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 	}
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
-	fn is_nested_type(&self) -> bool { self.get_parent_node().map(|p| p instanceof TypeDeclaration).orElse(false) }
+	fn is_nested_type(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<TypeDeclaration>(p)).orElse(false) }
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedReferenceTypeDeclaration.class) }
 }
 
@@ -920,7 +920,7 @@ impl crate::com::github::javaparser::ast::body::record_declaration::RecordDeclar
 	}
 	// TODO document and remove duplication between here and com.github.javaparser.ast.body.ClassOrInterfaceDeclaration
 	/// @return is this class's parent a LocalRecordDeclarationStmt ?
-	fn is_local_record_declaration(&self) -> bool { self.get_parent_node().map(|p| p instanceof LocalRecordDeclarationStmt).orElse(false) }
+	fn is_local_record_declaration(&self) -> bool { self.get_parent_node().map(|p| java::lang::instance_of::<LocalRecordDeclarationStmt>(p)).orElse(false) }
 	/// Type declarations do not normally have parameters - e.g. {@code class X {}} and {@code enum X {}}.
 	/// Records are different, where the record declaration can include parameters e.g. {@code record X(int a) {}}.
 	/// Additionally, note that the constructor for a record does not allow the declaration of parameters.
@@ -966,7 +966,7 @@ impl crate::com::github::javaparser::ast::body::record_declaration::RecordDeclar
 	fn is_static(&self) -> bool {
 		if self.get_parent_node().isPresent() {
 			let parent_node: Node = self.get_parent_node().get();
-			if !(parent_node instanceof CompilationUnit) {
+			if !(java::lang::instance_of::<CompilationUnit>(parent_node)) {
 				return true;
 			}
 		}
@@ -975,7 +975,7 @@ impl crate::com::github::javaparser::ast::body::record_declaration::RecordDeclar
 	}
 	/// @return Only the "compact" constructors within this record,
 	/// not "normal" constructors (which are obtainable via {@link #getConstructors()}).
-	fn get_compact_constructors(&self) -> java::util::List { java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| m instanceof CompactConstructorDeclaration).map(|m| m as CompactConstructorDeclaration).collect(&java::util::stream::Collectors::toList())) }
+	fn get_compact_constructors(&self) -> java::util::List { java::util::Collections::unmodifiableList(&self.get_members().stream().filter(|m| java::lang::instance_of::<CompactConstructorDeclaration>(m)).map(|m| m as CompactConstructorDeclaration).collect(&java::util::stream::Collectors::toList())) }
 }
 
 impl RecordDeclaration {

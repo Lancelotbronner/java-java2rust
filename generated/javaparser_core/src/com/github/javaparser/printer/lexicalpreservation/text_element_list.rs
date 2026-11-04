@@ -216,7 +216,7 @@ impl TextElementList {
 		if self == obj {
 			return true;
 		}
-		if !(obj instanceof TextElementList) {
+		if !(java::lang::instance_of::<TextElementList>(obj)) {
 			return false;
 		}
 		let other: TextElementList = obj as TextElementList;
