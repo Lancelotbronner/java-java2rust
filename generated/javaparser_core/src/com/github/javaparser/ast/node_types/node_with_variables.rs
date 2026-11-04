@@ -1,8 +1,8 @@
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::body::VariableDeclarator;
-use crate::com::github::javaparser::ast::type::ArrayType;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::ArrayType;
+use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::metamodel::DerivedProperty;
 use java::util::List;
 use java::util::Optional;
@@ -35,7 +35,7 @@ pub trait NodeWithVariables<N: crate::com::github::javaparser::ast::node::Node> 
 	/// <br>For {@code int a,b,c,d;} this is also int.
 	/// <br>For {@code int a,b[],c;} this is an assertion error since b is an int[], not an int.
 	/// <br>For {@code int a,b;}, then doing setType(String) on b, this is an assertion error. It is also a situation that you don't really want.
-	fn get_common_type(&self) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn get_common_type(&self) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let variables: NodeList<VariableDeclarator> = self.get_variables();
 		if variables.is_empty() {
 			return Err(AssertionError::new("There is no common type since there are no variables."));
@@ -54,7 +54,7 @@ pub trait NodeWithVariables<N: crate::com::github::javaparser::ast::node::Node> 
 	/// <br>For {@code int a,b,c,d;} this is also int.
 	/// <br>For {@code int a,b[],c;} this is also int. Note: no mention of b being an array.
 	/// <br>For {@code int a,b;}, then doing setType(String) on b, then calling getElementType(). This is an assertion error. It is also a situation that you don't really want.
-	fn get_element_type(&self) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let variables: NodeList<VariableDeclarator> = self.get_variables();
 		if variables.is_empty() {
 			return Err(AssertionError::new("There is no element type since there are no variables."));
@@ -71,7 +71,7 @@ pub trait NodeWithVariables<N: crate::com::github::javaparser::ast::node::Node> 
 	/// Sets the type of all variables.
 	/// Erases any existing type.
 	/// This is a shortcut for setting a type on all variable declarators separately.
-	fn set_all_types(&self, new_type: &crate::com::github::javaparser::ast::type::type::Type) -> N {
+	fn set_all_types(&self, new_type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> N {
 		for variable in self.get_variables() {
 			variable.set_type(new_type)?;
 		}
@@ -120,7 +120,7 @@ impl Helper {
 	// From the implementation point of view we start from the actual type and we remove how many array
 	// levels as needed to get the target level of arrays
 	// It returns null if the type has less array levels then the desired target
-	fn to_array_level(&self, r#type: &mut crate::com::github::javaparser::ast::type::type::Type, level: i32) -> java::util::Optional {
+	fn to_array_level(&self, r#type: &mut crate::com::github::javaparser::ast::r#type::r#type::Type, level: i32) -> java::util::Optional {
 		if level > r#type.get_array_level() {
 			return Optional::empty();
 		}

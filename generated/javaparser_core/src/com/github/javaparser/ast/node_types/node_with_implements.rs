@@ -1,13 +1,13 @@
 use crate::com::github::javaparser::StaticJavaParser::parseClassOrInterfaceType;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
 
 /// A node that implements other types.
 pub trait NodeWithImplements<N: crate::com::github::javaparser::ast::node::Node> {
 	fn get_implemented_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
-	fn get_implemented_types(&self, i: i32) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn get_implemented_types(&self, i: i32) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		return self.get_implemented_types().get(i);
 	}
 
@@ -15,12 +15,12 @@ pub trait NodeWithImplements<N: crate::com::github::javaparser::ast::node::Node>
 
 	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
-	fn set_implemented_type(&self, i: i32, implement: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType) -> N {
+	fn set_implemented_type(&self, i: i32, implement: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType) -> N {
 		self.get_implemented_types().set(i, implement)?;
 		return self as N;
 	}
 
-	fn add_implemented_type(&self, implement: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType) -> N {
+	fn add_implemented_type(&self, implement: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType) -> N {
 		self.get_implemented_types().add(implement);
 		return self as N;
 	}

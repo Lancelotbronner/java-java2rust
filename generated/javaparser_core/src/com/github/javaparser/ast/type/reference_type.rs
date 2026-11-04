@@ -11,19 +11,9 @@ use java::util::function::Consumer;
 
 /// Base class for reference types.
 /// @author Julio Vilmar Gesser
-pub trait ReferenceType: crate::com::github::javaparser::ast::type::type::Type {}
+pub trait ReferenceType: crate::com::github::javaparser::ast::r#type::r#type::Type {}
 
-pub struct ReferenceType {
-	range: crate::com::github::javaparser::range::Range,
-	token_range: crate::com::github::javaparser::token_range::TokenRange,
-	parent_node: crate::com::github::javaparser::ast::node::Node,
-	child_nodes: java::util::ArrayList,
-	orphan_comments: java::util::ArrayList,
-	data: java::util::IdentityHashMap = null,
-	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
-	observers: java::util::ArrayList,
-	parsed: Parsedness = Parsedness::Parsed,
-}
+pub struct ReferenceType;
 
 impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// Called in every constructor for node specific code.
@@ -48,43 +38,43 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	fn get_default_printer_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
-	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.comment) }
+	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.comment) }
 	/// @return the range of characters in the source code that this node covers.
-	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.range) }
+	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.range) }
 	/// @return the range of tokens that this node covers.
-	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.token_range) }
+	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.token_range) }
 	fn set_token_range(&mut self, token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
-		self.tokenRange = token_range;
+		self.base.base.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
-			self.range = null;
+			self.base.base.range = null;
 		} else {
-			self.range = Range::new(token_range.get_begin().get_range().get().begin, token_range.get_end().get_range().get().end);
+			self.base.base.range = Range::new(token_range.get_begin().get_range().get().begin, token_range.get_end().get_range().get().end);
 		}
 		return self;
 	}
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
 	fn set_range(&mut self, range: &crate::com::github::javaparser::range::Range) -> crate::com::github::javaparser::ast::node::Node {
-		if self.range == range {
+		if self.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.range, range);
-		self.range = range;
+		self.notify_property_change(ObservableProperty::RANGE, self.base.base.range, range);
+		self.base.base.range = range;
 		return self;
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
 	fn set_comment(&mut self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
-		if self.comment == comment {
+		if self.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.comment, comment);
-		if self.comment != null {
-			self.comment.set_commented_node(null)?;
+		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.comment, comment);
+		if self.base.base.comment != null {
+			self.base.base.comment.set_commented_node(null)?;
 		}
-		self.comment = comment;
+		self.base.base.comment = comment;
 		if comment != null {
-			self.comment.set_commented_node(self)?;
+			self.base.base.comment.set_commented_node(self)?;
 		}
 		return self;
 	}
@@ -97,7 +87,7 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.LINE_SEPARATOR_KEY) {
+		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -113,7 +103,7 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.LINE_SEPARATOR_KEY) {
+		if self.contains_data(self.base.base.LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if printer instanceof ConfigurablePrinter {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -133,22 +123,22 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 		}
 		return EqualsVisitor::equals(self, obj as Node);
 	}
-	fn get_parent_node(&self) -> java::util::Optional { Optional::ofNullable(self.parent_node) }
+	fn get_parent_node(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.parent_node) }
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.child_nodes) }
-	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
+	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
+	fn add_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
-		self.orphan_comments.add(comment);
+		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
-		let removed: bool = self.orphan_comments.remove(comment);
+	fn remove_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
 			comment.set_parent_node(null);
-			self.orphan_comments.trimToSize();
+			self.base.base.orphan_comments.trimToSize();
 		}
 		return removed;
 	}
@@ -163,13 +153,13 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	fn get_orphan_comments(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.orphan_comments) }
+	fn get_orphan_comments(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.orphan_comments) }
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
 	fn get_all_contained_comments(&self) -> java::util::List {
-		let comments: List<Comment> = LinkedList::new(self.orphan_comments);
+		let comments: List<Comment> = LinkedList::new(self.base.base.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -180,13 +170,13 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// from the list of children of the previous parent, if any.
 	/// @param newParentNode node to be set as parent
 	fn set_parent_node(&mut self, new_parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
-		if new_parent_node == self.parent_node {
+		if new_parent_node == self.base.base.parent_node {
 			return self;
 		}
-		self.observers.forEach(|o| o.parent_change(self, self.parent_node, new_parent_node));
+		self.base.base.observers.forEach(|o| o.parent_change(self, self.base.base.parent_node, new_parent_node));
 		// remove from old parent, if any
-		if self.parent_node != null {
-			/* final */ let parent_child_nodes: ArrayList<Node> = self.parent_node.childNodes;
+		if self.base.base.parent_node != null {
+			/* final */ let parent_child_nodes: ArrayList<Node> = self.base.base.parent_node.childNodes;
 			for i in 0..parent_child_nodes.size() {
 				if parent_child_nodes.get(i) == self {
 					parent_child_nodes.remove(i);
@@ -194,14 +184,14 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 			}
 			parent_child_nodes.trimToSize();
 		}
-		self.parent_node = new_parent_node;
+		self.base.base.parent_node = new_parent_node;
 		// add to new parent, if any
-		if self.parent_node != null {
-			self.parent_node.childNodes.add(self);
+		if self.base.base.parent_node != null {
+			self.base.base.parent_node.childNodes.add(self);
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -230,10 +220,10 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// @see Node#containsData(DataKey)
 	/// @see DataKey
 	fn get_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> M {
-		if self.data == null {
+		if self.base.base.data == null {
 			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
 		}
-		let value: M = self.data.get(key) as M;
+		let value: M = self.base.base.data.get(key) as M;
 		if value == null {
 			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
 		}
@@ -253,10 +243,10 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
 	fn get_data_keys(&self) -> java::util::Set {
-		if self.data == null {
+		if self.base.base.data == null {
 			return java::util::Collections::emptySet();
 		}
-		return self.data.keySet();
+		return self.base.base.data.keySet();
 	}
 	/// Sets data for this node using the given key.
 	/// For information on creating DataKey, see {@link DataKey}.
@@ -265,28 +255,50 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// @param object The data object
 	/// @see DataKey
 	fn set_data<M>(&mut self, key: &crate::com::github::javaparser::ast::data_key::DataKey, object: M) {
-		if self.data == null {
-			self.data = IdentityHashMap::new();
+		if self.base.base.data == null {
+			self.base.base.data = IdentityHashMap::new();
 		}
-		self.data.put(key, object);
+		self.base.base.data.put(key, object);
 	}
 	/// @return does this node have data for this key?
 	/// @see DataKey
 	fn contains_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> bool {
-		if self.data == null {
+		if self.base.base.data == null {
 			return false;
 		}
-		return self.data.containsKey(key);
+		return self.base.base.data.containsKey(key);
 	}
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) {
-		if self.data != null {
-			self.data.remove(key);
+		if self.base.base.data != null {
+			self.base.base.data.remove(key);
 		}
 	}
-	fn remove(&self, node: null)nullnull
-	fn replace(&self, node: null, replacement_node: null)nullnull
+	fn remove(&self, node: null)null {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.base.annotations.size() {
+			if self.base.annotations.get(i) == node {
+				self.base.annotations.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
+	fn replace(&self, node: null, replacement_node: null)null {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.base.annotations.size() {
+			if self.base.annotations.get(i) == node {
+				self.base.annotations.set(i, replacement_node as AnnotationExpr)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node)?;
+	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -301,26 +313,26 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 		}
 	}
 	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
+	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
 	fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
-		self.observers.remove(observer);
-		self.observers.trimToSize();
+		self.base.base.observers.remove(observer);
+		self.base.base.observers.trimToSize();
 	}
 	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
-		if !self.observers.contains(observer) {
-			self.observers.add(observer);
+		if !self.base.base.observers.contains(observer) {
+			self.base.base.observers.add(observer);
 		}
 	}
 	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
-		if !self.observers.contains(observer) {
-			self.observers.add(observer);
+		if !self.base.base.observers.contains(observer) {
+			self.base.base.observers.add(observer);
 		}
 	}
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
@@ -336,20 +348,42 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 			}
 		}
 	}
-	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
-	fn remove(&self, node: null)nullnull
+	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.base.base.observers.contains(observer) }
+	fn remove(&self, node: null)null {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.base.annotations.size() {
+			if self.base.annotations.get(i) == node {
+				self.base.annotations.remove(i);
+				return true;
+			}
+		}
+		return super.remove(node);
+	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
-	fn clone(&self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType { self.accept(CloneVisitor::new(), null) as ReferenceType }
+	fn clone(&self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType { self.accept(CloneVisitor::new(), null) as ReferenceType }
 	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel { JavaParserMetaModel::referenceTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	fn get_parsed(&self) -> Parsedness { self.parsed }
+	fn get_parsed(&self) -> Parsedness { self.base.base.parsed }
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: &Parsedness) -> crate::com::github::javaparser::ast::node::Node {
-		self.parsed = parsed;
+		self.base.base.parsed = parsed;
 		return self;
 	}
-	fn replace(&self, node: null, replacement_node: null)nullnull
+	fn replace(&self, node: null, replacement_node: null)null {
+		if node == null {
+			return false;
+		}
+		for i in 0..self.base.annotations.size() {
+			if self.base.annotations.get(i) == node {
+				self.base.annotations.set(i, replacement_node as AnnotationExpr)?;
+				return true;
+			}
+		}
+		return super.replace(node, replacement_node)?;
+	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
 		let mut n: Node = self;
@@ -367,8 +401,8 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 		return Optional::empty();
 	}
 	fn get_line_ending_style_or_default(&self, default_line_separator: &LineSeparator) -> LineSeparator {
-		if self.get_line_ending_style().is_standard_eol() {
-			return self.get_line_ending_style();
+		if self.get_line_ending_style()?.is_standard_eol() {
+			return self.get_line_ending_style()?;
 		}
 		return default_line_separator;
 	}
@@ -390,8 +424,8 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 		return LineSeparator::SYSTEM;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
-		if cu.contains_data(self.SYMBOL_RESOLVER_KEY) {
-			return cu.get_data(self.SYMBOL_RESOLVER_KEY)?;
+		if cu.contains_data(self.base.base.SYMBOL_RESOLVER_KEY) {
+			return cu.get_data(self.base.base.SYMBOL_RESOLVER_KEY)?;
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
@@ -523,90 +557,122 @@ impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
-	fn is_phantom(&self) -> bool { self.is_phantom(self) }
+	fn is_phantom(&self) -> bool { self.is_phantom(self)? }
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
-	fn is_phantom(&self) -> bool { self.is_phantom(self) }
+	fn is_phantom(&self) -> bool { self.is_phantom(self)? }
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
 	fn in_phantom_node(&self, node: &crate::com::github::javaparser::ast::node::Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
 }
 
-impl crate::com::github::javaparser::ast::type::type::Type for ReferenceType {
-	fn get_annotations(&self)nullnull
-	fn get_annotation(&self, i: null)nullnull
-	fn set_annotations(&mut self, annotations: null)nullnull
+impl crate::com::github::javaparser::ast::r#type::r#type::Type for ReferenceType {
+	fn get_annotations(&self)null { self.base.annotations }
+	fn get_annotation(&self, i: null)null { self.get_annotations().get(i) }
+	fn set_annotations(&mut self, annotations: null)null {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+		if annotations == self.base.annotations {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::ANNOTATIONS, self.base.annotations, annotations);
+		if self.base.annotations != null {
+			self.base.annotations.set_parent_node(null);
+		}
+		self.base.annotations = annotations;
+		self.set_as_parent_node_of(annotations);
+		return self;
+	}
 	/// Finds the element type, meaning: the type without ArrayTypes around it.
 	/// <p>
 	/// In "{@code int[] a[];}", the element type is int.
-	fn get_element_type(&self)nullnull
+	fn get_element_type(&self)null { self }
 	/*
 	     * returns the array level that is 0 for non array type.
 	     */
-	fn get_array_level(&self)nullnull
+	fn get_array_level(&self)null { 0 }
 	fn to_descriptor(&self) -> java::lang::String {}
 	fn as_string(&self)null {}
-	fn is_array_type(&self)nullnull
-	fn as_array_type(&self)nullnull
-	fn is_class_or_interface_type(&self)nullnull
-	fn as_class_or_interface_type(&self)nullnull
-	fn is_intersection_type(&self)nullnull
-	fn as_intersection_type(&self)nullnull
-	fn is_primitive_type(&self)nullnull
-	fn as_primitive_type(&self)nullnull
+	fn is_array_type(&self)null { false }
+	fn as_array_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_class_or_interface_type(&self)null { false }
+	fn as_class_or_interface_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_intersection_type(&self)null { false }
+	fn as_intersection_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntersectionType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_primitive_type(&self)null { false }
+	fn as_primitive_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PrimitiveType, it is %s", self, &self.getClass().getSimpleName())));
+	}
 	fn is_reference_type(&self) -> bool { true }
-	fn as_reference_type(&self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType { self }
-	fn is_type_parameter(&self)nullnull
-	fn as_type_parameter(&self)nullnull
-	fn is_union_type(&self)nullnull
-	fn as_union_type(&self)nullnull
-	fn is_unknown_type(&self)nullnull
-	fn as_unknown_type(&self)nullnull
-	fn is_void_type(&self)nullnull
-	fn as_void_type(&self)nullnull
-	fn is_wildcard_type(&self)nullnull
-	fn as_wildcard_type(&self)nullnull
-	fn if_array_type(&self, action: null)nullnull
-	fn if_class_or_interface_type(&self, action: null)nullnull
-	fn if_intersection_type(&self, action: null)nullnull
-	fn if_primitive_type(&self, action: null)nullnull
+	fn as_reference_type(&self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType { self }
+	fn is_type_parameter(&self)null { false }
+	fn as_type_parameter(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeParameter, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_union_type(&self)null { false }
+	fn as_union_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnionType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_unknown_type(&self)null { false }
+	fn as_unknown_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnknownType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_void_type(&self)null { false }
+	fn as_void_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VoidType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn is_wildcard_type(&self)null { false }
+	fn as_wildcard_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not WildcardType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn if_array_type(&self, action: null)null {}
+	fn if_class_or_interface_type(&self, action: null)null {}
+	fn if_intersection_type(&self, action: null)null {}
+	fn if_primitive_type(&self, action: null)null {}
 	fn if_reference_type(&self, action: &java::util::function::Consumer) { action.accept(self) }
-	fn if_type_parameter(&self, action: null)nullnull
-	fn if_union_type(&self, action: null)nullnull
-	fn if_unknown_type(&self, action: null)nullnull
-	fn if_void_type(&self, action: null)nullnull
-	fn if_wildcard_type(&self, action: null)nullnull
+	fn if_type_parameter(&self, action: null)null {}
+	fn if_union_type(&self, action: null)null {}
+	fn if_unknown_type(&self, action: null)null {}
+	fn if_void_type(&self, action: null)null {}
+	fn if_wildcard_type(&self, action: null)null {}
 	fn resolve(&self)null {}
-	fn to_array_type(&self)nullnull
-	fn to_class_or_interface_type(&self)nullnull
-	fn to_intersection_type(&self)nullnull
-	fn to_primitive_type(&self)nullnull
+	fn to_array_type(&self)null { Optional::empty() }
+	fn to_class_or_interface_type(&self)null { Optional::empty() }
+	fn to_intersection_type(&self)null { Optional::empty() }
+	fn to_primitive_type(&self)null { Optional::empty() }
 	fn to_reference_type(&self) -> java::util::Optional { Optional::of(self) }
-	fn to_type_parameter(&self)nullnull
-	fn to_union_type(&self)nullnull
-	fn to_unknown_type(&self)nullnull
-	fn to_void_type(&self)nullnull
-	fn to_wildcard_type(&self)nullnull
-	fn is_var_type(&self)nullnull
-	fn as_var_type(&self)nullnull
-	fn to_var_type(&self)nullnull
-	fn if_var_type(&self, action: null)nullnull
+	fn to_type_parameter(&self)null { Optional::empty() }
+	fn to_union_type(&self)null { Optional::empty() }
+	fn to_unknown_type(&self)null { Optional::empty() }
+	fn to_void_type(&self)null { Optional::empty() }
+	fn to_wildcard_type(&self)null { Optional::empty() }
+	fn is_var_type(&self)null { false }
+	fn as_var_type(&self)null {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VarType, it is %s", self, &self.getClass().getSimpleName())));
+	}
+	fn to_var_type(&self)null { Optional::empty() }
+	fn if_var_type(&self, action: null)null {}
 }
 
-impl crate::com::github::javaparser::ast::type::reference_type::ReferenceType for ReferenceType {
+impl crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType for ReferenceType {
 
 }
 
 impl ReferenceType {
-	pub fn new() -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	pub fn new() -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		this(null, NodeList::new());
 	}
 
-	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		this(null, annotations);
 	}
 
-	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		super(token_range, annotations);
 		self.custom_initialization();
 	}
@@ -626,4 +692,4 @@ impl crate::com::github::javaparser::ast::node_types::node_with_token_range::Nod
 
 impl crate::com::github::javaparser::resolution::resolvable::Resolvable for ReferenceType {}
 
-impl crate::com::github::javaparser::ast::type::convertible_to_usage::ConvertibleToUsage for ReferenceType {}
+impl crate::com::github::javaparser::ast::r#type::convertible_to_usage::ConvertibleToUsage for ReferenceType {}

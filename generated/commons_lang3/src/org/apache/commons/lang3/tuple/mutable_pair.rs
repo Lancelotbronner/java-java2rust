@@ -31,7 +31,7 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for MutablePair {
 	/// @param consumer the consumer to call.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	fn accept(&self, consumer: null)nullnull
+	fn accept(&self, consumer: null)null { consumer.accept(&self.get_key(), &self.get_value())? }
 	/// Applies this key and value as arguments to the given function.
 	/// @param <V> The function return type.
 	/// @param <E> The kind of thrown exception or error.
@@ -39,21 +39,30 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for MutablePair {
 	/// @return the function's return value.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	fn apply(&self, function: null)nullnull
+	fn apply(&self, function: null)null { function.apply(&self.get_key(), &self.get_value())? }
 	/// Compares the pair based on the left element followed by the right element.
 	/// The types must be {@link Comparable}.
 	/// @param other  the other pair, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	fn compare_to(&self, other: null)nullnull
+	fn compare_to(&self, other: null)null { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_right(), &other.get_right()).to_comparison() }
 	/// Compares this pair to another based on the two elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the pair are equal.
-	fn equals(&self, obj: null)nullnull
+	fn equals(&self, obj: null)null {
+		if obj == self {
+			return true;
+		}
+		if obj instanceof Entry<?, ?> {
+			/* final */ let other: Entry<?, ?> = obj as Entry<?, ?>;
+			return Objects::equals(&self.get_key(), &other.getKey()) && Objects::equals(&self.get_value(), &other.getValue());
+		}
+		return false;
+	}
 	/// Gets the key from this pair.
 	/// <p>This method implements the {@code Map.Entry} interface returning the
 	/// left element as the key.</p>
 	/// @return the left element as the key, may be null.
-	fn get_key(&self)nullnull
+	fn get_key(&self)null { self.get_left() }
 	/// {@inheritDoc}
 	fn get_left(&self) -> L { self.left }
 	/// {@inheritDoc}
@@ -62,19 +71,19 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for MutablePair {
 	/// <p>This method implements the {@code Map.Entry} interface returning the
 	/// right element as the value.</p>
 	/// @return the right element as the value, may be null.
-	fn get_value(&self)nullnull
+	fn get_value(&self)null { self.get_right() }
 	/// Returns a suitable hash code.
 	/// <p>
 	/// The hash code follows the definition in {@code Map.Entry}.
 	/// </p>
 	/// @return the hash code.
-	fn hash_code(&self)nullnull
+	fn hash_code(&self)null { Objects::hashCode(&self.get_key()) ^ Objects::hashCode(&self.get_value()) }
 	/// Returns a String representation of this pair using the format {@code (left,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self)nullnull
+	fn to_string(&self)null { "(" + self.get_left() + ',' + self.get_right() + ')' }
 	/// Returns a String representation of this pair using the format {@code (left,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self)nullnull
+	fn to_string(&self)null { "(" + self.get_left() + ',' + self.get_right() + ')' }
 }
 
 impl crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair for MutablePair {

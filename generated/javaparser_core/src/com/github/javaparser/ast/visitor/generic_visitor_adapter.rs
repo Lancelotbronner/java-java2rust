@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that has a return value (R), and has a default implementation for all its visit
 /// methods that visits their children in an unspecified order, and the first visit method
@@ -408,7 +408,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_name().accept(self, arg);
@@ -1328,7 +1328,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_annotations().accept(self, arg);
@@ -1373,7 +1373,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_component_type().accept(self, arg);
@@ -1419,7 +1419,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_elements().accept(self, arg);
@@ -1442,7 +1442,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_elements().accept(self, arg);
@@ -1711,7 +1711,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_name().accept(self, arg);
@@ -1757,7 +1757,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_annotations().accept(self, arg);
@@ -1832,7 +1832,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_annotations().accept(self, arg);
@@ -1872,7 +1872,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A) -> R {
 		let mut result: R;
 		if n.get_extended_type().isPresent() {
 			result = n.get_extended_type().get().accept(self, arg);
@@ -2191,7 +2191,7 @@ impl<R, A> GenericVisitorAdapter {
 		unimplemented!();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A) -> R {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A) -> R {
 		let mut result: R;
 		{
 			result = n.get_annotations().accept(self, arg);

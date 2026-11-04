@@ -30,11 +30,20 @@ impl crate::org::apache::commons::lang3::tuple::triple::Triple for MutableTriple
 	/// The types must be {@link Comparable}.
 	/// @param other  the other triple, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	fn compare_to(&self, other: null)nullnull
+	fn compare_to(&self, other: null)null { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_middle(), &other.get_middle()).append(&self.get_right(), &other.get_right()).to_comparison() }
 	/// Compares this triple to another based on the three elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the triple are equal.
-	fn equals(&self, obj: null)nullnull
+	fn equals(&self, obj: null)null {
+		if obj == self {
+			return true;
+		}
+		if obj instanceof Triple<?, ?, ?> {
+			/* final */ let other: Triple<?, ?, ?> = obj as Triple<?, ?, ?>;
+			return Objects::equals(&self.get_left(), &other.get_left()) && Objects::equals(&self.get_middle(), &other.get_middle()) && Objects::equals(&self.get_right(), &other.get_right());
+		}
+		return false;
+	}
 	/// {@inheritDoc}
 	fn get_left(&self) -> L { self.left }
 	/// {@inheritDoc}
@@ -46,13 +55,13 @@ impl crate::org::apache::commons::lang3::tuple::triple::Triple for MutableTriple
 	/// The hash code is adapted from the definition in {@code Map.Entry}.
 	/// </p>
 	/// @return the hash code.
-	fn hash_code(&self)nullnull
+	fn hash_code(&self)null { Objects::hashCode(&self.get_left()) ^ Objects::hashCode(&self.get_middle()) ^ Objects::hashCode(&self.get_right()) }
 	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self)nullnull
+	fn to_string(&self)null { "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")" }
 	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self)nullnull
+	fn to_string(&self)null { "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")" }
 }
 
 impl crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple for MutableTriple {

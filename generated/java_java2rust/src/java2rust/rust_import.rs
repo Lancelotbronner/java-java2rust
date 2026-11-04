@@ -1,4 +1,5 @@
 use javaparser_core::com::github::javaparser::ast::ImportDeclaration;
+use java::util::StringJoiner;
 
 pub struct RustImport {
 	java: javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration,
@@ -11,7 +12,12 @@ impl RustImport {
 	pub fn new(java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration, r#mod: &crate::java2rust::rust_package::RustPackage) -> crate::java2rust::rust_import::RustImport {
 		self.java = java;
 		self.module = r#mod;
-		self.path = java.get_name_as_string().replace(".", "::");
+		// Keyword collisions are escaped per segment (`type.Holder` -> `r#type::Holder`).
+		let segments: StringJoiner = StringJoiner::new("::");
+		for segment in java.get_name_as_string().split("\\.") {
+			segments.add(&Java2Rust::escape_keyword(segment));
+		}
+		self.path = segments.toString();
 	}
 
 	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

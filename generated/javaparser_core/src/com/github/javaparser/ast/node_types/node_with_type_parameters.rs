@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::StaticJavaParser::parseTypeParameter;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::type::TypeParameter;
+use crate::com::github::javaparser::ast::r#type::TypeParameter;
 
 /// A node that can have type parameters.
 /// <pre>
@@ -12,16 +12,16 @@ use crate::com::github::javaparser::ast::type::TypeParameter;
 pub trait NodeWithTypeParameters<N: crate::com::github::javaparser::ast::node::Node> {
 	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
-	fn get_type_parameter(&self, i: i32) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	fn get_type_parameter(&self, i: i32) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
 		return self.get_type_parameters().get(i);
 	}
 
-	fn set_type_parameter(&self, i: i32, type_parameter: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter) -> N {
+	fn set_type_parameter(&self, i: i32, type_parameter: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter) -> N {
 		self.get_type_parameters().set(i, type_parameter)?;
 		return self as N;
 	}
 
-	fn add_type_parameter(&self, type_parameter: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter) -> N {
+	fn add_type_parameter(&self, type_parameter: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter) -> N {
 		self.get_type_parameters().add(type_parameter);
 		return self as N;
 	}

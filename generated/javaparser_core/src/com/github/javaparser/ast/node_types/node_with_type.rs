@@ -2,14 +2,14 @@ use crate::com::github::javaparser::StaticJavaParser::parseType;
 use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
 use crate::com::github::javaparser::ast::CompilationUnit;
 use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 
 /// A node with a type.
 /// <p>
 /// The main reason for this interface is to permit users to manipulate homogeneously all nodes with getType/setType
 /// methods
 /// @since 2.3.1
-pub trait NodeWithType<N: crate::com::github::javaparser::ast::node::Node, T: crate::com::github::javaparser::ast::type::type::Type> {
+pub trait NodeWithType<N: crate::com::github::javaparser::ast::node::Node, T: crate::com::github::javaparser::ast::r#type::r#type::Type> {
 	/// Gets the type
 	/// @return the type
 	fn get_type(&self) -> T;

@@ -32,8 +32,7 @@ pub trait ThresholdCircuitBreaker: crate::org::apache::commons::lang3::concurren
 }
 
 pub struct ThresholdCircuitBreaker {
-	state: java::util::concurrent::atomic::AtomicReference,
-	change_support: java::beans::PropertyChangeSupport,
+	base: crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker,
 	threshold: i64,
 	used: java::util::concurrent::atomic::AtomicLong,
 }
@@ -43,13 +42,13 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// the state of this circuit breaker changes. If the listener is
 	/// <strong>null</strong>, it is silently ignored.
 	/// @param listener the listener to be added
-	fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.addPropertyChangeListener(listener) }
+	fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.base.change_support.addPropertyChangeListener(listener) }
 	/// Changes the internal state of this circuit breaker. If there is actually a change
 	/// of the state value, all registered change listeners are notified.
 	/// @param newState the new state to be set
 	fn change_state(&self, new_state: &State) {
-		if self.state.compareAndSet(&new_state.opposite_state(), new_state) {
-			self.change_support.firePropertyChange(self.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
+		if self.base.state.compareAndSet(&new_state.opposite_state(), new_state) {
+			self.base.change_support.firePropertyChange(self.base.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
 	}
 	/// {@inheritDoc}
@@ -75,12 +74,12 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// {@inheritDoc}
 	fn is_closed(&self) -> bool { !self.is_open() }
 	/// {@inheritDoc}
-	fn is_open(&self) -> bool { crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.state.get()) }
+	fn is_open(&self) -> bool { crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.base.state.get()) }
 	/// {@inheritDoc}
 	fn open(&self) { self.change_state(State::OPEN) }
 	/// Removes the specified change listener from this circuit breaker.
 	/// @param listener the listener to be removed
-	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.removePropertyChangeListener(listener) }
+	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.base.change_support.removePropertyChangeListener(listener) }
 }
 
 impl crate::org::apache::commons::lang3::concurrent::threshold_circuit_breaker::ThresholdCircuitBreaker for ThresholdCircuitBreaker {

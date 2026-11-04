@@ -9,17 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct TraditionalJavadocCommentMetaModel {
-	super_node_meta_model: java::util::Optional,
-	declared_property_meta_models: java::util::List,
-	derived_property_meta_models: java::util::List,
-	constructor_parameters: java::util::List,
-	r#type: java::lang::Class,
-	name: java::lang::String,
-	package_name: java::lang::String,
-	is_abstract: bool,
-	has_wildcard: bool,
-	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	content_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: crate::com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel,
 }
 
 impl TraditionalJavadocCommentMetaModel {

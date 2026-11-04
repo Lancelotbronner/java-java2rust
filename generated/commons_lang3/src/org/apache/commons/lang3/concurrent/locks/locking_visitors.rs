@@ -403,10 +403,7 @@ impl<O, L, B> crate::org::apache::commons::lang3::function::failable_supplier::F
 /// @param <O> The type of the object to protect.
 /// @see LockingVisitors#create(Object, ReadWriteLock)
 pub struct ReadWriteLockVisitor<O> {
-	lock: L,
-	object: O,
-	read_lock_supplier: java::util::function::Supplier,
-	write_lock_supplier: java::util::function::Supplier,
+	base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor,
 }
 
 impl<O> ReadWriteLockVisitor {
@@ -431,10 +428,7 @@ impl<O> ReadWriteLockVisitor {
 /// @param <O> the wrapped object type.
 /// @since 3.18.0
 pub struct Builder<O> {
-	lock: L,
-	object: O,
-	read_lock_supplier: java::util::function::Supplier,
-	write_lock_supplier: java::util::function::Supplier,
+	base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder,
 }
 
 impl<O> Builder {
@@ -461,10 +455,7 @@ impl<O> crate::org::apache::commons::lang3::function::failable_supplier::Failabl
 /// @see LockingVisitors#reentrantLockVisitor(Object)
 /// @since 3.18.0
 pub struct ReentrantLockVisitor<O> {
-	lock: L,
-	object: O,
-	read_lock_supplier: java::util::function::Supplier,
-	write_lock_supplier: java::util::function::Supplier,
+	base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor,
 }
 
 impl<O> ReentrantLockVisitor {
@@ -489,10 +480,7 @@ impl<O> ReentrantLockVisitor {
 /// @param <O> the wrapped object type.
 /// @since 3.18.0
 pub struct Builder<O> {
-	lock: L,
-	object: O,
-	read_lock_supplier: java::util::function::Supplier,
-	write_lock_supplier: java::util::function::Supplier,
+	base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder,
 }
 
 impl<O> Builder {
@@ -518,10 +506,7 @@ impl<O> crate::org::apache::commons::lang3::function::failable_supplier::Failabl
 /// @param <O> The type of the object to protect.
 /// @see LockingVisitors#stampedLockVisitor(Object)
 pub struct StampedLockVisitor<O> {
-	lock: L,
-	object: O,
-	read_lock_supplier: java::util::function::Supplier,
-	write_lock_supplier: java::util::function::Supplier,
+	base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor,
 }
 
 impl<O> StampedLockVisitor {
@@ -546,10 +531,7 @@ impl<O> StampedLockVisitor {
 /// @param <O> the wrapped object type.
 /// @since 3.18.0
 pub struct Builder<O> {
-	lock: L,
-	object: O,
-	read_lock_supplier: java::util::function::Supplier,
-	write_lock_supplier: java::util::function::Supplier,
+	base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder,
 }
 
 impl<O> Builder {

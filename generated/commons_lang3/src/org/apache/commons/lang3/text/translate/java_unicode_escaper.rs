@@ -9,11 +9,68 @@ pub struct JavaUnicodeEscaper;
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for JavaUnicodeEscaper {
 	/// {@inheritDoc}
-	fn translate(&self, code_point: null, out: null)nullnull
+	fn translate(&self, code_point: null, out: null)null {
+		if self.base.between {
+			if code_point < self.base.below || code_point > self.base.above {
+				return false;
+			}
+		} else if code_point >= self.base.below && code_point <= self.base.above {
+			return false;
+		}
+		// TODO: Handle potential + sign per various Unicode escape implementations
+		if code_point > 0xffff {
+			out.write(&self.to_utf16_escape(code_point));
+		} else {
+			out.write("\\u");
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point & 15]);
+		}
+		return true;
+	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: null, out: null)nullnull
+	fn translate(&self, code_point: null, out: null)null {
+		if self.base.between {
+			if code_point < self.base.below || code_point > self.base.above {
+				return false;
+			}
+		} else if code_point >= self.base.below && code_point <= self.base.above {
+			return false;
+		}
+		// TODO: Handle potential + sign per various Unicode escape implementations
+		if code_point > 0xffff {
+			out.write(&self.to_utf16_escape(code_point));
+		} else {
+			out.write("\\u");
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point & 15]);
+		}
+		return true;
+	}
 	/// {@inheritDoc}
-	fn translate(&self, code_point: null, out: null)nullnull
+	fn translate(&self, code_point: null, out: null)null {
+		if self.base.between {
+			if code_point < self.base.below || code_point > self.base.above {
+				return false;
+			}
+		} else if code_point >= self.base.below && code_point <= self.base.above {
+			return false;
+		}
+		// TODO: Handle potential + sign per various Unicode escape implementations
+		if code_point > 0xffff {
+			out.write(&self.to_utf16_escape(code_point));
+		} else {
+			out.write("\\u");
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
+			out.write(self.base.base.base.HEX_DIGITS[code_point & 15]);
+		}
+		return true;
+	}
 	/// Helper method to create a merger of this translator with another set of
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.

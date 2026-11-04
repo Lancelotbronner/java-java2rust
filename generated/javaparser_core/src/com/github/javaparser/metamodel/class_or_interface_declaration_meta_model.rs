@@ -9,16 +9,6 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ClassOrInterfaceDeclarationMetaModel {
-	super_node_meta_model: java::util::Optional,
-	declared_property_meta_models: java::util::List,
-	derived_property_meta_models: java::util::List,
-	constructor_parameters: java::util::List,
-	r#type: java::lang::Class,
-	name: java::lang::String,
-	package_name: java::lang::String,
-	is_abstract: bool,
-	has_wildcard: bool,
-	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	extended_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	implemented_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	is_compact_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,

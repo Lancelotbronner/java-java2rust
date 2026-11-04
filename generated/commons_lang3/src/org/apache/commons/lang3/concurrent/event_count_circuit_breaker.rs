@@ -162,8 +162,7 @@ pub trait EventCountCircuitBreaker: crate::org::apache::commons::lang3::concurre
 }
 
 pub struct EventCountCircuitBreaker {
-	state: java::util::concurrent::atomic::AtomicReference,
-	change_support: java::beans::PropertyChangeSupport,
+	base: crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker,
 	check_interval_data: java::util::concurrent::atomic::AtomicReference,
 	opening_threshold: i32,
 	opening_interval: i64,
@@ -176,13 +175,13 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// the state of this circuit breaker changes. If the listener is
 	/// <strong>null</strong>, it is silently ignored.
 	/// @param listener the listener to be added
-	fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.addPropertyChangeListener(listener) }
+	fn add_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.base.change_support.addPropertyChangeListener(listener) }
 	/// Changes the internal state of this circuit breaker. If there is actually a change
 	/// of the state value, all registered change listeners are notified.
 	/// @param newState the new state to be set
 	fn change_state(&self, new_state: &State) {
-		if self.state.compareAndSet(&new_state.opposite_state(), new_state) {
-			self.change_support.firePropertyChange(self.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
+		if self.base.state.compareAndSet(&new_state.opposite_state(), new_state) {
+			self.base.change_support.firePropertyChange(self.base.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
 	}
 	/// {@inheritDoc}
@@ -212,7 +211,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// {@inheritDoc}
 	fn is_closed(&self) -> bool { !self.is_open() }
 	/// {@inheritDoc}
-	fn is_open(&self) -> bool { crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.state.get()) }
+	fn is_open(&self) -> bool { crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.base.state.get()) }
 	/// {@inheritDoc}
 	/// <p>
 	/// This circuit breaker may close itself again if the number of events
@@ -226,7 +225,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	}
 	/// Removes the specified change listener from this circuit breaker.
 	/// @param listener the listener to be removed
-	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.change_support.removePropertyChangeListener(listener) }
+	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.base.change_support.removePropertyChangeListener(listener) }
 }
 
 impl crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker for EventCountCircuitBreaker {
@@ -284,7 +283,7 @@ impl crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker
 		let mut current_state: State;
 		loop {
 			/* final */ let time: i64 = self.nano_time();
-			current_state = state.get();
+			current_state = self.base.state.get();
 			current_data = self.check_interval_data.get();
 			next_data = self.next_check_interval_data(increment, current_data, current_state, time);
 			if !(!self.update_check_interval_data(current_data, next_data)) {

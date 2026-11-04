@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::ast::NodeList::nodeList;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::metamodel::DerivedProperty;
 use java::util::Optional;
 
@@ -37,7 +37,7 @@ pub trait NodeWithTypeArguments<N: crate::com::github::javaparser::ast::node::No
 		return self.set_type_arguments(null as NodeList<Type>);
 	}
 
-	fn set_type_arguments(&self, type_arguments: &[crate::com::github::javaparser::ast::type::type::Type]) -> N {
+	fn set_type_arguments(&self, type_arguments: &[crate::com::github::javaparser::ast::r#type::r#type::Type]) -> N {
 		return self.set_type_arguments(&crate::com::github::javaparser::ast::node_list::NodeList::node_list(type_arguments));
 	}
 }

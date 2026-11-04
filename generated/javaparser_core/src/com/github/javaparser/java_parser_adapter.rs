@@ -12,9 +12,9 @@ use crate::com::github::javaparser::ast::modules::ModuleDirective;
 use crate::com::github::javaparser::ast::stmt::BlockStmt;
 use crate::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
 use crate::com::github::javaparser::ast::stmt::Statement;
-use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
-use crate::com::github::javaparser::ast::type::Type;
-use crate::com::github::javaparser::ast::type::TypeParameter;
+use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::Type;
+use crate::com::github::javaparser::ast::r#type::TypeParameter;
 use crate::com::github::javaparser::javadoc::Javadoc;
 use java::io;
 use java::nio::file::Path;
@@ -107,11 +107,11 @@ impl JavaParserAdapter {
 		return self.handle_result(&self.get_parser().parse_body_declaration(body)?)?;
 	}
 
-	pub fn parse_class_or_interface_type(&self, r#type: &java::lang::String) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	pub fn parse_class_or_interface_type(&self, r#type: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		return self.handle_result(&self.get_parser().parse_class_or_interface_type(r#type)?)?;
 	}
 
-	pub fn parse_type(&self, r#type: &java::lang::String) -> crate::com::github::javaparser::ast::type::type::Type {
+	pub fn parse_type(&self, r#type: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		return self.handle_result(&self.get_parser().parse_type(r#type)?)?;
 	}
 
@@ -155,7 +155,7 @@ impl JavaParserAdapter {
 		return self.handle_result(&self.get_parser().parse_module_directive(module_directive)?)?;
 	}
 
-	pub fn parse_type_parameter(&self, type_parameter: &java::lang::String) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	pub fn parse_type_parameter(&self, type_parameter: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
 		return self.handle_result(&self.get_parser().parse_type_parameter(type_parameter)?)?;
 	}
 

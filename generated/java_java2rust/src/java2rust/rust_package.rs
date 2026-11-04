@@ -56,16 +56,7 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 }
 
 pub struct RustPackage {
-	name: java::lang::String,
-	module: crate::java2rust::rust_package::RustPackage,
-	visibility: /* Java */ java2rust::RustVisibility /**/,
-	java: javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
-	anon: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
-	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
-	info: crate::java2rust::type_info::TypeInfo,
-	methods: java::util::List,
-	fields: java::util::List,
-	statics: java::util::List,
+	base: crate::java2rust::rust_item::RustItem,
 	id: java::lang::String,
 	path: java::lang::String,
 	absolute: java::lang::String,
@@ -94,11 +85,11 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 	/// /// D-PATH: this item’s path as it must be written from another crate: rooted at
 	/// /// the crate’s name instead of the `crate` root (see
 	/// /// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
-	fn absolute_path(&self) -> java::lang::String { "%s::%s".formatted(self.module.absolute, self.name) }
+	fn absolute_path(&self) -> java::lang::String { "%s::%s".formatted(self.base.module.absolute, self.base.name) }
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
-	fn impl_path(&self) -> java::lang::String { if self.visibility == RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name } }
-	fn name(&self) -> java::lang::String { self.name }
+	fn impl_path(&self) -> java::lang::String { if self.base.visibility == RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.base.name } }
+	fn name(&self) -> java::lang::String { self.base.name }
 	/// /// The field info for an instance field declarator, created (and stored
 	/// /// on the node) when the declarator is first visited.
 	fn field(&self, java: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::java2rust::field_info::FieldInfo {
@@ -106,7 +97,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		if field == null {
 			field = FieldInfo::new(java);
 			java.set_data(RustData::FIELD, field);
-			self.fields.add(field);
+			self.base.fields.add(field);
 		}
 		return field;
 	}
@@ -117,7 +108,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		if info == null {
 			info = StaticInfo::new(field, declarator);
 			declarator.set_data(RustData::STATIC, info);
-			self.statics.add(info);
+			self.base.statics.add(info);
 		}
 		return info;
 	}
@@ -126,7 +117,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		if method == null {
 			method = MethodInfo::new(self, java, &java.resolve());
 			java.set_data(RustData::METHOD, method);
-			self.methods.add(method);
+			self.base.methods.add(method);
 		}
 		return method;
 	}
@@ -135,7 +126,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		if method == null {
 			method = ConstructorInfo::new(self, java, &java.resolve());
 			java.set_data(RustData::CONSTRUCTOR, method);
-			self.methods.add(method);
+			self.base.methods.add(method);
 		}
 		return method;
 	}
@@ -144,7 +135,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		if method == null {
 			method = InitInfo::new(self, java);
 			java.set_data(RustData::INITIALIZER, method);
-			self.methods.add(method);
+			self.base.methods.add(method);
 		}
 		return method;
 	}
@@ -155,7 +146,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		}
 		if !self.subpackages.isEmpty() {
 			for submodule in self.subpackages {
-				sb.append(&"%smod %s;\n".formatted(submodule.visibility, submodule.name));
+				sb.append(&"%smod %s;\n".formatted(submodule.visibility, &Java2Rust::escape_keyword(submodule.name)));
 			}
 		}
 		if !self.imports.isEmpty() {
@@ -212,17 +203,17 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 	/// /// Returns a stream that iterates through parent modules starting at the current module.
 	fn ancestors(&self) -> java::util::stream::Stream { Stream::iterate(self, Objects::nonNull, |m| m::module) }
 	fn module_if_not_top(&self) -> crate::java2rust::rust_package::RustPackage {
-		if module == null {
+		if self.base.module == null {
 			unimplemented!();
 		}
-		return if module.module == null { null } else { module };
+		return if self.base.module.module == null { null } else { self.base.module };
 	}
 	/// /// Returns a stream that iterates through parent modules starting at the current module.
 	fn ancestors_without_top(&self) -> java::util::stream::Stream { Stream::iterate(self, Objects::nonNull, RustPackage::moduleIfNotTop) }
 	fn r#use(&self) -> java::lang::String {
-		if module == null {
+		if self.base.module == null {
 			return "crate";
-		}else {return name;
+		}else {return self.base.name;
 		}
 	}
 	fn locate(&self, path: &java::lang::String) -> crate::java2rust::rust_package::RustPackage {
@@ -237,8 +228,8 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}
 		unimplemented!();
 	}
-	fn delete(&self) { module.subpackages.remove(self) }
-	fn parent(&self) -> crate::java2rust::rust_package::RustPackage { module }
+	fn delete(&self) { self.base.module.subpackages.remove(self) }
+	fn parent(&self) -> crate::java2rust::rust_package::RustPackage { self.base.module }
 	fn submodules(&self) -> java::util::List { self.subpackages }
 	fn items(&self) -> java::util::List { self.items }
 	fn qualified_name(&self) -> java::lang::String { StringUtils::join(&self.ancestors().skip(1).map(RustPackage::use).toList().reversed(), ".") }
@@ -293,22 +284,22 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		return item;
 	}
 	fn r#use(&self) -> java::lang::String {
-		if module == null {
+		if self.base.module == null {
 			return "crate";
-		}else {return name;
+		}else {return self.base.name;
 		}
 	}
 	fn generate(&self, parent: &java::nio::file::Path) {
 		let mut dir: Path;
 		let mut file: Path;
-		if module == null {
+		if self.base.module == null {
 			dir = parent;
 			file = parent.resolve("lib.rs");
 		} else if self.subpackages.isEmpty() {
 			dir = parent;
-			file = parent.resolve(name + ".rs");
+			file = parent.resolve(self.base.name + ".rs");
 		} else {
-			dir = parent.resolve(name);
+			dir = parent.resolve(self.base.name);
 			file = dir.resolve("mod.rs");
 		}
 		let r0 = 'try0: {
@@ -338,9 +329,15 @@ impl RustPackage {
 		// D-PATH: a printed module path is crate-rooted: `ancestors()` keeps the crate
 		// package, whose {@link RustPackage#use} is `crate`, so a nested package no longer
 		// drops the crate segment (see {@link NameRegistry.nameOf}).
+		// A module name may collide with a Rust keyword (`type` is a legal Java
+		// identifier): the printed segments are escaped as `r#type` — `id` and the file on
+		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root
+		// is a path qualifier, not an identifier, so it never escapes.
 		let rooted: List<String> = self.ancestors().map(RustPackage::use).toList().reversed();
-		self.path = StringUtils::join(rooted, "::");
-		let foreign: List<String> = rooted.subList(1, &rooted.size());
-		self.absolute = if foreign.isEmpty() { r#crate.name } else { "%s::%s".formatted(r#crate.name, &StringUtils::join(foreign, "::")) };
+		let printed: List<String> = rooted.stream().map(|s| if s.equals("crate") { s } else { Java2Rust::escape_keyword(s) }).to_list();
+		self.path = StringUtils::join(printed, "::");
+		let foreign: List<String> = printed.subList(1, &printed.size());
+		let root: String = Java2Rust::escape_keyword(r#crate.name);
+		self.absolute = if foreign.isEmpty() { root } else { "%s::%s".formatted(root, &StringUtils::join(foreign, "::")) };
 	}
 }

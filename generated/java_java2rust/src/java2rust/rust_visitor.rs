@@ -3,7 +3,7 @@ use javaparser_core::com::github::javaparser::ast::body;
 use javaparser_core::com::github::javaparser::ast::comments;
 use javaparser_core::com::github::javaparser::ast::expr;
 use javaparser_core::com::github::javaparser::ast::stmt;
-use javaparser_core::com::github::javaparser::ast::type;
+use javaparser_core::com::github::javaparser::ast::r#type;
 use javaparser_core::com::github::javaparser::ast::visitor::VoidVisitorAdapter;
 use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
@@ -53,6 +53,10 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// True if the local binding is mutated (assigned / ++ / --) anywhere in its
 	/// /// enclosing block, so the `let` must be rendered `let mut`.
 	fn is_local_mutated(&self, name_node: &javaparser_core::com::github::javaparser::ast::expr::simple_name::SimpleName) -> bool;
+	/// /// How far up the composed superclass chain a field’s declaring class sits
+	/// /// from the class being printed: 0 for its own field, n for n `base.` hops,
+	/// /// -1 for a field of a class this one does not extend (printed bare).
+	fn base_depth(&self, declaring_id: &java::lang::String) -> i32;
 	/// /// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
 	/// /// comes from the registered IR item when available.
 	fn print_enum_constant(&mut self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) /* thrown(java.lang.UnsupportedOperationException) */;
@@ -919,6 +923,39 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		return !scope.find_all(Node.class, |node| (node instanceof AssignExpr && self.is_name_expr(&a.get_target(), name)) || (node instanceof UnaryExpr && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
 	}
+	/// /// How far up the composed superclass chain a field’s declaring class sits
+	/// /// from the class being printed: 0 for its own field, n for n `base.` hops,
+	/// /// -1 for a field of a class this one does not extend (printed bare).
+	fn base_depth(&self, declaring_id: &java::lang::String) -> i32 {
+		let r0 = 'try0: {
+			if Objects::equals(&self.item.id(), declaring_id) {
+				return 0;
+			}
+			let mut depth: i32 = 1;
+			for sup in TypeInfo::supers(&match self.item.resolved.as_class() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			}, self.transpiler) {
+				if Objects::equals(&sup.id(), declaring_id) {
+					return depth;
+				}
+				depth += 1;
+			}
+			return -1;
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ Throwable) => {
+				return -1;
+			},
+			Err(_) => {
+				return -1;
+			},
+			Ok(_) => {
+				return -1;
+			}
+		}
+	}
 	/// /// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
 	/// /// comes from the registered IR item when available.
 	fn print_enum_constant(&mut self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) /* thrown(java.lang.UnsupportedOperationException) */ {
@@ -936,7 +973,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		};
 		match r0 {
 			Err(e @ Throwable) => {
-				self.transpiler.diagnostics.error_every_time(&"In printEnumConstant: %s".formatted(&t.getLocalizedMessage()));
+				self.transpiler.diagnostics.error(&"In printEnumConstant: %s".formatted(&t.getLocalizedMessage()));
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -1005,7 +1042,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			};
 			match r0 {
 				Err(e @ Throwable) => {
-					self.transpiler.diagnostics.error_every_time(&"In printResource: %s".formatted(&e.getLocalizedMessage()));
+					self.transpiler.diagnostics.error(&"In printResource: %s".formatted(&e.getLocalizedMessage()));
 				},
 				Err(_) => (),
 				Ok(_) => (),

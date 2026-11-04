@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use java::util::List;
 use java::util::Optional;
 
@@ -136,7 +136,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: TypeParameter = arg as TypeParameter;
 		if !self.node_equals(&n.get_name(), &n2.get_name()) {
 			return false;
@@ -457,7 +457,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: ClassOrInterfaceType = arg as ClassOrInterfaceType;
 		if !self.node_equals(&n.get_name(), &n2.get_name()) {
 			return false;
@@ -477,7 +477,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: PrimitiveType = arg as PrimitiveType;
 		if !self.obj_equals(&n.get_type(), &n2.get_type()) {
 			return false;
@@ -491,7 +491,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: ArrayType = arg as ArrayType;
 		if !self.node_equals(&n.get_component_type(), &n2.get_component_type()) {
 			return false;
@@ -522,7 +522,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: IntersectionType = arg as IntersectionType;
 		if !self.nodes_equals(&n.get_elements(), &n2.get_elements()) {
 			return false;
@@ -536,7 +536,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: UnionType = arg as UnionType;
 		if !self.nodes_equals(&n.get_elements(), &n2.get_elements()) {
 			return false;
@@ -550,7 +550,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: VoidType = arg as VoidType;
 		if !self.nodes_equals(&n.get_annotations(), &n2.get_annotations()) {
 			return false;
@@ -561,7 +561,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: WildcardType = arg as WildcardType;
 		if !self.node_equals(&n.get_extended_type(), &n2.get_extended_type()) {
 			return false;
@@ -578,7 +578,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: UnknownType = arg as UnknownType;
 		if !self.nodes_equals(&n.get_annotations(), &n2.get_annotations()) {
 			return false;
@@ -1503,7 +1503,7 @@ impl EqualsVisitor {
 		return true;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		/* final */ let n2: VarType = arg as VarType;
 		if !self.nodes_equals(&n.get_annotations(), &n2.get_annotations()) {
 			return false;

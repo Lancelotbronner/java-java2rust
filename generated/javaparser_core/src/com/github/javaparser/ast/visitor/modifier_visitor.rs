@@ -10,7 +10,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::utils::Pair;
 use java::util::ArrayList;
 use java::util::List;
@@ -256,7 +256,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
 		let scope: ClassOrInterfaceType = n.get_scope().map(|s| s.accept(self, arg) as ClassOrInterfaceType).orElse(null);
@@ -746,7 +746,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
 		n.set_annotations(annotations);
@@ -760,7 +760,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let component_type: Type = n.get_component_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
@@ -783,7 +783,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let elements: NodeList<ReferenceType> = self.modify_list(&n.get_elements(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
@@ -796,7 +796,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let elements: NodeList<ReferenceType> = self.modify_list(&n.get_elements(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
@@ -940,7 +940,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let name: SimpleName = n.get_name().accept(self, arg) as SimpleName;
 		let type_bound: NodeList<ClassOrInterfaceType> = self.modify_list(&n.get_type_bound(), arg);
@@ -966,7 +966,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
 		n.set_annotations(annotations)?;
@@ -1004,7 +1004,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
 		n.set_annotations(annotations)?;
@@ -1025,7 +1025,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let extended_type: ReferenceType = n.get_extended_type().map(|s| s.accept(self, arg) as ReferenceType).orElse(null);
 		let super_type: ReferenceType = n.get_super_type().map(|s| s.accept(self, arg) as ReferenceType).orElse(null);
@@ -1224,7 +1224,7 @@ impl<A> ModifierVisitor {
 		return n;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.modify_list(&n.get_annotations(), arg);
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
 		n.set_annotations(annotations)?;

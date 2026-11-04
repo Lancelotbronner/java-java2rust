@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
 use crate::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
 use crate::com::github::javaparser::resolution::model::SymbolReference;
@@ -25,7 +25,7 @@ pub trait Solver {
 
 	fn solve_method(&self, method_name: &java::lang::String, arguments_types: &java::util::List, node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage;
 
-	fn solve_type(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+	fn solve_type(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
 
 	fn solve_type_usage(&self, name: &java::lang::String, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 

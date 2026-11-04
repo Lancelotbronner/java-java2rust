@@ -861,7 +861,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 }
 
 impl crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator for ModifierValidator {
-	fn accept(&self, node: null, problem_reporter: null)nullnull
+	fn accept(&self, node: null, problem_reporter: null)null { node.accept(self, problem_reporter) }
 }
 
 impl crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator for ModifierValidator {

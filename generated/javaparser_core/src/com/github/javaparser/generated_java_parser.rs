@@ -27,7 +27,7 @@ use crate::com::github::javaparser::ast::comments;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::utils;
 use crate::com::github::javaparser::JavaToken::INVALID;
 use crate::com::github::javaparser::ast::Node::Parsedness::UNPARSABLE;
@@ -36,7 +36,7 @@ use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::GeneratedJavaParser;
 use crate::com::github::javaparser::Range;
 use crate::com::github::javaparser::Position;
-use crate::com::github::javaparser::ast::type::ArrayType;
+use crate::com::github::javaparser::ast::r#type::ArrayType;
 use crate::com::github::javaparser::GeneratedJavaParserTokenManagerBase;
 use crate::com::github::javaparser::ast::stmt::SwitchEntry::Type;
 
@@ -301,7 +301,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }</pre>
-	fn type_parameter(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	fn type_parameter(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
 	/// <pre>{@code
 	/// TypeBound:
@@ -452,7 +452,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
 	/// <pre>{@code
 	/// VariableDeclaratorId:
@@ -513,9 +513,9 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// }</pre>
 	fn method_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_reference_type(&mut self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType;
+	fn annotated_reference_type(&mut self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_type(&mut self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn annotated_type(&mut self) -> crate::com::github::javaparser::ast::r#type::r#type::Type;
 	/// The JLS refers to parameters as {@code FormalParameter}.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
 	/// <pre>{@code
@@ -722,7 +722,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// PrimitiveType
 	/// ReferenceType
 	/// }<pre>
-	fn r#type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn r#type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::r#type::Type;
 	/// // TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
 	/// Note that an array of primitives is considered a reference type.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
@@ -749,22 +749,22 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType;
+	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
 	/// Array bracket pairs is referred to as {@code Dims} within the JLS.
 	/// <pre>{@code
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair;
+	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.9
 	/// <blockquote>
 	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
 	/// </blockquote>
-	fn intersection_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::intersection_type::IntersectionType;
+	fn intersection_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_class_or_interface_type(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn annotated_class_or_interface_type(&mut self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn class_or_interface_type(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn class_or_interface_type(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
 	/// <pre>{@code
 	/// TypeArguments:
@@ -786,7 +786,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReferenceType
 	/// Wildcard
 	/// }<pre>
-	fn type_argument(&mut self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn type_argument(&mut self) -> crate::com::github::javaparser::ast::r#type::r#type::Type;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
 	/// <pre>{@code
 	/// Wildcard:
@@ -795,7 +795,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// extends ReferenceType
 	/// super ReferenceType
 	/// }<pre>
-	fn wildcard(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::wildcard_type::WildcardType;
+	fn wildcard(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType;
 	/// Note that {@code char} and {@code byte} are treated as an {@code IntegralType}, which is a subtype of {@code NumericType}.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.2
 	/// <pre>{@code
@@ -812,14 +812,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// (one of)
 	/// float double
 	/// }<pre>
-	fn primitive_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType;
+	fn primitive_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.5
 	/// <pre>{@code
 	/// Result:
 	/// UnannType
 	/// void
 	/// }<pre>
-	fn result_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn result_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::r#type::Type;
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
@@ -1284,7 +1284,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_creation(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn array_creation(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 	/*
 	 * Statement syntax follows.
 	 */
@@ -1918,8 +1918,8 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	fn annotation_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
 	fn annotation_body_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
 	fn class_or_interface_body_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
-	fn class_or_interface_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
-	fn result_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn class_or_interface_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
+	fn result_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::r#type::r#type::Type;
 	fn variable_declaration_expression_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 	fn explicit_constructor_invocation_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 	fn name_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name;
@@ -1929,7 +1929,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	fn type_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 	fn module_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	fn module_directive_parse_start(&mut self) -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective;
-	fn type_parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	fn type_parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 	fn method_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn jj_2_1(&mut self, xla: i32) -> bool;
 	fn jj_2_2(&mut self, xla: i32) -> bool;
@@ -2617,68 +2617,331 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	}
 	/// ////
 	/* Resets the parser for reuse, gaining a little performance */
-	fn reset(&mut self, provider: null)nullnull
+	fn reset(&mut self, provider: null)null {
+		self.re_init(provider);
+		self.base.problems = ArrayList::new();
+		self.get_token_source().reset();
+	}
 	/// Return the list of JavaParser specific tokens that have been encountered while parsing code using this parser.
 	/// @return a list of tokens
-	fn get_tokens(&self)nullnull
+	fn get_tokens(&self)null { self.get_token_source().get_tokens() }
 	/* The collection of comments encountered */
-	fn get_comments_collection(&self)nullnull
+	fn get_comments_collection(&self)null { self.get_token_source().get_comments_collection() }
 	/* Reports a problem to the user */
-	fn add_problem(&self, message: null)nullnull
+	fn add_problem(&self, message: null)null { self.base.problems.add(Problem::new(message, &self.token_range(), null)) }
 	/* Returns a tokenRange that spans the last matched token */
-	fn token_range(&self)nullnull
+	fn token_range(&self)null {
+		if self.base.store_tokens {
+			return TokenRange::new(&self.token(), &self.token());
+		}
+		unimplemented!();
+	}
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: null, end: null)nullnull
+	fn range(&self, begin: null, end: null)null {
+		if self.base.store_tokens {
+			return TokenRange::new(begin, end);
+		}
+		unimplemented!();
+	}
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: null, end: null)nullnull
+	fn range(&self, begin: null, end: null)null {
+		if self.base.store_tokens {
+			return TokenRange::new(begin, end);
+		}
+		unimplemented!();
+	}
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: null, end: null)nullnull
+	fn range(&self, begin: null, end: null)null {
+		if self.base.store_tokens {
+			return TokenRange::new(begin, end);
+		}
+		unimplemented!();
+	}
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: null, end: null)nullnull
+	fn range(&self, begin: null, end: null)null {
+		if self.base.store_tokens {
+			return TokenRange::new(begin, end);
+		}
+		unimplemented!();
+	}
 	/// @return secondChoice if firstChoice is JavaToken.UNKNOWN, otherwise firstChoice
-	fn or_if_invalid(&self, first_choice: null, second_choice: null)nullnull
+	fn or_if_invalid(&self, first_choice: null, second_choice: null)null {
+		if self.base.store_tokens {
+			crate::com::github::javaparser::utils::utils::Utils::assert_not_null(first_choice)?;
+			crate::com::github::javaparser::utils::utils::Utils::assert_not_null(second_choice)?;
+			if first_choice.valid() || second_choice.invalid() {
+				return first_choice;
+			}
+			return second_choice;
+		}
+		unimplemented!();
+	}
 	/// @return secondChoice if firstChoice is JavaToken.UNKNOWN, otherwise firstChoice
-	fn or_if_invalid(&self, first_choice: null, second_choice: null)nullnull
+	fn or_if_invalid(&self, first_choice: null, second_choice: null)null {
+		if self.base.store_tokens {
+			crate::com::github::javaparser::utils::utils::Utils::assert_not_null(first_choice)?;
+			crate::com::github::javaparser::utils::utils::Utils::assert_not_null(second_choice)?;
+			if first_choice.valid() || second_choice.invalid() {
+				return first_choice;
+			}
+			return second_choice;
+		}
+		unimplemented!();
+	}
 	/// Get the token that starts the NodeList l
-	fn node_list_begin(&self, l: null)nullnull
+	fn node_list_begin(&self, l: null)null {
+		if !self.base.store_tokens || l.is_empty() {
+			return JavaToken::crate::com::github::javaparser::java_token::JavaToken::INVALID;
+		}
+		return l.get(0).get_token_range().get().get_begin();
+	}
 	/* Sets the kind of the last matched token to newKind */
-	fn set_token_kind(&self, new_kind: null)nullnull
+	fn set_token_kind(&self, new_kind: null)null { self.token().set_kind(new_kind) }
 	/* Makes the parser keep a list of tokens */
-	fn set_store_tokens(&mut self, store_tokens: null)nullnull
+	fn set_store_tokens(&mut self, store_tokens: null)null {
+		self.base.storeTokens = store_tokens;
+		self.get_token_source().set_store_tokens(store_tokens);
+	}
 	/* Called from within a catch block to skip forward to a known token,
 	        and report the occurred exception as a problem. */
-	fn recover(&self, recovery_token_type: null, p: null)nullnull
+	fn recover(&self, recovery_token_type: null, p: null)null {
+		let mut begin: JavaToken = null;
+		if p.currentToken != null {
+			begin = self.token();
+		}
+		let mut t: Token;
+		loop {
+			t = self.get_next_token();
+			if !(t.kind != recovery_token_type && t.kind != EOF) {
+				break;
+			}
+		}
+		let end: JavaToken = self.token();
+		let mut token_range: TokenRange = null;
+		if begin != null && end != null {
+			token_range = self.range(begin, end);
+		}
+		self.base.problems.add(Problem::new(&self.make_message_for_parse_exception(p), token_range, p));
+		return token_range;
+	}
 	/* Called from within a catch block to skip forward to a known token,
 	        and report the occurred exception as a problem. */
-	fn recover_statement(&self, recovery_token_type: null, l_brace_type: null, r_brace_type: null, p: null)nullnull
+	fn recover_statement(&self, recovery_token_type: null, l_brace_type: null, r_brace_type: null, p: null)null {
+		let mut begin: JavaToken = null;
+		if p.currentToken != null {
+			begin = self.token();
+		}
+		let mut level: i32 = 0;
+		let mut t: Token;
+		loop {
+			let next_token: Token = self.get_token(1);
+			if next_token != null && next_token.kind == r_brace_type && level == 0 {
+				let token_range: TokenRange = self.range(begin, &self.token());
+				self.base.problems.add(Problem::new(&self.make_message_for_parse_exception(p), token_range, p));
+				return token_range;
+			}
+			t = self.get_next_token();
+			if t.kind == l_brace_type {
+				level += 1;
+			} else if t.kind == r_brace_type {
+				level -= 1;
+			}
+			if !(!(t.kind == recovery_token_type && level == 0) && t.kind != EOF) {
+				break;
+			}
+		}
+		let end: JavaToken = self.token();
+		let mut token_range: TokenRange = null;
+		if begin != null && end != null {
+			token_range = self.range(begin, end);
+		}
+		self.base.problems.add(Problem::new(&self.make_message_for_parse_exception(p), token_range, p));
+		return token_range;
+	}
 	/// Quickly create a new, empty, NodeList
-	fn empty_node_list(&self)nullnull
+	fn empty_node_list(&self)null { NodeList::new() }
 	/// Add obj to list and return it. Create a new list if list is null
-	fn add(&self, mut list: null, obj: null)nullnull
+	fn add(&self, mut list: null, obj: null)null {
+		if list == null {
+			list = NodeList::new();
+		}
+		list.add(obj);
+		return list;
+	}
 	/// Add obj to list only when list is not null
-	fn add_when_not_null(&self, list: null, obj: null)nullnull
+	fn add_when_not_null(&self, list: null, obj: null)null {
+		if obj == null {
+			return list;
+		}
+		return self.add(list, obj);
+	}
 	/// Add obj to list at position pos
-	fn prepend(&self, mut list: null, obj: null)nullnull
+	fn prepend(&self, mut list: null, obj: null)null {
+		if list == null {
+			list = NodeList::new();
+		}
+		list.add_first(obj);
+		return list;
+	}
 	/// Add obj to list and return it. Create a new list if list is null
-	fn add(&self, mut list: null, obj: null)nullnull
+	fn add(&self, mut list: null, obj: null)null {
+		if list == null {
+			list = NodeList::new();
+		}
+		list.add(obj);
+		return list;
+	}
 	/// Propagate expansion of the range on the right to the parent. This is necessary when the right border of the child
 	/// is determining the right border of the parent (i.e., the child is the last element of the parent). In this case
 	/// when we "enlarge" the child we should enlarge also the parent.
-	fn propagate_range_growth_on_right(&self, node: null, end_node: null)nullnull
+	fn propagate_range_growth_on_right(&self, mut node: null, end_node: null)null {
+		if self.base.store_tokens {
+			node.get_parent_node().ifPresent(|node_parent| {
+				let is_child_on_the_right_border_of_parent: bool = node.get_token_range().get().get_end().equals(&node_parent.get_token_range().get().get_end());
+				if is_child_on_the_right_border_of_parent {
+					self.propagate_range_growth_on_right(node_parent, end_node);
+				}
+			});
+			node.set_token_range(&self.range(node, end_node));
+		}
+	}
 	/// Workaround for rather complex ambiguity that lambda's create
-	fn generate_lambda(&self, mut ret: null, lambda_body: null)nullnull
+	fn generate_lambda(&self, mut ret: null, lambda_body: null)null {
+		if ret instanceof EnclosedExpr {
+			let inner: Expression = (ret as EnclosedExpr).get_inner();
+			let id: SimpleName = (inner as NameExpr).get_name();
+			let params: NodeList<Parameter> = self.add(NodeList::new(), Parameter::new(&id.get_token_range().orElse(null), NodeList::new(), NodeList::new(), UnknownType::new(), false, NodeList::new(), id));
+			ret = LambdaExpr::new(&self.range(ret, lambda_body), params, lambda_body, true);
+		} else if ret instanceof NameExpr {
+			let id: SimpleName = (ret as NameExpr).get_name();
+			let params: NodeList<Parameter> = self.add(NodeList::new(), Parameter::new(&ret.get_token_range().orElse(null), NodeList::new(), NodeList::new(), UnknownType::new(), false, NodeList::new(), id));
+			ret = LambdaExpr::new(&self.range(ret, lambda_body), params, lambda_body, false);
+		} else if ret instanceof LambdaExpr {
+			(ret as LambdaExpr).set_body(lambda_body)?;
+			self.propagate_range_growth_on_right(ret, lambda_body);
+		} else if ret instanceof CastExpr {
+			let cast_expr: CastExpr = ret as CastExpr;
+			let inner: Expression = self.generate_lambda(&cast_expr.get_expression(), lambda_body);
+			cast_expr.set_expression(inner)?;
+			self.propagate_range_growth_on_right(cast_expr, inner);
+		} else {
+			self.add_problem("Failed to parse lambda expression! Please create an issue at https://github.com/javaparser/javaparser/issues");
+		}
+		return ret;
+	}
 	/// Throws together an ArrayCreationExpr from a lot of pieces
-	fn juggle_array_creation(&self, range: null, level_ranges: null, r#type: null, dimensions: null, array_annotations: null, array_initializer_expr: null)nullnull
+	fn juggle_array_creation(&self, range: null, level_ranges: null, r#type: null, dimensions: null, array_annotations: null, array_initializer_expr: null)null {
+		let levels: NodeList<ArrayCreationLevel> = NodeList::new();
+		for i in 0..array_annotations.size() {
+			levels.add(ArrayCreationLevel::new(&level_ranges.get(i), &dimensions.get(i), &array_annotations.get(i)));
+		}
+		return ArrayCreationExpr::new(range, r#type, levels, array_initializer_expr);
+	}
 	/// Throws together a Type, taking care of all the array brackets
-	fn juggle_array_type(&self, partial_type: null, additional_brackets: null)nullnull
+	fn juggle_array_type(&self, partial_type: null, additional_brackets: null)null {
+		let partial_parts: Pair<Type, List<ArrayBracketPair>> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
+		let element_type: Type = partial_parts.a;
+		let left_most_brackets: List<ArrayBracketPair> = partial_parts.b;
+		return crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
+	}
 	/// This is the code from ParseException.initialise, modified to be more horizontal.
-	fn make_message_for_parse_exception(&self, exception: null)nullnull
+	fn make_message_for_parse_exception(&self, exception: null)null {
+		/* final */ let sb: StringBuilder = StringBuilder::new("Parse error. Found ");
+		/* final */ let expected: StringBuilder = StringBuilder::new();
+		let mut max_expected_token_sequence_length: i32 = 0;
+		let sorted_options: TreeSet<String> = TreeSet::new();
+		for i in 0..exception.expectedTokenSequences.length {
+			if max_expected_token_sequence_length < exception.expectedTokenSequences[i].length {
+				max_expected_token_sequence_length = exception.expectedTokenSequences[i].length;
+			}
+			for j in 0..exception.expectedTokenSequences[i].length {
+				sorted_options.add(exception.tokenImage[exception.expectedTokenSequences[i][j]]);
+			}
+		}
+		for option in sorted_options {
+			expected.append(" ").append(option);
+		}
+		let mut token: Token = exception.currentToken.next;
+		for i in 0..max_expected_token_sequence_length {
+			let token_text: String = token.image;
+			let mut escaped_token_text: String = ParseException::add_escapes(token_text);
+			if i != 0 {
+				sb.append(" ");
+			}
+			if token.kind == 0 {
+				sb.append(exception.tokenImage[0]);
+				break;
+			}
+			escaped_token_text = "\"" + escaped_token_text + "\"";
+			let image: String = exception.tokenImage[token.kind];
+			if image.equals(escaped_token_text) {
+				sb.append(image);
+			} else {
+				sb.append(" ").append(escaped_token_text).append(" ").append(image);
+			}
+			token = token.next;
+		}
+		if exception.expectedTokenSequences.length != 0 {
+			let num_expected_tokens: i32 = exception.expectedTokenSequences.length;
+			sb.append(", expected").append(if num_expected_tokens == 1 { "" } else { " one of " }).append(&expected.toString());
+		}
+		return sb.toString();
+	}
 	/// Converts a NameExpr or a FieldAccessExpr scope to a Name.
-	fn scope_to_name(&self, scope: null)nullnull
-	fn unquote(&self, s: null)nullnull
-	fn un_triple_quote(&self, s: null)nullnull
-	fn set_yield_supported(&self)nullnull
-	fn type_declarations_for_cu(&self, body_declarations: null)nullnull
+	fn scope_to_name(&self, scope: null)null {
+		if scope.is_name_expr() {
+			let simple_name: SimpleName = scope.as_name_expr()?.get_name();
+			return Name::new(&simple_name.get_token_range().orElse(null), null, &simple_name.get_identifier());
+		}
+		if scope.is_field_access_expr() {
+			let field_access_expr: FieldAccessExpr = scope.as_field_access_expr()?;
+			return Name::new(&field_access_expr.get_token_range().orElse(null), &self.scope_to_name(&field_access_expr.get_scope())?, &field_access_expr.get_name().get_identifier());
+		}
+		return Err(IllegalStateException::new("Unexpected expression type: " + scope.getClass().getSimpleName()));
+	}
+	fn unquote(&self, s: null)null { s.substring(1, s.length() - 1) }
+	fn un_triple_quote(&self, s: null)null {
+		let mut start: i32 = 3;
+		// Skip over the first end of line too:
+		if s.charAt(start) == '\r' {
+			start += 1;
+		}
+		if s.charAt(start) == '\n' {
+			start += 1;
+		}
+		return s.substring(start, s.length() - 3);
+	}
+	fn set_yield_supported(&self)null { self.get_token_source().set_yield_supported() }
+	fn type_declarations_for_cu(&self, body_declarations: null)null {
+		let types: NodeList<TypeDeclaration<?>> = self.empty_node_list();
+		// special needs to be done. Just return the declarations cast to type declarations.
+		if body_declarations.stream().allMatch(BodyDeclaration::isTypeDeclaration) {
+			for body_declaration in body_declarations {
+				types.add(&body_declaration.as_type_declaration()?);
+			}
+			return types;
+		}
+		// If the above return wasn't hit, then this is a compact class declaration, so the type declaration for the
+		// implicit class must be created manually and all the found body declarations added as children of that.
+		// We also know at this point that at least one body declaration exists, otherwise allMatch would have matched
+		// the empty list.
+		let compact_class: ClassOrInterfaceDeclaration = ClassOrInterfaceDeclaration::new(NodeList<Modifier>::new(), false, "$COMPACT_CLASS");
+		let maybe_starting_range: Optional<TokenRange> = body_declarations.get(0).get_token_range();
+		let maybe_end_range: Optional<TokenRange> = body_declarations.get(body_declarations.size() - 1).get_token_range();
+		if maybe_starting_range.isPresent() && maybe_end_range.isPresent() {
+			let begin: JavaToken = maybe_starting_range.get().get_begin();
+			let end: JavaToken = maybe_end_range.get().get_end();
+			let token_range: TokenRange = TokenRange::new(begin, end);
+			compact_class.set_token_range(token_range);
+		}
+		compact_class.set_compact(true);
+		compact_class.add_modifier(Modifier::Keyword::FINAL);
+		for body_declaration in body_declarations {
+			compact_class.add_member(body_declaration);
+		}
+		types.add(compact_class);
+		return types;
+	}
 }
 
 impl GeneratedJavaParser for GeneratedJavaParser {
@@ -4201,7 +4464,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }</pre>
-	fn type_parameter(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	fn type_parameter(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
 		let mut name: SimpleName;
 		let mut type_bound: NodeList<ClassOrInterfaceType> = self.empty_node_list();
 		let mut begin: JavaToken;
@@ -5331,7 +5594,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
 		let mut init: Expression = null;
 		id = self.variable_declarator_id()?;
@@ -5396,7 +5659,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			array_bracket_pair = self.array_bracket_pair(Origin.NAME)?;
 			array_bracket_pairs = self.add(array_bracket_pairs, array_bracket_pair);
 		}
-		if store_tokens {
+		if self.base.store_tokens {
 			name.set_token_range(&name.get_token_range().get().with_end(&self.token())?);
 		}
 		{
@@ -5788,7 +6051,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_reference_type(&mut self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn annotated_reference_type(&mut self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut r#type: ReferenceType;
 		annotations = self.annotations()?;
@@ -5801,7 +6064,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_type(&mut self) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn annotated_type(&mut self) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut r#type: Type;
 		annotations = self.annotations()?;
@@ -6575,7 +6838,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PrimitiveType
 	/// ReferenceType
 	/// }<pre>
-	fn r#type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn r#type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let mut ret: Type;
 		if self.jj_2_26(2147483647) {
 			ret = self.reference_type(annotations)?;
@@ -6638,7 +6901,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		let mut r#type: Type;
 		let mut array_bracket_pair: ArrayBracketPair;
 		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
@@ -6724,7 +6987,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		{
 			if "" != null {
-				return crate::com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(r#type, array_bracket_pairs) as ReferenceType;
+				return crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrap_in_array_types(r#type, array_bracket_pairs) as ReferenceType;
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -6734,7 +6997,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut begin: JavaToken = INVALID;
 		annotations = self.annotations()?;
@@ -6752,7 +7015,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// <blockquote>
 	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
 	/// </blockquote>
-	fn intersection_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::intersection_type::IntersectionType {
+	fn intersection_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType {
 		let mut begin: JavaToken = INVALID;
 		let mut element_type: ReferenceType;
 		let mut elements: NodeList<ReferenceType> = self.empty_node_list();
@@ -6836,7 +7099,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_class_or_interface_type(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn annotated_class_or_interface_type(&mut self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut cit: ClassOrInterfaceType;
 		annotations = self.annotations()?;
@@ -6849,7 +7112,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn class_or_interface_type(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn class_or_interface_type(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		let mut ret: ClassOrInterfaceType;
 		let mut name: SimpleName;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
@@ -7001,7 +7264,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReferenceType
 	/// Wildcard
 	/// }<pre>
-	fn type_argument(&mut self) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn type_argument(&mut self) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let mut ret: Type;
 		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;
@@ -7087,7 +7350,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// extends ReferenceType
 	/// super ReferenceType
 	/// }<pre>
-	fn wildcard(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::wildcard_type::WildcardType {
+	fn wildcard(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
 		let mut ext: ReferenceType = null;
 		let mut sup: ReferenceType = null;
 		let mut begin: JavaToken;
@@ -7144,7 +7407,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// (one of)
 	/// float double
 	/// }<pre>
-	fn primitive_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType {
+	fn primitive_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		let mut ret: PrimitiveType;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			BOOLEAN => {
@@ -7198,7 +7461,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// void
 	/// }<pre>
-	fn result_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn result_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let mut ret: Type;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			VOID => {
@@ -10174,7 +10437,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_creation(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn array_creation(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		let mut expr: Expression = null;
 		let mut array_initializer_expr: ArrayInitializerExpr = null;
 		let mut inits: NodeList<Expression> = self.empty_node_list();
@@ -14543,7 +14806,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn class_or_interface_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn class_or_interface_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		let mut ret: ClassOrInterfaceType;
 		ret = self.annotated_class_or_interface_type()?;
 		self.jj_consume_token(0)?;
@@ -14554,7 +14817,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn result_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn result_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut ret: Type;
 		annotations = self.annotations()?;
@@ -14687,7 +14950,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn type_parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	fn type_parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
 		let mut ret: TypeParameter;
 		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;

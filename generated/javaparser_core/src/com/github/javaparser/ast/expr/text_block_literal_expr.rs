@@ -42,63 +42,136 @@ pub trait TextBlockLiteralExpr: crate::com::github::javaparser::ast::expr::liter
 }
 
 pub struct TextBlockLiteralExpr {
-	value: java::lang::String,
+	base: crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr,
 }
 
 impl crate::com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
-	fn custom_initialization(&self)nullnull
+	fn custom_initialization(&self)null {}
 	/*
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self)nullnull
+	fn get_printer(&self)null { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
 	/*
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self)nullnull
-	fn create_default_printer(&self)nullnull
-	fn create_default_printer(&self)nullnull
+	fn get_printer(&self)null { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn create_default_printer(&self)null { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn create_default_printer(&self)null { self.create_default_printer(&self.get_default_printer_configuration()) }
 	/*
 	     * returns a default printer configuration
 	     */
-	fn get_default_printer_configuration(&self)nullnull
+	fn get_default_printer_configuration(&self)null { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
-	fn get_comment(&self)nullnull
+	fn get_comment(&self)null { Optional::ofNullable(self.base.base.base.base.comment) }
 	/// @return the range of characters in the source code that this node covers.
-	fn get_range(&self)nullnull
+	fn get_range(&self)null { Optional::ofNullable(self.base.base.base.base.range) }
 	/// @return the range of tokens that this node covers.
-	fn get_token_range(&self)nullnull
-	fn set_token_range(&mut self, token_range: null)nullnull
+	fn get_token_range(&self)null { Optional::ofNullable(self.base.base.base.base.token_range) }
+	fn set_token_range(&mut self, token_range: null)null {
+		self.base.base.base.base.tokenRange = token_range;
+		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
+			self.base.base.base.base.range = null;
+		} else {
+			self.base.base.base.base.range = Range::new(token_range.get_begin().get_range().get().begin, token_range.get_end().get_range().get().end);
+		}
+		return self;
+	}
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
-	fn set_range(&mut self, range: null)nullnull
+	fn set_range(&mut self, range: null)null {
+		if self.base.base.base.base.range == range {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::RANGE, self.base.base.base.base.range, range);
+		self.base.base.base.base.range = range;
+		return self;
+	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_comment(&mut self, comment: null)nullnull
+	fn set_comment(&mut self, comment: null)null {
+		if self.base.base.base.base.comment == comment {
+			return self;
+		}
+		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.base.base.comment, comment);
+		if self.base.base.base.base.comment != null {
+			self.base.base.base.base.comment.set_commented_node(null)?;
+		}
+		self.base.base.base.base.comment = comment;
+		if comment != null {
+			self.base.base.base.base.comment.set_commented_node(self)?;
+		}
+		return self;
+	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&mut self, comment: null)nullnull
+	fn set_line_comment(&mut self, comment: null)null { self.set_comment(LineComment::new(comment)) }
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&mut self, comment: null)nullnull
+	fn set_block_comment(&mut self, comment: null)null { self.set_comment(BlockComment::new(comment)) }
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self)nullnull
+	fn to_string(&self)null {
+		let printer: Printer = self.get_printer();
+		if self.contains_data(self.base.base.base.base.LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			if printer instanceof ConfigurablePrinter {
+				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
+				let config: PrinterConfiguration = configurable_printer.get_configuration();
+				if config != null {
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					configurable_printer.set_configuration(config);
+				}
+			}
+		}
+		return printer.print(self);
+	}
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self)nullnull
-	fn hash_code(&self)nullnull
-	fn equals(&self, obj: null)nullnull
-	fn get_parent_node(&self)nullnull
+	fn to_string(&self)null {
+		let printer: Printer = self.get_printer();
+		if self.contains_data(self.base.base.base.base.LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			if printer instanceof ConfigurablePrinter {
+				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
+				let config: PrinterConfiguration = configurable_printer.get_configuration();
+				if config != null {
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					configurable_printer.set_configuration(config);
+				}
+			}
+		}
+		return printer.print(self);
+	}
+	fn hash_code(&self)null { HashCodeVisitor::hash_code(self) }
+	fn equals(&self, obj: null)null {
+		if !(obj instanceof Node) {
+			return false;
+		}
+		return EqualsVisitor::equals(self, obj as Node);
+	}
+	fn get_parent_node(&self)null { Optional::ofNullable(self.base.base.base.base.parent_node) }
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	fn get_child_nodes(&self)nullnull
-	fn add_orphan_comment(&self, comment: null)nullnull
-	fn remove_orphan_comment(&self, comment: null)nullnull
+	fn get_child_nodes(&self)null { java::util::Collections::unmodifiableList(self.base.base.base.base.child_nodes) }
+	fn add_orphan_comment(&self, mut comment: null)null {
+		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.base.base.base.base.orphan_comments.add(comment);
+		comment.set_parent_node(self);
+	}
+	fn remove_orphan_comment(&self, mut comment: null)null {
+		let removed: bool = self.base.base.base.base.orphan_comments.remove(comment);
+		if removed {
+			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			comment.set_parent_node(null);
+			self.base.base.base.base.orphan_comments.trimToSize();
+		}
+		return removed;
+	}
 	/// This is a list of Comment which are inside the node and are not associated
 	/// with any meaningful AST Node.
 	/// <p>
@@ -110,24 +183,65 @@ impl crate::com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	fn get_orphan_comments(&self)nullnull
+	fn get_orphan_comments(&self)null { java::util::Collections::unmodifiableList(self.base.base.base.base.orphan_comments) }
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
-	fn get_all_contained_comments(&self)nullnull
+	fn get_all_contained_comments(&self)null {
+		let comments: List<Comment> = LinkedList::new(self.base.base.base.base.orphan_comments);
+		for child in self.get_child_nodes() {
+			child.get_comment().ifPresent(comments::add);
+			comments.addAll(&child.get_all_contained_comments());
+		}
+		return comments;
+	}
 	/// Assign a new parent to this node, removing it
 	/// from the list of children of the previous parent, if any.
 	/// @param newParentNode node to be set as parent
-	fn set_parent_node(&mut self, new_parent_node: null)nullnull
-	fn set_as_parent_node_of(&self, child_node: null)nullnull
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)nullnull
+	fn set_parent_node(&mut self, new_parent_node: null)null {
+		if new_parent_node == self.base.base.base.base.parent_node {
+			return self;
+		}
+		self.base.base.base.base.observers.forEach(|o| o.parent_change(self, self.base.base.base.base.parent_node, new_parent_node));
+		// remove from old parent, if any
+		if self.base.base.base.base.parent_node != null {
+			/* final */ let parent_child_nodes: ArrayList<Node> = self.base.base.base.base.parent_node.childNodes;
+			for i in 0..parent_child_nodes.size() {
+				if parent_child_nodes.get(i) == self {
+					parent_child_nodes.remove(i);
+				}
+			}
+			parent_child_nodes.trimToSize();
+		}
+		self.base.base.base.base.parent_node = new_parent_node;
+		// add to new parent, if any
+		if self.base.base.base.base.parent_node != null {
+			self.base.base.base.base.parent_node.childNodes.add(self);
+		}
+		return self;
+	}
+	fn set_as_parent_node_of(&self, mut child_node: null)null {
+		if child_node != null {
+			child_node.set_parent_node(&self.get_parent_node_for_children());
+		}
+	}
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: null)null { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_child_nodes_by_type(&self, clazz: null)nullnull
+	fn get_child_nodes_by_type(&self, clazz: null)null {
+		let nodes: List<N> = ArrayList::new();
+		for child in self.get_child_nodes() {
+			if clazz.isInstance(child) {
+				nodes.add(&clazz.cast(child));
+			}
+			nodes.addAll(&child.get_child_nodes_by_type(clazz));
+		}
+		return nodes;
+	}
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_nodes_by_type(&self, clazz: null)nullnull
+	fn get_nodes_by_type(&self, clazz: null)null { self.get_child_nodes_by_type(clazz) }
 	/// Gets data for this node using the given key.
 	/// @param <M> The type of the data.
 	/// @param key The key for the data
@@ -135,37 +249,80 @@ impl crate::com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// @throws IllegalStateException if the key was not set in this node.
 	/// @see Node#containsData(DataKey)
 	/// @see DataKey
-	fn get_data(&self, key: null)nullnull
+	fn get_data(&self, key: null)null {
+		if self.base.base.base.base.data == null {
+			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
+		}
+		let value: M = self.base.base.base.base.data.get(key) as M;
+		if value == null {
+			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
+		}
+		return value;
+	}
 	/// Gets data for this node using the given key or returns an {@code Optional.empty()}.
 	/// @param <M> The type of the data.
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	fn find_data(&self, key: null)nullnull
+	fn find_data(&self, key: null)null {
+		if self.contains_data(key) {
+			return Optional::of(&self.get_data(key)?);
+		}
+		return Optional::empty();
+	}
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
-	fn get_data_keys(&self)nullnull
+	fn get_data_keys(&self)null {
+		if self.base.base.base.base.data == null {
+			return java::util::Collections::emptySet();
+		}
+		return self.base.base.base.base.data.keySet();
+	}
 	/// Sets data for this node using the given key.
 	/// For information on creating DataKey, see {@link DataKey}.
 	/// @param <M>    The type of data
 	/// @param key    The singleton key for the data
 	/// @param object The data object
 	/// @see DataKey
-	fn set_data(&mut self, key: null, object: null)nullnull
+	fn set_data(&mut self, key: null, object: null)null {
+		if self.base.base.base.base.data == null {
+			self.base.base.base.base.data = IdentityHashMap::new();
+		}
+		self.base.base.base.base.data.put(key, object);
+	}
 	/// @return does this node have data for this key?
 	/// @see DataKey
-	fn contains_data(&self, key: null)nullnull
+	fn contains_data(&self, key: null)null {
+		if self.base.base.base.base.data == null {
+			return false;
+		}
+		return self.base.base.base.base.data.containsKey(key);
+	}
 	/// Remove data by key.
 	/// @see DataKey
-	fn remove_data(&self, key: null)nullnull
+	fn remove_data(&self, key: null)null {
+		if self.base.base.base.base.data != null {
+			self.base.base.base.base.data.remove(key);
+		}
+	}
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&mut self)nullnull
+	fn remove(&mut self)null {
+		if self.base.base.base.base.parent_node == null {
+			return false;
+		}
+		return self.base.base.base.base.parent_node.remove(self);
+	}
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&mut self, node: null)nullnull
+	fn replace(&mut self, node: null)null {
+		if self.base.base.base.base.parent_node == null {
+			return false;
+		}
+		return self.base.base.base.base.parent_node.replace(self, node);
+	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
 	/// it will try to remove its parent instead,
@@ -174,95 +331,257 @@ impl crate::com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 	/// <p>
 	/// Since everything at CompilationUnit level is removable,
 	/// this method will only (silently) fail when the node is in a detached AST fragment.
-	fn remove_forced(&mut self)nullnull
-	fn get_parent_node_for_children(&self)nullnull
-	fn set_as_parent_node_of(&self, child_node: null)nullnull
-	fn notify_property_change(&self, property: null, old_value: null, new_value: null)nullnull
-	fn unregister(&self, observer: null)nullnull
-	fn register(&self, observer: null)nullnull
-	fn register(&self, observer: null)nullnull
+	fn remove_forced(&mut self)null {
+		if !self.remove() {
+			self.get_parent_node().ifPresent(Node::remove);
+		}
+	}
+	fn get_parent_node_for_children(&self)null { self }
+	fn set_as_parent_node_of(&self, mut child_node: null)null {
+		if child_node != null {
+			child_node.set_parent_node(&self.get_parent_node_for_children());
+		}
+	}
+	fn notify_property_change(&self, property: null, old_value: null, new_value: null)null { self.base.base.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
+	fn unregister(&self, observer: null)null {
+		self.base.base.base.base.observers.remove(observer);
+		self.base.base.base.base.observers.trimToSize();
+	}
+	fn register(&self, observer: null)null {
+		// In this case we use a List instead of Set to save on memory space.
+		if !self.base.base.base.base.observers.contains(observer) {
+			self.base.base.base.base.observers.add(observer);
+		}
+	}
+	fn register(&self, observer: null)null {
+		// In this case we use a List instead of Set to save on memory space.
+		if !self.base.base.base.base.observers.contains(observer) {
+			self.base.base.base.base.observers.add(observer);
+		}
+	}
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
-	fn register_for_subtree(&self, observer: null)nullnull
-	fn is_registered(&self, observer: null)nullnull
+	fn register_for_subtree(&self, observer: null)null {
+		self.register(observer);
+		self.get_child_nodes().forEach(|c| c.register_for_subtree(observer));
+		for property in self.get_meta_model().get_all_property_meta_models() {
+			if property.is_node_list() {
+				let node_list: NodeList<?> = property.get_value(self)? as NodeList<?>;
+				if node_list != null {
+					node_list.register(observer);
+				}
+			}
+		}
+	}
+	fn is_registered(&self, observer: null)null { self.base.base.base.base.observers.contains(observer) }
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn remove(&mut self)nullnull
-	fn remove_comment(&mut self)nullnull
+	fn remove(&mut self)null {
+		if self.base.base.base.base.parent_node == null {
+			return false;
+		}
+		return self.base.base.base.base.parent_node.remove(self);
+	}
+	fn remove_comment(&mut self)null { self.set_comment(null as Comment) }
 	fn clone(&self) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr { self.accept(CloneVisitor::new(), null) as TextBlockLiteralExpr }
 	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::text_block_literal_expr_meta_model::TextBlockLiteralExprMetaModel { JavaParserMetaModel::textBlockLiteralExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	fn get_parsed(&self)nullnull
+	fn get_parsed(&self)null { self.base.base.base.base.parsed }
 	/// Used by the parser to flag unparsable nodes.
-	fn set_parsed(&mut self, parsed: null)nullnull
+	fn set_parsed(&mut self, parsed: null)null {
+		self.base.base.base.base.parsed = parsed;
+		return self;
+	}
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	fn replace(&mut self, node: null)nullnull
+	fn replace(&mut self, node: null)null {
+		if self.base.base.base.base.parent_node == null {
+			return false;
+		}
+		return self.base.base.base.base.parent_node.replace(self, node);
+	}
 	/// Finds the root node of this AST by finding the topmost parent.
-	fn find_root_node(&self)nullnull
+	fn find_root_node(&self)null {
+		let mut n: Node = self;
+		while n.get_parent_node().isPresent() {
+			n = n.get_parent_node().get();
+		}
+		return n;
+	}
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
-	fn find_compilation_unit(&self)nullnull
-	fn get_line_ending_style_or_default(&self, default_line_separator: null)nullnull
-	fn get_line_ending_style(&self)nullnull
-	fn get_symbol_resolver(&self)nullnull
-	fn tree_iterator(&self, traversal: null)nullnull
-	fn tree_iterable(&self, traversal: null)nullnull
+	fn find_compilation_unit(&self)null {
+		let root_node: Node = self.find_root_node();
+		if root_node instanceof CompilationUnit {
+			return Optional::of(root_node as CompilationUnit);
+		}
+		return Optional::empty();
+	}
+	fn get_line_ending_style_or_default(&self, default_line_separator: null)null {
+		if self.get_line_ending_style().is_standard_eol() {
+			return self.get_line_ending_style();
+		}
+		return default_line_separator;
+	}
+	fn get_line_ending_style(&self)null {
+		let mut current: Node = self;
+		// First check this node
+		if current.contains_data(Node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(Node::LINE_SEPARATOR_KEY)?;
+			return line_separator;
+		}
+		// Then check parent/ancestor nodes
+		while current.get_parent_node().isPresent() {
+			current = current.get_parent_node().get();
+			if current.contains_data(Node::LINE_SEPARATOR_KEY) {
+				return current.get_data(Node::LINE_SEPARATOR_KEY)?;
+			}
+		}
+		// Default to the system line separator if it's not already set within the parsed node/code.
+		return LineSeparator::SYSTEM;
+	}
+	fn get_symbol_resolver(&self)null { self.find_compilation_unit().map(|cu| {
+		if cu.contains_data(self.base.base.base.base.SYMBOL_RESOLVER_KEY) {
+			return cu.get_data(self.base.base.base.base.SYMBOL_RESOLVER_KEY)?;
+		}
+		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
+	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
+	fn tree_iterator(&self, traversal: null)null {
+		match traversal {
+			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
+			TreeTraversal::Postorder => PostOrderIterator::new(self),
+			TreeTraversal::Preorder => PreOrderIterator::new(self),
+			TreeTraversal::DirectChildren => DirectChildrenIterator::new(self),
+			TreeTraversal::Parents => ParentsVisitor::new(self),
+			_ => {
+				return Err(IllegalArgumentException::new("Unknown traversal choice."));
+			}
+		}
+	}
+	fn tree_iterable(&self, traversal: null)null { || self.tree_iterator(traversal)? }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: null)nullnull
+	fn stream(&self, traversal: null)null { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: null)nullnull
+	fn stream(&self, traversal: null)null { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: null, consumer: null)nullnull
+	fn walk(&self, traversal: null, consumer: null)null {
+		// Could be implemented as a call to the above walk method, but this is a little more efficient.
+		for node in self.tree_iterable(traversal) {
+			consumer.accept(node);
+		}
+	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: null, consumer: null)nullnull
+	fn walk(&self, traversal: null, consumer: null)null {
+		// Could be implemented as a call to the above walk method, but this is a little more efficient.
+		for node in self.tree_iterable(traversal) {
+			consumer.accept(node);
+		}
+	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: null, consumer: null)nullnull
+	fn walk(&self, traversal: null, consumer: null)null {
+		// Could be implemented as a call to the above walk method, but this is a little more efficient.
+		for node in self.tree_iterable(traversal) {
+			consumer.accept(node);
+		}
+	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all(&self, node_type: null)nullnull
+	fn find_all(&self, node_type: null)null {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add);
+		return found;
+	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all(&self, node_type: null)nullnull
+	fn find_all(&self, node_type: null)null {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add);
+		return found;
+	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all(&self, node_type: null)nullnull
+	fn find_all(&self, node_type: null)null {
+		/* final */ let found: List<T> = ArrayList::new();
+		self.walk(node_type, found::add);
+		return found;
+	}
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first(&self, traversal: null, consumer: null)nullnull
+	fn find_first(&self, traversal: null, consumer: null)null {
+		for node in self.tree_iterable(traversal) {
+			/* final */ let result: Optional<T> = consumer.apply(node);
+			if result.isPresent() {
+				return result;
+			}
+		}
+		return Optional::empty();
+	}
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first(&self, traversal: null, consumer: null)nullnull
+	fn find_first(&self, traversal: null, consumer: null)null {
+		for node in self.tree_iterable(traversal) {
+			/* final */ let result: Optional<T> = consumer.apply(node);
+			if result.isPresent() {
+				return result;
+			}
+		}
+		return Optional::empty();
+	}
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first(&self, traversal: null, consumer: null)nullnull
+	fn find_first(&self, traversal: null, consumer: null)null {
+		for node in self.tree_iterable(traversal) {
+			/* final */ let result: Optional<T> = consumer.apply(node);
+			if result.isPresent() {
+				return result;
+			}
+		}
+		return Optional::empty();
+	}
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	fn find_by_range(&self, range: null)nullnull
+	fn find_by_range(&self, range: null)null {
+		if self.is_phantom() {
+			return Optional::empty();
+		}
+		if !self.has_range() {
+			return Optional::empty();
+		}
+		if !self.get_range().get().contains(range) {
+			return Optional::empty();
+		}
+		for child in self.get_child_nodes() {
+			let found: Optional<Node> = child.find_by_range(range);
+			if found.isPresent() {
+				return found;
+			}
+		}
+		return Optional::of(self);
+	}
 	/// Determines whether this node is an ancestor of the given node. A node is <i>not</i> an ancestor of itself.
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: null)nullnull
+	fn is_ancestor_of(&self, descendant: null)null { self != descendant && self.find_first(Node.class, |n| n == descendant).isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
-	fn has_scope(&self)nullnull
+	fn has_scope(&self)null { (NodeWithOptionalScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithOptionalScope).get_scope().isPresent()) || (NodeWithScope.class.isAssignableFrom(&self.getClass()) && (self as NodeWithScope).get_scope() != null) }
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
-	fn is_phantom(&self)nullnull
+	fn is_phantom(&self)null { self.is_phantom(self) }
 	/*
 	     * A "phantom" node, is a node that is not really an AST node (like the fake type of variable in FieldDeclaration or an UnknownType)
 	     */
-	fn is_phantom(&self)nullnull
+	fn is_phantom(&self)null { self.is_phantom(self) }
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
-	fn in_phantom_node(&self, node: null, levels: null)nullnull
+	fn in_phantom_node(&self, node: null, levels: null)null { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get()) || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)) }
 }
 
 impl crate::com::github::javaparser::ast::expr::expression::Expression for TextBlockLiteralExpr {
@@ -569,14 +888,14 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for TextB
 }
 
 impl crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr for TextBlockLiteralExpr {
-	fn get_value(&self) -> java::lang::String { self.value }
+	fn get_value(&self) -> java::lang::String { self.base.value }
 	fn set_value(&mut self, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
-		if value.equals(self.value) {
+		if value.equals(self.base.value) {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::VALUE, self.value, value);
-		self.value = value;
+		self.notify_property_change(ObservableProperty::VALUE, self.base.value, value);
+		self.base.value = value;
 		return self;
 	}
 }

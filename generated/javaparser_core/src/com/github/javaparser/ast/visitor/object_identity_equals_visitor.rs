@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that calculates deep node equality by comparing all properties and child nodes of the node.
 /// @author Julio Vilmar Gesser
@@ -26,7 +26,7 @@ impl ObjectIdentityEqualsVisitor {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
@@ -86,15 +86,15 @@ impl ObjectIdentityEqualsVisitor {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
@@ -102,23 +102,23 @@ impl ObjectIdentityEqualsVisitor {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 
@@ -386,7 +386,7 @@ impl ObjectIdentityEqualsVisitor {
 		return n == arg;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {
 		return n == arg;
 	}
 

@@ -1,8 +1,7 @@
 /// This validator validates according to Java 13 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/13/">https://openjdk.java.net/projects/jdk/13/</a>
 pub struct Java13Validator {
-	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
-	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java12_validator::Java12Validator,
 }
 
 impl Java13Validator {

@@ -6,12 +6,12 @@ use crate::com::github::javaparser::ast::body::TypeDeclaration;
 use crate::com::github::javaparser::ast::comments::CommentsCollection;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::stmt::Statement;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::utils::Pair;
 use java::util;
 use crate::com::github::javaparser::GeneratedJavaParserConstants::EOF;
-use crate::com::github::javaparser::ast::type::ArrayType::unwrapArrayTypes;
-use crate::com::github::javaparser::ast::type::ArrayType::wrapInArrayTypes;
+use crate::com::github::javaparser::ast::r#type::ArrayType::unwrapArrayTypes;
+use crate::com::github::javaparser::ast::r#type::ArrayType::wrapInArrayTypes;
 use crate::com::github::javaparser::utils::Utils::assertNotNull;
 
 /// Base class for {@link GeneratedJavaParser}
@@ -239,7 +239,7 @@ impl GeneratedJavaParserBase {
 	/// Propagate expansion of the range on the right to the parent. This is necessary when the right border of the child
 	/// is determining the right border of the parent (i.e., the child is the last element of the parent). In this case
 	/// when we "enlarge" the child we should enlarge also the parent.
-	fn propagate_range_growth_on_right(&self, node: &crate::com::github::javaparser::ast::node::Node, end_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn propagate_range_growth_on_right(&self, node: &mut crate::com::github::javaparser::ast::node::Node, end_node: &crate::com::github::javaparser::ast::node::Node) {
 		if self.store_tokens {
 			node.get_parent_node().ifPresent(|node_parent| {
 				let is_child_on_the_right_border_of_parent: bool = node.get_token_range().get().get_end().equals(&node_parent.get_token_range().get().get_end());
@@ -277,7 +277,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Throws together an ArrayCreationExpr from a lot of pieces
-	fn juggle_array_creation(&self, range: &crate::com::github::javaparser::token_range::TokenRange, level_ranges: &java::util::List, r#type: &crate::com::github::javaparser::ast::type::type::Type, dimensions: &crate::com::github::javaparser::ast::node_list::NodeList, array_annotations: &java::util::List, array_initializer_expr: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn juggle_array_creation(&self, range: &crate::com::github::javaparser::token_range::TokenRange, level_ranges: &java::util::List, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, dimensions: &crate::com::github::javaparser::ast::node_list::NodeList, array_annotations: &java::util::List, array_initializer_expr: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		let levels: NodeList<ArrayCreationLevel> = NodeList::new();
 		for i in 0..array_annotations.size() {
 			levels.add(ArrayCreationLevel::new(&level_ranges.get(i), &dimensions.get(i), &array_annotations.get(i)));
@@ -286,11 +286,11 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Throws together a Type, taking care of all the array brackets
-	fn juggle_array_type(&self, partial_type: &crate::com::github::javaparser::ast::type::type::Type, additional_brackets: &java::util::List) -> crate::com::github::javaparser::ast::type::type::Type {
-		let partial_parts: Pair<Type, List<ArrayBracketPair>> = crate::com::github::javaparser::ast::type::array_type::ArrayType::unwrap_array_types(partial_type);
+	fn juggle_array_type(&self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, additional_brackets: &java::util::List) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
+		let partial_parts: Pair<Type, List<ArrayBracketPair>> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
 		let element_type: Type = partial_parts.a;
 		let left_most_brackets: List<ArrayBracketPair> = partial_parts.b;
-		return crate::com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
+		return crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
 	}
 
 	/// This is the code from ParseException.initialise, modified to be more horizontal.

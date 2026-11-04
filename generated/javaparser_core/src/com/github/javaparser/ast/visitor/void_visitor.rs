@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that does not return anything.
 /// @author Julio Vilmar Gesser
@@ -26,7 +26,7 @@ pub trait VoidVisitor<A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt, arg: A);
 
@@ -52,7 +52,7 @@ pub trait VoidVisitor<A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: A);
 
@@ -96,7 +96,7 @@ pub trait VoidVisitor<A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: A);
 
@@ -136,7 +136,7 @@ pub trait VoidVisitor<A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::parameter::Parameter, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, arg: A);
 
@@ -166,23 +166,23 @@ pub trait VoidVisitor<A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::type_expr::TypeExpr, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration, arg: A);
 
@@ -200,7 +200,7 @@ pub trait VoidVisitor<A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: A);
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A);
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A);
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::modifier::Modifier, arg: A);
 

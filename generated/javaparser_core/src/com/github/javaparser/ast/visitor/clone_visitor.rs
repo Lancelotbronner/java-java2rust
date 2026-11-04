@@ -8,7 +8,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use java::util::Optional;
 
 /// A visitor that clones (copies) a node and all its children.
@@ -40,7 +40,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let type_bound: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_type_bound(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
@@ -235,7 +235,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let scope: ClassOrInterfaceType = self.clone_node(&n.get_scope(), arg);
 		let type_arguments: NodeList<Type> = self.clone_list(&n.get_type_arguments().orElse(null), arg);
@@ -248,7 +248,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: PrimitiveType = PrimitiveType::new(&n.get_token_range().orElse(null), &n.get_type(), annotations);
@@ -258,7 +258,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let component_type: Type = self.clone_node(&n.get_component_type(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -280,7 +280,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let elements: NodeList<ReferenceType> = self.clone_list(&n.get_elements(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -291,7 +291,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let elements: NodeList<ReferenceType> = self.clone_list(&n.get_elements(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -302,7 +302,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: VoidType = VoidType::new(&n.get_token_range().orElse(null));
@@ -312,7 +312,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let extended_type: ReferenceType = self.clone_node(&n.get_extended_type(), arg);
 		let super_type: ReferenceType = self.clone_node(&n.get_super_type(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
@@ -324,7 +324,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: UnknownType = UnknownType::new(&n.get_token_range().orElse(null));
@@ -1069,7 +1069,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: VarType = VarType::new(&n.get_token_range().orElse(null));

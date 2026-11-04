@@ -12,7 +12,7 @@ use crate::com::github::javaparser::ast::nodeTypes::NodeWithTypeArguments;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithVariables;
 use crate::com::github::javaparser::ast::nodeTypes::SwitchNode;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::ast::visitor::Visitable;
 use crate::com::github::javaparser::ast::visitor::VoidVisitor;
 use crate::com::github::javaparser::printer::configuration::ConfigurationOption;
@@ -451,7 +451,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		if n.get_scope().isPresent() {
@@ -467,7 +467,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -487,14 +487,14 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), true, arg);
 		self.printer.print(&n.get_type().as_string());
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Void) {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &java::lang::Void) {
 		/* final */ let array_type_buffer: List<ArrayType> = LinkedList::new();
 		let mut r#type: Type = n;
 		while r#type instanceof ArrayType {
@@ -518,7 +518,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer.print("]");
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -533,7 +533,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), true, arg);
@@ -548,7 +548,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
@@ -563,7 +563,7 @@ impl DefaultPrettyPrinterVisitor {
 		}
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Void) {// Nothing to print
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: &java::lang::Void) {// Nothing to print
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
@@ -661,14 +661,14 @@ impl DefaultPrettyPrinterVisitor {
 		return self.get_option(ConfigOption::INDENT_PRINT_ARRAYS_OF_ANNOTATIONS).isPresent() && n.get_values().stream().allMatch(|s| s instanceof AnnotationExpr);
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);
 		self.printer.print("void");
 	}
 
-	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
+	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		self.print_annotations(&n.get_annotations(), false, arg);

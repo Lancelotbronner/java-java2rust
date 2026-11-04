@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that calculates a deep hash code for a node by using the hash codes of all its properties,
 /// and the hash codes of all its child nodes (by visiting those too.)
@@ -42,7 +42,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -94,7 +94,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -182,7 +182,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -266,7 +266,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -318,7 +318,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -326,11 +326,11 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -342,7 +342,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -350,7 +350,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 
@@ -386,7 +386,7 @@ impl ObjectIdentityHashCodeVisitor {
 		return n.hash_code();
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: &java::lang::Void) -> java::lang::Integer {
 		return n.hash_code();
 	}
 

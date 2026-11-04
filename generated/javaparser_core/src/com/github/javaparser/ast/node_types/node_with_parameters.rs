@@ -3,7 +3,7 @@ use java::util::stream::Collectors::toList;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::body::Parameter;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 use java::util::Arrays;
 use java::util::Optional;
 use java::util::stream::Stream;
@@ -24,7 +24,7 @@ pub trait NodeWithParameters<N: crate::com::github::javaparser::ast::node::Node>
 
 	fn set_parameters(&self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn add_parameter(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> N {
+	fn add_parameter(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> N {
 		return self.add_parameter(Parameter::new(r#type, name));
 	}
 
@@ -45,7 +45,7 @@ pub trait NodeWithParameters<N: crate::com::github::javaparser::ast::node::Node>
 		return self as N;
 	}
 
-	fn add_and_get_parameter(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+	fn add_and_get_parameter(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		return self.add_and_get_parameter(Parameter::new(r#type, name));
 	}
 

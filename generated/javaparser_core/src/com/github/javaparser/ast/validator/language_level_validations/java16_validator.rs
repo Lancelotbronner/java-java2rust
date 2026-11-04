@@ -1,11 +1,7 @@
 /// This validator validates according to Java 16 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/16/">https://openjdk.java.net/projects/jdk/16/</a>
 pub struct Java16Validator {
-	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
-	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
-	record_as_type_identifier_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator,
-	record_declaration_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
-	switch_expr_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java15_validator::Java15Validator,
 }
 
 impl Java16Validator {
@@ -13,15 +9,15 @@ impl Java16Validator {
 		super();
 		// Released Language Features
 		// Pattern Matching for instanceof released within Java 16 - https://openjdk.java.net/jeps/305
-		self.remove(no_pattern_matching_instance_of)?;
+		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_pattern_matching_instance_of)?;
 		{
 			// Records released within Java 16 - https://openjdk.java.net/jeps/395
-			self.remove(no_record_declaration)?;
+			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_record_declaration)?;
 			// local interface released within Java 16 -
 			// https://docs.oracle.com/javase/specs/jls/se16/html/jls-14.html#jls-14.3
-			self.remove(inner_classes)?;
-			self.add(record_as_type_identifier_not_allowed);
-			self.add(record_declaration_validator);
+			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.inner_classes)?;
+			self.add(self.base.base.record_as_type_identifier_not_allowed);
+			self.add(self.base.base.record_declaration_validator);
 		}
 	}
 }

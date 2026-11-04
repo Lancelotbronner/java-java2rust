@@ -14,9 +14,7 @@ use javaparser_core::com::github::javaparser::resolution::declarations::Resolved
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use commons_lang3::org::jspecify::annotations::Nullable;
-use java::util::ArrayDeque;
 use java::util::ListIterator;
-use java::util::Deque;
 use java::util::HashMap;
 use java::util::List;
 use java::util::Map;
@@ -43,6 +41,10 @@ pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	fn on_self(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> bool;
 	/// /// Whether a bare name resolves to a field of the enclosing class.
 	fn instance_field(&self, n: &javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr) -> bool;
+	/// /// Whether a resolved field is reachable through `self`: declared by the
+	/// /// enclosing class or held by one of its composed superclasses (a `base` hop
+	/// /// per step up the chain) — writing through either mutates the instance.
+	fn reachable_field(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> bool;
 	fn anon_name(&mut self) -> java::lang::String;
 }
 
@@ -763,11 +765,7 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 	/// /// Whether a bare name resolves to a field of the enclosing class.
 	fn instance_field(&self, n: &javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr) -> bool {
 		let r0 = 'try0: {
-			let resolved: ResolvedValueDeclaration = n.resolve();
-			return resolved.is_field() && Objects::equals(&self.items.peek().id(), &match resolved.as_field() {
-				Err(e) => break 'try0 Err(e),
-				Ok(s) => s,
-			}.declaring_type().get_id());
+			return self.reachable_field(&n.resolve());
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -778,10 +776,46 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 				return false;
 			},
 			Ok(_) => {
-				return resolved.is_field() && Objects::equals(&self.items.peek().id(), &match resolved.as_field() {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				}.declaring_type().get_id());
+				return self.reachable_field(&n.resolve());
+			}
+		}
+	}
+	/// /// Whether a resolved field is reachable through `self`: declared by the
+	/// /// enclosing class or held by one of its composed superclasses (a `base` hop
+	/// /// per step up the chain) — writing through either mutates the instance.
+	fn reachable_field(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> bool {
+		let r0 = 'try0: {
+			if !resolved.is_field() {
+				return false;
+			}
+			let item: RustItem = self.items.peek();
+			let declaring_id: String = match resolved.as_field() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			}.declaring_type().get_id();
+			if Objects::equals(&item.id(), declaring_id) {
+				return true;
+			}
+			for sup in TypeInfo::supers(&match item.resolved.as_class() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			}, self.transpiler) {
+				if Objects::equals(&sup.id(), declaring_id) {
+					return true;
+				}
+			}
+			return false;
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e @ Throwable) => {
+				return false;
+			},
+			Err(_) => {
+				return false;
+			},
+			Ok(_) => {
+				return false;
 			}
 		}
 	}

@@ -27,7 +27,7 @@ use crate::com::github::javaparser::ast::comments;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::utils;
 use crate::com::github::javaparser::JavaToken::INVALID;
 use crate::com::github::javaparser::ast::Node::Parsedness::UNPARSABLE;
@@ -36,7 +36,7 @@ use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::GeneratedJavaParser;
 use crate::com::github::javaparser::Range;
 use crate::com::github::javaparser::Position;
-use crate::com::github::javaparser::ast::type::ArrayType;
+use crate::com::github::javaparser::ast::r#type::ArrayType;
 use crate::com::github::javaparser::GeneratedJavaParserTokenManagerBase;
 use crate::com::github::javaparser::ast::stmt::SwitchEntry::Type;
 

@@ -4,7 +4,7 @@ use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclara
 use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::RecordDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::type::Type;
+use javaparser_core::com::github::javaparser::ast::r#type::Type;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
@@ -66,8 +66,10 @@ impl TypeInfo {
 		return list;
 	}
 
-	/// /// The superclass chain, nearest first (`java.lang.Object` excluded).
-	fn supers(decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
+	/// /// The superclass chain, nearest first: `java.lang.Object` excluded, only
+	/// /// registered class items — the same chain a subclass composes as `base` fields,
+	/// /// so a field access can count the `base` hops with it.
+	pub fn supers(decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
 		let list: List<RustItem> = ArrayList::new();
 		let mut sup: Optional<ResolvedClassDeclaration> = crate::java2rust::type_info::TypeInfo::superclass(decl);
 		while sup.isPresent() && !sup.get().get_qualified_name().equals("java.lang.Object") {
@@ -155,18 +157,19 @@ impl TypeInfo {
 		for a in chain {
 			let methods: List<MethodInfo> = crate::java2rust::type_info::TypeInfo::own_trait_methods(a, &crate::java2rust::type_info::TypeInfo::supers(&a.resolved.as_class()?, transpiler));
 			if !methods.isEmpty() {
-				self.trait_impls.add(&crate::java2rust::type_info::TypeInfo::impl_for(a, item, methods, supers));
+				self.trait_impls.add(&crate::java2rust::type_info::TypeInfo::impl_for(a, item, methods, supers, transpiler));
 			}
 		}
-		self.trait_impls.add(&crate::java2rust::type_info::TypeInfo::impl_for(item, item, own, supers));
+		self.trait_impls.add(&crate::java2rust::type_info::TypeInfo::impl_for(item, item, own, supers, transpiler));
 	}
 
 	/// /// One `impl <T> for <S>` block; each trait method is resolved to the
 	/// /// nearest override in this class's chain.
-	fn impl_for(trait_owner: &crate::java2rust::rust_item::RustItem, item: &crate::java2rust::rust_item::RustItem, trait_methods: &java::util::List, supers: &java::util::List) -> java::lang::String {
+	fn impl_for(trait_owner: &crate::java2rust::rust_item::RustItem, item: &crate::java2rust::rust_item::RustItem, trait_methods: &java::util::List, supers: &java::util::List, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
 		let body: StringJoiner = StringJoiner::new("\n", &"impl %s for %s {\n".formatted(&trait_owner.impl_path(), item.name), "\n}");
+		// field is reached through that struct’s `base` chain.
 		for m in trait_methods {
-			body.add("\t" + RustItem::reindent(&crate::java2rust::type_info::TypeInfo::nearest(m, item, supers).to_impl_method()));
+			body.add("\t" + RustItem::reindent(&crate::java2rust::type_info::TypeInfo::nearest(m, item, supers).to_impl_method(transpiler, item)));
 		}
 		return body.toString();
 	}
@@ -208,7 +211,7 @@ impl TypeInfo {
 		};
 		match r0 {
 			Err(e @ Throwable) => {
-				transpiler.diagnostics.error_every_time(&"In RustImpl analysis: %s".formatted(&e.getLocalizedMessage()));
+				transpiler.diagnostics.error(&"In RustImpl analysis: %s".formatted(&e.getLocalizedMessage()));
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -243,7 +246,7 @@ impl TypeInfo {
 			};
 			match r0 {
 				Err(e @ Throwable) => {
-					transpiler.diagnostics.error_every_time(&"In RustImpl analysis: %s".formatted(&e.getLocalizedMessage()));
+					transpiler.diagnostics.error(&"In RustImpl analysis: %s".formatted(&e.getLocalizedMessage()));
 					self.impl_problems.add(&"%s".formatted(&e.getMessage()));
 				},
 				Err(_) => (),

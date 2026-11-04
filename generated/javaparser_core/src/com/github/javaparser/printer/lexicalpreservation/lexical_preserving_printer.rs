@@ -16,7 +16,7 @@ use crate::com::github::javaparser::ast::nodeTypes::NodeWithVariables;
 use crate::com::github::javaparser::ast::observer::AstObserver;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::observer::PropagatingAstObserver;
-use crate::com::github::javaparser::ast::type::PrimitiveType;
+use crate::com::github::javaparser::ast::r#type::PrimitiveType;
 use crate::com::github::javaparser::ast::visitor::TreeVisitor;
 use crate::com::github::javaparser::printer::ConcreteSyntaxModel;
 use crate::com::github::javaparser::printer::Printer;

@@ -55,7 +55,11 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	fn with(&self, translators: null)nullnull
+	fn with(&self, translators: null)null {
+		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
+		new_array[0] = self;
+		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
+	}
 }
 
 impl crate::org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator for AggregateTranslator {

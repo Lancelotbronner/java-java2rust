@@ -155,7 +155,7 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
 			self.append_summary(buffer, field_name, array);
 		}
@@ -184,7 +184,7 @@ impl ToStringStyle {
 		} else if self.is_full_detail(full_detail) {
 			.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -265,7 +265,7 @@ impl ToStringStyle {
 		} else if self.is_full_detail(full_detail) {
 			self.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -718,17 +718,17 @@ impl ToStringStyle {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i32; _]);
+					self.append_summary(buffer, field_name, value as [i32; _]);
 				}
 			} else if value instanceof [i16; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i16; _]);
+					self.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i16; _]);
+					self.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i8; _]);
+					self.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
@@ -736,7 +736,7 @@ impl ToStringStyle {
 				if detail {
 					.append_detail(buffer, field_name, value as [char; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [char; _]);
+					.append_summary(buffer, field_name, value as [char; _]);
 				}
 			} else if value instanceof [f64; _] {
 				if detail {
@@ -748,7 +748,7 @@ impl ToStringStyle {
 				if detail {
 					self.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
-					self.append_summary(buffer, field_name, value as [f32; _]);
+					.append_summary(buffer, field_name, value as [f32; _]);
 				}
 			} else if value instanceof [bool; _] {
 				if detail {
@@ -1330,7 +1330,7 @@ impl DefaultToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
 	fn read_resolve(&self) -> java::lang::Object {
-		return DEFAULT_STYLE;
+		return self.base.DEFAULT_STYLE;
 	}
 }
 
@@ -1520,7 +1520,7 @@ impl JsonToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return JSON_STYLE;
+		return self.base.JSON_STYLE;
 	}
 }
 
@@ -1545,7 +1545,7 @@ impl MultiLineToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
 	fn read_resolve(&self) -> java::lang::Object {
-		return MULTI_LINE_STYLE;
+		return self.base.MULTI_LINE_STYLE;
 	}
 }
 
@@ -1568,7 +1568,7 @@ impl NoClassNameToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return NO_CLASS_NAME_STYLE;
+		return self.base.NO_CLASS_NAME_STYLE;
 	}
 }
 
@@ -1590,7 +1590,7 @@ impl NoFieldNameToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return NO_FIELD_NAMES_STYLE;
+		return self.base.NO_FIELD_NAMES_STYLE;
 	}
 }
 
@@ -1613,7 +1613,7 @@ impl ShortPrefixToStringStyle {
 	/// Ensure {@code Singleton} after serialization.
 	/// @return the singleton.
 	fn read_resolve(&self) -> java::lang::Object {
-		return SHORT_PREFIX_STYLE;
+		return self.base.SHORT_PREFIX_STYLE;
 	}
 }
 
@@ -1639,7 +1639,7 @@ impl SimpleToStringStyle {
 	/// Ensure <code>Singleton</ode> after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return SIMPLE_STYLE;
+		return self.base.SIMPLE_STYLE;
 	}
 }
 

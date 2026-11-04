@@ -90,16 +90,16 @@ use crate::com::github::javaparser::ast::stmt::TryStmt;
 use crate::com::github::javaparser::ast::stmt::UnparsableStmt;
 use crate::com::github::javaparser::ast::stmt::WhileStmt;
 use crate::com::github::javaparser::ast::stmt::YieldStmt;
-use crate::com::github::javaparser::ast::type::ArrayType;
-use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
-use crate::com::github::javaparser::ast::type::IntersectionType;
-use crate::com::github::javaparser::ast::type::PrimitiveType;
-use crate::com::github::javaparser::ast::type::TypeParameter;
-use crate::com::github::javaparser::ast::type::UnionType;
-use crate::com::github::javaparser::ast::type::UnknownType;
-use crate::com::github::javaparser::ast::type::VarType;
-use crate::com::github::javaparser::ast::type::VoidType;
-use crate::com::github::javaparser::ast::type::WildcardType;
+use crate::com::github::javaparser::ast::r#type::ArrayType;
+use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::IntersectionType;
+use crate::com::github::javaparser::ast::r#type::PrimitiveType;
+use crate::com::github::javaparser::ast::r#type::TypeParameter;
+use crate::com::github::javaparser::ast::r#type::UnionType;
+use crate::com::github::javaparser::ast::r#type::UnknownType;
+use crate::com::github::javaparser::ast::r#type::VarType;
+use crate::com::github::javaparser::ast::r#type::VoidType;
+use crate::com::github::javaparser::ast::r#type::WildcardType;
 use java::util::function::BiFunction;
 
 /*

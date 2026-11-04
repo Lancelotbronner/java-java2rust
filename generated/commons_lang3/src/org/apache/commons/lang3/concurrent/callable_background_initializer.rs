@@ -49,11 +49,7 @@ pub trait CallableBackgroundInitializer: crate::org::apache::commons::lang3::con
 }
 
 pub struct CallableBackgroundInitializer<T> {
-	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
-	external_executor: java::util::concurrent::ExecutorService,
-	executor: java::util::concurrent::ExecutorService,
-	future: java::util::concurrent::Future,
+	base: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer,
 	callable: java::util::concurrent::Callable,
 }
 
@@ -64,7 +60,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	fn close(&self) /* thrown(java.lang.Throwable | org.apache.commons.lang3.concurrent.ConcurrentException) */ {
 		if self.is_initialized() {
 			let r0 = 'try0: {
-				self.closer.accept(&self.get());
+				self.base.base.closer.accept(&self.get());
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -89,11 +85,11 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	/// @return true if initialization completed successfully, otherwise false.
 	/// @since 3.14.0
 	fn is_initialized(&self) -> bool {
-		if self.future == null || !self.future.isDone() {
+		if self.base.future == null || !self.base.future.isDone() {
 			return false;
 		}
 		let r0 = 'try0: {
-			self.future.get();
+			self.base.future.get();
 			return true;
 			break 'try0 Ok(());
 		};
@@ -172,20 +168,20 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 	/// was set, this is also the active executor. Otherwise this method returns
 	/// the temporary executor that was created by this object.
 	/// @return the {@link ExecutorService} for executing the background task.
-	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService { self.executor }
+	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService { self.base.executor }
 	/// Gets the external {@link ExecutorService} to be used by this class.
 	/// @return the {@link ExecutorService}.
-	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService { self.external_executor }
+	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService { self.base.external_executor }
 	/// Gets the {@link Future} object that was created when {@link #start()}
 	/// was called. Therefore this method can only be called after {@code
 	/// start()}.
 	/// @return the {@link Future} object wrapped by this initializer.
 	/// @throws IllegalStateException if {@link #start()} has not been called.
 	fn get_future(&self) -> java::util::concurrent::Future {
-		if self.future == null {
+		if self.base.future == null {
 			return Err(IllegalStateException::new("start() must be called first!"));
 		}
-		return self.future;
+		return self.base.future;
 	}
 	/// Gets the number of background tasks to be created for this
 	/// initializer. This information is evaluated when a temporary {@code
@@ -200,7 +196,7 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 	/// been started.
 	/// @return a flag whether the {@link #start()} method has already been
 	/// called.
-	fn is_started(&self) -> bool { self.future != null }
+	fn is_started(&self) -> bool { self.base.future != null }
 	/// Sets an {@link ExecutorService} to be used by this class. The {@code
 	/// ExecutorService} passed to this method is used for executing the
 	/// background task. Thus it is possible to re-use an already existing
@@ -216,7 +212,7 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 		if self.is_started() {
 			return Err(IllegalStateException::new("Cannot set ExecutorService after start()!"));
 		}
-		self.externalExecutor = external_executor;
+		self.base.externalExecutor = external_executor;
 	}
 	/// Starts the background initialization. With this method the initializer
 	/// becomes active and invokes the {@link #initialize()} method in a
@@ -230,13 +226,13 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 		if !self.is_started() {
 			// Determine the executor to use and whether a temporary one has to be created.
 			/* final */ let mut temp_exec: ExecutorService;
-			self.executor = self.get_external_executor();
-			if self.executor == null {
-				self.executor = temp_exec = self.create_executor();
+			self.base.executor = self.get_external_executor();
+			if self.base.executor == null {
+				self.base.executor = temp_exec = self.create_executor();
 			} else {
 				temp_exec = null;
 			}
-			self.future = self.executor.submit(&self.create_task(temp_exec));
+			self.base.future = self.base.executor.submit(&self.create_task(temp_exec));
 			return true;
 		}
 		return false;

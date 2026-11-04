@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that returns nothing, and has a default implementation for all its visit
 /// methods that simply visit their children in an unspecified order.
@@ -119,7 +119,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A) {
 		n.get_name().accept(self, arg);
 		n.get_scope().ifPresent(|l| l.accept(self, arg));
 		n.get_type_arguments().ifPresent(|l| l.forEach(|v| v.accept(self, arg)));
@@ -350,7 +350,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A) {
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
@@ -364,7 +364,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A) {
 		n.get_component_type().accept(self, arg);
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
@@ -376,13 +376,13 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A) {
 		n.get_elements().forEach(|p| p.accept(self, arg));
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A) {
 		n.get_elements().forEach(|p| p.accept(self, arg));
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
@@ -455,7 +455,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A) {
 		n.get_name().accept(self, arg);
 		n.get_type_bound().forEach(|p| p.accept(self, arg));
 		n.get_annotations().forEach(|p| p.accept(self, arg));
@@ -467,7 +467,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A) {
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
@@ -486,7 +486,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A) {
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
@@ -497,7 +497,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A) {
 		n.get_extended_type().ifPresent(|l| l.accept(self, arg));
 		n.get_super_type().ifPresent(|l| l.accept(self, arg));
 		n.get_annotations().forEach(|p| p.accept(self, arg));
@@ -579,7 +579,7 @@ impl<A> VoidVisitorAdapter {
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A) {
 		n.get_annotations().forEach(|p| p.accept(self, arg));
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}

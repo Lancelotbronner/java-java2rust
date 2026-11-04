@@ -51,8 +51,7 @@ pub trait LazyInitializer: crate::org::apache::commons::lang3::concurrent::abstr
 }
 
 pub struct LazyInitializer<T> {
-	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer,
 	object: T = NO_INIT as T,
 }
 
@@ -63,7 +62,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	fn close(&self) /* thrown(java.lang.Throwable | org.apache.commons.lang3.concurrent.ConcurrentException) */ {
 		if self.is_initialized() {
 			let r0 = 'try0: {
-				self.closer.accept(&self.get());
+				self.base.closer.accept(&self.get());
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -88,7 +87,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	/// @throws E if an error occurs during object creation.
 	fn initialize(&self) -> T {
 		let r0 = 'try0: {
-			return self.initializer.get();
+			return self.base.initializer.get();
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -110,7 +109,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return self.initializer.get();
+				return self.base.initializer.get();
 			}
 		}
 	}
@@ -168,8 +167,7 @@ static NO_INIT: java::lang::Object = Object::new();
 /// @param <I> The type of the initializer managed by this builder.
 /// @since 3.14.0
 pub struct Builder<I, T> {
-	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder,
 }
 
 impl<I, T> Builder {

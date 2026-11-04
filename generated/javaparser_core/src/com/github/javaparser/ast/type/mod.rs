@@ -4,7 +4,7 @@ pub mod convertible_to_usage;
 pub mod intersection_type;
 pub mod primitive_type;
 pub mod reference_type;
-pub mod type;
+pub mod r#type;
 pub mod type_parameter;
 pub mod union_type;
 pub mod unknown_type;

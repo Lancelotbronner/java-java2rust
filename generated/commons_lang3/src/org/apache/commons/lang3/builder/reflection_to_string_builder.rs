@@ -175,232 +175,370 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: null)nullnull
+	fn append(&self, value: null)null {
+		self.base.style.append(self.base.buffer, null, value);
+		return self;
+	}
 	/// Appends with the same format as the default {@code Object toString()
 	/// } method. Appends the class name followed by
 	/// {@link System#identityHashCode(Object)}.
@@ -408,7 +546,10 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if {@code srcObject} is {@code null}
 	/// @since 2.0
-	fn append_as_object_to_string(&self, src_object: null)nullnull
+	fn append_as_object_to_string(&self, src_object: null)null {
+		ObjectUtils::identity_to_string(&self.get_string_buffer(), src_object);
+		return self;
+	}
 	/// Append the {@code toString} from the superclass.
 	/// <p>This method assumes that the superclass uses the same {@link ToStringStyle}
 	/// as this one.</p>
@@ -416,7 +557,12 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @param superToString  the result of {@code super.toString()}
 	/// @return {@code this} instance.
 	/// @since 2.0
-	fn append_super(&self, super_to_string: null)nullnull
+	fn append_super(&self, super_to_string: null)null {
+		if super_to_string != null {
+			self.base.style.append_super(self.base.buffer, super_to_string);
+		}
+		return self;
+	}
 	/// Append the {@code toString} from another object.
 	/// <p>This method is useful where a class delegates most of the implementation of
 	/// its properties to another class. You can then call {@code toString()} on
@@ -436,24 +582,29 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @param toString  the result of {@code toString()} on another object
 	/// @return {@code this} instance.
 	/// @since 2.0
-	fn append_to_string(&self, to_string: null)nullnull
+	fn append_to_string(&self, to_string: null)null {
+		if to_string != null {
+			self.base.style.append_to_string(self.base.buffer, to_string);
+		}
+		return self;
+	}
 	/// Returns the String that was build as an object representation. The
 	/// default implementation utilizes the {@link #toString()} implementation.
 	/// @return the String {@code toString}
 	/// @see #toString()
 	/// @since 3.0
-	fn build(&self)nullnull
+	fn build(&self)null { self.to_string() }
 	/// Gets the {@link Object} being output.
 	/// @return The object being output.
 	/// @since 2.0
-	fn get_object(&self)nullnull
+	fn get_object(&self)null { self.base.object }
 	/// Gets the {@link StringBuffer} being populated.
 	/// @return the {@link StringBuffer} being populated
-	fn get_string_buffer(&self)nullnull
+	fn get_string_buffer(&self)null { self.base.buffer }
 	/// Gets the {@link ToStringStyle} being used.
 	/// @return the {@link ToStringStyle} being used
 	/// @since 2.0
-	fn get_style(&self)nullnull
+	fn get_style(&self)null { self.base.style }
 	/// Gets the String built by this builder.
 	/// @return the built string
 	fn to_string(&self) -> java::lang::String {

@@ -2,7 +2,7 @@ use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
 use crate::com::github::javaparser::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::metamodel::NodeMetaModel;
 use crate::com::github::javaparser::metamodel::PropertyMetaModel;
 use java::io::StringWriter;

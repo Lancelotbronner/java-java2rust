@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that calculates a deep hash code for a node by using the hash codes of all its properties,
 /// and the hash codes of all its child nodes (by visiting those too.)
@@ -45,7 +45,7 @@ impl HashCodeVisitor {
 		return (n.get_values().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_component_type().accept(self, arg)) * 31 + (n.get_origin().hashCode()) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -97,7 +97,7 @@ impl HashCodeVisitor {
 		return (n.get_extended_types().accept(self, arg)) * 31 + (n.get_implemented_types().accept(self, arg)) * 31 + (if n.is_compact() { 1 } else { 0 }) * 31 + (if n.is_interface() { 1 } else { 0 }) * 31 + (n.get_permitted_types().accept(self, arg)) * 31 + (n.get_type_parameters().accept(self, arg)) * 31 + (n.get_members().accept(self, arg)) * 31 + (n.get_modifiers().accept(self, arg)) * 31 + (n.get_name().accept(self, arg)) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_name().accept(self, arg)) * 31 + (if n.get_scope().isPresent() { n.get_scope().get().accept(self, arg) } else { 0 }) * 31 + (if n.get_type_arguments().isPresent() { n.get_type_arguments().get().accept(self, arg) } else { 0 }) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -185,7 +185,7 @@ impl HashCodeVisitor {
 		return (n.get_value().hashCode()) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_elements().accept(self, arg)) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -273,7 +273,7 @@ impl HashCodeVisitor {
 		return (n.get_annotations().accept(self, arg)) * 31 + (if n.is_var_args() { 1 } else { 0 }) * 31 + (n.get_modifiers().accept(self, arg)) * 31 + (n.get_name().accept(self, arg)) * 31 + (n.get_type().accept(self, arg)) * 31 + (n.get_var_args_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_type().hashCode()) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -325,7 +325,7 @@ impl HashCodeVisitor {
 		return (n.get_type().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_name().accept(self, arg)) * 31 + (n.get_type_bound().accept(self, arg)) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -333,11 +333,11 @@ impl HashCodeVisitor {
 		return (n.get_expression().accept(self, arg)) * 31 + (n.get_operator().hashCode()) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_elements().accept(self, arg)) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -349,7 +349,7 @@ impl HashCodeVisitor {
 		return (if n.get_initializer().isPresent() { n.get_initializer().get().accept(self, arg) } else { 0 }) * 31 + (n.get_name().accept(self, arg)) * 31 + (n.get_type().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -357,7 +357,7 @@ impl HashCodeVisitor {
 		return (n.get_body().accept(self, arg)) * 31 + (n.get_condition().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (if n.get_extended_type().isPresent() { n.get_extended_type().get().accept(self, arg) } else { 0 }) * 31 + (if n.get_super_type().isPresent() { n.get_super_type().get().accept(self, arg) } else { 0 }) * 31 + (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
@@ -393,7 +393,7 @@ impl HashCodeVisitor {
 		return (n.get_annotations().accept(self, arg)) * 31 + (n.get_name().accept(self, arg)) * 31 + (n.get_type().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Void) -> java::lang::Integer {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: &java::lang::Void) -> java::lang::Integer {
 		return (n.get_annotations().accept(self, arg)) * 31 + (if n.get_comment().isPresent() { n.get_comment().get().accept(self, arg) } else { 0 });
 	}
 

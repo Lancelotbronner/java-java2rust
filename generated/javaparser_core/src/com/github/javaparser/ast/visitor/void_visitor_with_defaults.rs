@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that returns nothing, and has default methods that are used when a specific visit method is not
 /// overridden.
@@ -88,7 +88,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -228,7 +228,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -240,7 +240,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -248,11 +248,11 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A) {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -304,7 +304,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -312,7 +312,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -324,7 +324,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -332,7 +332,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A) {
 		self.default_action(n, arg);
 	}
 
@@ -392,7 +392,7 @@ impl<A> VoidVisitorWithDefaults {
 		self.default_action(n, arg);
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A) {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A) {
 		self.default_action(n, arg);
 	}
 

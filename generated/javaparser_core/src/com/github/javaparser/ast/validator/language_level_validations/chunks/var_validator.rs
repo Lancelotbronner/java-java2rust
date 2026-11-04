@@ -6,7 +6,7 @@ use crate::com::github::javaparser::ast::stmt::ExpressionStmt;
 use crate::com::github::javaparser::ast::stmt::ForEachStmt;
 use crate::com::github::javaparser::ast::stmt::ForStmt;
 use crate::com::github::javaparser::ast::stmt::TryStmt;
-use crate::com::github::javaparser::ast::type::VarType;
+use crate::com::github::javaparser::ast::r#type::VarType;
 use crate::com::github::javaparser::ast::validator::ProblemReporter;
 use crate::com::github::javaparser::ast::validator::TypedValidator;
 use java::util::Optional;
@@ -20,7 +20,7 @@ impl VarValidator {
 		self.varAllowedInLambdaParameters = var_allowed_in_lambda_parameters;
 	}
 
-	pub fn accept(&self, node: &crate::com::github::javaparser::ast::type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	pub fn accept(&self, node: &crate::com::github::javaparser::ast::r#type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		// };
 		if node.has_parent_node() && node.get_parent_node().get() instanceof TypePatternExpr {
 			return;
@@ -86,7 +86,7 @@ impl VarValidator {
 		});
 	}
 
-	fn report_illegal_position(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn report_illegal_position(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		reporter.report(n, "\"var\" is not allowed here.");
 	}
 }

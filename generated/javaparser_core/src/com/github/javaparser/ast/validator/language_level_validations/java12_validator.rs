@@ -1,8 +1,7 @@
 /// This validator validates according to Java 12 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/12/">https://openjdk.java.net/projects/jdk/12/</a>
 pub struct Java12Validator {
-	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
-	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator,
 }
 
 impl Java12Validator {

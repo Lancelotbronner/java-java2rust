@@ -314,8 +314,7 @@ pub trait PositionUpdate {
 }
 
 struct DeltaInfo {
-	line: i32,
-	column: i32,
+	base: crate::com::github::javaparser::position::Position,
 	_line_delta: i32,
 	_column_delta: i32,
 }
@@ -336,7 +335,7 @@ impl DeltaInfo {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return "(" + line + ", " + column + ": " + self._lineDelta + ", " + self._columnDelta + ")";
+		return "(" + self.base.line + ", " + self.base.column + ": " + self._lineDelta + ", " + self._columnDelta + ")";
 	}
 }
 

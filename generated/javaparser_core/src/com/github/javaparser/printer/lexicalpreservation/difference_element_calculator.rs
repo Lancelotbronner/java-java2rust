@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::body::VariableDeclarator;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::printer::concretesyntaxmodel;
 use crate::com::github::javaparser::printer::lexicalpreservation::LexicalDifferenceCalculator::CalculatedSyntaxModel;
 use crate::com::github::javaparser::printer::lexicalpreservation::LexicalDifferenceCalculator::CsmChild;

@@ -693,17 +693,17 @@ impl EqualsBuilder {
 		} else if lhs instanceof [i64; _] {
 			self.append(lhs as [i64; _], rhs as [i64; _]);
 		} else if lhs instanceof [i32; _] {
-			.append(lhs as [i32; _], rhs as [i32; _]);
+			self.append(lhs as [i32; _], rhs as [i32; _]);
 		} else if lhs instanceof [i16; _] {
-			.append(lhs as [i16; _], rhs as [i16; _]);
+			self.append(lhs as [i16; _], rhs as [i16; _]);
 		} else if lhs instanceof [char; _] {
 			self.append(lhs as [char; _], rhs as [char; _]);
 		} else if lhs instanceof [i8; _] {
-			.append(lhs as [i8; _], rhs as [i8; _]);
+			self.append(lhs as [i8; _], rhs as [i8; _]);
 		} else if lhs instanceof [f64; _] {
 			self.append(lhs as [f64; _], rhs as [f64; _]);
 		} else if lhs instanceof [f32; _] {
-			.append(lhs as [f32; _], rhs as [f32; _]);
+			self.append(lhs as [f32; _], rhs as [f32; _]);
 		} else if lhs instanceof [bool; _] {
 			self.append(lhs as [bool; _], rhs as [bool; _]);
 		} else {

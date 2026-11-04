@@ -13,7 +13,7 @@ use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmConditional;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;

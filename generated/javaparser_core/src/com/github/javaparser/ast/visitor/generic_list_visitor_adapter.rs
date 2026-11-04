@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 use java::util::ArrayList;
 use java::util::List;
 use java::util::Objects;
@@ -194,7 +194,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -488,7 +488,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -1106,7 +1106,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -1598,7 +1598,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -1868,7 +1868,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -1916,7 +1916,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -1940,7 +1940,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -2018,7 +2018,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{
@@ -2060,7 +2060,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		if n.get_extended_type().isPresent() {
@@ -2280,7 +2280,7 @@ impl<R, A> GenericListVisitorAdapter {
 		return result;
 	}
 
-	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A) -> java::util::List {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A) -> java::util::List {
 		let result: List<R> = ArrayList::new();
 		let mut tmp: List<R>;
 		{

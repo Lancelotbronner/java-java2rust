@@ -635,7 +635,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 }
 
 impl crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator for RecordAsTypeIdentifierNotAllowed {
-	fn accept(&self, node: null, problem_reporter: null)nullnull
+	fn accept(&self, node: null, problem_reporter: null)null { node.accept(self, problem_reporter) }
 }
 
 impl crate::com::github::javaparser::ast::validator::record_as_type_identifier_not_allowed::RecordAsTypeIdentifierNotAllowed for RecordAsTypeIdentifierNotAllowed {

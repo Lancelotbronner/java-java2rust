@@ -466,7 +466,7 @@ impl CaseInsensitiveTextStrategy {
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return "CaseInsensitiveTextStrategy [field=" + self.field + ", locale=" + self.locale + ", lKeyValues=" + self.l_key_values + ", pattern=" + pattern + "]";
+		return "CaseInsensitiveTextStrategy [field=" + self.field + ", locale=" + self.locale + ", lKeyValues=" + self.l_key_values + ", pattern=" + self.base.pattern + "]";
 	}
 }
 
@@ -750,7 +750,7 @@ impl StrategyParser {
 
 /// A strategy that handles a time zone field in the parsing pattern
 struct TimeZoneStrategy {
-	pattern: java::util::regex::Pattern,
+	base: PatternStrategy,
 	locale: java::util::Locale,
 	tz_names: java::util::Map,
 }
@@ -857,7 +857,7 @@ impl TimeZoneStrategy {
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return "TimeZoneStrategy [locale=" + self.locale + ", tzNames=" + self.tz_names + ", pattern=" + pattern + "]";
+		return "TimeZoneStrategy [locale=" + self.locale + ", tzNames=" + self.tz_names + ", pattern=" + self.base.pattern + "]";
 	}
 }
 

@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::StaticJavaParser::parseClassOrInterfaceType;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
 
 /// A node that explicitly extends other types, using the {@code extends} keyword.
 pub trait NodeWithExtends<N: crate::com::github::javaparser::ast::node::Node> {
@@ -13,18 +13,18 @@ pub trait NodeWithExtends<N: crate::com::github::javaparser::ast::node::Node> {
 
 	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
-	fn get_extended_types(&self, i: i32) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn get_extended_types(&self, i: i32) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		return self.get_extended_types().get(i);
 	}
 
 	fn set_extended_types(&self, extends_list: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn set_extended_type(&self, i: i32, extend: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType) -> N {
+	fn set_extended_type(&self, i: i32, extend: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType) -> N {
 		self.get_extended_types().set(i, extend)?;
 		return self as N;
 	}
 
-	fn add_extended_type(&self, extend: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType) -> N {
+	fn add_extended_type(&self, extend: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType) -> N {
 		self.get_extended_types().add(extend);
 		return self as N;
 	}

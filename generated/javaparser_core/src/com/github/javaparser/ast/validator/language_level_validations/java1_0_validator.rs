@@ -9,7 +9,7 @@ use crate::com::github::javaparser::ast::nodeTypes::NodeWithIdentifier;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithTypeArguments;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithTypeParameters;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type::UnionType;
+use crate::com::github::javaparser::ast::r#type::UnionType;
 use crate::com::github::javaparser::ast::validator;
 use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::CommonValidators;
 use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::ModifierValidator;

@@ -12,9 +12,9 @@ use crate::com::github::javaparser::ast::modules::ModuleDirective;
 use crate::com::github::javaparser::ast::stmt::BlockStmt;
 use crate::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
 use crate::com::github::javaparser::ast::stmt::Statement;
-use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
-use crate::com::github::javaparser::ast::type::Type;
-use crate::com::github::javaparser::ast::type::TypeParameter;
+use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::Type;
+use crate::com::github::javaparser::ast::r#type::TypeParameter;
 use crate::com::github::javaparser::javadoc::Javadoc;
 use crate::com::github::javaparser::quality::NotNull;
 use crate::com::github::javaparser::quality::Preconditions;
@@ -254,7 +254,7 @@ impl StaticJavaParser {
 	/// @param type the type name like a.b.c.X or Y
 	/// @return ClassOrInterfaceType representing the type
 	/// @throws ParseProblemException if the source code has parser errors
-	pub fn parse_class_or_interface_type(r#type: &java::lang::String) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	pub fn parse_class_or_interface_type(r#type: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
 		Preconditions::check_not_null(r#type, "Parameter type can't be null.")?;
 		return crate::com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_class_or_interface_type(r#type)?;
 	}
@@ -263,7 +263,7 @@ impl StaticJavaParser {
 	/// @param type the type name like a.b.c.X, Y, or int
 	/// @return ClassOrInterfaceType representing the type
 	/// @throws ParseProblemException if the source code has parser errors
-	pub fn parse_type(r#type: &java::lang::String) -> crate::com::github::javaparser::ast::type::type::Type {
+	pub fn parse_type(r#type: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		Preconditions::check_not_null(r#type, "Parameter type can't be null.")?;
 		return crate::com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_type(r#type)?;
 	}
@@ -366,7 +366,7 @@ impl StaticJavaParser {
 	/// @param typeParameter a parameter like "T extends Serializable"
 	/// @return the AST for the type parameter
 	/// @throws ParseProblemException if the source code has parser errors
-	pub fn parse_type_parameter(type_parameter: &java::lang::String) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	pub fn parse_type_parameter(type_parameter: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
 		Preconditions::check_not_null(type_parameter, "Parameter typeParameter can't be null.")?;
 		return crate::com::github::javaparser::static_java_parser::StaticJavaParser::new_parser_adapted().parse_type_parameter(type_parameter)?;
 	}

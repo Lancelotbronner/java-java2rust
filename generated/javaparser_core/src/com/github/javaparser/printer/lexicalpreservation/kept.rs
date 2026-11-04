@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::TokenTypes;
-use crate::com::github::javaparser::ast::type::PrimitiveType;
+use crate::com::github::javaparser::ast::r#type::PrimitiveType;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmIndent;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;

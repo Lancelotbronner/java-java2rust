@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::StaticJavaParser::parseClassOrInterfaceType;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::type::ReferenceType;
+use crate::com::github::javaparser::ast::r#type::ReferenceType;
 
 /// A node that declares the types of exception it throws.
 pub trait NodeWithThrownExceptions<N: crate::com::github::javaparser::ast::node::Node> {
@@ -11,14 +11,14 @@ pub trait NodeWithThrownExceptions<N: crate::com::github::javaparser::ast::node:
 
 	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
-	fn get_thrown_exception(&self, i: i32) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn get_thrown_exception(&self, i: i32) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		return self.get_thrown_exceptions().get(i);
 	}
 
 	/// Adds this type to the throws clause
 	/// @param throwType the exception type
 	/// @return this
-	fn add_thrown_exception(&self, throw_type: &crate::com::github::javaparser::ast::type::reference_type::ReferenceType) -> N {
+	fn add_thrown_exception(&self, throw_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> N {
 		self.get_thrown_exceptions().add(throw_type);
 		return self as N;
 	}

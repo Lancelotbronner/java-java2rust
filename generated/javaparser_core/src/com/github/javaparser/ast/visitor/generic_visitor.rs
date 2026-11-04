@@ -7,7 +7,7 @@ use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::type;
+use crate::com::github::javaparser::ast::r#type;
 
 /// A visitor that has a return value.
 /// @author Julio Vilmar Gesser
@@ -17,7 +17,7 @@ pub trait GenericVisitor<R, A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, arg: A) -> R;
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::comments::line_comment::LineComment, arg: A) -> R;
 
@@ -53,23 +53,23 @@ pub trait GenericVisitor<R, A> {
 	fn visit(&self, n: &crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: A) -> R;
 
 	// - Type ----------------------------------------------
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: A) -> R;
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::union_type::UnionType, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType, arg: A) -> R;
 
 	// - Expression ----------------------------------------
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: A) -> R;
@@ -205,7 +205,7 @@ pub trait GenericVisitor<R, A> {
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: A) -> R;
 
-	fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: A) -> R;
+	fn visit(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, arg: A) -> R;
 
 	fn visit(&self, n: &crate::com::github::javaparser::ast::modifier::Modifier, arg: A) -> R;
 

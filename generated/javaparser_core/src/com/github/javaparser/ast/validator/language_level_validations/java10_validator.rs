@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::type::VarType;
+use crate::com::github::javaparser::ast::r#type::VarType;
 use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
 use crate::com::github::javaparser::ast::validator::Validator;
 use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::VarValidator;

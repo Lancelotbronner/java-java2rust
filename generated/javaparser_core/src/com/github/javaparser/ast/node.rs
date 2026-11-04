@@ -274,13 +274,13 @@ impl Node {
 		return java::util::Collections::unmodifiableList(self.child_nodes);
 	}
 
-	pub fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
+	pub fn add_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 
-	pub fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	pub fn remove_orphan_comment(&self, comment: &mut crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
@@ -344,7 +344,7 @@ impl Node {
 		return self;
 	}
 
-	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &mut crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}

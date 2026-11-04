@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::ast::type::Type;
+use javaparser_core::com::github::javaparser::ast::r#type::Type;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;

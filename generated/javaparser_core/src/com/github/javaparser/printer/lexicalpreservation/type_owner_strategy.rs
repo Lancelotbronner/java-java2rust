@@ -3,7 +3,7 @@ use crate::com::github::javaparser::ast::body;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
 use crate::com::github::javaparser::ast::stmt::ExpressionStmt;
-use crate::com::github::javaparser::ast::type::Type;
+use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::utils::Optionals;
 use java::util::List;
 use java::util::Optional;
@@ -39,7 +39,7 @@ impl TypeOwnerStrategy {
 	/// Returns the node itself if it's a Type, or searches ancestors.
 	/// @param node the node to analyze
 	/// @return the Type node, or null if not found or not in a type context
-	fn find_type_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::type::type::Type {
+	fn find_type_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
 		if node instanceof Type {
 			return node as Type;
 		}
@@ -64,7 +64,7 @@ impl TypeOwnerStrategy {
 	/// declaration.
 	/// @param type the type node (never null)
 	/// @return the token owner, or the type itself if no owner found
-	fn find_type_owner(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::node::Node {
+	fn find_type_owner(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::node::Node {
 		let mut current: Node = r#type;
 		while current != null {
 			let parent: Node = current.get_parent_node().orElse(null);

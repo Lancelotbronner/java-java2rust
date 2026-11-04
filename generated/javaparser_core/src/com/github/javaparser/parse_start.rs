@@ -11,9 +11,9 @@ use crate::com::github::javaparser::ast::modules::ModuleDirective;
 use crate::com::github::javaparser::ast::stmt::BlockStmt;
 use crate::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
 use crate::com::github::javaparser::ast::stmt::Statement;
-use crate::com::github::javaparser::ast::type::ClassOrInterfaceType;
-use crate::com::github::javaparser::ast::type::Type;
-use crate::com::github::javaparser::ast::type::TypeParameter;
+use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::Type;
+use crate::com::github::javaparser::ast::r#type::TypeParameter;
 
 /// The start production for JavaParser.
 /// Tells JavaParser what piece of Java code it can expect.

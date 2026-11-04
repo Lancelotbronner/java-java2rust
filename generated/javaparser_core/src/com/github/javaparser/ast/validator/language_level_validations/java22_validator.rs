@@ -19,58 +19,30 @@ pub trait Java22Validator {
 }
 
 pub struct Java22Validator {
-	modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_assert_keyword: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_assert_identifer: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_inner_classes: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_reflection: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_generics: crate::com::github::javaparser::ast::validator::validator::Validator,
-	try_without_resources: crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator,
-	no_annotations: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_enums: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_varargs: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_for_each: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_static_imports: crate::com::github::javaparser::ast::validator::validator::Validator,
-	only_one_label_in_switch_case: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_yield: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_binary_integer_literals: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_underscores_in_integer_literals: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_multi_catch: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_lambdas: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_modules: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_switch_expressions: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_pattern_matching_instance_of: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_text_block_literal: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_record_declaration: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_sealed_classes: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_permits_list_in_classes: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_switch_null_default: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_switch_patterns: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_multi_pattern_case_labels: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_record_patterns: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_module_imports: crate::com::github::javaparser::ast::validator::validator::Validator,
-	explicit_constructor_invocation_must_be_first_statement: crate::com::github::javaparser::ast::validator::validator::Validator,
-	inner_classes: crate::com::github::javaparser::ast::validator::validator::Validator,
-	modifiers_without_default_and_static_interface_methods_and_private_interface_methods: crate::com::github::javaparser::ast::validator::validator::Validator,
-	strictfp_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator,
-	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
-	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
-	record_as_type_identifier_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator,
-	record_declaration_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
-	switch_expr_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
-	sealed_not_allowed_as_identifier: crate::com::github::javaparser::ast::validator::validator::Validator,
-	permits_not_allowed_as_identifier: crate::com::github::javaparser::ast::validator::validator::Validator,
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java21_validator::Java21Validator,
 	unnamed_var_only_where_allowed_by_jep456: crate::com::github::javaparser::ast::validator::validator::Validator,
 	match_all_pattern_not_top_level: crate::com::github::javaparser::ast::validator::validator::Validator,
 	no_named_vars_in_multi_pattern_case: crate::com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl crate::com::github::javaparser::ast::validator::validators::Validators for Java22Validator {
-	fn get_validators(&self)nullnull
-	fn remove(&self, validator: null)nullnull
-	fn replace(&self, old_validator: null, new_validator: null)nullnull
-	fn add(&self, new_validator: null)nullnull
-	fn accept(&self, node: null, problem_reporter: null)nullnull
+	fn get_validators(&self)null { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators }
+	fn remove(&self, validator: null)null {
+		if !self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.remove(validator) {
+			return Err(AssertionError::new("Trying to remove a validator that isn't there."));
+		}
+		return self;
+	}
+	fn replace(&self, old_validator: null, new_validator: null)null {
+		self.remove(old_validator)?;
+		self.add(new_validator);
+		return self;
+	}
+	fn add(&self, new_validator: null)null {
+		self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.add(new_validator);
+		return self;
+	}
+	fn accept(&self, node: null, problem_reporter: null)null { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.forEach(|v| v.accept(node, problem_reporter)) }
 }
 
 impl crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator for Java22Validator {
@@ -97,8 +69,8 @@ impl Java22Validator {
 
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator {
 		super();
-		self.remove(underscore_keyword_validator)?;
-		self.remove(no_multi_pattern_case_labels)?;
+		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.underscore_keyword_validator)?;
+		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_multi_pattern_case_labels)?;
 		self.add(self.unnamed_var_only_where_allowed_by_jep456);
 		self.add(self.match_all_pattern_not_top_level);
 		self.add(self.no_named_vars_in_multi_pattern_case);

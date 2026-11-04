@@ -9,17 +9,7 @@ use java::util::Optional;
 /// <li>`ALL_NODE_CLASSES` within the class `com.github.javaparser.generator.metamodel.MetaModelGenerator`.</li>
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
-pub struct ModuleDirectiveMetaModel {
-	super_node_meta_model: java::util::Optional,
-	declared_property_meta_models: java::util::List,
-	derived_property_meta_models: java::util::List,
-	constructor_parameters: java::util::List,
-	r#type: java::lang::Class,
-	name: java::lang::String,
-	package_name: java::lang::String,
-	is_abstract: bool,
-	has_wildcard: bool,
-}
+pub struct ModuleDirectiveMetaModel;
 
 impl ModuleDirectiveMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel {

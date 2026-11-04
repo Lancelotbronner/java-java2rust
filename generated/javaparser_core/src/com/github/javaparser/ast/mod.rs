@@ -16,6 +16,6 @@ pub mod node_types;
 pub mod observer;
 pub mod package_declaration;
 pub mod stmt;
-pub mod type;
+pub mod r#type;
 pub mod validator;
 pub mod visitor;
