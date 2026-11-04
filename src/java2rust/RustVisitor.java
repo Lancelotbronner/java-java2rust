@@ -292,7 +292,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				return;
 			}
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In ClassOrInterfaceType: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In ClassOrInterfaceType: %s".formatted(e.getLocalizedMessage()));
 		}
 
 		// Unresolvable: existing source-form print.
@@ -548,16 +548,16 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				name = transpiler.registry.nameOf(scope.describe() + "." + name, name);
 			} catch (Throwable e) {
 				if (e.getLocalizedMessage() != null)
-					transpiler.diagnostics.errorEveryTime(
+					transpiler.diagnostics.error(
 						"In unsolved FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
 				else
-					transpiler.diagnostics.errorEveryTime("In unsolved FieldAccessExpr: %s".formatted(e));
+					transpiler.diagnostics.error("In unsolved FieldAccessExpr: %s".formatted(e));
 			}
 		} catch (Throwable e) {
 			if (e.getLocalizedMessage() != null)
-				transpiler.diagnostics.errorEveryTime("In FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
+				transpiler.diagnostics.error("In FieldAccessExpr: %s".formatted(e.getLocalizedMessage()));
 			else
-				transpiler.diagnostics.errorEveryTime("In FieldAccessExpr: %s".formatted(e));
+				transpiler.diagnostics.error("In FieldAccessExpr: %s".formatted(e));
 		}
 
 		printer.print(access + hops + name);
@@ -795,7 +795,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (n.getScope().isEmpty())
 				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : "self";
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
 			// Unresolved call: fall back to the raw name through the same
 			// snake_case/keyword path as resolved names.
 			name = toSnakeIfNecessary(name);
@@ -863,19 +863,22 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// WS7: enum constants print as `<Enum>::<Variant>` (Color::Red).
 				printEnumConstant(resolved);
 			} else if (resolved instanceof JavaParserParameterDeclaration java) {
-				RustParam param = this.method.params().java(java.getWrappedNode());
+				// `method` is null when the expression is printed outside a method body (a
+				// field or `const` initializer): there is no signature to match the
+				// parameter against, so it keeps its bare name.
+				RustParam param = this.method == null ? null : this.method.params().java(java.getWrappedNode());
 				if (param != null) {
 					if (this.isMutating)
 						param.isMutable = true;
 					printer.print(param.name);
 				} else {
 					Node parent = java.getWrappedNode().getParentNode().orElse(null);
-					if (parent instanceof LambdaExpr) {} else {
+					if (parent instanceof LambdaExpr) {} else if (this.method != null) {
 						//TODO: This may happen in sub-method declarations such as anonymous classes, use a method stack instead.
 						//TODO: This may happen in catch clauses
-						transpiler.diagnostics.errorEveryTime(
-							"In NameExpr: could not match parameter '%s' to method.\n\t method: %s".formatted(
-								java.getWrappedNode(), this.method));
+						transpiler.diagnostics.error(
+							"In NameExpr: parameter '%s' is not one of the printed method's parameters".formatted(
+								java.getWrappedNode().getNameAsString()));
 					}
 					printer.print(name);
 				}
@@ -883,7 +886,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				//TODO: Get their values and add later
 				printer.print(name);
 			} else {
-				transpiler.diagnostics.errorEveryTime(
+				transpiler.diagnostics.error(
 					"In NameExpr: unknown resolved value: %s".formatted(resolved.getType()));
 				error = true;
 			}
@@ -892,9 +895,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print(name);
 		} catch (Throwable t) {
 			if (t.getLocalizedMessage() != null)
-				transpiler.diagnostics.errorEveryTime("In NameExpr: %s".formatted(t.getLocalizedMessage()));
+				transpiler.diagnostics.error("In NameExpr: %s".formatted(t.getLocalizedMessage()));
 			else
-				transpiler.diagnostics.errorEveryTime("In NameExpr: %s".formatted(t));
+				transpiler.diagnostics.error("In NameExpr: %s".formatted(t));
 			error = true;
 		}
 
@@ -934,7 +937,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print("::");
 			}
 		} catch (Throwable t) {
-			transpiler.diagnostics.errorEveryTime("In printEnumConstant: %s".formatted(t.getLocalizedMessage()));
+			transpiler.diagnostics.error("In printEnumConstant: %s".formatted(t.getLocalizedMessage()));
 		}
 		printer.print(Java2Rust.toPascalCase(resolved.getName()));
 	}
@@ -1439,7 +1442,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				if (ty.isReferenceType())
 					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
 			} catch (Throwable e) {
-				transpiler.diagnostics.errorEveryTime("In printResource: %s".formatted(e.getLocalizedMessage()));
+				transpiler.diagnostics.error("In printResource: %s".formatted(e.getLocalizedMessage()));
 			}
 		} else {
 			v.getType().accept(this, arg);

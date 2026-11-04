@@ -22,7 +22,7 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 			if (ty != null)
 				return describe(ty);
 		} catch (Throwable e) {
-			diagnostics.errorEveryTime("Couldn't describe type: %s".formatted(e.getLocalizedMessage()));
+			diagnostics.error("Couldn't describe type: %s".formatted(e.getLocalizedMessage()));
 			return "/* %s */ %s".formatted(e.getMessage(), type);
 		}
 		return "/* Java */ %s".formatted(type);
@@ -88,7 +88,7 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 				}
 			}
 		} catch (Throwable t) {
-			diagnostics.errorEveryTime("In isSam: %s".formatted(t.getLocalizedMessage()));
+			diagnostics.error("In isSam: %s".formatted(t.getLocalizedMessage()));
 		}
 		return false;
 	}

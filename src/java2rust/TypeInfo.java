@@ -219,7 +219,7 @@ public class TypeInfo {
 		try {
 			analyzeImpls(item, item.resolved.asClass().getAllInterfaces(), transpiler);
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
 		}
 	}
 
@@ -251,7 +251,7 @@ public class TypeInfo {
 					item.name,
 					typarams.toImpl()));
 			} catch (Throwable e) {
-				transpiler.diagnostics.errorEveryTime("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
+				transpiler.diagnostics.error("In RustImpl analysis: %s".formatted(e.getLocalizedMessage()));
 				implProblems.add("%s".formatted(e.getMessage()));
 			}
 		}

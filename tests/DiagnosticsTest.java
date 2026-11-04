@@ -5,9 +5,11 @@ import java.nio.file.Path;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
+import java2rust.Diagnostics;
 import java2rust.JavaTranspiler;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class DiagnosticsTest {
@@ -51,6 +53,37 @@ public class DiagnosticsTest {
 				assertTrue(
 					persisted.contains(line),
 					"stderr output not persisted in stderr.log: " + line);
+	}
+
+	// javaparser's resolution exceptions embed whole node dumps, so one diagnostic
+	// can span hundreds of lines. A diagnostic is recorded as a single line: runs
+	// of whitespace (including the dump's newlines) collapse to one space.
+	@Test
+	public void diagnosticsCollapseEachMessageToOneLine() {
+		Diagnostics diagnostics = new Diagnostics();
+		diagnostics.errorEveryTime("Unsolved symbol in\n\tfoo(1, 2)\n   : foo\n\t\t<dump>\n");
+		assertEquals("Unsolved symbol in foo(1, 2) : foo <dump>\n", diagnostics.log());
+	}
+
+	// A message longer than the limit is cut at it and marked with an ellipsis, so
+	// a node dump can never bloat the log past a bounded per-diagnostic size.
+	@Test
+	public void diagnosticsCutMessagesAtTheLimit() {
+		Diagnostics diagnostics = new Diagnostics();
+		diagnostics.error("x".repeat(Diagnostics.MESSAGE_LIMIT + 40));
+		assertEquals("x".repeat(Diagnostics.MESSAGE_LIMIT) + "…\n", diagnostics.log());
+	}
+
+	// Two dumps that differ only past the cut are the same problem: printed every
+	// time by `errorEveryTime`, but stored once, so the log keeps one line for
+	// the construct rather than one per occurrence.
+	@Test
+	public void diagnosticsCollapseDumpVariants() {
+		Diagnostics diagnostics = new Diagnostics();
+		String head = "Ambiguous method call: cannot find a most applicable method: " + "a".repeat(Diagnostics.MESSAGE_LIMIT);
+		diagnostics.errorEveryTime(head + "first tail");
+		diagnostics.errorEveryTime(head + "second tail");
+		assertEquals(1, diagnostics.log().split("\n").length);
 	}
 
 }

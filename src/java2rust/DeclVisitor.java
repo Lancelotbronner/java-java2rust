@@ -137,7 +137,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In ConstructorDeclaration: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In ConstructorDeclaration: %s".formatted(e.getLocalizedMessage()));
 			//TODO: push error method.
 		}
 	}
@@ -209,7 +209,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In InitializerDeclaration: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In InitializerDeclaration: %s".formatted(e.getLocalizedMessage()));
 			//TODO: push error method.
 		}
 	}
@@ -221,11 +221,11 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			while (n1.isPresent() && !(n1.get() instanceof BodyDeclaration<?>))
 				n1 = n1.get().getParentNode();
 			if (n1.isEmpty())
-				transpiler.diagnostics.errorEveryTime("Unhandled method call context: <none>");
+				transpiler.diagnostics.error("Unhandled method call context: <none>");
 			else if (n1.get() instanceof EnumConstantDeclaration decl)
 				return; //TODO: Handle enum constant decls
 			else
-				transpiler.diagnostics.errorEveryTime(
+				transpiler.diagnostics.error(
 					"Unhandled method call context: %s".formatted(
 						n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")));
 			return;
@@ -238,7 +238,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		} catch (Throwable e) {
 			// An unresolvable call must not abort the body: its field writes
 			// would never mark `&mut self`.
-			transpiler.diagnostics.errorEveryTime("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In MethodCallExpr: %s".formatted(e.getLocalizedMessage()));
 		}
 		super.visit(n, arg);
 	}
@@ -339,7 +339,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In MethodDeclaration: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In MethodDeclaration: %s".formatted(e.getLocalizedMessage()));
 			//TODO: push error method.
 		}
 	}
@@ -377,12 +377,16 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(ThrowStmt n, Object arg) {
 		super.visit(n, arg);
+		// No frame: a throw outside a method (a field initializer's
+		// lambda, say) has no `thrown(...)` list to record.
 		FunctionInfo method = functions.peek();
+		if (method == null)
+			return;
 		try {
 			ResolvedType ty = n.getExpression().calculateResolvedType();
 			method.thrown().add(ty);
 		} catch (Throwable e) {
-			transpiler.diagnostics.errorEveryTime("In ThrowStmt: %s".formatted(e.getLocalizedMessage()));
+			transpiler.diagnostics.error("In ThrowStmt: %s".formatted(e.getLocalizedMessage()));
 		}
 	}
 
