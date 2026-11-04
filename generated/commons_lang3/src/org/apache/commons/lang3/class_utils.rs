@@ -222,7 +222,7 @@ impl ClassUtils {
 			// copy the next part
 			let mut run_ahead_target: i32 = target;
 			while source < abbreviated.length && abbreviated[source] != '.' {
-				abbreviated[run_ahead_target += 1 /* check: UnaryExpr */] = abbreviated[source += 1 /* check: UnaryExpr */];
+				abbreviated[{ let run_ahead_target_ = run_ahead_target; run_ahead_target += 1; run_ahead_target_ }] = abbreviated[{ let source_ = source; source += 1; source_ }];
 			}
 			target += 1;
 			if crate::org::apache::commons::lang3::class_utils::ClassUtils::use_full(run_ahead_target, source, abbreviated.length, length_hint) || target > run_ahead_target {
@@ -230,7 +230,7 @@ impl ClassUtils {
 			}
 			// copy the '.' unless it was the last part
 			if source < abbreviated.length {
-				abbreviated[target += 1 /* check: UnaryExpr */] = abbreviated[source += 1 /* check: UnaryExpr */];
+				abbreviated[{ let target_ = target; target += 1; target_ }] = abbreviated[{ let source_ = source; source += 1; source_ }];
 			}
 		}
 		return String::new(abbreviated, 0, target);

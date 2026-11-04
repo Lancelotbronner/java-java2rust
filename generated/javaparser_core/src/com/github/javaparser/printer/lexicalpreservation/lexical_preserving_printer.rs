@@ -438,7 +438,7 @@ impl Observer {
 				// Insert the comment (WITHOUT adding indentation before, we'll add it after the EOL)
 				let line_separator: LineSeparator = observed_node.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 				for element in self.make_comment_tokens(new_value as Comment)? {
-					node_text.add_element(index += 1 /* check: UnaryExpr */, element);
+					node_text.add_element({ let index_ = index; index += 1; index_ }, element);
 				}
 				// Insert EOL
 				node_text.add_token(index, &crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(line_separator)?, &line_separator.as_raw_string());
@@ -447,7 +447,7 @@ impl Observer {
 				for indent_element in existing_indent {
 					if indent_element instanceof TokenTextElement {
 						let token_element: TokenTextElement = indent_element as TokenTextElement;
-						node_text.add_element(index += 1 /* check: UnaryExpr */, TokenTextElement::new(&token_element.get_token_kind(), &token_element.get_text()));
+						node_text.add_element({ let index_ = index; index += 1; index_ }, TokenTextElement::new(&token_element.get_token_kind(), &token_element.get_text()));
 					}
 				}
 			} else if new_value == null {
@@ -483,7 +483,7 @@ impl Observer {
 					node_text.remove_element(index);
 				}
 				for new_element in self.make_comment_tokens(new_comment)? {
-					node_text.add_element(index += 1 /* check: UnaryExpr */, new_element);
+					node_text.add_element({ let index_ = index; index += 1; index_ }, new_element);
 				}
 			}
 		}

@@ -145,7 +145,7 @@ impl CommandLine {
 		this(command, factory, true);
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandLine {
 		self.factory = Assert::not_null(factory, "factory")?;
 		self.interpreter = Interpreter::new();
 		self.command_spec = CommandSpec::for_annotated_object(command, factory);
@@ -6640,7 +6640,7 @@ impl CommandSpec {
 					}
 				}
 			} else {
-				values[i] = self.args.get(arg_index += 1 /* check: UnaryExpr */).get_value()?;
+				values[i] = self.args.get({ let arg_index_ = arg_index; arg_index += 1; arg_index_ }).get_value()?;
 			}
 		}
 		return values;
@@ -11115,7 +11115,7 @@ impl ArgGroupSpec {
 		let mut i: i32 = 1;
 		for sub in self.subgroups {
 			sub.parent_group = self;
-			sub.id = self.id + "." + i += 1 /* check: UnaryExpr */;
+			sub.id = self.id + "." + { let i_ = i; i += 1; i_ };
 		}
 		for arg in self.args {
 			arg.group = self;
@@ -11934,7 +11934,7 @@ impl UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(getter, null);
 	}
 
-	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.IllegalArgumentException | java.lang.Exception) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
 		if getter == null && setter == null {
 			return Err(IllegalArgumentException::new("Getter and setter cannot both be null"));
 		}
@@ -12515,7 +12515,7 @@ impl TypedMember {
 		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(method, "method")?;
 		self.accessible.setAccessible(true);
@@ -12554,7 +12554,7 @@ impl TypedMember {
 		}
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(param, "command method parameter")?;
 		self.accessible.setAccessible(true);
@@ -16606,7 +16606,7 @@ impl Interpreter {
 			let mut i: i32 = 0;
 			while consumed < arity.min && !args.isEmpty() {
 				let typed_values_at_position: Map<Object, Object> = LinkedHashMap<Object, Object>::new();
-				self.parse_result_builder.add_typed_values(arg_spec, current_position += 1 /* check: UnaryExpr */, typed_values_at_position);
+				self.parse_result_builder.add_typed_values(arg_spec, { let current_position_ = current_position; current_position += 1; current_position_ }, typed_values_at_position);
 				if self.assert_no_missing_mandatory_parameter(arg_spec, args, i, arity) || self.is_arg_resembles_option_therefore_discontinue(arg_spec, args, i, arity) {
 					break;
 				}
@@ -16630,7 +16630,7 @@ impl Interpreter {
 					break;
 				}
 				let typed_values_at_position: Map<Object, Object> = LinkedHashMap<Object, Object>::new();
-				self.parse_result_builder.add_typed_values(arg_spec, current_position += 1 /* check: UnaryExpr */, typed_values_at_position);
+				self.parse_result_builder.add_typed_values(arg_spec, { let current_position_ = current_position; current_position += 1; current_position_ }, typed_values_at_position);
 				if !self.can_consume_one_map_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.peek(), classes, key_converter, value_converter, arg_description) {
 					// leave empty map at argSpec.typedValueAtPosition[currentPosition] so we won't try to consume that position again
 					break;
@@ -16835,7 +16835,7 @@ impl Interpreter {
 			let mut i: i32 = 0;
 			while consumed < arity.min && !args.isEmpty() {
 				let typed_values_at_position: List<Object> = ArrayList<Object>::new();
-				self.parse_result_builder.add_typed_values(arg_spec, current_position += 1 /* check: UnaryExpr */, typed_values_at_position);
+				self.parse_result_builder.add_typed_values(arg_spec, { let current_position_ = current_position; current_position += 1; current_position_ }, typed_values_at_position);
 				if self.assert_no_missing_mandatory_parameter(arg_spec, args, i, arity)? || self.is_arg_resembles_option_therefore_discontinue(arg_spec, args, i, arity)? {
 					break;
 				}
@@ -16867,7 +16867,7 @@ impl Interpreter {
 						break;
 					}
 					let typed_values_at_position: List<Object> = ArrayList<Object>::new();
-					self.parse_result_builder.add_typed_values(arg_spec, current_position += 1 /* check: UnaryExpr */, typed_values_at_position);
+					self.parse_result_builder.add_typed_values(arg_spec, { let current_position_ = current_position; current_position += 1; current_position_ }, typed_values_at_position);
 					if !self.can_consume_one_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.peek(), arg_description) {
 						// leave empty list at argSpec.typedValueAtPosition[currentPosition] so we won't try to consume that position again
 						break;
@@ -16951,7 +16951,7 @@ impl Interpreter {
 			self.parse_result_builder.add_string_value(arg_spec, value);
 		}
 		self.parse_result_builder.add_original_string_value(arg_spec, arg);
-		return index += 1 /* check: UnaryExpr */;
+		return { index += 1; index };
 	}
 
 	fn can_consume_one_argument(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String, arg_description: &java::lang::String) -> bool {
@@ -19963,7 +19963,7 @@ impl TextTable {
 		this(&Help::default_color_scheme(ansi), columns);
 	}
 
-	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TextTable {
+	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::TextTable {
 		self.colorScheme = Assert::not_null(color_scheme, "ansi")?;
 		self.columns = Assert::not_null(columns, "columns")?.clone();
 		if columns.length == 0 {
@@ -21278,7 +21278,7 @@ impl Text {
 		let mut i: i32 = 0;
 		while i < length_of.length() {
 			let mut code_point: i32;
-			let c1: char = length_of.charAt(i += 1 /* check: UnaryExpr */);
+			let c1: char = length_of.charAt({ let i_ = i; i += 1; i_ });
 			if !Character::isHighSurrogate(c1) || i >= self.length {
 				code_point = c1;
 			} else {
@@ -21579,7 +21579,7 @@ impl ParameterException {
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::ParameterException {
 		super(msg, t);
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 		if arg_spec == null && value == null {
@@ -21589,7 +21589,7 @@ impl ParameterException {
 		self.value = value;
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::ParameterException {
 		super(msg);
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 		if arg_spec == null && value == null {

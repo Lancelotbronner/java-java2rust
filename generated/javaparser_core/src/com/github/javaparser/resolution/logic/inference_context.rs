@@ -22,7 +22,7 @@ impl InferenceContext {
 
 	fn inference_variable_type_for_tp(&mut self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {
 		if !self.inference_variable_type_map.containsKey(&tp.get_name()) {
-			let inference_variable_type: InferenceVariableType = InferenceVariableType::new(self.next_inference_variable_id += 1 /* check: UnaryExpr */, self.type_solver);
+			let inference_variable_type: InferenceVariableType = InferenceVariableType::new({ let next_inference_variable_id_ = self.next_inference_variable_id; self.next_inference_variable_id += 1; next_inference_variable_id_ }, self.type_solver);
 			self.inference_variable_types.add(inference_variable_type);
 			inference_variable_type.set_corresponding_tp(tp);
 			self.inference_variable_type_map.put(&tp.get_name(), inference_variable_type);

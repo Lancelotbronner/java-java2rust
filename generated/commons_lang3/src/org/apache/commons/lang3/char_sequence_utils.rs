@@ -274,9 +274,9 @@ impl CharSequenceUtils {
 		if src_len < length || other_len < length {
 			return false;
 		}
-		while tmp_len -= 1/* check: UnaryExpr */ > 0 {
-			/* final */ let c1: char = cs.charAt(index1 += 1 /* check: UnaryExpr */);
-			/* final */ let c2: char = substring.charAt(index2 += 1 /* check: UnaryExpr */);
+		while { let tmp_len_ = tmp_len; tmp_len -= 1; tmp_len_ } > 0 {
+			/* final */ let c1: char = cs.charAt({ let index1_ = index1; index1 += 1; index1_ });
+			/* final */ let c2: char = substring.charAt({ let index2_ = index2; index2 += 1; index2_ });
 			if c1 == c2 {
 				continue;
 			}

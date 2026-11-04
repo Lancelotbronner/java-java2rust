@@ -100,17 +100,17 @@ impl StrBuilder {
 	pub fn append(&mut self, value: bool) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if value {
 			self.ensure_capacity(self.size + 4);
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 't';
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 'r';
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 'u';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 't';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 'r';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 'u';
 		} else {
 			self.ensure_capacity(self.size + 5);
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 'f';
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 'a';
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 'l';
-			self.buffer[self.size += 1 /* check: UnaryExpr */] = 's';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 'f';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 'a';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 'l';
+			self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 's';
 		}
-		self.buffer[self.size += 1 /* check: UnaryExpr */] = 'e';
+		self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = 'e';
 		return self;
 	}
 
@@ -121,7 +121,7 @@ impl StrBuilder {
 	pub fn append(&mut self, ch: u16) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
 		/* final */ let len: i32 = self.length();
 		self.ensure_capacity(len + 1);
-		self.buffer[self.size += 1 /* check: UnaryExpr */] = ch;
+		self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = ch;
 		return self;
 	}
 
@@ -812,7 +812,7 @@ impl StrBuilder {
 		if length >= 0 {
 			self.ensure_capacity(self.size + length);
 			for i in 0..length {
-				self.buffer[self.size += 1 /* check: UnaryExpr */] = pad_char;
+				self.buffer[{ let size_ = self.size; self.size += 1; size_ }] = pad_char;
 			}
 		}
 		return self;
@@ -1234,7 +1234,7 @@ impl StrBuilder {
 		for i in 0..self.size {
 			if self.buffer[i] == ch {
 				/* final */ let start: i32 = i;
-				while i += 1 /* check: UnaryExpr */ < self.size {
+				while { i += 1; i } < self.size {
 					if self.buffer[i] != ch {
 						break;
 					}
@@ -1593,18 +1593,18 @@ impl StrBuilder {
 		if value {
 			self.ensure_capacity(self.size + 4);
 			System::arraycopy(self.buffer, index, self.buffer, index + 4, self.size - index);
-			self.buffer[index += 1 /* check: UnaryExpr */] = 't';
-			self.buffer[index += 1 /* check: UnaryExpr */] = 'r';
-			self.buffer[index += 1 /* check: UnaryExpr */] = 'u';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 't';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 'r';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 'u';
 			self.buffer[index] = 'e';
 			self.size += 4;
 		} else {
 			self.ensure_capacity(self.size + 5);
 			System::arraycopy(self.buffer, index, self.buffer, index + 5, self.size - index);
-			self.buffer[index += 1 /* check: UnaryExpr */] = 'f';
-			self.buffer[index += 1 /* check: UnaryExpr */] = 'a';
-			self.buffer[index += 1 /* check: UnaryExpr */] = 'l';
-			self.buffer[index += 1 /* check: UnaryExpr */] = 's';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 'f';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 'a';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 'l';
+			self.buffer[{ let index_ = index; index += 1; index_ }] = 's';
 			self.buffer[index] = 'e';
 			self.size += 5;
 		}
@@ -2450,7 +2450,7 @@ impl StrBuilderReader {
 		if !self.ready() {
 			return -1;
 		}
-		return self.char_at(self.pos += 1 /* check: UnaryExpr */)?;
+		return self.char_at({ let pos_ = self.pos; self.pos += 1; pos_ })?;
 	}
 
 	/// {@inheritDoc}

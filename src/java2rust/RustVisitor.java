@@ -1572,6 +1572,17 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(UnaryExpr n, Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 		printJavaComment(n.getComment().orElse(null), arg);
+		// Rust has no ++/--. In statement position (a lone statement or a for-update) the value is
+		// dropped, so a compound assignment is enough; where the value is read, the increment prints
+		// as a block expression so the assignment and the yielded value are separate - a prefix one
+		// yields the new value, a postfix one parks the old value in a temp named after its target.
+		boolean embedded = isEmbeddedInStmt(n);
+		boolean prefix = switch (n.getOperator()) {
+			case PREFIX_INCREMENT, PREFIX_DECREMENT ->
+				true;
+			default ->
+				false;
+			};
 		switch (n.getOperator()) {
 		case PLUS:
 			printer.print("+");
@@ -1587,25 +1598,43 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			break;
 		case PREFIX_INCREMENT:
 		case PREFIX_DECREMENT:
+			if (embedded)
+				printer.print("{ ");
+			break;
 		case POSTFIX_INCREMENT:
 		case POSTFIX_DECREMENT:
+			if (embedded)
+				printer.print("{ let " + incrementTemp(n) + " = ");
 			break;
 		}
 
 		n.getExpression().accept(this, arg);
 
+		String step = switch (n.getOperator()) {
+			case PREFIX_INCREMENT, POSTFIX_INCREMENT ->
+				" += 1";
+			case PREFIX_DECREMENT, POSTFIX_DECREMENT ->
+				" -= 1";
+			default ->
+				"";
+			};
 		switch (n.getOperator()) {
 		case PREFIX_INCREMENT:
-		case POSTFIX_INCREMENT:
-			printer.print(" += 1");
-			if (isEmbeddedInStmt(n))
-				printer.print(" /* check: UnaryExpr */");
-			break;
 		case PREFIX_DECREMENT:
+		case POSTFIX_INCREMENT:
 		case POSTFIX_DECREMENT:
-			printer.print(" -= 1");
-			if (isEmbeddedInStmt(n))
-				printer.print("/* check: UnaryExpr */");
+			if (embedded) {
+				if (prefix) {
+					printer.print(step + "; ");
+					n.getExpression().accept(this, arg);
+					printer.print(" }");
+				} else {
+					printer.print("; ");
+					n.getExpression().accept(this, arg);
+					printer.print(step + "; " + incrementTemp(n) + " }");
+				}
+			} else
+				printer.print(step);
 			break;
 		default:
 		}
@@ -1885,6 +1914,19 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	boolean isEmbeddedInStmt(UnaryExpr n) {
 		Node parent = n.getParentNode().get();
 		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
+	}
+
+	/// The temp an embedded postfix increment parks the old value in: the target's own name plus
+	/// `_` (`index1` -> `index1_`) so the block reads like the variable it came from; a target without
+	/// a plain name (a call, another index) falls back to `value_`.
+	private String incrementTemp(UnaryExpr n) {
+		final Expression target = n.getExpression();
+		String name = "value";
+		if (target instanceof NameExpr ne)
+			name = ne.getNameAsString();
+		else if (target instanceof FieldAccessExpr fa)
+			name = fa.getNameAsString();
+		return Java2Rust.identifier(name) + "_";
 	}
 
 	private String toSnakeIfNecessary(String n) {

@@ -260,7 +260,7 @@ impl RandomStringUtils {
 		/* final */ let desired_cache_size: i64 = (count as i64 * gap_bits + self.CACHE_PADDING_BITS) / self.BITS_TO_BYTES_DIVISOR + self.BASE_CACHE_SIZE_PADDING;
 		/* final */ let cache_size: i32 = Math::min(desired_cache_size, Integer::MAX_VALUE / self.BITS_TO_BYTES_DIVISOR + self.BASE_CACHE_SIZE_PADDING) as i32;
 		/* final */ let arb: CachedRandomBits = CachedRandomBits::new(cache_size, random);
-		while count -= 1/* check: UnaryExpr */ != 0 {
+		while { let count_ = count; count -= 1; count_ } != 0 {
 			// Generate a random value between start (included) and end (excluded)
 			/* final */ let random_value: i32 = arb.next_bits(gap_bits)? + start;
 			// Rejection sampling if value too large

@@ -126,7 +126,7 @@ impl ObjectUtils {
 				if component_type.isPrimitive() {
 					let mut length: i32 = Array::getLength(obj);
 					result = Array::newInstance(component_type, length);
-					while length -= 1/* check: UnaryExpr */ > 0 {
+					while { let length_ = length; length -= 1; length_ } > 0 {
 						Array::set(result, length, &Array::get(obj, length));
 					}
 				} else {

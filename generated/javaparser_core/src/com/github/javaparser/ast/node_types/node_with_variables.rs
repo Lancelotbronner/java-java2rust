@@ -109,7 +109,7 @@ pub trait NodeWithVariables<N: crate::com::github::javaparser::ast::node::Node> 
 				keep_going = false;
 			}
 		}
-		return helper.to_array_level(&types.get(0), level -= 1/* check: UnaryExpr */);
+		return helper.to_array_level(&types.get(0), { level -= 1; level });
 	}
 }
 

@@ -277,6 +277,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the `::` fix (an unresolved call's type scope) | 1,336 | 1,003 | 32 |
 | the analyze-order fix (`analyzeMembers`/`analyzeTypes`) | 1,345 | 1,012 | 30 |
 | the enclosing-member receiver fix (unqualified unresolved calls) | 1,337 | 1,004 | 46 |
+| the increment-in-expression fix (`++`/`--` block expressions) | 1,333 | 1,000 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -286,6 +287,8 @@ The receiver row is the opposite sign: `array_utils.rs` gains 16 `ArrayUtils::cl
 	calls now print through their declaring type, and the call-ambiguity family loses eight lines (1,012 -> 1,004) - inside the band's
 	own churn, with no family appearing that was previously empty. Its `generated/` diff is 151 files, 474 insertions / 449 deletions,
 	and no added line still carries an empty-receiver call.
+
+The increment row is print-only: an increment whose value is read prints as a Rust block expression instead of a compound assignment, so all 183 `/* check: UnaryExpr */` review tags disappear (34 files -> 0; 150 of the sites postfix, 33 prefix). The log drops four lines (1,004 -> 1,000) - the band's own churn, with no family appearing that was previously empty - and `array_utils.rs` keeps its 46 `ArrayUtils::clone(` paths. Its `generated/` diff is 45 files, 314 insertions / 301 deletions; the `)?` error-propagation marker count is the same on both trees (11,124), so the pairs inside it that differ only by a trailing `?` are the diff algorithm aligning similar lines, not a change in error propagation.
 
 A comment — a semantics-free change to the corpus's own sources — moves the log by eleven lines and adds seven
 unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a

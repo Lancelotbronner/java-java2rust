@@ -22300,7 +22300,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_ntk = -1;
 		if self.token.kind == kind {
 			self.jj_gen += 1;
-			if self.jj_gc += 1 /* check: UnaryExpr */ > 100 {
+			if { self.jj_gc += 1; self.jj_gc } > 100 {
 				self.jj_gc = 0;
 				for i in 0..self.jj_2_rtns.length {
 					let mut c: JJCalls = self.jj_2_rtns[i];
@@ -22363,7 +22363,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			return;
 		}
 		if pos == self.jj_endpos + 1 {
-			self.jj_lasttokens[self.jj_endpos += 1 /* check: UnaryExpr */] = kind;
+			self.jj_lasttokens[{ let jj_endpos_ = self.jj_endpos; self.jj_endpos += 1; jj_endpos_ }] = kind;
 		} else if self.jj_endpos != 0 {
 			self.jj_expentry = : [i32; self.jj_endpos] = [0; self.jj_endpos];
 			for i in 0..self.jj_endpos {

@@ -56,7 +56,7 @@ impl UnicodeEscapeProcessingProvider {
 				break;
 			}
 			self._mappingBuilder.update();
-			buffer[pos += 1 /* check: UnaryExpr */] = ch as char;
+			buffer[{ let pos_ = pos; pos += 1; pos_ }] = ch as char;
 		}
 		return pos - offset;
 	}
@@ -190,7 +190,7 @@ impl UnicodeEscapeProcessingProvider {
 				return self.EOF;
 			}
 		}
-		return self._data[self._pos += 1 /* check: UnaryExpr */];
+		return self._data[{ let _pos_ = self._pos; self._pos += 1; _pos_ }];
 	}
 
 	fn is_buffer_empty(&self) -> bool {
@@ -229,7 +229,7 @@ impl UnicodeEscapeProcessingProvider {
 				System::arraycopy(self._data, 0, self._data, self._pos, cnt);
 			}
 		}
-		self._data[self._pos -= 1/* check: UnaryExpr */] = ch as char;
+		self._data[{ self._pos -= 1; self._pos }] = ch as char;
 	}
 
 	/// The {@link PositionMapping} being built during processing the file.

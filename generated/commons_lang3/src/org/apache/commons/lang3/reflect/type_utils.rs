@@ -227,7 +227,7 @@ impl TypeUtils {
 		let mut index: i32 = 0;
 		for /* final */ var in variables {
 			Validate::is_true(&mappings.containsKey(var), || String::format("missing argument mapping for %s", &crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::to_string(var)?))?;
-			result[index += 1 /* check: UnaryExpr */] = mappings.get(var);
+			result[{ let index_ = index; index += 1; index_ }] = mappings.get(var);
 		}
 		return result;
 	}
@@ -1144,7 +1144,7 @@ impl TypeUtils {
 			while i < result.length {
 				/* final */ let unrolled: Type = crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::unroll_variables(type_arguments, result[i]);
 				if unrolled == null {
-					result = ArrayUtils::remove(result, i -= 1/* check: UnaryExpr */)?;
+					result = ArrayUtils::remove(result, { let i_ = i; i -= 1; i_ })?;
 				} else {
 					result[i] = unrolled;
 				}

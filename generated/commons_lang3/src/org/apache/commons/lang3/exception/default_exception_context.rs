@@ -69,7 +69,7 @@ impl DefaultExceptionContext {
 			let mut i: i32 = 0;
 			for /* final */ pair in self.context_values {
 				buffer.append("\t[");
-				buffer.append(i += 1 /* check: UnaryExpr */);
+				buffer.append({ i += 1; i });
 				buffer.append(':');
 				buffer.append(&pair.get_key());
 				buffer.append("=");

@@ -716,7 +716,7 @@ impl StrategyParser {
 
 	fn letter_pattern(&mut self, c: u16) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
 		/* final */ let begin: i32 = self.current_idx;
-		while self.current_idx += 1 /* check: UnaryExpr */ < pattern.length() {
+		while { self.current_idx += 1; self.current_idx } < pattern.length() {
 			if pattern.charAt(self.current_idx) != c {
 				break;
 			}
@@ -733,7 +733,7 @@ impl StrategyParser {
 			if !active_quote && CharUtils::is_ascii_alpha(c) {
 				break;
 			}
-			if c == '\'' && (self.current_idx += 1 /* check: UnaryExpr */ == pattern.length() || pattern.charAt(self.current_idx) != '\'') {
+			if c == '\'' && ({ self.current_idx += 1; self.current_idx } == pattern.length() || pattern.charAt(self.current_idx) != '\'') {
 				active_quote = !active_quote;
 				continue;
 			}

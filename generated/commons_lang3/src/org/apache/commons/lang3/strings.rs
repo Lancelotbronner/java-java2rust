@@ -877,7 +877,7 @@ impl Strings {
 		while end != INDEX_NOT_FOUND {
 			buf.append(text, start, end).append(replacement);
 			start = end + repl_length;
-			if max -= 1/* check: UnaryExpr */ == 0 {
+			if { max -= 1; max } == 0 {
 				break;
 			}
 			end = self.index_of(text, search_string, start);

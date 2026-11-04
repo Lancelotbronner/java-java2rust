@@ -1,16 +1,5 @@
 # Next Tasks
 
-## Bug: `++`/`--` inside an expression becomes a statement-style assignment
-
-`RustVisitor.visit(UnaryExpr)` rewrites a prefix/postfix increment as `x += 1` even when the
-expression's **value** is used. 181 live lines in 34 files, each tagged for review.
-
-- `generated/commons_lang3/src/org/apache/commons/lang3/object_utils.rs:129`: `while length -= 1/* check: UnaryExpr */ > 0 {` — assigns first, so the loop bound is off by one and the comparison binds to the wrong operand.
-- `generated/commons_lang3/src/org/apache/commons/lang3/char_sequence_utils.rs:278`: `let c1: char = cs.charAt(index1 += 1 /* check: UnaryExpr */);` — Java read `charAt(index1)` and only then incremented.
-
-Suspected site: `src/java2rust/RustVisitor.java` lines 1523-1535 (`visit(UnaryExpr)`), which prints `%s += 1` with no
-way to recover the original value. stderr.log: no line names these files — the tag is the only signal.
-
 ## Bug: The crate root is spliced into the middle of a path
 
 `Name::crate::…` — 111 live lines in 32 files. Invalid Rust, and it buries the real module path behind a value path.

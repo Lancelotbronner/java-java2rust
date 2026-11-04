@@ -57,7 +57,7 @@ impl LineEndingProcessingProvider {
 				return self.EOF;
 			}
 		}
-		return self._data[self._pos += 1 /* check: UnaryExpr */];
+		return self._data[{ let _pos_ = self._pos; self._pos += 1; _pos_ }];
 	}
 
 	pub fn read(&mut self, buffer: &[u16], offset: i32, len: i32) -> i32 {
@@ -94,7 +94,7 @@ impl LineEndingProcessingProvider {
 				// null
 				previous_line_separator = null;
 			}
-			buffer[pos += 1 /* check: UnaryExpr */] = ch as char;
+			buffer[{ let pos_ = pos; pos += 1; pos_ }] = ch as char;
 		}
 		return pos - offset;
 	}

@@ -214,7 +214,7 @@ impl WordUtils {
 				continue;
 			}
 			if last_was_gap {
-				buf[count += 1 /* check: UnaryExpr */] = ch;
+				buf[{ let count_ = count; count += 1; count_ }] = ch;
 				last_was_gap = false;
 			}
 		}

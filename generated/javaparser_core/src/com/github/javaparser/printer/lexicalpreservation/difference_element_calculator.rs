@@ -137,7 +137,7 @@ impl DifferenceElementCalculator {
 		let mut pos_of_next_child_in_after: i32 = -1;
 		// following this child and the common element in the list.
 		while common_children_index < common_children.size() {
-			let child: ChildPositionInfo = common_children.get(common_children_index += 1 /* check: UnaryExpr */);
+			let child: ChildPositionInfo = common_children.get({ let common_children_index_ = common_children_index; common_children_index += 1; common_children_index_ });
 			// search the position of the node "child" in the original list of cms element
 			/* final */ let current_pos_of_next_child_in_original: i32 = pos_of_next_child_in_original;
 			/* final */ let current_pos_of_next_child_in_after: i32 = pos_of_next_child_in_after;

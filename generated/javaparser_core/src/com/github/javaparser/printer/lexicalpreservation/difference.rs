@@ -376,7 +376,7 @@ impl Difference {
 					if self.original_elements.get(self.original_index).is_white_space() && self.original_elements.get(self.original_index - 1).is_white_space() {
 						// OR or if the next change is to keep the element
 						if (self.diff_index + 1) == self.diff_elements.size() || (self.diff_elements.get(self.diff_index + 1).is_kept()) {
-							self.original_elements.remove(self.original_index -= 1/* check: UnaryExpr */);
+							self.original_elements.remove({ let original_index_ = self.original_index; self.original_index -= 1; original_index_ });
 						}
 					}
 				}
@@ -787,26 +787,26 @@ impl Difference {
 				if !next_is_right_brace && e instanceof TokenTextElement && self.original_elements.get(self.original_index).is_token(&(e as TokenTextElement).get_token_kind()) {
 					self.original_index += 1;
 				} else {
-					self.node_text.add_element(self.original_index += 1 /* check: UnaryExpr */, e);
+					self.node_text.add_element({ let original_index_ = self.original_index; self.original_index += 1; original_index_ }, e);
 				}
 			}
 		} else if self.is_after_l_brace(self.node_text, self.original_index) && !self.is_a_replacement(self.diff_index) {
 			if added_text_element.is_newline() {
 				used = true;
 			}
-			self.node_text.add_element(self.original_index += 1 /* check: UnaryExpr */, TokenTextElement::new(&TokenTypes::eol_token_kind()));
+			self.node_text.add_element({ let original_index_ = self.original_index; self.original_index += 1; original_index_ }, TokenTextElement::new(&TokenTypes::eol_token_kind()));
 			// This remove the space in "{ }" when adding a new line
 			while self.original_index >= 2 && self.original_elements.get(self.original_index - 2).is_space_or_tab() {
 				self.original_elements.remove(self.original_index - 2);
 				self.original_index -= 1;
 			}
 			for e in self.process_indentation(self.indentation, &self.original_elements.subList(0, self.original_index - 1)) {
-				self.node_text.add_element(self.original_index += 1 /* check: UnaryExpr */, e);
+				self.node_text.add_element({ let original_index_ = self.original_index; self.original_index += 1; original_index_ }, e);
 			}
 			// inserted by us in this transformation we do not want to insert it again
 			if !self.added_indentation {
 				for e in self.indentation_block() {
-					self.node_text.add_element(self.original_index += 1 /* check: UnaryExpr */, e);
+					self.node_text.add_element({ let original_index_ = self.original_index; self.original_index += 1; original_index_ }, e);
 				}
 			}
 		}
@@ -889,7 +889,7 @@ impl Difference {
 			if (node_text_index < node_text.number_of_elements()) && node_text.get_text_element(node_text_index).is_space_or_tab() {
 				node_text_index += 1;
 			} else {
-				node_text.get_elements().add(node_text_index += 1 /* check: UnaryExpr */, e);
+				node_text.get_elements().add({ let node_text_index_ = node_text_index; node_text_index += 1; node_text_index_ }, e);
 			}
 		}
 		if node_text_index < 0 {

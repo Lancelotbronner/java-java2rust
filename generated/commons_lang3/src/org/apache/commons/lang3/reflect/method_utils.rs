@@ -195,9 +195,9 @@ impl MethodUtils {
 		while interface_index < all_interfaces.size() || super_class_index < all_superclasses.size() {
 			/* final */ let mut acls: Class<?>;
 			if interface_index >= all_interfaces.size() || super_class_index < all_superclasses.size() && super_class_index < interface_index {
-				acls = all_superclasses.get(super_class_index += 1 /* check: UnaryExpr */);
+				acls = all_superclasses.get({ let super_class_index_ = super_class_index; super_class_index += 1; super_class_index_ });
 			} else {
-				acls = all_interfaces.get(interface_index += 1 /* check: UnaryExpr */);
+				acls = all_interfaces.get({ let interface_index_ = interface_index; interface_index += 1; interface_index_ });
 			}
 			all_super_classes_and_interfaces.add(acls);
 		}

@@ -262,7 +262,7 @@ impl<N> NodeList {
 	/// @see java.util.List#addAll(int, java.util.Collection)
 	pub fn add_all(&self, mut index: i32, c: &java::util::Collection) -> bool {
 		for e in c {
-			self.add(index += 1 /* check: UnaryExpr */, e);
+			self.add({ let index_ = index; index += 1; index_ }, e);
 		}
 		return !c.isEmpty();
 	}

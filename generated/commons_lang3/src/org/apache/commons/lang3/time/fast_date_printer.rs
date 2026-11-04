@@ -147,7 +147,7 @@ impl FastDatePrinter {
 			/* final */ let work: [Option<char>; self.MAX_DIGITS] = [None; self.MAX_DIGITS];
 			let mut digit: i32 = 0;
 			while value != 0 {
-				work[digit += 1 /* check: UnaryExpr */] = (value % 10 + '0') as char;
+				work[{ let digit_ = digit; digit += 1; digit_ }] = (value % 10 + '0') as char;
 				value /= 10;
 			}
 			// pad with zeros
@@ -156,7 +156,7 @@ impl FastDatePrinter {
 				min_field_width -= 1;
 			}
 			// reverse
-			while digit -= 1/* check: UnaryExpr */ >= 0 {
+			while { digit -= 1; digit } >= 0 {
 				buffer.append(work[digit]);
 			}
 		}
@@ -403,7 +403,7 @@ impl FastDatePrinter {
 		let mut len: i32 = 0;
 		{
 			let mut i: i32 = self.rules.length;
-			while i -= 1/* check: UnaryExpr */ >= 0 {
+			while { i -= 1; i } >= 0 {
 				len += self.rules[i].estimate_length();
 			}
 		}
@@ -890,7 +890,7 @@ impl TextField {
 		let mut max: i32 = 0;
 		{
 			let mut i: i32 = self.values.length;
-			while i -= 1/* check: UnaryExpr */ >= 0 {
+			while { i -= 1; i } >= 0 {
 				/* final */ let len: i32 = self.values[i].length();
 				if len > max {
 					max = len;

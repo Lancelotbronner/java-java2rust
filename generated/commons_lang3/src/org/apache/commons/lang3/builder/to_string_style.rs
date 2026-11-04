@@ -1424,7 +1424,7 @@ impl JsonToStringStyle {
 			buffer.append(&self.get_array_start());
 			let mut i: i32 = 0;
 			for /* final */ item in coll {
-				self.append_detail(buffer, field_name, i += 1 /* check: UnaryExpr */, item);
+				self.append_detail(buffer, field_name, { let i_ = i; i += 1; i_ }, item);
 			}
 			buffer.append(&self.get_array_end());
 			return;

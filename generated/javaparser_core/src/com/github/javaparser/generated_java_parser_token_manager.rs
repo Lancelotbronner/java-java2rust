@@ -1321,13 +1321,13 @@ impl GeneratedJavaParserTokenManager {
 		self.jjstate_set[0] = start_state;
 		let mut kind: i32 = 0x7fffffff;
 		loop {
-			if self.jjround += 1 /* check: UnaryExpr */ == 0x7fffffff {
+			if { self.jjround += 1; self.jjround } == 0x7fffffff {
 				self.re_init_rounds();
 			}
 			if self.cur_char < 64 {
 				let l: i64 = 1 << self.cur_char;
 				loop {
-					match self.jjstate_set[i -= 1/* check: UnaryExpr */] {
+					match self.jjstate_set[{ i -= 1; i }] {
 						160 => {
 							if (0xfffffffbffffdbff & l) != 0x0 {
 								self.jj_check_n_add_states(0, 3);
@@ -1365,7 +1365,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						75 => {
 							if self.cur_char == 42 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 77;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 77;
 							}else if self.cur_char == 47 {
 								if kind > 5 {
 									kind = 5;
@@ -1401,7 +1401,7 @@ impl GeneratedJavaParserTokenManager {
 							} else if self.cur_char == 39 {
 								self.jj_add_states(21, 23);
 							} else if self.cur_char == 46 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 2;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 2;
 							}
 							if self.cur_char == 48 {
 								self.jj_add_states(24, 31);
@@ -1409,7 +1409,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						1 => {
 							if self.cur_char == 46 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 2;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 2;
 							}
 						},
 						2 => {
@@ -1514,7 +1514,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						19 => {
 							if (0xf000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 20;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 20;
 							}
 						},
 						20 => {
@@ -1524,47 +1524,47 @@ impl GeneratedJavaParserTokenManager {
 						},
 						22 => {
 							if self.cur_char == 53 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 23;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 23;
 							}
 						},
 						24 => {
 							if self.cur_char == 53 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 25;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 25;
 							}
 						},
 						26 => {
 							if self.cur_char == 48 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 24;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 24;
 							}
 						},
 						27 => {
 							if self.cur_char == 48 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 26;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 26;
 							}
 						},
 						30 => {
 							if self.cur_char == 48 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 22;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 22;
 							}
 						},
 						31 => {
 							if self.cur_char == 48 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 30;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 30;
 							}
 						},
 						34 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 35;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 35;
 							}
 						},
 						35 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 36;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 36;
 							}
 						},
 						36 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 37;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 37;
 							}
 						},
 						37 => {
@@ -1589,17 +1589,17 @@ impl GeneratedJavaParserTokenManager {
 						},
 						43 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 44;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 44;
 							}
 						},
 						44 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 45;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 45;
 							}
 						},
 						45 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 46;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 46;
 							}
 						},
 						46 => {
@@ -1624,7 +1624,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						51 => {
 							if (0xf000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 52;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 52;
 							}
 						},
 						52 => {
@@ -1645,12 +1645,12 @@ impl GeneratedJavaParserTokenManager {
 						},
 						56 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 57;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 57;
 							}
 						},
 						57 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 58;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 58;
 							}
 						},
 						58 => {
@@ -1673,27 +1673,27 @@ impl GeneratedJavaParserTokenManager {
 						},
 						62 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 63;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 63;
 							}
 						},
 						63 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 64;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 64;
 							}
 						},
 						69 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 70;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 70;
 							}
 						},
 						70 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 71;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 71;
 							}
 						},
 						71 => {
 							if (0x3ff000000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 72;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 72;
 							}
 						},
 						72 => {
@@ -1725,7 +1725,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						77 => {
 							if self.cur_char == 42 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 78;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 78;
 							}
 						},
 						78 => {
@@ -1735,7 +1735,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						79 => {
 							if self.cur_char == 42 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 77;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 77;
 							}
 						},
 						80 => {
@@ -2072,7 +2072,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						141 => {
 							if self.cur_char == 46 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 142;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 142;
 							}
 						},
 						142 => {
@@ -2092,7 +2092,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						146 => {
 							if (0x280000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 147;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 147;
 							}
 						},
 						147 => {
@@ -2146,7 +2146,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						156 => {
 							if (0x280000000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 157;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 157;
 							}
 						},
 						157 => {
@@ -2175,12 +2175,12 @@ impl GeneratedJavaParserTokenManager {
 			} else if self.cur_char < 128 {
 				let l: i64 = 1 << (self.cur_char & 077);
 				loop {
-					match self.jjstate_set[i -= 1/* check: UnaryExpr */] {
+					match self.jjstate_set[{ i -= 1; i }] {
 						160 => {
 							if (0xffffffffefffffff & l) != 0x0 {
 								self.jj_check_n_add_states(0, 3);
 							} else if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 42;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 42;
 							}
 							if self.cur_char == 92 {
 								self.jj_add_states(101, 103);
@@ -2195,7 +2195,7 @@ impl GeneratedJavaParserTokenManager {
 									self.jj_check_n_add_two_states(54, 60);
 								}
 							} else if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 55;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 55;
 							}
 						},
 						162 => {
@@ -2207,7 +2207,7 @@ impl GeneratedJavaParserTokenManager {
 									self.jj_check_n_add_two_states(67, 73);
 								}
 							} else if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 68;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 68;
 							}
 						},
 						0 => {
@@ -2221,7 +2221,7 @@ impl GeneratedJavaParserTokenManager {
 							} else if self.cur_char == 95 {
 								self.jj_check_n_add_two_states(67, 73);
 							} else if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 61;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 61;
 							}
 						},
 						3 => {
@@ -2276,37 +2276,37 @@ impl GeneratedJavaParserTokenManager {
 						},
 						28 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 27;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 27;
 							}
 						},
 						29 => {
 							if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 28;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 28;
 							}
 						},
 						32 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 31;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 31;
 							}
 						},
 						33 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 34;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 34;
 							}
 						},
 						34 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 35;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 35;
 							}
 						},
 						35 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 36;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 36;
 							}
 						},
 						36 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 37;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 37;
 							}
 						},
 						37 => {
@@ -2331,22 +2331,22 @@ impl GeneratedJavaParserTokenManager {
 						},
 						42 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 43;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 43;
 							}
 						},
 						43 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 44;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 44;
 							}
 						},
 						44 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 45;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 45;
 							}
 						},
 						45 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 46;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 46;
 							}
 						},
 						46 => {
@@ -2356,7 +2356,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						47 => {
 							if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 42;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 42;
 							}
 						},
 						53 => {
@@ -2383,17 +2383,17 @@ impl GeneratedJavaParserTokenManager {
 						},
 						55 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 56;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 56;
 							}
 						},
 						56 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 57;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 57;
 							}
 						},
 						57 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 58;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 58;
 							}
 						},
 						58 => {
@@ -2416,27 +2416,27 @@ impl GeneratedJavaParserTokenManager {
 						},
 						60 => {
 							if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 55;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 55;
 							}
 						},
 						61 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 62;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 62;
 							}
 						},
 						62 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 63;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 63;
 							}
 						},
 						63 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 64;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 64;
 							}
 						},
 						65 => {
 							if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 61;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 61;
 							}
 						},
 						66 => {
@@ -2457,22 +2457,22 @@ impl GeneratedJavaParserTokenManager {
 						},
 						68 => {
 							if self.cur_char == 117 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 69;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 69;
 							}
 						},
 						69 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 70;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 70;
 							}
 						},
 						70 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 71;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 71;
 							}
 						},
 						71 => {
 							if (0x7e0000007e & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 72;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 72;
 							}
 						},
 						72 => {
@@ -2488,14 +2488,14 @@ impl GeneratedJavaParserTokenManager {
 						},
 						73 => {
 							if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 68;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 68;
 							}
 						},
 						76 => {
 							if kind > 5 {
 								kind = 5;
 							}
-							self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 76;
+							self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 76;
 						},
 						78 => {
 							if kind > 6 {
@@ -2569,7 +2569,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						115 => {
 							if (0x100000001000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 116;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 116;
 							}
 						},
 						116 => {
@@ -2594,7 +2594,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						122 => {
 							if (0x400000004 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 123;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 123;
 							}
 						},
 						124 => {
@@ -2604,7 +2604,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						126 => {
 							if (0x100000001000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 127;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 127;
 							}
 						},
 						127 => {
@@ -2635,7 +2635,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						133 => {
 							if (0x400000004 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 134;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 134;
 							}
 						},
 						135 => {
@@ -2690,7 +2690,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						150 => {
 							if (0x100000001000000 & l) != 0x0 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 151;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 151;
 							}
 						},
 						151 => {
@@ -2732,7 +2732,7 @@ impl GeneratedJavaParserTokenManager {
 				let i2: i32 = (self.cur_char & 0xff) /* signed */ >> 6;
 				let l2: i64 = 1 << (self.cur_char & 077);
 				loop {
-					match self.jjstate_set[i -= 1/* check: UnaryExpr */] {
+					match self.jjstate_set[{ i -= 1; i }] {
 						160 => {
 						},
 						39 => {
@@ -2783,7 +2783,7 @@ impl GeneratedJavaParserTokenManager {
 						},
 						13 => {
 							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 14;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 14;
 							}
 						},
 						53 => {
@@ -2804,7 +2804,7 @@ impl GeneratedJavaParserTokenManager {
 							if kind > 5 {
 								kind = 5;
 							}
-							self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 76;
+							self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 76;
 						},
 						78 => {
 							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) && kind > 6 {
@@ -3024,13 +3024,13 @@ impl GeneratedJavaParserTokenManager {
 		self.jjstate_set[0] = start_state;
 		let mut kind: i32 = 0x7fffffff;
 		loop {
-			if self.jjround += 1 /* check: UnaryExpr */ == 0x7fffffff {
+			if { self.jjround += 1; self.jjround } == 0x7fffffff {
 				self.re_init_rounds();
 			}
 			if self.cur_char < 64 {
 				let l: i64 = 1 << self.cur_char;
 				loop {
-					match self.jjstate_set[i -= 1/* check: UnaryExpr */] {
+					match self.jjstate_set[{ i -= 1; i }] {
 						0 => {
 						},
 						1 => {
@@ -3046,13 +3046,13 @@ impl GeneratedJavaParserTokenManager {
 			} else if self.cur_char < 128 {
 				let l: i64 = 1 << (self.cur_char & 077);
 				loop {
-					match self.jjstate_set[i -= 1/* check: UnaryExpr */] {
+					match self.jjstate_set[{ i -= 1; i }] {
 						0 => {
 							if kind > 97 {
 								kind = 97;
 							}
 							if self.cur_char == 92 {
-								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 1;
+								self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = 1;
 							}
 						},
 						1 => {
@@ -3074,7 +3074,7 @@ impl GeneratedJavaParserTokenManager {
 				let i2: i32 = (self.cur_char & 0xff) /* signed */ >> 6;
 				let l2: i64 = 1 << (self.cur_char & 077);
 				loop {
-					match self.jjstate_set[i -= 1/* check: UnaryExpr */] {
+					match self.jjstate_set[{ i -= 1; i }] {
 						0 => {
 						},
 						1 => {
@@ -3497,15 +3497,15 @@ impl GeneratedJavaParserTokenManager {
 
 	fn jj_check_n_add(&mut self, mut state: i32) {
 		if self.jjrounds[state] != self.jjround {
-			self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = state;
+			self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = state;
 			self.jjrounds[state] = self.jjround;
 		}
 	}
 
 	fn jj_add_states(&mut self, mut start: i32, end: i32) {
 		loop {
-			self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = self.jjnext_states[start];
-			if !(start += 1 /* check: UnaryExpr */ != end) {
+			self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = self.jjnext_states[start];
+			if !({ let start_ = start; start += 1; start_ } != end) {
 				break;
 			}
 		}
@@ -3519,7 +3519,7 @@ impl GeneratedJavaParserTokenManager {
 	fn jj_check_n_add_states(&mut self, mut start: i32, end: i32) {
 		loop {
 			self.jj_check_n_add(self.jjnext_states[start]);
-			if !(start += 1 /* check: UnaryExpr */ != end) {
+			if !({ let start_ = start; start += 1; start_ } != end) {
 				break;
 			}
 		}
@@ -3547,7 +3547,7 @@ impl GeneratedJavaParserTokenManager {
 		self.jjround = 0x80000001;
 		{
 			i = 160;
-			while i -= 1/* check: UnaryExpr */ > 0 {
+			while { let i_ = i; i -= 1; i_ } > 0 {
 				self.jjrounds[i] = 0x80000000;
 			}
 		}

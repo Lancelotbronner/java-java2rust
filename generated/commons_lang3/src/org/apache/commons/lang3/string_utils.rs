@@ -1276,7 +1276,7 @@ impl StringUtils {
 		let mut count: i32 = 0;
 		for i in 0..sz {
 			if !Character::isWhitespace(&str.charAt(i)) {
-				chs[count += 1 /* check: UnaryExpr */] = str.charAt(i);
+				chs[{ let count_ = count; count += 1; count_ }] = str.charAt(i);
 			}
 		}
 		if count == sz {
@@ -4524,12 +4524,12 @@ impl StringUtils {
 			/* final */ let is_whitespace: bool = Character::isWhitespace(actual_char);
 			if is_whitespace {
 				if whitespaces_count == 0 && !start_whitespaces {
-					new_chars[count += 1 /* check: UnaryExpr */] = self.SPACE.charAt(0);
+					new_chars[{ let count_ = count; count += 1; count_ }] = self.SPACE.charAt(0);
 				}
 				whitespaces_count += 1;
 			} else {
 				start_whitespaces = false;
-				new_chars[count += 1 /* check: UnaryExpr */] = if actual_char == 160 { 32 } else { actual_char };
+				new_chars[{ let count_ = count; count += 1; count_ }] = if actual_char == 160 { 32 } else { actual_char };
 				whitespaces_count = 0;
 			}
 		}
@@ -4776,7 +4776,7 @@ impl StringUtils {
 		let mut pos: i32 = 0;
 		for i in 0..chars.length {
 			if chars[i] != remove {
-				chars[pos += 1 /* check: UnaryExpr */] = chars[i];
+				chars[{ let pos_ = pos; pos += 1; pos_ }] = chars[i];
 			}
 		}
 		return String::new(chars, 0, pos);
@@ -6371,7 +6371,7 @@ impl StringUtils {
 					r#match = false;
 					last_match = true;
 				}
-				start = i += 1 /* check: UnaryExpr */;
+				start = { i += 1; i };
 				continue;
 			}
 			last_match = false;
@@ -6412,14 +6412,14 @@ impl StringUtils {
 				if Character::isWhitespace(&str.charAt(i)) {
 					if r#match || preserve_all_tokens {
 						last_match = true;
-						if size_plus1 += 1 /* check: UnaryExpr */ == max {
+						if { let size_plus1_ = size_plus1; size_plus1 += 1; size_plus1_ } == max {
 							i = len;
 							last_match = false;
 						}
 						list.add(&str.substring(start, i));
 						r#match = false;
 					}
-					start = i += 1 /* check: UnaryExpr */;
+					start = { i += 1; i };
 					continue;
 				}
 				last_match = false;
@@ -6433,14 +6433,14 @@ impl StringUtils {
 				if str.charAt(i) == sep {
 					if r#match || preserve_all_tokens {
 						last_match = true;
-						if size_plus1 += 1 /* check: UnaryExpr */ == max {
+						if { let size_plus1_ = size_plus1; size_plus1 += 1; size_plus1_ } == max {
 							i = len;
 							last_match = false;
 						}
 						list.add(&str.substring(start, i));
 						r#match = false;
 					}
-					start = i += 1 /* check: UnaryExpr */;
+					start = { i += 1; i };
 					continue;
 				}
 				last_match = false;
@@ -6453,14 +6453,14 @@ impl StringUtils {
 				if separator_chars.indexOf(&str.charAt(i)) >= 0 {
 					if r#match || preserve_all_tokens {
 						last_match = true;
-						if size_plus1 += 1 /* check: UnaryExpr */ == max {
+						if { let size_plus1_ = size_plus1; size_plus1 += 1; size_plus1_ } == max {
 							i = len;
 							last_match = false;
 						}
 						list.add(&str.substring(start, i));
 						r#match = false;
 					}
-					start = i += 1 /* check: UnaryExpr */;
+					start = { i += 1; i };
 					continue;
 				}
 				last_match = false;
@@ -7264,7 +7264,7 @@ impl StringUtils {
 				} else {
 					new_code_point = old_codepoint;
 				}
-				new_code_points[out_offset += 1 /* check: UnaryExpr */] = new_code_point;
+				new_code_points[{ let out_offset_ = out_offset; out_offset += 1; out_offset_ }] = new_code_point;
 				i += Character::charCount(new_code_point);
 			}
 		}

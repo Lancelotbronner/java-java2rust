@@ -376,7 +376,7 @@ impl AbstractCharStream {
 		let mut next_col_diff: i32 = 0;
 		let mut column_diff: i32 = 0;
 		// TODO disassemble meaning and split up
-		while i < len && self.m_a_buf_line[j = start % self.bufsize] == self.m_a_buf_line[k = start += 1 /* check: UnaryExpr */ % self.bufsize] {
+		while i < len && self.m_a_buf_line[j = start % self.bufsize] == self.m_a_buf_line[k = { start += 1; start } % self.bufsize] {
 			self.m_a_buf_line[j] = new_line;
 			next_col_diff = column_diff + self.m_a_buf_column[k] - self.m_a_buf_column[j];
 			self.m_a_buf_column[j] = new_col + column_diff;
@@ -384,12 +384,12 @@ impl AbstractCharStream {
 			i += 1;
 		}
 		if i < len {
-			self.m_a_buf_line[j] = new_line += 1 /* check: UnaryExpr */;
+			self.m_a_buf_line[j] = { let new_line_ = new_line; new_line += 1; new_line_ };
 			self.m_a_buf_column[j] = new_col + column_diff;
-			while i += 1 /* check: UnaryExpr */ < len {
+			while { let i_ = i; i += 1; i_ } < len {
 				// TODO disassemble meaning and split up
-				if self.m_a_buf_line[j = start % self.bufsize] != self.m_a_buf_line[start += 1 /* check: UnaryExpr */ % self.bufsize] {
-					self.m_a_buf_line[j] = new_line += 1 /* check: UnaryExpr */;
+				if self.m_a_buf_line[j = start % self.bufsize] != self.m_a_buf_line[{ start += 1; start } % self.bufsize] {
+					self.m_a_buf_line[j] = { let new_line_ = new_line; new_line += 1; new_line_ };
 				}else {self.m_a_buf_line[j] = new_line;
 				}
 			}

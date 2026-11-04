@@ -29,7 +29,7 @@ impl JavassistUtils {
 	     */
 	fn get_array_type(resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, mut dimension: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if dimension > 0 {
-			return crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_utils::JavassistUtils::get_array_type(ResolvedArrayType::new(resolved_type), dimension -= 1/* check: UnaryExpr */);
+			return crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_utils::JavassistUtils::get_array_type(ResolvedArrayType::new(resolved_type), { dimension -= 1; dimension });
 		}
 		return resolved_type;
 	}

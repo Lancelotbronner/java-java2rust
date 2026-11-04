@@ -218,4 +218,101 @@ public class ExpressionTest {
 		""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+
+	@Test
+	public void postfixDecrementInAConditionYieldsTheOldValue() {
+		String java = """
+		class A {
+			void m() {
+				int length = 3;
+				while (length-- > 0) {
+					f(length);
+				}
+			}
+			void f(int x) {}
+		}
+		""";
+		String expected = """
+		struct A;
+		
+		impl A {
+			fn m(&self) {
+				let mut length: i32 = 3;
+				while { let length_ = length; length -= 1; length_ } > 0 {
+					self.f(length);
+				}
+			}
+		
+			fn f(&self, x: i32) {}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void anIncrementUsedAsAnArgumentKeepsJavaValueSemantics() {
+		String java = """
+		class A {
+			void m() {
+				int i = 0;
+				f(i++);
+				f(++i);
+			}
+			void f(int x) {}
+		}
+		""";
+		String expected = """
+		struct A;
+		
+		impl A {
+			fn m(&self) {
+				let mut i: i32 = 0;
+				self.f({ let i_ = i; i += 1; i_ });
+				self.f({ i += 1; i });
+			}
+		
+			fn f(&self, x: i32) {}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void aStandaloneIncrementStillPrintsAnAssignment() {
+		String java = """
+		class A {
+			void m() {
+				int i = 0;
+				int[] arr = new int[2];
+				arr[i++] = 1;
+				i++;
+				--i;
+				for (int j = 0; j < 3; j++) {
+					f(j);
+				}
+			}
+			void f(int x) {}
+		}
+		""";
+		String expected = """
+		struct A;
+		
+		impl A {
+			fn m(&self) {
+				let mut i: i32 = 0;
+				let arr: [i32; 2] = [0; 2];
+				arr[{ let i_ = i; i += 1; i_ }] = 1;
+				i += 1;
+				i -= 1;
+				for j in 0..3 {
+					self.f(j);
+				}
+			}
+		
+			fn f(&self, x: i32) {}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

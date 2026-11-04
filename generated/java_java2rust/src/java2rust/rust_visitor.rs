@@ -77,6 +77,10 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// resolved type).
 	fn print_resource(&mut self, decl: &javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Object) /* thrown(java.lang.UnsupportedOperationException) */;
 	fn is_embedded_in_stmt(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> bool;
+	/// /// The temp an embedded postfix increment parks the old value in: the target's own name plus
+	/// /// `_` (`index1` -> `index1_`) so the block reads like the variable it came from; a target without
+	/// /// a plain name (a call, another index) falls back to `value_`.
+	fn increment_temp(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> java::lang::String;
 	fn to_snake_if_necessary(&self, n: &java::lang::String) -> java::lang::String;
 	fn encapsulate_if_not_block(&mut self, n: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object);
 	fn print_arguments(&mut self, args: &java::util::List, arg: &java::lang::Object);
@@ -1075,6 +1079,19 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	fn is_embedded_in_stmt(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> bool {
 		let parent: Node = n.get_parent_node().get();
 		return !(parent instanceof ExpressionStmt) && !(parent instanceof ForStmt);
+	}
+	/// /// The temp an embedded postfix increment parks the old value in: the target's own name plus
+	/// /// `_` (`index1` -> `index1_`) so the block reads like the variable it came from; a target without
+	/// /// a plain name (a call, another index) falls back to `value_`.
+	fn increment_temp(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> java::lang::String {
+		/* final */ let target: Expression = n.get_expression();
+		let mut name: String = "value";
+		if target instanceof NameExpr {
+			name = ne.get_name_as_string();
+		}else if target instanceof FieldAccessExpr {
+			name = fa.get_name_as_string();
+		}
+		return Java2Rust::identifier(name) + "_";
 	}
 	fn to_snake_if_necessary(&self, n: &java::lang::String) -> java::lang::String {
 		let name: String = self.transpiler.registry.name_of(n);

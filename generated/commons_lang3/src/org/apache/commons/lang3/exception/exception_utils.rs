@@ -287,7 +287,7 @@ impl ExceptionUtils {
 		let mut next_trace: List<String> = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[count - 1]);
 		{
 			let mut i: i32 = count;
-			while i -= 1/* check: UnaryExpr */ >= 0 {
+			while { i -= 1; i } >= 0 {
 				/* final */ let trace: List<String> = next_trace;
 				if i != 0 {
 					next_trace = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[i - 1]);

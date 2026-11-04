@@ -194,6 +194,6 @@ impl Anon {
 	}
 
 	pub fn next(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
-		return removed_list.get(current_index += 1 /* check: UnaryExpr */);
+		return removed_list.get({ let current_index_ = current_index; current_index += 1; current_index_ });
 	}
 }

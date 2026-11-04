@@ -68,7 +68,7 @@ impl DotPrinter {
 	}
 
 	fn next_node_name(&mut self) -> java::lang::String {
-		return "n" + (self.node_count += 1 /* check: UnaryExpr */);
+		return "n" + ({ let node_count_ = self.node_count; self.node_count += 1; node_count_ });
 	}
 
 	fn escape(value: &java::lang::String) -> java::lang::String {

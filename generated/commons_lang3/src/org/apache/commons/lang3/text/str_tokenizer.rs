@@ -419,7 +419,7 @@ impl StrTokenizer {
 	/// @throws NoSuchElementException if there are no more elements.
 	pub fn next(&mut self) -> java::lang::String {
 		if self.has_next() {
-			return self.tokens[self.token_pos += 1 /* check: UnaryExpr */];
+			return self.tokens[{ let token_pos_ = self.token_pos; self.token_pos += 1; token_pos_ }];
 		}
 		return Err(NoSuchElementException::new());
 	}
@@ -436,7 +436,7 @@ impl StrTokenizer {
 	/// @return the next sequential token, or null when no more tokens are found.
 	pub fn next_token(&mut self) -> java::lang::String {
 		if self.has_next() {
-			return self.tokens[self.token_pos += 1 /* check: UnaryExpr */];
+			return self.tokens[{ let token_pos_ = self.token_pos; self.token_pos += 1; token_pos_ }];
 		}
 		unimplemented!();
 	}
@@ -445,7 +445,7 @@ impl StrTokenizer {
 	/// @return the previous token.
 	pub fn previous(&mut self) -> java::lang::String {
 		if self.has_previous() {
-			return self.tokens[self.token_pos -= 1/* check: UnaryExpr */];
+			return self.tokens[{ self.token_pos -= 1; self.token_pos }];
 		}
 		return Err(NoSuchElementException::new());
 	}
@@ -460,7 +460,7 @@ impl StrTokenizer {
 	/// @return the previous sequential token, or null when no more tokens are found.
 	pub fn previous_token(&mut self) -> java::lang::String {
 		if self.has_previous() {
-			return self.tokens[self.token_pos -= 1/* check: UnaryExpr */];
+			return self.tokens[{ self.token_pos -= 1; self.token_pos }];
 		}
 		unimplemented!();
 	}
@@ -568,7 +568,7 @@ impl StrTokenizer {
 				}
 			}
 			// copy regular character from inside quotes
-			work_area.append(src_chars[pos += 1 /* check: UnaryExpr */]);
+			work_area.append(src_chars[{ let pos_ = pos; pos += 1; pos_ }]);
 			trim_start = work_area.size();
 		}
 		// return condition when end of string found
