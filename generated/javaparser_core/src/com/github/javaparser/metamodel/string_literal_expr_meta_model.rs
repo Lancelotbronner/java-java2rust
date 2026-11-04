@@ -18,12 +18,12 @@ pub struct StringLiteralExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	value_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	value_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl StringLiteralExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::string_literal_expr_meta_model::StringLiteralExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::string_literal_expr_meta_model::StringLiteralExprMetaModel {
 		super(super_base_node_meta_model, StringLiteralExpr.class, "StringLiteralExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -15,11 +15,11 @@ pub struct IndentationContext {
 }
 
 impl IndentationContext {
-	pub fn new() -> com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
+	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
 		self.elements = ArrayList::new();
 	}
 
-	pub fn new(initial_indentation: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
+	pub fn new(initial_indentation: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
 		self.elements = ArrayList::new(initial_indentation);
 	}
 
@@ -71,7 +71,7 @@ impl IndentationContext {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("IndentationContext{size={a0 = self.elements.size()}, elements={a1 = self.elements}}");
+		return "IndentationContext{size=" + self.elements.size() + ", elements=" + self.elements + "}";
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {

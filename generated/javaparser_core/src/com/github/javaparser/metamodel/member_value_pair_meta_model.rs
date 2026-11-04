@@ -18,12 +18,12 @@ pub struct MemberValuePairMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	name_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	value_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	value_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl MemberValuePairMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel {
 		super(super_base_node_meta_model, MemberValuePair.class, "MemberValuePair", "com.github.javaparser.ast.expr", false, false);
 	}
 }

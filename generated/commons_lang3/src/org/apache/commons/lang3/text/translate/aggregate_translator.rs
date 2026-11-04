@@ -8,13 +8,13 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 /// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/AggregateTranslator.html">
 /// AggregateTranslator</a>.
-pub trait AggregateTranslator: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
+pub trait AggregateTranslator: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
 pub struct AggregateTranslator {
-	translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator],
+	translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator],
 }
 
-impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for AggregateTranslator {
+impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for AggregateTranslator {
 	/// The first translator to consume code points from the input is the 'winner'.
 	/// Execution stops with the number of consumed code points being returned.
 	/// {@inheritDoc}
@@ -58,12 +58,12 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 	fn with(&self, translators: null)nullnull
 }
 
-impl org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator for AggregateTranslator {
+impl crate::org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator for AggregateTranslator {
 
 }
 
 impl AggregateTranslator {
-	pub fn new(translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator {
+	pub fn new(translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator {
 		self.translators = ArrayUtils::clone(translators);
 	}
 }

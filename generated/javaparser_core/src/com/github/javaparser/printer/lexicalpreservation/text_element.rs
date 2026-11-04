@@ -14,11 +14,11 @@ impl TextElement {
 		return self.is_token(GeneratedJavaParserConstants.JAVADOC_COMMENT) || self.is_token(GeneratedJavaParserConstants.SINGLE_LINE_COMMENT) || self.is_token(GeneratedJavaParserConstants.MULTI_LINE_COMMENT);
 	}
 
-	pub fn r#match(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
+	pub fn r#match(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
 		return self.equals(text_element);
 	}
 
-	fn is_node(&self, node: &com::github::javaparser::ast::node::Node) -> bool {}
+	fn is_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {}
 
 	pub fn is_literal(&self) -> bool {}
 
@@ -55,12 +55,12 @@ impl TextElement {
 	/// This can be used to curry another TextElementMatcher.<br>
 	/// e.g. {@code someTextElementMatcher.and(textElement.matchByRange());}
 	/// @return TextElementMatcher that matches any TextElement with the same Range
-	fn match_by_range(&self) -> com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher {
+	fn match_by_range(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher {
 		return |// harsh on that:
 		text_element: &TextElement| self.get_range().flatMap(|r1| text_element.get_range().map(r1::equals)).or_else(true);
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher for TextElement {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher for TextElement {}
 
-impl com::github::javaparser::printer::lexicalpreservation::printable_text_element::PrintableTextElement for TextElement {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::printable_text_element::PrintableTextElement for TextElement {}

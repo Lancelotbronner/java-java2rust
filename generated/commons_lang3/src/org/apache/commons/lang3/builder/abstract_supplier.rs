@@ -8,7 +8,7 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 pub struct AbstractSupplier<T, B, E: java::lang::Throwable>;
 
 impl<T, B, E: java::lang::Throwable> AbstractSupplier {
-	pub fn new() -> org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier {// empty
 	}
 
 	/// Returns this instance typed as the subclass type {@code B}.
@@ -24,4 +24,4 @@ impl<T, B, E: java::lang::Throwable> AbstractSupplier {
 	}
 }
 
-impl<T, B, E: java::lang::Throwable> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractSupplier<T, B, E> {}
+impl<T, B, E: java::lang::Throwable> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractSupplier<T, B, E> {}

@@ -9,17 +9,17 @@ use java::util::List;
 /// for better code reuse and maintainability, while preserving the exact same
 /// external API and behavior.
 struct NodeText {
-	elements: com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList,
+	elements: crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList,
 }
 
 impl NodeText {
 	pub const NOT_FOUND: i32 = -1;
 
-	fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
+	fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
 		self.elements = TextElementList::new(elements);
 	}
 
-	fn new() -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
+	fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
 		this(LinkedList::new());
 	}
 
@@ -30,20 +30,20 @@ impl NodeText {
 	// Adding elements
 	//
 	/// Add an element at the end.
-	fn add_element(&self, node_text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	fn add_element(&self, node_text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
 		self.elements.insert(&self.elements.size(), node_text_element);
 	}
 
 	/// Add an element at the given position.
-	fn add_element(&self, index: i32, node_text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	fn add_element(&self, index: i32, node_text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
 		self.elements.insert(index, node_text_element);
 	}
 
-	fn add_child(&self, child: &com::github::javaparser::ast::node::Node) {
+	fn add_child(&self, child: &crate::com::github::javaparser::ast::node::Node) {
 		self.add_element(ChildTextElement::new(child));
 	}
 
-	fn add_child(&self, index: i32, child: &com::github::javaparser::ast::node::Node) {
+	fn add_child(&self, index: i32, child: &crate::com::github::javaparser::ast::node::Node) {
 		self.add_element(index, ChildTextElement::new(child));
 	}
 
@@ -62,7 +62,7 @@ impl NodeText {
 	/// @param matcher the matcher to use
 	/// @return the index of the first matching element
 	/// @throws IllegalArgumentException if no matching element is found
-	fn find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher) -> i32 {
+	fn find_element(&self, matcher: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher) -> i32 {
 		return self.find_element(matcher, 0)?;
 	}
 
@@ -71,7 +71,7 @@ impl NodeText {
 	/// @param from the starting index (inclusive)
 	/// @return the index of the first matching element
 	/// @throws IllegalArgumentException if no matching element is found
-	fn find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
+	fn find_element(&self, matcher: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
 		let res: i32 = self.try_to_find_element(matcher, from);
 		if res == self.NOT_FOUND {
 			return Err(IllegalArgumentException::new(&String::format("I could not find child '%s' from position %d. Elements: %s", matcher, from, &self.elements.to_list())));
@@ -84,7 +84,7 @@ impl NodeText {
 	/// @param matcher the matcher to use
 	/// @param from the starting index (inclusive)
 	/// @return the index of the first matching element, or NOT_FOUND
-	fn try_to_find_element(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
+	fn try_to_find_element(&self, matcher: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
 		return self.elements.find_next(from, matcher::match);
 	}
 
@@ -92,7 +92,7 @@ impl NodeText {
 	/// @param child the child to find
 	/// @return the index of the child
 	/// @throws IllegalArgumentException if child is not found
-	fn find_child(&self, child: &com::github::javaparser::ast::node::Node) -> i32 {
+	fn find_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> i32 {
 		return self.find_child(child, 0);
 	}
 
@@ -101,14 +101,14 @@ impl NodeText {
 	/// @param from the starting index (inclusive)
 	/// @return the index of the child
 	/// @throws IllegalArgumentException if child is not found
-	fn find_child(&self, child: &com::github::javaparser::ast::node::Node, from: i32) -> i32 {
+	fn find_child(&self, child: &crate::com::github::javaparser::ast::node::Node, from: i32) -> i32 {
 		return self.find_element(&TextElementMatchers::by_node(child), from)?;
 	}
 
 	/// Tries to find the first occurrence of the given child node.
 	/// @param child the child to find
 	/// @return the index of the child, or NOT_FOUND
-	fn try_to_find_child(&self, child: &com::github::javaparser::ast::node::Node) -> i32 {
+	fn try_to_find_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> i32 {
 		return self.try_to_find_child(child, 0);
 	}
 
@@ -116,7 +116,7 @@ impl NodeText {
 	/// @param child the child to find
 	/// @param from the starting index (inclusive)
 	/// @return the index of the child, or NOT_FOUND
-	fn try_to_find_child(&self, child: &com::github::javaparser::ast::node::Node, from: i32) -> i32 {
+	fn try_to_find_child(&self, child: &crate::com::github::javaparser::ast::node::Node, from: i32) -> i32 {
 		return self.try_to_find_element(&TextElementMatchers::by_node(child), from);
 	}
 
@@ -129,7 +129,7 @@ impl NodeText {
 	/// @param potentiallyFollowingWhitespace if true, removes following whitespace element
 	/// @throws IllegalArgumentException if no matching element is found
 	/// @throws UnsupportedOperationException if whitespace removal is requested but no element follows
-	pub fn remove(&self, matcher: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, potentially_following_whitespace: bool) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
+	pub fn remove(&self, matcher: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, potentially_following_whitespace: bool) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
 		// Find the matching element using our optimized search
 		let index: i32 = self.try_to_find_element(matcher, 0);
 		if index == self.NOT_FOUND {
@@ -166,7 +166,7 @@ impl NodeText {
 	/// @param position the matcher to find the element to replace
 	/// @param newElement the new element
 	/// @throws IllegalArgumentException if no matching element is found
-	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn replace(&self, position: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = self.find_element(position, 0)?;
 		self.elements.remove(index);
 		self.elements.insert(index, new_element);
@@ -177,7 +177,7 @@ impl NodeText {
 	/// @param position the matcher to find the element to replace
 	/// @param newElements the new elements
 	/// @throws IllegalArgumentException if no matching element is found
-	fn replace(&self, position: &com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn replace(&self, position: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = self.find_element(position, 0)?;
 		self.elements.remove(index);
 		self.elements.insert_all(index, new_elements as List<TextElement>);
@@ -206,7 +206,7 @@ impl NodeText {
 	/// Visible for testing.
 	/// @param index the index
 	/// @return the element at that index
-	fn get_text_element(&self, index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	fn get_text_element(&self, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 		return self.elements.get(index);
 	}
 
@@ -220,6 +220,6 @@ impl NodeText {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("NodeText{{a0 = self.elements.to_list()}{a1 = '}'}");
+		return "NodeText{" + self.elements.to_list() + '}';
 	}
 }

@@ -6,11 +6,11 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// This validator validates according to Java 10 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>
 pub struct Java10Validator {
-	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
+	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl Java10Validator {
-	pub fn new() -> com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator {
+	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator {
 		super();
 		// Released Language Features
 		{
@@ -23,8 +23,8 @@ impl Java10Validator {
 	}
 }
 
-impl com::github::javaparser::ast::validator::validator::Validator for Java10Validator {}
+impl crate::com::github::javaparser::ast::validator::validator::Validator for Java10Validator {}
 
-impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java10Validator {}
+impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java10Validator {}
 
 impl java::util::function::BiConsumer for Java10Validator {}

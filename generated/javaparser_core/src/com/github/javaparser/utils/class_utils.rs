@@ -35,7 +35,7 @@ impl ClassUtils {
 		if r#type == null {
 			return false;
 		}
-		return r#type.isPrimitive() || com::github::javaparser::utils::class_utils::ClassUtils::is_primitive_wrapper(r#type);
+		return r#type.isPrimitive() || crate::com::github::javaparser::utils::class_utils::ClassUtils::is_primitive_wrapper(r#type);
 	}
 
 	/// Returns whether the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},

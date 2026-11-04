@@ -18,14 +18,14 @@ pub struct ImportDeclarationMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	is_asterisk_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_module_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_static_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_asterisk_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_module_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_static_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ImportDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel {
 		super(super_base_node_meta_model, ImportDeclaration.class, "ImportDeclaration", "com.github.javaparser.ast", false, false);
 	}
 }

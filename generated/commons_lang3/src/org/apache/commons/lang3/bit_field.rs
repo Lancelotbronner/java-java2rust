@@ -44,7 +44,7 @@ pub struct BitField {
 }
 
 impl BitField {
-	pub fn new(mask: i32) -> org::apache::commons::lang3::bit_field::BitField {
+	pub fn new(mask: i32) -> crate::org::apache::commons::lang3::bit_field::BitField {
 		self.mask = mask;
 		self.shiftCount = if mask == 0 { 0 } else { Integer::numberOfTrailingZeros(mask) };
 	}

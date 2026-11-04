@@ -4,15 +4,15 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
 use java::util;
 
 pub struct ReshuffledDiffElementExtractor {
-	node_text: com::github::javaparser::printer::lexicalpreservation::node_text::NodeText,
+	node_text: crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText,
 }
 
 impl ReshuffledDiffElementExtractor {
-	fn of(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::ReshuffledDiffElementExtractor {
+	fn of(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::ReshuffledDiffElementExtractor {
 		return ReshuffledDiffElementExtractor::new(node_text);
 	}
 
-	fn new(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::ReshuffledDiffElementExtractor {
+	fn new(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::ReshuffledDiffElementExtractor {
 		self.nodeText = node_text;
 	}
 
@@ -121,7 +121,7 @@ impl ReshuffledDiffElementExtractor {
 	     * case the search for the next element of the list L1 must start from the
 	     * position of the last element kept {@code syncNextIndex}.
 	     */
-	fn get_correspondance_between_next_order_and_previous_order(&self, elements_from_previous_order: &com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, elements_from_next_order: &com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> java::util::Map {
+	fn get_correspondance_between_next_order_and_previous_order(&self, elements_from_previous_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, elements_from_next_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> java::util::Map {
 		let correspondance_between_next_order_and_previous_order: Map<Integer, Integer> = HashMap::new();
 		let previous_order_elements_iterator: IndexTrackingIterator<CsmElement> = IndexTrackingIterator::new(&elements_from_previous_order.get_elements());
 		let mut sync_next_index: i32 = 0;
@@ -141,7 +141,7 @@ impl ReshuffledDiffElementExtractor {
 		return correspondance_between_next_order_and_previous_order;
 	}
 
-	fn find_index_of_corresponding_node_text_element(&self, elements: &java::util::List, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+	fn find_index_of_corresponding_node_text_element(&self, elements: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
 		let corresponding_indices: List<Integer> = ArrayList::new();
 		let csm_element_list_iterator: PeekingIterator<CsmElement> = PeekingIterator::new(elements);
 		while csm_element_list_iterator.has_next() {
@@ -192,7 +192,7 @@ impl ReshuffledDiffElementExtractor {
 		return corresponding_indices;
 	}
 
-	fn is_almost_corresponding_element(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, csm_element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
+	fn is_almost_corresponding_element(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, csm_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
 		if csm_element.is_corresponding_element(text_element) {
 			return false;
 		}

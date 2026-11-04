@@ -9,9 +9,9 @@ pub struct ResolvedIntersectionType {
 }
 
 impl ResolvedIntersectionType {
-	pub fn new(elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_intersection_type::ResolvedIntersectionType {
+	pub fn new(elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_intersection_type::ResolvedIntersectionType {
 		if elements.size() < 2 {
-			return Err(IllegalArgumentException::new(format!("An intersection type should have at least two elements. This has {a0 = elements.size()}")));
+			return Err(IllegalArgumentException::new("An intersection type should have at least two elements. This has " + elements.size()));
 		}
 		self.elements = LinkedList::new(elements);
 	}
@@ -35,11 +35,11 @@ impl ResolvedIntersectionType {
 		return String::join(" & ", &self.elements.stream().map(ResolvedType::describe).collect(&Collectors::toList()));
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		return self.elements.stream().allMatch(|e| e.is_assignable_by(other));
 	}
 
-	pub fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let elements_replaced: List<ResolvedType> = self.elements.stream().map(|e| e.replace_type_variables(tp, replaced, inferred_types)).collect(&Collectors::toList());
 		if elements_replaced.equals(self.elements) {
 			return self;
@@ -55,4 +55,4 @@ impl ResolvedIntersectionType {
 	}
 }
 
-impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedIntersectionType {}
+impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedIntersectionType {}

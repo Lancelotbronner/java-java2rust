@@ -7,7 +7,7 @@ use java::util::function::Predicate;
 pub struct SimpleValidator<N>;
 
 impl<N> SimpleValidator {
-	pub fn new(r#type: &java::lang::Class, condition: &java::util::function::Predicate, problem_supplier: &java::util::function::BiConsumer) -> com::github::javaparser::ast::validator::simple_validator::SimpleValidator {
+	pub fn new(r#type: &java::lang::Class, condition: &java::util::function::Predicate, problem_supplier: &java::util::function::BiConsumer) -> crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator {
 		super(r#type, |node, problem_reporter| {
 			if condition.test(node) {
 				problem_supplier.accept(node, problem_reporter);
@@ -16,8 +16,8 @@ impl<N> SimpleValidator {
 	}
 }
 
-impl<N> com::github::javaparser::ast::validator::validator::Validator for SimpleValidator<N> {}
+impl<N> crate::com::github::javaparser::ast::validator::validator::Validator for SimpleValidator<N> {}
 
-impl<N> com::github::javaparser::ast::validator::typed_validator::TypedValidator for SimpleValidator<N> {}
+impl<N> crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for SimpleValidator<N> {}
 
 impl<N> java::util::function::BiConsumer for SimpleValidator<N> {}

@@ -20,24 +20,24 @@ use java::util::function::Consumer;
 /// <br>{@code (((time)))=100*60}
 /// <br>{@code peanut[a]=true}
 /// @author Julio Vilmar Gesser
-pub trait AssignExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait AssignExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_operator(&self) -> Operator;
-	fn get_target(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn set_operator(&mut self, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr;
-	fn set_target(&mut self, target: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr;
-	fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr;
+	fn get_target(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn get_value(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn set_operator(&mut self, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr;
+	fn set_target(&mut self, target: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr;
+	fn set_value(&mut self, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr;
 }
 
 pub struct AssignExpr {
-	target: com::github::javaparser::ast::expr::expression::Expression,
-	value: com::github::javaparser::ast::expr::expression::Expression,
+	target: crate::com::github::javaparser::ast::expr::expression::Expression,
+	value: crate::com::github::javaparser::ast::expr::expression::Expression,
 	operator: Operator,
 }
 
-impl com::github::javaparser::ast::node::Node for AssignExpr {
+impl crate::com::github::javaparser::ast::node::Node for AssignExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -154,7 +154,7 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -191,14 +191,14 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr { self.accept(CloneVisitor::new(), null) as AssignExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel { JavaParserMetaModel::assignExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr { self.accept(CloneVisitor::new(), null) as AssignExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel { JavaParserMetaModel::assignExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -277,7 +277,7 @@ impl com::github::javaparser::ast::node::Node for AssignExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -287,7 +287,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
 	fn is_array_initializer_expr(&self)nullnull
 	fn as_array_initializer_expr(&self)nullnull
 	fn is_assign_expr(&self) -> bool { true }
-	fn as_assign_expr(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr { self }
+	fn as_assign_expr(&self) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr { self }
 	fn is_binary_expr(&self)nullnull
 	fn as_binary_expr(&self)nullnull
 	fn is_boolean_literal_expr(&self)nullnull
@@ -487,14 +487,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for AssignExpr {
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::assign_expr::AssignExpr for AssignExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr for AssignExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_operator(&self) -> Operator { self.operator }
-	fn get_target(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.target }
-	fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.value }
-	fn set_operator(&mut self, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(operator)?;
+	fn get_target(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.target }
+	fn get_value(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.value }
+	fn set_operator(&mut self, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(operator)?;
 		if operator == self.operator {
 			return self;
 		}
@@ -502,8 +502,8 @@ impl com::github::javaparser::ast::expr::assign_expr::AssignExpr for AssignExpr 
 		self.operator = operator;
 		return self;
 	}
-	fn set_target(&mut self, target: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(target)?;
+	fn set_target(&mut self, target: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(target)?;
 		if target == self.target {
 			return self;
 		}
@@ -515,8 +515,8 @@ impl com::github::javaparser::ast::expr::assign_expr::AssignExpr for AssignExpr 
 		self.set_as_parent_node_of(target);
 		return self;
 	}
-	fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
+	fn set_value(&mut self, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
 		if value == self.value {
 			return self;
 		}
@@ -531,15 +531,15 @@ impl com::github::javaparser::ast::expr::assign_expr::AssignExpr for AssignExpr 
 }
 
 impl AssignExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
 		this(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
 	}
 
-	pub fn new(target: &com::github::javaparser::ast::expr::expression::Expression, value: &com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+	pub fn new(target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
 		this(null, target, value, operator);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, target: &com::github::javaparser::ast::expr::expression::Expression, value: &com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
 		super(token_range);
 		self.set_target(target);
 		self.set_value(value);
@@ -550,15 +550,15 @@ impl AssignExpr {
 
 impl java::lang::Cloneable for AssignExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for AssignExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for AssignExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for AssignExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for AssignExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for AssignExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for AssignExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AssignExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AssignExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AssignExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AssignExpr {}
 
 pub enum Operator {
 	Assign,

@@ -6,16 +6,16 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmUnindent;
 
 pub struct Kept {
-	element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 }
 
 impl Kept {
-	fn new(element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::kept::Kept {
+	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::kept::Kept {
 		self.element = element;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("Kept{{a0 = self.element}{a1 = '}'}");
+		return "Kept{" + self.element + '}';
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
@@ -33,7 +33,7 @@ impl Kept {
 		return self.element.hashCode();
 	}
 
-	pub fn get_element(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return self.element;
 	}
 
@@ -42,7 +42,7 @@ impl Kept {
 			let csm_token: CsmToken = self.element as CsmToken;
 			return csm_token.get_token_type();
 		}
-		return Err(IllegalStateException::new(format!("Kept is not a {a0 = CsmToken.class.getSimpleName()}")));
+		return Err(IllegalStateException::new("Kept is not a " + CsmToken.class.getSimpleName()));
 	}
 
 	pub fn is_added(&self) -> bool {
@@ -102,4 +102,4 @@ impl Kept {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Kept {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Kept {}

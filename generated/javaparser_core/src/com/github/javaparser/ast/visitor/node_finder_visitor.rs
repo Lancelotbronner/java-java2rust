@@ -106,20 +106,20 @@ use java::util::function::BiFunction;
  * A visitor who applies a function (based on a range) on each node of the AST and retains the node selected by the function.
  * An example usage might be to find the node that encompasses a range (the covering node).
  */
-pub trait NodeFinderVisitor: com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
+pub trait NodeFinderVisitor: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
 	/// Returns the covering node. If more than one nodes are covering the selection,
 	/// the returned node is last covering node found in a top-down traversal of the
 	/// AST
 	/// @return Node
-	fn get_selected_node(&self) -> com::github::javaparser::ast::node::Node;
+	fn get_selected_node(&self) -> crate::com::github::javaparser::ast::node::Node;
 }
 
 pub struct NodeFinderVisitor {
-	selected_node: com::github::javaparser::ast::node::Node,
+	selected_node: crate::com::github::javaparser::ast::node::Node,
 }
 
-impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for NodeFinderVisitor {
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for NodeFinderVisitor {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -155,7 +155,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -191,7 +191,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -227,7 +227,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -263,7 +263,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -299,7 +299,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -335,7 +335,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -371,7 +371,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -407,7 +407,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -443,7 +443,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -479,7 +479,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -515,7 +515,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -551,7 +551,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -587,7 +587,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -623,7 +623,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -659,7 +659,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -695,7 +695,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -731,7 +731,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -767,7 +767,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -803,7 +803,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -839,7 +839,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -875,7 +875,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -911,7 +911,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -947,7 +947,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -983,7 +983,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1019,7 +1019,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1055,7 +1055,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1091,7 +1091,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1127,7 +1127,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1163,7 +1163,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1199,7 +1199,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1235,7 +1235,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1271,7 +1271,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1307,7 +1307,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1343,7 +1343,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1379,7 +1379,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1415,7 +1415,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1451,7 +1451,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1487,7 +1487,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1523,7 +1523,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1559,7 +1559,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1595,7 +1595,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1631,7 +1631,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1667,7 +1667,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1703,7 +1703,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1739,7 +1739,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1775,7 +1775,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1811,7 +1811,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1847,7 +1847,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1883,7 +1883,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1919,7 +1919,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1955,7 +1955,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -1991,7 +1991,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2027,7 +2027,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2063,7 +2063,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2099,7 +2099,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2135,7 +2135,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2171,7 +2171,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2207,7 +2207,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2243,7 +2243,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2279,7 +2279,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2315,7 +2315,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2351,7 +2351,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2387,7 +2387,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2423,7 +2423,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2459,7 +2459,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2495,7 +2495,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2531,7 +2531,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2567,7 +2567,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2603,7 +2603,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2639,7 +2639,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2675,7 +2675,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2711,7 +2711,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2747,7 +2747,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2783,7 +2783,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2819,7 +2819,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2855,7 +2855,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2891,7 +2891,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2927,7 +2927,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2963,7 +2963,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -2999,7 +2999,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3035,7 +3035,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3071,7 +3071,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3107,7 +3107,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3143,7 +3143,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3179,7 +3179,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3215,7 +3215,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3251,7 +3251,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3287,7 +3287,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3323,7 +3323,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3359,7 +3359,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3395,7 +3395,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3431,7 +3431,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3467,7 +3467,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3503,7 +3503,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3539,7 +3539,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3575,7 +3575,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3611,7 +3611,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3647,7 +3647,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3683,7 +3683,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3719,7 +3719,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3755,7 +3755,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3791,7 +3791,7 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 		}
 		return;
 	}
-	fn visit(&mut self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &com::github::javaparser::range::Range) {
+	fn visit(&mut self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &crate::com::github::javaparser::range::Range) {
 		{
 			n.get_members().accept(self, arg);
 			if self.selected_node != null {
@@ -3829,21 +3829,21 @@ impl com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAda
 	}
 }
 
-impl com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor for NodeFinderVisitor {
+impl crate::com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor for NodeFinderVisitor {
 	/// Returns the covering node. If more than one nodes are covering the selection,
 	/// the returned node is last covering node found in a top-down traversal of the
 	/// AST
 	/// @return Node
-	fn get_selected_node(&self) -> com::github::javaparser::ast::node::Node { self.selected_node }
+	fn get_selected_node(&self) -> crate::com::github::javaparser::ast::node::Node { self.selected_node }
 }
 
 impl NodeFinderVisitor {
-	pub fn new(r#fn: &java::util::function::BiFunction) -> com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor {
+	pub fn new(r#fn: &java::util::function::BiFunction) -> crate::com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor {
 		self::fn = r#fn;
 	}
 }
 
-impl com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for NodeFinderVisitor {}
+impl crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for NodeFinderVisitor {}
 
 pub static fConveringNode: java::util::function::BiFunction = |n: &Node, range: &Range| {
 	return n.has_range() && n.get_range().get().contains(range);

@@ -108,7 +108,7 @@ impl HashCodeBuilder {
 	/// @return boolean {@code true} if the registry contains the given object.
 	/// @since 2.3
 	fn is_registered(value: &java::lang::Object) -> bool {
-		/* final */ let registry: Set<IDKey> = org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
+		/* final */ let registry: Set<IDKey> = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		return registry != null && registry.contains(IDKey::new(value));
 	}
 
@@ -123,12 +123,12 @@ impl HashCodeBuilder {
 	/// whether to use transient fields
 	/// @param excludeFields
 	/// Collection of String field names to exclude from use in calculation of hash code
-	fn reflection_append(object: &java::lang::Object, clazz: &java::lang::Class, builder: &org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder, use_transients: bool, exclude_fields: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
-		if org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::is_registered(object) {
+	fn reflection_append(object: &java::lang::Object, clazz: &java::lang::Class, builder: &crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder, use_transients: bool, exclude_fields: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
+		if crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::is_registered(object) {
 			return;
 		}
 		let r0 = 'try0: {
-			org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::register(object);
+			crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::register(object);
 			// The elements in the returned array are not sorted and are not in any particular order.
 			/* final */ let fields: [Field; _] = ArraySorter::sort(&clazz.getDeclaredFields(), &Comparator::comparing(Field::getName));
 			AccessibleObject::setAccessible(fields, true);
@@ -146,7 +146,7 @@ impl HashCodeBuilder {
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::unregister(object);
+		crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::unregister(object);
 
 	}
 
@@ -181,7 +181,7 @@ impl HashCodeBuilder {
 	/// if the number is zero or even
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: &java::lang::Object) -> i32 {
-		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(initial_non_zero_odd_number, multiplier_non_zero_odd_number, object, false, null);
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(initial_non_zero_odd_number, multiplier_non_zero_odd_number, object, false, null);
 	}
 
 	/// Uses reflection to build a valid hash code from the fields of {@code object}.
@@ -217,7 +217,7 @@ impl HashCodeBuilder {
 	/// if the number is zero or even
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: &java::lang::Object, test_transients: bool) -> i32 {
-		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(initial_non_zero_odd_number, multiplier_non_zero_odd_number, object, test_transients, null);
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(initial_non_zero_odd_number, multiplier_non_zero_odd_number, object, test_transients, null);
 	}
 
 	/// Uses reflection to build a valid hash code from the fields of {@code object}.
@@ -264,10 +264,10 @@ impl HashCodeBuilder {
 		Objects::requireNonNull(object, "object");
 		/* final */ let builder: HashCodeBuilder = HashCodeBuilder::new(initial_non_zero_odd_number, multiplier_non_zero_odd_number);
 		let mut clazz: Class<?> = object.getClass();
-		org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_append(object, clazz, builder, test_transients, exclude_fields)?;
+		crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_append(object, clazz, builder, test_transients, exclude_fields)?;
 		while clazz.getSuperclass() != null && clazz != reflect_up_to_class {
 			clazz = clazz.getSuperclass();
-			org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_append(object, clazz, builder, test_transients, exclude_fields)?;
+			crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_append(object, clazz, builder, test_transients, exclude_fields)?;
 		}
 		return builder.to_hash_code();
 	}
@@ -298,7 +298,7 @@ impl HashCodeBuilder {
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(object: &java::lang::Object, test_transients: bool) -> i32 {
-		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, test_transients, null)?;
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, test_transients, null)?;
 	}
 
 	/// Uses reflection to build a valid hash code from the fields of {@code object}.
@@ -327,7 +327,7 @@ impl HashCodeBuilder {
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(object: &java::lang::Object, exclude_fields: &java::util::Collection) -> i32 {
-		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(object, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(object, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
 	/// Uses reflection to build a valid hash code from the fields of {@code object}.
@@ -356,14 +356,14 @@ impl HashCodeBuilder {
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(object: &java::lang::Object, exclude_fields: &[java::lang::String]) -> i32 {
-		return org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, false, null, exclude_fields)?;
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, false, null, exclude_fields)?;
 	}
 
 	/// Registers the given object. Used by the reflection methods to avoid infinite loops.
 	/// @param value
 	/// The object to register.
 	fn register(value: &java::lang::Object) {
-		org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry().add(IDKey::new(value));
+		crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry().add(IDKey::new(value));
 	}
 
 	/// Unregisters the given object.
@@ -374,19 +374,19 @@ impl HashCodeBuilder {
 	/// The object to unregister.
 	/// @since 2.3
 	fn unregister(value: &java::lang::Object) {
-		/* final */ let registry: Set<IDKey> = org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
+		/* final */ let registry: Set<IDKey> = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		registry.remove(IDKey::new(value));
 		if registry.isEmpty() {
 			self.REGISTRY.remove();
 		}
 	}
 
-	pub fn new() -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn new() -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_constant = 37;
 		self.i_total = 17;
 	}
 
-	pub fn new(initial_odd_number: i32, multiplier_odd_number: i32) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn new(initial_odd_number: i32, multiplier_odd_number: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		Validate::is_true(initial_odd_number % 2 != 0, "HashCodeBuilder requires an odd initial value")?;
 		Validate::is_true(multiplier_odd_number % 2 != 0, "HashCodeBuilder requires an odd multiplier")?;
 		self.i_constant = multiplier_odd_number;
@@ -409,7 +409,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the boolean to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: bool) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: bool) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + (if value { 0 } else { 1 });
 		return self;
 	}
@@ -418,7 +418,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[bool]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[bool]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -433,7 +433,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the byte to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: i8) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: i8) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + value;
 		return self;
 	}
@@ -442,7 +442,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[i8]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[i8]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -457,7 +457,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the char to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: u16) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: u16) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + value;
 		return self;
 	}
@@ -466,7 +466,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[u16]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[u16]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -481,7 +481,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the double to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: f64) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: f64) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		return self.append(&Double::doubleToLongBits(value));
 	}
 
@@ -489,7 +489,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[f64]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[f64]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -504,7 +504,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the float to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: f32) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: f32) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + Float::floatToIntBits(value);
 		return self;
 	}
@@ -513,7 +513,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[f32]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[f32]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -528,7 +528,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the int to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: i32) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: i32) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + value;
 		return self;
 	}
@@ -537,7 +537,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[i32]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[i32]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -556,7 +556,7 @@ impl HashCodeBuilder {
 	//       Long.hashCode do. Ideally we should switch to >>> at
 	//       some stage. There are backwards compat issues, so
 	//       that will have to wait for the time being. cf LANG-342.
-	pub fn append(&mut self, value: i64) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: i64) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + (value ^ value /* signed */ >> 32) as i32;
 		return self;
 	}
@@ -565,7 +565,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[i64]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[i64]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -580,7 +580,7 @@ impl HashCodeBuilder {
 	/// @param object
 	/// the Object to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, object: &java::lang::Object) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if object == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else if ObjectUtils::is_array(object) {
@@ -597,7 +597,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[java::lang::Object]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[java::lang::Object]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -612,7 +612,7 @@ impl HashCodeBuilder {
 	/// @param value
 	/// the short to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, value: i16) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, value: i16) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + value;
 		return self;
 	}
@@ -621,7 +621,7 @@ impl HashCodeBuilder {
 	/// @param array
 	/// the array to add to the {@code hashCode}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, array: &[i16]) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append(&mut self, array: &[i16]) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		if array == null {
 			self.i_total = self.i_total * self.i_constant;
 		} else {
@@ -646,7 +646,7 @@ impl HashCodeBuilder {
 		} else if object instanceof [char; _] {
 			.append(object as [char; _]);
 		} else if object instanceof [i8; _] {
-			self.append(object as [i8; _]);
+			.append(object as [i8; _]);
 		} else if object instanceof [f64; _] {
 			self.append(object as [f64; _]);
 		} else if object instanceof [f32; _] {
@@ -664,7 +664,7 @@ impl HashCodeBuilder {
 	/// the result of calling {@code super.hashCode()}
 	/// @return {@code this} instance.
 	/// @since 2.0
-	pub fn append_super(&mut self, super_hash_code: i32) -> org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+	pub fn append_super(&mut self, super_hash_code: i32) -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
 		self.i_total = self.i_total * self.i_constant + super_hash_code;
 		return self;
 	}
@@ -705,6 +705,6 @@ impl HashCodeBuilder {
 	}
 }
 
-impl org::apache::commons::lang3::builder::builder::Builder for HashCodeBuilder {}
+impl crate::org::apache::commons::lang3::builder::builder::Builder for HashCodeBuilder {}
 
 static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(HashSet::new);

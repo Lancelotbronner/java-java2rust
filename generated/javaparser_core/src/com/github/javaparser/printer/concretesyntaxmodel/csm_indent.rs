@@ -6,14 +6,14 @@ use crate::com::github::javaparser::printer::lexicalpreservation::TokenTextEleme
 pub struct CsmIndent;
 
 impl CsmIndent {
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.AssertionError) */ {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.AssertionError) */ {
 		printer.indent()?;
 	}
 
 	/*
 	     * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
 	     */
-	pub fn is_corresponding_element(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
+	pub fn is_corresponding_element(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
 		return (text_element instanceof TokenTextElement) && (text_element as TokenTextElement).is_space_or_tab();
 	}
 
@@ -26,4 +26,4 @@ impl CsmIndent {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmIndent {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmIndent {}

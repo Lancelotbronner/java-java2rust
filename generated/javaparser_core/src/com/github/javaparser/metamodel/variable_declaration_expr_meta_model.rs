@@ -18,15 +18,15 @@ pub struct VariableDeclarationExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	annotations_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	modifiers_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	variables_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	maximum_common_type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	modifiers_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	variables_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	maximum_common_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl VariableDeclarationExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel {
 		super(super_base_node_meta_model, VariableDeclarationExpr.class, "VariableDeclarationExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

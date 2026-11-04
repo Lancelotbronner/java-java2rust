@@ -24,31 +24,31 @@ use java::util::function::Consumer;
 
 /// To indicate that a type is an array, it gets wrapped in an ArrayType for every array level it has.
 /// So, int[][] becomes ArrayType(ArrayType(int)).
-pub trait ArrayType: com::github::javaparser::ast::type::reference_type::ReferenceType {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_component_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn set_component_type(&mut self, component_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::array_type::ArrayType;
+pub trait ArrayType: crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_component_type(&self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn set_component_type(&mut self, component_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::type::array_type::ArrayType;
 	fn get_origin(&self) -> Origin;
-	fn set_origin(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayType;
-	fn convert_to_usage(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn set_origin(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayType;
+	fn convert_to_usage(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 }
 
 pub struct ArrayType {
-	range: com::github::javaparser::range::Range,
-	token_range: com::github::javaparser::token_range::TokenRange,
-	parent_node: com::github::javaparser::ast::node::Node,
+	range: crate::com::github::javaparser::range::Range,
+	token_range: crate::com::github::javaparser::token_range::TokenRange,
+	parent_node: crate::com::github::javaparser::ast::node::Node,
 	child_nodes: java::util::ArrayList,
 	orphan_comments: java::util::ArrayList,
 	data: java::util::IdentityHashMap = null,
-	comment: com::github::javaparser::ast::comments::comment::Comment,
+	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
 	observers: java::util::ArrayList,
 	parsed: Parsedness = Parsedness::Parsed,
-	component_type: com::github::javaparser::ast::type::type::Type,
+	component_type: crate::com::github::javaparser::ast::type::type::Type,
 	origin: Origin,
 }
 
-impl com::github::javaparser::ast::node::Node for ArrayType {
+impl crate::com::github::javaparser::ast::node::Node for ArrayType {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -57,18 +57,18 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
 	/*
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
-	fn create_default_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
-	fn create_default_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
 	/*
 	     * returns a default printer configuration
 	     */
-	fn get_default_printer_configuration(&self) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
+	fn get_default_printer_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
 	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.comment) }
@@ -76,7 +76,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.range) }
 	/// @return the range of tokens that this node covers.
 	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.token_range) }
-	fn set_token_range(&mut self, token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::node::Node {
+	fn set_token_range(&mut self, token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
 		self.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
 			self.range = null;
@@ -87,7 +87,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	}
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
-	fn set_range(&mut self, range: &com::github::javaparser::range::Range) -> com::github::javaparser::ast::node::Node {
+	fn set_range(&mut self, range: &crate::com::github::javaparser::range::Range) -> crate::com::github::javaparser::ast::node::Node {
 		if self.range == range {
 			return self;
 		}
@@ -97,7 +97,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_comment(&mut self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> com::github::javaparser::ast::node::Node {
+	fn set_comment(&mut self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
 		if self.comment == comment {
 			return self;
 		}
@@ -113,10 +113,10 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
+	fn set_line_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
+	fn set_block_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
@@ -161,12 +161,12 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.child_nodes) }
-	fn add_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) {
+	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
@@ -202,7 +202,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/// Assign a new parent to this node, removing it
 	/// from the list of children of the previous parent, if any.
 	/// @param newParentNode node to be set as parent
-	fn set_parent_node(&mut self, new_parent_node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node::Node {
+	fn set_parent_node(&mut self, new_parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
 		if new_parent_node == self.parent_node {
 			return self;
 		}
@@ -224,7 +224,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -252,7 +252,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/// @throws IllegalStateException if the key was not set in this node.
 	/// @see Node#containsData(DataKey)
 	/// @see DataKey
-	fn get_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> M {
+	fn get_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> M {
 		if self.data == null {
 			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
 		}
@@ -267,7 +267,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
+	fn find_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -287,7 +287,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/// @param key    The singleton key for the data
 	/// @param object The data object
 	/// @see DataKey
-	fn set_data<M>(&mut self, key: &com::github::javaparser::ast::data_key::DataKey, object: M) {
+	fn set_data<M>(&mut self, key: &crate::com::github::javaparser::ast::data_key::DataKey, object: M) {
 		if self.data == null {
 			self.data = IdentityHashMap::new();
 		}
@@ -295,7 +295,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	}
 	/// @return does this node have data for this key?
 	/// @see DataKey
-	fn contains_data(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> bool {
+	fn contains_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> bool {
 		if self.data == null {
 			return false;
 		}
@@ -303,13 +303,13 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	}
 	/// Remove data by key.
 	/// @see DataKey
-	fn remove_data(&self, key: &com::github::javaparser::ast::data_key::DataKey) {
+	fn remove_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) {
 		if self.data != null {
 			self.data.remove(key);
 		}
 	}
 	fn remove(&self, node: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -332,31 +332,31 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 			self.get_parent_node().ifPresent(Node::remove);
 		}
 	}
-	fn get_parent_node_for_children(&self) -> com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &com::github::javaparser::ast::node::Node) {
+	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
 	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
-	fn unregister(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		self.observers.remove(observer);
 		self.observers.trimToSize();
 	}
-	fn register(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.observers.contains(observer) {
 			self.observers.add(observer);
 		}
 	}
-	fn register(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.observers.contains(observer) {
 			self.observers.add(observer);
 		}
 	}
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
-	fn register_for_subtree(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	fn register_for_subtree(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		self.register(observer);
 		self.get_child_nodes().forEach(|c| c.register_for_subtree(observer)?);
 		for property in self.get_meta_model().get_all_property_meta_models() {
@@ -368,20 +368,20 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 			}
 		}
 	}
-	fn is_registered(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
+	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
 	fn remove(&self, node: null)nullnull
-	fn remove_comment(&mut self) -> com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
-	fn clone(&self) -> com::github::javaparser::ast::type::array_type::ArrayType { self.accept(CloneVisitor::new(), null) as ArrayType }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel { JavaParserMetaModel::arrayTypeMetaModel }
+	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
+	fn clone(&self) -> crate::com::github::javaparser::ast::type::array_type::ArrayType { self.accept(CloneVisitor::new(), null) as ArrayType }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel { JavaParserMetaModel::arrayTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.parsed }
 	/// Used by the parser to flag unparsable nodes.
-	fn set_parsed(&mut self, parsed: &Parsedness) -> com::github::javaparser::ast::node::Node {
+	fn set_parsed(&mut self, parsed: &Parsedness) -> crate::com::github::javaparser::ast::node::Node {
 		self.parsed = parsed;
 		return self;
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -392,7 +392,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 		return super.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
-	fn find_root_node(&self) -> com::github::javaparser::ast::node::Node {
+	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
 		let mut n: Node = self;
 		while n.get_parent_node().isPresent() {
 			n = n.get_parent_node().get();
@@ -430,7 +430,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 		// Default to the system line separator if it's not already set within the parsed node/code.
 		return LineSeparator::SYSTEM;
 	}
-	fn get_symbol_resolver(&self) -> com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
+	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(self.SYMBOL_RESOLVER_KEY) {
 			return cu.get_data(self.SYMBOL_RESOLVER_KEY)?;
 		}
@@ -534,7 +534,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> java::util::Optional {
+	fn find_by_range(&self, range: &crate::com::github::javaparser::range::Range) -> java::util::Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -556,7 +556,7 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
+	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
@@ -570,17 +570,17 @@ impl com::github::javaparser::ast::node::Node for ArrayType {
 	     */
 	fn is_phantom(&self) -> bool { self.is_phantom(self) }
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
-	fn in_phantom_node(&self, node: &com::github::javaparser::ast::node::Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
+	fn in_phantom_node(&self, node: &crate::com::github::javaparser::ast::node::Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
 }
 
-impl com::github::javaparser::ast::type::type::Type for ArrayType {
+impl crate::com::github::javaparser::ast::type::type::Type for ArrayType {
 	fn get_annotations(&self)nullnull
 	fn get_annotation(&self, i: null)nullnull
-	fn set_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::array_type::ArrayType { super.set_annotations(annotations) as ArrayType }
+	fn set_annotations(&self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::array_type::ArrayType { super.set_annotations(annotations) as ArrayType }
 	/// Finds the element type, meaning: the type without ArrayTypes around it.
 	/// <p>
 	/// In "{@code int[] a[];}", the element type is int.
-	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type { self.get_component_type().get_element_type() }
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self.get_component_type().get_element_type() }
 	/// returns the array level that is 0 for non array type.
 	fn get_array_level(&self) -> i32 { 1 + self.get_component_type().get_array_level() }
 	fn to_descriptor(&self) -> java::lang::String {
@@ -589,9 +589,9 @@ impl com::github::javaparser::ast::type::type::Type for ArrayType {
 		sb.append(&self.component_type.to_descriptor());
 		return sb.toString();
 	}
-	fn as_string(&self) -> java::lang::String { format!("{a0 = self.component_type.as_string()}[]") }
+	fn as_string(&self) -> java::lang::String { self.component_type.as_string() + "[]" }
 	fn is_array_type(&self) -> bool { true }
-	fn as_array_type(&self) -> com::github::javaparser::ast::type::array_type::ArrayType { self }
+	fn as_array_type(&self) -> crate::com::github::javaparser::ast::type::array_type::ArrayType { self }
 	fn is_class_or_interface_type(&self)nullnull
 	fn as_class_or_interface_type(&self)nullnull
 	fn is_intersection_type(&self)nullnull
@@ -620,7 +620,7 @@ impl com::github::javaparser::ast::type::type::Type for ArrayType {
 	fn if_unknown_type(&self, action: null)nullnull
 	fn if_void_type(&self, action: null)nullnull
 	fn if_wildcard_type(&self, action: null)nullnull
-	fn resolve(&self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedArrayType.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedArrayType.class) }
 	fn to_array_type(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_class_or_interface_type(&self)nullnull
 	fn to_intersection_type(&self)nullnull
@@ -637,12 +637,12 @@ impl com::github::javaparser::ast::type::type::Type for ArrayType {
 	fn if_var_type(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::type::array_type::ArrayType for ArrayType {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_component_type(&self) -> com::github::javaparser::ast::type::type::Type { self.component_type }
-	fn set_component_type(&mut self, component_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::array_type::ArrayType {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(component_type)?;
+impl crate::com::github::javaparser::ast::type::array_type::ArrayType for ArrayType {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_component_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self.component_type }
+	fn set_component_type(&mut self, component_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::type::array_type::ArrayType {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(component_type)?;
 		if component_type == self.componentType {
 			return self;
 		}
@@ -655,8 +655,8 @@ impl com::github::javaparser::ast::type::array_type::ArrayType for ArrayType {
 		return self;
 	}
 	fn get_origin(&self) -> Origin { self.origin }
-	fn set_origin(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayType {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(origin)?;
+	fn set_origin(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayType {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(origin)?;
 		if origin == self.origin {
 			return self;
 		}
@@ -664,19 +664,19 @@ impl com::github::javaparser::ast::type::array_type::ArrayType for ArrayType {
 		self.origin = origin;
 		return self;
 	}
-	fn convert_to_usage(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType { ResolvedArrayType::new(&self.get_component_type().convert_to_usage(context)) }
+	fn convert_to_usage(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType { ResolvedArrayType::new(&self.get_component_type().convert_to_usage(context)) }
 }
 
 impl ArrayType {
-	pub fn new(component_type: &com::github::javaparser::ast::type::type::Type, origin: &Origin, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::array_type::ArrayType {
+	pub fn new(component_type: &crate::com::github::javaparser::ast::type::type::Type, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::array_type::ArrayType {
 		this(null, component_type, origin, annotations);
 	}
 
-	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, annotations: &[com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr]) -> com::github::javaparser::ast::type::array_type::ArrayType {
-		this(r#type, Origin::TYPE, &com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
+	pub fn new(r#type: &crate::com::github::javaparser::ast::type::type::Type, annotations: &[crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr]) -> crate::com::github::javaparser::ast::type::array_type::ArrayType {
+		this(r#type, Origin::TYPE, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, component_type: &com::github::javaparser::ast::type::type::Type, origin: &Origin, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::array_type::ArrayType {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, component_type: &crate::com::github::javaparser::ast::type::type::Type, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::array_type::ArrayType {
 		super(token_range, annotations);
 		self.set_component_type(component_type);
 		self.set_origin(origin);
@@ -686,7 +686,7 @@ impl ArrayType {
 	/// Takes lists of arrayBracketPairs, assumes the lists are ordered outer to inner and the pairs are ordered left to
 	/// right. The type gets wrapped in ArrayTypes so that the outermost ArrayType corresponds to the leftmost
 	/// ArrayBracketPair in the first list.
-	pub fn wrap_in_array_types(r#type: &mut com::github::javaparser::ast::type::type::Type, array_bracket_pair_lists: &[java::util::List]) -> com::github::javaparser::ast::type::type::Type {
+	pub fn wrap_in_array_types(r#type: &mut crate::com::github::javaparser::ast::type::type::Type, array_bracket_pair_lists: &[java::util::List]) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut outer_most_token_range: TokenRange = null;
 		{
 			let mut i: i32 = array_bracket_pair_lists.length - 1;
@@ -705,7 +705,7 @@ impl ArrayType {
 								//        ^
 								//        |
 								// this is the outermost range for the ArrayType
-								outer_most_token_range = com::github::javaparser::ast::type::array_type::ArrayType::get_outer_most_token_range(current_token_range, outer_most_token_range);
+								outer_most_token_range = crate::com::github::javaparser::ast::type::array_type::ArrayType::get_outer_most_token_range(current_token_range, outer_most_token_range);
 							}
 							r#type = ArrayType::new(outer_most_token_range, r#type, &pair.get_origin(), &pair.get_annotations());
 							j -= 1;
@@ -721,7 +721,7 @@ impl ArrayType {
 	/*
 	     * Returns a {@code TokenRange} with the outermost ending token
 	     */
-	fn get_outer_most_token_range(token_range1: &com::github::javaparser::token_range::TokenRange, token_range2: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::token_range::TokenRange {
+	fn get_outer_most_token_range(token_range1: &crate::com::github::javaparser::token_range::TokenRange, token_range2: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::token_range::TokenRange {
 		if token_range2 == null {
 			return token_range1;
 		}
@@ -733,7 +733,7 @@ impl ArrayType {
 
 	/// Takes a type that may be an ArrayType. Unwraps ArrayTypes until the element type is found.
 	/// @return a pair of the element type, and the unwrapped ArrayTypes, if any.
-	pub fn unwrap_array_types(r#type: &mut com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::utils::pair::Pair {
+	pub fn unwrap_array_types(r#type: &mut crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::utils::pair::Pair {
 		/* final */ let array_bracket_pairs: List<ArrayBracketPair> = ArrayList::new(0);
 		while r#type instanceof ArrayType {
 			let array_type: ArrayType = r#type as ArrayType;
@@ -744,23 +744,23 @@ impl ArrayType {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ArrayType {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ArrayType {}
 
 impl java::lang::Cloneable for ArrayType {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ArrayType {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ArrayType {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ArrayType {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ArrayType {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ArrayType {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ArrayType {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayType {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayType {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayType {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayType {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for ArrayType {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for ArrayType {}
 
-impl com::github::javaparser::ast::type::convertible_to_usage::ConvertibleToUsage for ArrayType {}
+impl crate::com::github::javaparser::ast::type::convertible_to_usage::ConvertibleToUsage for ArrayType {}
 
 /// The origin of a pair of array brackets [].
 pub enum Origin {
@@ -771,28 +771,28 @@ pub enum Origin {
 /// Helper class that stores information about a pair of brackets in a non-recursive way
 /// (unlike ArrayType.)
 pub struct ArrayBracketPair {
-	token_range: com::github::javaparser::token_range::TokenRange,
-	annotations: com::github::javaparser::ast::node_list::NodeList,
+	token_range: crate::com::github::javaparser::token_range::TokenRange,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 	origin: Origin,
 }
 
 impl ArrayBracketPair {
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, origin: &Origin, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair {
 		self.set_token_range(token_range);
 		self.set_annotations(annotations);
 		self.set_origin(origin);
 	}
 
-	pub fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		return self.annotations;
 	}
 
-	pub fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
-		self.annotations = com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+	pub fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+		self.annotations = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		return self;
 	}
 
-	pub fn set_token_range(&mut self, range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+	pub fn set_token_range(&mut self, range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair {
 		self.tokenRange = range;
 		return self;
 	}
@@ -805,8 +805,8 @@ impl ArrayBracketPair {
 		return self.origin;
 	}
 
-	pub fn set_origin(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
-		self.origin = com::github::javaparser::utils::utils::Utils::assert_not_null(origin)?;
+	pub fn set_origin(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+		self.origin = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(origin)?;
 		return self;
 	}
 }

@@ -18,11 +18,11 @@ pub struct IntersectionTypeMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	elements_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	elements_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl IntersectionTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::intersection_type_meta_model::IntersectionTypeMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::intersection_type_meta_model::IntersectionTypeMetaModel {
 		super(super_base_node_meta_model, IntersectionType.class, "IntersectionType", "com.github.javaparser.ast.type", false, false);
 	}
 }

@@ -3,7 +3,7 @@ use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
 
 /// A node that can be protected.
-pub trait NodeWithProtectedModifier: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithProtectedModifier: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> {
 	fn is_protected(&self) -> bool {
 		return self.has_modifier(Keyword::Protected);
 	}

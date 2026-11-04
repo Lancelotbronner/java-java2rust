@@ -3,7 +3,7 @@
 pub struct MethodAmbiguityException;
 
 impl MethodAmbiguityException {
-	pub fn new(description: &java::lang::String) -> com::github::javaparser::resolution::method_ambiguity_exception::MethodAmbiguityException {
+	pub fn new(description: &java::lang::String) -> crate::com::github::javaparser::resolution::method_ambiguity_exception::MethodAmbiguityException {
 		super(description);
 	}
 }

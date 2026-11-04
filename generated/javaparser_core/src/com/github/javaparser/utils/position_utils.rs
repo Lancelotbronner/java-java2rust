@@ -15,30 +15,30 @@ use java::util::List;
 pub struct PositionUtils;
 
 impl PositionUtils {
-	fn new() -> com::github::javaparser::utils::position_utils::PositionUtils {// prevent instantiation
+	fn new() -> crate::com::github::javaparser::utils::position_utils::PositionUtils {// prevent instantiation
 	}
 
 	pub fn sort_by_begin_position<T>(nodes: &java::util::List) {
-		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(nodes, false);
+		crate::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(nodes, false);
 	}
 
-	pub fn sort_by_begin_position<T>(nodes: &com::github::javaparser::ast::node_list::NodeList) {
-		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(nodes, false);
+	pub fn sort_by_begin_position<T>(nodes: &crate::com::github::javaparser::ast::node_list::NodeList) {
+		crate::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(nodes, false);
 	}
 
 	pub fn sort_by_begin_position<T>(nodes: &java::util::List, ignoring_annotations: bool) {
 		nodes.sort(|o1, o2| PositionUtils::compare(o1, o2, ignoring_annotations));
 	}
 
-	pub fn are_in_order(a: &com::github::javaparser::ast::node::Node, b: &com::github::javaparser::ast::node::Node) -> bool {
-		return com::github::javaparser::utils::position_utils::PositionUtils::are_in_order(a, b, false);
+	pub fn are_in_order(a: &crate::com::github::javaparser::ast::node::Node, b: &crate::com::github::javaparser::ast::node::Node) -> bool {
+		return crate::com::github::javaparser::utils::position_utils::PositionUtils::are_in_order(a, b, false);
 	}
 
-	pub fn are_in_order(a: &com::github::javaparser::ast::node::Node, b: &com::github::javaparser::ast::node::Node, ignoring_annotations: bool) -> bool {
-		return com::github::javaparser::utils::position_utils::PositionUtils::compare(a, b, ignoring_annotations) <= 0;
+	pub fn are_in_order(a: &crate::com::github::javaparser::ast::node::Node, b: &crate::com::github::javaparser::ast::node::Node, ignoring_annotations: bool) -> bool {
+		return crate::com::github::javaparser::utils::position_utils::PositionUtils::compare(a, b, ignoring_annotations) <= 0;
 	}
 
-	fn compare(a: &com::github::javaparser::ast::node::Node, b: &com::github::javaparser::ast::node::Node, ignoring_annotations: bool) -> i32 {
+	fn compare(a: &crate::com::github::javaparser::ast::node::Node, b: &crate::com::github::javaparser::ast::node::Node, ignoring_annotations: bool) -> i32 {
 		if a.has_range() && !b.has_range() {
 			return -1;
 		}
@@ -49,9 +49,9 @@ impl PositionUtils {
 			return 0;
 		}
 		if ignoring_annotations {
-			let sign_line: i32 = java::lang::Integer::signum(com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(a) - com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(b));
+			let sign_line: i32 = java::lang::Integer::signum(crate::com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(a) - crate::com::github::javaparser::utils::position_utils::PositionUtils::begin_line_without_considering_annotation(b));
 			if sign_line == 0 {
-				return java::lang::Integer::signum(com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(a) - com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(b));
+				return java::lang::Integer::signum(crate::com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(a) - crate::com::github::javaparser::utils::position_utils::PositionUtils::begin_column_without_considering_annotation(b));
 			}
 			return sign_line;
 		}
@@ -64,27 +64,27 @@ impl PositionUtils {
 		return sign_line;
 	}
 
-	pub fn get_last_annotation(node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	pub fn get_last_annotation(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		if node instanceof NodeWithAnnotations {
 			let annotations: NodeList<AnnotationExpr> = NodeList::node_list(&(node as NodeWithAnnotations<?>).get_annotations());
 			if annotations.is_empty() {
 				unimplemented!();
 			}
-			com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(annotations);
+			crate::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(annotations);
 			return annotations.get(annotations.size() - 1);
 		}
 		unimplemented!();
 	}
 
-	fn begin_line_without_considering_annotation(node: &com::github::javaparser::ast::node::Node) -> i32 {
-		return com::github::javaparser::utils::position_utils::PositionUtils::first_non_annotation_node(node).get_range().get().begin.line;
+	fn begin_line_without_considering_annotation(node: &crate::com::github::javaparser::ast::node::Node) -> i32 {
+		return crate::com::github::javaparser::utils::position_utils::PositionUtils::first_non_annotation_node(node).get_range().get().begin.line;
 	}
 
-	fn begin_column_without_considering_annotation(node: &com::github::javaparser::ast::node::Node) -> i32 {
-		return com::github::javaparser::utils::position_utils::PositionUtils::first_non_annotation_node(node).get_range().get().begin.column;
+	fn begin_column_without_considering_annotation(node: &crate::com::github::javaparser::ast::node::Node) -> i32 {
+		return crate::com::github::javaparser::utils::position_utils::PositionUtils::first_non_annotation_node(node).get_range().get().begin.column;
 	}
 
-	fn first_non_annotation_node(node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node::Node {
+	fn first_non_annotation_node(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
 		if node instanceof ClassOrInterfaceDeclaration {
 			// Modifiers appear before the class name --
 			let casted: ClassOrInterfaceDeclaration = node as ClassOrInterfaceDeclaration;
@@ -123,7 +123,7 @@ impl PositionUtils {
 	/// <p>
 	/// If `ignoringAnnotations` is false, annotations on the container are ignored. For this reason, where
 	/// `container == other`, the raw `other` may extend beyond the sans-annotations `container` thus return false.
-	pub fn node_contains(container: &com::github::javaparser::ast::node::Node, other: &com::github::javaparser::ast::node::Node, ignoring_annotations: bool) -> bool {
+	pub fn node_contains(container: &crate::com::github::javaparser::ast::node::Node, other: &crate::com::github::javaparser::ast::node::Node, ignoring_annotations: bool) -> bool {
 		if !container.has_range() {
 			return Err(IllegalArgumentException::new("Cannot compare the positions of nodes if container node does not have a range."));
 		}
@@ -150,7 +150,7 @@ impl PositionUtils {
 		}
 		// If the node is contained, but it comes immediately after the annotations,
 		// let's not consider it contained (i.e. it must be "strictly contained").
-		let node_without_annotations: Node = com::github::javaparser::utils::position_utils::PositionUtils::first_non_annotation_node(container);
+		let node_without_annotations: Node = crate::com::github::javaparser::utils::position_utils::PositionUtils::first_non_annotation_node(container);
 		let range_without_annotations: Range = container.get_range().get().with_begin(&node_without_annotations.get_begin().get());
 		return // .contains(other.getRange().get());
 		range_without_annotations.strictly_contains(&other.get_range().get())?;

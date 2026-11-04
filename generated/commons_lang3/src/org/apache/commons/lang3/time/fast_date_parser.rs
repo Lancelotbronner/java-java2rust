@@ -146,11 +146,11 @@ impl FastDateParser {
 		return sb;
 	}
 
-	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
+	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
 		this(pattern, time_zone, locale, null);
 	}
 
-	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
+	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
 		self.pattern = Objects::requireNonNull(pattern, "pattern");
 		self.timeZone = Objects::requireNonNull(time_zone, "timeZone");
 		self.locale = LocaleUtils::to_locale(locale);
@@ -203,8 +203,8 @@ impl FastDateParser {
 	/// @param field            The Calendar field
 	/// @param definingCalendar The calendar to obtain the short and long values
 	/// @return a TextStrategy for the field and Locale
-	fn get_locale_specific_strategy(&self, field: i32, defining_calendar: &java::util::Calendar) -> org::apache::commons::lang3::time::fast_date_parser::Strategy {
-		/* final */ let cache: ConcurrentMap<Locale, Strategy> = org::apache::commons::lang3::time::fast_date_parser::FastDateParser::get_cache(field);
+	fn get_locale_specific_strategy(&self, field: i32, defining_calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::fast_date_parser::Strategy {
+		/* final */ let cache: ConcurrentMap<Locale, Strategy> = crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::get_cache(field);
 		return cache.computeIfAbsent(self.locale, |k| if field == Calendar::ZONE_OFFSET { TimeZoneStrategy::new(self.locale) } else { CaseInsensitiveTextStrategy::new(field, defining_calendar, self.locale) });
 	}
 
@@ -222,7 +222,7 @@ impl FastDateParser {
 	/// @param width            formatting width
 	/// @param definingCalendar The calendar to obtain the short and long values
 	/// @return The Strategy that will handle parsing for the field
-	fn get_strategy(&self, f: u16, width: i32, defining_calendar: &java::util::Calendar) -> org::apache::commons::lang3::time::fast_date_parser::Strategy {
+	fn get_strategy(&self, f: u16, width: i32, defining_calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::fast_date_parser::Strategy {
 		match f {
 			'D' => self.DAY_OF_YEAR_STRATEGY,
 			'E' => self.get_locale_specific_strategy(Calendar::DAY_OF_WEEK, defining_calendar),
@@ -259,7 +259,7 @@ impl FastDateParser {
 			// falls-through
 			'z' => self.get_locale_specific_strategy(Calendar::ZONE_OFFSET, defining_calendar),
 			_ => {
-				return Err(IllegalArgumentException::new(format!("Format '{f}' not supported")));
+				return Err(IllegalArgumentException::new("Format '" + f + "' not supported"));
 			}
 		}
 	}
@@ -304,9 +304,9 @@ impl FastDateParser {
 		if date == null {
 			// Add a note regarding supported date range
 			if self.locale.equals(self.JAPANESE_IMPERIAL) {
-				return Err(ParseException::new(format!("(The {a0 = self.locale} locale does not support dates before 1868 AD)\nUnparseable date: \"{source}"), &pp.getErrorIndex()));
+				return Err(ParseException::new("(The " + self.locale + " locale does not support dates before 1868 AD)\nUnparseable date: \"" + source, &pp.getErrorIndex()));
 			}
-			return Err(ParseException::new(format!("Unparseable date: {source}"), &pp.getErrorIndex()));
+			return Err(ParseException::new("Unparseable date: " + source, &pp.getErrorIndex()));
 		}
 		return date;
 	}
@@ -377,18 +377,18 @@ impl FastDateParser {
 	/// Gets a string version of this formatter.
 	/// @return a debugging string
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("FastDateParser[{a0 = self.pattern}, {a1 = self.locale}, {a2 = self.time_zone.getID()}]");
+		return "FastDateParser[" + self.pattern + ", " + self.locale + ", " + self.time_zone.getID() + "]";
 	}
 
 	/// Converts all state of this instance to a String handy for debugging.
 	/// @return a string.
 	/// @since 3.12.0
 	pub fn to_string_all(&self) -> java::lang::String {
-		return format!("FastDateParser [pattern={a0 = self.pattern}, timeZone={a1 = self.time_zone}, locale={a2 = self.locale}, century={a3 = self.century}, startYear={a4 = self.start_year}, patterns={a5 = self.patterns}]");
+		return "FastDateParser [pattern=" + self.pattern + ", timeZone=" + self.time_zone + ", locale=" + self.locale + ", century=" + self.century + ", startYear=" + self.start_year + ", patterns=" + self.patterns + "]";
 	}
 }
 
-impl org::apache::commons::lang3::time::date_parser::DateParser for FastDateParser {}
+impl crate::org::apache::commons::lang3::time::date_parser::DateParser for FastDateParser {}
 
 impl java::io::Serializable for FastDateParser {}
 
@@ -398,37 +398,37 @@ static LONGER_FIRST_LOWERCASE: java::util::Comparator = Comparator::reverseOrder
 
 static CACHES: &[java::util::concurrent::ConcurrentMap] = : [Option<ConcurrentMap>; Calendar::FIELD_COUNT] = [None; Calendar::FIELD_COUNT];
 
-static ABBREVIATED_YEAR_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::YEAR);
+static ABBREVIATED_YEAR_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::YEAR);
 
-static NUMBER_MONTH_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::MONTH);
+static NUMBER_MONTH_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::MONTH);
 
-static LITERAL_YEAR_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::YEAR);
+static LITERAL_YEAR_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::YEAR);
 
-static WEEK_OF_YEAR_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::WEEK_OF_YEAR);
+static WEEK_OF_YEAR_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::WEEK_OF_YEAR);
 
-static WEEK_OF_MONTH_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::WEEK_OF_MONTH);
+static WEEK_OF_MONTH_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::WEEK_OF_MONTH);
 
-static DAY_OF_YEAR_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::DAY_OF_YEAR);
+static DAY_OF_YEAR_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::DAY_OF_YEAR);
 
-static DAY_OF_MONTH_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::DAY_OF_MONTH);
+static DAY_OF_MONTH_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::DAY_OF_MONTH);
 
-static DAY_OF_WEEK_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::DAY_OF_WEEK);
+static DAY_OF_WEEK_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::DAY_OF_WEEK);
 
-static DAY_OF_WEEK_IN_MONTH_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::DAY_OF_WEEK_IN_MONTH);
+static DAY_OF_WEEK_IN_MONTH_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::DAY_OF_WEEK_IN_MONTH);
 
-static HOUR_OF_DAY_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::HOUR_OF_DAY);
+static HOUR_OF_DAY_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::HOUR_OF_DAY);
 
-static HOUR24_OF_DAY_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::HOUR_OF_DAY);
+static HOUR24_OF_DAY_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::HOUR_OF_DAY);
 
-static HOUR12_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::HOUR);
+static HOUR12_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::HOUR);
 
-static HOUR_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::HOUR);
+static HOUR_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::HOUR);
 
-static MINUTE_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::MINUTE);
+static MINUTE_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::MINUTE);
 
-static SECOND_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::SECOND);
+static SECOND_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::SECOND);
 
-static MILLISECOND_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::MILLISECOND);
+static MILLISECOND_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = NumberStrategy::new(Calendar::MILLISECOND);
 
 /// A strategy that handles a text field in the parsing pattern
 struct CaseInsensitiveTextStrategy {
@@ -438,19 +438,19 @@ struct CaseInsensitiveTextStrategy {
 }
 
 impl CaseInsensitiveTextStrategy {
-	fn new(field: i32, defining_calendar: &java::util::Calendar, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_parser::CaseInsensitiveTextStrategy {
+	fn new(field: i32, defining_calendar: &java::util::Calendar, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::CaseInsensitiveTextStrategy {
 		self.field = field;
 		self.locale = LocaleUtils::to_locale(locale);
 		/* final */ let regex: StringBuilder = StringBuilder::new();
 		regex.append("((?iu)");
-		self.l_key_values = org::apache::commons::lang3::time::fast_date_parser::FastDateParser::append_display_names(defining_calendar, locale, field, regex);
+		self.l_key_values = crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::append_display_names(defining_calendar, locale, field, regex);
 		regex.setLength(regex.length() - 1);
 		regex.append(")");
 		self.create_pattern(regex);
 	}
 
 	/// {@inheritDoc}
-	fn set_calendar(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, value: &java::lang::String) {
+	fn set_calendar(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, value: &java::lang::String) {
 		/* final */ let lower_case: String = value.toLowerCase(self.locale);
 		let mut i_val: Integer = self.l_key_values.get(lower_case);
 		if i_val == null {
@@ -466,7 +466,7 @@ impl CaseInsensitiveTextStrategy {
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("CaseInsensitiveTextStrategy [field={a0 = self.field}, locale={a1 = self.locale}, lKeyValues={a2 = self.l_key_values}, pattern={pattern}]");
+		return "CaseInsensitiveTextStrategy [field=" + self.field + ", locale=" + self.locale + ", lKeyValues=" + self.l_key_values + ", pattern=" + pattern + "]";
 	}
 }
 
@@ -476,7 +476,7 @@ struct CopyQuotedStrategy {
 }
 
 impl CopyQuotedStrategy {
-	fn new(format_field: &java::lang::String) -> org::apache::commons::lang3::time::fast_date_parser::CopyQuotedStrategy {
+	fn new(format_field: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_parser::CopyQuotedStrategy {
 		self.formatField = format_field;
 	}
 
@@ -485,7 +485,7 @@ impl CopyQuotedStrategy {
 		return false;
 	}
 
-	fn parse(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {
+	fn parse(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {
 		for idx in 0..self.format_field.length() {
 			/* final */ let s_idx: i32 = idx + pos.getIndex();
 			if s_idx == source.length() {
@@ -504,7 +504,7 @@ impl CopyQuotedStrategy {
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("CopyQuotedStrategy [formatField={a0 = self.format_field}]");
+		return "CopyQuotedStrategy [formatField=" + self.format_field + "]";
 	}
 }
 
@@ -516,7 +516,7 @@ impl ISO8601TimeZoneStrategy {
 	/// @param tokenLen a token indicating the length of the TimeZone String to be formatted.
 	/// @return a ISO8601TimeZoneStrategy that can format TimeZone String of length {@code tokenLen}. If no such strategy exists, an IllegalArgumentException
 	/// will be thrown.
-	fn get_strategy(token_len: i32) -> org::apache::commons::lang3::time::fast_date_parser::Strategy {
+	fn get_strategy(token_len: i32) -> crate::org::apache::commons::lang3::time::fast_date_parser::Strategy {
 		match token_len {
 			1 => self.ISO_8601_1_STRATEGY,
 			2 => self.ISO_8601_2_STRATEGY,
@@ -527,21 +527,21 @@ impl ISO8601TimeZoneStrategy {
 		}
 	}
 
-	fn new(pattern: &java::lang::String) -> org::apache::commons::lang3::time::fast_date_parser::ISO8601TimeZoneStrategy {
+	fn new(pattern: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_parser::ISO8601TimeZoneStrategy {
 		self.create_pattern(pattern);
 	}
 
 	/// {@inheritDoc}
-	fn set_calendar(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, value: &java::lang::String) {
+	fn set_calendar(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, value: &java::lang::String) {
 		calendar.setTimeZone(&FastTimeZone::get_gmt_time_zone(value));
 	}
 }
 
-static ISO_8601_1_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = ISO8601TimeZoneStrategy::new("(Z|(?:[+-]\\d{2}))");
+static ISO_8601_1_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = ISO8601TimeZoneStrategy::new("(Z|(?:[+-]\\d{2}))");
 
-static ISO_8601_2_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = ISO8601TimeZoneStrategy::new("(Z|(?:[+-]\\d{2}\\d{2}))");
+static ISO_8601_2_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = ISO8601TimeZoneStrategy::new("(Z|(?:[+-]\\d{2}\\d{2}))");
 
-static ISO_8601_3_STRATEGY: org::apache::commons::lang3::time::fast_date_parser::Strategy = ISO8601TimeZoneStrategy::new("(Z|(?:[+-]\\d{2}(?::)\\d{2}))");
+static ISO_8601_3_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = ISO8601TimeZoneStrategy::new("(Z|(?:[+-]\\d{2}(?::)\\d{2}))");
 
 /// A strategy that handles a number field in the parsing pattern
 struct NumberStrategy {
@@ -549,7 +549,7 @@ struct NumberStrategy {
 }
 
 impl NumberStrategy {
-	fn new(field: i32) -> org::apache::commons::lang3::time::fast_date_parser::NumberStrategy {
+	fn new(field: i32) -> crate::org::apache::commons::lang3::time::fast_date_parser::NumberStrategy {
 		self.field = field;
 	}
 
@@ -562,11 +562,11 @@ impl NumberStrategy {
 	/// @param parser The parser
 	/// @param iValue The parsed integer
 	/// @return The modified value
-	fn modify(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, i_value: i32) -> i32 {
+	fn modify(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, i_value: i32) -> i32 {
 		return i_value;
 	}
 
-	fn parse(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {
+	fn parse(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {
 		let mut idx: i32 = pos.getIndex();
 		let mut last: i32 = source.length();
 		if max_width == 0 {
@@ -609,7 +609,7 @@ impl NumberStrategy {
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("NumberStrategy [field={a0 = self.field}]");
+		return "NumberStrategy [field=" + self.field + "]";
 	}
 }
 
@@ -633,7 +633,7 @@ impl PatternStrategy {
 		return false;
 	}
 
-	fn parse(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {
+	fn parse(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {
 		/* final */ let matcher: Matcher = self.pattern.matcher(&source.substring(&pos.getIndex()));
 		if !matcher.lookingAt() {
 			pos.setErrorIndex(&pos.getIndex());
@@ -644,12 +644,12 @@ impl PatternStrategy {
 		return true;
 	}
 
-	fn set_calendar(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, value: &java::lang::String) {}
+	fn set_calendar(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, value: &java::lang::String) {}
 
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("{a0 = self.getClass().getSimpleName()} [pattern={a1 = self.pattern}]");
+		return self.getClass().getSimpleName() + " [pattern=" + self.pattern + "]";
 	}
 }
 
@@ -663,17 +663,17 @@ impl Strategy {
 		return false;
 	}
 
-	fn parse(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {}
+	fn parse(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, source: &java::lang::String, pos: &java::text::ParsePosition, max_width: i32) -> bool {}
 }
 
 /// Holds strategy and field width
 struct StrategyAndWidth {
-	strategy: org::apache::commons::lang3::time::fast_date_parser::Strategy,
+	strategy: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy,
 	width: i32,
 }
 
 impl StrategyAndWidth {
-	fn new(strategy: &org::apache::commons::lang3::time::fast_date_parser::Strategy, width: i32) -> org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
+	fn new(strategy: &crate::org::apache::commons::lang3::time::fast_date_parser::Strategy, width: i32) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
 		self.strategy = Objects::requireNonNull(strategy, "strategy");
 		self.width = width;
 	}
@@ -688,7 +688,7 @@ impl StrategyAndWidth {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("StrategyAndWidth [strategy={a0 = self.strategy}, width={a1 = self.width}]");
+		return "StrategyAndWidth [strategy=" + self.strategy + ", width=" + self.width + "]";
 	}
 }
 
@@ -699,11 +699,11 @@ struct StrategyParser {
 }
 
 impl StrategyParser {
-	fn new(defining_calendar: &java::util::Calendar) -> org::apache::commons::lang3::time::fast_date_parser::StrategyParser {
+	fn new(defining_calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyParser {
 		self.definingCalendar = Objects::requireNonNull(defining_calendar, "definingCalendar");
 	}
 
-	fn get_next_strategy(&mut self) -> org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
+	fn get_next_strategy(&mut self) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
 		if self.current_idx >= pattern.length() {
 			unimplemented!();
 		}
@@ -714,7 +714,7 @@ impl StrategyParser {
 		return self.literal()?;
 	}
 
-	fn letter_pattern(&mut self, c: u16) -> org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
+	fn letter_pattern(&mut self, c: u16) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
 		/* final */ let begin: i32 = self.current_idx;
 		while self.current_idx += 1 /* check: UnaryExpr */ < pattern.length() {
 			if pattern.charAt(self.current_idx) != c {
@@ -725,7 +725,7 @@ impl StrategyParser {
 		return StrategyAndWidth::new(&self.get_strategy(c, width, self.defining_calendar)?, width);
 	}
 
-	fn literal(&mut self) -> org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
+	fn literal(&mut self) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
 		let mut active_quote: bool = false;
 		/* final */ let sb: StringBuilder = StringBuilder::new();
 		while self.current_idx < pattern.length() {
@@ -758,7 +758,7 @@ struct TimeZoneStrategy {
 impl TimeZoneStrategy {
 	const RFC_822_TIME_ZONE: java::lang::String = "[+-]\\d{4}";
 
-	const GMT_OPTION: java::lang::String = format!("{a0 = TimeZones::GMT_ID}[+-]\\d{1,2}:\\d{2}");
+	const GMT_OPTION: java::lang::String = TimeZones::GMT_ID + "[+-]\\d{1,2}:\\d{2}";
 
 	const ID: i32 = 0;
 
@@ -775,10 +775,10 @@ impl TimeZoneStrategy {
 		return tz_id.equalsIgnoreCase(TimeZones::GMT_ID);
 	}
 
-	fn new(locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy {
+	fn new(locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy {
 		self.locale = LocaleUtils::to_locale(locale);
 		/* final */ let sb: StringBuilder = StringBuilder::new();
-		sb.append(format!("((?iu){a0 = self.RFC_822_TIME_ZONE}|{a1 = self.GMT_OPTION}"));
+		sb.append("((?iu)" + self.RFC_822_TIME_ZONE + "|" + self.GMT_OPTION);
 		/* final */ let sorted: Set<String> = TreeSet::new(LONGER_FIRST_LOWERCASE);
 		// Order is undefined.
 		// TODO Use of getZoneStrings() is discouraged per its Javadoc.
@@ -786,7 +786,7 @@ impl TimeZoneStrategy {
 		for /* final */ zone_names in zones {
 			// offset 0 is the time zone ID and is not localized
 			/* final */ let tz_id: String = zone_names[self.ID];
-			if org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::skip_time_zone(tz_id) {
+			if crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::skip_time_zone(tz_id) {
 				continue;
 			}
 			/* final */ let tz: TimeZone = TimeZones::get_time_zone(tz_id);
@@ -817,7 +817,7 @@ impl TimeZoneStrategy {
 		}
 		// Order is undefined.
 		for /* final */ tz_id in ArraySorter::sort(&TimeZone::getAvailableIDs()) {
-			if org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::skip_time_zone(tz_id) {
+			if crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::skip_time_zone(tz_id) {
 				continue;
 			}
 			/* final */ let tz: TimeZone = TimeZones::get_time_zone(tz_id);
@@ -828,13 +828,13 @@ impl TimeZoneStrategy {
 		}
 		// order the regex alternatives with longer strings first, greedy
 		// match will ensure the longest string will be consumed
-		sorted.forEach(|zone_name| org::apache::commons::lang3::time::fast_date_parser::FastDateParser::simple_quote(&sb.append('|'), zone_name));
+		sorted.forEach(|zone_name| crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::simple_quote(&sb.append('|'), zone_name));
 		sb.append(")");
 		self.create_pattern(sb);
 	}
 
 	/// {@inheritDoc}
-	fn set_calendar(&self, parser: &org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, time_zone: &java::lang::String) /* thrown(java.lang.IllegalStateException) */ {
+	fn set_calendar(&self, parser: &crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser, calendar: &java::util::Calendar, time_zone: &java::lang::String) /* thrown(java.lang.IllegalStateException) */ {
 		/* final */ let tz: TimeZone = FastTimeZone::get_gmt_time_zone(time_zone);
 		if tz != null {
 			calendar.setTimeZone(tz);
@@ -857,7 +857,7 @@ impl TimeZoneStrategy {
 	/// Converts this instance to a handy debug string.
 	/// @since 3.12.0
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("TimeZoneStrategy [locale={a0 = self.locale}, tzNames={a1 = self.tz_names}, pattern={pattern}]");
+		return "TimeZoneStrategy [locale=" + self.locale + ", tzNames=" + self.tz_names + ", pattern=" + pattern + "]";
 	}
 }
 
@@ -867,12 +867,12 @@ struct TzInfo {
 }
 
 impl TzInfo {
-	fn new(tz: &java::util::TimeZone, use_dst: bool) -> org::apache::commons::lang3::time::fast_date_parser::TzInfo {
+	fn new(tz: &java::util::TimeZone, use_dst: bool) -> crate::org::apache::commons::lang3::time::fast_date_parser::TzInfo {
 		self.zone = tz;
 		self.dst_offset = if use_dst { tz.getDSTSavings() } else { 0 };
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("TzInfo [zone={a0 = self.zone}, dstOffset={a1 = self.dst_offset}]");
+		return "TzInfo [zone=" + self.zone + ", dstOffset=" + self.dst_offset + "]";
 	}
 }

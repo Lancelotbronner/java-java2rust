@@ -43,7 +43,7 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 /// </p>
 /// @param <T> the type of the object managed by the initializer.
 /// @since 3.0
-pub trait LazyInitializer: org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
+pub trait LazyInitializer: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
 	/// Gets the object wrapped by this instance. On first access the object is created. After that it is cached and can be accessed pretty fast.
 	/// @return the object initialized by this {@link LazyInitializer}.
 	/// @throws ConcurrentException if an error occurred during initialization of the object.
@@ -51,12 +51,12 @@ pub trait LazyInitializer: org::apache::commons::lang3::concurrent::abstract_con
 }
 
 pub struct LazyInitializer<T> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 	object: T = NO_INIT as T,
 }
 
-impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for LazyInitializer {
+impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for LazyInitializer {
 	/// Calls the closer with the manager object.
 	/// @throws ConcurrentException Thrown by the closer.
 	/// @since 3.14.0
@@ -77,7 +77,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 		}
 	}
 	/// {@inheritDoc}
-	fn get_typed_exception(&self, e: &java::lang::Exception) -> org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException { ConcurrentException::new(e) }
+	fn get_typed_exception(&self, e: &java::lang::Exception) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException { ConcurrentException::new(e) }
 	/// Creates and initializes the object managed by this {@code
 	/// ConcurrentInitializer}. This method is called by {@link #get()} when the object is accessed for the first time. An implementation can focus on the
 	/// creation of the object. No synchronization is needed, as this is already handled by {@code get()}.
@@ -120,7 +120,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 	fn is_initialized(&self) -> bool { self.object != self.NO_INIT }
 }
 
-impl org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer for LazyInitializer {
+impl crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer for LazyInitializer {
 	/// Gets the object wrapped by this instance. On first access the object is created. After that it is cached and can be accessed pretty fast.
 	/// @return the object initialized by this {@link LazyInitializer}.
 	/// @throws ConcurrentException if an error occurred during initialization of the object.
@@ -145,21 +145,21 @@ impl<T> LazyInitializer {
 	/// @param <T> the type of object to build.
 	/// @return a new builder.
 	/// @since 3.14.0
-	pub fn builder<T>() -> org::apache::commons::lang3::concurrent::lazy_initializer::Builder {
+	pub fn builder<T>() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::Builder {
 		return Builder::new();
 	}
 
-	pub fn new() -> org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {// empty
 	}
 
-	fn new(initializer: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
+	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
 		super(initializer, closer);
 	}
 }
 
-impl<T> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for LazyInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for LazyInitializer<T> {}
 
-impl<T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for LazyInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for LazyInitializer<T> {}
 
 static NO_INIT: java::lang::Object = Object::new();
 
@@ -168,12 +168,12 @@ static NO_INIT: java::lang::Object = Object::new();
 /// @param <I> The type of the initializer managed by this builder.
 /// @since 3.14.0
 pub struct Builder<I, T> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 }
 
 impl<I, T> Builder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::lazy_initializer::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::Builder {// empty
 	}
 
 	pub fn get(&self) -> I {
@@ -181,4 +181,4 @@ impl<I, T> Builder {
 	}
 }
 
-impl<I, T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}
+impl<I, T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}

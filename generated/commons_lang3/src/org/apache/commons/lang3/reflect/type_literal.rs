@@ -57,7 +57,7 @@ pub struct TypeLiteral<T> {
 }
 
 impl<T> TypeLiteral {
-	fn new() /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::reflect::type_literal::TypeLiteral {
+	fn new() /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::reflect::type_literal::TypeLiteral {
 		self.value = Validate::not_null(&TypeUtils::get_type_arguments(&self.getClass(), TypeLiteral.class).get(self.T), "%s does not assign type parameter %s", &self.getClass(), &TypeUtils::to_long_string(self.T));
 		self.toString = String::format("%s<%s>", &TypeLiteral.class.getSimpleName(), &TypeUtils::to_string(self.value)?);
 	}
@@ -86,6 +86,6 @@ impl<T> TypeLiteral {
 	}
 }
 
-impl<T> org::apache::commons::lang3::reflect::typed::Typed for TypeLiteral<T> {}
+impl<T> crate::org::apache::commons::lang3::reflect::typed::Typed for TypeLiteral<T> {}
 
 static T: java::lang::reflect::TypeVariable = TypeLiteral.class.getTypeParameters()[0];

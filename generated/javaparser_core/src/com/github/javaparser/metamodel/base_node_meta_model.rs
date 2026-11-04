@@ -23,7 +23,7 @@ pub struct BaseNodeMetaModel {
 }
 
 impl BaseNodeMetaModel {
-	pub fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
+	pub fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
 		self.superNodeMetaModel = super_node_meta_model;
 		self.type = r#type;
 		self.name = name;
@@ -39,7 +39,7 @@ impl BaseNodeMetaModel {
 
 	/// @return package name + class name
 	pub fn get_qualified_class_name(&self) -> java::lang::String {
-		return format!("{a0 = self.package_name}.{a1 = self.name}");
+		return self.package_name + "." + self.name;
 	}
 
 	/// @return the meta model for the node that this node extends. Note that this is to be used to find properties
@@ -76,7 +76,7 @@ impl BaseNodeMetaModel {
 		return all_property_meta_models;
 	}
 
-	pub fn is_instance_of_meta_model(&self, base_meta_model: &com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel) -> bool {
+	pub fn is_instance_of_meta_model(&self, base_meta_model: &crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel) -> bool {
 		if self == base_meta_model {
 			return true;
 		}
@@ -136,7 +136,7 @@ impl BaseNodeMetaModel {
 	/// @return the type name, with generics.
 	pub fn get_type_name_generified(&self) -> java::lang::String {
 		if self.has_wildcard {
-			return format!("{a0 = self.get_type_name()}<?>");
+			return self.get_type_name() + "<?>";
 		}
 		return self.get_type_name();
 	}
@@ -148,13 +148,13 @@ impl BaseNodeMetaModel {
 
 	/// The name of the field in JavaParserMetaModel for this node meta model.
 	pub fn get_meta_model_field_name(&self) -> java::lang::String {
-		return com::github::javaparser::utils::utils::Utils::decapitalize(&self.getClass().getSimpleName());
+		return crate::com::github::javaparser::utils::utils::Utils::decapitalize(&self.getClass().getSimpleName());
 	}
 
 	/// Creates a new node of this type.
 	/// @param parameters a map of propertyName -&gt; value.
 	/// This should at least contain a pair for every required property for this node.
-	pub fn construct(&self, parameters: &java::util::Map) -> com::github::javaparser::ast::node::Node {
+	pub fn construct(&self, parameters: &java::util::Map) -> crate::com::github::javaparser::ast::node::Node {
 		for constructor in self.get_type().getConstructors() {
 			if constructor.getAnnotation(AllFieldsConstructor.class) != null {
 				let r0 = 'try0: {

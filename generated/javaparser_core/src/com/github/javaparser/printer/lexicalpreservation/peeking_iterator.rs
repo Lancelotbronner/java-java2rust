@@ -25,7 +25,7 @@ impl<E> PeekingIterator {
 	/// @param iterator  the iterator to decorate
 	/// @return a new peeking iterator
 	/// @throws NullPointerException if the iterator is null
-	pub fn peeking_iterator<E>(&self, iterator: &java::util::ListIterator) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn peeking_iterator<E>(&self, iterator: &java::util::ListIterator) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		Objects::requireNonNull(iterator, "iterator");
 		if iterator instanceof PeekingIterator<?> {
 			/* final */ let it: PeekingIterator<E> = iterator as PeekingIterator<E>;
@@ -34,11 +34,11 @@ impl<E> PeekingIterator {
 		return PeekingIterator::new(iterator);
 	}
 
-	pub fn new(iterator: &java::util::ListIterator) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn new(iterator: &java::util::ListIterator) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		self.iterator = iterator;
 	}
 
-	pub fn new(list: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn new(list: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
 		self.iterator = list.listIterator();
 	}
 
@@ -157,4 +157,4 @@ impl<E> java::util::ListIterator for PeekingIterator<E> {}
 
 impl<E> java::util::Iterator for PeekingIterator<E> {}
 
-impl<E> com::github::javaparser::printer::lexicalpreservation::lookahead_iterator::LookaheadIterator for PeekingIterator<E> {}
+impl<E> crate::com::github::javaparser::printer::lexicalpreservation::lookahead_iterator::LookaheadIterator for PeekingIterator<E> {}

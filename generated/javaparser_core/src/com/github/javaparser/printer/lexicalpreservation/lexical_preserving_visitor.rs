@@ -5,19 +5,19 @@ pub struct LexicalPreservingVisitor {
 }
 
 impl LexicalPreservingVisitor {
-	pub fn new() -> com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
+	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
 		this(StringWriter::new());
 	}
 
-	pub fn new(writer: &java::io::StringWriter) -> com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
+	pub fn new(writer: &java::io::StringWriter) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
 		self.writer = writer;
 	}
 
-	pub fn visit(&self, child: &com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement) {
+	pub fn visit(&self, child: &crate::com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement) {
 		child.accept(self);
 	}
 
-	pub fn visit(&self, token: &com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement) {
+	pub fn visit(&self, token: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement) {
 		self.writer.append(&token.get_text());
 	}
 

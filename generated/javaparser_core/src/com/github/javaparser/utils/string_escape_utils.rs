@@ -10,7 +10,7 @@ use java::util::HashSet;
 pub struct StringEscapeUtils;
 
 impl StringEscapeUtils {
-	fn new() -> com::github::javaparser::utils::string_escape_utils::StringEscapeUtils {}
+	fn new() -> crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils {}
 
 	/// <p>Escapes the characters in a {@code String} using Java String rules.</p>
 	/// <p>
@@ -50,15 +50,15 @@ impl StringEscapeUtils {
 	}
 }
 
-static JAVA_CTRL_CHARS_UNESCAPE: com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]);
+static JAVA_CTRL_CHARS_UNESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]);
 
-static JAVA_CTRL_CHARS_ESCAPE: com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]);
+static JAVA_CTRL_CHARS_ESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]);
 
-static ESCAPE_JAVA: com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), JAVA_CTRL_CHARS_ESCAPE);
+static ESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), JAVA_CTRL_CHARS_ESCAPE);
 
-static UNESCAPE_JAVA: com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
+static UNESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
 
-static UNESCAPE_JAVA_TEXT_BLOCK: com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
+static UNESCAPE_JAVA_TEXT_BLOCK: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
 
 /// Adapted from apache commons-lang3 project.
 /// <p>
@@ -158,7 +158,7 @@ struct LookupTranslator {
 }
 
 impl LookupTranslator {
-	fn new(lookup: &[&[java::lang::CharSequence]]) -> com::github::javaparser::utils::string_escape_utils::LookupTranslator {
+	fn new(lookup: &[&[java::lang::CharSequence]]) -> crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator {
 		self.lookup_map = HashMap::new();
 		self.prefix_set = HashSet::new();
 		let mut _shortest: i32 = Integer::MAX_VALUE;
@@ -212,11 +212,11 @@ impl LookupTranslator {
 /// the first translator consumes codepoints from the input.
 /// @since 3.0
 struct AggregateTranslator {
-	translators: &[com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator],
+	translators: &[crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator],
 }
 
 impl AggregateTranslator {
-	fn new(translators: &[com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator]) -> com::github::javaparser::utils::string_escape_utils::AggregateTranslator {
+	fn new(translators: &[crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator]) -> crate::com::github::javaparser::utils::string_escape_utils::AggregateTranslator {
 		self.translators = if translators == null { null } else { translators.clone() };
 	}
 
@@ -315,14 +315,14 @@ impl UnicodeUnescaper {
 				};
 				match r0 {
 					Err(e @ NumberFormatException) => {
-						break 'try0 Err(IllegalArgumentException::new(format!("Unable to parse unicode value: {unicode}"), nfe));
+						break 'try0 Err(IllegalArgumentException::new("Unable to parse unicode value: " + unicode, nfe));
 					},
 					Err(_) => (),
 					Ok(_) => (),
 				}
 				return i + 4;
 			}
-			return Err(IllegalArgumentException::new(format!("Less than 4 hex digits in unicode value: '{a0 = input.subSequence(index, &input.length())}' due to end of CharSequence")));
+			return Err(IllegalArgumentException::new("Less than 4 hex digits in unicode value: '" + input.subSequence(index, &input.length()) + "' due to end of CharSequence"));
 		}
 		return 0;
 	}

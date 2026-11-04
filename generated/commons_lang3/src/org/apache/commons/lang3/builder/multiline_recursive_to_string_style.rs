@@ -34,7 +34,7 @@ use crate::org::apache::commons::lang3::StringUtils;
 /// }
 /// </p>
 /// @since 3.4
-pub trait MultilineRecursiveToStringStyle: org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {
+pub trait MultilineRecursiveToStringStyle: crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {
 	/// Resets the fields responsible for the line breaks and indenting.
 	/// Must be invoked after changing the {@link #spaces} value.
 	fn reset_indent(&mut self);
@@ -48,7 +48,7 @@ pub struct MultilineRecursiveToStringStyle {
 	spaces: i32 = 2,
 }
 
-impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for MultilineRecursiveToStringStyle {
+impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle for MultilineRecursiveToStringStyle {
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
@@ -653,7 +653,7 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for Mu
 	fn set_use_short_class_name(&mut self, use_short_class_name: null)nullnull
 }
 
-impl org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle for MultilineRecursiveToStringStyle {
+impl crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle for MultilineRecursiveToStringStyle {
 	/// Returns whether or not to recursively format the given {@link Class}.
 	/// By default, this method always returns {@code true}, but may be overwritten by
 	/// subclasses to filter specific classes.
@@ -663,16 +663,16 @@ impl org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveT
 	fn accept(&self, clazz: null)nullnull
 }
 
-impl org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle for MultilineRecursiveToStringStyle {
+impl crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle for MultilineRecursiveToStringStyle {
 	/// Resets the fields responsible for the line breaks and indenting.
 	/// Must be invoked after changing the {@link #spaces} value.
 	fn reset_indent(&mut self) {
-		self.set_array_start(format!("{{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces)}"));
-		self.set_array_separator(format!(",{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces)}"));
-		self.set_array_end(format!("{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces - self.INDENT)}}"));
-		self.set_content_start(format!("[{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces)}"));
-		self.set_field_separator(format!(",{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces)}"));
-		self.set_content_end(format!("{a0 = System::lineSeparator()}{a1 = self.spacer(self.spaces - self.INDENT)}]"));
+		self.set_array_start("{" + System::lineSeparator() + self.spacer(self.spaces));
+		self.set_array_separator("," + System::lineSeparator() + self.spacer(self.spaces));
+		self.set_array_end(System::lineSeparator() + self.spacer(self.spaces - self.INDENT) + "}");
+		self.set_content_start("[" + System::lineSeparator() + self.spacer(self.spaces));
+		self.set_field_separator("," + System::lineSeparator() + self.spacer(self.spaces));
+		self.set_content_end(System::lineSeparator() + self.spacer(self.spaces - self.INDENT) + "]");
 	}
 	/// Creates a StringBuilder responsible for the indenting.
 	/// @param spaces how far to indent
@@ -685,7 +685,7 @@ impl MultilineRecursiveToStringStyle {
 
 	const INDENT: i32 = 2;
 
-	pub fn new() -> org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle {
+	pub fn new() -> crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle {
 		self.reset_indent();
 	}
 }

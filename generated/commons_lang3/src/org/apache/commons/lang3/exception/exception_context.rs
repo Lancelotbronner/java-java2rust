@@ -20,7 +20,7 @@ pub trait ExceptionContext {
 	/// @param label  the label of the item to add, {@code null} not recommended
 	/// @param value  the value of item to add, may be {@code null}
 	/// @return {@code this}, for method chaining, not {@code null}
-	fn add_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> org::apache::commons::lang3::exception::exception_context::ExceptionContext;
+	fn add_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext;
 
 	/// Gets the full list of label-value pairs defined in the contextual data.
 	/// @return the list of pairs, not {@code null}
@@ -54,5 +54,5 @@ pub trait ExceptionContext {
 	/// @param label  the label of the item to add, {@code null} not recommended
 	/// @param value  the value of item to add, may be {@code null}
 	/// @return {@code this}, for method chaining, not {@code null}
-	fn set_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> org::apache::commons::lang3::exception::exception_context::ExceptionContext;
+	fn set_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext;
 }

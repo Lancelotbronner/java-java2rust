@@ -22,5 +22,5 @@ pub trait Diffable<T> {
 	/// @param obj the object to diff against, can be {@code null}
 	/// @return a list of differences
 	/// @throws NullPointerException if the specified object is {@code null}
-	fn diff(&self, obj: T) -> org::apache::commons::lang3::builder::diff_result::DiffResult;
+	fn diff(&self, obj: T) -> crate::org::apache::commons::lang3::builder::diff_result::DiffResult;
 }

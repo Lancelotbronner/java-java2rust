@@ -8,7 +8,7 @@ use java::util::HashSet;
 /// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/LookupTranslator.html">
 /// LookupTranslator</a>.
-pub trait LookupTranslator: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
+pub trait LookupTranslator: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
 pub struct LookupTranslator {
 	lookup_map: java::util::HashMap,
@@ -17,7 +17,7 @@ pub struct LookupTranslator {
 	longest: i32,
 }
 
-impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for LookupTranslator {
+impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for LookupTranslator {
 	/// {@inheritDoc}
 	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		// check if translation exists for the input at position index
@@ -94,19 +94,19 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	fn with(&self, translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	fn with(&self, translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
 		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
 		new_array[0] = self;
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
 	}
 }
 
-impl org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator for LookupTranslator {
+impl crate::org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator for LookupTranslator {
 
 }
 
 impl LookupTranslator {
-	pub fn new(lookup: &[&[java::lang::CharSequence]]) -> org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
+	pub fn new(lookup: &[&[java::lang::CharSequence]]) -> crate::org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
 		self.lookup_map = HashMap::new();
 		self.prefix_set = HashSet::new();
 		let mut tmp_shortest: i32 = Integer::MAX_VALUE;

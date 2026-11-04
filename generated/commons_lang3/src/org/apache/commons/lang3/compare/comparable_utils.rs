@@ -14,7 +14,7 @@ impl ComparableUtils {
 	/// @param <A> type of the test object
 	/// @return a predicate for true if the tested object is between b and c
 	pub fn between<A: java::lang::Comparable>(b: A, c: A) -> java::util::function::Predicate {
-		return |a| org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).between(b, c);
+		return |a| crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).between(b, c);
 	}
 
 	/// Creates a predicate to test if {@code (b < a < c)} or {@code (b > a > c)} where the {@code a} is the tested object.
@@ -23,7 +23,7 @@ impl ComparableUtils {
 	/// @param <A> type of the test object
 	/// @return a predicate for true if the tested object is between b and c and not equal to those
 	pub fn between_exclusive<A: java::lang::Comparable>(b: A, c: A) -> java::util::function::Predicate {
-		return |a| org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).between_exclusive(b, c);
+		return |a| crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).between_exclusive(b, c);
 	}
 
 	/// Creates a predicate to test if the tested object is greater than or equal to {@code b}
@@ -32,7 +32,7 @@ impl ComparableUtils {
 	/// @return a predicate for true if the value returned by {@link Comparable#compareTo}
 	/// is greater than or equal to {@code 0}
 	pub fn ge<A: java::lang::Comparable>(b: A) -> java::util::function::Predicate {
-		return |a| org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).greater_than_or_equal_to(b);
+		return |a| crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).greater_than_or_equal_to(b);
 	}
 
 	/// Creates a predicate to test if the tested object is greater than {@code b}
@@ -40,14 +40,14 @@ impl ComparableUtils {
 	/// @param <A> type of the test object
 	/// @return a predicate for true if the value returned by {@link Comparable#compareTo} is greater than {@code 0}
 	pub fn gt<A: java::lang::Comparable>(b: A) -> java::util::function::Predicate {
-		return |a| org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).greater_than(b);
+		return |a| crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).greater_than(b);
 	}
 
 	/// Creates a new {@link ComparableCheckBuilder}.
 	/// @param a base object in the further comparison
 	/// @param <A> type of the base object
 	/// @return a builder object with further methods
-	pub fn is<A: java::lang::Comparable>(a: A) -> org::apache::commons::lang3::compare::comparable_utils::ComparableCheckBuilder {
+	pub fn is<A: java::lang::Comparable>(a: A) -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableCheckBuilder {
 		return ComparableCheckBuilder::new(a);
 	}
 
@@ -57,7 +57,7 @@ impl ComparableUtils {
 	/// @return a predicate for true if the value returned by {@link Comparable#compareTo}
 	/// is less than or equal to {@code 0}
 	pub fn le<A: java::lang::Comparable>(b: A) -> java::util::function::Predicate {
-		return |a| org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).less_than_or_equal_to(b);
+		return |a| crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).less_than_or_equal_to(b);
 	}
 
 	/// Creates a predicate to test if the tested object is less than {@code b}
@@ -65,7 +65,7 @@ impl ComparableUtils {
 	/// @param <A> type of the test object
 	/// @return a predicate for true if the value returned by {@link Comparable#compareTo} is less than {@code 0}
 	pub fn lt<A: java::lang::Comparable>(b: A) -> java::util::function::Predicate {
-		return |a| org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).less_than(b);
+		return |a| crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils::is(a).less_than(b);
 	}
 
 	/// Returns the greater of two {@link Comparable} values, ignoring null.
@@ -96,7 +96,7 @@ impl ComparableUtils {
 		return if ObjectUtils::compare(comparable1, comparable2, true) < 0 { comparable1 } else { comparable2 };
 	}
 
-	fn new() -> org::apache::commons::lang3::compare::comparable_utils::ComparableUtils {// empty
+	fn new() -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils {// empty
 	}
 }
 
@@ -107,7 +107,7 @@ pub struct ComparableCheckBuilder<A: java::lang::Comparable> {
 }
 
 impl<A: java::lang::Comparable> ComparableCheckBuilder {
-	fn new(a: A) -> org::apache::commons::lang3::compare::comparable_utils::ComparableCheckBuilder {
+	fn new(a: A) -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableCheckBuilder {
 		self.a = a;
 	}
 

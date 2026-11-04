@@ -17,14 +17,14 @@ pub struct DiffResult<T> {
 	diff_list: java::util::List,
 	lhs: T,
 	rhs: T,
-	style: org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+	style: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
 	to_string_format: java::lang::String,
 }
 
 impl<T> DiffResult {
 	pub const OBJECTS_SAME_STRING: java::lang::String = StringUtils::EMPTY;
 
-	fn new(lhs: T, rhs: T, diff_list: &java::util::List, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, to_string_format: &java::lang::String) -> org::apache::commons::lang3::builder::diff_result::DiffResult {
+	fn new(lhs: T, rhs: T, diff_list: &java::util::List, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_result::DiffResult {
 		self.diffList = Objects::requireNonNull(diff_list, "diffList");
 		self.lhs = Objects::requireNonNull(lhs, "lhs");
 		self.rhs = Objects::requireNonNull(rhs, "rhs");
@@ -61,7 +61,7 @@ impl<T> DiffResult {
 
 	/// Gets the style used by the {@link #toString()} method.
 	/// @return the style
-	pub fn get_to_string_style(&self) -> org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
+	pub fn get_to_string_style(&self) -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
 		return self.style;
 	}
 
@@ -102,7 +102,7 @@ impl<T> DiffResult {
 	/// @param style
 	/// the {@link ToStringStyle} to use when outputting the objects
 	/// @return a {@link String} description of the differences.
-	pub fn to_string(&self, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
+	pub fn to_string(&self, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
 		if self.diff_list.isEmpty() {
 			return self.OBJECTS_SAME_STRING;
 		}

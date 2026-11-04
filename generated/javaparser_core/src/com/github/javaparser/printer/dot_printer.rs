@@ -14,21 +14,21 @@ pub struct DotPrinter {
 }
 
 impl DotPrinter {
-	pub fn new(output_node_type: bool) -> com::github::javaparser::printer::dot_printer::DotPrinter {
+	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::dot_printer::DotPrinter {
 		self.outputNodeType = output_node_type;
 	}
 
-	pub fn output(&mut self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn output(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
 		self.node_count = 0;
 		let output: StringBuilder = StringBuilder::new();
 		output.append("digraph {");
 		self.output(node, null, "root", output);
-		output.append(format!("{a0 = LineSeparator::SYSTEM}}"));
+		output.append(LineSeparator::SYSTEM + "}");
 		return output.toString();
 	}
 
-	pub fn output(&mut self, node: &com::github::javaparser::ast::node::Node, parent_node_name: &java::lang::String, name: &java::lang::String, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
+	pub fn output(&mut self, node: &crate::com::github::javaparser::ast::node::Node, parent_node_name: &java::lang::String, name: &java::lang::String, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
 		let all_property_meta_models: List<PropertyMetaModel> = meta_model.get_all_property_meta_models();
 		let attributes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
@@ -36,16 +36,16 @@ impl DotPrinter {
 		let sub_lists: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		let nd_name: String = self.next_node_name();
 		if self.output_node_type {
-			builder.append(format!("{a0 = LineSeparator::SYSTEM}{nd_name} [label=\"{a1 = com::github::javaparser::printer::dot_printer::DotPrinter::escape(name)} ({a2 = meta_model.get_type_name()})\"];"));
-		}else {builder.append(format!("{a0 = LineSeparator::SYSTEM}{nd_name} [label=\"{a1 = com::github::javaparser::printer::dot_printer::DotPrinter::escape(name)}\"];"));
+			builder.append(LineSeparator::SYSTEM + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + " (" + meta_model.get_type_name() + ")\"];");
+		}else {builder.append(LineSeparator::SYSTEM + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + "\"];");
 		}
 		if parent_node_name != null {
-			builder.append(format!("{a0 = LineSeparator::SYSTEM}{parent_node_name} -> {nd_name};"));
+			builder.append(LineSeparator::SYSTEM + parent_node_name + " -> " + nd_name + ";");
 		}
 		for a in attributes {
 			let attr_name: String = self.next_node_name();
-			builder.append(format!("{a0 = LineSeparator::SYSTEM}{attr_name} [label=\"{a1 = com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_name())}='{a2 = com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_value(node)?.toString())}'\"];"));
-			builder.append(format!("{a0 = LineSeparator::SYSTEM}{nd_name} -> {attr_name};"));
+			builder.append(LineSeparator::SYSTEM + attr_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_name()) + "='" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_value(node)?.toString()) + "'\"];");
+			builder.append(LineSeparator::SYSTEM + nd_name + " -> " + attr_name + ";");
 		}
 		for sn in sub_nodes {
 			let nd: Node = sn.get_value(node)? as Node;
@@ -57,8 +57,8 @@ impl DotPrinter {
 			let nl: NodeList<? extends Node> = sl.get_value(node)? as NodeList<? extends Node>;
 			if nl != null && nl.is_non_empty() {
 				let nd_lst_name: String = self.next_node_name();
-				builder.append(format!("{a0 = LineSeparator::SYSTEM}{nd_lst_name} [label=\"{a1 = com::github::javaparser::printer::dot_printer::DotPrinter::escape(&sl.get_name())}\"];"));
-				builder.append(format!("{a0 = LineSeparator::SYSTEM}{nd_name} -> {nd_lst_name};"));
+				builder.append(LineSeparator::SYSTEM + nd_lst_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&sl.get_name()) + "\"];");
+				builder.append(LineSeparator::SYSTEM + nd_name + " -> " + nd_lst_name + ";");
 				let sl_name: String = sl.get_name().substring(0, sl.get_name().length() - 1);
 				for nd in nl {
 					self.output(nd, nd_lst_name, sl_name, builder)?;
@@ -68,7 +68,7 @@ impl DotPrinter {
 	}
 
 	fn next_node_name(&mut self) -> java::lang::String {
-		return format!("n{a0 = (self.node_count += 1 /* check: UnaryExpr */)}");
+		return "n" + (self.node_count += 1 /* check: UnaryExpr */);
 	}
 
 	fn escape(value: &java::lang::String) -> java::lang::String {

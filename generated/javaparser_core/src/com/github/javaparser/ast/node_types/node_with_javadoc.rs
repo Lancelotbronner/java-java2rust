@@ -7,10 +7,10 @@ use crate::com::github::javaparser::javadoc::Javadoc;
 use java::util::Optional;
 
 /// A node that can be documented with a Javadoc comment.
-pub trait NodeWithJavadoc<N: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithJavadoc<N: crate::com::github::javaparser::ast::node::Node> {
 	fn get_comment(&self) -> java::util::Optional;
 
-	fn set_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> com::github::javaparser::ast::node::Node;
+	fn set_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node;
 
 	/// Gets the JavadocComment for this node. You can set the JavadocComment by calling setJavadocComment passing a
 	/// JavadocComment.
@@ -36,16 +36,16 @@ pub trait NodeWithJavadoc<N: com::github::javaparser::ast::node::Node> {
 		return self.set_javadoc_comment(comment, false);
 	}
 
-	fn set_javadoc_comment(&self, comment: &com::github::javaparser::ast::comments::javadoc_comment::JavadocComment) -> N {
+	fn set_javadoc_comment(&self, comment: &crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment) -> N {
 		self.set_comment(comment);
 		return self as N;
 	}
 
-	fn set_javadoc_comment(&self, indentation: &java::lang::String, javadoc: &com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
+	fn set_javadoc_comment(&self, indentation: &java::lang::String, javadoc: &crate::com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
 		return self.set_javadoc_comment(&javadoc.to_comment(indentation)?);
 	}
 
-	fn set_javadoc_comment(&self, javadoc: &com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
+	fn set_javadoc_comment(&self, javadoc: &crate::com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
 		return self.set_javadoc_comment(&javadoc.to_comment());
 	}
 

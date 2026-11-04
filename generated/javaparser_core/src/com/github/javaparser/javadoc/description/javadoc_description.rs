@@ -9,11 +9,11 @@ pub struct JavadocDescription {
 }
 
 impl JavadocDescription {
-	pub fn parse_text(text: &java::lang::String) -> com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn parse_text(text: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
 		let instance: JavadocDescription = JavadocDescription::new();
 		let mut index: i32 = 0;
 		let mut next_inline_tag_pos: Pair<Integer, Integer>;
-		while (next_inline_tag_pos = com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription::index_of_next_inline_tag(text, index)) != null {
+		while (next_inline_tag_pos = crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription::index_of_next_inline_tag(text, index)) != null {
 			if next_inline_tag_pos.a != index {
 				instance.add_element(JavadocSnippet::new(&text.substring(index, next_inline_tag_pos.a)));
 			}
@@ -26,7 +26,7 @@ impl JavadocDescription {
 		return instance;
 	}
 
-	fn index_of_next_inline_tag(text: &java::lang::String, start: i32) -> com::github::javaparser::utils::pair::Pair {
+	fn index_of_next_inline_tag(text: &java::lang::String, start: i32) -> crate::com::github::javaparser::utils::pair::Pair {
 		let index: i32 = text.indexOf("{@", start);
 		if index == -1 {
 			unimplemented!();
@@ -39,16 +39,16 @@ impl JavadocDescription {
 		return Pair::new(index, close_index);
 	}
 
-	pub fn new() -> com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn new() -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
 		self.elements = LinkedList::new();
 	}
 
-	pub fn new(elements: &java::util::List) -> com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
 		this();
 		self.elements.addAll(elements);
 	}
 
-	pub fn add_element(&self, element: &com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement) -> bool {
+	pub fn add_element(&self, element: &crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement) -> bool {
 		return self.elements.add(element);
 	}
 
@@ -82,6 +82,6 @@ impl JavadocDescription {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("JavadocDescription{elements={a0 = self.elements}{a1 = '}'}");
+		return "JavadocDescription{" + "elements=" + self.elements + '}';
 	}
 }

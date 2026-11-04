@@ -4,7 +4,7 @@ use java::util::Optional;
 use java::util::function::Predicate;
 
 /// An object that can have a parent node.
-pub trait HasParentNode: com::github::javaparser::ast::observer::observable::Observable<T> {
+pub trait HasParentNode: crate::com::github::javaparser::ast::observer::observable::Observable<T> {
 	/// Returns true if the parent has a parent
 	fn has_parent_node(&self) -> bool {
 		return self.get_parent_node().isPresent();
@@ -16,14 +16,14 @@ pub trait HasParentNode: com::github::javaparser::ast::observer::observable::Obs
 	/// Sets the parent node.
 	/// @param parentNode the parent node, or {@code null} to set no parent.
 	/// @return {@code this}
-	fn set_parent_node(&self, parent_node: &com::github::javaparser::ast::node::Node) -> T;
+	fn set_parent_node(&self, parent_node: &crate::com::github::javaparser::ast::node::Node) -> T;
 
 	/// Returns the parent node from the perspective of the children of this node.
 	/// <p>
 	/// That is, this method returns {@code this} for everything except {@code NodeList}. A {@code NodeList} returns its
 	/// parent node instead. This is because a {@code NodeList} sets the parent of all its children to its own parent
 	/// node (see {@link com.github.javaparser.ast.NodeList} for details).
-	fn get_parent_node_for_children(&self) -> com::github::javaparser::ast::node::Node;
+	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node;
 
 	/// Walks the parents of this node and returns the first node of type {@code type}, or {@code empty()} if none is
 	/// found. The given type may also be an interface type, such as one of the {@code NodeWith...} interface types.
@@ -63,7 +63,7 @@ pub trait HasParentNode: com::github::javaparser::ast::observer::observable::Obs
 	/// @param ancestor the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is a descendant of the given node, and {@code false} otherwise.
 	/// @see Node#isAncestorOf(Node)
-	fn is_descendant_of(&self, ancestor: &com::github::javaparser::ast::node::Node) -> bool {
+	fn is_descendant_of(&self, ancestor: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		return .find_ancestor(|n| n == ancestor, Node.class).is_present();
 	}
 }

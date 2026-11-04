@@ -53,13 +53,13 @@ impl ConcurrentUtils {
 	/// @return the value stored in the map after this operation; this may or may
 	/// not be the object created by the {@link ConcurrentInitializer}
 	/// @throws ConcurrentException if the initializer throws an exception
-	pub fn create_if_absent<K, V>(map: &java::util::concurrent::ConcurrentMap, key: K, init: &org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> V {
+	pub fn create_if_absent<K, V>(map: &java::util::concurrent::ConcurrentMap, key: K, init: &crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> V {
 		if map == null || init == null {
 			unimplemented!();
 		}
 		/* final */ let value: V = map.get(key);
 		if value == null {
-			return org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::put_if_absent(map, key, &init.get());
+			return crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::put_if_absent(map, key, &init.get());
 		}
 		return value;
 	}
@@ -76,9 +76,9 @@ impl ConcurrentUtils {
 	/// @return the value stored in the map after this operation; this may or may
 	/// not be the object created by the {@link ConcurrentInitializer}
 	/// @throws ConcurrentRuntimeException if the initializer throws an exception
-	pub fn create_if_absent_unchecked<K, V>(map: &java::util::concurrent::ConcurrentMap, key: K, init: &org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> V {
+	pub fn create_if_absent_unchecked<K, V>(map: &java::util::concurrent::ConcurrentMap, key: K, init: &crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> V {
 		let r0 = 'try0: {
-			return match org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::create_if_absent(map, key, init) {
+			return match crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::create_if_absent(map, key, init) {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -90,7 +90,7 @@ impl ConcurrentUtils {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::create_if_absent(map, key, init)?;
+				return crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::create_if_absent(map, key, init)?;
 			}
 		}
 	}
@@ -110,7 +110,7 @@ impl ConcurrentUtils {
 	/// </ul>
 	/// @param ex the exception to be processed
 	/// @return a {@link ConcurrentException} with the checked cause
-	pub fn extract_cause(ex: &java::util::concurrent::ExecutionException) -> org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+	pub fn extract_cause(ex: &java::util::concurrent::ExecutionException) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
 		if ex == null || ex.getCause() == null {
 			unimplemented!();
 		}
@@ -127,7 +127,7 @@ impl ConcurrentUtils {
 	/// want to deal with checked exceptions.
 	/// @param ex the exception to be processed
 	/// @return a {@link ConcurrentRuntimeException} with the checked cause
-	pub fn extract_cause_unchecked(ex: &java::util::concurrent::ExecutionException) -> org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+	pub fn extract_cause_unchecked(ex: &java::util::concurrent::ExecutionException) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
 		if ex == null || ex.getCause() == null {
 			unimplemented!();
 		}
@@ -146,7 +146,7 @@ impl ConcurrentUtils {
 	/// @throws ConcurrentException if the cause of the {@code
 	/// ExecutionException} is a checked exception
 	pub fn handle_cause(ex: &java::util::concurrent::ExecutionException) /* thrown(java.lang.Throwable | org.apache.commons.lang3.concurrent.ConcurrentException) */ {
-		/* final */ let cause: ConcurrentException = org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::extract_cause(ex)?;
+		/* final */ let cause: ConcurrentException = crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::extract_cause(ex)?;
 		if cause != null {
 			return Err(cause);
 		}
@@ -163,7 +163,7 @@ impl ConcurrentUtils {
 	/// ExecutionException} is a checked exception; this exception is then
 	/// wrapped in the thrown runtime exception
 	pub fn handle_cause_unchecked(ex: &java::util::concurrent::ExecutionException) /* thrown(java.lang.Throwable | org.apache.commons.lang3.concurrent.ConcurrentRuntimeException) */ {
-		/* final */ let cause: ConcurrentRuntimeException = org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::extract_cause_unchecked(ex)?;
+		/* final */ let cause: ConcurrentRuntimeException = crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::extract_cause_unchecked(ex)?;
 		if cause != null {
 			return Err(cause);
 		}
@@ -179,7 +179,7 @@ impl ConcurrentUtils {
 	/// @return the object managed by the {@link ConcurrentInitializer}
 	/// @throws ConcurrentException if the {@link ConcurrentInitializer} throws
 	/// an exception
-	pub fn initialize<T>(initializer: &org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> T {
+	pub fn initialize<T>(initializer: &crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> T {
 		return if initializer != null { initializer.get() } else { null };
 	}
 
@@ -193,9 +193,9 @@ impl ConcurrentUtils {
 	/// @param initializer the {@link ConcurrentInitializer} to be invoked
 	/// @return the object managed by the {@link ConcurrentInitializer}
 	/// @throws ConcurrentRuntimeException if the initializer throws an exception
-	pub fn initialize_unchecked<T>(initializer: &org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> T {
+	pub fn initialize_unchecked<T>(initializer: &crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer) -> T {
 		let r0 = 'try0: {
-			return match org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::initialize(initializer) {
+			return match crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::initialize(initializer) {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -207,7 +207,7 @@ impl ConcurrentUtils {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::initialize(initializer)?;
+				return crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils::initialize(initializer)?;
 			}
 		}
 	}
@@ -247,7 +247,7 @@ impl ConcurrentUtils {
 		return if result != null { result } else { value };
 	}
 
-	fn new() -> org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils {}
+	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils {}
 }
 
 /// A specialized {@link Future} implementation which wraps a constant value.
@@ -257,7 +257,7 @@ struct ConstantFuture<T> {
 }
 
 impl<T> ConstantFuture {
-	fn new(value: T) -> org::apache::commons::lang3::concurrent::concurrent_utils::ConstantFuture {
+	fn new(value: T) -> crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConstantFuture {
 		self.value = value;
 	}
 

@@ -27,7 +27,7 @@ impl CachedRandomBits {
 
 	const BITS_PER_BYTE: i32 = 8;
 
-	fn new(cache_size: i32, random: &java::util::Random) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::cached_random_bits::CachedRandomBits {
+	fn new(cache_size: i32, random: &java::util::Random) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::cached_random_bits::CachedRandomBits {
 		if cache_size <= 0 {
 			return Err(IllegalArgumentException::new("cacheSize must be positive"));
 		}
@@ -51,7 +51,7 @@ impl CachedRandomBits {
 	/// @throws IllegalArgumentException if bits is not between 1 and 32
 	pub fn next_bits(&mut self, bits: i32) -> i32 {
 		if bits > self.MAX_BITS || bits <= 0 {
-			return Err(IllegalArgumentException::new(format!("number of bits must be between 1 and {a0 = self.MAX_BITS}")));
+			return Err(IllegalArgumentException::new("number of bits must be between 1 and " + self.MAX_BITS));
 		}
 		let mut result: i32 = 0;
 		// number of generated bits up to now

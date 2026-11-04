@@ -8,7 +8,7 @@ pub trait FailableIntConsumer<E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_consumer::FailableIntConsumer {
+	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_int_consumer::FailableIntConsumer {
 		return self.NOP;
 	}
 
@@ -21,7 +21,7 @@ pub trait FailableIntConsumer<E: java::lang::Throwable> {
 	/// @param after the operation to perform after this one.
 	/// @return a composed {@link FailableIntConsumer} like {@link IntConsumer#andThen(IntConsumer)}.
 	/// @throws NullPointerException if {@code after} is null
-	fn and_then(&self, after: &org::apache::commons::lang3::function::failable_int_consumer::FailableIntConsumer) -> org::apache::commons::lang3::function::failable_int_consumer::FailableIntConsumer {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_int_consumer::FailableIntConsumer) -> crate::org::apache::commons::lang3::function::failable_int_consumer::FailableIntConsumer {
 		Objects::requireNonNull(after);
 		return |/* final */ t: i32| {
 			self.accept(t)?;

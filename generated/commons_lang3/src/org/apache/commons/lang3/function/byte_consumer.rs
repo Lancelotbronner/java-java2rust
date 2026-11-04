@@ -7,7 +7,7 @@ use java::util::function::IntConsumer;
 pub trait ByteConsumer {
 	/// Gets the NOP singleton.
 	/// @return The NOP singleton.
-	fn nop() -> org::apache::commons::lang3::function::byte_consumer::ByteConsumer {
+	fn nop() -> crate::org::apache::commons::lang3::function::byte_consumer::ByteConsumer {
 		return self.NOP;
 	}
 
@@ -21,7 +21,7 @@ pub trait ByteConsumer {
 	/// @param after the operation to perform after this operation
 	/// @return a composed {@link ByteConsumer} that performs in sequence this operation followed by the {@code after} operation
 	/// @throws NullPointerException if {@code after} is null
-	fn and_then(&self, after: &org::apache::commons::lang3::function::byte_consumer::ByteConsumer) -> org::apache::commons::lang3::function::byte_consumer::ByteConsumer {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::byte_consumer::ByteConsumer) -> crate::org::apache::commons::lang3::function::byte_consumer::ByteConsumer {
 		Objects::requireNonNull(after);
 		return |/* final */ t: i8| {
 			self.accept(t);

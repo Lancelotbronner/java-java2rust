@@ -1,7 +1,7 @@
 use javaparser_core::com::github::javaparser::ast::body::Parameter;
 
 pub struct RustParam {
-	java: com::github::javaparser::ast::body::parameter::Parameter,
+	java: javaparser_core::com::github::javaparser::ast::body::parameter::Parameter,
 	is_mutable: bool,
 	name: java::lang::String,
 	r#type: java::lang::String,
@@ -12,16 +12,16 @@ pub struct RustParam {
 }
 
 impl RustParam {
-	pub fn new(java: &com::github::javaparser::ast::body::parameter::Parameter) -> java2rust::rust_param::RustParam {
+	pub fn new(java: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> crate::java2rust::rust_param::RustParam {
 		self.java = java;
 		self.name = Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string()));
 		self.is_var_args = java.is_var_args();
 	}
 
-	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		if self.is_var_args {
 			// A varargs parameter `T... xs` is a slice of the component type.
-			self.r#type = format!("&[{a0 = transpiler.typeMapper.describe(&self.java.get_type())}]");
+			self.r#type = "&[" + transpiler.typeMapper.describe(&self.java.get_type()) + "]";
 		} else {
 			self.r#type = transpiler.typeMapper.describe(&self.java.get_type());
 		}
@@ -34,7 +34,7 @@ impl RustParam {
 		let sb: StringBuilder = StringBuilder::new();
 		if self.is_array {
 			// describe(int[]) returns &[T]; for mutable, transform to &mut [T]
-			let ref_type: String = if (self.is_mutable && self.r#type.startsWith("&")) { format!("&mut {a0 = self.r#type.substring(1)}") } else { self.r#type };
+			let ref_type: String = if (self.is_mutable && self.r#type.startsWith("&")) { "&mut " + self.r#type.substring(1) } else { self.r#type };
 			sb.append(self.name).append(": ").append(ref_type);
 		} else if self.needs_ref {
 			// Non-array reference types: name: &Type or name: &mut Type

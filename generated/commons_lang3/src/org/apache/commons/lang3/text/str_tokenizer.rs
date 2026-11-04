@@ -74,10 +74,10 @@ pub struct StrTokenizer {
 	chars: &[u16],
 	tokens: &[java::lang::String],
 	token_pos: i32,
-	delim_matcher: org::apache::commons::lang3::text::str_matcher::StrMatcher,
-	quote_matcher: org::apache::commons::lang3::text::str_matcher::StrMatcher,
-	ignored_matcher: org::apache::commons::lang3::text::str_matcher::StrMatcher,
-	trimmer_matcher: org::apache::commons::lang3::text::str_matcher::StrMatcher,
+	delim_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
+	quote_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
+	ignored_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
+	trimmer_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	empty_as_null: bool,
 	ignore_empty_tokens: bool = true,
 }
@@ -87,7 +87,7 @@ impl StrTokenizer {
 	// @formatter:on
 	/// Gets a clone of {@code CSV_TOKENIZER_PROTOTYPE}.
 	/// @return a clone of {@code CSV_TOKENIZER_PROTOTYPE}.
-	fn get_c_s_v_clone() -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	fn get_c_s_v_clone() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.CSV_TOKENIZER_PROTOTYPE.clone() as StrTokenizer;
 	}
 
@@ -99,8 +99,8 @@ impl StrTokenizer {
 	/// You must call a "reset" method to set the string which you want to parse.
 	/// </p>
 	/// @return a new tokenizer instance which parses Comma Separated Value strings.
-	pub fn get_c_s_v_instance() -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		return org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
+	pub fn get_c_s_v_instance() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		return crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
 	}
 
 	/// Gets a new tokenizer instance which parses Comma Separated Value strings
@@ -109,8 +109,8 @@ impl StrTokenizer {
 	/// the setTrimmer method).
 	/// @param input  the text to parse.
 	/// @return a new tokenizer instance which parses Comma Separated Value strings.
-	pub fn get_c_s_v_instance(input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		/* final */ let tok: StrTokenizer = org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
+	pub fn get_c_s_v_instance(input: &[u16]) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		/* final */ let tok: StrTokenizer = crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
 		tok.reset(input);
 		return tok;
 	}
@@ -121,15 +121,15 @@ impl StrTokenizer {
 	/// the setTrimmer method).
 	/// @param input  the text to parse.
 	/// @return a new tokenizer instance which parses Comma Separated Value strings.
-	pub fn get_c_s_v_instance(input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		/* final */ let tok: StrTokenizer = org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
+	pub fn get_c_s_v_instance(input: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		/* final */ let tok: StrTokenizer = crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_c_s_v_clone();
 		tok.reset(input);
 		return tok;
 	}
 
 	/// Gets a clone of {@code TSV_TOKENIZER_PROTOTYPE}.
 	/// @return a clone of {@code TSV_TOKENIZER_PROTOTYPE}.
-	fn get_t_s_v_clone() -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	fn get_t_s_v_clone() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.TSV_TOKENIZER_PROTOTYPE.clone() as StrTokenizer;
 	}
 
@@ -140,8 +140,8 @@ impl StrTokenizer {
 	/// You must call a "reset" method to set the string which you want to parse.
 	/// </p>
 	/// @return a new tokenizer instance which parses Tab Separated Value strings.
-	pub fn get_t_s_v_instance() -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		return org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
+	pub fn get_t_s_v_instance() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		return crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
 	}
 
 	/// Gets a new tokenizer instance which parses Tab Separated Value strings.
@@ -149,8 +149,8 @@ impl StrTokenizer {
 	/// (which can be overridden with the setTrimmer method).
 	/// @param input  the string to parse.
 	/// @return a new tokenizer instance which parses Tab Separated Value strings.
-	pub fn get_t_s_v_instance(input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		/* final */ let tok: StrTokenizer = org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
+	pub fn get_t_s_v_instance(input: &[u16]) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		/* final */ let tok: StrTokenizer = crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
 		tok.reset(input);
 		return tok;
 	}
@@ -160,46 +160,46 @@ impl StrTokenizer {
 	/// (which can be overridden with the setTrimmer method).
 	/// @param input  the string to parse.
 	/// @return a new tokenizer instance which parses Tab Separated Value strings.
-	pub fn get_t_s_v_instance(input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		/* final */ let tok: StrTokenizer = org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
+	pub fn get_t_s_v_instance(input: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		/* final */ let tok: StrTokenizer = crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::get_t_s_v_clone();
 		tok.reset(input);
 		return tok;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.chars = null;
 	}
 
-	pub fn new(input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		self.chars = ArrayUtils::clone(input);
+	pub fn new(input: &[u16]) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		self.chars = ArrayUtils.clone(input);
 	}
 
-	pub fn new(input: &[u16], delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &[u16], delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_char(delim);
 	}
 
-	pub fn new(input: &[u16], delim: u16, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &[u16], delim: u16, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input, delim);
 		self.set_quote_char(quote);
 	}
 
-	pub fn new(input: &[u16], delim: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &[u16], delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_string(delim);
 	}
 
-	pub fn new(input: &[u16], delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &[u16], delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_matcher(delim);
 	}
 
-	pub fn new(input: &[u16], delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &[u16], delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input, delim);
 		self.set_quote_matcher(quote);
 	}
 
-	pub fn new(input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		if input != null {
 			self.chars = input.toCharArray();
 		} else {
@@ -207,27 +207,27 @@ impl StrTokenizer {
 		}
 	}
 
-	pub fn new(input: &java::lang::String, delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_char(delim);
 	}
 
-	pub fn new(input: &java::lang::String, delim: u16, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: u16, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input, delim);
 		self.set_quote_char(quote);
 	}
 
-	pub fn new(input: &java::lang::String, delim: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_string(delim);
 	}
 
-	pub fn new(input: &java::lang::String, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input);
 		self.set_delimiter_matcher(delim);
 	}
 
-	pub fn new(input: &java::lang::String, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn new(input: &java::lang::String, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		this(input, delim);
 		self.set_quote_matcher(quote);
 	}
@@ -315,7 +315,7 @@ impl StrTokenizer {
 
 	/// Gets the field delimiter matcher.
 	/// @return the delimiter matcher in use.
-	pub fn get_delimiter_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	pub fn get_delimiter_matcher(&self) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.delimMatcher;
 	}
 
@@ -327,7 +327,7 @@ impl StrTokenizer {
 	/// The default value is not to ignore anything.
 	/// </p>
 	/// @return the ignored matcher in use.
-	pub fn get_ignored_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	pub fn get_ignored_matcher(&self) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.ignored_matcher;
 	}
 
@@ -338,7 +338,7 @@ impl StrTokenizer {
 	/// The default value is '"' (double quote).
 	/// </p>
 	/// @return the quote matcher in use.
-	pub fn get_quote_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	pub fn get_quote_matcher(&self) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.quote_matcher;
 	}
 
@@ -365,7 +365,7 @@ impl StrTokenizer {
 	/// The default value is not to trim anything.
 	/// </p>
 	/// @return the trimmer matcher in use.
-	pub fn get_trimmer_matcher(&self) -> org::apache::commons::lang3::text::str_matcher::StrMatcher {
+	pub fn get_trimmer_matcher(&self) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		return self.trimmer_matcher;
 	}
 
@@ -473,7 +473,7 @@ impl StrTokenizer {
 	/// @param tokenList  the list of parsed tokens.
 	/// @return the starting position of the next field (the character
 	/// immediately after the delimiter), or -1 if end of string found.
-	fn read_next_token(&self, src_chars: &[u16], mut start: i32, len: i32, work_area: &org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: &java::util::List) -> i32 {
+	fn read_next_token(&self, src_chars: &[u16], mut start: i32, len: i32, work_area: &crate::org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: &java::util::List) -> i32 {
 		// field delimiter or the quote character
 		while start < len {
 			/* final */ let remove_len: i32 = Math::max(&self.get_ignored_matcher().is_match(src_chars, start, start, len), &self.get_trimmer_matcher().is_match(src_chars, start, start, len));
@@ -512,7 +512,7 @@ impl StrTokenizer {
 	/// @return the starting position of the next field (the character
 	/// immediately after the delimiter, or if end of string found,
 	/// then the length of string.
-	fn read_with_quotes(&self, src_chars: &[u16], start: i32, len: i32, work_area: &org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: &java::util::List, quote_start: i32, quote_len: i32) -> i32 {
+	fn read_with_quotes(&self, src_chars: &[u16], start: i32, len: i32, work_area: &crate::org::apache::commons::lang3::text::str_builder::StrBuilder, token_list: &java::util::List, quote_start: i32, quote_len: i32) -> i32 {
 		// Loop until we've found the end of the quoted
 		// string or the end of the input
 		work_area.clear();
@@ -587,7 +587,7 @@ impl StrTokenizer {
 	/// This method allows the same tokenizer to be reused for the same String.
 	/// </p>
 	/// @return {@code this} instance.
-	pub fn reset(&mut self) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn reset(&mut self) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.token_pos = 0;
 		self.tokens = null;
 		return self;
@@ -598,7 +598,7 @@ impl StrTokenizer {
 	/// on multiple input lines.
 	/// @param input  the new character array to tokenize, not cloned, null sets no text to parse.
 	/// @return {@code this} instance.
-	pub fn reset(&mut self, input: &[u16]) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn reset(&mut self, input: &[u16]) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.reset();
 		self.chars = ArrayUtils.clone(input);
 		return self;
@@ -609,7 +609,7 @@ impl StrTokenizer {
 	/// on multiple input lines.
 	/// @param input  the new string to tokenize, null sets no text to parse.
 	/// @return {@code this} instance.
-	pub fn reset(&mut self, input: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn reset(&mut self, input: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.reset();
 		if input != null {
 			self.chars = input.toCharArray();
@@ -629,7 +629,7 @@ impl StrTokenizer {
 	/// Sets the field delimiter character.
 	/// @param delim  the delimiter character to use.
 	/// @return this, to enable chaining.
-	pub fn set_delimiter_char(&mut self, delim: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_delimiter_char(&mut self, delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_delimiter_matcher(&StrMatcher::char_matcher(delim));
 	}
 
@@ -639,7 +639,7 @@ impl StrTokenizer {
 	/// </p>
 	/// @param delim  the delimiter matcher to use.
 	/// @return this, to enable chaining.
-	pub fn set_delimiter_matcher(&mut self, delim: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_delimiter_matcher(&mut self, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		if delim == null {
 			self.delimMatcher = StrMatcher::none_matcher();
 		} else {
@@ -651,7 +651,7 @@ impl StrTokenizer {
 	/// Sets the field delimiter string.
 	/// @param delim  the delimiter string to use.
 	/// @return this, to enable chaining.
-	pub fn set_delimiter_string(&mut self, delim: &java::lang::String) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_delimiter_string(&mut self, delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_delimiter_matcher(&StrMatcher::string_matcher(delim));
 	}
 
@@ -659,7 +659,7 @@ impl StrTokenizer {
 	/// The default for this property is false.
 	/// @param emptyAsNull  whether empty tokens are returned as null.
 	/// @return this, to enable chaining.
-	pub fn set_empty_token_as_null(&mut self, empty_as_null: bool) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_empty_token_as_null(&mut self, empty_as_null: bool) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.emptyAsNull = empty_as_null;
 		return self;
 	}
@@ -670,7 +670,7 @@ impl StrTokenizer {
 	/// within a quoted region.
 	/// @param ignored  the ignored character to use.
 	/// @return this, to enable chaining.
-	pub fn set_ignored_char(&mut self, ignored: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_ignored_char(&mut self, ignored: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_ignored_matcher(&StrMatcher::char_matcher(ignored));
 	}
 
@@ -681,7 +681,7 @@ impl StrTokenizer {
 	/// </p>
 	/// @param ignored  the ignored matcher to use, null ignored.
 	/// @return {@code this} instance.
-	pub fn set_ignored_matcher(&mut self, ignored: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_ignored_matcher(&mut self, ignored: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		if ignored != null {
 			self.ignoredMatcher = ignored;
 		}
@@ -692,7 +692,7 @@ impl StrTokenizer {
 	/// The default for this property is true.
 	/// @param ignoreEmptyTokens  whether empty tokens are not returned.
 	/// @return {@code this} instance.
-	pub fn set_ignore_empty_tokens(&mut self, ignore_empty_tokens: bool) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_ignore_empty_tokens(&mut self, ignore_empty_tokens: bool) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		self.ignoreEmptyTokens = ignore_empty_tokens;
 		return self;
 	}
@@ -704,7 +704,7 @@ impl StrTokenizer {
 	/// </p>
 	/// @param quote  the quote character to use.
 	/// @return {@code this} instance.
-	pub fn set_quote_char(&mut self, quote: u16) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_quote_char(&mut self, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		return self.set_quote_matcher(&StrMatcher::char_matcher(quote));
 	}
 
@@ -715,7 +715,7 @@ impl StrTokenizer {
 	/// </p>
 	/// @param quote  the quote matcher to use, null ignored.
 	/// @return {@code this} instance.
-	pub fn set_quote_matcher(&mut self, quote: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_quote_matcher(&mut self, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		if quote != null {
 			self.quoteMatcher = quote;
 		}
@@ -729,7 +729,7 @@ impl StrTokenizer {
 	/// </p>
 	/// @param trimmer  the trimmer matcher to use, null ignored.
 	/// @return {@code this} instance.
-	pub fn set_trimmer_matcher(&mut self, trimmer: &org::apache::commons::lang3::text::str_matcher::StrMatcher) -> org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+	pub fn set_trimmer_matcher(&mut self, trimmer: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
 		if trimmer != null {
 			self.trimmerMatcher = trimmer;
 		}
@@ -765,7 +765,7 @@ impl StrTokenizer {
 	/// @param count  the number of characters to tokenize, must be valid.
 	/// @return the modifiable list of String tokens, unmodifiable if null array or zero count.
 	fn tokenize(&self, src_chars: &[u16], offset: i32, count: i32) -> java::util::List {
-		if ArrayUtils.is_empty(src_chars) {
+		if ArrayUtils::is_empty(src_chars) {
 			return Collections::emptyList();
 		}
 		/* final */ let buf: StrBuilder = StrBuilder::new();
@@ -789,7 +789,7 @@ impl StrTokenizer {
 		if self.tokens == null {
 			return "StrTokenizer[not tokenized yet]";
 		}
-		return format!("StrTokenizer{a0 = self.get_token_list()}");
+		return "StrTokenizer" + self.get_token_list();
 	}
 }
 
@@ -799,6 +799,6 @@ impl java::util::Iterator for StrTokenizer {}
 
 impl java::lang::Cloneable for StrTokenizer {}
 
-static CSV_TOKENIZER_PROTOTYPE: org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::comma_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);
+static CSV_TOKENIZER_PROTOTYPE: crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::comma_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);
 
-static TSV_TOKENIZER_PROTOTYPE: org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::tab_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);
+static TSV_TOKENIZER_PROTOTYPE: crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer = StrTokenizer::new().set_delimiter_matcher(&StrMatcher::tab_matcher()).set_quote_matcher(&StrMatcher::double_quote_matcher()).set_ignored_matcher(&StrMatcher::none_matcher()).set_trimmer_matcher(&StrMatcher::trim_matcher()).set_empty_token_as_null(false).set_ignore_empty_tokens(false);

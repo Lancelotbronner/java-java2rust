@@ -9,8 +9,8 @@ use java::util::function::Function;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
-pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable {
-	fn as_reference_type(&self) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+pub trait ResolvedReferenceTypeDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable {
+	fn as_reference_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
 		return self;
 	}
 
@@ -82,16 +82,16 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	/// <p>
 	/// When calling getField("field") on Foo I should get a FieldDeclaration with type E, while calling it on
 	/// Bar I should get a FieldDeclaration with type String.
-	fn get_field(&self, name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	fn get_field(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
 		let field: Optional<ResolvedFieldDeclaration> = self.get_all_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
 		if field.isPresent() {
 			return field.get();
 		}
-		return Err(UnsolvedSymbolException::new(format!("Field not found: {name}")));
+		return Err(UnsolvedSymbolException::new("Field not found: " + name));
 	}
 
 	/// Consider only field or inherited field which is not private.
-	fn get_visible_field(&self, name: &java::lang::String) -> com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	fn get_visible_field(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
 		let field: Optional<ResolvedFieldDeclaration> = self.get_visible_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
 		if field.isPresent() {
 			return field.get();
@@ -147,17 +147,17 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 	// /
 	/// Can we assign instances of the given type to variables having the type defined
 	/// by this declaration?
-	fn is_assignable_by(&self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
+	fn is_assignable_by(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
 
 	/// Can we assign instances of the type defined by this declaration to variables having the type defined
 	/// by the given type?
-	fn can_be_assigned_to(&self, other: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
+	fn can_be_assigned_to(&self, other: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
 		return other.is_assignable_by(self);
 	}
 
 	/// Can we assign instances of the given type to variables having the type defined
 	/// by this declaration?
-	fn is_assignable_by(&self, other: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
+	fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
 
 	// /
 	// / Annotations
@@ -188,7 +188,7 @@ pub trait ResolvedReferenceTypeDeclaration: com::github::javaparser::resolution:
 
 	/// Return a collection of all annotations declared in this type declaration.
 	fn get_declared_annotations(&self) -> java::util::Set {
-		return Err(UnsupportedOperationException::new(format!("Getting declared annotation is not supproted on this type {a0 = self.get_name()}")));
+		return Err(UnsupportedOperationException::new("Getting declared annotation is not supproted on this type " + self.get_name()));
 	}
 
 	/// This means that the type has a functional method. Conceptually, a functional interface has exactly one abstract method.

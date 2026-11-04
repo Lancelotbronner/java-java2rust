@@ -90,19 +90,19 @@ pub trait ResolvedType {
 	// /
 	// / Downcasting
 	// /
-	fn as_array_type(&self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
+	fn as_array_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not an Array", self)));
 	}
 
-	fn as_reference_type(&self) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	fn as_reference_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Reference Type", self)));
 	}
 
-	fn as_type_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	fn as_type_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Type parameter", self)));
 	}
 
-	fn as_type_variable(&self) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
+	fn as_type_variable(&self) -> crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Type variable", self)));
 	}
 
@@ -110,15 +110,15 @@ pub trait ResolvedType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Primitive type", self)));
 	}
 
-	fn as_wildcard(&self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	fn as_wildcard(&self) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Wildcard", self)));
 	}
 
-	fn as_constraint_type(&self) -> com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
+	fn as_constraint_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a constraint type", self)));
 	}
 
-	fn as_union_type(&self) -> com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+	fn as_union_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a union type", self)));
 	}
 
@@ -133,12 +133,12 @@ pub trait ResolvedType {
 	/// Replace all variables referring to the given TypeParameter with the given value.
 	/// By replacing these values I could also infer some type equivalence.
 	/// Those would be collected in the given map.
-	fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn replace_type_variables(&self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self;
 	}
 
 	/// This is like ({@link #replaceTypeVariables(ResolvedTypeParameterDeclaration, ResolvedType, Map)} but ignores the inferred values.
-	fn replace_type_variables(&self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn replace_type_variables(&self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.replace_type_variables(tp, replaced, HashMap::new());
 	}
 
@@ -151,7 +151,7 @@ pub trait ResolvedType {
 	// / Assignability
 	// /
 	/// This method checks if ThisType t = new OtherType() would compile.
-	fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
+	fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
 
 	/*
 	     * Returns true if the ResolvedType is a numeric
@@ -176,14 +176,14 @@ pub trait ResolvedType {
 	// The erasure of a type variable (§4.4) is the erasure of its leftmost bound.
 	//
 	// The erasure of every other type is the type itself.
-	fn erasure(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn erasure(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self;
 	}
 
 	/*
 	     * Returns the resolved type for a type variable or the bounded resolved type or the type itself.
 	     */
-	fn solve_generic_types(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn solve_generic_types(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self;
 	}
 

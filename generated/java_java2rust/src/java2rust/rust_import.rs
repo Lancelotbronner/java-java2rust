@@ -1,27 +1,27 @@
 use javaparser_core::com::github::javaparser::ast::ImportDeclaration;
 
 pub struct RustImport {
-	java: com::github::javaparser::ast::import_declaration::ImportDeclaration,
-	module: java2rust::rust_package::RustPackage,
+	java: javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration,
+	module: crate::java2rust::rust_package::RustPackage,
 	path: java::lang::String,
-	r#crate: java2rust::rust_jar::RustJar,
+	r#crate: crate::java2rust::rust_jar::RustJar,
 }
 
 impl RustImport {
-	pub fn new(java: &com::github::javaparser::ast::import_declaration::ImportDeclaration, r#mod: &java2rust::rust_package::RustPackage) -> java2rust::rust_import::RustImport {
+	pub fn new(java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration, r#mod: &crate::java2rust::rust_package::RustPackage) -> crate::java2rust::rust_import::RustImport {
 		self.java = java;
 		self.module = r#mod;
 		self.path = java.get_name_as_string().replace(".", "::");
 	}
 
-	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		let pkg: RustPackage = transpiler.locate(&self.java.get_name());
 		if pkg != null {
 			self.r#crate = pkg.crate;
 		}
 	}
 
-	pub fn to_string(&self, r#crate: &java2rust::rust_jar::RustJar) -> java::lang::String {
+	pub fn to_string(&self, r#crate: &crate::java2rust::rust_jar::RustJar) -> java::lang::String {
 		let mut root: String;
 		if self.crate == null {
 			//Note: We're assuming this was obtained via reflection

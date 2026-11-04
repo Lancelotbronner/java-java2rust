@@ -11,7 +11,7 @@ pub trait FailableToIntBiFunction<T, U, E: java::lang::Throwable> {
 	/// @param <U> the type of the second argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_int_bi_function::FailableToIntBiFunction {
+	fn nop<T, U, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_to_int_bi_function::FailableToIntBiFunction {
 		return self.NOP;
 	}
 

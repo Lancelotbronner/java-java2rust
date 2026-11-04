@@ -13,7 +13,7 @@ pub trait FailableSupplier<T, E: java::lang::Throwable> {
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NUL singleton.
 	/// @since 3.14.0
-	fn nul<T, E: java::lang::Exception>() -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
+	fn nul<T, E: java::lang::Exception>() -> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
 		return self.NUL;
 	}
 

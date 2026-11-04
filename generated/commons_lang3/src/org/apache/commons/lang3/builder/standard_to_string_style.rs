@@ -9,11 +9,11 @@ use java::util::Map;
 /// store the result in a public static final variable for the rest of the
 /// program to access.</p>
 /// @since 1.0
-pub trait StandardToStringStyle: org::apache::commons::lang3::builder::to_string_style::ToStringStyle {}
+pub trait StandardToStringStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {}
 
 pub struct StandardToStringStyle;
 
-impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for StandardToStringStyle {
+impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle for StandardToStringStyle {
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
@@ -558,14 +558,14 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for St
 	fn set_use_short_class_name(&self, use_short_class_name: bool) { super.set_use_short_class_name(use_short_class_name) }
 }
 
-impl org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle for StandardToStringStyle {
+impl crate::org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle for StandardToStringStyle {
 
 }
 
 impl StandardToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle {}
+	pub fn new() -> crate::org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle {}
 }
 
 impl java::io::Serializable for StandardToStringStyle {}

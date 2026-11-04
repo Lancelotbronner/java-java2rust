@@ -19,17 +19,17 @@ pub struct MutableFloat {
 impl MutableFloat {
 	const serialVersionUID: i64 = 5787169186;
 
-	pub fn new() -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {}
 
-	pub fn new(value: f32) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: f32) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
 		self.value = value;
 	}
 
-	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
 		self.value = value.floatValue();
 	}
 
-	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
 		self.value = Float::parseFloat(value);
 	}
 
@@ -72,7 +72,7 @@ impl MutableFloat {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::mutable::mutable_float::MutableFloat) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat) -> i32 {
 		return Float::compare(self.value, other.value);
 	}
 
@@ -272,7 +272,7 @@ impl MutableFloat {
 
 impl java::lang::Comparable for MutableFloat {}
 
-impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableFloat {}
+impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableFloat {}
 
 impl java::util::function::Supplier for MutableFloat {}
 

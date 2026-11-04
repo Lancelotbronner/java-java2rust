@@ -5,7 +5,7 @@ pub struct UncheckedIllegalAccessException;
 impl UncheckedIllegalAccessException {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::unchecked_illegal_access_exception::UncheckedIllegalAccessException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_illegal_access_exception::UncheckedIllegalAccessException {
 		super(cause);
 	}
 }

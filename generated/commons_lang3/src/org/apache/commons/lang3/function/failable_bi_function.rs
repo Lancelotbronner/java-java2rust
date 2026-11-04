@@ -15,7 +15,7 @@ pub trait FailableBiFunction<T, U, R, E: java::lang::Throwable> {
 	/// @param <R> Return type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, R, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
+	fn nop<T, U, R, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
 		return self.NOP;
 	}
 
@@ -24,7 +24,7 @@ pub trait FailableBiFunction<T, U, R, E: java::lang::Throwable> {
 	/// @param after the operation to perform after this one.
 	/// @return a composed {@link FailableBiFunction} that like {@link BiFunction#andThen(Function)}.
 	/// @throws NullPointerException when {@code after} is null.
-	fn and_then<V>(&self, after: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
+	fn and_then<V>(&self, after: &crate::org::apache::commons::lang3::function::failable_function::FailableFunction) -> crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
 		Objects::requireNonNull(after);
 		return |/* final */ t: &T, /* final */ u: &U| after.apply(&self.apply(t, u));
 	}

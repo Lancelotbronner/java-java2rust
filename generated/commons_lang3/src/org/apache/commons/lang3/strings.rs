@@ -14,7 +14,7 @@ pub struct Strings {
 impl Strings {
 	/// Constructs a new {@link Builder} instance.
 	/// @return a new {@link Builder} instance.
-	pub fn builder() -> org::apache::commons::lang3::strings::Builder {
+	pub fn builder() -> crate::org::apache::commons::lang3::strings::Builder {
 		return Builder::new();
 	}
 
@@ -25,7 +25,7 @@ impl Strings {
 	/// @param cs                  The CharSequence to check, may be null
 	/// @param searchCharSequences The array of CharSequences to search for, may be null. Individual CharSequences may be null as well.
 	/// @return {@code true} if any of the search CharSequences are found, {@code false} otherwise
-	fn contains_any(test: &org::apache::commons::lang3::function::to_boolean_bi_function::ToBooleanBiFunction, cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
+	fn contains_any(test: &crate::org::apache::commons::lang3::function::to_boolean_bi_function::ToBooleanBiFunction, cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
 		if StringUtils::is_empty(cs) || ArrayUtils::is_empty(search_char_sequences) {
 			return false;
 		}
@@ -43,7 +43,7 @@ impl Strings {
 		return if o1 == null { o2 == null } else { o1.equals(o2) };
 	}
 
-	fn new(ignore_case: bool, null_is_less: bool) -> org::apache::commons::lang3::strings::Strings {
+	fn new(ignore_case: bool, null_is_less: bool) -> crate::org::apache::commons::lang3::strings::Strings {
 		self.ignoreCase = ignore_case;
 		self.nullIsLess = null_is_less;
 	}
@@ -238,7 +238,7 @@ impl Strings {
 	/// @param searchCharSequences The array of CharSequences to search for, may be null. Individual CharSequences may be null as well.
 	/// @return {@code true} if any of the search CharSequences are found, {@code false} otherwise
 	pub fn contains_any(&self, cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
-		return org::apache::commons::lang3::strings::Strings::contains_any(self::contains, cs, search_char_sequences);
+		return crate::org::apache::commons::lang3::strings::Strings::contains_any(self::contains, cs, search_char_sequences);
 	}
 
 	/// Tests if a CharSequence ends with a specified suffix.
@@ -1010,9 +1010,9 @@ impl Strings {
 	}
 }
 
-pub static CI: org::apache::commons::lang3::strings::Strings = CiStrings::new(true);
+pub static CI: crate::org::apache::commons::lang3::strings::Strings = CiStrings::new(true);
 
-pub static CS: org::apache::commons::lang3::strings::Strings = CsStrings::new(true);
+pub static CS: crate::org::apache::commons::lang3::strings::Strings = CsStrings::new(true);
 
 /// Builds {@link Strings} instances.
 pub struct Builder {
@@ -1021,18 +1021,18 @@ pub struct Builder {
 }
 
 impl Builder {
-	fn new() -> org::apache::commons::lang3::strings::Builder {// empty
+	fn new() -> crate::org::apache::commons::lang3::strings::Builder {// empty
 	}
 
 	/// Gets a new {@link Strings} instance.
-	pub fn get(&self) -> org::apache::commons::lang3::strings::Strings {
+	pub fn get(&self) -> crate::org::apache::commons::lang3::strings::Strings {
 		return if self.ignore_case { CiStrings::new(self.null_is_less) } else { CsStrings::new(self.null_is_less) };
 	}
 
 	/// Sets the ignoreCase property for new Strings instances.
 	/// @param ignoreCase the ignoreCase property for new Strings instances.
 	/// @return {@code this} instance.
-	pub fn set_ignore_case(&mut self, ignore_case: bool) -> org::apache::commons::lang3::strings::Builder {
+	pub fn set_ignore_case(&mut self, ignore_case: bool) -> crate::org::apache::commons::lang3::strings::Builder {
 		self.ignoreCase = ignore_case;
 		return self.as_this();
 	}
@@ -1040,19 +1040,19 @@ impl Builder {
 	/// Sets the nullIsLess property for new Strings instances.
 	/// @param nullIsLess the nullIsLess property for new Strings instances.
 	/// @return {@code this} instance.
-	pub fn set_null_is_less(&mut self, null_is_less: bool) -> org::apache::commons::lang3::strings::Builder {
+	pub fn set_null_is_less(&mut self, null_is_less: bool) -> crate::org::apache::commons::lang3::strings::Builder {
 		self.nullIsLess = null_is_less;
 		return self.as_this();
 	}
 }
 
-impl org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder {}
+impl crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder {}
 
 /// Case-insensitive extension.
 struct CiStrings;
 
 impl CiStrings {
-	fn new(null_is_less: bool) -> org::apache::commons::lang3::strings::CiStrings {
+	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CiStrings {
 		super(true, null_is_less);
 	}
 
@@ -1159,7 +1159,7 @@ impl CiStrings {
 struct CsStrings;
 
 impl CsStrings {
-	fn new(null_is_less: bool) -> org::apache::commons::lang3::strings::CsStrings {
+	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CsStrings {
 		super(false, null_is_less);
 	}
 
@@ -1205,7 +1205,7 @@ impl CsStrings {
 	}
 
 	pub fn equals(&self, s1: &java::lang::String, s2: &java::lang::String) -> bool {
-		return org::apache::commons::lang3::strings::Strings::eq(s1, s2);
+		return crate::org::apache::commons::lang3::strings::Strings::eq(s1, s2);
 	}
 
 	pub fn index_of(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {

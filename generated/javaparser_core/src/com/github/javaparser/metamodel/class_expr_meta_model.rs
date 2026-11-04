@@ -18,11 +18,11 @@ pub struct ClassExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ClassExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::class_expr_meta_model::ClassExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_expr_meta_model::ClassExprMetaModel {
 		super(super_base_node_meta_model, ClassExpr.class, "ClassExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

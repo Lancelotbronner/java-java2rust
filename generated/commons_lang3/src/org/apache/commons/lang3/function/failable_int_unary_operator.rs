@@ -8,14 +8,14 @@ pub trait FailableIntUnaryOperator<E: java::lang::Throwable> {
 	/// Returns a unary operator that always returns its input argument.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return a unary operator that always returns its input argument
-	fn identity<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
+	fn identity<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
 		return |t| t;
 	}
 
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
+	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
 		return self.NOP;
 	}
 
@@ -24,7 +24,7 @@ pub trait FailableIntUnaryOperator<E: java::lang::Throwable> {
 	/// @return a composed {@link FailableIntUnaryOperator} like {@link IntUnaryOperator#andThen(IntUnaryOperator)}.
 	/// @throws NullPointerException if after is null.
 	/// @see #compose(FailableIntUnaryOperator)
-	fn and_then(&self, after: &org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator) -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator) -> crate::org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
 		Objects::requireNonNull(after);
 		return |/* final */ t: i32| after.apply_as_int(&self.apply_as_int(t));
 	}
@@ -40,7 +40,7 @@ pub trait FailableIntUnaryOperator<E: java::lang::Throwable> {
 	/// @return a composed {@link FailableIntUnaryOperator} like {@link IntUnaryOperator#compose(IntUnaryOperator)}.
 	/// @throws NullPointerException if before is null.
 	/// @see #andThen(FailableIntUnaryOperator)
-	fn compose(&self, before: &org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator) -> org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
+	fn compose(&self, before: &crate::org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator) -> crate::org::apache::commons::lang3::function::failable_int_unary_operator::FailableIntUnaryOperator {
 		Objects::requireNonNull(before);
 		return |/* final */ v: i32| self.apply_as_int(&before.apply_as_int(v)?)?;
 	}

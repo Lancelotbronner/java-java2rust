@@ -21,7 +21,7 @@
 
 /// An implementation of interface CharStream, where the stream is assumed to
 /// contain only ASCII characters (without unicode processing).
-pub trait SimpleCharStream: com::github::javaparser::abstract_char_stream::AbstractCharStream {}
+pub trait SimpleCharStream: crate::com::github::javaparser::abstract_char_stream::AbstractCharStream {}
 
 pub struct SimpleCharStream {
 	m_n_tab_size: i32 = 1,
@@ -39,12 +39,12 @@ pub struct SimpleCharStream {
 	m_b_prev_char_is_c_r: bool,
 	m_b_prev_char_is_l_f: bool,
 	m_b_track_line_column: bool = true,
-	input_stream: com::github::javaparser::provider::Provider,
+	input_stream: crate::com::github::javaparser::provider::Provider,
 }
 
-impl com::github::javaparser::abstract_char_stream::AbstractCharStream for SimpleCharStream {
+impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream for SimpleCharStream {
 	/// Reinitialise.
-	fn re_init(&mut self, dstream: &com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) {
+	fn re_init(&mut self, dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) {
 		self.input_stream = dstream;
 		super.re_init(startline, startcolumn, buffersize);
 	}
@@ -229,7 +229,7 @@ impl com::github::javaparser::abstract_char_stream::AbstractCharStream for Simpl
 	fn get_end_line(&self) -> i32 { self.m_a_buf_line[self.bufpos] }
 	fn backup(&mut self, n_amount: i32) /* thrown(java.lang.IllegalStateException) */ {
 		if n_amount > self.bufsize {
-			return Err(IllegalStateException::new(format!("Cannot back {n_amount} chars which is larger than the internal buffer size ({a0 = self.bufsize})")));
+			return Err(IllegalStateException::new("Cannot back " + n_amount + " chars which is larger than the internal buffer size (" + self.bufsize + ")"));
 		}
 		self.in_buf += n_amount;
 		self.bufpos -= n_amount;
@@ -312,23 +312,23 @@ impl com::github::javaparser::abstract_char_stream::AbstractCharStream for Simpl
 	fn set_track_line_column(&mut self, b_track_line_column: bool) { self.m_b_track_line_column = b_track_line_column }
 }
 
-impl com::github::javaparser::simple_char_stream::SimpleCharStream for SimpleCharStream {
+impl crate::com::github::javaparser::simple_char_stream::SimpleCharStream for SimpleCharStream {
 
 }
 
 impl SimpleCharStream {
-	pub fn new(dstream: &com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) -> com::github::javaparser::simple_char_stream::SimpleCharStream {
+	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
 		super(startline, startcolumn, buffersize);
 		self.input_stream = dstream;
 	}
 
-	pub fn new(dstream: &com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32) -> com::github::javaparser::simple_char_stream::SimpleCharStream {
+	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
 		this(dstream, startline, startcolumn, DEFAULT_BUF_SIZE);
 	}
 
-	pub fn new(dstream: &com::github::javaparser::provider::Provider) -> com::github::javaparser::simple_char_stream::SimpleCharStream {
+	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
 		this(dstream, 1, 1, DEFAULT_BUF_SIZE);
 	}
 }
 
-impl com::github::javaparser::char_stream::CharStream for SimpleCharStream {}
+impl crate::com::github::javaparser::char_stream::CharStream for SimpleCharStream {}

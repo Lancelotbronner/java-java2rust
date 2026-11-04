@@ -4,16 +4,16 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
 
 pub struct Removed {
-	element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 }
 
 impl Removed {
-	fn new(element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
 		self.element = element;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("Removed{{a0 = self.element}{a1 = '}'}");
+		return "Removed{" + self.element + '}';
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
@@ -31,16 +31,16 @@ impl Removed {
 		return self.element.hashCode();
 	}
 
-	pub fn get_element(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return self.element;
 	}
 
-	pub fn get_child(&self) -> com::github::javaparser::ast::node::Node {
+	pub fn get_child(&self) -> crate::com::github::javaparser::ast::node::Node {
 		if self.is_child() {
 			let csm_child: CsmChild = self.element as CsmChild;
 			return csm_child.get_child();
 		}
-		return Err(IllegalStateException::new(format!("Removed is not a {a0 = CsmChild.class.getSimpleName()}")));
+		return Err(IllegalStateException::new("Removed is not a " + CsmChild.class.getSimpleName()));
 	}
 
 	pub fn get_token_type(&self) -> i32 {
@@ -48,7 +48,7 @@ impl Removed {
 			let csm_token: CsmToken = self.element as CsmToken;
 			return csm_token.get_token_type();
 		}
-		return Err(IllegalStateException::new(format!("Removed is not a {a0 = CsmToken.class.getSimpleName()}")));
+		return Err(IllegalStateException::new("Removed is not a " + CsmToken.class.getSimpleName()));
 	}
 
 	pub fn is_added(&self) -> bool {
@@ -100,4 +100,4 @@ impl Removed {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Removed {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Removed {}

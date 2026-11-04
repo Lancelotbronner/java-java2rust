@@ -18,14 +18,14 @@ pub struct WildcardTypeMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	annotations_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	extended_type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	super_type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	extended_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	super_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl WildcardTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel {
 		super(super_base_node_meta_model, WildcardType.class, "WildcardType", "com.github.javaparser.ast.type", false, false);
 	}
 }

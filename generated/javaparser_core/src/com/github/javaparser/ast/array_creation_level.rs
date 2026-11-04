@@ -16,25 +16,25 @@ use java::util::Optional;
 /// In {@code new int[1][2];} there are two ArrayCreationLevel objects,
 /// the first one contains the expression "1",
 /// the second the expression "2".
-pub trait ArrayCreationLevel: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait ArrayCreationLevel: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// Sets the dimension
 	/// @param dimension the dimension, can be null
 	/// @return this, the ArrayCreationLevel
-	fn set_dimension(&mut self, dimension: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
+	fn set_dimension(&mut self, dimension: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
 	fn get_dimension(&self) -> java::util::Optional;
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
-	fn remove_dimension(&mut self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
+	fn remove_dimension(&mut self) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
 }
 
 pub struct ArrayCreationLevel {
-	dimension: com::github::javaparser::ast::expr::expression::Expression,
-	annotations: com::github::javaparser::ast::node_list::NodeList,
+	dimension: crate::com::github::javaparser::ast::expr::expression::Expression,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
+impl crate::com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -147,7 +147,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -165,7 +165,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -201,7 +201,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -220,14 +220,14 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.accept(CloneVisitor::new(), null) as ArrayCreationLevel }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel { JavaParserMetaModel::arrayCreationLevelMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.accept(CloneVisitor::new(), null) as ArrayCreationLevel }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel { JavaParserMetaModel::arrayCreationLevelMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -310,13 +310,13 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationLevel {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::array_creation_level::ArrayCreationLevel for ArrayCreationLevel {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel for ArrayCreationLevel {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// Sets the dimension
 	/// @param dimension the dimension, can be null
 	/// @return this, the ArrayCreationLevel
-	fn set_dimension(&mut self, dimension: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+	fn set_dimension(&mut self, dimension: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
 		if dimension == self.dimension {
 			return self;
 		}
@@ -329,9 +329,9 @@ impl com::github::javaparser::ast::array_creation_level::ArrayCreationLevel for 
 		return self;
 	}
 	fn get_dimension(&self) -> java::util::Optional { Optional::ofNullable(self.dimension) }
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self;
 		}
@@ -343,27 +343,27 @@ impl com::github::javaparser::ast::array_creation_level::ArrayCreationLevel for 
 		self.set_as_parent_node_of(annotations);
 		return self;
 	}
-	fn remove_dimension(&mut self) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.set_dimension(null as Expression) }
+	fn remove_dimension(&mut self) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel { self.set_dimension(null as Expression) }
 }
 
 impl ArrayCreationLevel {
-	pub fn new() -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+	pub fn new() -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
 		this(null, null, NodeList::new());
 	}
 
-	pub fn new(dimension: i32) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		this(null, IntegerLiteralExpr::new(format!("{dimension}")), NodeList::new());
+	pub fn new(dimension: i32) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+		this(null, IntegerLiteralExpr::new("" + dimension), NodeList::new());
 	}
 
-	pub fn new(dimension: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+	pub fn new(dimension: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
 		this(null, dimension, NodeList::new());
 	}
 
-	pub fn new(dimension: &com::github::javaparser::ast::expr::expression::Expression, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+	pub fn new(dimension: &crate::com::github::javaparser::ast::expr::expression::Expression, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
 		this(null, dimension, annotations);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, dimension: &com::github::javaparser::ast::expr::expression::Expression, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, dimension: &crate::com::github::javaparser::ast::expr::expression::Expression, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
 		super(token_range);
 		self.set_dimension(dimension);
 		self.set_annotations(annotations);
@@ -371,16 +371,16 @@ impl ArrayCreationLevel {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ArrayCreationLevel {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ArrayCreationLevel {}
 
 impl java::lang::Cloneable for ArrayCreationLevel {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ArrayCreationLevel {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ArrayCreationLevel {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ArrayCreationLevel {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ArrayCreationLevel {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ArrayCreationLevel {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ArrayCreationLevel {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayCreationLevel {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayCreationLevel {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayCreationLevel {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayCreationLevel {}

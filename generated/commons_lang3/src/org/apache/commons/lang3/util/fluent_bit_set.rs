@@ -15,15 +15,15 @@ pub struct FluentBitSet {
 impl FluentBitSet {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn new() -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		this(BitSet::new());
 	}
 
-	pub fn new(set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn new(set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bitSet = Objects::requireNonNull(set, "set");
 	}
 
-	pub fn new(nbits: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn new(nbits: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		this(BitSet::new(nbits));
 	}
 
@@ -32,7 +32,7 @@ impl FluentBitSet {
 	/// corresponding bit in the bit set argument also had the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn and(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn and(&self, set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.and(set);
 		return self;
 	}
@@ -42,7 +42,7 @@ impl FluentBitSet {
 	/// corresponding bit in the bit set argument also had the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn and(&self, set: &org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn and(&self, set: &crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.and(set.bitSet);
 		return self;
 	}
@@ -50,7 +50,7 @@ impl FluentBitSet {
 	/// Clears all of the bits in this {@link BitSet} whose corresponding bit is set in the specified {@link BitSet}.
 	/// @param set the {@link BitSet} with which to mask this {@link BitSet}.
 	/// @return {@code this} instance.
-	pub fn and_not(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn and_not(&self, set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.andNot(set);
 		return self;
 	}
@@ -58,7 +58,7 @@ impl FluentBitSet {
 	/// Clears all of the bits in this {@link BitSet} whose corresponding bit is set in the specified {@link BitSet}.
 	/// @param set the {@link BitSet} with which to mask this {@link BitSet}.
 	/// @return {@code this} instance.
-	pub fn and_not(&self, set: &org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn and_not(&self, set: &crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bitSet.andNot(set.bitSet);
 		return self;
 	}
@@ -77,7 +77,7 @@ impl FluentBitSet {
 
 	/// Sets all of the bits in this BitSet to {@code false}.
 	/// @return {@code this} instance.
-	pub fn clear(&self) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn clear(&self) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.clear();
 		return self;
 	}
@@ -86,7 +86,7 @@ impl FluentBitSet {
 	/// @param bitIndexArray the index of the bit to be cleared.
 	/// @throws IndexOutOfBoundsException if the specified index is negative.
 	/// @return {@code this} instance.
-	pub fn clear(&self, bit_index_array: &[i32]) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn clear(&self, bit_index_array: &[i32]) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		for /* final */ e in bit_index_array {
 			self.bitSet.clear(e);
 		}
@@ -97,7 +97,7 @@ impl FluentBitSet {
 	/// @param bitIndex the index of the bit to be cleared.
 	/// @throws IndexOutOfBoundsException if the specified index is negative.
 	/// @return {@code this} instance.
-	pub fn clear(&self, bit_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn clear(&self, bit_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.clear(bit_index);
 		return self;
 	}
@@ -109,7 +109,7 @@ impl FluentBitSet {
 	/// @throws IndexOutOfBoundsException if {@code fromIndex} is negative, or {@code toIndex} is negative, or
 	/// {@code fromIndex} is larger than {@code toIndex}.
 	/// @return {@code this} instance.
-	pub fn clear(&self, from_index: i32, to_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn clear(&self, from_index: i32, to_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.clear(from_index, to_index);
 		return self;
 	}
@@ -137,7 +137,7 @@ impl FluentBitSet {
 	/// @param bitIndex the index of the bit to flip.
 	/// @throws IndexOutOfBoundsException if the specified index is negative.
 	/// @return {@code this} instance.
-	pub fn flip(&self, bit_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn flip(&self, bit_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.flip(bit_index);
 		return self;
 	}
@@ -149,7 +149,7 @@ impl FluentBitSet {
 	/// @throws IndexOutOfBoundsException if {@code fromIndex} is negative, or {@code toIndex} is negative, or
 	/// {@code fromIndex} is larger than {@code toIndex}.
 	/// @return {@code this} instance.
-	pub fn flip(&self, from_index: i32, to_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn flip(&self, from_index: i32, to_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.flip(from_index, to_index);
 		return self;
 	}
@@ -170,7 +170,7 @@ impl FluentBitSet {
 	/// @return a new {@link BitSet} from a range of this {@link BitSet}.
 	/// @throws IndexOutOfBoundsException if {@code fromIndex} is negative, or {@code toIndex} is negative, or
 	/// {@code fromIndex} is larger than {@code toIndex}.
-	pub fn get(&self, from_index: i32, to_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn get(&self, from_index: i32, to_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		return FluentBitSet::new(&self.bit_set.get(from_index, to_index));
 	}
 
@@ -190,7 +190,7 @@ impl FluentBitSet {
 	/// this {@link BitSet}.
 	/// @param set {@link BitSet} to intersect with.
 	/// @return boolean indicating whether this {@link BitSet} intersects the specified {@link BitSet}.
-	pub fn intersects(&self, set: &org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> bool {
+	pub fn intersects(&self, set: &crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> bool {
 		return self.bit_set.intersects(set.bitSet);
 	}
 
@@ -241,7 +241,7 @@ impl FluentBitSet {
 	/// the bit set argument has the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn or(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn or(&self, set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.or(set);
 		return self;
 	}
@@ -251,7 +251,7 @@ impl FluentBitSet {
 	/// the bit set argument has the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn or(&self, set: &[org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet]) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn or(&self, set: &[crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet]) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		for /* final */ e in set {
 			self.bitSet.or(e.bitSet);
 		}
@@ -263,7 +263,7 @@ impl FluentBitSet {
 	/// the bit set argument has the value {@code true}.
 	/// @param set a bit set.
 	/// @return {@code this} instance.
-	pub fn or(&self, set: &org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn or(&self, set: &crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bitSet.or(set.bitSet);
 		return self;
 	}
@@ -298,7 +298,7 @@ impl FluentBitSet {
 	/// @param bitIndexArray a bit index array.
 	/// @throws IndexOutOfBoundsException if the specified index is negative.
 	/// @return {@code this} instance.
-	pub fn set(&self, bit_index_array: &[i32]) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn set(&self, bit_index_array: &[i32]) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		for /* final */ e in bit_index_array {
 			self.bit_set.set(e);
 		}
@@ -309,7 +309,7 @@ impl FluentBitSet {
 	/// @param bitIndex a bit index
 	/// @throws IndexOutOfBoundsException if the specified index is negative
 	/// @return {@code this} instance.
-	pub fn set(&self, bit_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn set(&self, bit_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.set(bit_index);
 		return self;
 	}
@@ -319,7 +319,7 @@ impl FluentBitSet {
 	/// @param value a boolean value to set.
 	/// @throws IndexOutOfBoundsException if the specified index is negative.
 	/// @return {@code this} instance.
-	pub fn set(&self, bit_index: i32, value: bool) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn set(&self, bit_index: i32, value: bool) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.set(bit_index, value);
 		return self;
 	}
@@ -331,7 +331,7 @@ impl FluentBitSet {
 	/// @throws IndexOutOfBoundsException if {@code fromIndex} is negative, or {@code toIndex} is negative, or
 	/// {@code fromIndex} is larger than {@code toIndex}.
 	/// @return {@code this} instance.
-	pub fn set(&self, from_index: i32, to_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn set(&self, from_index: i32, to_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.set(from_index, to_index);
 		return self;
 	}
@@ -344,7 +344,7 @@ impl FluentBitSet {
 	/// @throws IndexOutOfBoundsException if {@code fromIndex} is negative, or {@code toIndex} is negative, or
 	/// {@code fromIndex} is larger than {@code toIndex}.
 	/// @return {@code this} instance.
-	pub fn set(&self, from_index: i32, to_index: i32, value: bool) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn set(&self, from_index: i32, to_index: i32, value: bool) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.set(from_index, to_index, value);
 		return self;
 	}
@@ -356,7 +356,7 @@ impl FluentBitSet {
 	/// @throws IndexOutOfBoundsException if {@code fromIndex} is negative, or {@code toIndex} is negative, or
 	/// {@code fromIndex} is larger than {@code toIndex}
 	/// @return {@code this} instance.
-	pub fn set_inclusive(&self, from_index: i32, to_index: i32) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn set_inclusive(&self, from_index: i32, to_index: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.set(from_index, to_index + 1);
 		return self;
 	}
@@ -425,7 +425,7 @@ impl FluentBitSet {
 	/// </ul>
 	/// @param set a bit set
 	/// @return {@code this} instance.
-	pub fn xor(&self, set: &java::util::BitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn xor(&self, set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.xor(set);
 		return self;
 	}
@@ -440,7 +440,7 @@ impl FluentBitSet {
 	/// </ul>
 	/// @param set a bit set
 	/// @return {@code this} instance.
-	pub fn xor(&self, set: &org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
+	pub fn xor(&self, set: &crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
 		self.bit_set.xor(set.bitSet);
 		return self;
 	}

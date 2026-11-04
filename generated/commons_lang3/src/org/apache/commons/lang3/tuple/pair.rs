@@ -25,7 +25,7 @@ impl<L, R> Pair {
 	/// @param <R> the right element type.
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
-	pub fn empty_array<L, R>() -> &[org::apache::commons::lang3::tuple::pair::Pair] {
+	pub fn empty_array<L, R>() -> &[crate::org::apache::commons::lang3::tuple::pair::Pair] {
 		return self.EMPTY_ARRAY as [Pair<L, R>; _];
 	}
 
@@ -35,7 +35,7 @@ impl<L, R> Pair {
 	/// @param left  the left element, may be null.
 	/// @param right  the right element, may be null.
 	/// @return an immutable pair formed from the two parameters, not null.
-	pub fn of<L, R>(left: L, right: R) -> org::apache::commons::lang3::tuple::pair::Pair {
+	pub fn of<L, R>(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::pair::Pair {
 		return ImmutablePair::of(left, right);
 	}
 
@@ -45,7 +45,7 @@ impl<L, R> Pair {
 	/// @param pair the map entry.
 	/// @return an immutable pair formed from the map entry.
 	/// @since 3.10
-	pub fn of<L, R>(pair: &java::util::Map::Entry) -> org::apache::commons::lang3::tuple::pair::Pair {
+	pub fn of<L, R>(pair: &java::util::Map::Entry) -> crate::org::apache::commons::lang3::tuple::pair::Pair {
 		return ImmutablePair::of(pair);
 	}
 
@@ -57,11 +57,11 @@ impl<L, R> Pair {
 	/// @return an immutable pair formed from the two parameters, not null.
 	/// @throws NullPointerException if any input is null.
 	/// @since 3.13.0
-	pub fn of_non_null<L, R>(left: L, right: R) -> org::apache::commons::lang3::tuple::pair::Pair {
+	pub fn of_non_null<L, R>(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::pair::Pair {
 		return ImmutablePair::of_non_null(left, right);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::tuple::pair::Pair {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::pair::Pair {// empty
 	}
 
 	/// Accepts this key and value as arguments to the given consumer.
@@ -69,7 +69,7 @@ impl<L, R> Pair {
 	/// @param consumer the consumer to call.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	pub fn accept<E: java::lang::Throwable>(&self, consumer: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) /* thrown(E | E) */ {
+	pub fn accept<E: java::lang::Throwable>(&self, consumer: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) /* thrown(E | E) */ {
 		consumer.accept(&self.get_key(), &self.get_value())?;
 	}
 
@@ -80,7 +80,7 @@ impl<L, R> Pair {
 	/// @return the function's return value.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	pub fn apply<V, E: java::lang::Throwable>(&self, function: &org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction) -> V {
+	pub fn apply<V, E: java::lang::Throwable>(&self, function: &crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction) -> V {
 		return function.apply(&self.get_key(), &self.get_value())?;
 	}
 
@@ -88,7 +88,7 @@ impl<L, R> Pair {
 	/// The types must be {@link Comparable}.
 	/// @param other  the other pair, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::tuple::pair::Pair) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::tuple::pair::Pair) -> i32 {
 		// @formatter:off
 		return CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_right(), &other.get_right()).to_comparison();
 	// @formatter:on
@@ -147,7 +147,7 @@ impl<L, R> Pair {
 	/// Returns a String representation of this pair using the format {@code (left,right)}.
 	/// @return a string describing this object, not null.
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("({a0 = self.get_left()}{a1 = ','}{a2 = self.get_right()}{a3 = ')'}");
+		return "(" + self.get_left() + ',' + self.get_right() + ')';
 	}
 
 	/// Formats the receiver using the given format.
@@ -169,4 +169,4 @@ impl<L, R> java::lang::Comparable for Pair<L, R> {}
 
 impl<L, R> java::io::Serializable for Pair<L, R> {}
 
-pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::pair::Pair] = ;
+pub static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::tuple::pair::Pair] = ;

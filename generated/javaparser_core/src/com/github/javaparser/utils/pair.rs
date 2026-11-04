@@ -10,7 +10,7 @@ pub struct Pair<A, B> {
 }
 
 impl<A, B> Pair {
-	pub fn new(a: A, b: B) -> com::github::javaparser::utils::pair::Pair {
+	pub fn new(a: A, b: B) -> crate::com::github::javaparser::utils::pair::Pair {
 		self.a = a;
 		self.b = b;
 	}
@@ -38,6 +38,6 @@ impl<A, B> Pair {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("<%s, %s>", self.a, self.b);
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("<%s, %s>", self.a, self.b);
 	}
 }

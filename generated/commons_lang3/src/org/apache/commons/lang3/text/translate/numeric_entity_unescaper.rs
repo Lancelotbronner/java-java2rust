@@ -11,7 +11,7 @@ use crate::org::apache::commons::lang3::CharUtils;
 /// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/NumericEntityUnescaper.html">
 /// NumericEntityUnescaper</a>.
-pub trait NumericEntityUnescaper: org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+pub trait NumericEntityUnescaper: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
 	/// Tests whether the passed in option is currently set.
 	/// @param option to check state of.
 	/// @return whether the option is set.
@@ -22,7 +22,7 @@ pub struct NumericEntityUnescaper {
 	options: java::util::EnumSet,
 }
 
-impl org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for NumericEntityUnescaper {
+impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for NumericEntityUnescaper {
 	/// {@inheritDoc}
 	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
@@ -204,14 +204,14 @@ impl org::apache::commons::lang3::text::translate::char_sequence_translator::Cha
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	fn with(&self, translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	fn with(&self, translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
 		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
 		new_array[0] = self;
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
 	}
 }
 
-impl org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper for NumericEntityUnescaper {
+impl crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper for NumericEntityUnescaper {
 	/// Tests whether the passed in option is currently set.
 	/// @param option to check state of.
 	/// @return whether the option is set.
@@ -219,7 +219,7 @@ impl org::apache::commons::lang3::text::translate::numeric_entity_unescaper::Num
 }
 
 impl NumericEntityUnescaper {
-	pub fn new(options: &[OPTION]) -> org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper {
+	pub fn new(options: &[OPTION]) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper {
 		if options.length > 0 {
 			self.options = EnumSet::copyOf(&Arrays::asList(options));
 		} else {

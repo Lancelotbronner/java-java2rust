@@ -18,17 +18,17 @@ pub struct ClassOrInterfaceDeclarationMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	annotations_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	extended_types_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	implemented_types_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_compact_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_interface_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	permitted_types_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_parameters_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	extended_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	implemented_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_compact_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_interface_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	permitted_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_parameters_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ClassOrInterfaceDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel {
 		super(super_base_node_meta_model, ClassOrInterfaceDeclaration.class, "ClassOrInterfaceDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

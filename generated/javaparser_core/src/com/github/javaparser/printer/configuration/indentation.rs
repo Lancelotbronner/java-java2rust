@@ -8,20 +8,20 @@ pub struct Indentation {
 impl Indentation {
 	const DEFAULT_SIZE: i32 = 4;
 
-	pub fn new(r#type: &IndentType, size: i32) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn new(r#type: &IndentType, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		self.type = r#type;
 		self.size = size;
 		self.format();
 	}
 
-	pub fn new(r#type: &IndentType) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn new(r#type: &IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		this(r#type, self.DEFAULT_SIZE);
 	}
 
 	/*
 	     * set the size of the indentation (how many spaces or tabs?)
 	     */
-	pub fn set_size(&mut self, size: i32) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn set_size(&mut self, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		self.size = size;
 		self.format();
 		return self;
@@ -34,7 +34,7 @@ impl Indentation {
 	/*
 	     * set the type of the indentation (spaces, tabs...)
 	     */
-	pub fn set_type(&mut self, r#type: &IndentType) -> com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn set_type(&mut self, r#type: &IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		self.type = r#type;
 		self.format();
 		return self;
@@ -62,7 +62,7 @@ impl Indentation {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("{a0 = self.r#type.name()} size={a1 = self.size}");
+		return self.r#type.name() + " size=" + self.size;
 	}
 }
 

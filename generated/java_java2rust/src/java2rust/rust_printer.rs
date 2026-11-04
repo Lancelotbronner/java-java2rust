@@ -12,7 +12,7 @@ pub struct RustPrinter {
 }
 
 impl RustPrinter {
-	pub fn new(indentation: &java::lang::String) -> java2rust::rust_printer::RustPrinter {
+	pub fn new(indentation: &java::lang::String) -> crate::java2rust::rust_printer::RustPrinter {
 		self.indentation = indentation;
 	}
 

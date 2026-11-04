@@ -60,24 +60,24 @@ impl StopWatch {
 	/// Creates a StopWatch.
 	/// @return StopWatch a StopWatch.
 	/// @since 3.10
-	pub fn create() -> org::apache::commons::lang3::time::stop_watch::StopWatch {
+	pub fn create() -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
 		return StopWatch::new();
 	}
 
 	/// Creates and starts a StopWatch.
 	/// @return StopWatch a started StopWatch.
 	/// @since 3.5
-	pub fn create_started() -> org::apache::commons::lang3::time::stop_watch::StopWatch {
+	pub fn create_started() -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
 		/* final */ let sw: StopWatch = StopWatch::new();
 		sw.start()?;
 		return sw;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::time::stop_watch::StopWatch {
+	pub fn new() -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
 		this(null);
 	}
 
-	pub fn new(message: &java::lang::String) -> org::apache::commons::lang3::time::stop_watch::StopWatch {
+	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
 		self.message = message;
 	}
 
@@ -247,7 +247,7 @@ impl StopWatch {
 	/// @return a result from the given Supplier.
 	/// @throws Throwable if the supplier fails.
 	/// @since 3.18.0
-	pub fn get_t<T, E: java::lang::Throwable>(&mut self, supplier: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier) -> T {
+	pub fn get_t<T, E: java::lang::Throwable>(&mut self, supplier: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier) -> T {
 		self.start_resume();
 		let r0 = 'try0: {
 			return match supplier.get() {
@@ -369,7 +369,7 @@ impl StopWatch {
 	/// @param runnable The runnable to {@link FailableRunnable#run()}.
 	/// @throws Throwable Thrown by {@link FailableRunnable#run()}.
 	/// @since 3.18.0
-	pub fn run_t<E: java::lang::Throwable>(&mut self, runnable: &org::apache::commons::lang3::function::failable_runnable::FailableRunnable) /* thrown(E | java.lang.IllegalStateException | java.lang.Throwable) */ {
+	pub fn run_t<E: java::lang::Throwable>(&mut self, runnable: &crate::org::apache::commons::lang3::function::failable_runnable::FailableRunnable) /* thrown(E | java.lang.IllegalStateException | java.lang.Throwable) */ {
 		self.start_resume();
 		let r0 = 'try0: {
 			if let Err(e) = runnable.run() {
@@ -534,7 +534,7 @@ enum State {
 pub struct Split;
 
 impl Split {
-	pub fn new(label: &java::lang::String, duration: &java::time::Duration) -> org::apache::commons::lang3::time::stop_watch::Split {
+	pub fn new(label: &java::lang::String, duration: &java::time::Duration) -> crate::org::apache::commons::lang3::time::stop_watch::Split {
 		super(label, duration);
 	}
 

@@ -43,8 +43,8 @@ use crate::com::github::javaparser::ast::stmt::SwitchEntry::Type;
 /// Token Manager.
 pub struct GeneratedJavaParserTokenManager {
 	tokens: java::util::List,
-	comments_collection: com::github::javaparser::ast::comments::comments_collection::CommentsCollection,
-	home_token: com::github::javaparser::java_token::JavaToken,
+	comments_collection: crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection,
+	home_token: crate::com::github::javaparser::java_token::JavaToken,
 	token_work_stack: java::util::Stack,
 	store_tokens: bool,
 	yield_supported: bool = false,
@@ -57,7 +57,7 @@ pub struct GeneratedJavaParserTokenManager {
 	jjround: i32,
 	jjmatched_pos: i32,
 	jjmatched_kind: i32,
-	input_stream: com::github::javaparser::simple_char_stream::SimpleCharStream,
+	input_stream: crate::com::github::javaparser::simple_char_stream::SimpleCharStream,
 	jjrounds: &[i32] = : [i32; 160] = [0; 160],
 	jjstate_set: &[i32] = : [i32; 2 * 160] = [0; 2 * 160],
 	jjimage: java::lang::StringBuilder,
@@ -81,12 +81,12 @@ impl GeneratedJavaParserTokenManager {
 		unimplemented!();
 	}
 
-	fn get_comments_collection(&self) -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	fn get_comments_collection(&self) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		return self.comments_collection;
 	}
 
 	/* Get the very first token in the file */
-	fn get_home_token(&self) -> com::github::javaparser::java_token::JavaToken {
+	fn get_home_token(&self) -> crate::com::github::javaparser::java_token::JavaToken {
 		return self.home_token;
 	}
 
@@ -104,7 +104,7 @@ impl GeneratedJavaParserTokenManager {
 			self.markdown_comment_tokens.removeFirst();
 		}
 		if !self.markdown_comment_tokens.isEmpty() {
-			let comment: MarkdownComment = com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::create_markdown_comment_from_token_list(self.markdown_comment_tokens)?;
+			let comment: MarkdownComment = crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::create_markdown_comment_from_token_list(self.markdown_comment_tokens)?;
 			self.markdown_comment_tokens.clear();
 			self.expect_markdown_comment = true;
 			self.expect_end_of_markdown_line = false;
@@ -112,7 +112,7 @@ impl GeneratedJavaParserTokenManager {
 		}
 	}
 
-	fn common_token_action(&mut self, token: &mut com::github::javaparser::token::Token) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ {
+	fn common_token_action(&mut self, token: &mut crate::com::github::javaparser::token::Token) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ {
 		// Use an intermediary stack to avoid recursion, see issue 1003
 		loop {
 			self.token_work_stack.push(token);
@@ -153,7 +153,7 @@ impl GeneratedJavaParserTokenManager {
 				// A new line is started, so until a non-whitespace non-line-comment token is processed, expect a new
 				// markdown comment.
 				self.expect_markdown_comment = true;
-			} else if self.expect_markdown_comment && com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::is_markdown_comment_line_candidate(token) {
+			} else if self.expect_markdown_comment && crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::is_markdown_comment_line_candidate(token) {
 				// The next markdown line comment is processed, so add it to the buffer.
 				self.expect_end_of_markdown_line = true;
 				self.markdown_comment_tokens.add(token);
@@ -166,7 +166,7 @@ impl GeneratedJavaParserTokenManager {
 				// else above). This could be a line comment not starting with ///, or a block comment. At this point,
 				// end the markdown comment and handle the other comment separately.
 				self.create_markdown_comment()?;
-				let comment: Comment = com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::create_comment_from_token(token)?;
+				let comment: Comment = crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::create_comment_from_token(token)?;
 				self.comments_collection.add_comment(comment);
 			} else if !TokenTypes.is_whitespace(token.kind) {
 				// Any non-whitespace token ends the markdown comment. If the markdownCommentTokens buffer is empty or
@@ -2736,14 +2736,14 @@ impl GeneratedJavaParserTokenManager {
 						160 => {
 						},
 						39 => {
-							if com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
+							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
 								self.jj_check_n_add_states(0, 3);
 							}
 						},
 						161 => {
 						},
 						54 => {
-							if !com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_3(hi_byte, i1, i2, l1, l2) {
+							if !crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_3(hi_byte, i1, i2, l1, l2) {
 								break;
 							}
 							if kind > 98 {
@@ -2756,7 +2756,7 @@ impl GeneratedJavaParserTokenManager {
 						162 => {
 						},
 						67 => {
-							if !com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_3(hi_byte, i1, i2, l1, l2) {
+							if !crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_3(hi_byte, i1, i2, l1, l2) {
 								break;
 							}
 							if kind > 98 {
@@ -2767,12 +2767,12 @@ impl GeneratedJavaParserTokenManager {
 							}
 						},
 						0 => {
-							if com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_0(hi_byte, i1, i2, l1, l2) {
+							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_0(hi_byte, i1, i2, l1, l2) {
 								if kind > 1 {
 									kind = 1;
 								}
 							}
-							if com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_2(hi_byte, i1, i2, l1, l2) {
+							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_2(hi_byte, i1, i2, l1, l2) {
 								if kind > 98 {
 									kind = 98;
 								}
@@ -2782,12 +2782,12 @@ impl GeneratedJavaParserTokenManager {
 							}
 						},
 						13 => {
-							if com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
+							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
 								self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 14;
 							}
 						},
 						53 => {
-							if !com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_2(hi_byte, i1, i2, l1, l2) {
+							if !crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_2(hi_byte, i1, i2, l1, l2) {
 								break;
 							}
 							if kind > 98 {
@@ -2798,7 +2798,7 @@ impl GeneratedJavaParserTokenManager {
 							}
 						},
 						76 => {
-							if !com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
+							if !crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) {
 								break;
 							}
 							if kind > 5 {
@@ -2807,7 +2807,7 @@ impl GeneratedJavaParserTokenManager {
 							self.jjstate_set[self.jjnew_state_cnt += 1 /* check: UnaryExpr */] = 76;
 						},
 						78 => {
-							if com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) && kind > 6 {
+							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) && kind > 6 {
 								kind = 6;
 							}
 						},
@@ -3078,7 +3078,7 @@ impl GeneratedJavaParserTokenManager {
 						0 => {
 						},
 						1 => {
-							if com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) && kind > 97 {
+							if crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager::jj_can_move_1(hi_byte, i1, i2, l1, l2) && kind > 97 {
 								kind = 97;
 							}
 						},
@@ -3125,7 +3125,7 @@ impl GeneratedJavaParserTokenManager {
 		}
 	}
 
-	fn jj_fill_token(&self) -> com::github::javaparser::token::Token {
+	fn jj_fill_token(&self) -> crate::com::github::javaparser::token::Token {
 		/* final */ let mut t: Token;
 		/* final */ let mut cur_token_image: String;
 		/* final */ let mut begin_line: i32;
@@ -3295,7 +3295,7 @@ impl GeneratedJavaParserTokenManager {
 	}
 
 	/// Get the next Token.
-	pub fn get_next_token(&mut self) -> com::github::javaparser::token::Token {
+	pub fn get_next_token(&mut self) -> crate::com::github::javaparser::token::Token {
 		let mut special_token: Token = null;
 		let mut matched_token: Token;
 		let mut cur_pos: i32 = 0;
@@ -3447,7 +3447,7 @@ impl GeneratedJavaParserTokenManager {
 		}
 	}
 
-	fn skip_lexical_actions(&self, matched_token: &com::github::javaparser::token::Token) {
+	fn skip_lexical_actions(&self, matched_token: &crate::com::github::javaparser::token::Token) {
 		match self.jjmatched_kind {
 			_ => {
 			}
@@ -3467,7 +3467,7 @@ impl GeneratedJavaParserTokenManager {
 		}
 	}
 
-	fn token_lexical_actions(&mut self, matched_token: &mut com::github::javaparser::token::Token) /* thrown(java.lang.IllegalStateException) */ {
+	fn token_lexical_actions(&mut self, matched_token: &mut crate::com::github::javaparser::token::Token) /* thrown(java.lang.IllegalStateException) */ {
 		match self.jjmatched_kind {
 			68 => {
 				self.image.append(self.jjstr_literal_images[68]);
@@ -3525,17 +3525,17 @@ impl GeneratedJavaParserTokenManager {
 		}
 	}
 
-	pub fn new(stream: &com::github::javaparser::simple_char_stream::SimpleCharStream) -> com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
+	pub fn new(stream: &crate::com::github::javaparser::simple_char_stream::SimpleCharStream) -> crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
 		self.input_stream = stream;
 	}
 
-	pub fn new(stream: &com::github::javaparser::simple_char_stream::SimpleCharStream, lex_state: i32) /* thrown(com.github.javaparser.TokenMgrException) */ -> com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
+	pub fn new(stream: &crate::com::github::javaparser::simple_char_stream::SimpleCharStream, lex_state: i32) /* thrown(com.github.javaparser.TokenMgrException) */ -> crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
 		self.re_init(stream);
 		self.switch_to(lex_state)?;
 	}
 
 	/// Reinitialise parser.
-	pub fn re_init(&mut self, stream: &com::github::javaparser::simple_char_stream::SimpleCharStream) {
+	pub fn re_init(&mut self, stream: &crate::com::github::javaparser::simple_char_stream::SimpleCharStream) {
 		self.jjmatched_pos = self.jjnew_state_cnt = 0;
 		self.cur_lex_state = self.default_lex_state;
 		self.input_stream = stream;
@@ -3554,7 +3554,7 @@ impl GeneratedJavaParserTokenManager {
 	}
 
 	/// Reinitialise parser.
-	pub fn re_init(&mut self, stream: &com::github::javaparser::simple_char_stream::SimpleCharStream, lex_state: i32) /* thrown(com.github.javaparser.TokenMgrException) */ {
+	pub fn re_init(&mut self, stream: &crate::com::github::javaparser::simple_char_stream::SimpleCharStream, lex_state: i32) /* thrown(com.github.javaparser.TokenMgrException) */ {
 		self.re_init(stream);
 		self.switch_to(lex_state)?;
 	}
@@ -3562,13 +3562,13 @@ impl GeneratedJavaParserTokenManager {
 	/// Switch to specified lex state.
 	pub fn switch_to(&mut self, lex_state: i32) /* thrown(com.github.javaparser.TokenMgrException) */ {
 		if lex_state >= 4 || lex_state < 0 {
-			return Err(TokenMgrException::new(format!("Error: Ignoring invalid lexical state : {lex_state}. State unchanged."), TokenMgrException.INVALID_LEXICAL_STATE));
+			return Err(TokenMgrException::new("Error: Ignoring invalid lexical state : " + lex_state + ". State unchanged.", TokenMgrException.INVALID_LEXICAL_STATE));
 		}else {self.cur_lex_state = lex_state;
 		}
 	}
 }
 
-impl com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants for GeneratedJavaParserTokenManager {}
+impl crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants for GeneratedJavaParserTokenManager {}
 
 static jjbitVec0: &[i64] = [0x0, 0x0, 0x100000020, 0x0];
 

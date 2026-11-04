@@ -7,17 +7,17 @@ use java::util::Optional;
 pub struct ListReplacementChange {
 	observable_property: ObservableProperty,
 	index: i32,
-	new_value: com::github::javaparser::ast::node::Node,
+	new_value: crate::com::github::javaparser::ast::node::Node,
 }
 
 impl ListReplacementChange {
-	pub fn new(observable_property: &ObservableProperty, index: i32, new_value: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::printer::lexicalpreservation::changes::list_replacement_change::ListReplacementChange {
+	pub fn new(observable_property: &ObservableProperty, index: i32, new_value: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_replacement_change::ListReplacementChange {
 		self.observableProperty = observable_property;
 		self.index = index;
 		self.newValue = new_value;
 	}
 
-	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		if property == self.observable_property {
 			let mut current_raw_value: Object = NoChange::new().get_value(property, node);
 			if current_raw_value instanceof Optional {
@@ -25,7 +25,7 @@ impl ListReplacementChange {
 				current_raw_value = optional.orElse(null);
 			}
 			if !(current_raw_value instanceof NodeList) {
-				return Err(IllegalStateException::new(format!("Expected NodeList, found {a0 = current_raw_value.getClass().getCanonicalName()}")));
+				return Err(IllegalStateException::new("Expected NodeList, found " + current_raw_value.getClass().getCanonicalName()));
 			}
 			let current_node_list: NodeList<Node> = current_raw_value as NodeList<Node>;
 			// Note: When adding to a node list children get assigned the list's parent, thus we must set the list's
@@ -45,4 +45,4 @@ impl ListReplacementChange {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::changes::change::Change for ListReplacementChange {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change for ListReplacementChange {}

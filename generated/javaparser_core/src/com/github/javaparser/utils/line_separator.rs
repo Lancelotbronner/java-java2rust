@@ -35,7 +35,7 @@ impl LineSeparator {
 			LineSeparator::Cr => "CR (\\r)",
 			LineSeparator::Lf => "LF (\\n)",
 			LineSeparator::Crlf => "CRLF (\\r\\n)",
-			LineSeparator::System => format!("SYSTEM : ({a0 = System::getProperty("line.separator").replace("\r", "\\r").replace("\n", "\\n")})"),
+			LineSeparator::System => "SYSTEM : (" + System::getProperty("line.separator").replace("\r", "\\r").replace("\n", "\\n") + ")",
 			LineSeparator::Arbitrary => "ARBITRARY (\\n)",
 			LineSeparator::Mixed => "MIXED",
 			LineSeparator::Unknown => "UNKNOWN",

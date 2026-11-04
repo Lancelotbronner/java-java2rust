@@ -23,10 +23,10 @@ impl InheritanceUtils {
 		if d == 1 {
 			return d;
 		}
-		d += org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils::distance(c_parent, parent);
+		d += crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils::distance(c_parent, parent);
 		return if d > 0 { d + 1 } else { -1 };
 	}
 
-	pub fn new() -> org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {// empty
 	}
 }

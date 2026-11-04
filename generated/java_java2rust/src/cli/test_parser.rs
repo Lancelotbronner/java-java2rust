@@ -21,18 +21,18 @@ use java::util;
 /// /// together with the position of the literal each came from, so a tool can point at — and rewrite —
 /// /// a snippet in its test file.
 pub struct TestParser {
-	parser: com::github::javaparser::java_parser::JavaParser,
+	parser: javaparser_core::com::github::javaparser::java_parser::JavaParser,
 	tests: java::util::List,
 }
 
 impl TestParser {
-	pub fn new(language_level: &LanguageLevel) -> cli::test_parser::TestParser {
+	pub fn new(language_level: &LanguageLevel) -> crate::cli::test_parser::TestParser {
 		let config = ParserConfiguration::new().set_language_level(language_level);
 		self.parser = JavaParser::new(config);
 	}
 
 	/// /// Parses a Java snippet, returning the result (including any problems).
-	pub fn parse(&mut self, java: &java::lang::String) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn parse(&mut self, java: &java::lang::String) -> javaparser_core::com::github::javaparser::parse_result::ParseResult {
 		return self.parser.parse(java)?;
 	}
 
@@ -77,7 +77,7 @@ impl TestParser {
 		let cu: CompilationUnit = result.get_result().get();
 		// Offsets where each line of the file begins, to turn a line:column into an offset in
 		// `contents` — which is what makes a snippet rewritable in place.
-		let line_start: [i32; _] = cli::test_parser::TestParser::line_offsets(contents);
+		let line_start: [i32; _] = crate::cli::test_parser::TestParser::line_offsets(contents);
 		for r#type in cu.get_types() {
 			if !(r#type instanceof ClassOrInterfaceDeclaration) {
 				continue;
@@ -92,9 +92,9 @@ impl TestParser {
 				} {
 					if v.get_initializer().isPresent() {
 						if v.get_initializer().get() instanceof TextBlockLiteralExpr {
-							vars.put(&v.get_name_as_string(), &cli::test_parser::TestParser::snippet(format!("{a0 = t.get_value()}\n"), t, contents, line_start));
+							vars.put(&v.get_name_as_string(), &crate::cli::test_parser::TestParser::snippet(t.get_value() + "\n", t, contents, line_start));
 						}else if v.get_initializer().get() instanceof StringLiteralExpr {
-							vars.put(&v.get_name_as_string(), &cli::test_parser::TestParser::snippet(format!("{a0 = s.get_value()}\n"), s, contents, line_start));
+							vars.put(&v.get_name_as_string(), &crate::cli::test_parser::TestParser::snippet(s.get_value() + "\n", s, contents, line_start));
 						}
 					}
 				}
@@ -107,12 +107,12 @@ impl TestParser {
 					}
 					let call_args: List<Expression> = call.get_arguments();
 					if call_args.size() != 2 {
-						System::err.printf("WARN %s:%d: expected 2 args but got %d", path, &cli::test_parser::TestParser::call_line(call), &call_args.size());
+						System::err.printf("WARN %s:%d: expected 2 args but got %d", path, &crate::cli::test_parser::TestParser::call_line(call), &call_args.size());
 						continue;
 					}
-					let r#where: Where = Where::new(&path.toString(), &cli::test_parser::TestParser::call_line(call), suite, name, k);
-					let java: Snippet = cli::test_parser::TestParser::arg_snippet(&call_args.get(0), r#where, "java", vars, contents, line_start);
-					let rust: Snippet = cli::test_parser::TestParser::arg_snippet(&call_args.get(1), r#where, "rust", vars, contents, line_start);
+					let r#where: Where = Where::new(&path.toString(), &crate::cli::test_parser::TestParser::call_line(call), suite, name, k);
+					let java: Snippet = crate::cli::test_parser::TestParser::arg_snippet(&call_args.get(0), r#where, "java", vars, contents, line_start);
+					let rust: Snippet = crate::cli::test_parser::TestParser::arg_snippet(&call_args.get(1), r#where, "rust", vars, contents, line_start);
 					if java == null || rust == null {
 						continue;
 					}
@@ -126,7 +126,7 @@ impl TestParser {
 
 	/// /// Resolves a call argument to the snippet it holds, following a local variable back to the
 	/// /// literal its value came from.
-	fn arg_snippet(arg: &com::github::javaparser::ast::expr::expression::Expression, r#where: &/* Java */ cli::TestParser::Where /**/, kind: &java::lang::String, vars: &java::util::Map, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
+	fn arg_snippet(arg: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#where: &/* Java */ cli::TestParser::Where /**/, kind: &java::lang::String, vars: &java::util::Map, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
 		if arg instanceof NameExpr {
 			let v: Snippet = vars.get(&n.get_name_as_string());
 			if v == null {
@@ -135,10 +135,10 @@ impl TestParser {
 			return v;
 		}
 		if arg instanceof TextBlockLiteralExpr {
-			return cli::test_parser::TestParser::snippet(format!("{a0 = t.translate_escapes()}\n"), t, contents, line_start);
+			return crate::cli::test_parser::TestParser::snippet(t.translate_escapes() + "\n", t, contents, line_start);
 		}
 		if arg instanceof StringLiteralExpr {
-			return cli::test_parser::TestParser::snippet(format!("{a0 = TextBlockLiteralExpr::new(&s.get_value()).translate_escapes()}\n"), s, contents, line_start);
+			return crate::cli::test_parser::TestParser::snippet(TextBlockLiteralExpr::new(&s.get_value()).translate_escapes() + "\n", s, contents, line_start);
 		}
 		System::err.printf("%s (%s): non-literal arg: %s%n", &r#where.describe(), kind, &arg.getClass().getSimpleName());
 		unimplemented!();
@@ -147,28 +147,28 @@ impl TestParser {
 	/// /// Pairs a snippet with the range its literal occupies in the file: `start` is the offset of the
 	/// /// literal first character, `end` one past the last, so the raw literal with its delimiters is
 	/// /// `contents.substring(start, end)`.
-	fn snippet(text: &java::lang::String, literal: &com::github::javaparser::ast::expr::expression::Expression, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
+	fn snippet(text: &java::lang::String, literal: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
 		let range: Optional<Range> = literal.get_range();
 		if range.isEmpty() {
-			return Snippet::new(&cli::test_parser::TestParser::canonical(text), 0, 0, -1, -1);
+			return Snippet::new(&crate::cli::test_parser::TestParser::canonical(text), 0, 0, -1, -1);
 		}
 		let at: Range = range.get();
-		return Snippet::new(&cli::test_parser::TestParser::canonical(text), at.begin.line, at.begin.column, &cli::test_parser::TestParser::offset(line_start, at.begin), cli::test_parser::TestParser::offset(line_start, at.end) + 1);
+		return Snippet::new(&crate::cli::test_parser::TestParser::canonical(text), at.begin.line, at.begin.column, &crate::cli::test_parser::TestParser::offset(line_start, at.begin), crate::cli::test_parser::TestParser::offset(line_start, at.end) + 1);
 	}
 
 	/// /// A snippet as the tests compare it: trimmed, with exactly one trailing newline. A text block
 	/// /// may already end in a line terminator (or carry trailing indentation), hence the round trip.
 	fn canonical(text: &java::lang::String) -> java::lang::String {
-		return format!("{a0 = text.stripTrailing()}\n");
+		return text.stripTrailing() + "\n";
 	}
 
 	/// /// The offset in the file of a (1-based) line:column position.
-	fn offset(line_start: &[i32], at: &com::github::javaparser::position::Position) -> i32 {
+	fn offset(line_start: &[i32], at: &javaparser_core::com::github::javaparser::position::Position) -> i32 {
 		return line_start[at.line - 1] + at.column - 1;
 	}
 
 	/// /// The line an assertConversion call sits on, for the warnings.
-	fn call_line(call: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> i32 {
+	fn call_line(call: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> i32 {
 		return call.get_range().map(|r| r.begin.line).orElse(0);
 	}
 

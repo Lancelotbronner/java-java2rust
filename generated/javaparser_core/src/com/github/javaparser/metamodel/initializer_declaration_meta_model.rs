@@ -18,13 +18,13 @@ pub struct InitializerDeclarationMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	annotations_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	body_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_static_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_static_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl InitializerDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::initializer_declaration_meta_model::InitializerDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::initializer_declaration_meta_model::InitializerDeclarationMetaModel {
 		super(super_base_node_meta_model, InitializerDeclaration.class, "InitializerDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

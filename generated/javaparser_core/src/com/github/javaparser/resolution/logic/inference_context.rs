@@ -10,17 +10,17 @@ use java::util::stream::Stream;
 /// @author Federico Tomassetti
 pub struct InferenceContext {
 	next_inference_variable_id: i32 = 0,
-	type_solver: com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: crate::com::github::javaparser::resolution::type_solver::TypeSolver,
 	inference_variable_types: java::util::List,
 	inference_variable_type_map: java::util::Map,
 }
 
 impl InferenceContext {
-	pub fn new(type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::logic::inference_context::InferenceContext {
+	pub fn new(type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::logic::inference_context::InferenceContext {
 		self.typeSolver = type_solver;
 	}
 
-	fn inference_variable_type_for_tp(&mut self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {
+	fn inference_variable_type_for_tp(&mut self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {
 		if !self.inference_variable_type_map.containsKey(&tp.get_name()) {
 			let inference_variable_type: InferenceVariableType = InferenceVariableType::new(self.next_inference_variable_id += 1 /* check: UnaryExpr */, self.type_solver);
 			self.inference_variable_types.add(inference_variable_type);
@@ -31,18 +31,18 @@ impl InferenceContext {
 	}
 
 	/// @return the actual with the inference variable inserted
-	pub fn add_pair(&mut self, target: &mut com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &mut com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn add_pair(&mut self, target: &mut crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &mut crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		target = self.place_inference_variables(target)?;
 		actual = self.place_inference_variables(actual)?;
 		self.register_correspondance(target, actual)?;
 		return target;
 	}
 
-	pub fn add_single(&mut self, actual: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn add_single(&mut self, actual: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.place_inference_variables(actual)?;
 	}
 
-	fn register_correspondance(&self, formal_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	fn register_correspondance(&self, formal_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if formal_type.is_reference_type() && actual_type.is_reference_type() {
 			let formal_type_as_reference: ResolvedReferenceType = formal_type.as_reference_type()?;
 			let mut actual_type_as_reference: ResolvedReferenceType = actual_type.as_reference_type()?;
@@ -139,14 +139,14 @@ impl InferenceContext {
 			let formal_type_as_reference: ResolvedReferenceType = formal_type.as_reference_type()?;
 			if formal_type_as_reference.is_java_lang_object() {// nothing to do
 			} else {
-				return Err(UnsupportedOperationException::new(format!("{a0 = formal_type.describe()} {a1 = actual_type.describe()}")));
+				return Err(UnsupportedOperationException::new(formal_type.describe() + " " + actual_type.describe()));
 			}
 		} else {
-			return Err(UnsupportedOperationException::new(format!("{a0 = formal_type.describe()} {a1 = actual_type.describe()}")));
+			return Err(UnsupportedOperationException::new(formal_type.describe() + " " + actual_type.describe()));
 		}
 	}
 
-	fn place_inference_variables(&mut self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn place_inference_variables(&mut self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if r#type.is_wildcard() {
 			if r#type.as_wildcard()?.is_extends() {
 				return ResolvedWildcard::extends_bound(&self.place_inference_variables(&r#type.as_wildcard()?.get_bounded_type()?)?);
@@ -177,7 +177,7 @@ impl InferenceContext {
 		return Err(UnsupportedOperationException::new(&r#type.describe()));
 	}
 
-	pub fn resolve(&self, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn resolve(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if r#type instanceof InferenceVariableType {
 			let inference_variable_type: InferenceVariableType = r#type as InferenceVariableType;
 			return inference_variable_type.equivalent_type()?;

@@ -9,7 +9,7 @@ pub trait FailableDoubleFunction<R, E: java::lang::Throwable> {
 	/// @param <R> Return type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<R, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_double_function::FailableDoubleFunction {
+	fn nop<R, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_double_function::FailableDoubleFunction {
 		return self.NOP;
 	}
 

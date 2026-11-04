@@ -22,17 +22,17 @@ impl GmtTimeZone {
 		return sb.append(('0' + n / 10) as char).append(('0' + n % 10) as char);
 	}
 
-	fn new(negate: bool, hours: i32, minutes: i32) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone {
+	fn new(negate: bool, hours: i32, minutes: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone {
 		if hours >= self.HOURS_PER_DAY {
-			return Err(IllegalArgumentException::new(format!("{hours} hours out of range")));
+			return Err(IllegalArgumentException::new(hours + " hours out of range"));
 		}
 		if minutes >= self.MINUTES_PER_HOUR {
-			return Err(IllegalArgumentException::new(format!("{minutes} minutes out of range")));
+			return Err(IllegalArgumentException::new(minutes + " minutes out of range"));
 		}
 		/* final */ let milliseconds: i32 = (minutes + hours * self.MINUTES_PER_HOUR) * self.MILLISECONDS_PER_MINUTE;
 		self.offset = if negate { -milliseconds } else { milliseconds };
 		// @formatter:off
-		self.zone_id = org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
+		self.zone_id = crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
 	// @formatter:on
 	}
 
@@ -72,7 +72,7 @@ impl GmtTimeZone {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("[GmtTimeZone id=\"{a0 = self.zone_id}\",offset={a1 = self.offset}{a2 = ']'}");
+		return "[GmtTimeZone id=\"" + self.zone_id + "\",offset=" + self.offset + ']';
 	}
 
 	pub fn use_daylight_time(&self) -> bool {

@@ -19,7 +19,7 @@ impl IEEE754rUtils {
 		// Finds and returns max
 		let mut max: f64 = array[0];
 		for j in 1..array.length {
-			max = org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(array[j], max);
+			max = crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(array[j], max);
 		}
 		return max;
 	}
@@ -46,7 +46,7 @@ impl IEEE754rUtils {
 	/// @param c  value 3.
 	/// @return  the largest of the values.
 	pub fn max(a: f64, b: f64, c: f64) -> f64 {
-		return org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(&org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(a, b), c);
+		return crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(&crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(a, b), c);
 	}
 
 	/// Returns the maximum value in an array.
@@ -61,7 +61,7 @@ impl IEEE754rUtils {
 		// Finds and returns max
 		let mut max: f32 = array[0];
 		for j in 1..array.length {
-			max = org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(array[j], max);
+			max = crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(array[j], max);
 		}
 		return max;
 	}
@@ -88,7 +88,7 @@ impl IEEE754rUtils {
 	/// @param c  value 3.
 	/// @return  the largest of the values.
 	pub fn max(a: f32, b: f32, c: f32) -> f32 {
-		return org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(&org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(a, b), c);
+		return crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(&crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::max(a, b), c);
 	}
 
 	/// Returns the minimum value in an array.
@@ -103,7 +103,7 @@ impl IEEE754rUtils {
 		// Finds and returns min
 		let mut min: f64 = array[0];
 		for i in 1..array.length {
-			min = org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(array[i], min);
+			min = crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(array[i], min);
 		}
 		return min;
 	}
@@ -130,7 +130,7 @@ impl IEEE754rUtils {
 	/// @param c  value 3
 	/// @return  the smallest of the values
 	pub fn min(a: f64, b: f64, c: f64) -> f64 {
-		return org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(&org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(a, b), c);
+		return crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(&crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(a, b), c);
 	}
 
 	/// Returns the minimum value in an array.
@@ -145,7 +145,7 @@ impl IEEE754rUtils {
 		// Finds and returns min
 		let mut min: f32 = array[0];
 		for i in 1..array.length {
-			min = org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(array[i], min);
+			min = crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(array[i], min);
 		}
 		return min;
 	}
@@ -172,9 +172,9 @@ impl IEEE754rUtils {
 	/// @param c  value 3.
 	/// @return  the smallest of the values.
 	pub fn min(a: f32, b: f32, c: f32) -> f32 {
-		return org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(&org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(a, b), c);
+		return crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(&crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(a, b), c);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils {// empty
 	}
 }

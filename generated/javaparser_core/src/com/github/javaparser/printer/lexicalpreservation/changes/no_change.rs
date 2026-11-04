@@ -5,7 +5,7 @@ use crate::com::github::javaparser::ast::observer::ObservableProperty;
 pub struct NoChange;
 
 impl NoChange {
-	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		return property.get_raw_value(node)?;
 	}
 
@@ -14,4 +14,4 @@ impl NoChange {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::changes::change::Change for NoChange {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change for NoChange {}

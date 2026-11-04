@@ -18,18 +18,18 @@ use java::util::function::Consumer;
 /// These have two expressions each, one has 1 and 1, the other two and two.
 /// <br>{@code new int[][]{{1, 1}, {2, 2}};}
 /// @author Julio Vilmar Gesser
-pub trait ArrayInitializerExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_values(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_values(&mut self, values: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr;
+pub trait ArrayInitializerExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_values(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_values(&mut self, values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr;
 }
 
 pub struct ArrayInitializerExpr {
-	values: com::github::javaparser::ast::node_list::NodeList,
+	values: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
+impl crate::com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -142,7 +142,7 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -154,7 +154,7 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -184,7 +184,7 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -197,14 +197,14 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr { self.accept(CloneVisitor::new(), null) as ArrayInitializerExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel { JavaParserMetaModel::arrayInitializerExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr { self.accept(CloneVisitor::new(), null) as ArrayInitializerExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel { JavaParserMetaModel::arrayInitializerExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -281,7 +281,7 @@ impl com::github::javaparser::ast::node::Node for ArrayInitializerExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for ArrayInitializerExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for ArrayInitializerExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -289,7 +289,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayInitial
 	fn is_array_creation_expr(&self)nullnull
 	fn as_array_creation_expr(&self)nullnull
 	fn is_array_initializer_expr(&self) -> bool { true }
-	fn as_array_initializer_expr(&self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr { self }
+	fn as_array_initializer_expr(&self) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr { self }
 	fn is_assign_expr(&self)nullnull
 	fn as_assign_expr(&self)nullnull
 	fn is_binary_expr(&self)nullnull
@@ -491,12 +491,12 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayInitial
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr for ArrayInitializerExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_values(&self) -> com::github::javaparser::ast::node_list::NodeList { self.values }
-	fn set_values(&mut self, values: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(values)?;
+impl crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr for ArrayInitializerExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_values(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.values }
+	fn set_values(&mut self, values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(values)?;
 		if values == self.values {
 			return self;
 		}
@@ -511,15 +511,15 @@ impl com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitialize
 }
 
 impl ArrayInitializerExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
 		this(null, NodeList::new());
 	}
 
-	pub fn new(values: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+	pub fn new(values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
 		this(null, values);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, values: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
 		super(token_range);
 		self.set_values(values);
 		self.custom_initialization();
@@ -528,12 +528,12 @@ impl ArrayInitializerExpr {
 
 impl java::lang::Cloneable for ArrayInitializerExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ArrayInitializerExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ArrayInitializerExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ArrayInitializerExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ArrayInitializerExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ArrayInitializerExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ArrayInitializerExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayInitializerExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayInitializerExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayInitializerExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayInitializerExpr {}

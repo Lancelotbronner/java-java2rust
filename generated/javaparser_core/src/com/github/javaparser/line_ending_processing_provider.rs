@@ -6,7 +6,7 @@ use java::util::Optional;
 
 /// {@link Provider} un-escaping unicode escape sequences in the input sequence.
 pub struct LineEndingProcessingProvider {
-	_input: com::github::javaparser::provider::Provider,
+	_input: crate::com::github::javaparser::provider::Provider,
 	_data: &[u16],
 	_len: i32 = 0,
 	_pos: i32 = 0,
@@ -18,11 +18,11 @@ impl LineEndingProcessingProvider {
 
 	const DEFAULT_BUFFER_SIZE: i32 = 2048;
 
-	pub fn new(input: &com::github::javaparser::provider::Provider) -> com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
+	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
 		this(self.DEFAULT_BUFFER_SIZE, input);
 	}
 
-	pub fn new(buffer_size: i32, input: &com::github::javaparser::provider::Provider) -> com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
+	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
 		self._input = input;
 		self._data = : [Option<char>; buffer_size] = [None; buffer_size];
 	}
@@ -100,7 +100,7 @@ impl LineEndingProcessingProvider {
 	}
 }
 
-impl com::github::javaparser::provider::Provider for LineEndingProcessingProvider {}
+impl crate::com::github::javaparser::provider::Provider for LineEndingProcessingProvider {}
 
 impl java::io::Closeable for LineEndingProcessingProvider {}
 

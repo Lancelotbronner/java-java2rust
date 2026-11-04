@@ -37,7 +37,7 @@ impl SerializationUtils {
 		if object == null {
 			unimplemented!();
 		}
-		/* final */ let bais: ByteArrayInputStream = ByteArrayInputStream::new(&org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(object));
+		/* final */ let bais: ByteArrayInputStream = ByteArrayInputStream::new(&crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(object));
 		/* final */ let cls: Class<T> = ObjectUtils::get_class(object);
 		let r0 = 'try0: {
 			{ let r#in: ClassLoaderAwareObjectInputStream = ClassLoaderAwareObjectInputStream::new(bais, &cls.getClassLoader()); // same type as the original serialized object
@@ -70,7 +70,7 @@ impl SerializationUtils {
 	/// @throws SerializationException (runtime) if the serialization fails.
 	pub fn deserialize<T>(object_data: &[i8]) -> T {
 		Objects::requireNonNull(object_data, "objectData");
-		return org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(ByteArrayInputStream::new(object_data))?;
+		return crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(ByteArrayInputStream::new(object_data))?;
 	}
 
 	/// Deserializes an {@link Object} from the specified stream.
@@ -120,7 +120,7 @@ impl SerializationUtils {
 	/// @return the serialized and deserialized object.
 	/// @since 3.3
 	pub fn roundtrip<T: java::io::Serializable>(obj: T) -> T {
-		return org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(&org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj))? as T;
+		return crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(&crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj))? as T;
 	}
 
 	/// Serializes an {@link Object} to a byte array for
@@ -130,7 +130,7 @@ impl SerializationUtils {
 	/// @throws SerializationException (runtime) if the serialization fails.
 	pub fn serialize(obj: &java::io::Serializable) -> &[i8] {
 		/* final */ let baos: ByteArrayOutputStream = ByteArrayOutputStream::new(512);
-		org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj, baos)?;
+		crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj, baos)?;
 		return baos.toByteArray();
 	}
 
@@ -159,7 +159,7 @@ impl SerializationUtils {
 		}
 	}
 
-	pub fn new() -> org::apache::commons::lang3::serialization_utils::SerializationUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::serialization_utils::SerializationUtils {// empty
 	}
 }
 
@@ -178,7 +178,7 @@ struct ClassLoaderAwareObjectInputStream {
 }
 
 impl ClassLoaderAwareObjectInputStream {
-	fn new(r#in: &java::io::InputStream, class_loader: &java::lang::ClassLoader) /* thrown(java.io.IOException) */ -> org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
+	fn new(r#in: &java::io::InputStream, class_loader: &java::lang::ClassLoader) /* thrown(java.io.IOException) */ -> crate::org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
 		super(r#in);
 		self.classLoader = class_loader;
 	}

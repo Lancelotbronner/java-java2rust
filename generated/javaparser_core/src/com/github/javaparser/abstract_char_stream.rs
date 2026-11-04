@@ -71,12 +71,12 @@ impl AbstractCharStream {
 			},
 			'F' => 15,
 			_ => {
-				return Err(IOException::new(format!("Invalid hex char '{c}' (={a0 = c as i32}) provided!")));
+				return Err(IOException::new("Invalid hex char '" + c + "' (=" + c as i32 + ") provided!"));
 			}
 		}
 	}
 
-	pub fn new(n_start_line: i32, n_start_column: i32, n_buffer_size: i32) -> com::github::javaparser::abstract_char_stream::AbstractCharStream {
+	pub fn new(n_start_line: i32, n_start_column: i32, n_buffer_size: i32) -> crate::com::github::javaparser::abstract_char_stream::AbstractCharStream {
 		self.re_init(n_start_line, n_start_column, n_buffer_size);
 	}
 
@@ -312,7 +312,7 @@ impl AbstractCharStream {
 
 	pub fn backup(&mut self, n_amount: i32) /* thrown(java.lang.IllegalStateException) */ {
 		if n_amount > self.bufsize {
-			return Err(IllegalStateException::new(format!("Cannot back {n_amount} chars which is larger than the internal buffer size ({a0 = self.bufsize})")));
+			return Err(IllegalStateException::new("Cannot back " + n_amount + " chars which is larger than the internal buffer size (" + self.bufsize + ")"));
 		}
 		self.in_buf += n_amount;
 		self.bufpos -= n_amount;
@@ -417,4 +417,4 @@ impl AbstractCharStream {
 	}
 }
 
-impl com::github::javaparser::char_stream::CharStream for AbstractCharStream {}
+impl crate::com::github::javaparser::char_stream::CharStream for AbstractCharStream {}

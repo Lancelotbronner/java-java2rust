@@ -28,7 +28,7 @@ impl FormattableUtils {
 	/// @param precision  the precision of the output, see {@link Formattable}.
 	/// @return the {@code formatter} instance, not null.
 	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32) -> java::util::Formatter {
-		return org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', null);
+		return crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', null);
 	}
 
 	/// Handles the common {@link Formattable} operations of truncate-pad-append,
@@ -41,7 +41,7 @@ impl FormattableUtils {
 	/// @param padChar  the pad character to use.
 	/// @return the {@code formatter} instance, not null.
 	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, pad_char: u16) -> java::util::Formatter {
-		return org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, pad_char, null);
+		return crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, pad_char, null);
 	}
 
 	/// Handles the common {@link Formattable} operations of truncate-pad-append.
@@ -80,7 +80,7 @@ impl FormattableUtils {
 	/// empty causes a hard truncation.
 	/// @return the {@code formatter} instance, not null.
 	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, ellipsis: &java::lang::CharSequence) -> java::util::Formatter {
-		return org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', ellipsis)?;
+		return crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', ellipsis)?;
 	}
 
 	/// Gets the default formatted representation of the specified
@@ -91,5 +91,5 @@ impl FormattableUtils {
 		return String::format(self.SIMPLEST_FORMAT, formattable);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::text::formattable_utils::FormattableUtils {}
+	pub fn new() -> crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils {}
 }

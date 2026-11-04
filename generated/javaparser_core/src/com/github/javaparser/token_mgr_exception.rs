@@ -79,7 +79,7 @@ impl TokenMgrException {
 				},
 				_ => {
 					if ch < 0x20 || ch > 0x7e {
-						let s: String = format!("0000{a0 = Integer::toString(ch, 16)}");
+						let s: String = "0000" + Integer::toString(ch, 16);
 						retval.append("\\u").append(&s.substring(s.length() - 4, &s.length()));
 					} else {
 						retval.append(ch);
@@ -103,7 +103,7 @@ impl TokenMgrException {
 	/// Note: You can customize the lexical error message by modifying this method.
 	fn lexical_err(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32) -> java::lang::String {
 		let cur_char1: char = cur_char as char;
-		return (format!("Lexical error at line {error_line}, column {error_column}.  Encountered: {a0 = (if e_o_f_seen { "<EOF> " } else { format!("{a0 = (format!("\"{a0 = com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(&String::valueOf(cur_char1))}\""))} ({cur_char}), ") })}after : \"{a1 = com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(error_after)}\""));
+		return ("Lexical error at line " + error_line + ", column " + error_column + ".  Encountered: " + (if e_o_f_seen { "<EOF> " } else { ("\"" + crate::com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(&String::valueOf(cur_char1)) + "\"") + " (" + cur_char + "), " }) + "after : \"" + crate::com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(error_after) + "\"");
 	}
 
 	/// You can also modify the body of this method to customize your error messages.
@@ -115,15 +115,15 @@ impl TokenMgrException {
 		return super.getMessage();
 	}
 
-	pub fn new() -> com::github::javaparser::token_mgr_exception::TokenMgrException {}
+	pub fn new() -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {}
 
-	pub fn new(message: &java::lang::String, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
+	pub fn new(message: &java::lang::String, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
 		super(message);
 		self.error_code = reason;
 	}
 
-	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32, reason: i32) -> com::github::javaparser::token_mgr_exception::TokenMgrException {
-		this(&com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
+	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
+		this(&crate::com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
 	}
 }
 

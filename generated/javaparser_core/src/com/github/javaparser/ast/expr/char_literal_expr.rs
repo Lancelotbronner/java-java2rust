@@ -18,20 +18,20 @@ use java::util::function::Consumer;
 /// <br>{@code '\177'}
 /// <br>{@code '💩'}
 /// @author Julio Vilmar Gesser
-pub trait CharLiteralExpr: com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait CharLiteralExpr: crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// @return the unescaped value character of this literal
 	fn as_char(&self) -> u16;
 	/// Sets the given char as the literal value
 	/// @param value a char
 	/// @return this expression
-	fn set_char(&mut self, value: u16) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr;
+	fn set_char(&mut self, value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr;
 }
 
 pub struct CharLiteralExpr;
 
-impl com::github::javaparser::ast::node::Node for CharLiteralExpr {
+impl crate::com::github::javaparser::ast::node::Node for CharLiteralExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -175,8 +175,8 @@ impl com::github::javaparser::ast::node::Node for CharLiteralExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr { self.accept(CloneVisitor::new(), null) as CharLiteralExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::char_literal_expr_meta_model::CharLiteralExprMetaModel { JavaParserMetaModel::charLiteralExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr { self.accept(CloneVisitor::new(), null) as CharLiteralExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::char_literal_expr_meta_model::CharLiteralExprMetaModel { JavaParserMetaModel::charLiteralExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -251,7 +251,7 @@ impl com::github::javaparser::ast::node::Node for CharLiteralExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for CharLiteralExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for CharLiteralExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -269,7 +269,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for CharLiteralE
 	fn is_cast_expr(&self)nullnull
 	fn as_cast_expr(&self)nullnull
 	fn is_char_literal_expr(&self) -> bool { true }
-	fn as_char_literal_expr(&self) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr { self }
+	fn as_char_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr { self }
 	fn is_class_expr(&self)nullnull
 	fn as_class_expr(&self)nullnull
 	fn is_conditional_expr(&self)nullnull
@@ -461,57 +461,57 @@ impl com::github::javaparser::ast::expr::expression::Expression for CharLiteralE
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr for CharLiteralExpr {
+impl crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr for CharLiteralExpr {
 	fn get_value(&self)nullnull
 	fn set_value(&mut self, value: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr for CharLiteralExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr for CharLiteralExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// @return the unescaped value character of this literal
 	fn as_char(&self) -> u16 { StringEscapeUtils::unescape_java(value).charAt(0) }
 	/// Sets the given char as the literal value
 	/// @param value a char
 	/// @return this expression
-	fn set_char(&mut self, value: u16) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	fn set_char(&mut self, value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
 		self.value = String::valueOf(value);
 		return self;
 	}
 }
 
 impl CharLiteralExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
 		this(null, "?");
 	}
 
-	pub fn new(value: &java::lang::String) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
 		this(null, value);
 	}
 
-	pub fn new(value: u16) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	pub fn new(value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
 		this(null, &StringEscapeUtils::escape_java(&String::valueOf(value)));
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
 		super(token_range, value);
 		self.custom_initialization();
 	}
 
 	/// Utility method that creates a new StringLiteralExpr. Escapes EOL characters.
-	pub fn escape(string: &java::lang::String) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	pub fn escape(string: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
 		return CharLiteralExpr::new(&Utils::escape_end_of_lines(string));
 	}
 }
 
 impl java::lang::Cloneable for CharLiteralExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for CharLiteralExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for CharLiteralExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for CharLiteralExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for CharLiteralExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for CharLiteralExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for CharLiteralExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CharLiteralExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CharLiteralExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CharLiteralExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CharLiteralExpr {}

@@ -9,7 +9,7 @@ pub trait FailableToIntFunction<T, E: java::lang::Throwable> {
 	/// @param <T> the type of the argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_int_function::FailableToIntFunction {
+	fn nop<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_to_int_function::FailableToIntFunction {
 		return self.NOP;
 	}
 

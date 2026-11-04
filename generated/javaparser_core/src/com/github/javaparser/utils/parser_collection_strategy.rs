@@ -12,23 +12,23 @@ use java::nio::file::attribute::BasicFileAttributes;
 /// Note that any build artifacts will also be detected: jar files in target directories and so on.
 /// Note that if your project has a module-info.java file, ensure that you have set the language level to at least 9.
 pub struct ParserCollectionStrategy {
-	parser_configuration: com::github::javaparser::parser_configuration::ParserConfiguration,
+	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
 }
 
 impl ParserCollectionStrategy {
-	pub fn new() -> com::github::javaparser::utils::parser_collection_strategy::ParserCollectionStrategy {
+	pub fn new() -> crate::com::github::javaparser::utils::parser_collection_strategy::ParserCollectionStrategy {
 		this(ParserConfiguration::new());
 	}
 
-	pub fn new(parser_configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) -> com::github::javaparser::utils::parser_collection_strategy::ParserCollectionStrategy {
+	pub fn new(parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::parser_collection_strategy::ParserCollectionStrategy {
 		self.parserConfiguration = parser_configuration;
 	}
 
-	pub fn get_parser_configuration(&self) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn get_parser_configuration(&self) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		return self.parser_configuration;
 	}
 
-	pub fn collect(&self, path: &java::nio::file::Path) -> com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn collect(&self, path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
 		let project_root: ProjectRoot = ProjectRoot::new(path, self.parser_configuration);
 		let r0 = 'try0: {
 			Files::walkFileTree(path, Anon::new());
@@ -45,7 +45,7 @@ impl ParserCollectionStrategy {
 	}
 }
 
-impl com::github::javaparser::utils::collection_strategy::CollectionStrategy for ParserCollectionStrategy {}
+impl crate::com::github::javaparser::utils::collection_strategy::CollectionStrategy for ParserCollectionStrategy {}
 
 struct Anon;
 

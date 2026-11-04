@@ -4,25 +4,25 @@ use crate::com::github::javaparser::ast::comments::Comment;
 use java::util::Optional;
 
 /// Represent the position of a child node in the NodeText of its parent.
-pub trait ChildTextElement: com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
-	fn get_child(&self) -> com::github::javaparser::ast::node::Node;
-	fn get_node_text_for_wrapped_node(&self) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText;
+pub trait ChildTextElement: crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	fn get_child(&self) -> crate::com::github::javaparser::ast::node::Node;
+	fn get_node_text_for_wrapped_node(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText;
 	fn equals(&self, o: &java::lang::Object) -> bool;
 	fn hash_code(&self) -> i32;
 	fn to_string(&self) -> java::lang::String;
-	fn accept(&self, visitor: &com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor);
+	fn accept(&self, visitor: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor);
 }
 
 pub struct ChildTextElement {
-	child: com::github::javaparser::ast::node::Node,
+	child: crate::com::github::javaparser::ast::node::Node,
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::text_element::TextElement for ChildTextElement {
+impl crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement for ChildTextElement {
 	fn expand(&self) -> java::lang::String { LexicalPreservingPrinter::print(self.child) }
 	fn is_token(&self, token_kind: i32) -> bool { false }
 	fn is_comment_token(&self)nullnull
 	fn r#match(&self, text_element: null)nullnull
-	fn is_node(&self, node: &com::github::javaparser::ast::node::Node) -> bool { node == self.child }
+	fn is_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool { node == self.child }
 	fn is_literal(&self) -> bool { false }
 	fn is_white_space(&self) -> bool { false }
 	fn is_space_or_tab(&self) -> bool { false }
@@ -43,9 +43,9 @@ impl com::github::javaparser::printer::lexicalpreservation::text_element::TextEl
 	fn match_by_range(&self)nullnull
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement for ChildTextElement {
-	fn get_child(&self) -> com::github::javaparser::ast::node::Node { self.child }
-	fn get_node_text_for_wrapped_node(&self) -> com::github::javaparser::printer::lexicalpreservation::node_text::NodeText { LexicalPreservingPrinter::get_or_create_node_text(self.child) }
+impl crate::com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement for ChildTextElement {
+	fn get_child(&self) -> crate::com::github::javaparser::ast::node::Node { self.child }
+	fn get_node_text_for_wrapped_node(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText { LexicalPreservingPrinter::get_or_create_node_text(self.child) }
 	fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
@@ -57,19 +57,19 @@ impl com::github::javaparser::printer::lexicalpreservation::child_text_element::
 		return self.child.equals(that.child);
 	}
 	fn hash_code(&self) -> i32 { self.child.hash_code() }
-	fn to_string(&self) -> java::lang::String { format!("ChildTextElement{{a0 = self.child}{a1 = '}'}") }
-	fn accept(&self, visitor: &com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor) {
+	fn to_string(&self) -> java::lang::String { "ChildTextElement{" + self.child + '}' }
+	fn accept(&self, visitor: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor) {
 		let node_text: NodeText = self.get_node_text_for_wrapped_node();
 		node_text.get_elements().forEach(|element| element.accept(visitor));
 	}
 }
 
 impl ChildTextElement {
-	fn new(child: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement {
+	fn new(child: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement {
 		self.child = child;
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher for ChildTextElement {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher for ChildTextElement {}
 
-impl com::github::javaparser::printer::lexicalpreservation::printable_text_element::PrintableTextElement for ChildTextElement {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::printable_text_element::PrintableTextElement for ChildTextElement {}

@@ -19,13 +19,13 @@ pub struct MutableBoolean {
 impl MutableBoolean {
 	const serialVersionUID: i64 = -4830728138360036487;
 
-	pub fn new() -> org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {}
 
-	pub fn new(value: bool) -> org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
+	pub fn new(value: bool) -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
 		self.value = value;
 	}
 
-	pub fn new(value: &java::lang::Boolean) -> org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
+	pub fn new(value: &java::lang::Boolean) -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
 		self.value = value.booleanValue();
 	}
 
@@ -39,7 +39,7 @@ impl MutableBoolean {
 	/// @param other  the other mutable to compare to, not null
 	/// @return negative if this is less, zero if equal, positive if greater
 	/// where false is less than true
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean) -> i32 {
 		return BooleanUtils::compare(self.value, other.value);
 	}
 
@@ -121,7 +121,7 @@ impl MutableBoolean {
 	}
 }
 
-impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableBoolean {}
+impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableBoolean {}
 
 impl java::util::function::Supplier for MutableBoolean {}
 

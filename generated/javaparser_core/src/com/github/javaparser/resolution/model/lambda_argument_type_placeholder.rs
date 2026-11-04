@@ -9,17 +9,17 @@ pub struct LambdaArgumentTypePlaceholder {
 	pos: i32,
 	parameter_count: java::util::Optional,
 	body_block_has_explicit_non_void_return: java::util::Optional,
-	method: com::github::javaparser::resolution::model::symbol_reference::SymbolReference,
+	method: crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference,
 }
 
 impl LambdaArgumentTypePlaceholder {
-	pub fn new(pos: i32) -> com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
+	pub fn new(pos: i32) -> crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
 		self.pos = pos;
 		self.parameterCount = Optional::empty();
 		self.bodyBlockHasExplicitNonVoidReturn = Optional::empty();
 	}
 
-	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &java::util::Optional) -> com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
+	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &java::util::Optional) -> crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
 		self.pos = pos;
 		self.parameterCount = Optional::of(parameter_count);
 		self.bodyBlockHasExplicitNonVoidReturn = body_block_has_explicit_non_void_return;
@@ -49,13 +49,13 @@ impl LambdaArgumentTypePlaceholder {
 		return false;
 	}
 
-	pub fn set_method(&mut self, method: &com::github::javaparser::resolution::model::symbol_reference::SymbolReference) {
+	pub fn set_method(&mut self, method: &crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference) {
 		self.method = method;
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for LambdaArgumentTypePlaceholder {}
+impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for LambdaArgumentTypePlaceholder {}

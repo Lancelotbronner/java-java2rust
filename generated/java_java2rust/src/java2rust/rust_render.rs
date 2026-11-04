@@ -12,26 +12,26 @@ use java::util::StringJoiner;
 pub struct RustRender;
 
 impl RustRender {
-	pub fn render(item: &java2rust::rust_item::RustItem) -> java::lang::String {
+	pub fn render(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
 		if item.java instanceof ClassOrInterfaceDeclaration {
-			return if d.is_interface() { java2rust::rust_render::RustRender::render_trait(item) } else { java2rust::rust_render::RustRender::render_class(item) };
+			return if d.is_interface() { crate::java2rust::rust_render::RustRender::render_trait(item) } else { crate::java2rust::rust_render::RustRender::render_class(item) };
 		}
 		if item.java instanceof EnumDeclaration {
-			return java2rust::rust_render::RustRender::render_enum(item);
+			return crate::java2rust::rust_render::RustRender::render_enum(item);
 		}
 		if item.java instanceof RecordDeclaration {
-			return java2rust::rust_render::RustRender::render_record(item);
+			return crate::java2rust::rust_render::RustRender::render_record(item);
 		}
 		if item.anon != null {
-			return java2rust::rust_render::RustRender::render_anon(item);
+			return crate::java2rust::rust_render::RustRender::render_anon(item);
 		}
 		return Err(IllegalStateException::new(&"No Java node for item %s".formatted(item.name)));
 	}
 
-	fn render_class(item: &java2rust::rust_item::RustItem) -> java::lang::String {
+	fn render_class(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
 		let info: TypeInfo = item.info;
 		let sb: StringBuilder = StringBuilder::new();
-		sb.append(&java2rust::rust_render::RustRender::comment_prefix(&item.java.get_comment().orElse(null)));
+		sb.append(&crate::java2rust::rust_render::RustRender::comment_prefix(&item.java.get_comment().orElse(null)));
 		if info.ownTrait != null {
 			sb.append(info.ownTrait).append("\n\n");
 		}
@@ -61,18 +61,18 @@ impl RustRender {
 		let globals: List<String> = ArrayList::new();
 		for field in item.statics {
 			if field.isConst {
-				r#impl.add(format!("\t{a0 = RustItem::reindent(&field.to_string())}"));
+				r#impl.add("\t" + RustItem::reindent(&field.to_string()));
 			}else {globals.add(&field.to_string());
 			}
 		}
 		for method in item.methods {
 			// Own-trait instance methods live in the impl-for blocks.
 			if info.ownTrait == null || !(method instanceof MethodInfo && !m.java.is_static()) {
-				r#impl.add(format!("\t{a0 = RustItem::reindent(&method.toString())}"));
+				r#impl.add("\t" + RustItem::reindent(&method.toString()));
 			}
 		}
 		sb.append(r#impl);
-		sb.append(&java2rust::rust_render::RustRender::render_impls(info));
+		sb.append(&crate::java2rust::rust_render::RustRender::render_impls(info));
 		for global in globals {
 			sb.append("\n\n").append(global);
 		}
@@ -81,7 +81,7 @@ impl RustRender {
 
 	/// /// The pre-rendered `impl … for … {}` blocks + problems, `""` when there
 	/// /// are none; the caller-appended prefix is folded in here.
-	fn render_impls(info: &java2rust::type_info::TypeInfo) -> java::lang::String {
+	fn render_impls(info: &crate::java2rust::type_info::TypeInfo) -> java::lang::String {
 		if info.impls.isEmpty() && info.implProblems.isEmpty() {
 			return "";
 		}
@@ -94,20 +94,20 @@ impl RustRender {
 		for problem in info.implProblems {
 			problems.add(problem);
 		}
-		return format!("\n\n{traits}{problems}");
+		return "\n\n" + traits + problems;
 	}
 
-	fn render_trait(item: &java2rust::rust_item::RustItem) -> java::lang::String {
-		return java2rust::rust_render::RustRender::render_trait(item.name, item.visibility, item.info.supertraits, item.info.typeParams, item.fields, item.methods, &item.java.get_comment().orElse(null), false);
+	fn render_trait(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
+		return crate::java2rust::rust_render::RustRender::render_trait(item.name, item.visibility, item.info.supertraits, item.info.typeParams, item.fields, item.methods, &item.java.get_comment().orElse(null), false);
 	}
 
 	/// /// Shared by interface items and the pre-rendered own-trait of classes
 	/// /// (which renders bodyless, without the class comment).
-	fn render_trait(name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/, supertraits: &java::util::List, type_params: &java::util::List, fields: &java::util::List, methods: &java::util::List, comment: &com::github::javaparser::ast::comments::comment::Comment, class_trait: bool) -> java::lang::String {
+	fn render_trait(name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/, supertraits: &java::util::List, type_params: &java::util::List, fields: &java::util::List, methods: &java::util::List, comment: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment, class_trait: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		// Class traits do not repeat the class comment.
 		if !class_trait {
-			sb.append(&java2rust::rust_render::RustRender::comment_prefix(comment));
+			sb.append(&crate::java2rust::rust_render::RustRender::comment_prefix(comment));
 		}
 		sb.append(visibility);
 		sb.append("trait ");
@@ -148,10 +148,10 @@ impl RustRender {
 		return sb.toString();
 	}
 
-	fn render_enum(item: &java2rust::rust_item::RustItem) -> java::lang::String {
+	fn render_enum(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
 		let info: TypeInfo = item.info;
 		let sb: StringBuilder = StringBuilder::new();
-		sb.append(&java2rust::rust_render::RustRender::comment_prefix(&item.java.get_comment().orElse(null)));
+		sb.append(&crate::java2rust::rust_render::RustRender::comment_prefix(&item.java.get_comment().orElse(null)));
 		sb.append(item.visibility);
 		sb.append("enum ");
 		sb.append(item.name);
@@ -173,7 +173,7 @@ impl RustRender {
 		let impl_entries: List<String> = ArrayList::new();
 		if has_args {
 			for i in 0..item.fields.size() {
-				impl_entries.add(&java2rust::rust_render::RustRender::accessor(item, info, &item.fields.get(i), i));
+				impl_entries.add(&crate::java2rust::rust_render::RustRender::accessor(item, info, &item.fields.get(i), i));
 			}
 		}
 		if emit_methods {
@@ -195,10 +195,10 @@ impl RustRender {
 			sb.append('\n');
 		}
 		sb.append('}');
-		let r#impl: StringJoiner = StringJoiner::new("\n\n", format!("\n\nimpl {a0 = item.name} {\n"), "\n}");
+		let r#impl: StringJoiner = StringJoiner::new("\n\n", "\n\nimpl " + item.name + " {\n", "\n}");
 		r#impl.setEmptyValue("");
 		for entry in impl_entries {
-			r#impl.add(format!("\t{a0 = RustItem::reindent(entry)}"));
+			r#impl.add("\t" + RustItem::reindent(entry));
 		}
 		sb.append(r#impl);
 		return sb.toString();
@@ -206,7 +206,7 @@ impl RustRender {
 
 	/// /// WS7: constructor fields move out of the enum body into a match-based
 	/// /// accessor (`pub fn code(self) -> i32 { match self { … } }`).
-	fn accessor(item: &java2rust::rust_item::RustItem, info: &java2rust::type_info::TypeInfo, field: &java2rust::field_info::FieldInfo, index: i32) -> java::lang::String {
+	fn accessor(item: &crate::java2rust::rust_item::RustItem, info: &crate::java2rust::type_info::TypeInfo, field: &crate::java2rust::field_info::FieldInfo, index: i32) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append("pub fn ").append(field.name).append("(self) -> ").append(if field.rustType != null { field.rustType } else { "/* Java */" }).append(" {\n");
 		sb.append("\tmatch self {\n");
@@ -219,7 +219,7 @@ impl RustRender {
 		return sb.toString();
 	}
 
-	fn render_record(item: &java2rust::rust_item::RustItem) -> java::lang::String {
+	fn render_record(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
 		let info: TypeInfo = item.info;
 		let sb: StringBuilder = StringBuilder::new();
 		// No comment on records (parity with the old RustRecord rendering).
@@ -245,7 +245,7 @@ impl RustRender {
 		for field in item.statics {
 			// D-CONST: only a `const` may be declared inside `impl`.
 			if field.isConst {
-				r#impl.add(format!("\t{a0 = field.to_string().replace("\n", "\n\t")}"));
+				r#impl.add("\t" + field.to_string().replace("\n", "\n\t"));
 			}else {globals.add(&field.to_string());
 			}
 		}
@@ -253,7 +253,7 @@ impl RustRender {
 			r#impl.add(&method.toString());
 		}
 		sb.append(r#impl);
-		sb.append(&java2rust::rust_render::RustRender::render_impls(info));
+		sb.append(&crate::java2rust::rust_render::RustRender::render_impls(info));
 		for global in globals {
 			sb.append("\n\n").append(global);
 		}
@@ -263,23 +263,23 @@ impl RustRender {
 	/// /// D-T12-2: an anonymous class expression flattened to a top-level
 	/// /// `struct Anon;` plus an inherent `impl` block. The base type's hierarchy
 	/// /// and interfaces are not modeled (no traits or impl-for blocks).
-	fn render_anon(item: &java2rust::rust_item::RustItem) -> java::lang::String {
+	fn render_anon(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new("struct ").append(item.name).append(";\n");
 		if item.methods.isEmpty() {
 			return sb.toString();
 		}
 		let r#impl: StringJoiner = StringJoiner::new("\n\n", &"\nimpl %s {\n".formatted(item.name), "\n}");
 		for method in item.methods {
-			r#impl.add(format!("\t{a0 = RustItem::reindent(&method.toString())}"));
+			r#impl.add("\t" + RustItem::reindent(&method.toString()));
 		}
 		sb.append(r#impl);
 		return sb.toString();
 	}
 
-	fn comment_prefix(comment: &com::github::javaparser::ast::comments::comment::Comment) -> java::lang::String {
+	fn comment_prefix(comment: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment) -> java::lang::String {
 		let rendered: String = Java2Rust::render_comment(comment)?;
-		return if rendered.isEmpty() { "" } else { format!("{rendered}\n") };
+		return if rendered.isEmpty() { "" } else { rendered + "\n" };
 	}
 
-	fn new() -> java2rust::rust_render::RustRender {}
+	fn new() -> crate::java2rust::rust_render::RustRender {}
 }

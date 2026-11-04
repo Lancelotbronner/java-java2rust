@@ -4,16 +4,16 @@ use java::util::Map;
 use java::util::function::Function;
 
 pub struct LazyType {
-	concrete: com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	concrete: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	provider: java::util::function::Function,
 }
 
 impl LazyType {
-	pub fn new(provider: &java::util::function::Function) -> com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType {
+	pub fn new(provider: &java::util::function::Function) -> crate::com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType {
 		self.provider = provider;
 	}
 
-	pub fn get_type(&mut self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if self.concrete == null {
 			self.concrete = self.provider.apply(null);
 		}
@@ -56,19 +56,19 @@ impl LazyType {
 		return self.get_type().is_wildcard();
 	}
 
-	pub fn as_array_type(&mut self) -> com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
+	pub fn as_array_type(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
 		return self.get_type().as_array_type()?;
 	}
 
-	pub fn as_reference_type(&mut self) -> com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn as_reference_type(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		return self.get_type().as_reference_type()?;
 	}
 
-	pub fn as_type_parameter(&mut self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	pub fn as_type_parameter(&mut self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
 		return self.get_type().as_type_parameter()?;
 	}
 
-	pub fn as_type_variable(&mut self) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
+	pub fn as_type_variable(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
 		return self.get_type().as_type_variable()?;
 	}
 
@@ -76,7 +76,7 @@ impl LazyType {
 		return self.get_type().as_primitive()?;
 	}
 
-	pub fn as_wildcard(&mut self) -> com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	pub fn as_wildcard(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
 		return self.get_type().as_wildcard()?;
 	}
 
@@ -84,17 +84,17 @@ impl LazyType {
 		return self.get_type().describe();
 	}
 
-	pub fn replace_type_variables(&mut self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&mut self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.get_type().replace_type_variables(tp, replaced, inferred_types);
 	}
 
-	pub fn replace_type_variables(&mut self, tp: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&mut self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.get_type().replace_type_variables(tp, replaced);
 	}
 
-	pub fn is_assignable_by(&mut self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&mut self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		return self.get_type().is_assignable_by(other);
 	}
 }
 
-impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for LazyType {}
+impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for LazyType {}

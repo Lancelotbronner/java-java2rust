@@ -26,7 +26,7 @@
 /// You can modify this class to customize your error reporting
 /// mechanisms so long as you retain the public fields.
 pub struct ParseException {
-	current_token: com::github::javaparser::token::Token,
+	current_token: crate::com::github::javaparser::token::Token,
 	expected_token_sequences: &[&[i32]],
 	token_image: &[java::lang::String],
 }
@@ -36,22 +36,22 @@ impl ParseException {
 
 	const EOL: java::lang::String = "\n";
 
-	pub fn new(current_token_val: &com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> com::github::javaparser::parse_exception::ParseException {
+	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> crate::com::github::javaparser::parse_exception::ParseException {
 		this(current_token_val, expected_token_sequences_val, token_image_val, null);
 	}
 
-	pub fn new(current_token_val: &com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> com::github::javaparser::parse_exception::ParseException {
-		super(&com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name));
+	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
+		super(&crate::com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name));
 		self.current_token = current_token_val;
 		self.expected_token_sequences = expected_token_sequences_val;
 		self.token_image = token_image_val;
 	}
 
-	pub fn new() -> com::github::javaparser::parse_exception::ParseException {
+	pub fn new() -> crate::com::github::javaparser::parse_exception::ParseException {
 		super();
 	}
 
-	pub fn new(message: &java::lang::String) -> com::github::javaparser::parse_exception::ParseException {
+	pub fn new(message: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
 		super(message);
 	}
 
@@ -67,7 +67,7 @@ impl ParseException {
 	/// due to a parse error, and you do not catch it (it gets thrown
 	/// from the parser) the correct error message
 	/// gets displayed.
-	fn _initialise(current_token: &com::github::javaparser::token::Token, expected_token_sequences: &[&[i32]], token_image: &[java::lang::String], lexical_state_name: &java::lang::String) -> java::lang::String {
+	fn _initialise(current_token: &crate::com::github::javaparser::token::Token, expected_token_sequences: &[&[i32]], token_image: &[java::lang::String], lexical_state_name: &java::lang::String) -> java::lang::String {
 		let expected: StringBuilder = StringBuilder::new();
 		let mut max_size: i32 = 0;
 		let sorted_options: TreeSet<String> = TreeSet<String>::new();
@@ -87,7 +87,7 @@ impl ParseException {
 		let mut tok: Token = current_token.next;
 		for i in 0..max_size {
 			let token_text: String = tok.image;
-			let escaped_token_text: String = com::github::javaparser::parse_exception::ParseException::add_escapes(token_text);
+			let escaped_token_text: String = crate::com::github::javaparser::parse_exception::ParseException::add_escapes(token_text);
 			if i != 0 {
 				sb.append(' ');
 			}
@@ -98,7 +98,7 @@ impl ParseException {
 			sb.append(" \"");
 			sb.append(escaped_token_text);
 			sb.append("\"");
-			sb.append(format!(" {a0 = token_image[tok.kind]}"));
+			sb.append(" " + token_image[tok.kind]);
 			tok = tok.next;
 		}
 		sb.append(self.EOL).append(self.INDENT).append("at line ").append(current_token.next.beginLine).append(", column ").append(current_token.next.beginColumn);
@@ -152,8 +152,8 @@ impl ParseException {
 				},
 				_ => {
 					if ch < 0x20 || ch > 0x7e {
-						let s: String = format!("0000{a0 = Integer::toString(ch, 16)}");
-						retval.append(format!("\\u{a0 = s.substring(s.length() - 4, &s.length())}"));
+						let s: String = "0000" + Integer::toString(ch, 16);
+						retval.append("\\u" + s.substring(s.length() - 4, &s.length()));
 					} else {
 						retval.append(ch);
 					}

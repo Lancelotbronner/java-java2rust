@@ -19,7 +19,7 @@ use java::util::StringJoiner;
 /// /// from) the item's Java AST node. Computed once by {@link #analyze} and
 /// /// rendered later by {@link RustRender}.
 pub struct TypeInfo {
-	typarams: java2rust::rust_ty_params::RustTyParams,
+	typarams: crate::java2rust::rust_ty_params::RustTyParams,
 	own_trait: java::lang::String,
 	own_trait_methods: java::util::List,
 	trait_impls: java::util::List,
@@ -35,14 +35,14 @@ pub struct TypeInfo {
 
 impl TypeInfo {
 	/// /// Registers an enum constant (unit variant) with its constructor args.
-	pub fn constant(&self, name: &java::lang::String, args: &com::github::javaparser::ast::node_list::NodeList) {
+	pub fn constant(&self, name: &java::lang::String, args: &javaparser_core::com::github::javaparser::ast::node_list::NodeList) {
 		self.constants.add(&Java2Rust::to_pascal_case(name));
 		self.constant_args.add(args);
 	}
 
 	/// /// Runs this item's type-level analysis. The item's statics, methods,
 	/// /// and fields must have been analyzed already.
-	pub fn analyze(&mut self, item: &java2rust::rust_item::RustItem, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		if item.java instanceof ClassOrInterfaceDeclaration {
 			if d.is_interface() {
 				self.analyze_interface(item, d, transpiler);
@@ -56,7 +56,7 @@ impl TypeInfo {
 	}
 
 	/// /// Instance (non-static) declared methods.
-	fn instance_methods(item: &java2rust::rust_item::RustItem) -> java::util::List {
+	fn instance_methods(item: &crate::java2rust::rust_item::RustItem) -> java::util::List {
 		let list: List<MethodInfo> = ArrayList::new();
 		for m in item.methods {
 			if m instanceof MethodInfo && !rm.java.is_static() {
@@ -67,48 +67,48 @@ impl TypeInfo {
 	}
 
 	/// /// The superclass chain, nearest first (`java.lang.Object` excluded).
-	fn supers(decl: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
+	fn supers(decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
 		let list: List<RustItem> = ArrayList::new();
-		let mut sup: Optional<ResolvedClassDeclaration> = java2rust::type_info::TypeInfo::superclass(decl);
+		let mut sup: Optional<ResolvedClassDeclaration> = crate::java2rust::type_info::TypeInfo::superclass(decl);
 		while sup.isPresent() && !sup.get().get_qualified_name().equals("java.lang.Object") {
 			let item: RustItem = transpiler.registry.item(&sup.get().get_id());
 			if !(item != null && item.java instanceof ClassOrInterfaceDeclaration) || d.is_interface() {
 				break;
 			}
 			list.add(item);
-			sup = java2rust::type_info::TypeInfo::superclass(&sup.get());
+			sup = crate::java2rust::type_info::TypeInfo::superclass(&sup.get());
 		}
 		return list;
 	}
 
 	/// /// The direct superclass declaration (`java.lang.Object` may still match).
-	fn superclass(c: &com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
+	fn superclass(c: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
 		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| d instanceof ResolvedClassDeclaration);
 	}
 
 	/// /// D-T12-1: true for member (in a class/enum/record body) or local
 	/// /// (in a method body) class declarations — i.e. not a top-level decl.
-	fn nested(d: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) -> bool {
+	fn nested(d: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) -> bool {
 		return !(d.get_parent_node().orElse(null) instanceof CompilationUnit);
 	}
 
 	/// /// True if some other class in the same package extends this one (transitively).
-	fn extended_by(&self, item: &java2rust::rust_item::RustItem, transpiler: &java2rust::java_transpiler::JavaTranspiler) -> bool {
+	fn extended_by(&self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> bool {
 		for other in item.module.items() {
 			if other == item {
 				continue;
 			}
 			if other.java instanceof ClassOrInterfaceDeclaration && !d.is_interface() {
 				// does not count as a subclass.
-				if java2rust::type_info::TypeInfo::nested(d) {
+				if crate::java2rust::type_info::TypeInfo::nested(d) {
 					continue;
 				}
-				let mut sup: Optional<ResolvedClassDeclaration> = java2rust::type_info::TypeInfo::superclass(&other.resolved.as_class()?);
+				let mut sup: Optional<ResolvedClassDeclaration> = crate::java2rust::type_info::TypeInfo::superclass(&other.resolved.as_class()?);
 				while sup.isPresent() {
 					if sup.get().get_id().equals(&item.id()) {
 						return true;
 					}
-					sup = java2rust::type_info::TypeInfo::superclass(&sup.get());
+					sup = crate::java2rust::type_info::TypeInfo::superclass(&sup.get());
 				}
 			}
 		}
@@ -117,10 +117,10 @@ impl TypeInfo {
 
 	/// /// The methods that form a class's own trait: its declared instance
 	/// /// methods that do not override a superclass method.
-	fn own_trait_methods(c: &java2rust::rust_item::RustItem, chain: &java::util::List) -> java::util::List {
+	fn own_trait_methods(c: &crate::java2rust::rust_item::RustItem, chain: &java::util::List) -> java::util::List {
 		let list: List<MethodInfo> = ArrayList::new();
-		for m in java2rust::type_info::TypeInfo::instance_methods(c) {
-			let r#override: bool = chain.stream().anyMatch(|s| java2rust::type_info::TypeInfo::instance_methods(s).stream().anyMatch(|p| p.java.get_name_as_string().equals(&m.java.get_name_as_string())));
+		for m in crate::java2rust::type_info::TypeInfo::instance_methods(c) {
+			let r#override: bool = chain.stream().anyMatch(|s| crate::java2rust::type_info::TypeInfo::instance_methods(s).stream().anyMatch(|p| p.java.get_name_as_string().equals(&m.java.get_name_as_string())));
 			if !r#override {
 				list.add(m);
 			}
@@ -131,18 +131,18 @@ impl TypeInfo {
 	/// /// D-T9-1: emit `trait <Name>` when the class declares instance methods and
 	/// /// participates in a hierarchy (extends, or is extended); plus one
 	/// /// `impl <T> for <This>` block per trait in the chain + the own trait.
-	fn analyze_trait(&mut self, item: &java2rust::rust_item::RustItem, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze_trait(&mut self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		// enclosing-class hierarchy is dropped (no own trait, no impl-for).
-		if java2rust::type_info::TypeInfo::nested(item.java as ClassOrInterfaceDeclaration) {
+		if crate::java2rust::type_info::TypeInfo::nested(item.java as ClassOrInterfaceDeclaration) {
 			return;
 		}
-		let supers: List<RustItem> = java2rust::type_info::TypeInfo::supers(&item.resolved.as_class()?, transpiler);
-		let own: List<MethodInfo> = java2rust::type_info::TypeInfo::own_trait_methods(item, supers);
-		if java2rust::type_info::TypeInfo::instance_methods(item).isEmpty() || (supers.isEmpty() && !self.extended_by(item, transpiler)?) {
+		let supers: List<RustItem> = crate::java2rust::type_info::TypeInfo::supers(&item.resolved.as_class()?, transpiler);
+		let own: List<MethodInfo> = crate::java2rust::type_info::TypeInfo::own_trait_methods(item, supers);
+		if crate::java2rust::type_info::TypeInfo::instance_methods(item).isEmpty() || (supers.isEmpty() && !self.extended_by(item, transpiler)?) {
 			return;
 		}
 		// Supertraits: the direct superclass only, and only if it has instance methods.
-		if !supers.isEmpty() && !java2rust::type_info::TypeInfo::instance_methods(&supers.get(0)).isEmpty() {
+		if !supers.isEmpty() && !crate::java2rust::type_info::TypeInfo::instance_methods(&supers.get(0)).isEmpty() {
 			self.supertraits.add(&supers.get(0).impl_path());
 		}
 		self.ownTraitMethods.addAll(own);
@@ -153,33 +153,33 @@ impl TypeInfo {
 		let chain: List<RustItem> = ArrayList::new(supers);
 		Collections::reverse(chain);
 		for a in chain {
-			let methods: List<MethodInfo> = java2rust::type_info::TypeInfo::own_trait_methods(a, &java2rust::type_info::TypeInfo::supers(&a.resolved.as_class()?, transpiler));
+			let methods: List<MethodInfo> = crate::java2rust::type_info::TypeInfo::own_trait_methods(a, &crate::java2rust::type_info::TypeInfo::supers(&a.resolved.as_class()?, transpiler));
 			if !methods.isEmpty() {
-				self.trait_impls.add(&java2rust::type_info::TypeInfo::impl_for(a, item, methods, supers));
+				self.trait_impls.add(&crate::java2rust::type_info::TypeInfo::impl_for(a, item, methods, supers));
 			}
 		}
-		self.trait_impls.add(&java2rust::type_info::TypeInfo::impl_for(item, item, own, supers));
+		self.trait_impls.add(&crate::java2rust::type_info::TypeInfo::impl_for(item, item, own, supers));
 	}
 
 	/// /// One `impl <T> for <S>` block; each trait method is resolved to the
 	/// /// nearest override in this class's chain.
-	fn impl_for(trait_owner: &java2rust::rust_item::RustItem, item: &java2rust::rust_item::RustItem, trait_methods: &java::util::List, supers: &java::util::List) -> java::lang::String {
+	fn impl_for(trait_owner: &crate::java2rust::rust_item::RustItem, item: &crate::java2rust::rust_item::RustItem, trait_methods: &java::util::List, supers: &java::util::List) -> java::lang::String {
 		let body: StringJoiner = StringJoiner::new("\n", &"impl %s for %s {\n".formatted(&trait_owner.impl_path(), item.name), "\n}");
 		for m in trait_methods {
-			body.add(format!("\t{a0 = RustItem::reindent(&java2rust::type_info::TypeInfo::nearest(m, item, supers).to_impl_method())}"));
+			body.add("\t" + RustItem::reindent(&crate::java2rust::type_info::TypeInfo::nearest(m, item, supers).to_impl_method()));
 		}
 		return body.toString();
 	}
 
 	/// /// The nearest non-static declared version of a method in this class's chain.
-	fn nearest(m: &java2rust::method_info::MethodInfo, item: &java2rust::rust_item::RustItem, supers: &java::util::List) -> java2rust::method_info::MethodInfo {
+	fn nearest(m: &crate::java2rust::method_info::MethodInfo, item: &crate::java2rust::rust_item::RustItem, supers: &java::util::List) -> crate::java2rust::method_info::MethodInfo {
 		let java_name: String = m.java.get_name_as_string();
-		let r#self: MethodInfo = java2rust::type_info::TypeInfo::find(item, java_name);
+		let r#self: MethodInfo = crate::java2rust::type_info::TypeInfo::find(item, java_name);
 		if r#self != null {
 			return r#self;
 		}
 		for s in supers {
-			let p: MethodInfo = java2rust::type_info::TypeInfo::find(s, java_name);
+			let p: MethodInfo = crate::java2rust::type_info::TypeInfo::find(s, java_name);
 			if p != null {
 				return p;
 			}
@@ -187,8 +187,8 @@ impl TypeInfo {
 		return m;
 	}
 
-	fn find(c: &java2rust::rust_item::RustItem, java_name: &java::lang::String) -> java2rust::method_info::MethodInfo {
-		for m in java2rust::type_info::TypeInfo::instance_methods(c) {
+	fn find(c: &crate::java2rust::rust_item::RustItem, java_name: &java::lang::String) -> crate::java2rust::method_info::MethodInfo {
+		for m in crate::java2rust::type_info::TypeInfo::instance_methods(c) {
 			if m.java.get_name_as_string().equals(java_name) {
 				return m;
 			}
@@ -196,7 +196,7 @@ impl TypeInfo {
 		unimplemented!();
 	}
 
-	fn analyze_class(&mut self, item: &java2rust::rust_item::RustItem, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze_class(&mut self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		self.typarams.analyze(&item.resolved.as_class()?, transpiler);
 		self.analyze_trait(item, transpiler)?;
 		let r0 = 'try0: {
@@ -215,7 +215,7 @@ impl TypeInfo {
 		}
 	}
 
-	fn analyze_record(&mut self, item: &java2rust::rust_item::RustItem, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze_record(&mut self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		// Note: As records cannot implement interfaces this is expected to always be null
 		self.typarams.analyze(&item.resolved.as_record()?, transpiler);
 		let interfaces: List<ResolvedReferenceType> = item.resolved.as_record()?.get_all_interfaces();
@@ -226,7 +226,7 @@ impl TypeInfo {
 
 	/// /// Resolves implemented interfaces to pre-rendered `impl … for … {}`
 	/// /// blocks; unresolvable ones are recorded as problems.
-	fn analyze_impls(&mut self, item: &java2rust::rust_item::RustItem, implemented: &java::util::List, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze_impls(&mut self, item: &crate::java2rust::rust_item::RustItem, implemented: &java::util::List, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		if implemented == null {
 			return;
 		}
@@ -252,7 +252,7 @@ impl TypeInfo {
 		}
 	}
 
-	fn analyze_enum(&self, item: &java2rust::rust_item::RustItem, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	fn analyze_enum(&self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for args in self.constant_args {
 			let rendered: List<String> = ArrayList::new();
 			for arg in args {
@@ -262,7 +262,7 @@ impl TypeInfo {
 		}
 	}
 
-	fn analyze_interface(&self, item: &java2rust::rust_item::RustItem, decl: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze_interface(&self, item: &crate::java2rust::rust_item::RustItem, decl: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		// Supertraits from the `extends` clause.
 		for t in decl.get_extended_types() {
 			let r0 = 'try0: {

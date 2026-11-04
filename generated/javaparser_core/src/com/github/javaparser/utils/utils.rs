@@ -72,7 +72,7 @@ impl Utils {
 
 	/// @deprecated use screamingToCamelCase
 	pub fn to_camel_case(original: &java::lang::String) -> java::lang::String {
-		return com::github::javaparser::utils::utils::Utils::screaming_to_camel_case(original);
+		return crate::com::github::javaparser::utils::utils::Utils::screaming_to_camel_case(original);
 	}
 
 	/// Transform a string to the camel case conversion.
@@ -82,7 +82,7 @@ impl Utils {
 		let sb: StringBuilder = StringBuilder::new();
 		let parts: [String; _] = original.toLowerCase().split("_");
 		for i in 0..parts.length {
-			sb.append(if i == 0 { parts[i] } else { com::github::javaparser::utils::utils::Utils::capitalize(parts[i]) });
+			sb.append(if i == 0 { parts[i] } else { crate::com::github::javaparser::utils::utils::Utils::capitalize(parts[i]) });
 		}
 		return sb.toString();
 	}
@@ -122,12 +122,12 @@ impl Utils {
 
 	/// Capitalizes the first character in the string.
 	pub fn capitalize(s: &java::lang::String) -> java::lang::String {
-		return com::github::javaparser::utils::utils::Utils::string_transformer(s, "capitalize", String::toUpperCase)?;
+		return crate::com::github::javaparser::utils::utils::Utils::string_transformer(s, "capitalize", String::toUpperCase)?;
 	}
 
 	/// Lower-cases the first character in the string.
 	pub fn decapitalize(s: &java::lang::String) -> java::lang::String {
-		return com::github::javaparser::utils::utils::Utils::string_transformer(s, "decapitalize", String::toLowerCase)?;
+		return crate::com::github::javaparser::utils::utils::Utils::string_transformer(s, "decapitalize", String::toLowerCase)?;
 	}
 
 	fn string_transformer(s: &java::lang::String, operation_description: &java::lang::String, transformation: &java::util::function::Function) -> java::lang::String {
@@ -168,7 +168,7 @@ impl Utils {
 
 	/// Like {@link List#set(int, Object)} at {@link List#indexOf(Object)}, but using ==, not equals.
 	pub fn replace_element_by_object_identity<E>(list: &java::util::List, old_object: E, new_object: E) {
-		let index: i32 = com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, old_object);
+		let index: i32 = crate::com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, old_object);
 		if index == -1 {
 			return;
 		}
@@ -177,7 +177,7 @@ impl Utils {
 
 	/// Like {@link List#remove(Object)}, but using ==, not equals.
 	pub fn remove_element_by_object_identity<E>(list: &java::util::List, o: E) {
-		let index: i32 = com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, o);
+		let index: i32 = crate::com::github::javaparser::utils::utils::Utils::index_of_element_by_object_identity(list, o);
 		if index == -1 {
 			return;
 		}
@@ -207,7 +207,7 @@ impl Utils {
 
 	/// @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
 	pub fn normalize_eol_in_text_block(content: &java::lang::String, desired_end_of_line_character: &LineSeparator) -> java::lang::String {
-		return com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(content, &desired_end_of_line_character.as_raw_string());
+		return crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(content, &desired_end_of_line_character.as_raw_string());
 	}
 
 	/// @return the filename with the last "." and everything following it removed.
@@ -228,7 +228,7 @@ impl Utils {
 	}
 
 	/// Checks, if the parent is a unary expression with a minus operator. Used to check for negative literals.
-	pub fn has_unary_minus_as_parent(n: &com::github::javaparser::ast::node::Node) -> bool {
+	pub fn has_unary_minus_as_parent(n: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		return n.get_parent_node().filter(|parent| parent instanceof UnaryExpr).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == UnaryExpr::Operator::MINUS).orElse(false);
 	}
 }

@@ -42,7 +42,7 @@ impl RuntimeEnvironment {
 	/// @return whether we are running in a container like Docker or Podman. Never null.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
 	pub fn in_container() -> java::lang::Boolean {
-		return org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::in_container(StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::in_container(StringUtils::EMPTY);
 	}
 
 	/// Tests whether we are running in a container like Docker or Podman.
@@ -74,11 +74,11 @@ impl RuntimeEnvironment {
 	/// @return Whether we are running in a container like Docker or Podman.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
 	fn in_container(dir_prefix: &java::lang::String) -> bool {
-		/* final */ let value: String = org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::read_file(format!("{dir_prefix}/proc/1/environ"), "container");
+		/* final */ let value: String = crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::read_file(dir_prefix + "/proc/1/environ", "container");
 		if value != null {
 			return !value.isEmpty();
 		}
-		return org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::file_exists(format!("{dir_prefix}/.dockerenv")) || org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::file_exists(format!("{dir_prefix}/run/.containerenv"));
+		return crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::file_exists(dir_prefix + "/.dockerenv") || crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::file_exists(dir_prefix + "/run/.containerenv");
 	}
 
 	/// Tests whether the {@code /proc/N/environ} file at the given path string contains a specific line prefix.
@@ -91,7 +91,7 @@ impl RuntimeEnvironment {
 			/* final */ let content: String = String::new(bytes, &Charset::defaultCharset());
 			// Split by null byte character
 			/* final */ let lines: [String; _] = content.split(&String::valueOf(CharUtils::NUL));
-			/* final */ let prefix: String = format!("{key}=");
+			/* final */ let prefix: String = key + "=";
 			// @formatter:off
 			return Arrays::stream(lines).filter(|line| line.startsWith(prefix)).map(|line| line.split("=", 2)).map(|key_value| key_value[1]).findFirst().orElse(null);
 			break 'try0 Ok(());
@@ -110,6 +110,6 @@ impl RuntimeEnvironment {
 		}
 	}
 
-	pub fn new() -> org::apache::commons::lang3::runtime_environment::RuntimeEnvironment {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment {// empty
 	}
 }

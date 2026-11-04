@@ -21,7 +21,7 @@ pub struct IntegerLiteralExprMetaModel {
 }
 
 impl IntegerLiteralExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel {
 		super(super_base_node_meta_model, IntegerLiteralExpr.class, "IntegerLiteralExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

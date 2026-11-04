@@ -62,22 +62,22 @@ impl ExtendedMessageFormat {
 
 	const QUOTE: u16 = '\'';
 
-	pub fn new(pattern: &java::lang::String) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String) -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		this(pattern, &Locale::getDefault());
 	}
 
-	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		this(pattern, locale, null);
 	}
 
-	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale, registry: &java::util::Map) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale, registry: &java::util::Map) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		super(self.EMPTY_PATTERN);
 		self.setLocale(&LocaleUtils::to_locale(locale));
 		self.registry = registry;
 		self.apply_pattern(pattern)?;
 	}
 
-	pub fn new(pattern: &java::lang::String, registry: &java::util::Map) -> org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
+	pub fn new(pattern: &java::lang::String, registry: &java::util::Map) -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		this(pattern, &Locale::getDefault(), registry);
 	}
 
@@ -103,7 +103,7 @@ impl ExtendedMessageFormat {
 			}
 			self.next(pos);
 		}
-		return Err(IllegalArgumentException::new(format!("Unterminated quoted string at position {start}")));
+		return Err(IllegalArgumentException::new("Unterminated quoted string at position " + start));
 	}
 
 	/// Apply the specified pattern.
@@ -146,7 +146,7 @@ impl ExtendedMessageFormat {
 					Validate::is_true(found_formats.size() == fmt_count)?;
 					Validate::is_true(found_descriptions.size() == fmt_count)?;
 					if c[pos.getIndex()] != self.END_FE {
-						return Err(IllegalArgumentException::new(format!("Unreadable format element at position {start}")));
+						return Err(IllegalArgumentException::new("Unreadable format element at position " + start));
 					}
 				},
 				// falls-through
@@ -309,7 +309,7 @@ impl ExtendedMessageFormat {
 				self.next(pos);
 			}
 		}
-		return Err(IllegalArgumentException::new(format!("Unterminated format element at position {start}")));
+		return Err(IllegalArgumentException::new("Unterminated format element at position " + start));
 	}
 
 	/// Reads the argument index from the current format element
@@ -353,9 +353,9 @@ impl ExtendedMessageFormat {
 			}
 		}
 		if error {
-			break 'try0 Err(IllegalArgumentException::new(format!("Invalid format argument index at position {start}: {a0 = pattern.substring(start, &pos.getIndex())}")));
+			break 'try0 Err(IllegalArgumentException::new("Invalid format argument index at position " + start + ": " + pattern.substring(start, &pos.getIndex())));
 		}
-		return Err(IllegalArgumentException::new(format!("Unterminated format element at position {start}")));
+		return Err(IllegalArgumentException::new("Unterminated format element at position " + start));
 	}
 
 	/// Consume whitespace from the current parse position.

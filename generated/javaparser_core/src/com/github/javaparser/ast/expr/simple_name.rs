@@ -15,11 +15,11 @@ use crate::com::github::javaparser::metamodel::SimpleNameMetaModel;
 /// A name that consists of a single identifier.
 /// In other words: it.does.NOT.contain.dots.
 /// @see Name
-pub trait SimpleName: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait SimpleName: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_identifier(&self) -> java::lang::String;
-	fn set_identifier(&mut self, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn set_identifier(&mut self, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 	fn as_string(&self) -> java::lang::String;
 }
 
@@ -27,7 +27,7 @@ pub struct SimpleName {
 	identifier: java::lang::String,
 }
 
-impl com::github::javaparser::ast::node::Node for SimpleName {
+impl crate::com::github::javaparser::ast::node::Node for SimpleName {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -171,8 +171,8 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.accept(CloneVisitor::new(), null) as SimpleName }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::simple_name_meta_model::SimpleNameMetaModel { JavaParserMetaModel::simpleNameMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.accept(CloneVisitor::new(), null) as SimpleName }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::simple_name_meta_model::SimpleNameMetaModel { JavaParserMetaModel::simpleNameMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -247,12 +247,12 @@ impl com::github::javaparser::ast::node::Node for SimpleName {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::simple_name::SimpleName for SimpleName {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::simple_name::SimpleName for SimpleName {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_identifier(&self) -> java::lang::String { self.identifier }
-	fn set_identifier(&mut self, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
+	fn set_identifier(&mut self, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
+		crate::com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
 		if identifier.equals(self.identifier) {
 			return self;
 		}
@@ -264,31 +264,31 @@ impl com::github::javaparser::ast::expr::simple_name::SimpleName for SimpleName 
 }
 
 impl SimpleName {
-	pub fn new() -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
 		this(null, "empty");
 	}
 
-	pub fn new(identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	pub fn new(identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
 		this(null, identifier);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
 		super(token_range);
 		self.set_identifier(identifier);
 		self.custom_initialization();
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier for SimpleName {}
+impl crate::com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier for SimpleName {}
 
 impl java::lang::Cloneable for SimpleName {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for SimpleName {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for SimpleName {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for SimpleName {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for SimpleName {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for SimpleName {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for SimpleName {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for SimpleName {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for SimpleName {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for SimpleName {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for SimpleName {}

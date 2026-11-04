@@ -61,27 +61,27 @@ use crate::org::apache::commons::lang3::tuple::Pair;
 /// @see ContextedException
 /// @since 3.0
 pub struct ContextedRuntimeException {
-	exception_context: org::apache::commons::lang3::exception::exception_context::ExceptionContext,
+	exception_context: crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext,
 }
 
 impl ContextedRuntimeException {
 	const serialVersionUID: i64 = 20110706;
 
-	pub fn new() -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn new() -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
-	pub fn new(message: &java::lang::String) -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		super(message);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		super(message, cause);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, context: &mut org::apache::commons::lang3::exception::exception_context::ExceptionContext) -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, context: &mut crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		super(message, cause);
 		if context == null {
 			context = DefaultExceptionContext::new();
@@ -89,7 +89,7 @@ impl ContextedRuntimeException {
 		self.exception_context = context;
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		super(cause);
 		self.exception_context = DefaultExceptionContext::new();
 	}
@@ -104,7 +104,7 @@ impl ContextedRuntimeException {
 	/// @param label  a textual label associated with information, {@code null} not recommended
 	/// @param value  information needed to understand exception, may be {@code null}
 	/// @return {@code this}, for method chaining, not {@code null}
-	pub fn add_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn add_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		self.exception_context.add_context_value(label, value);
 		return self;
 	}
@@ -159,12 +159,12 @@ impl ContextedRuntimeException {
 	/// @param label  a textual label associated with information, {@code null} not recommended
 	/// @param value  information needed to understand exception, may be {@code null}
 	/// @return {@code this}, for method chaining, not {@code null}
-	pub fn set_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
+	pub fn set_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
 		self.exception_context.set_context_value(label, value);
 		return self;
 	}
 }
 
-impl org::apache::commons::lang3::exception::exception_context::ExceptionContext for ContextedRuntimeException {}
+impl crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext for ContextedRuntimeException {}
 
 impl java::io::Serializable for ContextedRuntimeException {}

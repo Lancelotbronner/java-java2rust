@@ -18,13 +18,13 @@ pub struct InstanceOfExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	expression_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	pattern_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	expression_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	pattern_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl InstanceOfExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::instance_of_expr_meta_model::InstanceOfExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::instance_of_expr_meta_model::InstanceOfExprMetaModel {
 		super(super_base_node_meta_model, InstanceOfExpr.class, "InstanceOfExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

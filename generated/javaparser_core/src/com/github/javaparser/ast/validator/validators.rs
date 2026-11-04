@@ -9,7 +9,7 @@ pub struct Validators {
 }
 
 impl Validators {
-	pub fn new(validators: &[com::github::javaparser::ast::validator::validator::Validator]) -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn new(validators: &[crate::com::github::javaparser::ast::validator::validator::Validator]) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		self.validators.addAll(&Arrays::asList(validators));
 	}
 
@@ -17,31 +17,31 @@ impl Validators {
 		return self.validators;
 	}
 
-	pub fn remove(&self, validator: &com::github::javaparser::ast::validator::validator::Validator) -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn remove(&self, validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		if !self.validators.remove(validator) {
 			return Err(AssertionError::new("Trying to remove a validator that isn't there."));
 		}
 		return self;
 	}
 
-	pub fn replace(&self, old_validator: &com::github::javaparser::ast::validator::validator::Validator, new_validator: &com::github::javaparser::ast::validator::validator::Validator) -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn replace(&self, old_validator: &crate::com::github::javaparser::ast::validator::validator::Validator, new_validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		self.remove(old_validator)?;
 		self.add(new_validator);
 		return self;
 	}
 
-	pub fn add(&self, new_validator: &com::github::javaparser::ast::validator::validator::Validator) -> com::github::javaparser::ast::validator::validators::Validators {
+	pub fn add(&self, new_validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		self.validators.add(new_validator);
 		return self;
 	}
 
-	pub fn accept(&self, node: &com::github::javaparser::ast::node::Node, problem_reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	pub fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		self.validators.forEach(|v| v.accept(node, problem_reporter));
 	}
 }
 
-impl com::github::javaparser::ast::validator::validator::Validator for Validators {}
+impl crate::com::github::javaparser::ast::validator::validator::Validator for Validators {}
 
-impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Validators {}
+impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Validators {}
 
 impl java::util::function::BiConsumer for Validators {}

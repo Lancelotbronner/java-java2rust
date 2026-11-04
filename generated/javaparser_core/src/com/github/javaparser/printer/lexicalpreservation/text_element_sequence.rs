@@ -103,7 +103,7 @@ pub trait TextElementSequence {
 	/// Equivalent to {@code findFirst(e -> Objects.equals(e, element))}.
 	/// @param element the element to search for (may be null)
 	/// @return the first occurrence index, or -1 if not found
-	fn index_of(&self, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn index_of(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
 		return self.find_first(|e| Objects::equals(e, element));
 	}
 
@@ -111,7 +111,7 @@ pub trait TextElementSequence {
 	/// Equivalent to {@code findLast(e -> Objects.equals(e, element))}.
 	/// @param element the element to search for (may be null)
 	/// @return the last occurrence index, or -1 if not found
-	fn last_index_of(&self, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn last_index_of(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
 		return self.find_last(|e| Objects::equals(e, element));
 	}
 
@@ -120,7 +120,7 @@ pub trait TextElementSequence {
 	/// @param fromIndex the starting index (inclusive)
 	/// @param element the element to search for (may be null)
 	/// @return the next occurrence index, or -1 if not found
-	fn index_of(&self, from_index: i32, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn index_of(&self, from_index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
 		return self.find_next(from_index, |e| Objects::equals(e, element));
 	}
 
@@ -129,7 +129,7 @@ pub trait TextElementSequence {
 	/// @param fromIndex the starting index (inclusive)
 	/// @param element the element to search for (may be null)
 	/// @return the previous occurrence index, or -1 if not found
-	fn last_index_of(&self, from_index: i32, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn last_index_of(&self, from_index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
 		return self.find_previous(from_index, |e| Objects::equals(e, element));
 	}
 
@@ -156,7 +156,7 @@ pub trait TextElementSequence {
 	/// @param element element to insert
 	/// @throws IndexOutOfBoundsException if index is out of range
 	/// @throws NullPointerException if element is null
-	fn insert(&self, index: i32, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement);
+	fn insert(&self, index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement);
 
 	/// Inserts all elements at the specified index.
 	/// <b>WARNING:</b> Caller must adjust subsequent indices manually.
@@ -184,7 +184,7 @@ pub trait TextElementSequence {
 	/// @param index the index
 	/// @return the element at that position
 	/// @throws IndexOutOfBoundsException if index is out of range
-	fn get(&self, index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement;
+	fn get(&self, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement;
 
 	/// Checks if the index is valid (0 <= index < size).
 	/// @param index the index to check
@@ -215,11 +215,11 @@ pub trait TextElementSequence {
 	/// @param fromIndex the starting position
 	/// @return an iterator with position tracking
 	/// @throws IndexOutOfBoundsException if fromIndex is out of range
-	fn iterator(&self, from_index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator;
+	fn iterator(&self, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator;
 
 	/// Returns an iterator starting at index 0.
 	/// @return an iterator from the beginning
-	fn iterator(&self) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	fn iterator(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
 		return self.iterator(0);
 	}
 

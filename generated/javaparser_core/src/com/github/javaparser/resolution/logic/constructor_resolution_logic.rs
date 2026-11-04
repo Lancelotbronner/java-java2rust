@@ -15,20 +15,20 @@ use java::util::stream::Collectors;
 pub struct ConstructorResolutionLogic;
 
 impl ConstructorResolutionLogic {
-	fn group_variadic_param_values(arguments_types: &java::util::List, start_variadic: i32, variadic_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
+	fn group_variadic_param_values(arguments_types: &java::util::List, start_variadic: i32, variadic_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
 		let res: List<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
 		let variadic_values: List<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
 		if variadic_values.isEmpty() {
 			// TODO if there are no variadic values we should default to the bound of the formal type
 			res.add(variadic_type);
 		} else {
-			let component_type: ResolvedType = com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_common_type(variadic_values)?;
+			let component_type: ResolvedType = crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_common_type(variadic_values)?;
 			res.add(ResolvedArrayType::new(component_type));
 		}
 		return res;
 	}
 
-	fn find_common_type(variadic_values: &java::util::List) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn find_common_type(variadic_values: &java::util::List) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if variadic_values.isEmpty() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -36,11 +36,11 @@ impl ConstructorResolutionLogic {
 		return variadic_values.get(0);
 	}
 
-	pub fn is_applicable(constructor: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
-		return com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(constructor, arguments_types, type_solver, false);
+	pub fn is_applicable(constructor: &crate::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: &java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> bool {
+		return crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(constructor, arguments_types, type_solver, false);
 	}
 
-	fn is_applicable(constructor: &com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: &mut java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, with_wildcard_tolerance: bool) -> bool {
+	fn is_applicable(constructor: &crate::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration, arguments_types: &mut java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver, with_wildcard_tolerance: bool) -> bool {
 		if constructor.has_variadic_parameter() {
 			let pos: i32 = constructor.get_number_of_params() - 1;
 			if constructor.get_number_of_params() == arguments_types.size() {
@@ -55,7 +55,7 @@ impl ConstructorResolutionLogic {
 						if actual_type.is_array() && expected_type.is_assignable_by(&actual_type.as_array_type()?.get_component_type()) {
 							arguments_types.set(pos, &actual_type.as_array_type()?.get_component_type());
 						} else {
-							arguments_types = com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::group_variadic_param_values(arguments_types, pos, &constructor.get_last_param()?.get_type())?;
+							arguments_types = crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::group_variadic_param_values(arguments_types, pos, &constructor.get_last_param()?.get_type())?;
 						}
 					}
 				}
@@ -64,7 +64,7 @@ impl ConstructorResolutionLogic {
 				if pos > arguments_types.size() {
 					return false;
 				}
-				arguments_types = com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::group_variadic_param_values(arguments_types, pos, &constructor.get_last_param()?.get_type())?;
+				arguments_types = crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::group_variadic_param_values(arguments_types, pos, &constructor.get_last_param()?.get_type())?;
 			}
 		}
 		if constructor.get_number_of_params() != arguments_types.size() {
@@ -111,16 +111,16 @@ impl ConstructorResolutionLogic {
 	/// @param argumentsTypes
 	/// @param typeSolver
 	/// @return
-	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let res: SymbolReference<ResolvedConstructorDeclaration> = com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_most_applicable(constructors, arguments_types, type_solver, false)?;
+	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+		let res: SymbolReference<ResolvedConstructorDeclaration> = crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_most_applicable(constructors, arguments_types, type_solver, false)?;
 		if res.is_solved() {
 			return res;
 		}
-		return com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_most_applicable(constructors, arguments_types, type_solver, true)?;
+		return crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::find_most_applicable(constructors, arguments_types, type_solver, true)?;
 	}
 
-	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let applicable_constructors: List<ResolvedConstructorDeclaration> = constructors.stream().filter(|m| com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(m, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
+	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+		let applicable_constructors: List<ResolvedConstructorDeclaration> = constructors.stream().filter(|m| crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(m, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
 		if applicable_constructors.isEmpty() {
 			return SymbolReference::unsolved();
 		}
@@ -149,7 +149,7 @@ impl ConstructorResolutionLogic {
 					if MethodResolutionLogic::is_exact_match(other, arguments_types) {
 						winning_candidate = other;
 					} else {
-						return Err(MethodAmbiguityException::new(format!("Ambiguous constructor call: cannot find a most applicable constructor: {winning_candidate}, {other}")));
+						return Err(MethodAmbiguityException::new("Ambiguous constructor call: cannot find a most applicable constructor: " + winning_candidate + ", " + other));
 					}
 				}
 			}

@@ -60,7 +60,7 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 /// </p>
 /// @param <T> the type of the object managed by this initializer class
 /// @since 3.0
-pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
+pub trait BackgroundInitializer: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
 	/// The external executor service for executing tasks.
 	/// A reference to the executor service that is actually used.
 	/// Stores the handle to the background task.
@@ -142,14 +142,14 @@ pub trait BackgroundInitializer: org::apache::commons::lang3::concurrent::abstra
 }
 
 pub struct BackgroundInitializer<T> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 	external_executor: java::util::concurrent::ExecutorService,
 	executor: java::util::concurrent::ExecutorService,
 	future: java::util::concurrent::Future,
 }
 
-impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for BackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for BackgroundInitializer {
 	/// Calls the closer with the manager object.
 	/// @throws ConcurrentException Thrown by the closer.
 	/// @since 3.14.0
@@ -235,7 +235,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 	}
 }
 
-impl org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for BackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for BackgroundInitializer {
 	/// The external executor service for executing tasks.
 	/// A reference to the executor service that is actually used.
 	/// Stores the handle to the background task.
@@ -372,40 +372,40 @@ impl<T> BackgroundInitializer {
 	/// @param <T> the type of object to build.
 	/// @return a new builder.
 	/// @since 3.14.0
-	pub fn builder<T>() -> org::apache::commons::lang3::concurrent::background_initializer::Builder {
+	pub fn builder<T>() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
 		return Builder::new();
 	}
 
-	fn new() -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		this(null);
 	}
 
-	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		self.set_external_executor(exec)?;
 	}
 
-	fn new(initializer: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		super(initializer, closer);
 		self.set_external_executor(exec)?;
 	}
 }
 
-impl<T> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for BackgroundInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for BackgroundInitializer<T> {}
 
-impl<T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for BackgroundInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for BackgroundInitializer<T> {}
 
 /// Builds a new instance.
 /// @param <T> The type of results supplied by this builder.
 /// @param <I> The type of the initializer managed by this builder.
 /// @since 3.14.0
 pub struct Builder<I, T> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 	external_executor: java::util::concurrent::ExecutorService,
 }
 
 impl<I, T> Builder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::background_initializer::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {// empty
 	}
 
 	pub fn get(&self) -> I {
@@ -416,20 +416,20 @@ impl<I, T> Builder {
 	/// @see org.apache.commons.lang3.concurrent.BackgroundInitializer#setExternalExecutor(ExecutorService)
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @return {@code this} instance.
-	pub fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::background_initializer::Builder {
+	pub fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
 		self.externalExecutor = external_executor;
 		return self.as_this();
 	}
 }
 
-impl<I, T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}
+impl<I, T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}
 
 struct InitializationTask {
 	exec_finally: java::util::concurrent::ExecutorService,
 }
 
 impl InitializationTask {
-	fn new(exec: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::background_initializer::InitializationTask {
+	fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::background_initializer::InitializationTask {
 		self.exec_finally = exec;
 	}
 

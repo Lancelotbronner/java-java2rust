@@ -18,21 +18,21 @@ use java::util::function::Consumer;
 
 /// A typecast. The (long) in {@code (long)15}
 /// @author Julio Vilmar Gesser
-pub trait CastExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn set_expression(&mut self, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr;
-	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::cast_expr::CastExpr;
+pub trait CastExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_expression(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn get_type(&self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn set_expression(&mut self, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr;
 }
 
 pub struct CastExpr {
-	r#type: com::github::javaparser::ast::type::type::Type,
-	expression: com::github::javaparser::ast::expr::expression::Expression,
+	r#type: crate::com::github::javaparser::ast::type::type::Type,
+	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 
-impl com::github::javaparser::ast::node::Node for CastExpr {
+impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -149,7 +149,7 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -186,14 +186,14 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::cast_expr::CastExpr { self.accept(CloneVisitor::new(), null) as CastExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel { JavaParserMetaModel::castExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr { self.accept(CloneVisitor::new(), null) as CastExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel { JavaParserMetaModel::castExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -272,7 +272,7 @@ impl com::github::javaparser::ast::node::Node for CastExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for CastExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for CastExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -288,7 +288,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for CastExpr {
 	fn is_boolean_literal_expr(&self)nullnull
 	fn as_boolean_literal_expr(&self)nullnull
 	fn is_cast_expr(&self) -> bool { true }
-	fn as_cast_expr(&self) -> com::github::javaparser::ast::expr::cast_expr::CastExpr { self }
+	fn as_cast_expr(&self) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr { self }
 	fn is_char_literal_expr(&self)nullnull
 	fn as_char_literal_expr(&self)nullnull
 	fn is_class_expr(&self)nullnull
@@ -482,13 +482,13 @@ impl com::github::javaparser::ast::expr::expression::Expression for CastExpr {
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_expression(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.expression }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
-	fn set_expression(&mut self, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(expression)?;
+impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_expression(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.expression }
+	fn get_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self.r#type }
+	fn set_expression(&mut self, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(expression)?;
 		if expression == self.expression {
 			return self;
 		}
@@ -500,8 +500,8 @@ impl com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
 		self.set_as_parent_node_of(expression);
 		return self;
 	}
-	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
 		if r#type == self.type {
 			return self;
 		}
@@ -516,15 +516,15 @@ impl com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
 }
 
 impl CastExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
 		this(null, ClassOrInterfaceType::new(), NameExpr::new());
 	}
 
-	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new(r#type: &crate::com::github::javaparser::ast::type::type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
 		this(null, r#type, expression);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, r#type: &com::github::javaparser::ast::type::type::Type, expression: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::type::type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
 		super(token_range);
 		self.set_type(r#type);
 		self.set_expression(expression);
@@ -532,18 +532,18 @@ impl CastExpr {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_type::NodeWithType for CastExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_type::NodeWithType for CastExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_expression::NodeWithExpression for CastExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_expression::NodeWithExpression for CastExpr {}
 
 impl java::lang::Cloneable for CastExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for CastExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for CastExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for CastExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for CastExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for CastExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for CastExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CastExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CastExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CastExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CastExpr {}

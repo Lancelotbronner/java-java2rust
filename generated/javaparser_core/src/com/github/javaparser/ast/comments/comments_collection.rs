@@ -11,9 +11,9 @@ pub struct CommentsCollection {
 }
 
 impl CommentsCollection {
-	pub fn new() -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {}
+	pub fn new() -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {}
 
-	pub fn new(comments_to_copy: &java::util::Collection) -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn new(comments_to_copy: &java::util::Collection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		self.comments.addAll(comments_to_copy);
 	}
 
@@ -29,11 +29,11 @@ impl CommentsCollection {
 		return self.comments.stream().filter(|comment| comment instanceof JavadocComment).map(|comment| comment as JavadocComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
 	}
 
-	pub fn add_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) {
+	pub fn add_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.comments.add(comment);
 	}
 
-	pub fn contains(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	pub fn contains(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		if !comment.has_range() {
 			return false;
 		}
@@ -59,13 +59,13 @@ impl CommentsCollection {
 		return self.comments.size();
 	}
 
-	pub fn minus(&self, other: &com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn minus(&self, other: &crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		let result: CommentsCollection = CommentsCollection::new();
 		result.comments.addAll(&self.comments.stream().filter(|comment| !other.contains(comment)).collect(&Collectors::toList()));
 		return result;
 	}
 
-	pub fn copy(&self) -> com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn copy(&self) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		return CommentsCollection::new(self.comments);
 	}
 }

@@ -57,17 +57,17 @@ impl<L> EventListenerSupport {
 	/// {@code null}.
 	/// @throws IllegalArgumentException if {@code listenerInterface} is
 	/// not an interface.
-	pub fn create<T>(listener_interface: &java::lang::Class) -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
+	pub fn create<T>(listener_interface: &java::lang::Class) -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
 		return EventListenerSupport::new(listener_interface);
 	}
 
-	fn new() -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {}
+	fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {}
 
-	pub fn new(listener_interface: &java::lang::Class) -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
+	pub fn new(listener_interface: &java::lang::Class) -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
 		this(listener_interface, &Thread::currentThread().getContextClassLoader());
 	}
 
-	pub fn new(listener_interface: &java::lang::Class, class_loader: &java::lang::ClassLoader) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
+	pub fn new(listener_interface: &java::lang::Class, class_loader: &java::lang::ClassLoader) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
 		this();
 		Objects::requireNonNull(listener_interface, "listenerInterface");
 		Objects::requireNonNull(class_loader, "classLoader");
@@ -197,15 +197,15 @@ impl<L> java::io::Serializable for EventListenerSupport<L> {}
 
 /// Invokes listeners through {@link #invoke(Object, Method, Object[])} in the order added to the underlying {@link List}.
 struct ProxyInvocationHandler {
-	handler: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	handler: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 }
 
 impl ProxyInvocationHandler {
-	pub fn new() -> org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
+	pub fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
 		this(ExceptionUtils::rethrow);
 	}
 
-	pub fn new(handler: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
+	pub fn new(handler: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
 		self.handler = Objects::requireNonNull(handler);
 	}
 

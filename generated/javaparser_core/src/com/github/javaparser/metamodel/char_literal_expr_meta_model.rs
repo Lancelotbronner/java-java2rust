@@ -21,7 +21,7 @@ pub struct CharLiteralExprMetaModel {
 }
 
 impl CharLiteralExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::char_literal_expr_meta_model::CharLiteralExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::char_literal_expr_meta_model::CharLiteralExprMetaModel {
 		super(super_base_node_meta_model, CharLiteralExpr.class, "CharLiteralExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

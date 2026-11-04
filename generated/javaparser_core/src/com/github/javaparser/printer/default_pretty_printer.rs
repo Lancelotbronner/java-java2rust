@@ -6,7 +6,7 @@ use java::util::function::Function;
 
 /// Pretty printer for AST nodes.
 pub struct DefaultPrettyPrinter {
-	configuration: com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
+	configuration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
 	visitor_factory: java::util::function::Function,
 }
 
@@ -16,19 +16,19 @@ impl DefaultPrettyPrinter {
 		return |config| DefaultPrettyPrinterVisitor::new(config, SourcePrinter::new(config));
 	}
 
-	fn create_default_configuration() -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	fn create_default_configuration() -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
 		return DefaultPrinterConfiguration::new();
 	}
 
-	pub fn new() -> com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		this(&com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_configuration());
+	pub fn new() -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
+		this(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_configuration());
 	}
 
-	pub fn new(configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		this(&com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_visitor(), configuration);
+	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
+		this(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_visitor(), configuration);
 	}
 
-	pub fn new(visitor_factory: &java::util::function::Function, configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
+	pub fn new(visitor_factory: &java::util::function::Function, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
 		self.configuration = configuration;
 		self.visitorFactory = visitor_factory;
 	}
@@ -38,19 +38,19 @@ impl DefaultPrettyPrinter {
 	/*
 	     * Returns the Printer configuration
 	     */
-	pub fn get_configuration(&self) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn get_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
 		return self.configuration;
 	}
 
 	/*
 	     * set or update the PrettyPrinter configuration
 	     */
-	pub fn set_configuration(&mut self, configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::printer::Printer {
+	pub fn set_configuration(&mut self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::printer::Printer {
 		self.configuration = configuration;
 		return self;
 	}
 
-	pub fn print(&self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn print(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
 		// lazy initialization of visitor which can have a state (like a buffer)
 		let visitor: VoidVisitor<Void> = self.visitor_factory.apply(self.configuration);
 		node.accept(visitor, null);
@@ -58,6 +58,6 @@ impl DefaultPrettyPrinter {
 	}
 }
 
-impl com::github::javaparser::printer::configurable_printer::ConfigurablePrinter for DefaultPrettyPrinter {}
+impl crate::com::github::javaparser::printer::configurable_printer::ConfigurablePrinter for DefaultPrettyPrinter {}
 
-impl com::github::javaparser::printer::printer::Printer for DefaultPrettyPrinter {}
+impl crate::com::github::javaparser::printer::printer::Printer for DefaultPrettyPrinter {}

@@ -6,13 +6,13 @@ use java::util::Optional;
 /// A problem that was encountered during parsing.
 pub struct Problem {
 	message: java::lang::String,
-	location: com::github::javaparser::token_range::TokenRange,
+	location: crate::com::github::javaparser::token_range::TokenRange,
 	cause: java::lang::Throwable,
 }
 
 impl Problem {
-	pub fn new(message: &java::lang::String, location: &com::github::javaparser::token_range::TokenRange, cause: &java::lang::Throwable) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::problem::Problem {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(message)?;
+	pub fn new(message: &java::lang::String, location: &crate::com::github::javaparser::token_range::TokenRange, cause: &java::lang::Throwable) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::problem::Problem {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(message)?;
 		self.message = message;
 		self.location = location;
 		self.cause = cause;
@@ -40,7 +40,7 @@ impl Problem {
 
 	/// @return the message plus location information.
 	pub fn get_verbose_message(&self) -> java::lang::String {
-		return self.get_location().map(|l| format!("{a0 = l.get_begin().get_range().map(|r| r.begin.to_string()).orElse("(line ?,col ?)")} {a1 = self.message}")).orElse(self.message);
+		return self.get_location().map(|l| l.get_begin().get_range().map(|r| r.begin.to_string()).orElse("(line ?,col ?)") + " " + self.message).orElse(self.message);
 	}
 
 	/// @return the location that was passed into the constructor.

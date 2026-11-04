@@ -6,7 +6,7 @@ use java::util::Optional;
 /// Note that it can be associated to a Node AST because anonymous class declarations return an incompatible
 /// node type, compared to classic class declarations.
 /// @author Federico Tomassetti
-pub trait ResolvedClassDeclaration: com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
+pub trait ResolvedClassDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
 	/// This method should always return true.
 	fn is_class(&self) -> bool {
 		return true;

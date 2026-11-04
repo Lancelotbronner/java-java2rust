@@ -8,13 +8,13 @@ use crate::org::apache::commons::lang3::exception::UncheckedInterruptedException
 /// @param <V> The result type returned by this UncheckedFuture's {@link #get()} and {@link #get(long, TimeUnit)} methods.
 /// @see Future
 /// @since 3.13.0
-trait UncheckedFutureImpl: org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy {}
+trait UncheckedFutureImpl: crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy {}
 
 struct UncheckedFutureImpl<V> {
 	future: java::util::concurrent::Future,
 }
 
-impl org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy for UncheckedFutureImpl {
+impl crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy for UncheckedFutureImpl {
 	fn cancel(&self, may_interrupt_if_running: bool) -> bool { self.future.cancel(may_interrupt_if_running) }
 	fn get(&self) -> V {
 		let r0 = 'try0: {
@@ -70,12 +70,12 @@ impl UncheckedFutureImpl for UncheckedFutureImpl {
 }
 
 impl<V> UncheckedFutureImpl {
-	fn new(future: &java::util::concurrent::Future) -> org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
+	fn new(future: &java::util::concurrent::Future) -> crate::org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
 		super(future);
 	}
 }
 
-impl<V> org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture for UncheckedFutureImpl<V> {}
+impl<V> crate::org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture for UncheckedFutureImpl<V> {}
 
 impl<V> java::util::concurrent::Future for UncheckedFutureImpl<V> {}
 

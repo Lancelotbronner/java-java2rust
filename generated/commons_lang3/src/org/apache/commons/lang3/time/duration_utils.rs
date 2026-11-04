@@ -24,9 +24,9 @@ impl DurationUtils {
 	/// @param duration The duration to pick apart.
 	/// @throws T See the function signature.
 	/// @see StopWatch
-	pub fn accept<T: java::lang::Throwable>(consumer: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, duration: &java::time::Duration) /* thrown(E | T) */ {
+	pub fn accept<T: java::lang::Throwable>(consumer: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, duration: &java::time::Duration) /* thrown(E | T) */ {
 		if consumer != null && duration != null {
-			consumer.accept(&duration.toMillis(), &org::apache::commons::lang3::time::duration_utils::DurationUtils::get_nanos_of_milli(duration))?;
+			consumer.accept(&duration.toMillis(), &crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::get_nanos_of_milli(duration))?;
 		}
 	}
 
@@ -37,7 +37,7 @@ impl DurationUtils {
 	/// @return a Duration of seconds.
 	/// @since 3.19.0
 	pub fn get(key: &java::lang::String, unit: &java::time::temporal::TemporalUnit, def: i64) -> java::time::Duration {
-		return Duration::of(&org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def), unit);
+		return Duration::of(&crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def), unit);
 	}
 
 	fn get_long(key: &java::lang::String, def: i64) -> i64 {
@@ -50,7 +50,7 @@ impl DurationUtils {
 	/// @return a Duration of milliseconds.
 	/// @since 3.19.0
 	pub fn get_millis(key: &java::lang::String, def: i64) -> java::time::Duration {
-		return Duration::ofMillis(&org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def));
+		return Duration::ofMillis(&crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def));
 	}
 
 	/// Gets the nanosecond part of a Duration converted to milliseconds.
@@ -65,7 +65,7 @@ impl DurationUtils {
 	/// @return nanoseconds between 0 and 999,999.
 	/// @deprecated Use {@link #getNanosOfMilli(Duration)}.
 	pub fn get_nanos_of_miili(duration: &java::time::Duration) -> i32 {
-		return org::apache::commons::lang3::time::duration_utils::DurationUtils::get_nanos_of_milli(duration);
+		return crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::get_nanos_of_milli(duration);
 	}
 
 	/// Gets the nanosecond part of a Duration converted to milliseconds.
@@ -80,7 +80,7 @@ impl DurationUtils {
 	/// @return nanoseconds between 0 and 999,999.
 	/// @since 3.13.0
 	pub fn get_nanos_of_milli(duration: &java::time::Duration) -> i32 {
-		return org::apache::commons::lang3::time::duration_utils::DurationUtils::zero_if_null(duration).getNano() % 1_000_000;
+		return crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::zero_if_null(duration).getNano() % 1_000_000;
 	}
 
 	/// Gets a Duration of seconds stored in the system property at the given key.
@@ -89,7 +89,7 @@ impl DurationUtils {
 	/// @return a Duration of seconds.
 	/// @since 3.19.0
 	pub fn get_seconds(key: &java::lang::String, def: i64) -> java::time::Duration {
-		return Duration::ofSeconds(&org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def));
+		return Duration::ofSeconds(&crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::get_long(key, def));
 	}
 
 	/// Tests whether the given Duration is positive (duration &gt; 0).
@@ -99,7 +99,7 @@ impl DurationUtils {
 		return !duration.isNegative() && !duration.isZero();
 	}
 
-	fn now<E: java::lang::Throwable>(now_consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> java::time::Instant {
+	fn now<E: java::lang::Throwable>(now_consumer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> java::time::Instant {
 		/* final */ let start: Instant = Instant::now();
 		now_consumer.accept(start)?;
 		return start;
@@ -112,8 +112,8 @@ impl DurationUtils {
 	/// @throws E thrown by the lambda.
 	/// @see StopWatch
 	/// @since 3.13.0
-	pub fn of<E: java::lang::Throwable>(consumer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> java::time::Duration {
-		return org::apache::commons::lang3::time::duration_utils::DurationUtils::since(&org::apache::commons::lang3::time::duration_utils::DurationUtils::now(consumer::accept)?);
+	pub fn of<E: java::lang::Throwable>(consumer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> java::time::Duration {
+		return crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::since(&crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::now(consumer::accept)?);
 	}
 
 	/// Runs the lambda and returns the duration of its execution.
@@ -123,8 +123,8 @@ impl DurationUtils {
 	/// @throws E thrown by the lambda.
 	/// @see StopWatch
 	/// @since 3.13.0
-	pub fn of<E: java::lang::Throwable>(runnable: &org::apache::commons::lang3::function::failable_runnable::FailableRunnable) -> java::time::Duration {
-		return org::apache::commons::lang3::time::duration_utils::DurationUtils::of(|start| runnable.run()?)?;
+	pub fn of<E: java::lang::Throwable>(runnable: &crate::org::apache::commons::lang3::function::failable_runnable::FailableRunnable) -> java::time::Duration {
+		return crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::of(|start| runnable.run()?)?;
 	}
 
 	/// Computes the Duration between a start instant and now.
@@ -159,7 +159,7 @@ impl DurationUtils {
 	/// @param timeUnit the unit that the duration is measured in, must have an exact duration, not null
 	/// @return a Duration.
 	pub fn to_duration(amount: i64, time_unit: &java::util::concurrent::TimeUnit) -> java::time::Duration {
-		return Duration::of(amount, &org::apache::commons::lang3::time::duration_utils::DurationUtils::to_chrono_unit(time_unit)?);
+		return Duration::of(amount, &crate::org::apache::commons::lang3::time::duration_utils::DurationUtils::to_chrono_unit(time_unit)?);
 	}
 
 	/// Converts a Duration to milliseconds bound to an int (instead of a long).
@@ -187,8 +187,8 @@ impl DurationUtils {
 		return ObjectUtils::get_if_null(duration, Duration::ZERO);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::time::duration_utils::DurationUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::time::duration_utils::DurationUtils {// empty
 	}
 }
 
-static LONG_TO_INT_RANGE: org::apache::commons::lang3::long_range::LongRange = LongRange::of(NumberUtils::LONG_INT_MIN_VALUE, NumberUtils::LONG_INT_MAX_VALUE);
+static LONG_TO_INT_RANGE: crate::org::apache::commons::lang3::long_range::LongRange = LongRange::of(NumberUtils::LONG_INT_MIN_VALUE, NumberUtils::LONG_INT_MAX_VALUE);

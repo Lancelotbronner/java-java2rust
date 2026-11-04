@@ -10,15 +10,15 @@ use java::util;
 /// The defined TypeParameters can comes from the Method itself or from the surrounding types.
 /// @author Federico Tomassetti
 pub struct MethodUsage {
-	declaration: com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration,
+	declaration: crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration,
 	param_types: java::util::List,
 	exception_types: java::util::List,
-	return_type: com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	type_parameters_map: com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap,
+	return_type: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	type_parameters_map: crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap,
 }
 
 impl MethodUsage {
-	pub fn new(declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		self.typeParametersMap = ResolvedTypeParametersMap::empty();
 		self.declaration = declaration;
 		self.param_types.addAll(&declaration.formal_parameter_types());
@@ -26,15 +26,15 @@ impl MethodUsage {
 		self.return_type = declaration.get_return_type();
 	}
 
-	pub fn new(declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		this(declaration, param_types, return_type, &declaration.get_specified_exceptions(), &ResolvedTypeParametersMap::empty());
 	}
 
-	pub fn new(declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		this(declaration, param_types, return_type, exception_types, &ResolvedTypeParametersMap::empty());
 	}
 
-	fn new(declaration: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List, type_parameters_map: &com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		self.declaration = declaration;
 		self.paramTypes = param_types;
 		self.returnType = return_type;
@@ -43,10 +43,10 @@ impl MethodUsage {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("MethodUsage{declaration={a0 = self.declaration}, paramTypes={a1 = self.param_types}{a2 = '}'}");
+		return "MethodUsage{" + "declaration=" + self.declaration + ", paramTypes=" + self.param_types + '}';
 	}
 
-	pub fn get_declaration(&self) -> com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration {
+	pub fn get_declaration(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration {
 		return self.declaration;
 	}
 
@@ -54,11 +54,11 @@ impl MethodUsage {
 		return self.declaration.get_name();
 	}
 
-	pub fn declaring_type(&self) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn declaring_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
 		return self.declaration.declaring_type();
 	}
 
-	pub fn return_type(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn return_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.return_type;
 	}
 
@@ -66,7 +66,7 @@ impl MethodUsage {
 		return self.param_types;
 	}
 
-	pub fn replace_param_type(&self, i: i32, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn replace_param_type(&self, i: i32, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		if i < 0 || i >= self.get_no_params() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -78,7 +78,7 @@ impl MethodUsage {
 		return MethodUsage::new(self.declaration, new_params, self.return_type, self.exception_types, self.type_parameters_map);
 	}
 
-	pub fn replace_exception_type(&self, i: i32, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn replace_exception_type(&self, i: i32, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		if i < 0 || i >= self.exception_types.size() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -90,7 +90,7 @@ impl MethodUsage {
 		return MethodUsage::new(self.declaration, self.param_types, self.return_type, new_types, self.type_parameters_map);
 	}
 
-	pub fn replace_return_type(&self, return_type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn replace_return_type(&self, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		if return_type == self.returnType {
 			return self;
 		}
@@ -103,11 +103,11 @@ impl MethodUsage {
 	}
 
 	/// Return the type of the formal argument at the given position.
-	pub fn get_param_type(&self, i: i32) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_param_type(&self, i: i32) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return self.param_types.get(i);
 	}
 
-	pub fn replace_type_parameter(&self, type_parameter: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn replace_type_parameter(&self, type_parameter: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		if r#type == null {
 			return Err(IllegalArgumentException::new());
 		}
@@ -130,14 +130,14 @@ impl MethodUsage {
 		return res;
 	}
 
-	pub fn type_parameters_map(&self) -> com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
+	pub fn type_parameters_map(&self) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
 		return self.type_parameters_map;
 	}
 
 	/// The qualified signature of the method. It is composed by the qualified name of the declaring type
 	/// followed by the signature of the method.
 	pub fn get_qualified_signature(&self) -> java::lang::String {
-		return format!("{a0 = self.get_declaration().declaring_type().get_qualified_name()}.{a1 = self.get_signature()}");
+		return self.get_declaration().declaring_type().get_qualified_name() + "." + self.get_signature();
 	}
 
 	/// The signature of the method.
@@ -192,7 +192,7 @@ impl MethodUsage {
 	     * https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html
 	     * This method returns an approximation of this rule.
 	     */
-	pub fn is_same_signature(&self, other_method_usage: &com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
+	pub fn is_same_signature(&self, other_method_usage: &crate::com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
 		return self.get_signature()?.equals(&other_method_usage.get_signature()?);
 	}
 
@@ -201,7 +201,7 @@ impl MethodUsage {
 	     * m2 has the same signature as m1, or
 	     * the signature of m1 is the same as the erasure (§4.6) of the signature of m2.
 	     */
-	pub fn is_sub_signature(&self, other_method_usage: &com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
+	pub fn is_sub_signature(&self, other_method_usage: &crate::com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
 		return self.get_erased_signature()?.equals(&other_method_usage.get_erased_signature()?);
 	}
 
@@ -214,9 +214,9 @@ impl MethodUsage {
 	     * R1 can be converted to a subtype of R2 by unchecked conversion (§5.1.9).
 	     * d1 does not have the same signature as d2 (§8.4.2), and R1 = |R2|.
 	     */
-	pub fn is_return_type_substituable(&self, other_method_usage: &com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
+	pub fn is_return_type_substituable(&self, other_method_usage: &crate::com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
 		return self.get_declaration().is_return_type_substituable(&other_method_usage.get_declaration().get_return_type())?;
 	}
 }
 
-impl com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized for MethodUsage {}
+impl crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized for MethodUsage {}

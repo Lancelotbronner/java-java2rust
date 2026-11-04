@@ -9,12 +9,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayTypeMetaModel {
-	component_type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	origin_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	component_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	origin_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ArrayTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel {
 		super(super_base_node_meta_model, ArrayType.class, "ArrayType", "com.github.javaparser.ast.type", false, false);
 	}
 }

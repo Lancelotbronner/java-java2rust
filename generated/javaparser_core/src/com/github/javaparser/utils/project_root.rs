@@ -14,15 +14,15 @@ use java::util::concurrent::ConcurrentHashMap;
 pub struct ProjectRoot {
 	root: java::nio::file::Path,
 	cache: java::util::Map,
-	parser_configuration: com::github::javaparser::parser_configuration::ParserConfiguration,
+	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
 }
 
 impl ProjectRoot {
-	pub fn new(root: &java::nio::file::Path) -> com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn new(root: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
 		this(root, ParserConfiguration::new());
 	}
 
-	pub fn new(root: &java::nio::file::Path, parser_configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) -> com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
 		self.root = root;
 		self.parserConfiguration = parser_configuration;
 	}
@@ -44,6 +44,6 @@ impl ProjectRoot {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("ProjectRoot at {a0 = self.root} with {a1 = self.cache.values().toString()}");
+		return "ProjectRoot at " + self.root + " with " + self.cache.values().toString();
 	}
 }

@@ -46,8 +46,8 @@ use java::util::TimeZone;
 /// </p>
 /// @since 2.0
 pub struct FastDateFormat {
-	printer: org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter,
-	parser: org::apache::commons::lang3::time::fast_date_parser::FastDateParser,
+	printer: crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter,
+	parser: crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser,
 }
 
 impl FastDateFormat {
@@ -72,7 +72,7 @@ impl FastDateFormat {
 	/// @return a localized standard date formatter.
 	/// @throws IllegalArgumentException if the Locale has no date pattern defined.
 	/// @since 2.1
-	pub fn get_date_instance(style: i32) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_instance(style: i32) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_instance(style, null, null);
 	}
 
@@ -82,7 +82,7 @@ impl FastDateFormat {
 	/// @return a localized standard date formatter.
 	/// @throws IllegalArgumentException if the Locale has no date pattern defined.
 	/// @since 2.1
-	pub fn get_date_instance(style: i32, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_instance(style: i32, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_instance(style, null, locale);
 	}
 
@@ -92,7 +92,7 @@ impl FastDateFormat {
 	/// @return a localized standard date formatter.
 	/// @throws IllegalArgumentException if the Locale has no date pattern defined.
 	/// @since 2.1
-	pub fn get_date_instance(style: i32, time_zone: &java::util::TimeZone) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_instance(style: i32, time_zone: &java::util::TimeZone) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_instance(style, time_zone, null);
 	}
 
@@ -102,7 +102,7 @@ impl FastDateFormat {
 	/// @param locale   optional locale, overrides system locale.
 	/// @return a localized standard date formatter.
 	/// @throws IllegalArgumentException if the Locale has no date pattern defined.
-	pub fn get_date_instance(style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_instance(style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_instance(style, time_zone, locale);
 	}
 
@@ -112,7 +112,7 @@ impl FastDateFormat {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	/// @since 2.1
-	pub fn get_date_time_instance(date_style: i32, time_style: i32) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_time_instance(date_style: i32, time_style: i32) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_time_instance(date_style, time_style, null, null);
 	}
 
@@ -123,7 +123,7 @@ impl FastDateFormat {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	/// @since 2.1
-	pub fn get_date_time_instance(date_style: i32, time_style: i32, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_time_instance(date_style: i32, time_style: i32, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_time_instance(date_style, time_style, null, locale);
 	}
 
@@ -134,8 +134,8 @@ impl FastDateFormat {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	/// @since 2.1
-	pub fn get_date_time_instance(date_style: i32, time_style: i32, time_zone: &java::util::TimeZone) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
-		return org::apache::commons::lang3::time::fast_date_format::FastDateFormat::get_date_time_instance(date_style, time_style, time_zone, null);
+	pub fn get_date_time_instance(date_style: i32, time_style: i32, time_zone: &java::util::TimeZone) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+		return crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat::get_date_time_instance(date_style, time_style, time_zone, null);
 	}
 
 	/// Gets a date/time formatter instance using the specified style, time zone and locale.
@@ -145,13 +145,13 @@ impl FastDateFormat {
 	/// @param locale    optional locale, overrides system locale.
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
-	pub fn get_date_time_instance(date_style: i32, time_style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_date_time_instance(date_style: i32, time_style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_date_time_instance(date_style, time_style, time_zone, locale);
 	}
 
 	/// Gets a formatter instance using the default pattern in the default locale.
 	/// @return a date/time formatter.
-	pub fn get_instance() -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_instance() -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_instance();
 	}
 
@@ -159,7 +159,7 @@ impl FastDateFormat {
 	/// @param pattern {@link java.text.SimpleDateFormat} compatible pattern.
 	/// @return a pattern based date/time formatter.
 	/// @throws IllegalArgumentException if pattern is invalid.
-	pub fn get_instance(pattern: &java::lang::String) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_instance(pattern: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_instance(pattern, null, null);
 	}
 
@@ -168,7 +168,7 @@ impl FastDateFormat {
 	/// @param locale  optional locale, overrides system locale.
 	/// @return a pattern based date/time formatter.
 	/// @throws IllegalArgumentException if pattern is invalid.
-	pub fn get_instance(pattern: &java::lang::String, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_instance(pattern: &java::lang::String, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_instance(pattern, null, locale);
 	}
 
@@ -177,7 +177,7 @@ impl FastDateFormat {
 	/// @param timeZone optional time zone, overrides time zone of formatted date.
 	/// @return a pattern based date/time formatter.
 	/// @throws IllegalArgumentException if pattern is invalid.
-	pub fn get_instance(pattern: &java::lang::String, time_zone: &java::util::TimeZone) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_instance(pattern: &java::lang::String, time_zone: &java::util::TimeZone) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_instance(pattern, time_zone, null);
 	}
 
@@ -187,7 +187,7 @@ impl FastDateFormat {
 	/// @param locale   optional locale, overrides system locale.
 	/// @return a pattern based date/time formatter.
 	/// @throws IllegalArgumentException if pattern is invalid or {@code null}.
-	pub fn get_instance(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_instance(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_instance(pattern, time_zone, locale);
 	}
 
@@ -196,7 +196,7 @@ impl FastDateFormat {
 	/// @return a localized standard time formatter.
 	/// @throws IllegalArgumentException if the Locale has no time pattern defined.
 	/// @since 2.1
-	pub fn get_time_instance(style: i32) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_time_instance(style: i32) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_time_instance(style, null, null);
 	}
 
@@ -206,7 +206,7 @@ impl FastDateFormat {
 	/// @return a localized standard time formatter.
 	/// @throws IllegalArgumentException if the Locale has no time pattern defined.
 	/// @since 2.1
-	pub fn get_time_instance(style: i32, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_time_instance(style: i32, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_time_instance(style, null, locale);
 	}
 
@@ -216,7 +216,7 @@ impl FastDateFormat {
 	/// @return a localized standard time formatter.
 	/// @throws IllegalArgumentException if the Locale has no time pattern defined.
 	/// @since 2.1
-	pub fn get_time_instance(style: i32, time_zone: &java::util::TimeZone) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_time_instance(style: i32, time_zone: &java::util::TimeZone) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_time_instance(style, time_zone, null);
 	}
 
@@ -226,15 +226,15 @@ impl FastDateFormat {
 	/// @param locale   optional locale, overrides system locale.
 	/// @return a localized standard time formatter.
 	/// @throws IllegalArgumentException if the Locale has no time pattern defined.
-	pub fn get_time_instance(style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	pub fn get_time_instance(style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		return self.CACHE.get_time_instance(style, time_zone, locale);
 	}
 
-	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		this(pattern, time_zone, locale, null);
 	}
 
-	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
+	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
 		self.printer = FastDatePrinter::new(pattern, time_zone, locale);
 		self.parser = FastDateParser::new(pattern, time_zone, locale, century_start);
 	}
@@ -424,16 +424,16 @@ impl FastDateFormat {
 	/// Gets a debugging string version of this formatter.
 	/// @return a debug string.
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("FastDateFormat[{a0 = self.printer.get_pattern()},{a1 = self.printer.get_locale()},{a2 = self.printer.get_time_zone().getID()}]");
+		return "FastDateFormat[" + self.printer.get_pattern() + "," + self.printer.get_locale() + "," + self.printer.get_time_zone().getID() + "]";
 	}
 }
 
-impl org::apache::commons::lang3::time::date_parser::DateParser for FastDateFormat {}
+impl crate::org::apache::commons::lang3::time::date_parser::DateParser for FastDateFormat {}
 
-impl org::apache::commons::lang3::time::date_printer::DatePrinter for FastDateFormat {}
+impl crate::org::apache::commons::lang3::time::date_printer::DatePrinter for FastDateFormat {}
 
 impl java::io::Serializable for FastDateFormat {}
 
 impl java::lang::Cloneable for FastDateFormat {}
 
-static CACHE: org::apache::commons::lang3::time::abstract_format_cache::AbstractFormatCache = Anon::new();
+static CACHE: crate::org::apache::commons::lang3::time::abstract_format_cache::AbstractFormatCache = Anon::new();

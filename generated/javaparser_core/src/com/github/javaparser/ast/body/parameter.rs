@@ -25,28 +25,28 @@ use crate::com::github::javaparser::resolution::declarations::ResolvedParameterD
 /// <br>All annotations preceding the type will be set on this object, not on the type.
 /// JavaParser doesn't know if it they are applicable to the parameter or the type.
 /// @author Julio Vilmar Gesser
-pub trait Parameter: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
+pub trait Parameter: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_type(&self) -> crate::com::github::javaparser::ast::type::type::Type;
 	fn is_var_args(&self) -> bool;
-	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn set_var_args(&mut self, is_var_args: bool) -> com::github::javaparser::ast::body::parameter::Parameter;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
+	fn set_var_args(&mut self, is_var_args: bool) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
 	/// @return the list returned could be immutable (in that case it will be empty)
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 	/// Return the modifiers of this parameter declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// @param annotations a null value is currently treated as an empty list. This behavior could change in the future,
 	/// so please avoid passing null
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn get_var_args_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_var_args_annotations(&mut self, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
+	fn get_var_args_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_var_args_annotations(&mut self, var_args_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
 	/// Record components (parameters here) are implicitly final, even without the explicitly-added modifier.
 	/// https://openjdk.java.net/jeps/359#Restrictions-on-records
 	/// If wanting to find out if the keyword {@code final} has been explicitly added to this parameter,
@@ -56,15 +56,15 @@ pub trait Parameter: com::github::javaparser::ast::node::Node {
 }
 
 pub struct Parameter {
-	r#type: com::github::javaparser::ast::type::type::Type,
+	r#type: crate::com::github::javaparser::ast::type::type::Type,
 	is_var_args: bool,
-	var_args_annotations: com::github::javaparser::ast::node_list::NodeList,
-	modifiers: com::github::javaparser::ast::node_list::NodeList,
-	annotations: com::github::javaparser::ast::node_list::NodeList,
-	name: com::github::javaparser::ast::expr::simple_name::SimpleName,
+	var_args_annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 }
 
-impl com::github::javaparser::ast::node::Node for Parameter {
+impl crate::com::github::javaparser::ast::node::Node for Parameter {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -177,7 +177,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -201,7 +201,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -251,7 +251,7 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -276,14 +276,14 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::parameter::Parameter { self.accept(CloneVisitor::new(), null) as Parameter }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::parameter_meta_model::ParameterMetaModel { JavaParserMetaModel::parameterMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::parameter::Parameter { self.accept(CloneVisitor::new(), null) as Parameter }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::parameter_meta_model::ParameterMetaModel { JavaParserMetaModel::parameterMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -380,13 +380,13 @@ impl com::github::javaparser::ast::node::Node for Parameter {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
+impl crate::com::github::javaparser::ast::body::parameter::Parameter for Parameter {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self.r#type }
 	fn is_var_args(&self) -> bool { self.is_var_args }
-	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::parameter::Parameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
 		if r#type == self.type {
 			return self;
 		}
@@ -398,7 +398,7 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 		self.set_as_parent_node_of(r#type);
 		return self;
 	}
-	fn set_var_args(&mut self, is_var_args: bool) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn set_var_args(&mut self, is_var_args: bool) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		if is_var_args == self.isVarArgs {
 			return self;
 		}
@@ -407,16 +407,16 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 		return self;
 	}
 	/// @return the list returned could be immutable (in that case it will be empty)
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
 	/// Return the modifiers of this parameter declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList { self.modifiers }
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.modifiers }
 	/// @param annotations a null value is currently treated as an empty list. This behavior could change in the future,
 	/// so please avoid passing null
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::parameter::Parameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self;
 		}
@@ -428,8 +428,8 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 		self.set_as_parent_node_of(annotations);
 		return self;
 	}
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -441,8 +441,8 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 		self.set_as_parent_node_of(name);
 		return self;
 	}
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::parameter::Parameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
 		if modifiers == self.modifiers {
 			return self;
 		}
@@ -454,9 +454,9 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 		self.set_as_parent_node_of(modifiers);
 		return self;
 	}
-	fn get_var_args_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.var_args_annotations }
-	fn set_var_args_annotations(&mut self, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::parameter::Parameter {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(var_args_annotations)?;
+	fn get_var_args_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.var_args_annotations }
+	fn set_var_args_annotations(&mut self, var_args_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(var_args_annotations)?;
 		if var_args_annotations == self.varArgsAnnotations {
 			return self;
 		}
@@ -468,7 +468,7 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 		self.set_as_parent_node_of(var_args_annotations);
 		return self;
 	}
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedParameterDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedParameterDeclaration.class) }
 	/// Record components (parameters here) are implicitly final, even without the explicitly-added modifier.
 	/// https://openjdk.java.net/jeps/359#Restrictions-on-records
 	/// If wanting to find out if the keyword {@code final} has been explicitly added to this parameter,
@@ -488,27 +488,27 @@ impl com::github::javaparser::ast::body::parameter::Parameter for Parameter {
 }
 
 impl Parameter {
-	pub fn new() -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new() -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		this(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), false, NodeList::new(), SimpleName::new());
 	}
 
-	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new(r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		this(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), name);
 	}
 
-	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new(r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		this(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), SimpleName::new(name));
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		this(null, modifiers, NodeList::new(), r#type, false, NodeList::new(), name);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		this(null, modifiers, annotations, r#type, is_var_args, var_args_annotations, name);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::type::type::Type, is_var_args: bool, var_args_annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		super(token_range);
 		self.set_modifiers(modifiers);
 		self.set_annotations(annotations);
@@ -520,26 +520,26 @@ impl Parameter {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_type::NodeWithType for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::node_with_type::NodeWithType for Parameter {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for Parameter {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for Parameter {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for Parameter {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for Parameter {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for Parameter {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for Parameter {}
 
 impl java::lang::Cloneable for Parameter {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for Parameter {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for Parameter {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for Parameter {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for Parameter {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for Parameter {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for Parameter {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Parameter {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Parameter {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Parameter {}

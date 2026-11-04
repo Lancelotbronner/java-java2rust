@@ -18,11 +18,11 @@ pub struct MarkdownCommentMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	content_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	content_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl MarkdownCommentMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::markdown_comment_meta_model::MarkdownCommentMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::markdown_comment_meta_model::MarkdownCommentMetaModel {
 		super(super_base_node_meta_model, MarkdownComment.class, "MarkdownComment", "com.github.javaparser.ast.comments", false, false);
 	}
 }

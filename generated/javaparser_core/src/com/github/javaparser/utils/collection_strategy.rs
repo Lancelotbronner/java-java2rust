@@ -12,9 +12,9 @@ use java::util::Optional;
 /// A strategy for discovering the structure of a project.
 /// Implementations could read a pom.xml, a Gradle build file, a makefile...
 pub trait CollectionStrategy {
-	fn get_parser_configuration(&self) -> com::github::javaparser::parser_configuration::ParserConfiguration;
+	fn get_parser_configuration(&self) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 
-	fn collect(&self, path: &java::nio::file::Path) -> com::github::javaparser::utils::project_root::ProjectRoot;
+	fn collect(&self, path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot;
 
 	fn get_root(&self, file: &java::nio::file::Path) -> java::util::Optional {
 		let r0 = 'try0: {

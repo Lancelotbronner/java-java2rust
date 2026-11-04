@@ -8,7 +8,7 @@ pub trait FailableLongConsumer<E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_consumer::FailableLongConsumer {
+	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_long_consumer::FailableLongConsumer {
 		return self.NOP;
 	}
 
@@ -21,7 +21,7 @@ pub trait FailableLongConsumer<E: java::lang::Throwable> {
 	/// @param after the operation to perform after this one.
 	/// @return a composed {@link FailableLongConsumer} like {@link LongConsumer#andThen(LongConsumer)}.
 	/// @throws NullPointerException if {@code after} is null
-	fn and_then(&self, after: &org::apache::commons::lang3::function::failable_long_consumer::FailableLongConsumer) -> org::apache::commons::lang3::function::failable_long_consumer::FailableLongConsumer {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_long_consumer::FailableLongConsumer) -> crate::org::apache::commons::lang3::function::failable_long_consumer::FailableLongConsumer {
 		Objects::requireNonNull(after);
 		return |/* final */ t: i64| {
 			self.accept(t)?;

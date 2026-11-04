@@ -7,16 +7,16 @@ struct GeneratedJavaParserTokenManagerBase;
 
 impl GeneratedJavaParserTokenManagerBase {
 	/// Create a TokenRange that spans exactly one token
-	fn token_range(token: &com::github::javaparser::token::Token) -> com::github::javaparser::token_range::TokenRange {
+	fn token_range(token: &crate::com::github::javaparser::token::Token) -> crate::com::github::javaparser::token_range::TokenRange {
 		let java_token: JavaToken = token.javaToken;
 		return TokenRange::new(java_token, java_token);
 	}
 
-	fn is_markdown_comment_line_candidate(token: &com::github::javaparser::token::Token) -> bool {
+	fn is_markdown_comment_line_candidate(token: &crate::com::github::javaparser::token::Token) -> bool {
 		return token.kind == SINGLE_LINE_COMMENT && token.image.startsWith("///");
 	}
 
-	fn create_markdown_comment_from_token_list(tokens: &java::util::ArrayDeque) -> com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
+	fn create_markdown_comment_from_token_list(tokens: &java::util::ArrayDeque) -> crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
 		if tokens.isEmpty() {
 			return Err(IllegalArgumentException::new("Cannot create markdown comment from empty token list"));
 		}
@@ -47,14 +47,14 @@ impl GeneratedJavaParserTokenManagerBase {
 
 	/// Since comments are completely captured in a single token, including their delimiters, deconstruct them here so we
 	/// can turn them into nodes later on.
-	fn create_comment_from_token(token: &com::github::javaparser::token::Token) -> com::github::javaparser::ast::comments::comment::Comment {
+	fn create_comment_from_token(token: &crate::com::github::javaparser::token::Token) -> crate::com::github::javaparser::ast::comments::comment::Comment {
 		let comment_text: String = token.image;
 		if token.kind == JAVADOC_COMMENT {
-			return TraditionalJavadocComment::new(&com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::token_range(token), &comment_text.substring(3, comment_text.length() - 2));
+			return TraditionalJavadocComment::new(&crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::token_range(token), &comment_text.substring(3, comment_text.length() - 2));
 		} else if token.kind == MULTI_LINE_COMMENT {
-			return BlockComment::new(&com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::token_range(token), &comment_text.substring(2, comment_text.length() - 2));
+			return BlockComment::new(&crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::token_range(token), &comment_text.substring(2, comment_text.length() - 2));
 		} else if token.kind == SINGLE_LINE_COMMENT {
-			return LineComment::new(&com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::token_range(token), &comment_text.substring(2));
+			return LineComment::new(&crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::token_range(token), &comment_text.substring(2));
 		}
 		return Err(AssertionError::new("Unexpectedly got passed a non-comment token."));
 	}

@@ -16,33 +16,33 @@ use java::util::function::Consumer;
 
 /// Any declaration that can appear between the { and } of a class, interface, enum, or record.
 /// @author Julio Vilmar Gesser
-pub trait BodyDeclaration: com::github::javaparser::ast::node::Node {
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T;
+pub trait BodyDeclaration: crate::com::github::javaparser::ast::node::Node {
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> T;
 	fn is_annotation_declaration(&self) -> bool;
-	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	fn as_annotation_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 	fn is_annotation_member_declaration(&self) -> bool;
-	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn as_annotation_member_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
 	fn is_callable_declaration(&self) -> bool;
-	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration;
+	fn as_callable_declaration(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration;
 	fn is_class_or_interface_declaration(&self) -> bool;
-	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn as_class_or_interface_declaration(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	fn is_constructor_declaration(&self) -> bool;
-	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+	fn as_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
 	fn is_compact_constructor_declaration(&self) -> bool;
-	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
+	fn as_compact_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
 	fn is_enum_constant_declaration(&self) -> bool;
-	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+	fn as_enum_constant_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
 	fn is_enum_declaration(&self) -> bool;
-	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn as_enum_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 	fn is_field_declaration(&self) -> bool;
-	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+	fn as_field_declaration(&self) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 	fn is_initializer_declaration(&self) -> bool;
-	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
+	fn as_initializer_declaration(&self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
 	fn is_method_declaration(&self) -> bool;
-	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn as_method_declaration(&self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn is_type_declaration(&self) -> bool;
-	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+	fn as_type_declaration(&self) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 	fn if_annotation_declaration(&self, action: &java::util::function::Consumer);
 	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer);
 	fn if_callable_declaration(&self, action: &java::util::function::Consumer);
@@ -68,16 +68,16 @@ pub trait BodyDeclaration: com::github::javaparser::ast::node::Node {
 	fn to_method_declaration(&self) -> java::util::Optional;
 	fn to_type_declaration(&self) -> java::util::Optional;
 	fn is_record_declaration(&self) -> bool;
-	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+	fn as_record_declaration(&self) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 	fn to_record_declaration(&self) -> java::util::Optional;
 	fn to_compact_constructor_declaration(&self) -> java::util::Optional;
 }
 
 pub struct BodyDeclaration<T> {
-	annotations: com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for BodyDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for BodyDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -190,7 +190,7 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -202,7 +202,7 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -232,7 +232,7 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -245,14 +245,14 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration { self.accept(CloneVisitor::new(), null) as BodyDeclaration<?> }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::body_declaration_meta_model::BodyDeclarationMetaModel { JavaParserMetaModel::bodyDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration { self.accept(CloneVisitor::new(), null) as BodyDeclaration<?> }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::body_declaration_meta_model::BodyDeclarationMetaModel { JavaParserMetaModel::bodyDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -329,10 +329,10 @@ impl com::github::javaparser::ast::node::Node for BodyDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for BodyDeclaration {
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration for BodyDeclaration {
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self as T;
 		}
@@ -345,52 +345,52 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for B
 		return self as T;
 	}
 	fn is_annotation_declaration(&self) -> bool { false }
-	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_annotation_member_declaration(&self) -> bool { false }
-	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_member_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_callable_declaration(&self) -> bool { false }
-	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_callable_declaration(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_or_interface_declaration(&self) -> bool { false }
-	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_class_or_interface_declaration(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_constructor_declaration(&self) -> bool { false }
-	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_compact_constructor_declaration(&self) -> bool { false }
-	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_compact_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_constant_declaration(&self) -> bool { false }
-	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_constant_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_declaration(&self) -> bool { false }
-	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_field_declaration(&self) -> bool { false }
-	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_field_declaration(&self) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_initializer_declaration(&self) -> bool { false }
-	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_initializer_declaration(&self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_declaration(&self) -> bool { false }
-	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_method_declaration(&self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_declaration(&self) -> bool { false }
-	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_type_declaration(&self) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
 	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
@@ -417,43 +417,43 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for B
 	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_type_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn is_record_declaration(&self) -> bool { false }
-	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_record_declaration(&self) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
 impl<T> BodyDeclaration {
-	pub fn new() -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	pub fn new() -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		this(null, NodeList::new());
 	}
 
-	pub fn new(annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		this(null, annotations);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		super(token_range);
 		self.set_annotations(annotations);
 		self.custom_initialization();
 	}
 
-	fn new(range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn new(range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		this(range, NodeList::new());
 	}
 }
 
-impl<T> com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for BodyDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for BodyDeclaration<T> {}
 
 impl<T> java::lang::Cloneable for BodyDeclaration<T> {}
 
-impl<T> com::github::javaparser::has_parent_node::HasParentNode for BodyDeclaration<T> {}
+impl<T> crate::com::github::javaparser::has_parent_node::HasParentNode for BodyDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::observer::observable::Observable for BodyDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::observer::observable::Observable for BodyDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::visitor::visitable::Visitable for BodyDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::visitor::visitable::Visitable for BodyDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BodyDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BodyDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BodyDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BodyDeclaration<T> {}

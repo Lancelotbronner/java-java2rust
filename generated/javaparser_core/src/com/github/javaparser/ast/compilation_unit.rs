@@ -50,11 +50,11 @@ use java::util::stream::Collectors;
 /// @see ImportDeclaration
 /// @see TypeDeclaration
 /// @see Storage
-pub trait CompilationUnit: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait CompilationUnit: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// Declare a specific printer
-	fn printer(&mut self, printer: &com::github::javaparser::printer::printer::Printer) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn printer(&mut self, printer: &crate::com::github::javaparser::printer::printer::Printer) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// @deprecated getComments was a too generic name and it could be confused with getComment
 	/// or getAllContainedComments
 	/// Use {@link #getAllComments()} instead
@@ -71,8 +71,8 @@ pub trait CompilationUnit: com::github::javaparser::ast::node::Node {
 	/// Retrieves the list of imports declared in this compilation unit or
 	/// {@code null} if there is no import.
 	/// @return the list of imports or {@code none} if there is no import
-	fn get_imports(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_import(&self, i: i32) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn get_imports(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_import(&self, i: i32) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
 	/// Retrieves the package declaration of this compilation unit.<br>
 	/// If this compilation unit has no package declaration (default package),
 	/// {@code Optional.none()} is returned.
@@ -84,53 +84,53 @@ pub trait CompilationUnit: com::github::javaparser::ast::node::Node {
 	/// @see AnnotationDeclaration
 	/// @see ClassOrInterfaceDeclaration
 	/// @see EnumDeclaration
-	fn get_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Convenience method that wraps {@code getTypes()}.<br>
 	/// If {@code i} is out of bounds, throws <code>IndexOutOfBoundsException.</code>
 	/// @param i the index of the type declaration to retrieve
-	fn get_type(&self, i: i32) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+	fn get_type(&self, i: i32) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 	/// Sets the list of imports of this compilation unit. The list is initially
 	/// {@code null}.
 	/// @param imports the list of imports
-	fn set_imports(&mut self, imports: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
-	fn set_import(&self, i: i32, imports: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_imports(&mut self, imports: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_import(&self, i: i32, imports: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// adds an import if not implicitly imported by java (i.e. java.lang) or
 	/// added before. Asterisk imports overrule the other imports within the same package.
 	/// @param importDeclaration
 	/// @return {@code this}
-	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// @param importDeclaration
 	/// @return {@code true}, if the import is implicit
-	fn is_implicit_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool;
+	fn is_implicit_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool;
 	/// Sets or clear the package declarations of this compilation unit.
 	/// @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
-	fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_package_declaration(&mut self, package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Sets the list of types declared in this compilation unit.
-	fn set_types(&mut self, types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
-	fn set_type(&self, i: i32, r#type: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
-	fn add_type(&self, r#type: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_types(&mut self, types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_type(&self, i: i32, r#type: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_type(&self, r#type: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// sets the package declaration of this compilation unit
 	/// @param name the name of the package
 	/// @return this, the {@link CompilationUnit}
-	fn set_package_declaration(&mut self, name: &java::lang::String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_package_declaration(&mut self, name: &java::lang::String) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
 	/// shorthand for {@link #addImport(String, boolean, boolean, boolean)} with name,false,false,false
 	/// @param name the import name
 	/// @return this, the {@link CompilationUnit}
-	fn add_import(&self, name: &java::lang::String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_import(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
 	/// shorthand for {@link #addImport(String)} with clazz.getName()
 	/// @param clazz the class to import
 	/// @return this, the {@link CompilationUnit}
 	/// @throws IllegalArgumentException if clazz is an anonymous or local class
-	fn add_import(&self, clazz: &java::lang::Class) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_import(&self, clazz: &java::lang::Class) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Add a non-module import to the list of {@link ImportDeclaration} of this compilation unit<br>
 	/// <b>This method check if no import with the same name is already in the list</b>
 	/// @param name the import name
 	/// @param isStatic is it an "import static"
 	/// @param isAsterisk does the import end with ".*"
 	/// @return this, the {@link CompilationUnit}
-	fn add_import(&self, name: &java::lang::String, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_import(&self, name: &java::lang::String, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
 	/// <b>This method check if no import with the same name is already in the list</b>
 	/// @param name the import name
@@ -138,43 +138,43 @@ pub trait CompilationUnit: com::github::javaparser::ast::node::Node {
 	/// @param isAsterisk does the import end with ".*"
 	/// @param isModule is it an "import module"
 	/// @return this, the {@link CompilationUnit}
-	fn add_import(&self, name: &java::lang::String, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn add_import(&self, name: &java::lang::String, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Add a public class to the types of this compilation unit
 	/// @param name the class name
 	/// @return the newly created class
-	fn add_class(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	/// Add a class to the types of this compilation unit
 	/// @param name the class name
 	/// @param modifiers the modifiers (like Modifier.PUBLIC)
 	/// @return the newly created class
-	fn add_class(&self, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn add_class(&self, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	/// Add a public interface class to the types of this compilation unit
 	/// @param name the interface name
 	/// @return the newly created class
-	fn add_interface(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	/// Add an interface to the types of this compilation unit
 	/// @param name the interface name
 	/// @param modifiers the modifiers (like Modifier.PUBLIC)
 	/// @return the newly created class
-	fn add_interface(&self, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn add_interface(&self, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	/// Add a public enum to the types of this compilation unit
 	/// @param name the enum name
 	/// @return the newly created class
-	fn add_enum(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 	/// Add an enum to the types of this compilation unit
 	/// @param name the enum name
 	/// @param modifiers the modifiers (like Modifier.PUBLIC)
 	/// @return the newly created class
-	fn add_enum(&self, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn add_enum(&self, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 	/// Add a public annotation declaration to the types of this compilation unit
 	/// @param name the annotation name
 	/// @return the newly created class
-	fn add_annotation_declaration(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 	/// Add an annotation declaration to the types of this compilation unit
 	/// @param name the annotation name
 	/// @param modifiers the modifiers (like Modifier.PUBLIC)
 	/// @return the newly created class
-	fn add_annotation_declaration(&self, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	fn add_annotation_declaration(&self, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 	/// Try to get a top level class declaration by its name
 	/// @param className the class name (case-sensitive)
 	fn get_class_by_name(&self, class_name: &java::lang::String) -> java::util::Optional;
@@ -200,32 +200,32 @@ pub trait CompilationUnit: com::github::javaparser::ast::node::Node {
 	/// Try to get a top level record declaration by its name
 	/// @param recordName the enum name (case-sensitive)
 	fn get_record_by_name(&self, record_name: &java::lang::String) -> java::util::Optional;
-	fn remove_package_declaration(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn remove_package_declaration(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// @return the module declared in this compilation unit.
 	fn get_module(&self) -> java::util::Optional;
-	fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
-	fn remove_module(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_module(&mut self, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn remove_module(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// @return information about where this compilation unit was loaded from, or empty if it wasn't loaded from a file.
 	fn get_storage(&self) -> java::util::Optional;
-	fn set_storage(&mut self, path: &java::nio::file::Path) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
-	fn set_storage(&mut self, path: &java::nio::file::Path, charset: &java::nio::charset::Charset) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_storage(&mut self, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn set_storage(&mut self, path: &java::nio::file::Path, charset: &java::nio::charset::Charset) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Create (or overwrite) a module declaration in this compilation unit with name "name".
 	/// @return the module
-	fn set_module(&mut self, name: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn set_module(&mut self, name: &java::lang::String) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	/// Recalculates the ranges of all nodes by looking at the sizes of the tokens.
 	/// This is useful when you have manually inserted or deleted tokens and still want to use the ranges.
 	fn recalculate_positions(&self) /* thrown(java.lang.IllegalStateException) */;
 }
 
 pub struct CompilationUnit {
-	package_declaration: com::github::javaparser::ast::package_declaration::PackageDeclaration,
-	imports: com::github::javaparser::ast::node_list::NodeList,
-	types: com::github::javaparser::ast::node_list::NodeList,
-	module: com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration,
-	storage: com::github::javaparser::ast::compilation_unit::Storage,
+	package_declaration: crate::com::github::javaparser::ast::package_declaration::PackageDeclaration,
+	imports: crate::com::github::javaparser::ast::node_list::NodeList,
+	types: crate::com::github::javaparser::ast::node_list::NodeList,
+	module: crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration,
+	storage: crate::com::github::javaparser::ast::compilation_unit::Storage,
 }
 
-impl com::github::javaparser::ast::node::Node for CompilationUnit {
+impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -233,7 +233,7 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 	/*
 	     * If there is no declared printer, returns a new default printer else returns a new printer with the current configuration
 	     */
-	fn get_printer(&mut self) -> com::github::javaparser::printer::printer::Printer {
+	fn get_printer(&mut self) -> crate::com::github::javaparser::printer::printer::Printer {
 		if !self.contains_data(PRINTER_KEY) {
 			// create a default printer
 			let printer: Printer = self.create_default_printer();
@@ -244,7 +244,7 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 	/*
 	     * If there is no declared printer, returns a new default printer else returns a new printer with the current configuration
 	     */
-	fn get_printer(&mut self) -> com::github::javaparser::printer::printer::Printer {
+	fn get_printer(&mut self) -> crate::com::github::javaparser::printer::printer::Printer {
 		if !self.contains_data(PRINTER_KEY) {
 			// create a default printer
 			let printer: Printer = self.create_default_printer();
@@ -350,7 +350,7 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -380,7 +380,7 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -428,7 +428,7 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -459,14 +459,14 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit { self.accept(CloneVisitor::new(), null) as CompilationUnit }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel { JavaParserMetaModel::compilationUnitMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit { self.accept(CloneVisitor::new(), null) as CompilationUnit }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel { JavaParserMetaModel::compilationUnitMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -561,11 +561,11 @@ impl com::github::javaparser::ast::node::Node for CompilationUnit {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::compilation_unit::CompilationUnit for CompilationUnit {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for CompilationUnit {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// Declare a specific printer
-	fn printer(&mut self, printer: &com::github::javaparser::printer::printer::Printer) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn printer(&mut self, printer: &crate::com::github::javaparser::printer::printer::Printer) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		self.set_data(PRINTER_KEY, printer);
 		return self;
 	}
@@ -593,8 +593,8 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// Retrieves the list of imports declared in this compilation unit or
 	/// {@code null} if there is no import.
 	/// @return the list of imports or {@code none} if there is no import
-	fn get_imports(&self) -> com::github::javaparser::ast::node_list::NodeList { self.imports }
-	fn get_import(&self, i: i32) -> com::github::javaparser::ast::import_declaration::ImportDeclaration { self.get_imports().get(i) }
+	fn get_imports(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.imports }
+	fn get_import(&self, i: i32) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration { self.get_imports().get(i) }
 	/// Retrieves the package declaration of this compilation unit.<br>
 	/// If this compilation unit has no package declaration (default package),
 	/// {@code Optional.none()} is returned.
@@ -606,16 +606,16 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// @see AnnotationDeclaration
 	/// @see ClassOrInterfaceDeclaration
 	/// @see EnumDeclaration
-	fn get_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.types }
+	fn get_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.types }
 	/// Convenience method that wraps {@code getTypes()}.<br>
 	/// If {@code i} is out of bounds, throws <code>IndexOutOfBoundsException.</code>
 	/// @param i the index of the type declaration to retrieve
-	fn get_type(&self, i: i32) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration { self.get_types().get(i) }
+	fn get_type(&self, i: i32) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration { self.get_types().get(i) }
 	/// Sets the list of imports of this compilation unit. The list is initially
 	/// {@code null}.
 	/// @param imports the list of imports
-	fn set_imports(&mut self, imports: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(imports)?;
+	fn set_imports(&mut self, imports: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(imports)?;
 		if imports == self.imports {
 			return self;
 		}
@@ -627,7 +627,7 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 		self.set_as_parent_node_of(imports);
 		return self;
 	}
-	fn set_import(&self, i: i32, imports: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_import(&self, i: i32, imports: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		self.get_imports().set(i, imports)?;
 		return self;
 	}
@@ -635,21 +635,21 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// added before. Asterisk imports overrule the other imports within the same package.
 	/// @param importDeclaration
 	/// @return {@code this}
-	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn add_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if import_declaration.is_asterisk() {
-			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
+			self.get_imports().removeIf(|im| Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
 			self.get_imports().add(import_declaration);
 		}
 		return self;
 	}
 	/// @param importDeclaration
 	/// @return {@code true}, if the import is implicit
-	fn is_implicit_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool {
-		let import_package_name: Optional<Name> = com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration);
+	fn is_implicit_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool {
+		let import_package_name: Optional<Name> = crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration);
 		if import_package_name.isPresent() {
-			if com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(self.JAVA_LANG).equals(&import_package_name.get()) {
+			if crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(self.JAVA_LANG).equals(&import_package_name.get()) {
 				// java.lang is implicitly imported
 				return true;
 			}
@@ -664,7 +664,7 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	}
 	/// Sets or clear the package declarations of this compilation unit.
 	/// @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
-	fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_package_declaration(&mut self, package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if package_declaration == self.packageDeclaration {
 			return self;
 		}
@@ -677,8 +677,8 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 		return self;
 	}
 	/// Sets the list of types declared in this compilation unit.
-	fn set_types(&mut self, types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(types)?;
+	fn set_types(&mut self, types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(types)?;
 		if types == self.types {
 			return self;
 		}
@@ -690,14 +690,14 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 		self.set_as_parent_node_of(types);
 		return self;
 	}
-	fn set_type(&self, i: i32, r#type: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_type(&self, i: i32, r#type: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		let copy: NodeList<TypeDeclaration<?>> = NodeList::new();
 		copy.add_all(&self.get_types());
 		self.get_types().set(i, r#type)?;
 		self.notify_property_change(ObservableProperty::TYPES, copy, self.types);
 		return self;
 	}
-	fn add_type(&self, r#type: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn add_type(&self, r#type: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		let copy: NodeList<TypeDeclaration<?>> = NodeList::new();
 		copy.add_all(&self.get_types());
 		self.get_types().add(r#type);
@@ -706,7 +706,7 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	}
 	/// Sets or clear the package declarations of this compilation unit.
 	/// @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
-	fn set_package_declaration(&mut self, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_package_declaration(&mut self, package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if package_declaration == self.packageDeclaration {
 			return self;
 		}
@@ -722,11 +722,11 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// added before. Asterisk imports overrule the other imports within the same package.
 	/// @param importDeclaration
 	/// @return {@code this}
-	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn add_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if import_declaration.is_asterisk() {
-			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
+			self.get_imports().removeIf(|im| Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
 			self.get_imports().add(import_declaration);
 		}
 		return self;
@@ -735,11 +735,11 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// added before. Asterisk imports overrule the other imports within the same package.
 	/// @param importDeclaration
 	/// @return {@code this}
-	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn add_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if import_declaration.is_asterisk() {
-			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
+			self.get_imports().removeIf(|im| Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
 			self.get_imports().add(import_declaration);
 		}
 		return self;
@@ -748,11 +748,11 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// added before. Asterisk imports overrule the other imports within the same package.
 	/// @param importDeclaration
 	/// @return {@code this}
-	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn add_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if import_declaration.is_asterisk() {
-			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
+			self.get_imports().removeIf(|im| Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
 			self.get_imports().add(import_declaration);
 		}
 		return self;
@@ -761,11 +761,11 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// added before. Asterisk imports overrule the other imports within the same package.
 	/// @param importDeclaration
 	/// @return {@code this}
-	fn add_import(&self, import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn add_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if import_declaration.is_asterisk() {
-			self.get_imports().removeIf(|im| Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
+			self.get_imports().removeIf(|im| Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)));
 		}
-		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
+		if !self.is_implicit_import(import_declaration) && self.get_imports().stream().noneMatch(|im| im.equals(import_declaration) || (im.is_asterisk() && Objects::equals(&crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(im).get(), &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration).orElse(null)))) {
 			self.get_imports().add(import_declaration);
 		}
 		return self;
@@ -773,35 +773,35 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// Add a public class to the types of this compilation unit
 	/// @param name the class name
 	/// @return the newly created class
-	fn add_class(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
+	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public class to the types of this compilation unit
 	/// @param name the class name
 	/// @return the newly created class
-	fn add_class(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
+	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public interface class to the types of this compilation unit
 	/// @param name the interface name
 	/// @return the newly created class
-	fn add_interface(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
+	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public interface class to the types of this compilation unit
 	/// @param name the interface name
 	/// @return the newly created class
-	fn add_interface(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
+	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public enum to the types of this compilation unit
 	/// @param name the enum name
 	/// @return the newly created class
-	fn add_enum(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
+	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public enum to the types of this compilation unit
 	/// @param name the enum name
 	/// @return the newly created class
-	fn add_enum(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
+	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public annotation declaration to the types of this compilation unit
 	/// @param name the annotation name
 	/// @return the newly created class
-	fn add_annotation_declaration(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
+	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
 	/// Add a public annotation declaration to the types of this compilation unit
 	/// @param name the annotation name
 	/// @return the newly created class
-	fn add_annotation_declaration(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
+	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
 	/// Try to get a top level class declaration by its name
 	/// @param className the class name (case-sensitive)
 	fn get_class_by_name(&self, class_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(class_name) && r#type instanceof ClassOrInterfaceDeclaration && !(r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
@@ -827,10 +827,10 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 	/// Try to get a top level record declaration by its name
 	/// @param recordName the enum name (case-sensitive)
 	fn get_record_by_name(&self, record_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(record_name) && r#type instanceof RecordDeclaration).findFirst().map(|t| t as RecordDeclaration) }
-	fn remove_package_declaration(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_package_declaration(null as PackageDeclaration) }
+	fn remove_package_declaration(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_package_declaration(null as PackageDeclaration) }
 	/// @return the module declared in this compilation unit.
 	fn get_module(&self) -> java::util::Optional { Optional::ofNullable(self.module) }
-	fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_module(&mut self, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if module == self.module {
 			return self;
 		}
@@ -842,18 +842,18 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 		self.set_as_parent_node_of(module);
 		return self;
 	}
-	fn remove_module(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_module(null as ModuleDeclaration) }
+	fn remove_module(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit { self.set_module(null as ModuleDeclaration) }
 	/// @return information about where this compilation unit was loaded from, or empty if it wasn't loaded from a file.
 	fn get_storage(&self) -> java::util::Optional { Optional::ofNullable(self.storage) }
-	fn set_storage(&mut self, path: &java::nio::file::Path) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_storage(&mut self, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		self.storage = Storage::new(self, path);
 		return self;
 	}
-	fn set_storage(&mut self, path: &java::nio::file::Path) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_storage(&mut self, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		self.storage = Storage::new(self, path);
 		return self;
 	}
-	fn set_module(&mut self, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn set_module(&mut self, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		if module == self.module {
 			return self;
 		}
@@ -871,10 +871,10 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 		if !self.get_token_range().isPresent() {
 			return Err(IllegalStateException::new("Can't recalculate positions without tokens."));
 		}
-		let mut cursor: Position = Position::com::github::javaparser::position::Position::HOME;
+		let mut cursor: Position = Position::crate::com::github::javaparser::position::Position::HOME;
 		for t in self.get_token_range().get() {
 			let token_length: i32 = if t.get_kind() == Kind::Eof.get_kind() { 0 } else { t.get_text().length() - 1 };
-			t.set_range(&com::github::javaparser::range::Range::range(cursor, &cursor.right(token_length)));
+			t.set_range(&crate::com::github::javaparser::range::Range::range(cursor, &cursor.right(token_length)));
 			if t.get_category().is_end_of_line() {
 				cursor = cursor.next_line();
 			} else {
@@ -887,19 +887,19 @@ impl com::github::javaparser::ast::compilation_unit::CompilationUnit for Compila
 impl CompilationUnit {
 	const JAVA_LANG: java::lang::String = "java.lang";
 
-	pub fn new() -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	pub fn new() -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		this(null, null, NodeList::new(), NodeList::new(), null);
 	}
 
-	pub fn new(package_declaration: &java::lang::String) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	pub fn new(package_declaration: &java::lang::String) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		this(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList::new(), NodeList::new(), null);
 	}
 
-	pub fn new(package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &com::github::javaparser::ast::node_list::NodeList, types: &com::github::javaparser::ast::node_list::NodeList, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	pub fn new(package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &crate::com::github::javaparser::ast::node_list::NodeList, types: &crate::com::github::javaparser::ast::node_list::NodeList, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		this(null, package_declaration, imports, types, module);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, package_declaration: &com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &com::github::javaparser::ast::node_list::NodeList, types: &com::github::javaparser::ast::node_list::NodeList, module: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &crate::com::github::javaparser::ast::node_list::NodeList, types: &crate::com::github::javaparser::ast::node_list::NodeList, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		super(token_range);
 		self.set_package_declaration(package_declaration);
 		self.set_imports(imports);
@@ -908,38 +908,38 @@ impl CompilationUnit {
 		self.custom_initialization();
 	}
 
-	fn get_import_package_name(import_declaration: &com::github::javaparser::ast::import_declaration::ImportDeclaration) -> java::util::Optional {
+	fn get_import_package_name(import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> java::util::Optional {
 		return (if import_declaration.is_asterisk() { Name::new(&import_declaration.get_name(), "*") } else { import_declaration.get_name() }).get_qualifier();
 	}
 }
 
 impl java::lang::Cloneable for CompilationUnit {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for CompilationUnit {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for CompilationUnit {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for CompilationUnit {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for CompilationUnit {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for CompilationUnit {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for CompilationUnit {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CompilationUnit {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CompilationUnit {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CompilationUnit {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CompilationUnit {}
 
 /// Information about where this compilation unit was loaded from.
 /// This class only stores the absolute location.
 /// For more flexibility use SourceRoot.
 pub struct Storage {
-	compilation_unit: com::github::javaparser::ast::compilation_unit::CompilationUnit,
+	compilation_unit: crate::com::github::javaparser::ast::compilation_unit::CompilationUnit,
 	path: java::nio::file::Path,
 	encoding: java::nio::charset::Charset,
 }
 
 impl Storage {
-	fn new(compilation_unit: &com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path) -> com::github::javaparser::ast::compilation_unit::Storage {
+	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::Storage {
 		this(compilation_unit, path, UTF8);
 	}
 
-	fn new(compilation_unit: &com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> com::github::javaparser::ast::compilation_unit::Storage {
+	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::ast::compilation_unit::Storage {
 		self.compilationUnit = compilation_unit;
 		self.path = path.toAbsolutePath();
 		self.encoding = encoding;
@@ -951,7 +951,7 @@ impl Storage {
 	}
 
 	/// @return the CompilationUnit this Storage is about.
-	pub fn get_compilation_unit(&self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	pub fn get_compilation_unit(&self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		return self.compilation_unit;
 	}
 
@@ -965,7 +965,7 @@ impl Storage {
 	/// of the path) a RuntimeException is thrown.
 	pub fn get_source_root(&self) -> java::nio::file::Path {
 		/* final */ let pkg_as_string: Optional<String> = self.compilation_unit.get_package_declaration().map(NodeWithName::getNameAsString);
-		return pkg_as_string.map(|p| Paths::get(&CodeGenerationUtils::package_to_path(p))).map(|pkg| com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::subtract_paths(&self.get_directory(), pkg)?).orElseGet(|| self.get_directory());
+		return pkg_as_string.map(|p| Paths::get(&CodeGenerationUtils::package_to_path(p))).map(|pkg| crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::subtract_paths(&self.get_directory(), pkg)?).orElseGet(|| self.get_directory());
 	}
 
 	pub fn get_file_name(&self) -> java::lang::String {
@@ -1008,9 +1008,9 @@ impl Storage {
 		}
 	}
 
-	pub fn reparse(&self, java_parser: &com::github::javaparser::java_parser::JavaParser) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn reparse(&self, java_parser: &crate::com::github::javaparser::java_parser::JavaParser) -> crate::com::github::javaparser::parse_result::ParseResult {
 		let r0 = 'try0: {
-			return java_parser.parse(ParseStart.com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(&self.get_path()));
+			return java_parser.parse(ParseStart.crate::com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(&self.get_path()));
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -1019,7 +1019,7 @@ impl Storage {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return java_parser.parse(ParseStart.com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT, &com::github::javaparser::providers::Providers::provider(&self.get_path()));
+				return java_parser.parse(ParseStart.crate::com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(&self.get_path()));
 			}
 		}
 	}

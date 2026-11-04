@@ -23,33 +23,33 @@ pub struct NotImplementedException {
 impl NotImplementedException {
 	const serialVersionUID: i64 = 20131021;
 
-	pub fn new() -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new() -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		self.code = null;
 	}
 
-	pub fn new(message: &java::lang::String) -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		this(message, null as String);
 	}
 
-	pub fn new(message: &java::lang::String, code: &java::lang::String) -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &java::lang::String, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		super(message);
 		self.code = code;
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		this(message, cause, null);
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, code: &java::lang::String) -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		super(message, cause);
 		self.code = code;
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		this(cause, null);
 	}
 
-	pub fn new(cause: &java::lang::Throwable, code: &java::lang::String) -> org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
 		super(cause);
 		self.code = code;
 	}

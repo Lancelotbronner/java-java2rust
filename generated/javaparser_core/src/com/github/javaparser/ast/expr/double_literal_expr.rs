@@ -14,17 +14,17 @@ use java::util::function::Consumer;
 /// <br>{@code 23958D}
 /// <br>{@code 0x4.5p1f}
 /// @author Julio Vilmar Gesser
-pub trait DoubleLiteralExpr: com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait DoubleLiteralExpr: crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// @return the literal value as a double
 	fn as_double(&self) -> f64;
-	fn set_double(&mut self, value: f64) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr;
+	fn set_double(&mut self, value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr;
 }
 
 pub struct DoubleLiteralExpr;
 
-impl com::github::javaparser::ast::node::Node for DoubleLiteralExpr {
+impl crate::com::github::javaparser::ast::node::Node for DoubleLiteralExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -168,8 +168,8 @@ impl com::github::javaparser::ast::node::Node for DoubleLiteralExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr { self.accept(CloneVisitor::new(), null) as DoubleLiteralExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::double_literal_expr_meta_model::DoubleLiteralExprMetaModel { JavaParserMetaModel::doubleLiteralExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr { self.accept(CloneVisitor::new(), null) as DoubleLiteralExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::double_literal_expr_meta_model::DoubleLiteralExprMetaModel { JavaParserMetaModel::doubleLiteralExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -244,7 +244,7 @@ impl com::github::javaparser::ast::node::Node for DoubleLiteralExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for DoubleLiteralExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for DoubleLiteralExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -268,7 +268,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for DoubleLitera
 	fn is_conditional_expr(&self)nullnull
 	fn as_conditional_expr(&self)nullnull
 	fn is_double_literal_expr(&self) -> bool { true }
-	fn as_double_literal_expr(&self) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr { self }
+	fn as_double_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr { self }
 	fn is_enclosed_expr(&self)nullnull
 	fn as_enclosed_expr(&self)nullnull
 	fn is_field_access_expr(&self)nullnull
@@ -454,14 +454,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for DoubleLitera
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr for DoubleLiteralExpr {
+impl crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr for DoubleLiteralExpr {
 	fn get_value(&self)nullnull
 	fn set_value(&mut self, value: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr for DoubleLiteralExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr for DoubleLiteralExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// @return the literal value as a double
 	fn as_double(&self) -> f64 {
 		// Underscores are allowed in number literals for readability reasons but cause a NumberFormatException if
@@ -470,39 +470,39 @@ impl com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr 
 		let no_underscore_value: String = value.replaceAll("_", "");
 		return Double::parseDouble(no_underscore_value);
 	}
-	fn set_double(&mut self, value: f64) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+	fn set_double(&mut self, value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
 		self.value = String::valueOf(value);
 		return self;
 	}
 }
 
 impl DoubleLiteralExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
 		this(null, "0");
 	}
 
-	pub fn new(value: &java::lang::String) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
 		this(null, value);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
 		super(token_range, value);
 		self.custom_initialization();
 	}
 
-	pub fn new(value: f64) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+	pub fn new(value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
 		this(null, &String::valueOf(value));
 	}
 }
 
 impl java::lang::Cloneable for DoubleLiteralExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for DoubleLiteralExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for DoubleLiteralExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for DoubleLiteralExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for DoubleLiteralExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for DoubleLiteralExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for DoubleLiteralExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for DoubleLiteralExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for DoubleLiteralExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for DoubleLiteralExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for DoubleLiteralExpr {}

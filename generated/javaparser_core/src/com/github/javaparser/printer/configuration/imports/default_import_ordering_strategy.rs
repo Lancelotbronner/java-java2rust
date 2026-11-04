@@ -12,7 +12,7 @@ pub struct DefaultImportOrderingStrategy {
 }
 
 impl DefaultImportOrderingStrategy {
-	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> java::util::List {
+	pub fn sort_imports(&self, nodes: &crate::com::github::javaparser::ast::node_list::NodeList) -> java::util::List {
 		if self.sort_imports_alphabetically {
 			let sort_logic: Comparator<ImportDeclaration> = java::util::Comparator::comparingInt(|i: &ImportDeclaration| if i.is_static() { 0 } else { 1 }).thenComparing(NodeWithName::getNameAsString);
 			nodes.sort(sort_logic);
@@ -29,4 +29,4 @@ impl DefaultImportOrderingStrategy {
 	}
 }
 
-impl com::github::javaparser::printer::configuration::import_ordering_strategy::ImportOrderingStrategy for DefaultImportOrderingStrategy {}
+impl crate::com::github::javaparser::printer::configuration::import_ordering_strategy::ImportOrderingStrategy for DefaultImportOrderingStrategy {}

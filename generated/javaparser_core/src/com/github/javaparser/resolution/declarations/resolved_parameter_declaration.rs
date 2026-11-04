@@ -1,6 +1,6 @@
 /// Declaration of a parameter.
 /// @author Federico Tomassetti
-pub trait ResolvedParameterDeclaration: com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
+pub trait ResolvedParameterDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
 	fn is_parameter(&self) -> bool {
 		return true;
 	}
@@ -10,7 +10,7 @@ pub trait ResolvedParameterDeclaration: com::github::javaparser::resolution::dec
 		return true;
 	}
 
-	fn as_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	fn as_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
 		return self;
 	}
 
@@ -21,7 +21,7 @@ pub trait ResolvedParameterDeclaration: com::github::javaparser::resolution::dec
 	/// if the parameter is variadic.
 	fn describe_type(&self) -> java::lang::String {
 		if self.is_variadic() {
-			return format!("{a0 = self.get_type().as_array_type()?.get_component_type().describe()}...");
+			return self.get_type().as_array_type()?.get_component_type().describe() + "...";
 		}
 		return self.get_type().describe();
 	}

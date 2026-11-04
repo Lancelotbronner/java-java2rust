@@ -24,7 +24,7 @@ impl CharSequenceTranslator {
 		return Integer::toHexString(code_point).toUpperCase(Locale::ENGLISH);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {// empty
 	}
 
 	/// Helper for non-Writer usage.
@@ -103,7 +103,7 @@ impl CharSequenceTranslator {
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	pub fn with(&self, translators: &[org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	pub fn with(&self, translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
 		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
 		new_array[0] = self;
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));

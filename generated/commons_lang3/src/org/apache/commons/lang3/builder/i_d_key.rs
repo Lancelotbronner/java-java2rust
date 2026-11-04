@@ -6,7 +6,7 @@ struct IDKey {
 }
 
 impl IDKey {
-	fn new(value: &java::lang::Object) -> org::apache::commons::lang3::builder::i_d_key::IDKey {
+	fn new(value: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::i_d_key::IDKey {
 		// This is the Object hash code
 		self.id = System::identityHashCode(value);
 		// There have been some cases (LANG-459) that return the

@@ -16,23 +16,23 @@ use java::util::function::Consumer;
 
 /// A base class for the different types of annotations.
 /// @author Julio Vilmar Gesser
-pub trait AnnotationExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+pub trait AnnotationExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
 	/// Attempts to resolve the declaration corresponding to the annotation expression. If successful, a
 	/// {@link ResolvedAnnotationDeclaration} representing the declaration of the annotation referenced by this
 	/// {@code AnnotationExpr} is returned. Otherwise, an {@link UnsolvedSymbolException} is thrown.
 	/// @return a {@link ResolvedAnnotationDeclaration} representing the declaration of the annotation expression.
 	/// @throws UnsolvedSymbolException if the declaration corresponding to the annotation expression could not be
 	/// resolved.
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration;
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration;
 }
 
 pub struct AnnotationExpr {
-	name: com::github::javaparser::ast::expr::name::Name,
+	name: crate::com::github::javaparser::ast::expr::name::Name,
 }
 
-impl com::github::javaparser::ast::node::Node for AnnotationExpr {
+impl crate::com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -149,7 +149,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -182,14 +182,14 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.accept(CloneVisitor::new(), null) as AnnotationExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel { JavaParserMetaModel::annotationExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.accept(CloneVisitor::new(), null) as AnnotationExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel { JavaParserMetaModel::annotationExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -264,9 +264,9 @@ impl com::github::javaparser::ast::node::Node for AnnotationExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for AnnotationExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for AnnotationExpr {
 	fn is_annotation_expr(&self) -> bool { true }
-	fn as_annotation_expr(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self }
+	fn as_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self }
 	fn is_array_access_expr(&self)nullnull
 	fn as_array_access_expr(&self)nullnull
 	fn is_array_creation_expr(&self)nullnull
@@ -474,10 +474,10 @@ impl com::github::javaparser::ast::expr::expression::Expression for AnnotationEx
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr for AnnotationExpr {
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name { self.name }
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+impl crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr for AnnotationExpr {
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name { self.name }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -495,37 +495,37 @@ impl com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr for Ann
 	/// @return a {@link ResolvedAnnotationDeclaration} representing the declaration of the annotation expression.
 	/// @throws UnsolvedSymbolException if the declaration corresponding to the annotation expression could not be
 	/// resolved.
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationDeclaration.class) }
 }
 
 impl AnnotationExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		this(null, Name::new());
 	}
 
-	pub fn new(name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		this(null, name);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		super(token_range);
 		self.set_name(name);
 		self.custom_initialization();
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for AnnotationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName for AnnotationExpr {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for AnnotationExpr {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for AnnotationExpr {}
 
 impl java::lang::Cloneable for AnnotationExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for AnnotationExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for AnnotationExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for AnnotationExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for AnnotationExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for AnnotationExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for AnnotationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AnnotationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AnnotationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AnnotationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AnnotationExpr {}

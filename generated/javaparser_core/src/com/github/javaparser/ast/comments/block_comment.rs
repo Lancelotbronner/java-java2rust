@@ -15,14 +15,14 @@ use java::util::function::Consumer;
 /// Block comments can have multi lines and are delimited by "/&#42;" and
 /// "&#42;/".
 /// @author Julio Vilmar Gesser
-pub trait BlockComment: com::github::javaparser::ast::comments::comment::Comment {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait BlockComment: crate::com::github::javaparser::ast::comments::comment::Comment {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 }
 
 pub struct BlockComment;
 
-impl com::github::javaparser::ast::node::Node for BlockComment {
+impl crate::com::github::javaparser::ast::node::Node for BlockComment {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -158,8 +158,8 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	fn is_registered(&self, observer: null)nullnull
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::comments::block_comment::BlockComment { self.accept(CloneVisitor::new(), null) as BlockComment }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel { JavaParserMetaModel::blockCommentMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment { self.accept(CloneVisitor::new(), null) as BlockComment }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel { JavaParserMetaModel::blockCommentMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -233,7 +233,7 @@ impl com::github::javaparser::ast::node::Node for BlockComment {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::comments::comment::Comment for BlockComment {
+impl crate::com::github::javaparser::ast::comments::comment::Comment for BlockComment {
 	/// Return the text of the comment.
 	/// @return text of the comment
 	fn get_content(&self)nullnull
@@ -249,7 +249,7 @@ impl com::github::javaparser::ast::comments::comment::Comment for BlockComment {
 	fn set_commented_node(&mut self, commented_node: null)nullnull
 	fn is_orphan(&self)nullnull
 	fn is_block_comment(&self) -> bool { true }
-	fn as_block_comment(&self) -> com::github::javaparser::ast::comments::block_comment::BlockComment { self }
+	fn as_block_comment(&self) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment { self }
 	fn is_javadoc_comment(&self)nullnull
 	fn as_javadoc_comment(&self)nullnull
 	fn if_block_comment(&self, action: &java::util::function::Consumer) { action.accept(self) }
@@ -274,21 +274,21 @@ impl com::github::javaparser::ast::comments::comment::Comment for BlockComment {
 	fn if_traditional_javadoc_comment(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::comments::block_comment::BlockComment for BlockComment {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::comments::block_comment::BlockComment for BlockComment {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 }
 
 impl BlockComment {
-	pub fn new() -> com::github::javaparser::ast::comments::block_comment::BlockComment {
+	pub fn new() -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
 		this(null, "empty");
 	}
 
-	pub fn new(content: &java::lang::String) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
+	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
 		this(null, content);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
 		super(token_range, content);
 		self.custom_initialization();
 	}
@@ -296,12 +296,12 @@ impl BlockComment {
 
 impl java::lang::Cloneable for BlockComment {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for BlockComment {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for BlockComment {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for BlockComment {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for BlockComment {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for BlockComment {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for BlockComment {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BlockComment {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BlockComment {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BlockComment {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BlockComment {}

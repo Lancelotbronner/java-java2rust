@@ -11,7 +11,7 @@ use java::util::stream::Collectors;
 pub struct FunctionalInterfaceLogic;
 
 impl FunctionalInterfaceLogic {
-	fn new() -> com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic {// prevent instantiation
+	fn new() -> crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic {// prevent instantiation
 	}
 
 	/// Get the functional method defined by the type, if any.
@@ -25,7 +25,7 @@ impl FunctionalInterfaceLogic {
 	/// @return the single abstract method of the functional interface, or empty if the type is not
 	/// a functional interface or is not a reference type at all
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/3625">Issue #3625</a>
-	pub fn get_functional_method(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::Optional {
+	pub fn get_functional_method(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::Optional {
 		// and semantically correct.
 		if !r#type.is_reference_type() {
 			return Optional::empty();
@@ -36,17 +36,17 @@ impl FunctionalInterfaceLogic {
 		}
 		let type_declaration: ResolvedReferenceTypeDeclaration = optional_type_declaration.get();
 		if type_declaration.is_interface() {
-			return com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_functional_method(type_declaration);
+			return crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_functional_method(type_declaration);
 		}
 		return Optional::empty();
 	}
 
 	/// Get the functional method defined by the type, if any.
-	pub fn get_functional_method(type_declaration: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java::util::Optional {
+	pub fn get_functional_method(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java::util::Optional {
 		// We need to find all abstract methods
 		// Remove methods inherited by Object:
 		// Consider the case of Comparator which define equals. It would be considered a functional method.
-		let methods: Set<MethodUsage> = type_declaration.get_all_methods().stream().filter(|m| m.get_declaration().is_abstract()).filter(|m| !com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::is_public_member_of_object(m)).collect(&Collectors::toSet());
+		let methods: Set<MethodUsage> = type_declaration.get_all_methods().stream().filter(|m| m.get_declaration().is_abstract()).filter(|m| !crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::is_public_member_of_object(m)).collect(&Collectors::toSet());
 		// see https://docs.oracle.com/javase/specs/jls/se8/html/jls-9.html#jls-9.8
 		if methods.size() == 0 {
 			return Optional::empty();
@@ -67,29 +67,29 @@ impl FunctionalInterfaceLogic {
 		return Optional::ofNullable(method_usage);
 	}
 
-	pub fn is_functional_interface_type(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_functional_interface_type(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if r#type.is_reference_type() {
 			let optional_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = r#type.as_reference_type()?.get_type_declaration();
 			if optional_type_declaration.isPresent() && optional_type_declaration.get().has_annotation(self.JAVA_LANG_FUNCTIONAL_INTERFACE) {
 				return true;
 			}
 		}
-		return com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_functional_method(r#type)?.isPresent();
+		return crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_functional_method(r#type)?.isPresent();
 	}
 
 	fn get_signature(m: &java::lang::reflect::Method) -> java::lang::String {
-		return String::format("%s(%s)", &m.getName(), &String::join(", ", &Arrays::stream(&m.getParameters()).map(|p| com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::to_signature(p)).collect(&Collectors::toList())));
+		return String::format("%s(%s)", &m.getName(), &String::join(", ", &Arrays::stream(&m.getParameters()).map(|p| crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::to_signature(p)).collect(&Collectors::toList())));
 	}
 
 	fn to_signature(p: &java::lang::reflect::Parameter) -> java::lang::String {
 		return p.getType().getCanonicalName();
 	}
 
-	fn is_public_member_of_object(m: &com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
+	fn is_public_member_of_object(m: &crate::com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
 		return self.OBJECT_PUBLIC_METHODS_SIGNATURES.contains(&m.get_declaration().get_signature());
 	}
 }
 
 static JAVA_LANG_FUNCTIONAL_INTERFACE: java::lang::String = FunctionalInterface.class.getCanonicalName();
 
-static OBJECT_PUBLIC_METHODS_SIGNATURES: java::util::List = Arrays::stream(&Object.class.getDeclaredMethods()).filter(|m| Modifier::isPublic(&m.getModifiers())).map(|method| com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_signature(method)).collect(&Collectors::toList());
+static OBJECT_PUBLIC_METHODS_SIGNATURES: java::util::List = Arrays::stream(&Object.class.getDeclaredMethods()).filter(|m| Modifier::isPublic(&m.getModifiers())).map(|method| crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_signature(method)).collect(&Collectors::toList());

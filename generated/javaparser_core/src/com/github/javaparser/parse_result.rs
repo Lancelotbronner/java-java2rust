@@ -9,12 +9,12 @@ use java::util::function::Consumer;
 pub struct ParseResult<T> {
 	result: T,
 	problems: java::util::List,
-	comments_collection: com::github::javaparser::ast::comments::comments_collection::CommentsCollection,
+	comments_collection: crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection,
 	source_path: java::nio::file::Path,
 }
 
 impl<T> ParseResult {
-	pub fn new(result: T, problems: &java::util::List, comments_collection: &com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn new(result: T, problems: &java::util::List, comments_collection: &crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> crate::com::github::javaparser::parse_result::ParseResult {
 		self.commentsCollection = comments_collection;
 		self.result = result;
 		self.problems = problems;
@@ -38,7 +38,7 @@ impl<T> ParseResult {
 	/// - Intended for use by infrastructure (e.g., {@code SourceRoot}) to publish the originating file path.
 	/// - Should be called immediately after parsing and not modified afterwards to avoid surprises in concurrent contexts.
 	/// - The provided path is expected to be absolute.
-	pub fn set_source_path(&mut self, source_path: &java::nio::file::Path) -> com::github::javaparser::parse_result::ParseResult {
+	pub fn set_source_path(&mut self, source_path: &java::nio::file::Path) -> crate::com::github::javaparser::parse_result::ParseResult {
 		self.sourcePath = source_path;
 		return self;
 	}
@@ -49,7 +49,7 @@ impl<T> ParseResult {
 	}
 
 	/// @return the {@code i}'th encountered parsing problem. May throw <code>IndexOutOfBoundsException</code>.
-	pub fn get_problem(&self, i: i32) -> com::github::javaparser::problem::Problem {
+	pub fn get_problem(&self, i: i32) -> crate::com::github::javaparser::problem::Problem {
 		return self.get_problems().get(i);
 	}
 

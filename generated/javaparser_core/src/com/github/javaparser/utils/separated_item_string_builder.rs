@@ -9,14 +9,14 @@ pub struct SeparatedItemStringBuilder {
 }
 
 impl SeparatedItemStringBuilder {
-	pub fn new(prefix: &java::lang::String, separator: &java::lang::String, postfix: &java::lang::String) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
+	pub fn new(prefix: &java::lang::String, separator: &java::lang::String, postfix: &java::lang::String) -> crate::com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
 		self.builder = StringBuilder::new(prefix);
 		self.separator = separator;
 		self.postfix = postfix;
 	}
 
 	/// Add one item. Either pass a string, or a format for String.format and corresponding arguments.
-	pub fn append(&mut self, format: &java::lang::CharSequence, args: &[java::lang::Object]) -> com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
+	pub fn append(&mut self, format: &java::lang::CharSequence, args: &[java::lang::Object]) -> crate::com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
 		if self.has_items {
 			self.builder.append(self.separator);
 		}

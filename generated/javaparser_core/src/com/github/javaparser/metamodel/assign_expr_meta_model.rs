@@ -9,13 +9,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct AssignExprMetaModel {
-	operator_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	target_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	value_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	operator_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	target_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	value_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl AssignExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel {
 		super(super_base_node_meta_model, AssignExpr.class, "AssignExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

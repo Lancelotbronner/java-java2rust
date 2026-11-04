@@ -7,7 +7,7 @@ pub trait FailableLongToIntFunction<E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_to_int_function::FailableLongToIntFunction {
+	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_long_to_int_function::FailableLongToIntFunction {
 		return self.NOP;
 	}
 

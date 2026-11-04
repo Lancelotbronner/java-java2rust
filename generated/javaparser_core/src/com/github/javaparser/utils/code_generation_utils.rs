@@ -9,41 +9,41 @@ use java::nio::file::Paths;
 pub struct CodeGenerationUtils;
 
 impl CodeGenerationUtils {
-	fn new() -> com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils {}
+	fn new() -> crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils {}
 
 	pub fn getter_name(r#type: &java::lang::Class, name: &java::lang::String) -> java::lang::String {
 		if name.startsWith("is") && bool.class.equals(r#type) {
 			return name;
 		}
 		if Boolean::TYPE.equals(r#type) {
-			return format!("is{a0 = com::github::javaparser::utils::utils::Utils::capitalize(name)}");
+			return "is" + crate::com::github::javaparser::utils::utils::Utils::capitalize(name);
 		}
-		return format!("get{a0 = com::github::javaparser::utils::utils::Utils::capitalize(name)}");
+		return "get" + crate::com::github::javaparser::utils::utils::Utils::capitalize(name);
 	}
 
 	pub fn getter_to_property_name(getter_name: &java::lang::String) -> java::lang::String {
 		if getter_name.startsWith("is") {
-			return com::github::javaparser::utils::utils::Utils::decapitalize(&getter_name.substring(&"is".length()));
+			return crate::com::github::javaparser::utils::utils::Utils::decapitalize(&getter_name.substring(&"is".length()));
 		}
 		if getter_name.startsWith("get") {
-			return com::github::javaparser::utils::utils::Utils::decapitalize(&getter_name.substring(&"get".length()));
+			return crate::com::github::javaparser::utils::utils::Utils::decapitalize(&getter_name.substring(&"get".length()));
 		}
 		if getter_name.startsWith("has") {
-			return com::github::javaparser::utils::utils::Utils::decapitalize(&getter_name.substring(&"has".length()));
+			return crate::com::github::javaparser::utils::utils::Utils::decapitalize(&getter_name.substring(&"has".length()));
 		}
-		return Err(IllegalArgumentException::new(format!("Unexpected getterName '{getter_name}'")));
+		return Err(IllegalArgumentException::new("Unexpected getterName '" + getter_name + "'"));
 	}
 
 	pub fn setter_name(field_name: &java::lang::String) -> java::lang::String {
 		if field_name.startsWith("is") {
-			return format!("set{a0 = field_name.substring(2)}");
+			return "set" + field_name.substring(2);
 		}
-		return format!("set{a0 = com::github::javaparser::utils::utils::Utils::capitalize(field_name)}");
+		return "set" + crate::com::github::javaparser::utils::utils::Utils::capitalize(field_name);
 	}
 
 	pub fn optional_of(text: &java::lang::String, is_optional: bool) -> java::lang::String {
 		if is_optional {
-			return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Optional.of(%s)", text);
+			return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Optional.of(%s)", text);
 		}
 		return "Optional.empty()";
 	}
@@ -58,18 +58,18 @@ impl CodeGenerationUtils {
 	/// @param pkg the package in which the file resides, like "com.laamella.parser"
 	/// @param file the filename of the file in the package.
 	pub fn file_in_package_absolute_path(root: &java::lang::String, pkg: &mut java::lang::String, file: &java::lang::String) -> java::nio::file::Path {
-		pkg = com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_to_path(pkg);
+		pkg = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_to_path(pkg);
 		return Paths::get(root, pkg, file).normalize();
 	}
 
 	pub fn file_in_package_absolute_path(root: &java::nio::file::Path, pkg: &java::lang::String, file: &java::lang::String) -> java::nio::file::Path {
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::file_in_package_absolute_path(&root.toString(), pkg, file);
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::file_in_package_absolute_path(&root.toString(), pkg, file);
 	}
 
 	/// Turns a package and a file into a relative path. "com.laamella" and "Simple.java" will become
 	/// "com/laamella/Simple.java"
 	pub fn file_in_package_relative_path(pkg: &mut java::lang::String, file: &java::lang::String) -> java::nio::file::Path {
-		pkg = com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_to_path(pkg);
+		pkg = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_to_path(pkg);
 		return Paths::get(pkg, file).normalize();
 	}
 
@@ -82,12 +82,12 @@ impl CodeGenerationUtils {
 	/// @param root the root directory in which the package resides
 	/// @param pkg the package, like "com.laamella.parser"
 	pub fn package_absolute_path(root: &java::lang::String, pkg: &mut java::lang::String) -> java::nio::file::Path {
-		pkg = com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_to_path(pkg);
+		pkg = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_to_path(pkg);
 		return Paths::get(root, pkg).normalize();
 	}
 
 	pub fn package_absolute_path(root: &java::nio::file::Path, pkg: &java::lang::String) -> java::nio::file::Path {
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_absolute_path(&root.toString(), pkg);
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_absolute_path(&root.toString(), pkg);
 	}
 
 	/// @return the root directory of the classloader for class c.
@@ -110,7 +110,7 @@ impl CodeGenerationUtils {
 	/// Useful for locating source code in your Maven project. Finds the classpath for class c, then backs up out of
 	/// "target/(test-)classes", giving the directory containing the pom.xml.
 	pub fn maven_module_root(c: &java::lang::Class) -> java::nio::file::Path {
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::class_loader_root(c)?.resolve(&Paths::get("..", "..")).normalize();
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::class_loader_root(c)?.resolve(&Paths::get("..", "..")).normalize();
 	}
 
 	/// Shortens path "full" by cutting "difference" off the end of it.
@@ -120,7 +120,7 @@ impl CodeGenerationUtils {
 				difference = difference.getParent();
 				full = full.getParent();
 			} else {
-				return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("'%s' could not be subtracted from '%s'", difference, full)));
+				return Err(RuntimeException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("'%s' could not be subtracted from '%s'", difference, full)));
 			}
 		}
 		return full;

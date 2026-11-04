@@ -4,15 +4,15 @@ use crate::com::github::javaparser::ast::expr::SimpleName;
 use java::util::Optional;
 
 /// A node that has an optional label.
-pub trait NodeWithOptionalLabel<T: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithOptionalLabel<T: crate::com::github::javaparser::ast::node::Node> {
 	fn get_label(&self) -> java::util::Optional;
 
-	fn set_label(&self, label: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> T;
+	fn set_label(&self, label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> T;
 
 	fn remove_label(&self) -> T;
 
 	fn set_label(&self, label: &java::lang::String) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(label)?;
+		crate::com::github::javaparser::utils::utils::Utils::assert_non_empty(label)?;
 		return self.set_label(SimpleName::new(label));
 	}
 

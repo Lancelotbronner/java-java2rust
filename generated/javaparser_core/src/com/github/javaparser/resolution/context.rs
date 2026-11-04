@@ -49,7 +49,7 @@ pub trait Context {
 	/// @deprecated Consider using method {@link #solveType(String, List)} that also consider the type arguments.
 	/// If you want to keep to use the new function, but keep the same behavior consider passing type
 	/// arguments as {@code null}.
-	fn solve_type(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		return self.solve_type(name, null);
 	}
 
@@ -67,7 +67,7 @@ pub trait Context {
 	/// @param name          The name to be solved.
 	/// @param typeArguments The list of expected type arguments.
 	/// @return The declaration associated with the given type name.
-	fn solve_type(&self, name: &java::lang::String, type_arguments: &java::util::List) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type(&self, name: &java::lang::String, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Default to solving within the parent context.
 		return self.solve_type_in_parent_context(name, type_arguments);
 	}
@@ -78,7 +78,7 @@ pub trait Context {
 	/// @deprecated Consider using method {@link #solveTypeInParentContext(String, List)} that also consider the type arguments.
 	/// If you want to keep to use the new function, but keep the same behavior consider passing type
 	/// arguments as {@code null}.
-	fn solve_type_in_parent_context(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type_in_parent_context(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		return self.solve_type_in_parent_context(name, null);
 	}
 
@@ -86,7 +86,7 @@ pub trait Context {
 	/// @param name          The name to be solved.
 	/// @param typeArguments The list of expected type arguments.
 	/// @return The declaration associated with the given type name.
-	fn solve_type_in_parent_context(&self, name: &java::lang::String, type_arguments: &java::util::List) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type_in_parent_context(&self, name: &java::lang::String, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let optional_parent_context: Optional<Context> = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
@@ -99,12 +99,12 @@ pub trait Context {
 	/// Used where a symbol is being used (e.g. solving {@code x} when used as an argument {@code doubleThis(x)}, or calculation {@code return x * 2;}).
 	/// @param name the variable / reference / identifier used.
 	/// @return // FIXME: Better documentation on how this is different to solveSymbolAsValue()
-	fn solve_symbol(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_symbol(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Default to solving within the parent context.
 		return self.solve_symbol_in_parent_context(name);
 	}
 
-	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let optional_parent_context: Optional<Context> = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
@@ -134,25 +134,25 @@ pub trait Context {
 
 	/// The fields that are declared and in this immediate context made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn fields_exposed_to_child(&self, child: &com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn fields_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
 		return Collections::emptyList();
 	}
 
 	/// The local variables that are declared in this immediate context and made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn local_variables_exposed_to_child(&self, child: &com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn local_variables_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
 		return Collections::emptyList();
 	}
 
 	/// The parameters that are declared in this immediate context and made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn parameters_exposed_to_child(&self, child: &com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn parameters_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
 		return Collections::emptyList();
 	}
 
 	/// The pattern expressions that are declared in this immediate context and made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn type_pattern_exprs_exposed_to_child(&self, child: &com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn type_pattern_exprs_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
 		return Collections::emptyList();
 	}
 
@@ -270,18 +270,18 @@ pub trait Context {
 
 	/* Constructor resolution */
 	/// We find the method declaration which is the best match for the given name and list of typeParametersValues.
-	fn solve_constructor(&self, arguments_types: &java::util::List) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_constructor(&self, arguments_types: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		return Err(IllegalArgumentException::new("Constructor resolution is available only on Class Context"));
 	}
 
 	/* Methods resolution */
 	/// We find the method declaration which is the best match for the given name and list of typeParametersValues.
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Default to solving within the parent context.
 		return self.solve_method_in_parent_context(name, arguments_types, static_only);
 	}
 
-	fn solve_method_in_parent_context(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_method_in_parent_context(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let optional_parent_context: Optional<Context> = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();

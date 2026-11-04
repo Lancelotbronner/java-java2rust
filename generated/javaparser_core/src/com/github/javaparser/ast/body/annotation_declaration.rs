@@ -19,15 +19,15 @@ use java::util::function::Consumer;
 
 /// An annotation type declaration.<br>{@code @interface X { ... }}
 /// @author Julio Vilmar Gesser
-pub trait AnnotationDeclaration: com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn add_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+pub trait AnnotationDeclaration: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn add_field(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 }
 
 pub struct AnnotationDeclaration;
 
-impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -162,8 +162,8 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	fn is_registered(&self, observer: null)nullnull
 	fn remove(&self, node: null)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.accept(CloneVisitor::new(), null) as AnnotationDeclaration }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel { JavaParserMetaModel::annotationDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.accept(CloneVisitor::new(), null) as AnnotationDeclaration }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel { JavaParserMetaModel::annotationDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -235,11 +235,11 @@ impl com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for AnnotationDeclaration {
+impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration for AnnotationDeclaration {
 	fn get_annotations(&self)nullnull
 	fn set_annotations(&mut self, annotations: null)nullnull
 	fn is_annotation_declaration(&self) -> bool { true }
-	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self }
+	fn as_annotation_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self }
 	fn is_annotation_member_declaration(&self)nullnull
 	fn as_annotation_member_declaration(&self)nullnull
 	fn is_callable_declaration(&self)nullnull
@@ -292,7 +292,7 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for A
 	fn to_compact_constructor_declaration(&self)nullnull
 }
 
-impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for AnnotationDeclaration {
+impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration for AnnotationDeclaration {
 	/// Adds the given declaration to the specified type.
 	/// @param decl member declaration
 	fn add_member(&self, decl: null)nullnull
@@ -319,78 +319,78 @@ impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for A
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_nested_type(&self)nullnull
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationDeclaration.class) }
 }
 
-impl com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration for AnnotationDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn add_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+impl crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration for AnnotationDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn add_field(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return Err(IllegalStateException::new("Cannot add a field to an annotation declaration."));
 	}
 }
 
 impl AnnotationDeclaration {
-	pub fn new() -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	pub fn new() -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		this(null, modifiers, annotations, name, members);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		super(token_range, modifiers, annotations, name, members);
 		self.custom_initialization();
 	}
 }
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for AnnotationDeclaration {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for AnnotationDeclaration {}
 
 impl java::lang::Cloneable for AnnotationDeclaration {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for AnnotationDeclaration {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for AnnotationDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationDeclaration {}

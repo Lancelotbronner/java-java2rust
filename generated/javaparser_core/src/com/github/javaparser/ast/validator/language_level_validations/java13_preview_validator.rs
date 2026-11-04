@@ -1,12 +1,12 @@
 /// This validator validates according to Java 13 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/13/">https://openjdk.java.net/projects/jdk/13/</a>
 pub struct Java13PreviewValidator {
-	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
-	var_also_in_lambda_parameters: com::github::javaparser::ast::validator::validator::Validator,
+	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
+	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl Java13PreviewValidator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::ast::validator::language_level_validations::java13_preview_validator::Java13PreviewValidator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java13_preview_validator::Java13PreviewValidator {
 		super();
 		// Incubator
 		// No new incubator language features added within Java 13
@@ -30,8 +30,8 @@ impl Java13PreviewValidator {
 	}
 }
 
-impl com::github::javaparser::ast::validator::validator::Validator for Java13PreviewValidator {}
+impl crate::com::github::javaparser::ast::validator::validator::Validator for Java13PreviewValidator {}
 
-impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java13PreviewValidator {}
+impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java13PreviewValidator {}
 
 impl java::util::function::BiConsumer for Java13PreviewValidator {}

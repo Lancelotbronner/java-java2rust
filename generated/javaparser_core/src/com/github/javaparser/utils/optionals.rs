@@ -10,7 +10,7 @@ use java::util::function::Supplier;
 pub struct Optionals;
 
 impl Optionals {
-	fn new() /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::utils::optionals::Optionals {
+	fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::optionals::Optionals {
 		return Err(AssertionError::new("Optionals is a utility class and should not be instantiated"));
 	}
 

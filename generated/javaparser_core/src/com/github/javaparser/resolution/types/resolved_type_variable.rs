@@ -7,16 +7,16 @@ use java::util::Map;
 /// interface, method, or constructor (§8.1.2, §9.1.2, §8.4.4, §8.8.4).
 /// @author Federico Tomassetti
 pub struct ResolvedTypeVariable {
-	type_parameter: com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration,
+	type_parameter: crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration,
 }
 
 impl ResolvedTypeVariable {
-	pub fn new(type_parameter: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
+	pub fn new(type_parameter: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
 		self.typeParameter = type_parameter;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("TypeVariable {{a0 = self.type_parameter.toString()}}");
+		return "TypeVariable {" + self.type_parameter.toString() + "}";
 	}
 
 	pub fn qualified_name(&self) -> java::lang::String {
@@ -51,7 +51,7 @@ impl ResolvedTypeVariable {
 		return false;
 	}
 
-	pub fn replace_type_variables(&self, tp_to_be_replaced: &com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_be_replaced: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if tp_to_be_replaced.get_name().equals(&self.typeParameter.get_name()) {
 			inferred_types.put(&self.as_type_parameter(), replaced);
 			return replaced;
@@ -67,11 +67,11 @@ impl ResolvedTypeVariable {
 		return self.type_parameter.get_name();
 	}
 
-	pub fn as_type_parameter(&self) -> com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	pub fn as_type_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
 		return self.type_parameter;
 	}
 
-	pub fn as_type_variable(&self) -> com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
+	pub fn as_type_variable(&self) -> crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
 		return self;
 	}
 
@@ -79,7 +79,7 @@ impl ResolvedTypeVariable {
 		return true;
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if other.is_type_variable() {
 			// we have to compare the type of the bound. For the moment we are focusing solely on the first type.
 			if self.type_parameter.has_bound() && other.as_type_variable()?.as_type_parameter().has_bound() {
@@ -100,7 +100,7 @@ impl ResolvedTypeVariable {
 	// The erasure of a type variable (§4.4) is the erasure of its leftmost bound.
 	// If no bound is declared for a type variable, Object is assumed.
 	//
-	pub fn erasure(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn erasure(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if self.type_parameter.is_bounded() {
 			return self.type_parameter.get_bounds().get(0).get_type();
 		}
@@ -110,7 +110,7 @@ impl ResolvedTypeVariable {
 	/*
 	     * Returns the resolved type for a type variable.
 	     */
-	pub fn solve_generic_types(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn solve_generic_types(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return context.solve_generic_type(&self.describe()).orElse(self);
 	}
 
@@ -119,4 +119,4 @@ impl ResolvedTypeVariable {
 	}
 }
 
-impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedTypeVariable {}
+impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedTypeVariable {}

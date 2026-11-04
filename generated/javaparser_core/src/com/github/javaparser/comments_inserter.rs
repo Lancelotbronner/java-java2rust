@@ -15,17 +15,17 @@ use java::util::TreeSet;
 /// @author Sebastian Kuerten
 /// @author Júlio Vilmar Gesser
 struct CommentsInserter {
-	configuration: com::github::javaparser::parser_configuration::ParserConfiguration,
+	configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
 }
 
 impl CommentsInserter {
-	fn new(configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) -> com::github::javaparser::comments_inserter::CommentsInserter {
+	fn new(configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::comments_inserter::CommentsInserter {
 		self.configuration = configuration;
 	}
 
 	/// Comments are attributed to the thing they comment and are removed from
 	/// the comments.
-	fn insert_comments(&self, cu: &com::github::javaparser::ast::compilation_unit::CompilationUnit, comments: &java::util::TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn insert_comments(&self, cu: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, comments: &java::util::TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
 		if comments.isEmpty() {
 			return;
 		}
@@ -44,7 +44,7 @@ impl CommentsInserter {
 
 	/// This method try to attributes the nodes received to child of the node. It
 	/// returns the node that were not attributed.
-	fn insert_comments(&self, node: &com::github::javaparser::ast::node::Node, comments_to_attribute: &java::util::TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn insert_comments(&self, node: &crate::com::github::javaparser::ast::node::Node, comments_to_attribute: &java::util::TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
 		if comments_to_attribute.isEmpty() {
 			return;
 		}
@@ -128,7 +128,7 @@ impl CommentsInserter {
 		comments_to_attribute.removeAll(attributed_comments);
 	}
 
-	fn attribute_line_comment_to_node_or_child(&self, node: &com::github::javaparser::ast::node::Node, line_comment: &com::github::javaparser::ast::comments::line_comment::LineComment) -> bool {
+	fn attribute_line_comment_to_node_or_child(&self, node: &crate::com::github::javaparser::ast::node::Node, line_comment: &crate::com::github::javaparser::ast::comments::line_comment::LineComment) -> bool {
 		if !node.has_range() || !line_comment.has_range() {
 			return false;
 		}
@@ -153,7 +153,7 @@ impl CommentsInserter {
 		return false;
 	}
 
-	fn there_are_lines_between(&self, a: &com::github::javaparser::ast::node::Node, b: &com::github::javaparser::ast::node::Node) -> bool {
+	fn there_are_lines_between(&self, a: &crate::com::github::javaparser::ast::node::Node, b: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if !a.has_range() || !b.has_range() {
 			return true;
 		}
@@ -164,7 +164,7 @@ impl CommentsInserter {
 		return b.get_begin().get().line > end_of_a + 1;
 	}
 
-	fn comment_is_on_next_line(&self, a: &com::github::javaparser::ast::node::Node, c: &com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn comment_is_on_next_line(&self, a: &crate::com::github::javaparser::ast::node::Node, c: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		if !c.has_range() || !a.has_range() {
 			return false;
 		}

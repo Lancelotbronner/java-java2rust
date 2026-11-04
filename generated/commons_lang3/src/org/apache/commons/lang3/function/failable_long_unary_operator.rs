@@ -8,14 +8,14 @@ pub trait FailableLongUnaryOperator<E: java::lang::Throwable> {
 	/// Returns a unary operator that always returns its input argument.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return a unary operator that always returns its input argument
-	fn identity<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
+	fn identity<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
 		return |t| t;
 	}
 
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
+	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
 		return self.NOP;
 	}
 
@@ -24,7 +24,7 @@ pub trait FailableLongUnaryOperator<E: java::lang::Throwable> {
 	/// @return a composed {@link FailableLongUnaryOperator} like {@link LongUnaryOperator#andThen(LongUnaryOperator)}.
 	/// @throws NullPointerException if after is null.
 	/// @see #compose(FailableLongUnaryOperator)
-	fn and_then(&self, after: &org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator) -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator) -> crate::org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
 		Objects::requireNonNull(after);
 		return |/* final */ t: i64| after.apply_as_long(&self.apply_as_long(t));
 	}
@@ -40,7 +40,7 @@ pub trait FailableLongUnaryOperator<E: java::lang::Throwable> {
 	/// @return a composed {@link FailableLongUnaryOperator} like {@link LongUnaryOperator#compose(LongUnaryOperator)}.
 	/// @throws NullPointerException if before is null.
 	/// @see #andThen(FailableLongUnaryOperator)
-	fn compose(&self, before: &org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator) -> org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
+	fn compose(&self, before: &crate::org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator) -> crate::org::apache::commons::lang3::function::failable_long_unary_operator::FailableLongUnaryOperator {
 		Objects::requireNonNull(before);
 		return |/* final */ v: i64| self.apply_as_long(&before.apply_as_long(v)?)?;
 	}

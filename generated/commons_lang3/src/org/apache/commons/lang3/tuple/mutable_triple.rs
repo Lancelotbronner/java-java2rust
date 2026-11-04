@@ -6,7 +6,7 @@ use java::util::Objects;
 /// @param <M> the middle element type.
 /// @param <R> the right element type.
 /// @since 3.2
-pub trait MutableTriple: org::apache::commons::lang3::tuple::triple::Triple {
+pub trait MutableTriple: crate::org::apache::commons::lang3::tuple::triple::Triple {
 	/// Sets the left element of the triple.
 	/// @param left  the new value of the left element, may be null.
 	fn set_left(&mut self, left: L);
@@ -24,7 +24,7 @@ pub struct MutableTriple<L, M, R> {
 	right: R,
 }
 
-impl org::apache::commons::lang3::tuple::triple::Triple for MutableTriple {
+impl crate::org::apache::commons::lang3::tuple::triple::Triple for MutableTriple {
 	/// Compares the triple based on the left element, followed by the middle element,
 	/// finally the right element.
 	/// The types must be {@link Comparable}.
@@ -55,7 +55,7 @@ impl org::apache::commons::lang3::tuple::triple::Triple for MutableTriple {
 	fn to_string(&self)nullnull
 }
 
-impl org::apache::commons::lang3::tuple::mutable_triple::MutableTriple for MutableTriple {
+impl crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple for MutableTriple {
 	/// Sets the left element of the triple.
 	/// @param left  the new value of the left element, may be null.
 	fn set_left(&mut self, left: L) { self.left = left }
@@ -76,7 +76,7 @@ impl<L, M, R> MutableTriple {
 	/// @param <R> the right element type.
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
-	pub fn empty_array<L, M, R>() -> &[org::apache::commons::lang3::tuple::mutable_triple::MutableTriple] {
+	pub fn empty_array<L, M, R>() -> &[crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple] {
 		return self.EMPTY_ARRAY as [MutableTriple<L, M, R>; _];
 	}
 
@@ -88,7 +88,7 @@ impl<L, M, R> MutableTriple {
 	/// @param middle  the middle element, may be null.
 	/// @param right  the right element, may be null.
 	/// @return a mutable triple formed from the three parameters, not null.
-	pub fn of<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
+	pub fn of<L, M, R>(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
 		return MutableTriple::new(left, middle, right);
 	}
 
@@ -102,13 +102,13 @@ impl<L, M, R> MutableTriple {
 	/// @return a mutable triple formed from the three parameters, not null.
 	/// @throws NullPointerException if any input is null.
 	/// @since 3.13.0
-	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
-		return org::apache::commons::lang3::tuple::mutable_triple::MutableTriple::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(middle, "middle"), &Objects::requireNonNull(right, "right"));
+	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
+		return crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(middle, "middle"), &Objects::requireNonNull(right, "right"));
 	}
 
-	pub fn new() -> org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {}
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {}
 
-	pub fn new(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
+	pub fn new(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
 		self.left = left;
 		self.middle = middle;
 		self.right = right;
@@ -119,4 +119,4 @@ impl<L, M, R> java::lang::Comparable for MutableTriple<L, M, R> {}
 
 impl<L, M, R> java::io::Serializable for MutableTriple<L, M, R> {}
 
-pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::mutable_triple::MutableTriple] = ;
+pub static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple] = ;

@@ -9,7 +9,7 @@ use java::util::Objects;
 /// @param <L> the left element type
 /// @param <R> the right element type
 /// @since 3.0
-pub trait ImmutablePair: org::apache::commons::lang3::tuple::pair::Pair {
+pub trait ImmutablePair: crate::org::apache::commons::lang3::tuple::pair::Pair {
 	/// Throws {@link UnsupportedOperationException}.
 	/// <p>This pair is immutable, so this operation is not supported.</p>
 	/// @param value  the value to set
@@ -23,7 +23,7 @@ pub struct ImmutablePair<L, R> {
 	right: R,
 }
 
-impl org::apache::commons::lang3::tuple::pair::Pair for ImmutablePair {
+impl crate::org::apache::commons::lang3::tuple::pair::Pair for ImmutablePair {
 	/// Accepts this key and value as arguments to the given consumer.
 	/// @param <E> The kind of thrown exception or error.
 	/// @param consumer the consumer to call.
@@ -75,7 +75,7 @@ impl org::apache::commons::lang3::tuple::pair::Pair for ImmutablePair {
 	fn to_string(&self)nullnull
 }
 
-impl org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair for ImmutablePair {
+impl crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair for ImmutablePair {
 	/// Throws {@link UnsupportedOperationException}.
 	/// <p>This pair is immutable, so this operation is not supported.</p>
 	/// @param value  the value to set
@@ -95,7 +95,7 @@ impl<L, R> ImmutablePair {
 	/// @param <R> the right element type
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
-	pub fn empty_array<L, R>() -> &[org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] {
+	pub fn empty_array<L, R>() -> &[crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] {
 		return self.EMPTY_ARRAY as [ImmutablePair<L, R>; _];
 	}
 
@@ -105,8 +105,8 @@ impl<L, R> ImmutablePair {
 	/// @param left  the left element, may be null.
 	/// @return an immutable formed from the two parameters, not null.
 	/// @since 3.11
-	pub fn left<L, R>(left: L) -> org::apache::commons::lang3::tuple::pair::Pair {
-		return org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::of(left, null);
+	pub fn left<L, R>(left: L) -> crate::org::apache::commons::lang3::tuple::pair::Pair {
+		return crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::of(left, null);
 	}
 
 	/// Returns an immutable pair of nulls.
@@ -114,7 +114,7 @@ impl<L, R> ImmutablePair {
 	/// @param <R> the right element of this pair. Value is {@code null}.
 	/// @return an immutable pair of nulls.
 	/// @since 3.6
-	pub fn null_pair<L, R>() -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
+	pub fn null_pair<L, R>() -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
 		return self.NULL;
 	}
 
@@ -124,8 +124,8 @@ impl<L, R> ImmutablePair {
 	/// @param left  the left element, may be null.
 	/// @param right  the right element, may be null.
 	/// @return an immutable formed from the two parameters, not null.
-	pub fn of<L, R>(left: L, right: R) -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
-		return if left != null || right != null { ImmutablePair::new(left, right) } else { org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::null_pair() };
+	pub fn of<L, R>(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
+		return if left != null || right != null { ImmutablePair::new(left, right) } else { crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::null_pair() };
 	}
 
 	/// Creates an immutable pair from a map entry.
@@ -134,8 +134,8 @@ impl<L, R> ImmutablePair {
 	/// @param pair the existing map entry.
 	/// @return an immutable formed from the map entry.
 	/// @since 3.10
-	pub fn of<L, R>(pair: &java::util::Map::Entry) -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
-		return if pair != null { ImmutablePair::new(&pair.getKey(), &pair.getValue()) } else { org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::null_pair() };
+	pub fn of<L, R>(pair: &java::util::Map::Entry) -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
+		return if pair != null { ImmutablePair::new(&pair.getKey(), &pair.getValue()) } else { crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::null_pair() };
 	}
 
 	/// Creates an immutable pair of two non-null objects inferring the generic types.
@@ -146,8 +146,8 @@ impl<L, R> ImmutablePair {
 	/// @return an immutable formed from the two parameters, not null.
 	/// @throws NullPointerException if any input is null.
 	/// @since 3.13.0
-	pub fn of_non_null<L, R>(left: L, right: R) -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
-		return org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(right, "right"));
+	pub fn of_non_null<L, R>(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
+		return crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(right, "right"));
 	}
 
 	/// Creates an immutable pair of two objects inferring the generic types.
@@ -156,11 +156,11 @@ impl<L, R> ImmutablePair {
 	/// @param right  the right element, may be null.
 	/// @return an immutable formed from the two parameters, not null.
 	/// @since 3.11
-	pub fn right<L, R>(right: R) -> org::apache::commons::lang3::tuple::pair::Pair {
-		return org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::of(null, right);
+	pub fn right<L, R>(right: R) -> crate::org::apache::commons::lang3::tuple::pair::Pair {
+		return crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair::of(null, right);
 	}
 
-	pub fn new(left: L, right: R) -> org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
+	pub fn new(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
 		self.left = left;
 		self.right = right;
 	}
@@ -172,6 +172,6 @@ impl<L, R> java::lang::Comparable for ImmutablePair<L, R> {}
 
 impl<L, R> java::io::Serializable for ImmutablePair<L, R> {}
 
-pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] = ;
+pub static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] = ;
 
-static NULL: org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair = ImmutablePair::new(null, null);
+static NULL: crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair = ImmutablePair::new(null, null);

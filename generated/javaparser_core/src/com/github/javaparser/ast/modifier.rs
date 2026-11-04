@@ -10,18 +10,18 @@ use crate::com::github::javaparser::metamodel::ModifierMetaModel;
 use java::util::Arrays;
 
 /// A modifier, like private, public, or volatile.
-pub trait Modifier: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait Modifier: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_keyword(&self) -> Keyword;
-	fn set_keyword(&mut self, keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier;
+	fn set_keyword(&mut self, keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier;
 }
 
 pub struct Modifier {
 	keyword: Keyword,
 }
 
-impl com::github::javaparser::ast::node::Node for Modifier {
+impl crate::com::github::javaparser::ast::node::Node for Modifier {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -165,8 +165,8 @@ impl com::github::javaparser::ast::node::Node for Modifier {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::modifier::Modifier { self.accept(CloneVisitor::new(), null) as Modifier }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel { JavaParserMetaModel::modifierMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::modifier::Modifier { self.accept(CloneVisitor::new(), null) as Modifier }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel { JavaParserMetaModel::modifierMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -241,12 +241,12 @@ impl com::github::javaparser::ast::node::Node for Modifier {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::modifier::Modifier for Modifier {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::modifier::Modifier for Modifier {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_keyword(&self) -> Keyword { self.keyword }
-	fn set_keyword(&mut self, keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(keyword)?;
+	fn set_keyword(&mut self, keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(keyword)?;
 		if keyword == self.keyword {
 			return self;
 		}
@@ -257,71 +257,71 @@ impl com::github::javaparser::ast::modifier::Modifier for Modifier {
 }
 
 impl Modifier {
-	pub fn public_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn public_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::PUBLIC);
 	}
 
-	pub fn protected_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn protected_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::PROTECTED);
 	}
 
-	pub fn private_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn private_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::PRIVATE);
 	}
 
-	pub fn abstract_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn abstract_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::ABSTRACT);
 	}
 
-	pub fn static_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn static_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::STATIC);
 	}
 
-	pub fn final_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn final_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::FINAL);
 	}
 
-	pub fn transient_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn transient_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::TRANSIENT);
 	}
 
-	pub fn volatile_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn volatile_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::VOLATILE);
 	}
 
-	pub fn synchronized_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn synchronized_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::SYNCHRONIZED);
 	}
 
-	pub fn native_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn native_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::NATIVE);
 	}
 
-	pub fn strictfp_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn strictfp_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::STRICTFP);
 	}
 
-	pub fn transitive_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn transitive_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::TRANSITIVE);
 	}
 
-	pub fn sealed_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn sealed_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::SEALED);
 	}
 
-	pub fn non_sealed_modifier() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn non_sealed_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		return Modifier::new(Keyword::NON_SEALED);
 	}
 
-	pub fn new() -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn new() -> crate::com::github::javaparser::ast::modifier::Modifier {
 		this(Keyword::PUBLIC);
 	}
 
-	pub fn new(keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn new(keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
 		this(null, keyword);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, keyword: &Keyword) -> com::github::javaparser::ast::modifier::Modifier {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
 		super(token_range);
 		self.set_keyword(keyword);
 		self.custom_initialization();
@@ -329,22 +329,22 @@ impl Modifier {
 
 	/// Utility method that instantiaties "Modifier"s for the keywords,
 	/// and puts them in a NodeList.
-	pub fn create_modifier_list(modifiers: &[Keyword]) -> com::github::javaparser::ast::node_list::NodeList {
-		return Arrays::stream(modifiers).map(Modifier::new).collect(&com::github::javaparser::ast::node_list::NodeList::to_node_list());
+	pub fn create_modifier_list(modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::node_list::NodeList {
+		return Arrays::stream(modifiers).map(Modifier::new).collect(&crate::com::github::javaparser::ast::node_list::NodeList::to_node_list());
 	}
 }
 
 impl java::lang::Cloneable for Modifier {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for Modifier {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for Modifier {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for Modifier {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for Modifier {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for Modifier {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for Modifier {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Modifier {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Modifier {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Modifier {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Modifier {}
 
 /// The Java modifier keywords.
 pub enum Keyword {

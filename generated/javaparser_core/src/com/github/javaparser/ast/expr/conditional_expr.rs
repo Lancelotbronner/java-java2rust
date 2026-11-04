@@ -16,24 +16,24 @@ use java::util::function::Consumer;
 /// The ternary conditional expression.
 /// In {@code b==0?x:y}, b==0 is the condition, x is thenExpr, and y is elseExpr.
 /// @author Julio Vilmar Gesser
-pub trait ConditionalExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_condition(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn get_else_expr(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn get_then_expr(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn set_condition(&mut self, condition: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
-	fn set_else_expr(&mut self, else_expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
-	fn set_then_expr(&mut self, then_expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
+pub trait ConditionalExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_condition(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn get_else_expr(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn get_then_expr(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn set_condition(&mut self, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
+	fn set_else_expr(&mut self, else_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
+	fn set_then_expr(&mut self, then_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
 }
 
 pub struct ConditionalExpr {
-	condition: com::github::javaparser::ast::expr::expression::Expression,
-	then_expr: com::github::javaparser::ast::expr::expression::Expression,
-	else_expr: com::github::javaparser::ast::expr::expression::Expression,
+	condition: crate::com::github::javaparser::ast::expr::expression::Expression,
+	then_expr: crate::com::github::javaparser::ast::expr::expression::Expression,
+	else_expr: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 
-impl com::github::javaparser::ast::node::Node for ConditionalExpr {
+impl crate::com::github::javaparser::ast::node::Node for ConditionalExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -150,7 +150,7 @@ impl com::github::javaparser::ast::node::Node for ConditionalExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -191,14 +191,14 @@ impl com::github::javaparser::ast::node::Node for ConditionalExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr { self.accept(CloneVisitor::new(), null) as ConditionalExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel { JavaParserMetaModel::conditionalExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr { self.accept(CloneVisitor::new(), null) as ConditionalExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel { JavaParserMetaModel::conditionalExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -281,7 +281,7 @@ impl com::github::javaparser::ast::node::Node for ConditionalExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for ConditionalExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for ConditionalExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -303,7 +303,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ConditionalE
 	fn is_class_expr(&self)nullnull
 	fn as_class_expr(&self)nullnull
 	fn is_conditional_expr(&self) -> bool { true }
-	fn as_conditional_expr(&self) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr { self }
+	fn as_conditional_expr(&self) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr { self }
 	fn is_double_literal_expr(&self)nullnull
 	fn as_double_literal_expr(&self)nullnull
 	fn is_enclosed_expr(&self)nullnull
@@ -493,14 +493,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for ConditionalE
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr for ConditionalExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_condition(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.condition }
-	fn get_else_expr(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.else_expr }
-	fn get_then_expr(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.then_expr }
-	fn set_condition(&mut self, condition: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(condition)?;
+impl crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr for ConditionalExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_condition(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.condition }
+	fn get_else_expr(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.else_expr }
+	fn get_then_expr(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.then_expr }
+	fn set_condition(&mut self, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(condition)?;
 		if condition == self.condition {
 			return self;
 		}
@@ -512,8 +512,8 @@ impl com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr for C
 		self.set_as_parent_node_of(condition);
 		return self;
 	}
-	fn set_else_expr(&mut self, else_expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(else_expr)?;
+	fn set_else_expr(&mut self, else_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(else_expr)?;
 		if else_expr == self.elseExpr {
 			return self;
 		}
@@ -525,8 +525,8 @@ impl com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr for C
 		self.set_as_parent_node_of(else_expr);
 		return self;
 	}
-	fn set_then_expr(&mut self, then_expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(then_expr)?;
+	fn set_then_expr(&mut self, then_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(then_expr)?;
 		if then_expr == self.thenExpr {
 			return self;
 		}
@@ -541,15 +541,15 @@ impl com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr for C
 }
 
 impl ConditionalExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
 		this(null, BooleanLiteralExpr::new(), StringLiteralExpr::new(), StringLiteralExpr::new());
 	}
 
-	pub fn new(condition: &com::github::javaparser::ast::expr::expression::Expression, then_expr: &com::github::javaparser::ast::expr::expression::Expression, else_expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+	pub fn new(condition: &crate::com::github::javaparser::ast::expr::expression::Expression, then_expr: &crate::com::github::javaparser::ast::expr::expression::Expression, else_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
 		this(null, condition, then_expr, else_expr);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, condition: &com::github::javaparser::ast::expr::expression::Expression, then_expr: &com::github::javaparser::ast::expr::expression::Expression, else_expr: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, condition: &crate::com::github::javaparser::ast::expr::expression::Expression, then_expr: &crate::com::github::javaparser::ast::expr::expression::Expression, else_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
 		super(token_range);
 		self.set_condition(condition);
 		self.set_then_expr(then_expr);
@@ -558,16 +558,16 @@ impl ConditionalExpr {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_condition::NodeWithCondition for ConditionalExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_condition::NodeWithCondition for ConditionalExpr {}
 
 impl java::lang::Cloneable for ConditionalExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ConditionalExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ConditionalExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ConditionalExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ConditionalExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ConditionalExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ConditionalExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ConditionalExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ConditionalExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ConditionalExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ConditionalExpr {}

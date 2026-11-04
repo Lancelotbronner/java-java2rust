@@ -3,7 +3,7 @@
 pub struct Java10PreviewValidator;
 
 impl Java10PreviewValidator {
-	pub fn new() -> com::github::javaparser::ast::validator::language_level_validations::java10_preview_validator::Java10PreviewValidator {
+	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_preview_validator::Java10PreviewValidator {
 		super();
 	// Incubator
 	// No incubator language features added within Java 10
@@ -14,8 +14,8 @@ impl Java10PreviewValidator {
 	}
 }
 
-impl com::github::javaparser::ast::validator::validator::Validator for Java10PreviewValidator {}
+impl crate::com::github::javaparser::ast::validator::validator::Validator for Java10PreviewValidator {}
 
-impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java10PreviewValidator {}
+impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java10PreviewValidator {}
 
 impl java::util::function::BiConsumer for Java10PreviewValidator {}

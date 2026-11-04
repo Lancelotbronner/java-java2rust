@@ -12,7 +12,7 @@ pub trait FailableBiPredicate<T, U, E: java::lang::Throwable> {
 	/// @param <U> Consumed type 2.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn false_predicate<T, U, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		return self.FALSE;
 	}
 
@@ -21,7 +21,7 @@ pub trait FailableBiPredicate<T, U, E: java::lang::Throwable> {
 	/// @param <U> Consumed type 2.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn true_predicate<T, U, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		return self.TRUE;
 	}
 
@@ -29,14 +29,14 @@ pub trait FailableBiPredicate<T, U, E: java::lang::Throwable> {
 	/// @param other a predicate that will be logically-ANDed with this predicate.
 	/// @return a composed {@link FailableBiPredicate} like {@link BiPredicate#and(BiPredicate)}.
 	/// @throws NullPointerException if other is null
-	fn and(&self, other: &org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate) -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn and(&self, other: &crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate) -> crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		Objects::requireNonNull(other);
 		return |/* final */ t: &T, /* final */ u: &U| self.test(t, u) && other.test(t, u);
 	}
 
 	/// Returns a predicate that negates this predicate.
 	/// @return a predicate that negates this predicate.
-	fn negate(&self) -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn negate(&self) -> crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		return |/* final */ t: &T, /* final */ u: &U| !self.test(t, u);
 	}
 
@@ -44,7 +44,7 @@ pub trait FailableBiPredicate<T, U, E: java::lang::Throwable> {
 	/// @param other a predicate that will be logically-ORed with this predicate.
 	/// @return a composed {@link FailableBiPredicate} like {@link BiPredicate#and(BiPredicate)}.
 	/// @throws NullPointerException if other is null
-	fn or(&self, other: &org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate) -> org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
+	fn or(&self, other: &crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate) -> crate::org::apache::commons::lang3::function::failable_bi_predicate::FailableBiPredicate {
 		Objects::requireNonNull(other);
 		return |/* final */ t: &T, /* final */ u: &U| self.test(t, u) || other.test(t, u);
 	}

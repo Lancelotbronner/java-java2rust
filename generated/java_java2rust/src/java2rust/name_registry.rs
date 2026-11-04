@@ -11,24 +11,25 @@ use java::util::Map;
 /// /// {@link FunctionInfo} (so a single info is shared per Java method).
 /// /// Unregistered ids print as {@code /* Java */}.
 pub struct NameRegistry {
-	diagnostics: java2rust::diagnostics::Diagnostics,
+	diagnostics: crate::java2rust::diagnostics::Diagnostics,
+	printing: java::lang::String,
 	names: java::util::Map,
 	items: java::util::Map,
 	methods: java::util::Map,
 }
 
 impl NameRegistry {
-	pub fn new(diagnostics: &java2rust::diagnostics::Diagnostics) -> java2rust::name_registry::NameRegistry {
+	pub fn new(diagnostics: &crate::java2rust::diagnostics::Diagnostics) -> crate::java2rust::name_registry::NameRegistry {
 		self.diagnostics = diagnostics;
 	}
 
-	pub fn register(&self, item: &java2rust::rust_item::RustItem) {
+	pub fn register(&self, item: &crate::java2rust::rust_item::RustItem) {
 		self.names.put(&item.id(), &item.path());
 		self.items.put(&item.id(), item);
 	}
 
 	/// /// The registered IR item for a resolved type id, if any.
-	pub fn item(&self, id: &java::lang::String) -> java2rust::rust_item::RustItem {
+	pub fn item(&self, id: &java::lang::String) -> crate::java2rust::rust_item::RustItem {
 		return self.items.get(id);
 	}
 
@@ -37,19 +38,31 @@ impl NameRegistry {
 	}
 
 	pub fn name_of(&self, id: &java::lang::String) -> java::lang::String {
-		return self.names.get(id);
+		let name: String = self.names.get(id);
+		return if name == null { null } else { self.qualified(id, name) };
 	}
 
 	pub fn name_of(&self, id: &java::lang::String, default_value: &java::lang::String) -> java::lang::String {
 		let name: String = self.names.get(id);
-		return if name == null { default_value } else { name };
+		return if name == null { default_value } else { self.qualified(id, name) };
 	}
 
-	pub fn register(&self, method: &java2rust::function_info::FunctionInfo) {
+	/// /// D-PATH: a registered path that crosses crates is rooted at the declaring crate’s
+	/// /// name instead of `crate`. Only an id registered as its item’s own path qualifies:
+	/// /// an id re-registered with a bare simple name (D1 enums) keeps printing bare.
+	fn qualified(&self, id: &java::lang::String, name: &java::lang::String) -> java::lang::String {
+		let item: RustItem = self.items.get(id);
+		if item == null || item.module == null || self.printing == null || item.module.crate.name.equals(self.printing) {
+			return name;
+		}
+		return if name.equals(&item.path()) { item.absolute_path() } else { name };
+	}
+
+	pub fn register(&self, method: &crate::java2rust::function_info::FunctionInfo) {
 		self.methods.put(method.id, method);
 	}
 
-	pub fn method(&self, qualified_signature: &java::lang::String) -> java2rust::function_info::FunctionInfo {
+	pub fn method(&self, qualified_signature: &java::lang::String) -> crate::java2rust::function_info::FunctionInfo {
 		let m: FunctionInfo = self.methods.get(qualified_signature);
 		if m == null {
 			self.diagnostics.error(&"Unknown method (not registered) '%s'".formatted(qualified_signature));
@@ -57,7 +70,7 @@ impl NameRegistry {
 		return m;
 	}
 
-	pub fn method(&self, resolved: &com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java2rust::function_info::FunctionInfo {
+	pub fn method(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> crate::java2rust::function_info::FunctionInfo {
 		return self.methods.get(&resolved.get_qualified_signature());
 	}
 
@@ -69,7 +82,7 @@ impl NameRegistry {
 
 	/// /// The info for a method declaration, created (and stored on the node)
 	/// /// when the declaration was not visited by the preanalyze pass.
-	pub fn method(&self, decl: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> java2rust::function_info::FunctionInfo {
+	pub fn method(&self, decl: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::java2rust::function_info::FunctionInfo {
 		let mut method: MethodInfo = RustData::method(decl)?;
 		if method == null {
 			method = MethodInfo::new(null, decl, &decl.resolve());

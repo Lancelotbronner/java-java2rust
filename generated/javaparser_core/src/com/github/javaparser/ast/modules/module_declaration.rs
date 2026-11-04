@@ -17,30 +17,30 @@ use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
 use crate::com::github::javaparser::metamodel::ModuleDeclarationMetaModel;
 
 /// A Java 9 Jigsaw module declaration. {@code @Foo module com.github.abc { requires a.B; }}
-pub trait ModuleDeclaration: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+pub trait ModuleDeclaration: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	fn is_open(&self) -> bool;
-	fn set_open(&mut self, is_open: bool) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
-	fn get_directives(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_directives(&mut self, directives: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn set_open(&mut self, is_open: bool) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn get_directives(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_directives(&mut self, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	/// Add a directive to the module, like "exports R.S to T1.U1, T2.U2;"
-	fn add_directive(&self, directive: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
-	fn add_directive(&self, directive: &com::github::javaparser::ast::modules::module_directive::ModuleDirective) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn add_directive(&self, directive: &java::lang::String) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn add_directive(&self, directive: &crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 }
 
 pub struct ModuleDeclaration {
-	name: com::github::javaparser::ast::expr::name::Name,
-	annotations: com::github::javaparser::ast::node_list::NodeList,
+	name: crate::com::github::javaparser::ast::expr::name::Name,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 	is_open: bool,
-	directives: com::github::javaparser::ast::node_list::NodeList,
+	directives: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -153,7 +153,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -171,7 +171,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -211,7 +211,7 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -230,14 +230,14 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.accept(CloneVisitor::new(), null) as ModuleDeclaration }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel { JavaParserMetaModel::moduleDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.accept(CloneVisitor::new(), null) as ModuleDeclaration }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel { JavaParserMetaModel::moduleDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -324,12 +324,12 @@ impl com::github::javaparser::ast::node::Node for ModuleDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration for ModuleDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name { self.name }
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+impl crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration for ModuleDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name { self.name }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -341,9 +341,9 @@ impl com::github::javaparser::ast::modules::module_declaration::ModuleDeclaratio
 		self.set_as_parent_node_of(name);
 		return self;
 	}
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self;
 		}
@@ -356,7 +356,7 @@ impl com::github::javaparser::ast::modules::module_declaration::ModuleDeclaratio
 		return self;
 	}
 	fn is_open(&self) -> bool { self.is_open }
-	fn set_open(&mut self, is_open: bool) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	fn set_open(&mut self, is_open: bool) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		if is_open == self.isOpen {
 			return self;
 		}
@@ -364,9 +364,9 @@ impl com::github::javaparser::ast::modules::module_declaration::ModuleDeclaratio
 		self.isOpen = is_open;
 		return self;
 	}
-	fn get_directives(&self) -> com::github::javaparser::ast::node_list::NodeList { self.directives }
-	fn set_directives(&mut self, directives: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(directives)?;
+	fn get_directives(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.directives }
+	fn set_directives(&mut self, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(directives)?;
 		if directives == self.directives {
 			return self;
 		}
@@ -379,25 +379,25 @@ impl com::github::javaparser::ast::modules::module_declaration::ModuleDeclaratio
 		return self;
 	}
 	/// Add a directive to the module, like "exports R.S to T1.U1, T2.U2;"
-	fn add_directive(&self, directive: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
+	fn add_directive(&self, directive: &java::lang::String) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
 	/// Add a directive to the module, like "exports R.S to T1.U1, T2.U2;"
-	fn add_directive(&self, directive: &java::lang::String) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
+	fn add_directive(&self, directive: &java::lang::String) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration { self.add_directive(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_module_directive(directive)) }
 }
 
 impl ModuleDeclaration {
-	pub fn new() -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	pub fn new() -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		this(null, NodeList::new(), Name::new(), false, NodeList::new());
 	}
 
-	pub fn new(name: &com::github::javaparser::ast::expr::name::Name, is_open: bool) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		this(null, NodeList::new(), name, is_open, NodeList::new());
 	}
 
-	pub fn new(annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		this(null, annotations, name, is_open, directives);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		super(token_range);
 		self.set_annotations(annotations);
 		self.set_name(name);
@@ -407,18 +407,18 @@ impl ModuleDeclaration {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ModuleDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ModuleDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ModuleDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ModuleDeclaration {}
 
 impl java::lang::Cloneable for ModuleDeclaration {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ModuleDeclaration {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ModuleDeclaration {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ModuleDeclaration {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ModuleDeclaration {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ModuleDeclaration {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ModuleDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ModuleDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ModuleDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ModuleDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ModuleDeclaration {}

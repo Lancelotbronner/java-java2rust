@@ -18,15 +18,15 @@ pub struct UnaryExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	expression_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	operator_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	postfix_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	prefix_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	expression_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	operator_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	postfix_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	prefix_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl UnaryExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::unary_expr_meta_model::UnaryExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::unary_expr_meta_model::UnaryExprMetaModel {
 		super(super_base_node_meta_model, UnaryExpr.class, "UnaryExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

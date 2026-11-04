@@ -13,17 +13,17 @@ use java::util::function::Consumer;
 
 /// A Javadoc comment. {@code /∗∗ a comment ∗/}
 /// @author Julio Vilmar Gesser
-pub trait TraditionalJavadocComment: com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait TraditionalJavadocComment: crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 }
 
 pub struct TraditionalJavadocComment {
 	content: java::lang::String,
-	commented_node: com::github::javaparser::ast::node::Node,
+	commented_node: crate::com::github::javaparser::ast::node::Node,
 }
 
-impl com::github::javaparser::ast::node::Node for TraditionalJavadocComment {
+impl crate::com::github::javaparser::ast::node::Node for TraditionalJavadocComment {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -55,7 +55,7 @@ impl com::github::javaparser::ast::node::Node for TraditionalJavadocComment {
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
 	fn set_range(&mut self, range: null)nullnull
-	fn set_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> com::github::javaparser::ast::node::Node {
+	fn set_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
 		// comments on comments are not allowed, so we override setComment(Comment) here
 		if comment != null {
 			return Err(IllegalArgumentException::new("A comment cannot be commented."));
@@ -183,8 +183,8 @@ impl com::github::javaparser::ast::node::Node for TraditionalJavadocComment {
 		return false;
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment { self.accept(CloneVisitor::new(), null) as TraditionalJavadocComment }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::traditional_javadoc_comment_meta_model::TraditionalJavadocCommentMetaModel { JavaParserMetaModel::traditionalJavadocCommentMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment { self.accept(CloneVisitor::new(), null) as TraditionalJavadocComment }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::traditional_javadoc_comment_meta_model::TraditionalJavadocCommentMetaModel { JavaParserMetaModel::traditionalJavadocCommentMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -194,7 +194,7 @@ impl com::github::javaparser::ast::node::Node for TraditionalJavadocComment {
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn replace(&mut self, node: null)nullnull
-	fn find_root_node(&self) -> com::github::javaparser::ast::node::Node {
+	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
 		// (Non-orphan) comments are not integrated into the normal AST; we need to get the commented node first.
 		let mut n: Node = self.get_commented_node().orElse(self);
 		while n.get_parent_node().isPresent() {
@@ -265,14 +265,14 @@ impl com::github::javaparser::ast::node::Node for TraditionalJavadocComment {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::comments::comment::Comment for TraditionalJavadocComment {
+impl crate::com::github::javaparser::ast::comments::comment::Comment for TraditionalJavadocComment {
 	/// Return the text of the comment.
 	/// @return text of the comment
 	fn get_content(&self) -> java::lang::String { self.content }
 	/// Sets the text of the comment.
 	/// @param content the text of the comment to set
-	fn set_content(&mut self, content: &java::lang::String) -> com::github::javaparser::ast::comments::comment::Comment {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(content)?;
+	fn set_content(&mut self, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::comment::Comment {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(content)?;
 		if content.equals(self.content) {
 			return self;
 		}
@@ -281,14 +281,14 @@ impl com::github::javaparser::ast::comments::comment::Comment for TraditionalJav
 		return self;
 	}
 	fn is_line_comment(&self) -> bool { false }
-	fn as_line_comment(&self) -> com::github::javaparser::ast::comments::line_comment::LineComment {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LineComment, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_line_comment(&self) -> crate::com::github::javaparser::ast::comments::line_comment::LineComment {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LineComment, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn get_commented_node(&self) -> java::util::Optional { Optional::ofNullable(self.commentedNode) }
 	/// Sets the commentedNode
 	/// @param commentedNode the commentedNode, can be null
 	/// @return this, the Comment
-	fn set_commented_node(&mut self, commented_node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::comments::comment::Comment {
+	fn set_commented_node(&mut self, commented_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::comments::comment::Comment {
 		self.notify_property_change(ObservableProperty::COMMENTED_NODE, self.commentedNode, commented_node);
 		if commented_node == null {
 			self.commentedNode = null;
@@ -305,11 +305,11 @@ impl com::github::javaparser::ast::comments::comment::Comment for TraditionalJav
 	}
 	fn is_orphan(&self) -> bool { self.commentedNode == null }
 	fn is_block_comment(&self) -> bool { false }
-	fn as_block_comment(&self) -> com::github::javaparser::ast::comments::block_comment::BlockComment {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BlockComment, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_block_comment(&self) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BlockComment, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_javadoc_comment(&self) -> bool { true }
-	fn as_javadoc_comment(&self) -> com::github::javaparser::ast::comments::javadoc_comment::JavadocComment { self }
+	fn as_javadoc_comment(&self) -> crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment { self }
 	fn if_block_comment(&self, action: &java::util::function::Consumer) {}
 	fn if_javadoc_comment(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_line_comment(&self, action: &java::util::function::Consumer) {}
@@ -323,36 +323,36 @@ impl com::github::javaparser::ast::comments::comment::Comment for TraditionalJav
 	     */
 	fn as_string(&self) -> java::lang::String { self.get_header() + self.get_content() + self.get_footer() }
 	fn is_markdown_comment(&self) -> bool { false }
-	fn as_markdown_comment(&self) -> com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MarkdownComment, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_markdown_comment(&self) -> crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MarkdownComment, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_markdown_comment(&self) -> java::util::Optional { Optional::empty() }
 	fn if_markdown_comment(&self, action: &java::util::function::Consumer) {}
 	fn is_traditional_javadoc_comment(&self) -> bool { true }
-	fn as_traditional_javadoc_comment(&self) -> com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment { self }
+	fn as_traditional_javadoc_comment(&self) -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment { self }
 	fn to_traditional_javadoc_comment(&self) -> java::util::Optional { Optional::of(self) }
 	fn if_traditional_javadoc_comment(&self, action: &java::util::function::Consumer) { action.accept(self) }
 }
 
-impl com::github::javaparser::ast::comments::javadoc_comment::JavadocComment for TraditionalJavadocComment {
-	fn parse(&self) -> com::github::javaparser::javadoc::javadoc::Javadoc { com::github::javaparser::static_java_parser::StaticJavaParser::parse_javadoc(&self.get_content(), false) }
+impl crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment for TraditionalJavadocComment {
+	fn parse(&self) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc { crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_javadoc(&self.get_content(), false) }
 }
 
-impl com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment for TraditionalJavadocComment {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment for TraditionalJavadocComment {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 }
 
 impl TraditionalJavadocComment {
-	pub fn new() -> com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
+	pub fn new() -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
 		this(null, "empty");
 	}
 
-	pub fn new(content: &java::lang::String) -> com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
+	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
 		this(null, content);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
 		super(token_range, content);
 		self.custom_initialization();
 	}
@@ -360,12 +360,12 @@ impl TraditionalJavadocComment {
 
 impl java::lang::Cloneable for TraditionalJavadocComment {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for TraditionalJavadocComment {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for TraditionalJavadocComment {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for TraditionalJavadocComment {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for TraditionalJavadocComment {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for TraditionalJavadocComment {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for TraditionalJavadocComment {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for TraditionalJavadocComment {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for TraditionalJavadocComment {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for TraditionalJavadocComment {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for TraditionalJavadocComment {}

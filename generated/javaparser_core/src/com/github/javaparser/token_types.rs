@@ -6,15 +6,15 @@ pub struct TokenTypes;
 
 impl TokenTypes {
 	pub fn is_whitespace(kind: i32) -> bool {
-		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace();
+		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace();
 	}
 
 	pub fn is_end_of_line_token(kind: i32) -> bool {
-		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_end_of_line();
+		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_end_of_line();
 	}
 
 	pub fn is_whitespace_or_comment(kind: i32) -> bool {
-		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_or_comment();
+		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_or_comment();
 	}
 
 	/// @deprecated Use {@link #isWhitespaceButNotEndOfLine(int)} which more explicitly reflects that this also includes
@@ -25,15 +25,15 @@ impl TokenTypes {
 	/// "\u2006", "\u2007", "\u2008", "\u2009", "\u200a", "\u200b", "\u200c", "\u200d", "\u2028", "\u2029", "\u202f", "\u205f", "\u2060", "\u3000", "\ufeff"]>
 	/// }</pre>
 	pub fn is_space_or_tab(kind: i32) -> bool {
-		return com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(kind);
+		return crate::com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(kind);
 	}
 
 	pub fn is_whitespace_but_not_end_of_line(kind: i32) -> bool {
-		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_but_not_end_of_line();
+		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_but_not_end_of_line();
 	}
 
 	pub fn is_comment(kind: i32) -> bool {
-		return com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_comment();
+		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_comment();
 	}
 
 	/// @return the kind of EOL token to use on the platform you're running on.
@@ -51,7 +51,7 @@ impl TokenTypes {
 	}
 
 	pub fn eol_token_kind() -> i32 {
-		return com::github::javaparser::token_types::TokenTypes::eol_token_kind(LineSeparator::SYSTEM)?;
+		return crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(LineSeparator::SYSTEM)?;
 	}
 
 	/// @return the token kind for a single space.
@@ -363,7 +363,7 @@ impl TokenTypes {
 			ENTER_TEXT_BLOCK => {
 			},
 			_ => {
-				return Err(AssertionError::new(format!("Unable to categorise token kind {kind} -- has it recently been added to the grammar but not classified within TokenTypes.java, perhaps?")));
+				return Err(AssertionError::new("Unable to categorise token kind " + kind + " -- has it recently been added to the grammar but not classified within TokenTypes.java, perhaps?"));
 			}
 		}
 	}

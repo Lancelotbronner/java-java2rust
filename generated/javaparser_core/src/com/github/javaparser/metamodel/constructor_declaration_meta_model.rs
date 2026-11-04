@@ -18,18 +18,18 @@ pub struct ConstructorDeclarationMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	annotations_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	modifiers_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	parameters_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	receiver_parameter_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	thrown_exceptions_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_parameters_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	body_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	modifiers_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	parameters_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	receiver_parameter_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	thrown_exceptions_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_parameters_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ConstructorDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::constructor_declaration_meta_model::ConstructorDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::constructor_declaration_meta_model::ConstructorDeclarationMetaModel {
 		super(super_base_node_meta_model, ConstructorDeclaration.class, "ConstructorDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

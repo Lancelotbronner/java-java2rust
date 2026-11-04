@@ -9,7 +9,7 @@ pub trait FailableObjLongConsumer<T, E: java::lang::Throwable> {
 	/// @param <T> the type of the object argument to the operation.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_obj_long_consumer::FailableObjLongConsumer {
+	fn nop<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_obj_long_consumer::FailableObjLongConsumer {
 		return self.NOP;
 	}
 

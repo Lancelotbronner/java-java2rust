@@ -3,20 +3,20 @@ use crate::com::github::javaparser::ast::NodeList;
 
 /// Helper class for {@link GeneratedJavaParser}
 struct RangedList<T> {
-	range: com::github::javaparser::token_range::TokenRange,
-	list: com::github::javaparser::ast::node_list::NodeList,
+	range: crate::com::github::javaparser::token_range::TokenRange,
+	list: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
 impl<T> RangedList {
-	fn new(list: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ranged_list::RangedList {
+	fn new(list: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ranged_list::RangedList {
 		self.list = list;
 	}
 
-	fn begin_at(&mut self, begin: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+	fn begin_at(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		self.range = self.range.with_begin(begin)?;
 	}
 
-	fn end_at(&mut self, end: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+	fn end_at(&mut self, end: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
 		self.range = self.range.with_end(end)?;
 	}
 

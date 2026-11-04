@@ -137,7 +137,7 @@ impl SystemUtils {
 	/// @param versionPrefix the prefix for the Java version.
 	/// @return true if matches, or false if not or can't determine.
 	fn get_java_version_matches(version_prefix: &java::lang::String) -> bool {
-		return org::apache::commons::lang3::system_utils::SystemUtils::is_java_version_match(self.JAVA_SPECIFICATION_VERSION, version_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_java_version_match(self.JAVA_SPECIFICATION_VERSION, version_prefix);
 	}
 
 	/// Tests if the operating system matches the given name prefix and version prefix.
@@ -151,7 +151,7 @@ impl SystemUtils {
 	/// @param osVersionPrefix the prefix for the version.
 	/// @return true if matches, or false if not or can't determine.
 	fn get_os_matches(os_name_prefix: &java::lang::String, os_version_prefix: &java::lang::String) -> bool {
-		return org::apache::commons::lang3::system_utils::SystemUtils::is_os_match(self.OS_NAME, self.OS_VERSION, os_name_prefix, os_version_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_match(self.OS_NAME, self.OS_VERSION, os_name_prefix, os_version_prefix);
 	}
 
 	/// Tests if the operating system matches the given string with a case-insensitive comparison.
@@ -164,7 +164,7 @@ impl SystemUtils {
 	/// @param osNamePrefix the prefix for the OS name.
 	/// @return true if matches, or false if not or can't determine.
 	fn get_os_name_matches(os_name_prefix: &java::lang::String) -> bool {
-		return org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(self.OS_NAME, os_name_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(self.OS_NAME, os_name_prefix);
 	}
 
 	/// Gets the current user directory as a {@link File}.
@@ -303,7 +303,7 @@ impl SystemUtils {
 		if os_name == null || os_version == null {
 			return false;
 		}
-		return org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(os_name, os_name_prefix) && org::apache::commons::lang3::system_utils::SystemUtils::is_os_version_match(os_version, os_version_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(os_name, os_name_prefix) && crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_version_match(os_version, os_version_prefix);
 	}
 
 	/// Tests whether the operating system matches with a case-insensitive comparison.
@@ -317,7 +317,7 @@ impl SystemUtils {
 		if os_name == null {
 			return false;
 		}
-		return Strings::org::apache::commons::lang3::strings::Strings::CI.starts_with(os_name, os_name_prefix);
+		return Strings::crate::org::apache::commons::lang3::strings::Strings::CI.starts_with(os_name, os_name_prefix);
 	}
 
 	/// Tests whether the operating system version matches.
@@ -343,7 +343,7 @@ impl SystemUtils {
 		return true;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::system_utils::SystemUtils {}
+	pub fn new() -> crate::org::apache::commons::lang3::system_utils::SystemUtils {}
 }
 
 pub static FILE_ENCODING: java::lang::String = SystemProperties::get_file_encoding();
@@ -430,164 +430,164 @@ pub static USER_NAME: java::lang::String = SystemProperties::get_user_name();
 
 pub static USER_TIMEZONE: java::lang::String = SystemProperties::get_user_timezone();
 
-pub static IS_JAVA_1_1: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.1");
+pub static IS_JAVA_1_1: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.1");
 
-pub static IS_JAVA_1_2: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.2");
+pub static IS_JAVA_1_2: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.2");
 
-pub static IS_JAVA_1_3: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.3");
+pub static IS_JAVA_1_3: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.3");
 
-pub static IS_JAVA_1_4: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.4");
+pub static IS_JAVA_1_4: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.4");
 
-pub static IS_JAVA_1_5: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.5");
+pub static IS_JAVA_1_5: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.5");
 
-pub static IS_JAVA_1_6: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.6");
+pub static IS_JAVA_1_6: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.6");
 
-pub static IS_JAVA_1_7: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.7");
+pub static IS_JAVA_1_7: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.7");
 
-pub static IS_JAVA_1_8: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.8");
+pub static IS_JAVA_1_8: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("1.8");
 
-pub static IS_JAVA_1_9: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("9");
+pub static IS_JAVA_1_9: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("9");
 
-pub static IS_JAVA_9: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("9");
+pub static IS_JAVA_9: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("9");
 
-pub static IS_JAVA_10: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("10");
+pub static IS_JAVA_10: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("10");
 
-pub static IS_JAVA_11: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("11");
+pub static IS_JAVA_11: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("11");
 
-pub static IS_JAVA_12: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("12");
+pub static IS_JAVA_12: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("12");
 
-pub static IS_JAVA_13: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("13");
+pub static IS_JAVA_13: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("13");
 
-pub static IS_JAVA_14: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("14");
+pub static IS_JAVA_14: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("14");
 
-pub static IS_JAVA_15: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("15");
+pub static IS_JAVA_15: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("15");
 
-pub static IS_JAVA_16: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("16");
+pub static IS_JAVA_16: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("16");
 
-pub static IS_JAVA_17: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("17");
+pub static IS_JAVA_17: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("17");
 
-pub static IS_JAVA_18: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("18");
+pub static IS_JAVA_18: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("18");
 
-pub static IS_JAVA_19: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("19");
+pub static IS_JAVA_19: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("19");
 
-pub static IS_JAVA_20: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("20");
+pub static IS_JAVA_20: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("20");
 
-pub static IS_JAVA_21: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("21");
+pub static IS_JAVA_21: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("21");
 
-pub static IS_JAVA_22: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("22");
+pub static IS_JAVA_22: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("22");
 
-pub static IS_JAVA_23: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("23");
+pub static IS_JAVA_23: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("23");
 
-pub static IS_JAVA_24: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("24");
+pub static IS_JAVA_24: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("24");
 
-pub static IS_JAVA_25: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("25");
+pub static IS_JAVA_25: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("25");
 
-pub static IS_JAVA_26: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("26");
+pub static IS_JAVA_26: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_java_version_matches("26");
 
-pub static IS_OS_AIX: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("AIX");
+pub static IS_OS_AIX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("AIX");
 
-pub static IS_OS_ANDROID: bool = Strings::org::apache::commons::lang3::strings::Strings::CS.contains(&SystemProperties::get_java_vendor(), "Android");
+pub static IS_OS_ANDROID: bool = Strings::crate::org::apache::commons::lang3::strings::Strings::CS.contains(&SystemProperties::get_java_vendor(), "Android");
 
-pub static IS_OS_HP_UX: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("HP-UX");
+pub static IS_OS_HP_UX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("HP-UX");
 
-pub static IS_OS_400: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("OS/400");
+pub static IS_OS_400: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("OS/400");
 
-pub static IS_OS_IRIX: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Irix");
+pub static IS_OS_IRIX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Irix");
 
-pub static IS_OS_LINUX: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Linux");
+pub static IS_OS_LINUX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Linux");
 
-pub static IS_OS_MAC: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Mac");
+pub static IS_OS_MAC: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Mac");
 
-pub static IS_OS_MAC_OSX: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Mac OS X");
+pub static IS_OS_MAC_OSX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Mac OS X");
 
-pub static IS_OS_MAC_OSX_CHEETAH: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.0");
+pub static IS_OS_MAC_OSX_CHEETAH: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.0");
 
-pub static IS_OS_MAC_OSX_PUMA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.1");
+pub static IS_OS_MAC_OSX_PUMA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.1");
 
-pub static IS_OS_MAC_OSX_JAGUAR: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.2");
+pub static IS_OS_MAC_OSX_JAGUAR: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.2");
 
-pub static IS_OS_MAC_OSX_PANTHER: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.3");
+pub static IS_OS_MAC_OSX_PANTHER: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.3");
 
-pub static IS_OS_MAC_OSX_TIGER: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.4");
+pub static IS_OS_MAC_OSX_TIGER: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.4");
 
-pub static IS_OS_MAC_OSX_LEOPARD: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.5");
+pub static IS_OS_MAC_OSX_LEOPARD: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.5");
 
-pub static IS_OS_MAC_OSX_SNOW_LEOPARD: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.6");
+pub static IS_OS_MAC_OSX_SNOW_LEOPARD: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.6");
 
-pub static IS_OS_MAC_OSX_LION: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.7");
+pub static IS_OS_MAC_OSX_LION: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.7");
 
-pub static IS_OS_MAC_OSX_MOUNTAIN_LION: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.8");
+pub static IS_OS_MAC_OSX_MOUNTAIN_LION: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.8");
 
-pub static IS_OS_MAC_OSX_MAVERICKS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.9");
+pub static IS_OS_MAC_OSX_MAVERICKS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.9");
 
-pub static IS_OS_MAC_OSX_YOSEMITE: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.10");
+pub static IS_OS_MAC_OSX_YOSEMITE: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.10");
 
-pub static IS_OS_MAC_OSX_EL_CAPITAN: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.11");
+pub static IS_OS_MAC_OSX_EL_CAPITAN: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.11");
 
-pub static IS_OS_MAC_OSX_SIERRA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.12");
+pub static IS_OS_MAC_OSX_SIERRA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.12");
 
-pub static IS_OS_MAC_OSX_HIGH_SIERRA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.13");
+pub static IS_OS_MAC_OSX_HIGH_SIERRA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.13");
 
-pub static IS_OS_MAC_OSX_MOJAVE: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.14");
+pub static IS_OS_MAC_OSX_MOJAVE: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.14");
 
-pub static IS_OS_MAC_OSX_CATALINA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.15");
+pub static IS_OS_MAC_OSX_CATALINA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "10.15");
 
-pub static IS_OS_MAC_OSX_BIG_SUR: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "11");
+pub static IS_OS_MAC_OSX_BIG_SUR: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "11");
 
-pub static IS_OS_MAC_OSX_MONTEREY: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "12");
+pub static IS_OS_MAC_OSX_MONTEREY: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "12");
 
-pub static IS_OS_MAC_OSX_VENTURA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "13");
+pub static IS_OS_MAC_OSX_VENTURA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "13");
 
-pub static IS_OS_MAC_OSX_SONOMA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "14");
+pub static IS_OS_MAC_OSX_SONOMA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "14");
 
-pub static IS_OS_MAC_OSX_SEQUOIA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "15");
+pub static IS_OS_MAC_OSX_SEQUOIA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_matches("Mac OS X", "15");
 
-pub static IS_OS_FREE_BSD: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("FreeBSD");
+pub static IS_OS_FREE_BSD: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("FreeBSD");
 
-pub static IS_OS_OPEN_BSD: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("OpenBSD");
+pub static IS_OS_OPEN_BSD: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("OpenBSD");
 
-pub static IS_OS_NET_BSD: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("NetBSD");
+pub static IS_OS_NET_BSD: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("NetBSD");
 
-pub static IS_OS_NETWARE: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Netware");
+pub static IS_OS_NETWARE: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Netware");
 
-pub static IS_OS_OS2: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("OS/2");
+pub static IS_OS_OS2: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("OS/2");
 
-pub static IS_OS_SOLARIS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Solaris");
+pub static IS_OS_SOLARIS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("Solaris");
 
-pub static IS_OS_SUN_OS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("SunOS");
+pub static IS_OS_SUN_OS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("SunOS");
 
 pub static IS_OS_UNIX: bool = IS_OS_AIX || IS_OS_HP_UX || IS_OS_IRIX || IS_OS_LINUX || IS_OS_MAC_OSX || IS_OS_SOLARIS || IS_OS_SUN_OS || IS_OS_FREE_BSD || IS_OS_OPEN_BSD || IS_OS_NET_BSD;
 
-pub static IS_OS_WINDOWS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX);
+pub static IS_OS_WINDOWS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX);
 
-pub static IS_OS_WINDOWS_2000: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 2000"));
+pub static IS_OS_WINDOWS_2000: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 2000");
 
-pub static IS_OS_WINDOWS_2003: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 2003"));
+pub static IS_OS_WINDOWS_2003: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 2003");
 
-pub static IS_OS_WINDOWS_2008: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Server 2008"));
+pub static IS_OS_WINDOWS_2008: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Server 2008");
 
-pub static IS_OS_WINDOWS_2012: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Server 2012"));
+pub static IS_OS_WINDOWS_2012: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Server 2012");
 
-pub static IS_OS_WINDOWS_95: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 95"));
+pub static IS_OS_WINDOWS_95: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 95");
 
-pub static IS_OS_WINDOWS_98: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 98"));
+pub static IS_OS_WINDOWS_98: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 98");
 
-pub static IS_OS_WINDOWS_ME: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Me"));
+pub static IS_OS_WINDOWS_ME: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Me");
 
-pub static IS_OS_WINDOWS_NT: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} NT"));
+pub static IS_OS_WINDOWS_NT: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " NT");
 
-pub static IS_OS_WINDOWS_XP: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} XP"));
+pub static IS_OS_WINDOWS_XP: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " XP");
 
-pub static IS_OS_WINDOWS_VISTA: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} Vista"));
+pub static IS_OS_WINDOWS_VISTA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Vista");
 
-pub static IS_OS_WINDOWS_7: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 7"));
+pub static IS_OS_WINDOWS_7: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 7");
 
-pub static IS_OS_WINDOWS_8: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 8"));
+pub static IS_OS_WINDOWS_8: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 8");
 
-pub static IS_OS_WINDOWS_10: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 10"));
+pub static IS_OS_WINDOWS_10: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 10");
 
-pub static IS_OS_WINDOWS_11: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(format!("{a0 = OS_NAME_WINDOWS_PREFIX} 11"));
+pub static IS_OS_WINDOWS_11: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 11");
 
-pub static IS_OS_ZOS: bool = org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("z/OS");
+pub static IS_OS_ZOS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("z/OS");
 
 pub static AWT_TOOLKIT: java::lang::String = SystemProperties::get_awt_toolkit();

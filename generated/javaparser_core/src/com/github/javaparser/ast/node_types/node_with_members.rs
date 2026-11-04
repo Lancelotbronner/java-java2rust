@@ -19,35 +19,35 @@ use java::util::Optional;
 /// <p>
 /// The main reason for this interface is to permit users to manipulate homogeneously all nodes with a getMembers
 /// method.
-pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName<N: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName<N: crate::com::github::javaparser::ast::node::Node> {
 	/// @return all members inside the braces of this node,
 	/// like fields, methods, nested types, etc.
-	fn get_members(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_members(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
 	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
-	fn get_member(&self, i: i32) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn get_member(&self, i: i32) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		return self.get_members().get(i);
 	}
 
-	fn set_member(&self, i: i32, member: &com::github::javaparser::ast::body::body_declaration::BodyDeclaration) -> N {
+	fn set_member(&self, i: i32, member: &crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration) -> N {
 		self.get_members().set(i, member)?;
 		return self as N;
 	}
 
-	fn add_member(&self, member: &com::github::javaparser::ast::body::body_declaration::BodyDeclaration) -> N {
+	fn add_member(&self, member: &crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration) -> N {
 		self.get_members().add(member);
 		return self as N;
 	}
 
-	fn set_members(&self, members: &com::github::javaparser::ast::node_list::NodeList) -> N;
+	fn set_members(&self, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
 	/// Add a field to this and automatically add the import of the type if needed
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field(&self, type_class: &java::lang::Class, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field(&self, type_class: &java::lang::Class, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		self.try_add_import_to_parent_compilation_unit(type_class);
 		return self.add_field(&type_class.getSimpleName(), name, modifiers);
 	}
@@ -57,8 +57,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param name      the name of the field
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field(&self, r#type: &java::lang::String, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(r#type), name, modifiers);
+	fn add_field(&self, r#type: &java::lang::String, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(r#type), name, modifiers);
 	}
 
 	/// Add a field to this.
@@ -66,11 +66,11 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param name      the name of the field
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		let field_declaration: FieldDeclaration = FieldDeclaration::new();
 		let variable: VariableDeclarator = VariableDeclarator::new(r#type, name);
 		field_declaration.get_variables().add(variable);
-		field_declaration.set_modifiers(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
+		field_declaration.set_modifiers(&crate::com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
 		self.get_members().add(field_declaration);
 		return field_declaration;
 	}
@@ -81,7 +81,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param initializer the initializer of the field
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field_with_initializer(&self, type_class: &java::lang::Class, name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field_with_initializer(&self, type_class: &java::lang::Class, name: &java::lang::String, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		self.try_add_import_to_parent_compilation_unit(type_class);
 		return self.add_field_with_initializer(&type_class.getSimpleName(), name, initializer, modifiers);
 	}
@@ -92,8 +92,8 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param initializer the initializer of the field
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field_with_initializer(&self, r#type: &java::lang::String, name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field_with_initializer(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(r#type), name, initializer, modifiers);
+	fn add_field_with_initializer(&self, r#type: &java::lang::String, name: &java::lang::String, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return self.add_field_with_initializer(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(r#type), name, initializer, modifiers);
 	}
 
 	/// Add a field to this.
@@ -102,7 +102,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param initializer the initializer of the field
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
-	fn add_field_with_initializer(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, initializer: &com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_field_with_initializer(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		let declaration: FieldDeclaration = self.add_field(r#type, name, modifiers)?;
 		declaration.get_variables().iterator().next().set_initializer(initializer);
 		return declaration;
@@ -112,7 +112,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_private_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_private_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(type_class, name, Keyword::Private);
 	}
 
@@ -121,7 +121,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_private_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_private_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(r#type, name, Keyword::Private);
 	}
 
@@ -129,7 +129,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_private_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_private_field(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(r#type, name, Keyword::Private)?;
 	}
 
@@ -137,7 +137,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_public_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_public_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(type_class, name, Keyword::Public);
 	}
 
@@ -146,7 +146,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_public_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_public_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(r#type, name, Keyword::Public);
 	}
 
@@ -154,7 +154,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_public_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_public_field(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(r#type, name, Keyword::Public)?;
 	}
 
@@ -162,7 +162,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param typeClass the type of the field
 	/// @param name      the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_protected_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_protected_field(&self, type_class: &java::lang::Class, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(type_class, name, Keyword::Protected);
 	}
 
@@ -171,7 +171,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_protected_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_protected_field(&self, r#type: &java::lang::String, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(r#type, name, Keyword::Protected);
 	}
 
@@ -179,7 +179,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param type the type of the field
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
-	fn add_protected_field(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn add_protected_field(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		return self.add_field(r#type, name, Keyword::Protected)?;
 	}
 
@@ -187,11 +187,11 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// @param methodName the method name
 	/// @param modifiers  the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link MethodDeclaration} created
-	fn add_method(&self, method_name: &java::lang::String, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	fn add_method(&self, method_name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let method_declaration: MethodDeclaration = MethodDeclaration::new();
 		method_declaration.set_name(method_name);
 		method_declaration.set_type(VoidType::new())?;
-		method_declaration.set_modifiers(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
+		method_declaration.set_modifiers(&crate::com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
 		self.get_members().add(method_declaration);
 		return method_declaration;
 	}
@@ -199,16 +199,16 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	/// Adds a constructor to this node with members.
 	/// @param modifiers the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the created constructor
-	fn add_constructor(&self, modifiers: &[Keyword]) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+	fn add_constructor(&self, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
 		let constructor_declaration: ConstructorDeclaration = ConstructorDeclaration::new();
-		constructor_declaration.set_modifiers(&com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
+		constructor_declaration.set_modifiers(&crate::com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
 		constructor_declaration.set_name(&self.get_name())?;
 		self.get_members().add(constructor_declaration);
 		return constructor_declaration;
 	}
 
 	/// Add an initializer block ({@link InitializerDeclaration}) to this.
-	fn add_initializer(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn add_initializer(&self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let block: BlockStmt = BlockStmt::new();
 		let initializer_declaration: InitializerDeclaration = InitializerDeclaration::new(false, block);
 		self.get_members().add(initializer_declaration);
@@ -216,7 +216,7 @@ pub trait NodeWithMembers: com::github::javaparser::ast::node_types::node_with_s
 	}
 
 	/// Add a static initializer block ({@link InitializerDeclaration}) to this.
-	fn add_static_initializer(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn add_static_initializer(&self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let block: BlockStmt = BlockStmt::new();
 		let initializer_declaration: InitializerDeclaration = InitializerDeclaration::new(true, block);
 		self.get_members().add(initializer_declaration);

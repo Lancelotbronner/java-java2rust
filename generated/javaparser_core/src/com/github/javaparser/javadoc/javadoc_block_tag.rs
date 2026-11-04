@@ -13,36 +13,36 @@ use java::util::Optional;
 /// {@code @author Jim O'Java}
 pub struct JavadocBlockTag {
 	r#type: Type,
-	content: com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
+	content: crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
 	name: java::util::Optional,
 	tag_name: java::lang::String,
 }
 
 impl JavadocBlockTag {
-	pub fn new(r#type: &Type, content: &mut java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	pub fn new(r#type: &Type, content: &mut java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
 		self.type = r#type;
 		self.tagName = r#type.keyword;
 		if r#type.has_name() {
-			self.name = Optional::of(&com::github::javaparser::utils::utils::Utils::next_word(content));
+			self.name = Optional::of(&crate::com::github::javaparser::utils::utils::Utils::next_word(content));
 			content = content.substring(&self.name.get().length()).trim();
 		}
 		self.content = JavadocDescription::parse_text(content)?;
 	}
 
-	pub fn new(tag_name: &java::lang::String, content: &java::lang::String) -> com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	pub fn new(tag_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
 		this(&Type::from_name(tag_name), content);
 		self.tagName = tag_name;
 	}
 
-	pub fn create_param_block_tag(param_name: &java::lang::String, content: &java::lang::String) -> com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
-		return JavadocBlockTag::new(Type::PARAM, format!("{param_name} {content}"));
+	pub fn create_param_block_tag(param_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+		return JavadocBlockTag::new(Type::PARAM, param_name + " " + content);
 	}
 
 	pub fn get_type(&self) -> Type {
 		return self.r#type;
 	}
 
-	pub fn get_content(&self) -> com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn get_content(&self) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
 		return self.content;
 	}
 
@@ -91,7 +91,7 @@ impl JavadocBlockTag {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("JavadocBlockTag{type={a0 = self.r#type}, content='{a1 = self.content}{a2 = '\''}, name={a3 = self.name}{a4 = '}'}");
+		return "JavadocBlockTag{" + "type=" + self.r#type + ", content='" + self.content + '\'' + ", name=" + self.name + '}';
 	}
 }
 

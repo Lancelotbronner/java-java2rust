@@ -20,12 +20,12 @@ impl EventUtils {
 	/// @throws IllegalArgumentException if the object doesn't support the listener type.
 	pub fn add_event_listener<L>(event_source: &java::lang::Object, listener_type: &java::lang::Class, listener: L) /* thrown(java.lang.IllegalArgumentException) */ {
 		let r0 = 'try0: {
-			MethodUtils::invoke_method(event_source, format!("add{a0 = listener_type.getSimpleName()}"), listener);
+			MethodUtils::invoke_method(event_source, "add" + listener_type.getSimpleName(), listener);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(e @ ReflectiveOperationException) => {
-				break 'try0 Err(IllegalArgumentException::new(format!("Unable to add listener for class {a0 = event_source.getClass().getName()} and public add{a1 = listener_type.getSimpleName()} method which takes a parameter of type {a2 = listener_type.getName()}.")));
+				break 'try0 Err(IllegalArgumentException::new("Unable to add listener for class " + event_source.getClass().getName() + " and public add" + listener_type.getSimpleName() + " method which takes a parameter of type " + listener_type.getName() + "."));
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -42,10 +42,10 @@ impl EventUtils {
 	/// supported).
 	pub fn bind_events_to_method<L>(target: &java::lang::Object, method_name: &java::lang::String, event_source: &java::lang::Object, listener_type: &java::lang::Class, event_types: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let listener: L = listener_type.cast(&Proxy::newProxyInstance(&target.getClass().getClassLoader(), : [Option<Class>; ] = [None; ], EventBindingInvocationHandler::new(target, method_name, event_types)));
-		org::apache::commons::lang3::event::event_utils::EventUtils::add_event_listener(event_source, listener_type, listener)?;
+		crate::org::apache::commons::lang3::event::event_utils::EventUtils::add_event_listener(event_source, listener_type, listener)?;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::event::event_utils::EventUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::event::event_utils::EventUtils {// empty
 	}
 }
 
@@ -56,7 +56,7 @@ struct EventBindingInvocationHandler {
 }
 
 impl EventBindingInvocationHandler {
-	fn new(target: &java::lang::Object, method_name: &java::lang::String, event_types: &[java::lang::String]) -> org::apache::commons::lang3::event::event_utils::EventBindingInvocationHandler {
+	fn new(target: &java::lang::Object, method_name: &java::lang::String, event_types: &[java::lang::String]) -> crate::org::apache::commons::lang3::event::event_utils::EventBindingInvocationHandler {
 		self.target = target;
 		self.methodName = method_name;
 		self.eventTypes = HashSet::new(&Arrays::asList(event_types));

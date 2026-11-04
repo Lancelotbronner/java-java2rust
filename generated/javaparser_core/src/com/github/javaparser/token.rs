@@ -38,11 +38,11 @@ pub struct Token {
 	end_line: i32,
 	end_column: i32,
 	image: java::lang::String,
-	next: com::github::javaparser::token::Token,
-	special_token: com::github::javaparser::token::Token,
+	next: crate::com::github::javaparser::token::Token,
+	special_token: crate::com::github::javaparser::token::Token,
 }
 
-impl com::github::javaparser::token::Token for Token {
+impl crate::com::github::javaparser::token::Token for Token {
 	/// An optional attribute value of the Token.
 	/// Tokens which are not used as syntactic sugar will often contain
 	/// meaningful values that will be used later on by the compiler or
@@ -57,13 +57,13 @@ impl com::github::javaparser::token::Token for Token {
 impl Token {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> com::github::javaparser::token::Token {}
+	pub fn new() -> crate::com::github::javaparser::token::Token {}
 
-	pub fn new(n_kind: i32) -> com::github::javaparser::token::Token {
+	pub fn new(n_kind: i32) -> crate::com::github::javaparser::token::Token {
 		this(n_kind, null);
 	}
 
-	pub fn new(n_kind: i32, s_image: &java::lang::String) -> com::github::javaparser::token::Token {
+	pub fn new(n_kind: i32, s_image: &java::lang::String) -> crate::com::github::javaparser::token::Token {
 		self.kind = n_kind;
 		self.image = s_image;
 	}
@@ -76,14 +76,14 @@ impl Token {
 	/// case MyParserConstants.ID : return new IDToken(ofKind, image);
 	/// to the following switch statement. Then you can cast matchedToken
 	/// variable to the appropriate type and use sit in your lexical actions.
-	pub fn new_token(of_kind: i32, image: &java::lang::String) -> com::github::javaparser::token::Token {
+	pub fn new_token(of_kind: i32, image: &java::lang::String) -> crate::com::github::javaparser::token::Token {
 		match of_kind {
 			_ => Token::new(of_kind, image),
 		}
 	}
 
-	pub fn new_token(of_kind: i32) -> com::github::javaparser::token::Token {
-		return com::github::javaparser::token::Token::new_token(of_kind, null);
+	pub fn new_token(of_kind: i32) -> crate::com::github::javaparser::token::Token {
+		return crate::com::github::javaparser::token::Token::new_token(of_kind, null);
 	}
 }
 

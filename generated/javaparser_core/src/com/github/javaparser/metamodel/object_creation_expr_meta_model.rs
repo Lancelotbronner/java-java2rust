@@ -18,17 +18,17 @@ pub struct ObjectCreationExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	anonymous_class_body_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	arguments_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	scope_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_arguments_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	using_diamond_operator_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	anonymous_class_body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	arguments_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	scope_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_arguments_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	using_diamond_operator_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ObjectCreationExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel {
 		super(super_base_node_meta_model, ObjectCreationExpr.class, "ObjectCreationExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

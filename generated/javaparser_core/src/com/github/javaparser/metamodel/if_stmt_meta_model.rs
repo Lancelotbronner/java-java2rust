@@ -18,17 +18,17 @@ pub struct IfStmtMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	condition_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	else_stmt_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	then_stmt_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	cascading_if_stmt_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	else_block_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	else_branch_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	then_block_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	condition_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	else_stmt_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	then_stmt_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	cascading_if_stmt_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	else_block_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	else_branch_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	then_block_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl IfStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::if_stmt_meta_model::IfStmtMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::if_stmt_meta_model::IfStmtMetaModel {
 		super(super_base_node_meta_model, IfStmt.class, "IfStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

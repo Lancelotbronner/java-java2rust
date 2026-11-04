@@ -5,12 +5,12 @@ use crate::com::github::javaparser::ast::expr::TypePatternExpr;
 /// WARNING: Implemented fairly blindly. Unsure if required or even appropriate. Use with extreme caution.
 /// @author Roger Howell
 /// @see TypePatternExpr
-pub trait ResolvedTypePatternDeclaration: com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
+pub trait ResolvedTypePatternDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
 	fn is_type_pattern(&self) -> bool {
 		return true;
 	}
 
-	fn as_type_pattern(&self) -> com::github::javaparser::resolution::declarations::resolved_type_pattern_declaration::ResolvedTypePatternDeclaration {
+	fn as_type_pattern(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_pattern_declaration::ResolvedTypePatternDeclaration {
 		return self;
 	}
 

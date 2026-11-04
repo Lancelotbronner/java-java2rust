@@ -18,7 +18,7 @@ impl CharRange {
 	/// @param ch  only character in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is(ch: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	pub fn is(ch: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(ch, ch, false);
 	}
 
@@ -29,7 +29,7 @@ impl CharRange {
 	/// @param end  last character, inclusive, in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is_in(start: u16, end: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	pub fn is_in(start: u16, end: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(start, end, false);
 	}
 
@@ -39,7 +39,7 @@ impl CharRange {
 	/// @param ch  only character in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is_not(ch: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	pub fn is_not(ch: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(ch, ch, true);
 	}
 
@@ -52,11 +52,11 @@ impl CharRange {
 	/// @param end  last character, inclusive, in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is_not_in(start: u16, end: u16) -> org::apache::commons::lang3::char_range::CharRange {
+	pub fn is_not_in(start: u16, end: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
 		return CharRange::new(start, end, true);
 	}
 
-	fn new(mut start: u16, mut end: u16, negated: bool) -> org::apache::commons::lang3::char_range::CharRange {
+	fn new(mut start: u16, mut end: u16, negated: bool) -> crate::org::apache::commons::lang3::char_range::CharRange {
 		if start > end {
 			/* final */ let temp: char = start;
 			start = end;
@@ -80,7 +80,7 @@ impl CharRange {
 	/// @param range  the range to check against
 	/// @return {@code true} if this range entirely contains the input range
 	/// @throws NullPointerException if {@code null} input
-	pub fn contains(&self, range: &org::apache::commons::lang3::char_range::CharRange) -> bool {
+	pub fn contains(&self, range: &crate::org::apache::commons::lang3::char_range::CharRange) -> bool {
 		Objects::requireNonNull(range, "range");
 		if self.negated {
 			if range.negated {
@@ -168,18 +168,18 @@ impl java::lang::Iterable for CharRange {}
 
 impl java::io::Serializable for CharRange {}
 
-static EMPTY_ARRAY: &[org::apache::commons::lang3::char_range::CharRange] = ;
+static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::char_range::CharRange] = ;
 
 /// Character {@link Iterator}.
 /// <p>#NotThreadSafe#</p>
 struct CharacterIterator {
 	current: u16,
-	range: org::apache::commons::lang3::char_range::CharRange,
+	range: crate::org::apache::commons::lang3::char_range::CharRange,
 	has_next: bool,
 }
 
 impl CharacterIterator {
-	fn new(r: &org::apache::commons::lang3::char_range::CharRange) -> org::apache::commons::lang3::char_range::CharacterIterator {
+	fn new(r: &crate::org::apache::commons::lang3::char_range::CharRange) -> crate::org::apache::commons::lang3::char_range::CharacterIterator {
 		self.range = r;
 		self.has_next = true;
 		if self.range.negated {

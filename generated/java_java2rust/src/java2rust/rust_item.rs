@@ -11,19 +11,19 @@ use java::util::List;
 /// /// registry entry that links the two.
 pub struct RustItem {
 	name: java::lang::String,
-	module: java2rust::rust_package::RustPackage,
+	module: crate::java2rust::rust_package::RustPackage,
 	visibility: /* Java */ java2rust::RustVisibility /**/,
-	java: com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
-	anon: com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
-	resolved: com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
-	info: java2rust::type_info::TypeInfo,
+	java: javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
+	anon: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
+	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
+	info: crate::java2rust::type_info::TypeInfo,
 	methods: java::util::List,
 	fields: java::util::List,
 	statics: java::util::List,
 }
 
 impl RustItem {
-	pub fn new(name: &java::lang::String, module: &java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, java: &com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java2rust::rust_item::RustItem {
+	pub fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, java: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::java2rust::rust_item::RustItem {
 		self.name = name;
 		self.module = module;
 		self.visibility = visibility;
@@ -32,7 +32,7 @@ impl RustItem {
 		self.resolved = resolved;
 	}
 
-	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for field in self.statics {
 			field.analyze(transpiler)?;
 		}
@@ -53,7 +53,7 @@ impl RustItem {
 			return self.resolved.get_id();
 		}
 		if self.anon != null {
-			return format!("anon::{a0 = self.name}");
+			return "anon::" + self.name;
 		}
 		unimplemented!();
 	}
@@ -62,10 +62,17 @@ impl RustItem {
 		return "%s::%s".formatted(self.module.path, self.name);
 	}
 
+	/// /// D-PATH: this item’s path as it must be written from another crate: rooted at
+	/// /// the crate’s name instead of the `crate` root (see
+	/// /// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
+	pub fn absolute_path(&self) -> java::lang::String {
+		return "%s::%s".formatted(self.module.absolute, self.name);
+	}
+
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
 	pub fn impl_path(&self) -> java::lang::String {
-		return if self.visibility == RustVisibility::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name };
+		return if self.visibility == RustVisibility::crate::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name };
 	}
 
 	pub fn name(&self) -> java::lang::String {
@@ -74,7 +81,7 @@ impl RustItem {
 
 	/// /// The field info for an instance field declarator, created (and stored
 	/// /// on the node) when the declarator is first visited.
-	pub fn field(&self, java: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java2rust::field_info::FieldInfo {
+	pub fn field(&self, java: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::java2rust::field_info::FieldInfo {
 		let mut field: FieldInfo = RustData::field(java)?;
 		if field == null {
 			field = FieldInfo::new(java);
@@ -86,7 +93,7 @@ impl RustItem {
 
 	/// /// The info for a static field declarator, created (and stored on the
 	/// /// node) when the declarator is first visited.
-	pub fn static_field(&self, field: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java2rust::static_info::StaticInfo {
+	pub fn static_field(&self, field: &javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::java2rust::static_info::StaticInfo {
 		let mut info: StaticInfo = RustData::static_field(declarator)?;
 		if info == null {
 			info = StaticInfo::new(field, declarator);
@@ -96,7 +103,7 @@ impl RustItem {
 		return info;
 	}
 
-	pub fn method(&self, java: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> java2rust::method_info::MethodInfo {
+	pub fn method(&self, java: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::java2rust::method_info::MethodInfo {
 		let mut method: MethodInfo = RustData::method(java)?;
 		if method == null {
 			method = MethodInfo::new(self, java, &java.resolve());
@@ -106,7 +113,7 @@ impl RustItem {
 		return method;
 	}
 
-	pub fn constructor(&self, java: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> java2rust::constructor_info::ConstructorInfo {
+	pub fn constructor(&self, java: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> crate::java2rust::constructor_info::ConstructorInfo {
 		let mut method: ConstructorInfo = RustData::constructor(java)?;
 		if method == null {
 			method = ConstructorInfo::new(self, java, &java.resolve());
@@ -116,7 +123,7 @@ impl RustItem {
 		return method;
 	}
 
-	pub fn initializer(&self, java: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> java2rust::init_info::InitInfo {
+	pub fn initializer(&self, java: &javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> crate::java2rust::init_info::InitInfo {
 		let mut method: InitInfo = RustData::initializer(java)?;
 		if method == null {
 			method = InitInfo::new(self, java);

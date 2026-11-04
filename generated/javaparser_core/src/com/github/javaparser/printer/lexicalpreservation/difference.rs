@@ -21,8 +21,8 @@ use java::util;
 /// to remove or to add and follow by another sequence of elements.
 /// I should later be able to apply such difference to a nodeText.
 pub struct Difference {
-	node_text: com::github::javaparser::printer::lexicalpreservation::node_text::NodeText,
-	node: com::github::javaparser::ast::node::Node,
+	node_text: crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText,
+	node: crate::com::github::javaparser::ast::node::Node,
 	diff_elements: java::util::List,
 	original_elements: java::util::List,
 	original_index: i32 = 0,
@@ -32,7 +32,7 @@ pub struct Difference {
 }
 
 impl Difference {
-	fn new(diff_elements: &java::util::List, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.NullPointerException) */ -> com::github::javaparser::printer::lexicalpreservation::difference::Difference {
+	fn new(diff_elements: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.NullPointerException) */ -> crate::com::github::javaparser::printer::lexicalpreservation::difference::Difference {
 		if node_text == null {
 			return Err(NullPointerException::new("nodeText can not be null"));
 		}
@@ -108,7 +108,7 @@ impl Difference {
 		return IndentationCalculator::create_indentation_block();
 	}
 
-	fn is_after_l_brace(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32) -> bool {
+	fn is_after_l_brace(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32) -> bool {
 		if node_text_index > 0 && node_text.get_text_element(node_text_index - 1).is_token(LBRACE) {
 			return true;
 		}
@@ -131,15 +131,15 @@ impl Difference {
 	/// {@code
 	/// [ ][ ]void[ ]m{}
 	/// }
-	fn consider_enforcing_indentation(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32) -> i32 {
+	fn consider_enforcing_indentation(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32) -> i32 {
 		return self.consider_indentation(node_text, node_text_index, &self.indentation.size())?;
 	}
 
-	fn consider_removing_indentation(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32) -> i32 {
+	fn consider_removing_indentation(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32) -> i32 {
 		return self.consider_indentation(node_text, node_text_index, 0)?;
 	}
 
-	fn consider_indentation(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32, number_of_characters_to_preserve: i32) -> i32 {
+	fn consider_indentation(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32, number_of_characters_to_preserve: i32) -> i32 {
 		let enforcing_indentation_context: EnforcingIndentationContext = self.define_enforcing_indentation_context(node_text, node_text_index);
 		// the next position in the list (by default the current position)
 		let mut res: i32 = node_text_index;
@@ -155,11 +155,11 @@ impl Difference {
 		return res;
 	}
 
-	fn is_enforcing_indentation_activable(&self, removed_group: &com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup) -> bool {
+	fn is_enforcing_indentation_activable(&self, removed_group: &crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup) -> bool {
 		return (self.is_last_element(self.diff_elements, self.diff_index) || !(self.next_diff_element(self.diff_elements, self.diff_index).is_added())) && self.original_index < self.original_elements.size() && !removed_group.is_a_complete_line();
 	}
 
-	fn is_removing_indentation_activable(&self, removed_group: &com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup) -> bool {
+	fn is_removing_indentation_activable(&self, removed_group: &crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup) -> bool {
 		return (self.is_last_element(self.diff_elements, self.diff_index) || !(self.next_diff_element(self.diff_elements, self.diff_index).is_added())) && self.original_index < self.original_elements.size() && removed_group.is_a_complete_line();
 	}
 
@@ -167,7 +167,7 @@ impl Difference {
 		return index + 1 >= list.size();
 	}
 
-	fn next_diff_element(&self, list: &java::util::List, index: i32) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	fn next_diff_element(&self, list: &java::util::List, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return list.get(index + 1);
 	}
 
@@ -175,7 +175,7 @@ impl Difference {
 	/// @param nodeText Contains a list of elements to analyze
 	/// @param nodeTextIndex Starting position in the input list
 	/// @return The current position in the list of the elements
-	fn remove_extra_characters(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32, extra_characters: i32) -> i32 {
+	fn remove_extra_characters(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node_text_index: i32, extra_characters: i32) -> i32 {
 		let mut count: i32 = 0;
 		while node_text_index >= 0 && node_text_index < node_text.number_of_elements() && count < extra_characters {
 			node_text.remove_element(node_text_index);
@@ -190,7 +190,7 @@ impl Difference {
 	/// @param nodeTextIndex Starting position in the input list
 	/// @return EnforcingIndentationContext Data structure that hold the starting position of the first whitespace char and
 	/// The number of consecutive whitespace (or tab) characters
-	fn define_enforcing_indentation_context(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, start_index: i32) -> com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
+	fn define_enforcing_indentation_context(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, start_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
 		let ctx: EnforcingContext = IndentationCalculator::analyze_enforcing_context(node_text, start_index);
 		return EnforcingIndentationContext::new(&ctx.get_start_index(), &ctx.get_extra_characters());
 	}
@@ -198,7 +198,7 @@ impl Difference {
 	/*
 	     * An element is considered inlined if, before the line break, there are nodes in the list of elements
 	     */
-	fn is_inlined(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, start_index: i32) -> bool {
+	fn is_inlined(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, start_index: i32) -> bool {
 		let mut inlined: bool = false;
 		if start_index < node_text.number_of_elements() && start_index >= 0 {
 			// at this stage startIndex points to the first element before the deleted one
@@ -218,7 +218,7 @@ impl Difference {
 	/*
 	     * Returns true if the indexed element is a space or a tab
 	     */
-	fn is_space_or_tab_element(&self, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, i: i32) -> bool {
+	fn is_space_or_tab_element(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, i: i32) -> bool {
 		return node_text.get_text_element(i).is_space_or_tab();
 	}
 
@@ -244,7 +244,7 @@ impl Difference {
 						let removed: Removed = diff_element as Removed;
 						self.apply_removed_diff_element(&removed_groups.get(removed), removed, original_element, original_element_is_child, original_element_is_token)?;
 					} else {
-						return Err(UnsupportedOperationException::new(format!("Unable to apply operations from {a0 = diff_element.getClass().getSimpleName()} to {a1 = original_element.getClass().getSimpleName()}")));
+						return Err(UnsupportedOperationException::new("Unable to apply operations from " + diff_element.getClass().getSimpleName() + " to " + original_element.getClass().getSimpleName()));
 					}
 				}
 			}
@@ -261,7 +261,7 @@ impl Difference {
 			if original_element.is_white_space_or_comment() {
 				self.original_index += 1;
 			} else {
-				return Err(UnsupportedOperationException::new(format!("NodeText: {a0 = self.node_text}. Difference: {self} {original_element}")));
+				return Err(UnsupportedOperationException::new("NodeText: " + self.node_text + ". Difference: " + self + " " + original_element));
 			}
 			is_left_over_element = true;
 		}
@@ -336,7 +336,7 @@ impl Difference {
 		return removed_elements_map;
 	}
 
-	fn apply_removed_diff_element(&mut self, removed_group: &com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup, removed: &com::github::javaparser::printer::lexicalpreservation::removed::Removed, original_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, original_element_is_child: bool, original_element_is_token: bool) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	fn apply_removed_diff_element(&mut self, removed_group: &crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup, removed: &crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed, original_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, original_element_is_child: bool, original_element_is_token: bool) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if removed.is_child() && original_element_is_child {
 			let original_element_child: ChildTextElement = original_element as ChildTextElement;
 			if original_element_child.is_comment() {
@@ -424,7 +424,7 @@ impl Difference {
 				self.node_text.remove_element(self.original_index);
 				self.diff_index += 1;
 			} else {
-				return Err(UnsupportedOperationException::new(format!("removed {a0 = removed.get_element()} vs {original_element}")));
+				return Err(UnsupportedOperationException::new("removed " + removed.get_element() + " vs " + original_element));
 			}
 		} else if removed.is_white_space() || removed.get_element() instanceof CsmIndent || removed.get_element() instanceof CsmUnindent {
 			self.diff_index += 1;
@@ -444,13 +444,13 @@ impl Difference {
 			self.node_text.remove_element(self.original_index);
 			self.diff_index += 1;
 		} else {
-			return Err(UnsupportedOperationException::new(format!("removed {a0 = removed.get_element()} vs {original_element}")));
+			return Err(UnsupportedOperationException::new("removed " + removed.get_element() + " vs " + original_element));
 		}
 		self.clean_the_line_of_left_over_space(removed_group, removed);
 	}
 
 	/// Cleans the line of left over space if there is unnecessary indentation and the element will not be replaced
-	fn clean_the_line_of_left_over_space(&mut self, removed_group: &com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup, removed: &com::github::javaparser::printer::lexicalpreservation::removed::Removed) {
+	fn clean_the_line_of_left_over_space(&mut self, removed_group: &crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup, removed: &crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed) {
 		if self.original_index >= self.original_elements.size() {
 			// if all elements were already processed there is nothing to do
 			return;
@@ -484,7 +484,7 @@ impl Difference {
 	// note:
 	// increment originalIndex if we want to keep the original element
 	// increment diffIndex if we want to skip the diff element
-	fn apply_kept_diff_element(&mut self, kept: &com::github::javaparser::printer::lexicalpreservation::kept::Kept, original_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, original_element_is_child: bool, original_element_is_token: bool) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	fn apply_kept_diff_element(&mut self, kept: &crate::com::github::javaparser::printer::lexicalpreservation::kept::Kept, original_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement, original_element_is_child: bool, original_element_is_token: bool) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if original_element.is_comment() {
 			self.original_index += 1;
 		} else if kept.is_child() && (kept.get_element() as CsmChild).get_child() instanceof Comment {
@@ -556,7 +556,7 @@ impl Difference {
 				// see issue 2351
 				self.original_index += 1;
 			} else {
-				return Err(UnsupportedOperationException::new(format!("Csm token {a0 = kept.get_element()} NodeText TOKEN {original_text_token}")));
+				return Err(UnsupportedOperationException::new("Csm token " + kept.get_element() + " NodeText TOKEN " + original_text_token));
 			}
 		} else if kept.is_token() && original_element_is_child {
 			self.diff_index += 1;
@@ -568,14 +568,14 @@ impl Difference {
 			// Nothing to do
 			self.diff_index += 1;
 		} else {
-			return Err(UnsupportedOperationException::new(format!("kept {a0 = kept.get_element()} vs {original_element}")));
+			return Err(UnsupportedOperationException::new("kept " + kept.get_element() + " vs " + original_element));
 		}
 	}
 
 	/*
 	     * Returns the array level if the DifferenceElement is a CsmChild representing an ArrayType else 0
 	     */
-	fn get_array_level(&self, element: &com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> i32 {
+	fn get_array_level(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> i32 {
 		let csm_elem: CsmElement = element.get_element();
 		if self.is_array_type(element) {
 			let child: Node = (csm_elem as CsmChild).get_child();
@@ -587,7 +587,7 @@ impl Difference {
 	/*
 	     * Returns true if the DifferenceElement is a CsmChild representing an ArrayType
 	     */
-	fn is_array_type(&self, element: &com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
+	fn is_array_type(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
 		let csm_elem: CsmElement = element.get_element();
 		return csm_elem instanceof CsmChild && (csm_elem as CsmChild).get_child() instanceof ArrayType;
 	}
@@ -595,7 +595,7 @@ impl Difference {
 	/*
 	     * Returns true if the DifferenceElement is a CsmChild which represents a type with fully qualified name
 	     */
-	fn is_type_with_fully_qualified_name(&self, element: &com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
+	fn is_type_with_fully_qualified_name(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
 		if !element.is_child() {
 			return false;
 		}
@@ -609,7 +609,7 @@ impl Difference {
 	/*
 	     * Returns true if the DifferenceElement is a CsmChild with type arguments
 	     */
-	fn is_node_with_type_arguments(&self, element: &com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
+	fn is_node_with_type_arguments(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> bool {
 		if !element.is_child() {
 			return false;
 		}
@@ -625,7 +625,7 @@ impl Difference {
 	     * Try to resolve the number of token to skip in the original list to match
 	     * a ClassOrInterfaceType with a list of tokens like "java", ".", "lang", ".", "Object"
 	     */
-	fn get_index_to_next_token_element(&self, element: &com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, kept: &com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> i32 {
+	fn get_index_to_next_token_element(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, kept: &crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement) -> i32 {
 		// number of token to skip
 		let mut step: i32 = 0;
 		// verify if the DifferenceElement is a ClassOrInterfaceType with a fully qualified name
@@ -670,7 +670,7 @@ impl Difference {
 	     * @Param int the number of nested diamond operators
 	     * @return the number of token to skip in originalElements list
 	     */
-	fn get_index_to_next_token_element(&self, element: &com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, mut nested_diamond_operator: i32) -> i32 {
+	fn get_index_to_next_token_element(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, mut nested_diamond_operator: i32) -> i32 {
 		// number of token to skip
 		let mut step: i32 = 0;
 		let next: Optional<JavaToken> = element.get_token().get_next_token();
@@ -699,7 +699,7 @@ impl Difference {
 	/*
 	     * Returns the number of tokens to skip in originalElements list to synchronize it with the DiffElements list
 	     */
-	fn get_index_to_next_token_element_in_array_type(&self, element: &com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, mut array_level: i32) -> i32 {
+	fn get_index_to_next_token_element_in_array_type(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, mut array_level: i32) -> i32 {
 		// number of token to skip
 		let mut step: i32 = 0;
 		let next: Optional<JavaToken> = element.get_token().get_next_token();
@@ -764,7 +764,7 @@ impl Difference {
 		}
 	}
 
-	fn apply_added_diff_element(&mut self, added: &com::github::javaparser::printer::lexicalpreservation::added::Added) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	fn apply_added_diff_element(&mut self, added: &crate::com::github::javaparser::printer::lexicalpreservation::added::Added) /* thrown(java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if added.is_indent() {
 			self.add_indent();
 			self.added_indentation = true;
@@ -878,7 +878,7 @@ impl Difference {
 		return (next_index_value) < diff_elements.size() && diff_elements.get(next_index_value).is_added() && diff_elements.get(next_index_value).get_element() instanceof CsmUnindent;
 	}
 
-	fn adjust_indentation(&self, indentation: &java::util::List, node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {
+	fn adjust_indentation(&self, indentation: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {
 		let mut indentation_adj: List<TextElement> = self.process_indentation(indentation, &node_text.get_elements().subList(0, node_text_index - 1));
 		if node_text_index < node_text.number_of_elements() && node_text.get_text_element(node_text_index).is_token(RBRACE) {
 			indentation_adj = indentation_adj.subList(0, indentation_adj.size() - Math::min(IndentationConstants::STANDARD_INDENTATION_SIZE, &indentation_adj.size()));
@@ -913,7 +913,7 @@ impl Difference {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("Difference{{a0 = self.diff_elements}{a1 = '}'}");
+		return "Difference{" + self.diff_elements + '}';
 	}
 }
 
@@ -927,11 +927,11 @@ struct EnforcingIndentationContext {
 }
 
 impl EnforcingIndentationContext {
-	pub fn new(start: i32) -> com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
+	pub fn new(start: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
 		this(start, 0);
 	}
 
-	pub fn new(start: i32, extra_characters: i32) -> com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
+	pub fn new(start: i32, extra_characters: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
 		self.start = start;
 		self.extraCharacters = extra_characters;
 	}

@@ -14,13 +14,13 @@ use java::util::Optional;
 /// </pre>
 /// Only ObjectCreationExpr uses the diamond operator.
 /// On other nodes it is treated the same as the first case.
-pub trait NodeWithTypeArguments<N: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithTypeArguments<N: crate::com::github::javaparser::ast::node::Node> {
 	/// @return the types that can be found in the type arguments: {@code  <String, Integer>}.
 	fn get_type_arguments(&self) -> java::util::Optional;
 
 	/// Allows you to set the generic arguments
 	/// @param typeArguments The list of types of the generics, can be null
-	fn set_type_arguments(&self, type_arguments: &com::github::javaparser::ast::node_list::NodeList) -> N;
+	fn set_type_arguments(&self, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
 	/// @return whether the type arguments look like {@code <>}.
 	fn is_using_diamond_operator(&self) -> bool {
@@ -37,7 +37,7 @@ pub trait NodeWithTypeArguments<N: com::github::javaparser::ast::node::Node> {
 		return self.set_type_arguments(null as NodeList<Type>);
 	}
 
-	fn set_type_arguments(&self, type_arguments: &[com::github::javaparser::ast::type::type::Type]) -> N {
-		return self.set_type_arguments(&com::github::javaparser::ast::node_list::NodeList::node_list(type_arguments));
+	fn set_type_arguments(&self, type_arguments: &[crate::com::github::javaparser::ast::type::type::Type]) -> N {
+		return self.set_type_arguments(&crate::com::github::javaparser::ast::node_list::NodeList::node_list(type_arguments));
 	}
 }

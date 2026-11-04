@@ -2,7 +2,7 @@ pub trait ConfigurationOption {
 	/*
 	     * Set a currentValue to an option
 	     */
-	fn value(&self, value: &java::lang::Object) -> com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption;
+	fn value(&self, value: &java::lang::Object) -> crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption;
 
 	/*
 	     * returns True if the option has a currentValue

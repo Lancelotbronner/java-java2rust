@@ -7,7 +7,7 @@ pub trait DoubleRange {}
 
 pub struct DoubleRange;
 
-impl org::apache::commons::lang3::range::Range for DoubleRange {
+impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// Checks whether the specified element occurs within this range.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
@@ -121,7 +121,7 @@ impl org::apache::commons::lang3::range::Range for DoubleRange {
 	fn to_string(&mut self)nullnull
 }
 
-impl org::apache::commons::lang3::double_range::DoubleRange for DoubleRange {
+impl crate::org::apache::commons::lang3::double_range::DoubleRange for DoubleRange {
 
 }
 
@@ -138,8 +138,8 @@ impl DoubleRange {
 	/// @param fromInclusive the first value that defines the edge of the range, inclusive.
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
-	pub fn of(from_inclusive: f64, to_inclusive: f64) -> org::apache::commons::lang3::double_range::DoubleRange {
-		return org::apache::commons::lang3::double_range::DoubleRange::of(&Double::valueOf(from_inclusive), &Double::valueOf(to_inclusive));
+	pub fn of(from_inclusive: f64, to_inclusive: f64) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
+		return crate::org::apache::commons::lang3::double_range::DoubleRange::of(&Double::valueOf(from_inclusive), &Double::valueOf(to_inclusive));
 	}
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
@@ -153,11 +153,11 @@ impl DoubleRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: &java::lang::Double, to_inclusive: &java::lang::Double) -> org::apache::commons::lang3::double_range::DoubleRange {
+	pub fn of(from_inclusive: &java::lang::Double, to_inclusive: &java::lang::Double) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
 		return DoubleRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: &java::lang::Double, number2: &java::lang::Double) -> org::apache::commons::lang3::double_range::DoubleRange {
+	fn new(number1: &java::lang::Double, number2: &java::lang::Double) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
 		super(number1, number2, null);
 	}
 }

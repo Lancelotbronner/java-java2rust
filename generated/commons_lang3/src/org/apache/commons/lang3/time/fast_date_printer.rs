@@ -55,7 +55,7 @@ pub struct FastDatePrinter {
 	pattern: java::lang::String,
 	time_zone: java::util::TimeZone,
 	locale: java::util::Locale,
-	rules: &[org::apache::commons::lang3::time::fast_date_printer::Rule],
+	rules: &[crate::org::apache::commons::lang3::time::fast_date_printer::Rule],
 	max_length_estimate: i32,
 }
 
@@ -178,7 +178,7 @@ impl FastDatePrinter {
 		return self.time_zone_display_cache.computeIfAbsent(key, |k| tz.getDisplayName(daylight, style, locale));
 	}
 
-	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter {
+	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter {
 		self.pattern = pattern;
 		self.timeZone = time_zone;
 		self.locale = LocaleUtils::to_locale(locale);
@@ -337,7 +337,7 @@ impl FastDatePrinter {
 		if obj instanceof Long {
 			return self.format(&(obj as Long).longValue())?;
 		}
-		return Err(IllegalArgumentException::new(format!("Unknown class: {a0 = ClassUtils::get_name(obj, "<null>")}")));
+		return Err(IllegalArgumentException::new("Unknown class: " + ClassUtils::get_name(obj, "<null>")));
 	}
 
 	/// Formats a {@link Date}, {@link Calendar} or
@@ -357,7 +357,7 @@ impl FastDatePrinter {
 		if obj instanceof Long {
 			return self.format(&(obj as Long).longValue(), to_append_to)?;
 		}
-		return Err(IllegalArgumentException::new(format!("Unknown class: {a0 = ClassUtils::get_name(obj, "<null>")}")));
+		return Err(IllegalArgumentException::new("Unknown class: " + ClassUtils::get_name(obj, "<null>")));
 	}
 
 	/* (non-Javadoc)
@@ -452,7 +452,7 @@ impl FastDatePrinter {
 				// week year
 				'Y' => {
 					if token_len == 2 {
-						rule = TwoDigitYearField::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField::INSTANCE;
+						rule = TwoDigitYearField::crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField::INSTANCE;
 					} else {
 						rule = self.select_number_rule(Calendar::YEAR, &Math::max(token_len, 4));
 					}
@@ -467,9 +467,9 @@ impl FastDatePrinter {
 					} else if token_len == 3 {
 						rule = TextField::new(Calendar::MONTH, short_months);
 					} else if token_len == 2 {
-						rule = TwoDigitMonthField::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
+						rule = TwoDigitMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
 					} else {
-						rule = UnpaddedMonthField::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
+						rule = UnpaddedMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
 					}
 				},
 				// month in year (text and number)
@@ -479,9 +479,9 @@ impl FastDatePrinter {
 					} else if token_len == 3 {
 						rule = TextField::new(Calendar::MONTH, &CalendarUtils::get_instance(self.locale).get_standalone_short_month_names());
 					} else if token_len == 2 {
-						rule = TwoDigitMonthField::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
+						rule = TwoDigitMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
 					} else {
-						rule = UnpaddedMonthField::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
+						rule = UnpaddedMonthField::crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
 					}
 				},
 				// day in month (number)
@@ -555,11 +555,11 @@ impl FastDatePrinter {
 				// time zone (value)
 				'Z' => {
 					if token_len == 1 {
-						rule = TimeZoneNumberRule::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_NO_COLON;
+						rule = TimeZoneNumberRule::crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_NO_COLON;
 					} else if token_len == 2 {
-						rule = Iso8601_Rule::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule::ISO8601_HOURS_COLON_MINUTES;
+						rule = Iso8601_Rule::crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule::ISO8601_HOURS_COLON_MINUTES;
 					} else {
-						rule = TimeZoneNumberRule::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_COLON;
+						rule = TimeZoneNumberRule::crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_COLON;
 					}
 				},
 				// literal text
@@ -572,7 +572,7 @@ impl FastDatePrinter {
 					}
 				},
 				_ => {
-					return Err(IllegalArgumentException::new(format!("Illegal pattern component: {token}")));
+					return Err(IllegalArgumentException::new("Illegal pattern component: " + token));
 				}
 			}
 			rules.add(rule);
@@ -647,7 +647,7 @@ impl FastDatePrinter {
 	/// @param field  the field to get a rule for.
 	/// @param padding  the padding required.
 	/// @return a new rule with the correct padding.
-	fn select_number_rule(&self, field: i32, padding: i32) -> org::apache::commons::lang3::time::fast_date_printer::NumberRule {
+	fn select_number_rule(&self, field: i32, padding: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule {
 		match padding {
 			1 => UnpaddedNumberField::new(field),
 			2 => TwoDigitNumberField::new(field),
@@ -658,15 +658,15 @@ impl FastDatePrinter {
 	/// Gets a debugging string version of this formatter.
 	/// @return a debugging string.
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("FastDatePrinter[{a0 = self.pattern},{a1 = self.locale},{a2 = self.time_zone.getID()}]");
+		return "FastDatePrinter[" + self.pattern + "," + self.locale + "," + self.time_zone.getID() + "]";
 	}
 }
 
-impl org::apache::commons::lang3::time::date_printer::DatePrinter for FastDatePrinter {}
+impl crate::org::apache::commons::lang3::time::date_printer::DatePrinter for FastDatePrinter {}
 
 impl java::io::Serializable for FastDatePrinter {}
 
-static EMPTY_RULE_ARRAY: &[org::apache::commons::lang3::time::fast_date_printer::Rule] = ;
+static EMPTY_RULE_ARRAY: &[crate::org::apache::commons::lang3::time::fast_date_printer::Rule] = ;
 
 static timeZoneDisplayCache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(7);
 
@@ -676,7 +676,7 @@ struct CharacterLiteral {
 }
 
 impl CharacterLiteral {
-	fn new(value: u16) -> org::apache::commons::lang3::time::fast_date_printer::CharacterLiteral {
+	fn new(value: u16) -> crate::org::apache::commons::lang3::time::fast_date_printer::CharacterLiteral {
 		self.value = value;
 	}
 
@@ -695,11 +695,11 @@ impl Rule for CharacterLiteral {}
 
 /// Inner class to output the numeric day in week.
 struct DayInWeekField {
-	rule: org::apache::commons::lang3::time::fast_date_printer::NumberRule,
+	rule: crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule,
 }
 
 impl DayInWeekField {
-	fn new(rule: &org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> org::apache::commons::lang3::time::fast_date_printer::DayInWeekField {
+	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::DayInWeekField {
 		self.rule = rule;
 	}
 
@@ -732,7 +732,7 @@ impl Iso8601_Rule {
 	/// @param tokenLen a token indicating the length of the TimeZone String to be formatted.
 	/// @return an Iso8601_Rule that can format TimeZone String of length {@code tokenLen}. If no such
 	/// rule exists, an IllegalArgumentException will be thrown.
-	fn get_rule(token_len: i32) -> org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule {
+	fn get_rule(token_len: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule {
 		match token_len {
 			1 => self.ISO8601_HOURS,
 			2 => self.ISO8601_HOURS_MINUTES,
@@ -743,7 +743,7 @@ impl Iso8601_Rule {
 		}
 	}
 
-	fn new(length: i32) -> org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule {
+	fn new(length: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule {
 		self.length = length;
 	}
 
@@ -761,7 +761,7 @@ impl Iso8601_Rule {
 			buffer.append('+');
 		}
 		/* final */ let hours: i32 = offset / (60 * 60 * 1000);
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, hours)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, hours)?;
 		if self.length < 5 {
 			return;
 		}
@@ -769,7 +769,7 @@ impl Iso8601_Rule {
 			buffer.append(':');
 		}
 		/* final */ let minutes: i32 = offset / (60 * 1000) - 60 * hours;
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, minutes)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, minutes)?;
 	}
 
 	/// {@inheritDoc}
@@ -780,11 +780,11 @@ impl Iso8601_Rule {
 
 impl Rule for Iso8601_Rule {}
 
-static ISO8601_HOURS: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(3);
+static ISO8601_HOURS: crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(3);
 
-static ISO8601_HOURS_MINUTES: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(5);
+static ISO8601_HOURS_MINUTES: crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(5);
 
-static ISO8601_HOURS_COLON_MINUTES: org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(6);
+static ISO8601_HOURS_COLON_MINUTES: crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule = Iso8601_Rule::new(6);
 
 /// Inner class defining a numeric rule.
 trait NumberRule: Rule {
@@ -802,7 +802,7 @@ struct PaddedNumberField {
 }
 
 impl PaddedNumberField {
-	fn new(field: i32, size: i32) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::time::fast_date_printer::PaddedNumberField {
+	fn new(field: i32, size: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::time::fast_date_printer::PaddedNumberField {
 		if size < 3 {
 			// Should use UnpaddedNumberField or TwoDigitNumberField.
 			return Err(IllegalArgumentException::new());
@@ -819,7 +819,7 @@ impl PaddedNumberField {
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		// Checkstyle complains about redundant qualifier
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, self.size)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, self.size)?;
 	}
 
 	/// {@inheritDoc}
@@ -851,7 +851,7 @@ struct StringLiteral {
 }
 
 impl StringLiteral {
-	fn new(value: &java::lang::String) -> org::apache::commons::lang3::time::fast_date_printer::StringLiteral {
+	fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_printer::StringLiteral {
 		self.value = value;
 	}
 
@@ -875,7 +875,7 @@ struct TextField {
 }
 
 impl TextField {
-	fn new(field: i32, values: &[java::lang::String]) -> org::apache::commons::lang3::time::fast_date_printer::TextField {
+	fn new(field: i32, values: &[java::lang::String]) -> crate::org::apache::commons::lang3::time::fast_date_printer::TextField {
 		self.field = field;
 		self.values = values;
 	}
@@ -911,7 +911,7 @@ struct TimeZoneDisplayKey {
 }
 
 impl TimeZoneDisplayKey {
-	fn new(time_zone: &java::util::TimeZone, daylight: bool, style: i32, locale: &java::util::Locale) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneDisplayKey {
+	fn new(time_zone: &java::util::TimeZone, daylight: bool, style: i32, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneDisplayKey {
 		self.timeZone = time_zone;
 		if daylight {
 			self.style = style | 0x80000000;
@@ -948,18 +948,18 @@ struct TimeZoneNameRule {
 }
 
 impl TimeZoneNameRule {
-	fn new(time_zone: &java::util::TimeZone, locale: &java::util::Locale, style: i32) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneNameRule {
+	fn new(time_zone: &java::util::TimeZone, locale: &java::util::Locale, style: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNameRule {
 		self.locale = LocaleUtils::to_locale(locale);
 		self.style = style;
-		self.standard = org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, false, style, locale);
-		self.daylight = org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, true, style, locale);
+		self.standard = crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, false, style, locale);
+		self.daylight = crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, true, style, locale);
 	}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
 		/* final */ let zone: TimeZone = calendar.getTimeZone();
 		/* final */ let daylight: bool = calendar.get(Calendar::DST_OFFSET) != 0;
-		buffer.append(&org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(zone, daylight, self.style, self.locale));
+		buffer.append(&crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(zone, daylight, self.style, self.locale));
 	}
 
 	/// {@inheritDoc}
@@ -978,7 +978,7 @@ struct TimeZoneNumberRule {
 }
 
 impl TimeZoneNumberRule {
-	fn new(colon: bool) -> org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule {
+	fn new(colon: bool) -> crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule {
 		self.colon = colon;
 	}
 
@@ -992,12 +992,12 @@ impl TimeZoneNumberRule {
 			buffer.append('+');
 		}
 		/* final */ let hours: i32 = offset / (60 * 60 * 1000);
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, hours)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, hours)?;
 		if self.colon {
 			buffer.append(':');
 		}
 		/* final */ let minutes: i32 = offset / (60 * 1000) - 60 * hours;
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, minutes)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, minutes)?;
 	}
 
 	/// {@inheritDoc}
@@ -1008,17 +1008,17 @@ impl TimeZoneNumberRule {
 
 impl Rule for TimeZoneNumberRule {}
 
-static INSTANCE_COLON: org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(true);
+static INSTANCE_COLON: crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(true);
 
-static INSTANCE_NO_COLON: org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(false);
+static INSTANCE_NO_COLON: crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule = TimeZoneNumberRule::new(false);
 
 /// Inner class to output the twelve hour field.
 struct TwelveHourField {
-	rule: org::apache::commons::lang3::time::fast_date_printer::NumberRule,
+	rule: crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule,
 }
 
 impl TwelveHourField {
-	fn new(rule: &org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> org::apache::commons::lang3::time::fast_date_printer::TwelveHourField {
+	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::TwelveHourField {
 		self.rule = rule;
 	}
 
@@ -1048,11 +1048,11 @@ impl Rule for TwelveHourField {}
 
 /// Inner class to output the twenty four hour field.
 struct TwentyFourHourField {
-	rule: org::apache::commons::lang3::time::fast_date_printer::NumberRule,
+	rule: crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule,
 }
 
 impl TwentyFourHourField {
-	fn new(rule: &org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> org::apache::commons::lang3::time::fast_date_printer::TwentyFourHourField {
+	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::TwentyFourHourField {
 		self.rule = rule;
 	}
 
@@ -1084,7 +1084,7 @@ impl Rule for TwentyFourHourField {}
 struct TwoDigitMonthField;
 
 impl TwoDigitMonthField {
-	fn new() -> org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField {}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -1093,7 +1093,7 @@ impl TwoDigitMonthField {
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
 	}
 
 	/// {@inheritDoc}
@@ -1106,7 +1106,7 @@ impl NumberRule for TwoDigitMonthField {}
 
 impl Rule for TwoDigitMonthField {}
 
-static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField = TwoDigitMonthField::new();
+static INSTANCE: crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField = TwoDigitMonthField::new();
 
 /// Inner class to output a two digit number.
 struct TwoDigitNumberField {
@@ -1114,7 +1114,7 @@ struct TwoDigitNumberField {
 }
 
 impl TwoDigitNumberField {
-	fn new(field: i32) -> org::apache::commons::lang3::time::fast_date_printer::TwoDigitNumberField {
+	fn new(field: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitNumberField {
 		self.field = field;
 	}
 
@@ -1126,9 +1126,9 @@ impl TwoDigitNumberField {
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
 		if value < 100 {
-			org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
+			crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
 		} else {
-			org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, 2)?;
+			crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, 2)?;
 		}
 	}
 
@@ -1146,7 +1146,7 @@ impl Rule for TwoDigitNumberField {}
 struct TwoDigitYearField;
 
 impl TwoDigitYearField {
-	fn new() -> org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField {}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -1155,7 +1155,7 @@ impl TwoDigitYearField {
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, value: i32) /* thrown(java.io.IOException) */ {
-		org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value % 100)?;
+		crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value % 100)?;
 	}
 
 	/// {@inheritDoc}
@@ -1168,13 +1168,13 @@ impl NumberRule for TwoDigitYearField {}
 
 impl Rule for TwoDigitYearField {}
 
-static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField = TwoDigitYearField::new();
+static INSTANCE: crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField = TwoDigitYearField::new();
 
 /// Inner class to output an unpadded month.
 struct UnpaddedMonthField;
 
 impl UnpaddedMonthField {
-	fn new() -> org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField {}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -1186,7 +1186,7 @@ impl UnpaddedMonthField {
 		if value < 10 {
 			buffer.append((value + '0') as char);
 		} else {
-			org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
+			crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
 		}
 	}
 
@@ -1200,7 +1200,7 @@ impl NumberRule for UnpaddedMonthField {}
 
 impl Rule for UnpaddedMonthField {}
 
-static INSTANCE: org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField = UnpaddedMonthField::new();
+static INSTANCE: crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField = UnpaddedMonthField::new();
 
 /// Inner class to output an unpadded number.
 struct UnpaddedNumberField {
@@ -1208,7 +1208,7 @@ struct UnpaddedNumberField {
 }
 
 impl UnpaddedNumberField {
-	fn new(field: i32) -> org::apache::commons::lang3::time::fast_date_printer::UnpaddedNumberField {
+	fn new(field: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedNumberField {
 		self.field = field;
 	}
 
@@ -1222,9 +1222,9 @@ impl UnpaddedNumberField {
 		if value < 10 {
 			buffer.append((value + '0') as char);
 		} else if value < 100 {
-			org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
+			crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_digits(buffer, value)?;
 		} else {
-			org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, 1)?;
+			crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::append_full_digits(buffer, value, 1)?;
 		}
 	}
 
@@ -1240,11 +1240,11 @@ impl Rule for UnpaddedNumberField {}
 
 /// Inner class to output the numeric day in week.
 struct WeekYear {
-	rule: org::apache::commons::lang3::time::fast_date_printer::NumberRule,
+	rule: crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule,
 }
 
 impl WeekYear {
-	fn new(rule: &org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> org::apache::commons::lang3::time::fast_date_printer::WeekYear {
+	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::WeekYear {
 		self.rule = rule;
 	}
 

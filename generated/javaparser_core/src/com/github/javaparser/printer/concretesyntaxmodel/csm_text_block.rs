@@ -7,7 +7,7 @@ pub struct CsmTextBlock {
 }
 
 impl CsmTextBlock {
-	pub fn new(property: &ObservableProperty) -> com::github::javaparser::printer::concretesyntaxmodel::csm_text_block::CsmTextBlock {
+	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_text_block::CsmTextBlock {
 		self.property = property;
 	}
 
@@ -15,7 +15,7 @@ impl CsmTextBlock {
 		return self.property;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
 		printer.print("\"\"\"");
 		// Per https://openjdk.java.net/jeps/378#1--Line-terminators, any 'CRLF' and 'CR' are turned into 'LF' before
 		// interpreting the text
@@ -30,4 +30,4 @@ impl CsmTextBlock {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmTextBlock {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmTextBlock {}

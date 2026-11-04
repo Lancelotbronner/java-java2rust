@@ -43,11 +43,11 @@ use java::util::function::Consumer;
 /// @author Johannes Coetzee
 /// @see <a href="https://bugs.openjdk.java.net/browse/JDK-8181287">JEP305: https://bugs.openjdk.java.net/browse/JDK-8181287</a>
 /// @see <a href="https://docs.oracle.com/javase/specs/jls/se11/html/jls-15.html#jls-15.20">https://docs.oracle.com/javase/specs/jls/se11/html/jls-15.html#jls-15.20</a>
-pub trait ComponentPatternExpr: com::github::javaparser::ast::expr::expression::Expression {}
+pub trait ComponentPatternExpr: crate::com::github::javaparser::ast::expr::expression::Expression {}
 
 pub struct ComponentPatternExpr;
 
-impl com::github::javaparser::ast::node::Node for ComponentPatternExpr {
+impl crate::com::github::javaparser::ast::node::Node for ComponentPatternExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -191,8 +191,8 @@ impl com::github::javaparser::ast::node::Node for ComponentPatternExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr { self.accept(CloneVisitor::new(), null) as ComponentPatternExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::component_pattern_expr_meta_model::ComponentPatternExprMetaModel { JavaParserMetaModel::componentPatternExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr { self.accept(CloneVisitor::new(), null) as ComponentPatternExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::component_pattern_expr_meta_model::ComponentPatternExprMetaModel { JavaParserMetaModel::componentPatternExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -267,7 +267,7 @@ impl com::github::javaparser::ast::node::Node for ComponentPatternExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for ComponentPatternExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for ComponentPatternExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -460,7 +460,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for ComponentPat
 	fn to_type_pattern_expr(&self)nullnull
 	fn if_type_pattern_expr(&self, action: null)nullnull
 	fn is_component_pattern_expr(&self) -> bool { true }
-	fn as_component_pattern_expr(&self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr { self }
+	fn as_component_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr { self }
 	fn to_component_pattern_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn if_component_pattern_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn is_record_pattern_expr(&self)nullnull
@@ -477,14 +477,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for ComponentPat
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr for ComponentPatternExpr {
+impl crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr for ComponentPatternExpr {
 
 }
 
 impl ComponentPatternExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {}
+	pub fn new() -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
 		super(token_range);
 		self.custom_initialization();
 	}
@@ -492,12 +492,12 @@ impl ComponentPatternExpr {
 
 impl java::lang::Cloneable for ComponentPatternExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ComponentPatternExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ComponentPatternExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ComponentPatternExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ComponentPatternExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ComponentPatternExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ComponentPatternExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ComponentPatternExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ComponentPatternExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ComponentPatternExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ComponentPatternExpr {}

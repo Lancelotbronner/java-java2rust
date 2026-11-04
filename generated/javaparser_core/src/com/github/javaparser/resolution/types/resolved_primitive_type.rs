@@ -58,20 +58,20 @@ impl ResolvedPrimitiveType {
 
 	// /
 	// / Fields
-	pub fn by_name(name: &mut java::lang::String) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn by_name(name: &mut java::lang::String) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		name = name.toLowerCase();
 		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.describe().equals(name) {
 				return ptu;
 			}
 		}
-		return Err(IllegalArgumentException::new(format!("Name {name}")));
+		return Err(IllegalArgumentException::new("Name " + name));
 	}
 
 	/*
 	     * Returns true if the specified type is a boxed type of a primitive type.
 	     */
-	pub fn is_box_type(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_box_type(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if !r#type.is_reference_type() {
 			return false;
 		}
@@ -104,7 +104,7 @@ impl ResolvedPrimitiveType {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("PrimitiveTypeUsage{name='{a0 = self.name}{a1 = '\''}{a2 = '}'}");
+		return "PrimitiveTypeUsage{" + "name='" + self.name + '\'' + '}';
 	}
 
 	pub fn as_primitive(&self) -> ResolvedPrimitiveType {
@@ -131,7 +131,7 @@ impl ResolvedPrimitiveType {
 		return false;
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if other.is_primitive() {
 			return self == other || self.promotion_types.contains(other);
 		}
@@ -192,7 +192,7 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Unary primitive promotion (see https://docs.oracle.com/javase/specs/jls/se9/html/jls-5.html#jls-5.6.1)
 	     */
-	pub fn unp(r#type: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn unp(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let is_unboxable: bool = r#type.is_reference_type() && r#type.as_reference_type()?.is_unboxable();
 		// conversion (§5.1.1).
 		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(: [Option<ResolvedPrimitiveType>; ] = [None; ]) {

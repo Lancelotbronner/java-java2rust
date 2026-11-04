@@ -29,7 +29,7 @@ impl AnnotationUtils {
 			return false;
 		}
 		for i in 0..a1.length {
-			if !org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(a1[i], a2[i]) {
+			if !crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(a1[i], a2[i]) {
 				return false;
 			}
 		}
@@ -43,7 +43,7 @@ impl AnnotationUtils {
 	/// @return a flag whether these objects are equal
 	fn array_member_equals(component_type: &java::lang::Class, o1: &java::lang::Object, o2: &java::lang::Object) -> bool {
 		if component_type.isAnnotation() {
-			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::annotation_array_member_equals(o1 as [Annotation; _], o2 as [Annotation; _]);
+			return crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::annotation_array_member_equals(o1 as [Annotation; _], o2 as [Annotation; _]);
 		}
 		if component_type.equals(Byte::TYPE) {
 			return Arrays::equals(o1 as [i8; _], o2 as [i8; _]);
@@ -128,10 +128,10 @@ impl AnnotationUtils {
 		}
 		let r0 = 'try0: {
 			for /* final */ m in type1.getDeclaredMethods() {
-				if m.getParameterTypes().length == 0 && org::apache::commons::lang3::annotation_utils::AnnotationUtils::is_valid_annotation_member_type(&m.getReturnType()) {
+				if m.getParameterTypes().length == 0 && crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::is_valid_annotation_member_type(&m.getReturnType()) {
 					/* final */ let v1: Object = m.invoke(a1);
 					/* final */ let v2: Object = m.invoke(a2);
-					if !org::apache::commons::lang3::annotation_utils::AnnotationUtils::member_equals(&m.getReturnType(), v1, v2) {
+					if !crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::member_equals(&m.getReturnType(), v1, v2) {
 						return false;
 					}
 				}
@@ -168,7 +168,7 @@ impl AnnotationUtils {
 				if value == null {
 					break 'try0 Err(IllegalStateException::new(&String::format("Annotation method %s returned null", m)));
 				}
-				result += org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_member(&m.getName(), value);
+				result += crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_member(&m.getName(), value);
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -190,10 +190,10 @@ impl AnnotationUtils {
 	fn hash_member(name: &java::lang::String, value: &java::lang::Object) -> i32 {
 		/* final */ let part1: i32 = name.hashCode() * 127;
 		if ObjectUtils::is_array(value) {
-			return part1 ^ org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_hash(&value.getClass().getComponentType(), value);
+			return part1 ^ crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_hash(&value.getClass().getComponentType(), value);
 		}
 		if value instanceof Annotation {
-			return part1 ^ org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_code(value as Annotation)?;
+			return part1 ^ crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_code(value as Annotation)?;
 		}
 		return part1 ^ value.hashCode();
 	}
@@ -230,10 +230,10 @@ impl AnnotationUtils {
 			return false;
 		}
 		if r#type.isArray() {
-			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_equals(&r#type.getComponentType(), o1, o2);
+			return crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_equals(&r#type.getComponentType(), o1, o2);
 		}
 		if r#type.isAnnotation() {
-			return org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(o1 as Annotation, o2 as Annotation);
+			return crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(o1 as Annotation, o2 as Annotation);
 		}
 		return o1.equals(o2);
 	}
@@ -265,8 +265,8 @@ impl AnnotationUtils {
 		return builder.build();
 	}
 
-	pub fn new() -> org::apache::commons::lang3::annotation_utils::AnnotationUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils {// empty
 	}
 }
 
-static TO_STRING_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = Anon::new();
+static TO_STRING_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = Anon::new();

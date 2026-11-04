@@ -121,7 +121,7 @@ impl ExceptionUtils {
 	/// @param consumer a non-interfering action to perform on the elements.
 	/// @since 3.13.0
 	pub fn for_each(throwable: &java::lang::Throwable, consumer: &java::util::function::Consumer) {
-		org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::stream(throwable).forEach(consumer);
+		crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::stream(throwable).forEach(consumer);
 	}
 
 	/// Introspects the {@link Throwable} to obtain the cause.
@@ -150,7 +150,7 @@ impl ExceptionUtils {
 	/// @since 1.0
 	/// @deprecated This feature will be removed in Lang 4, use {@link Throwable#getCause} instead.
 	pub fn get_cause(throwable: &java::lang::Throwable) -> java::lang::Throwable {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_cause(throwable, null);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_cause(throwable, null);
 	}
 
 	/// Introspects the {@link Throwable} to obtain the cause.
@@ -173,7 +173,7 @@ impl ExceptionUtils {
 			}
 			method_names = self.CAUSE_METHOD_NAMES;
 		}
-		return Stream::of(method_names).map(|m| org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_cause_using_method_name(throwable, m)).filter(Objects::nonNull).findFirst().orElse(null);
+		return Stream::of(method_names).map(|m| crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_cause_using_method_name(throwable, m)).filter(Objects::nonNull).findFirst().orElse(null);
 	}
 
 	/// Gets a {@link Throwable} by method name.
@@ -224,7 +224,7 @@ impl ExceptionUtils {
 			return StringUtils::EMPTY;
 		}
 		/* final */ let cls_name: String = ClassUtils::get_short_class_name(th, null);
-		return format!("{cls_name}: {a0 = StringUtils::default_string(&th.getMessage())}");
+		return cls_name + ": " + StringUtils::default_string(&th.getMessage());
 	}
 
 	/// Walks the {@link Throwable} to obtain its root cause.
@@ -239,7 +239,7 @@ impl ExceptionUtils {
 	/// @return the root cause of the {@link Throwable},
 	/// {@code null} if null throwable input.
 	pub fn get_root_cause(throwable: &java::lang::Throwable) -> java::lang::Throwable {
-		/* final */ let list: List<Throwable> = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable);
+		/* final */ let list: List<Throwable> = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable);
 		return if list.isEmpty() { null } else { list.get(list.size() - 1) };
 	}
 
@@ -252,8 +252,8 @@ impl ExceptionUtils {
 	/// @return the message, non-null.
 	/// @since 2.2
 	pub fn get_root_cause_message(throwable: &java::lang::Throwable) -> java::lang::String {
-		/* final */ let root: Throwable = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause(throwable);
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_message(if root == null { throwable } else { root });
+		/* final */ let root: Throwable = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause(throwable);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_message(if root == null { throwable } else { root });
 	}
 
 	/// Gets a compact stack trace for the root cause of the supplied
@@ -266,7 +266,7 @@ impl ExceptionUtils {
 	/// @return an array of stack trace frames, never null.
 	/// @since 2.0
 	pub fn get_root_cause_stack_trace(throwable: &java::lang::Throwable) -> &[java::lang::String] {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).toArray(ArrayUtils::EMPTY_STRING_ARRAY);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).toArray(ArrayUtils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Gets a compact stack trace for the root cause of the supplied {@link Throwable}.
@@ -281,17 +281,17 @@ impl ExceptionUtils {
 		if throwable == null {
 			return Collections::emptyList();
 		}
-		/* final */ let throwables: [Throwable; _] = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
+		/* final */ let throwables: [Throwable; _] = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
 		/* final */ let count: i32 = throwables.length;
 		/* final */ let frames: List<String> = ArrayList::new();
-		let mut next_trace: List<String> = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[count - 1]);
+		let mut next_trace: List<String> = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[count - 1]);
 		{
 			let mut i: i32 = count;
 			while i -= 1/* check: UnaryExpr */ >= 0 {
 				/* final */ let trace: List<String> = next_trace;
 				if i != 0 {
-					next_trace = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[i - 1]);
-					org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::remove_common_frames(trace, next_trace);
+					next_trace = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[i - 1]);
+					crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::remove_common_frames(trace, next_trace);
 				}
 				if i == count - 1 {
 					frames.add(&throwables[i].toString());
@@ -312,7 +312,7 @@ impl ExceptionUtils {
 	/// @param throwable is any throwable.
 	/// @return List of stack frames.
 	fn get_stack_frame_list(throwable: &java::lang::Throwable) -> java::util::List {
-		/* final */ let stack_trace: String = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable);
+		/* final */ let stack_trace: String = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable);
 		/* final */ let linebreak: String = System::lineSeparator();
 		/* final */ let frames: StringTokenizer = StringTokenizer::new(stack_trace, linebreak);
 		/* final */ let list: List<String> = ArrayList::new();
@@ -352,7 +352,7 @@ impl ExceptionUtils {
 		if throwable == null {
 			return ArrayUtils::EMPTY_STRING_ARRAY;
 		}
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frames(&org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable));
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frames(&crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable));
 	}
 
 	/// Gets the stack trace from a Throwable as a String, including suppressed and cause exceptions.
@@ -384,7 +384,7 @@ impl ExceptionUtils {
 	/// @param throwable  the throwable to inspect, may be null.
 	/// @return the count of throwables, zero on null input.
 	pub fn get_throwable_count(throwable: &java::lang::Throwable) -> i32 {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).size();
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).size();
 	}
 
 	/// Gets the list of {@link Throwable} objects in the
@@ -425,7 +425,7 @@ impl ExceptionUtils {
 	/// @return the array of throwables, never null.
 	/// @see #getThrowableList(Throwable)
 	pub fn get_throwables(throwable: &java::lang::Throwable) -> &[java::lang::Throwable] {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).toArray(ArrayUtils::EMPTY_THROWABLE_ARRAY);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).toArray(ArrayUtils::EMPTY_THROWABLE_ARRAY);
 	}
 
 	/// Tests if the throwable's causal chain have an immediate or wrapped exception
@@ -458,7 +458,7 @@ impl ExceptionUtils {
 		if from_index < 0 {
 			from_index = 0;
 		}
-		/* final */ let throwables: [Throwable; _] = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
+		/* final */ let throwables: [Throwable; _] = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
 		if from_index >= throwables.length {
 			return self.NOT_FOUND;
 		}
@@ -489,7 +489,7 @@ impl ExceptionUtils {
 	/// @param clazz  the class to search for, subclasses do not match, null returns -1.
 	/// @return the index into the throwable chain, -1 if no match or null input.
 	pub fn index_of_throwable(throwable: &java::lang::Throwable, clazz: &java::lang::Class) -> i32 {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, clazz, 0, false);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, clazz, 0, false);
 	}
 
 	/// Returns the (zero-based) index of the first {@link Throwable} that matches the specified type in the exception chain from a specified index. Subclasses
@@ -503,7 +503,7 @@ impl ExceptionUtils {
 	/// @param fromIndex the (zero-based) index of the starting position, negative treated as zero, larger than chain size returns -1.
 	/// @return the index into the throwable chain, -1 if no match or null input.
 	pub fn index_of_throwable(throwable: &java::lang::Throwable, clazz: &java::lang::Class, from_index: i32) -> i32 {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, clazz, from_index, false);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, clazz, from_index, false);
 	}
 
 	/// Returns the (zero-based) index of the first {@link Throwable}
@@ -518,7 +518,7 @@ impl ExceptionUtils {
 	/// @return the index into the throwable chain, -1 if no match or null input.
 	/// @since 2.1
 	pub fn index_of_type(throwable: &java::lang::Throwable, r#type: &java::lang::Class) -> i32 {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, r#type, 0, true);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, r#type, 0, true);
 	}
 
 	/// Returns the (zero-based) index of the first {@link Throwable} that matches the specified type in the exception chain from a specified index. Subclasses
@@ -533,7 +533,7 @@ impl ExceptionUtils {
 	/// @return the index into the throwable chain, -1 if no match or null input.
 	/// @since 2.1
 	pub fn index_of_type(throwable: &java::lang::Throwable, r#type: &java::lang::Class, from_index: i32) -> i32 {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, r#type, from_index, true);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::index_of(throwable, r#type, from_index, true);
 	}
 
 	/// Checks if a throwable represents a checked exception
@@ -572,7 +572,7 @@ impl ExceptionUtils {
 	/// @param throwable  the throwable to output.
 	/// @since 2.0
 	pub fn print_root_cause_stack_trace(throwable: &java::lang::Throwable) {
-		org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::print_root_cause_stack_trace(throwable, System::err);
+		crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::print_root_cause_stack_trace(throwable, System::err);
 	}
 
 	/// Prints a compact stack trace for the root cause of a throwable.
@@ -593,7 +593,7 @@ impl ExceptionUtils {
 			return;
 		}
 		Objects::requireNonNull(print_stream, "printStream");
-		org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).forEach(printStream::println);
+		crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).forEach(printStream::println);
 		print_stream.flush();
 	}
 
@@ -615,7 +615,7 @@ impl ExceptionUtils {
 			return;
 		}
 		Objects::requireNonNull(print_writer, "printWriter");
-		org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).forEach(printWriter::println);
+		crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).forEach(printWriter::println);
 		print_writer.flush();
 	}
 
@@ -723,7 +723,7 @@ impl ExceptionUtils {
 	/// @since 3.13.0
 	pub fn stream(throwable: &java::lang::Throwable) -> java::util::stream::Stream {
 		// No point building a custom Iterable as it would keep track of visited elements to avoid infinite loops
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).stream();
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).stream();
 	}
 
 	/// Worker method for the {@code throwableOfType} methods.
@@ -742,7 +742,7 @@ impl ExceptionUtils {
 		if from_index < 0 {
 			from_index = 0;
 		}
-		/* final */ let throwables: [Throwable; _] = org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
+		/* final */ let throwables: [Throwable; _] = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
 		if from_index >= throwables.length {
 			unimplemented!();
 		}
@@ -775,7 +775,7 @@ impl ExceptionUtils {
 	/// @return the first matching throwable from the throwable chain, null if no match or null input.
 	/// @since 3.10
 	pub fn throwable_of_throwable<T: java::lang::Throwable>(throwable: &java::lang::Throwable, clazz: &java::lang::Class) -> T {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, clazz, 0, false);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, clazz, 0, false);
 	}
 
 	/// Returns the first {@link Throwable} that matches the specified type in the exception chain from a specified index. Subclasses of the specified class do
@@ -791,7 +791,7 @@ impl ExceptionUtils {
 	/// @return the first matching throwable from the throwable chain, null if no match or null input.
 	/// @since 3.10
 	pub fn throwable_of_throwable<T: java::lang::Throwable>(throwable: &java::lang::Throwable, clazz: &java::lang::Class, from_index: i32) -> T {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, clazz, from_index, false);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, clazz, from_index, false);
 	}
 
 	/// Returns the throwable of the first {@link Throwable}
@@ -807,7 +807,7 @@ impl ExceptionUtils {
 	/// @return the first matching throwable from the throwable chain, null if no match or null input.
 	/// @since 3.10
 	pub fn throwable_of_type<T: java::lang::Throwable>(throwable: &java::lang::Throwable, r#type: &java::lang::Class) -> T {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, r#type, 0, true);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, r#type, 0, true);
 	}
 
 	/// Returns the first {@link Throwable} that matches the specified type in the exception chain from a specified index. Subclasses of the specified class do
@@ -823,7 +823,7 @@ impl ExceptionUtils {
 	/// @return the first matching throwable from the throwable chain, null if no match or null input.
 	/// @since 3.10
 	pub fn throwable_of_type<T: java::lang::Throwable>(throwable: &java::lang::Throwable, r#type: &java::lang::Class, from_index: i32) -> T {
-		return org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, r#type, from_index, true);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throwable_of(throwable, r#type, from_index, true);
 	}
 
 	/// Tests whether the specified {@link Throwable} is unchecked and throws it if so.
@@ -848,8 +848,8 @@ impl ExceptionUtils {
 	/// @return the given throwable.
 	/// @since 3.14.0
 	pub fn throw_unchecked<T: java::lang::Throwable>(throwable: T) -> T {
-		if org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::is_unchecked(throwable) {
-			return Err(org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::as_runtime_exception(throwable)?);
+		if crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::is_unchecked(throwable) {
+			return Err(crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::as_runtime_exception(throwable)?);
 		}
 		return throwable;
 	}
@@ -874,10 +874,10 @@ impl ExceptionUtils {
 	/// @see #asRuntimeException(Throwable)
 	/// @see #hasCause(Throwable, Class)
 	pub fn wrap_and_throw<R>(throwable: &java::lang::Throwable) -> R {
-		return Err(UndeclaredThrowableException::new(&org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throw_unchecked(throwable)?));
+		return Err(UndeclaredThrowableException::new(&crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throw_unchecked(throwable)?));
 	}
 
-	pub fn new() -> org::apache::commons::lang3::exception::exception_utils::ExceptionUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils {// empty
 	}
 }
 

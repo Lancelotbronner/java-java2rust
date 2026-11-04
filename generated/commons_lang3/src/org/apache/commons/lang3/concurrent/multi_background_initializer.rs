@@ -71,26 +71,26 @@ use java::util::concurrent::ExecutorService;
 /// by {@link MultiBackgroundInitializer} waits forever.
 /// </p>
 /// @since 3.0
-pub trait MultiBackgroundInitializer: org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+pub trait MultiBackgroundInitializer: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 	/// Adds a new {@link BackgroundInitializer} to this object. When this {@link MultiBackgroundInitializer} is started, the given initializer will be
 	/// processed. This method must not be called after {@link #start()} has been invoked.
 	/// @param name                  the name of the initializer (must not be <strong>null</strong>).
 	/// @param backgroundInitializer the {@link BackgroundInitializer} to add (must not be <strong>null</strong>).
 	/// @throws NullPointerException  if either {@code name} or {@code backgroundInitializer} is {@code null}.
 	/// @throws IllegalStateException if {@code start()} has already been called.
-	fn add_initializer(&self, name: &java::lang::String, background_initializer: &org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer) /* thrown(java.lang.IllegalStateException) */;
+	fn add_initializer(&self, name: &java::lang::String, background_initializer: &crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer) /* thrown(java.lang.IllegalStateException) */;
 }
 
 pub struct MultiBackgroundInitializer {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 	external_executor: java::util::concurrent::ExecutorService,
 	executor: java::util::concurrent::ExecutorService,
 	future: java::util::concurrent::Future,
 	child_initializers: java::util::Map,
 }
 
-impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for MultiBackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for MultiBackgroundInitializer {
 	/// Calls the closer of all child {@code BackgroundInitializer} objects.
 	/// @throws ConcurrentException throws an ConcurrentException that will have all other exceptions as suppressed exceptions. ConcurrentException thrown by
 	/// children will be unwrapped.
@@ -134,7 +134,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 	/// the results object. Unchecked exceptions are propagated.
 	/// @return the results object.
 	/// @throws Exception if an error occurs.
-	fn initialize(&self) -> org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializerResults {
+	fn initialize(&self) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializerResults {
 		/* final */ let mut inits: Map<String, BackgroundInitializer<?>>;
 		synchronized (self) {
 			// create a snapshot to operate on
@@ -182,7 +182,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 	}
 }
 
-impl org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for MultiBackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for MultiBackgroundInitializer {
 	/// The external executor service for executing tasks.
 	/// A reference to the executor service that is actually used.
 	/// Stores the handle to the background task.
@@ -313,14 +313,14 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	}
 }
 
-impl org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer for MultiBackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer for MultiBackgroundInitializer {
 	/// Adds a new {@link BackgroundInitializer} to this object. When this {@link MultiBackgroundInitializer} is started, the given initializer will be
 	/// processed. This method must not be called after {@link #start()} has been invoked.
 	/// @param name                  the name of the initializer (must not be <strong>null</strong>).
 	/// @param backgroundInitializer the {@link BackgroundInitializer} to add (must not be <strong>null</strong>).
 	/// @throws NullPointerException  if either {@code name} or {@code backgroundInitializer} is {@code null}.
 	/// @throws IllegalStateException if {@code start()} has already been called.
-	fn add_initializer(&self, name: &java::lang::String, background_initializer: &org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer) /* thrown(java.lang.IllegalStateException) */ {
+	fn add_initializer(&self, name: &java::lang::String, background_initializer: &crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer) /* thrown(java.lang.IllegalStateException) */ {
 		Objects::requireNonNull(name, "name");
 		Objects::requireNonNull(background_initializer, "backgroundInitializer");
 		synchronized (self) {
@@ -333,16 +333,16 @@ impl org::apache::commons::lang3::concurrent::multi_background_initializer::Mult
 }
 
 impl MultiBackgroundInitializer {
-	pub fn new() -> org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {}
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {}
 
-	pub fn new(exec: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
+	pub fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
 		super(exec);
 	}
 }
 
-impl org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for MultiBackgroundInitializer {}
+impl crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for MultiBackgroundInitializer {}
 
-impl org::apache::commons::lang3::function::failable_supplier::FailableSupplier for MultiBackgroundInitializer {}
+impl crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for MultiBackgroundInitializer {}
 
 /// A data class for storing the results of the background initialization
 /// performed by {@link MultiBackgroundInitializer}. Objects of this inner
@@ -359,7 +359,7 @@ pub struct MultiBackgroundInitializerResults {
 }
 
 impl MultiBackgroundInitializerResults {
-	fn new(initializers: &java::util::Map, result_objects: &java::util::Map, exceptions: &java::util::Map) -> org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializerResults {
+	fn new(initializers: &java::util::Map, result_objects: &java::util::Map, exceptions: &java::util::Map) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializerResults {
 		self.initializers = initializers;
 		self.resultObjects = result_objects;
 		self.exceptions = exceptions;
@@ -371,10 +371,10 @@ impl MultiBackgroundInitializerResults {
 	/// @param name the name to check.
 	/// @return the initializer with this name.
 	/// @throws NoSuchElementException if the name is unknown.
-	fn check_name(&self, name: &java::lang::String) -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn check_name(&self, name: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		/* final */ let init: BackgroundInitializer<?> = self.initializers.get(name);
 		if init == null {
-			return Err(NoSuchElementException::new(format!("No child initializer with name {name}")));
+			return Err(NoSuchElementException::new("No child initializer with name " + name));
 		}
 		return init;
 	}
@@ -386,7 +386,7 @@ impl MultiBackgroundInitializerResults {
 	/// @param name the name of the {@link BackgroundInitializer}.
 	/// @return the exception thrown by this initializer.
 	/// @throws NoSuchElementException if the name cannot be resolved.
-	pub fn get_exception(&self, name: &java::lang::String) -> org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+	pub fn get_exception(&self, name: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
 		self.check_name(name)?;
 		return self.exceptions.get(name);
 	}
@@ -396,7 +396,7 @@ impl MultiBackgroundInitializerResults {
 	/// @param name the name of the {@link BackgroundInitializer}.
 	/// @return the {@link BackgroundInitializer} with this name.
 	/// @throws NoSuchElementException if the name cannot be resolved.
-	pub fn get_initializer(&self, name: &java::lang::String) -> org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	pub fn get_initializer(&self, name: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 		return self.check_name(name)?;
 	}
 

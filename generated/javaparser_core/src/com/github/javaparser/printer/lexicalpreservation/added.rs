@@ -4,16 +4,16 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmUnindent;
 
 pub struct Added {
-	element: com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
 }
 
 impl Added {
-	fn new(element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::added::Added {
+	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::added::Added {
 		self.element = element;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("Added{{a0 = self.element}{a1 = '}'}");
+		return "Added{" + self.element + '}';
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
@@ -31,7 +31,7 @@ impl Added {
 		return self.element.hashCode();
 	}
 
-	pub fn get_element(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
 		return self.element;
 	}
 
@@ -59,21 +59,21 @@ impl Added {
 		return self.element instanceof CsmToken;
 	}
 
-	pub fn to_text_element(&self) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn to_text_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 		if self.element instanceof CsmChild {
 			return ChildTextElement::new(&(self.element as CsmChild).get_child());
 		}
 		if self.element instanceof CsmToken {
 			return TokenTextElement::new(&(self.element as CsmToken).get_token_type(), &(self.element as CsmToken).get_content());
 		}
-		return Err(UnsupportedOperationException::new(format!("Unsupported element type: {a0 = self.element.getClass().getSimpleName()}")));
+		return Err(UnsupportedOperationException::new("Unsupported element type: " + self.element.getClass().getSimpleName()));
 	}
 
 	/*
 	     * If the {@code DifferenceElement} wraps an EOL token then this method returns a new wrapped {@code CsmElement}
 	     * with the specified line separator. The line separator parameter must be a CsmToken with a valid line separator.
 	     */
-	pub fn replace_eol_tokens(&self, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	pub fn replace_eol_tokens(&self, line_separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return if self.is_new_line() { Added::new(line_separator) } else { self };
 	}
 
@@ -85,4 +85,4 @@ impl Added {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Added {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Added {}

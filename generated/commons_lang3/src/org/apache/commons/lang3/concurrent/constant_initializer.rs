@@ -21,7 +21,7 @@ pub struct ConstantInitializer<T> {
 impl<T> ConstantInitializer {
 	const FMT_TO_STRING: java::lang::String = "ConstantInitializer@%d [ object = %s ]";
 
-	pub fn new(obj: T) -> org::apache::commons::lang3::concurrent::constant_initializer::ConstantInitializer {
+	pub fn new(obj: T) -> crate::org::apache::commons::lang3::concurrent::constant_initializer::ConstantInitializer {
 		self.object = obj;
 	}
 
@@ -82,6 +82,6 @@ impl<T> ConstantInitializer {
 	}
 }
 
-impl<T> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for ConstantInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for ConstantInitializer<T> {}
 
-impl<T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for ConstantInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for ConstantInitializer<T> {}

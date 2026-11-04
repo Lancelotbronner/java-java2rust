@@ -15,13 +15,13 @@ pub struct RustTyParams {
 }
 
 impl RustTyParams {
-	pub fn new() -> java2rust::rust_ty_params::RustTyParams {}
+	pub fn new() -> crate::java2rust::rust_ty_params::RustTyParams {}
 
-	pub fn analyze(&mut self, decl: &com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.analyze(&decl.get_type_parameters(), transpiler);
 	}
 
-	fn analyze(&mut self, typarams: &java::util::List, transpiler: &java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn analyze(&mut self, typarams: &java::util::List, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for param in typarams {
 			let r0 = 'try0: {
 				let bounds: StringJoiner = StringJoiner::new("+");

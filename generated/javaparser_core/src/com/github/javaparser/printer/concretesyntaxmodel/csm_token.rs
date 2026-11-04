@@ -22,28 +22,28 @@ impl CsmToken {
 		return self.content;
 	}
 
-	pub fn new(token_type: i32) -> com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
+	pub fn new(token_type: i32) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
 		self.tokenType = token_type;
 		self.content = GeneratedJavaParserConstants.tokenImage[token_type];
 		if self.content.startsWith("\"") {
 			self.content = self.content.substring(1, self.content.length() - 1);
 		}
 		// and "placeholder" values ({@code <SPACE>}) with their textual counterparts
-		if com::github::javaparser::token_types::TokenTypes::is_end_of_line_token(token_type) {
+		if crate::com::github::javaparser::token_types::TokenTypes::is_end_of_line_token(token_type) {
 			// Use the unescaped version
 			self.content = LineSeparator::lookup_escaped(self.content).get().as_raw_string();
-		} else if com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(token_type) {
+		} else if crate::com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(token_type) {
 			self.content = " ";
 		}
 	}
 
-	pub fn new(token_type: i32, content: &java::lang::String) -> com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
+	pub fn new(token_type: i32, content: &java::lang::String) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
 		self.tokenType = token_type;
 		self.content = content;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
-		if com::github::javaparser::token_types::TokenTypes::is_end_of_line_token(self.token_type) {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {
+		if crate::com::github::javaparser::token_types::TokenTypes::is_end_of_line_token(self.token_type) {
 			printer.println();
 		} else {
 			printer.print(&self.get_content());
@@ -92,9 +92,9 @@ impl CsmToken {
 	/*
 	     * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
 	     */
-	pub fn is_corresponding_element(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
+	pub fn is_corresponding_element(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool {
 		return (text_element instanceof TokenTextElement) && (text_element as TokenTextElement).get_token_kind() == self.get_token_type() && (text_element as TokenTextElement).get_text().equals(&self.get_content());
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmToken {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmToken {}

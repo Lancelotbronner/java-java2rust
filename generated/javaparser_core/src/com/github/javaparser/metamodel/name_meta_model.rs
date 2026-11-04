@@ -18,12 +18,12 @@ pub struct NameMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	identifier_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	qualifier_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	identifier_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	qualifier_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl NameMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::name_meta_model::NameMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::name_meta_model::NameMetaModel {
 		super(super_base_node_meta_model, Name.class, "Name", "com.github.javaparser.ast.expr", false, false);
 	}
 }

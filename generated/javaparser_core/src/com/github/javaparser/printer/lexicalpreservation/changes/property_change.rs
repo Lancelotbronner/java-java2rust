@@ -9,7 +9,7 @@ pub struct PropertyChange {
 }
 
 impl PropertyChange {
-	pub fn new(property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) -> com::github::javaparser::printer::lexicalpreservation::changes::property_change::PropertyChange {
+	pub fn new(property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::property_change::PropertyChange {
 		self.property = property;
 		self.oldValue = old_value;
 		self.newValue = new_value;
@@ -27,7 +27,7 @@ impl PropertyChange {
 		return self.new_value;
 	}
 
-	pub fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		if property == self.property {
 			return self.new_value;
 		}
@@ -35,4 +35,4 @@ impl PropertyChange {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::changes::change::Change for PropertyChange {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change for PropertyChange {}

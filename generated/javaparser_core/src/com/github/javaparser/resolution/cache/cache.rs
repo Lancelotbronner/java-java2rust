@@ -47,5 +47,5 @@ pub trait Cache<K, V> {
 	/// Returns a current snapshot of this cache's cumulative statistics, or a set of default values if
 	/// the cache is not recording statistics. All statistics begin at zero and never decrease over the
 	/// lifetime of the cache.
-	fn stats(&self) -> com::github::javaparser::resolution::cache::cache_stats::CacheStats;
+	fn stats(&self) -> crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
 }

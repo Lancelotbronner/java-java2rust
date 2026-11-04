@@ -9,12 +9,12 @@ use java::util::stream::Collectors;
 /// by using another equals and hashcode visitor for those methods.
 pub struct VisitorList<N> {
 	inner_list: java::util::List,
-	hashcode_visitor: com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
-	equals_visitor: com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
+	hashcode_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
+	equals_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 }
 
 impl<N> VisitorList {
-	pub fn new(hashcode_visitor: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> com::github::javaparser::utils::visitor_list::VisitorList {
+	pub fn new(hashcode_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> crate::com::github::javaparser::utils::visitor_list::VisitorList {
 		self.hashcodeVisitor = hashcode_visitor;
 		self.equalsVisitor = equals_visitor;
 		self.inner_list = ArrayList::new();
@@ -148,7 +148,7 @@ impl<N> VisitorList {
 			return sb.append("]").toString();
 		}
 		for facade in self.inner_list {
-			sb.append(format!("{a0 = facade.overridden.to_string()?}, "));
+			sb.append(facade.overridden.to_string()? + ", ");
 		}
 		return sb.replace(sb.length() - 2, &sb.length(), "]").toString();
 	}
@@ -226,15 +226,15 @@ struct EqualsHashcodeOverridingFacade {
 }
 
 impl EqualsHashcodeOverridingFacade {
-	fn new(overridden: N) -> com::github::javaparser::utils::visitor_list::EqualsHashcodeOverridingFacade {
+	fn new(overridden: N) -> crate::com::github::javaparser::utils::visitor_list::EqualsHashcodeOverridingFacade {
 		self.overridden = overridden;
 	}
 
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
+	pub fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
 		return Err(AssertionError::new());
 	}
 
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) /* thrown(java.lang.AssertionError) */ {
+	pub fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) /* thrown(java.lang.AssertionError) */ {
 		return Err(AssertionError::new());
 	}
 
@@ -250,4 +250,4 @@ impl EqualsHashcodeOverridingFacade {
 	}
 }
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for EqualsHashcodeOverridingFacade {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for EqualsHashcodeOverridingFacade {}

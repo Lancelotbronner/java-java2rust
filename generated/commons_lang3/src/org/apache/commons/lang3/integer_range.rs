@@ -15,7 +15,7 @@ pub trait IntegerRange {
 
 pub struct IntegerRange;
 
-impl org::apache::commons::lang3::range::Range for IntegerRange {
+impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Checks whether the specified element occurs within this range.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
@@ -129,7 +129,7 @@ impl org::apache::commons::lang3::range::Range for IntegerRange {
 	fn to_string(&mut self)nullnull
 }
 
-impl org::apache::commons::lang3::integer_range::IntegerRange for IntegerRange {
+impl crate::org::apache::commons::lang3::integer_range::IntegerRange for IntegerRange {
 	/// Returns a sequential ordered {@code IntStream} from {@link #getMinimum()} (inclusive) to {@link #getMaximum()} (inclusive) by an incremental step of
 	/// {@code 1}.
 	/// @return a sequential {@code IntStream} for the range of {@code int} elements
@@ -150,8 +150,8 @@ impl IntegerRange {
 	/// @param fromInclusive the first value that defines the edge of the range, inclusive.
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
-	pub fn of(from_inclusive: i32, to_inclusive: i32) -> org::apache::commons::lang3::integer_range::IntegerRange {
-		return org::apache::commons::lang3::integer_range::IntegerRange::of(&Integer::valueOf(from_inclusive), &Integer::valueOf(to_inclusive));
+	pub fn of(from_inclusive: i32, to_inclusive: i32) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
+		return crate::org::apache::commons::lang3::integer_range::IntegerRange::of(&Integer::valueOf(from_inclusive), &Integer::valueOf(to_inclusive));
 	}
 
 	/// Creates a closed range with the specified minimum and maximum values (both inclusive).
@@ -165,11 +165,11 @@ impl IntegerRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: &java::lang::Integer, to_inclusive: &java::lang::Integer) -> org::apache::commons::lang3::integer_range::IntegerRange {
+	pub fn of(from_inclusive: &java::lang::Integer, to_inclusive: &java::lang::Integer) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
 		return IntegerRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: &java::lang::Integer, number2: &java::lang::Integer) -> org::apache::commons::lang3::integer_range::IntegerRange {
+	fn new(number1: &java::lang::Integer, number2: &java::lang::Integer) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
 		super(number1, number2, null);
 	}
 }

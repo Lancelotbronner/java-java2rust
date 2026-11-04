@@ -16,7 +16,7 @@ pub struct TextElementIterator {
 }
 
 impl TextElementIterator {
-	pub fn new(elements: &java::util::List, from_index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
 		self.delegate = elements.listIterator(from_index);
 		// No element read yet
 		self.currentIndex = -1;
@@ -41,7 +41,7 @@ impl TextElementIterator {
 		return self.delegate.hasNext();
 	}
 
-	pub fn next(&mut self) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn next(&mut self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 		let result: TextElement = self.delegate.next();
 		// After next(), previousIndex() points to the element we just read
 		self.current_index = self.delegate.previousIndex();
@@ -52,7 +52,7 @@ impl TextElementIterator {
 		return self.delegate.hasPrevious();
 	}
 
-	pub fn previous(&mut self) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn previous(&mut self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 		let result: TextElement = self.delegate.previous();
 		// After previous(), nextIndex() points to the element we just read
 		self.current_index = self.delegate.nextIndex();
@@ -73,12 +73,12 @@ impl TextElementIterator {
 		self.current_index = -1;
 	}
 
-	pub fn set(&self, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	pub fn set(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
 		self.delegate.set(element);
 	// Current index doesn't change when replacing an element
 	}
 
-	pub fn add(&mut self, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	pub fn add(&mut self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
 		self.delegate.add(element);
 		// After add(), the added element becomes the current element
 		self.current_index = self.delegate.previousIndex();

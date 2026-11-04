@@ -169,7 +169,7 @@ impl CharSequenceUtils {
 					return self.NOT_FOUND;
 				}
 			}
-			if org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::check_later_than1(cs, search_char, len2, i) {
+			if crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::check_later_than1(cs, search_char, len2, i) {
 				return i;
 			}
 			i -= 1;
@@ -326,6 +326,6 @@ impl CharSequenceUtils {
 		return array;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils {// empty
 	}
 }

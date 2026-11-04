@@ -20,7 +20,7 @@ impl<T> AbstractCircuitBreaker {
 		return state == State::OPEN;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker {
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker {
 		self.change_support = PropertyChangeSupport::new(self);
 	}
 
@@ -37,7 +37,7 @@ impl<T> AbstractCircuitBreaker {
 	/// @param newState the new state to be set
 	fn change_state(&self, new_state: &State) {
 		if self.state.compareAndSet(&new_state.opposite_state(), new_state) {
-			self.change_support.firePropertyChange(self.PROPERTY_NAME, !org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
+			self.change_support.firePropertyChange(self.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
 	}
 
@@ -59,7 +59,7 @@ impl<T> AbstractCircuitBreaker {
 
 	/// {@inheritDoc}
 	pub fn is_open(&self) -> bool {
-		return org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.state.get());
+		return crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.state.get());
 	}
 
 	/// {@inheritDoc}
@@ -74,7 +74,7 @@ impl<T> AbstractCircuitBreaker {
 	}
 }
 
-impl<T> org::apache::commons::lang3::concurrent::circuit_breaker::CircuitBreaker for AbstractCircuitBreaker<T> {}
+impl<T> crate::org::apache::commons::lang3::concurrent::circuit_breaker::CircuitBreaker for AbstractCircuitBreaker<T> {}
 
 /// An internal enumeration representing the different states of a circuit
 /// breaker. This class also contains some logic for performing state

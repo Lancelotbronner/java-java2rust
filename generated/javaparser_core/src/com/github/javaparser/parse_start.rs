@@ -22,5 +22,5 @@ use crate::com::github::javaparser::ast::type::TypeParameter;
 /// and CLASS_BODY would indicate the part of a class that is within { and }.
 /// @see JavaParser#parse(ParseStart, Provider)
 pub trait ParseStart<R> {
-	fn parse(&self, parser: &com::github::javaparser::generated_java_parser::GeneratedJavaParser) -> R;
+	fn parse(&self, parser: &crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser) -> R;
 }

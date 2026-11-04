@@ -9,7 +9,7 @@ impl AccessibleObjects {
 	}
 
 	fn set_accessible(accessible_object: &java::lang::reflect::AccessibleObject) -> bool {
-		if !org::apache::commons::lang3::reflect::accessible_objects::AccessibleObjects::is_accessible(accessible_object) {
+		if !crate::org::apache::commons::lang3::reflect::accessible_objects::AccessibleObjects::is_accessible(accessible_object) {
 			accessible_object.setAccessible(true);
 			return true;
 		}

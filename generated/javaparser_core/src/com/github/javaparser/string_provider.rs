@@ -28,7 +28,7 @@ pub struct StringProvider {
 }
 
 impl StringProvider {
-	pub fn new(s_str: &java::lang::String) -> com::github::javaparser::string_provider::StringProvider {
+	pub fn new(s_str: &java::lang::String) -> crate::com::github::javaparser::string_provider::StringProvider {
 		self.m_s_str = s_str;
 		self.m_n_len = s_str.length();
 	}
@@ -55,7 +55,7 @@ impl StringProvider {
 	}
 }
 
-impl com::github::javaparser::provider::Provider for StringProvider {}
+impl crate::com::github::javaparser::provider::Provider for StringProvider {}
 
 impl java::io::Closeable for StringProvider {}
 

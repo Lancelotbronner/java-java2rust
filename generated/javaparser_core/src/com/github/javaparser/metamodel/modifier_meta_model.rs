@@ -18,11 +18,11 @@ pub struct ModifierMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	keyword_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	keyword_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ModifierMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel {
 		super(super_base_node_meta_model, Modifier.class, "Modifier", "com.github.javaparser.ast", false, false);
 	}
 }

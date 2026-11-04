@@ -14,13 +14,13 @@ pub struct ConcurrentRuntimeException;
 impl ConcurrentRuntimeException {
 	const serialVersionUID: i64 = -6582182735562919670;
 
-	fn new() -> org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {}
+	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {}
 
-	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
 		super(msg, &ConcurrentUtils::checked_exception(cause));
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
 		super(&ConcurrentUtils::checked_exception(cause));
 	}
 }

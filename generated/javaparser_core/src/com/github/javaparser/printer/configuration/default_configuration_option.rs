@@ -10,11 +10,11 @@ pub struct DefaultConfigurationOption {
 }
 
 impl DefaultConfigurationOption {
-	pub fn new(config_option: &ConfigOption) -> com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &ConfigOption) -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
 		this(config_option, null);
 	}
 
-	pub fn new(config_option: &ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
 		self.configOption = config_option;
 		if value != null {
 			self.value(value)?;
@@ -34,7 +34,7 @@ impl DefaultConfigurationOption {
 	}
 
 	/// Set a currentValue to an option
-	pub fn value(&mut self, value: &java::lang::Object) -> com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption {
+	pub fn value(&mut self, value: &java::lang::Object) -> crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption {
 		Utils::assert_not_null(value)?;
 		self.currentValue = value;
 		// verify the currentValue's type
@@ -79,4 +79,4 @@ impl DefaultConfigurationOption {
 	}
 }
 
-impl com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption for DefaultConfigurationOption {}
+impl crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption for DefaultConfigurationOption {}

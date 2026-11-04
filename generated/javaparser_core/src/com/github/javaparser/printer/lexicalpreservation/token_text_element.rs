@@ -4,27 +4,27 @@ use crate::com::github::javaparser::Range;
 use crate::com::github::javaparser::ast::Node;
 use java::util::Optional;
 
-pub trait TokenTextElement: com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+pub trait TokenTextElement: crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 	// Visible for testing
 	fn get_text(&self) -> java::lang::String;
 	fn get_token_kind(&self) -> i32;
-	fn get_token(&self) -> com::github::javaparser::java_token::JavaToken;
+	fn get_token(&self) -> crate::com::github::javaparser::java_token::JavaToken;
 	fn equals(&self, o: &java::lang::Object) -> bool;
 	fn hash_code(&self) -> i32;
 	fn to_string(&self) -> java::lang::String;
-	fn accept(&self, visitor: &com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor);
+	fn accept(&self, visitor: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor);
 }
 
 pub struct TokenTextElement {
-	token: com::github::javaparser::java_token::JavaToken,
+	token: crate::com::github::javaparser::java_token::JavaToken,
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::text_element::TextElement for TokenTextElement {
+impl crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement for TokenTextElement {
 	fn expand(&self) -> java::lang::String { self.token.get_text() }
 	fn is_token(&self, token_kind: i32) -> bool { self.token.get_kind() == token_kind }
 	fn is_comment_token(&self) -> bool { self.is_token(GeneratedJavaParserConstants.JAVADOC_COMMENT) || self.is_token(GeneratedJavaParserConstants.SINGLE_LINE_COMMENT) || self.is_token(GeneratedJavaParserConstants.MULTI_LINE_COMMENT) }
-	fn r#match(&self, text_element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool { self.equals(text_element) }
-	fn is_node(&self, node: &com::github::javaparser::ast::node::Node) -> bool { false }
+	fn r#match(&self, text_element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> bool { self.equals(text_element) }
+	fn is_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool { false }
 	fn is_literal(&self) -> bool { self.get_token().get_category()?.is_literal() }
 	fn is_white_space(&self) -> bool { self.token.get_category()?.is_whitespace() }
 	fn is_space_or_tab(&self) -> bool { self.token.get_category()?.is_whitespace_but_not_end_of_line() }
@@ -42,15 +42,15 @@ impl com::github::javaparser::printer::lexicalpreservation::text_element::TextEl
 	/// This can be used to curry another TextElementMatcher.<br>
 	/// e.g. {@code someTextElementMatcher.and(textElement.matchByRange());}
 	/// @return TextElementMatcher that matches any TextElement with the same Range
-	fn match_by_range(&self) -> com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher { |// harsh on that:
+	fn match_by_range(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher { |// harsh on that:
 	text_element: &TextElement| self.get_range().flatMap(|r1| text_element.get_range().map(r1::equals)).or_else(true) }
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement for TokenTextElement {
+impl crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement for TokenTextElement {
 	// Visible for testing
 	fn get_text(&self) -> java::lang::String { self.token.get_text() }
 	fn get_token_kind(&self) -> i32 { self.token.get_kind() }
-	fn get_token(&self) -> com::github::javaparser::java_token::JavaToken { self.token }
+	fn get_token(&self) -> crate::com::github::javaparser::java_token::JavaToken { self.token }
 	fn equals(&self, o: &java::lang::Object) -> bool {
 		if self == o {
 			return true;
@@ -63,23 +63,23 @@ impl com::github::javaparser::printer::lexicalpreservation::token_text_element::
 	}
 	fn hash_code(&self) -> i32 { self.token.hash_code() }
 	fn to_string(&self) -> java::lang::String { self.token.to_string() }
-	fn accept(&self, visitor: &com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor) { visitor.visit(self) }
+	fn accept(&self, visitor: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor) { visitor.visit(self) }
 }
 
 impl TokenTextElement {
-	fn new(token: &com::github::javaparser::java_token::JavaToken) -> com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
+	fn new(token: &crate::com::github::javaparser::java_token::JavaToken) -> crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
 		self.token = token;
 	}
 
-	fn new(token_kind: i32, text: &java::lang::String) -> com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
+	fn new(token_kind: i32, text: &java::lang::String) -> crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
 		this(JavaToken::new(token_kind, text));
 	}
 
-	fn new(token_kind: i32) -> com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
+	fn new(token_kind: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
 		this(JavaToken::new(token_kind));
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher for TokenTextElement {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher for TokenTextElement {}
 
-impl com::github::javaparser::printer::lexicalpreservation::printable_text_element::PrintableTextElement for TokenTextElement {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::printable_text_element::PrintableTextElement for TokenTextElement {}

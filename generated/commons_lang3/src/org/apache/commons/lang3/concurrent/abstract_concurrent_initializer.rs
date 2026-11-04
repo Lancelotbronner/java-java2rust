@@ -9,16 +9,16 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 /// @param <E> The exception type thrown by {@link #initialize()}.
 /// @since 3.14.0
 pub struct AbstractConcurrentInitializer<T, E: java::lang::Exception> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 }
 
 impl<T, E: java::lang::Exception> AbstractConcurrentInitializer {
-	pub fn new() -> org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
 		this(&FailableSupplier::nul(), &FailableConsumer::nop());
 	}
 
-	fn new(initializer: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
+	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
 		self.closer = Objects::requireNonNull(closer, "closer");
 		self.initializer = Objects::requireNonNull(initializer, "initializer");
 	}
@@ -92,9 +92,9 @@ impl<T, E: java::lang::Exception> AbstractConcurrentInitializer {
 	fn is_initialized(&self) -> bool {}
 }
 
-impl<T, E: java::lang::Exception> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for AbstractConcurrentInitializer<T, E> {}
+impl<T, E: java::lang::Exception> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for AbstractConcurrentInitializer<T, E> {}
 
-impl<T, E: java::lang::Exception> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractConcurrentInitializer<T, E> {}
+impl<T, E: java::lang::Exception> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractConcurrentInitializer<T, E> {}
 
 /// Builds a new instance for subclasses.
 /// @param <I> The type of results supplied by this builder.
@@ -102,30 +102,30 @@ impl<T, E: java::lang::Exception> org::apache::commons::lang3::function::failabl
 /// @param <B> The type of builder.
 /// @param <E> The exception type thrown by {@link #initialize()}.
 pub struct AbstractBuilder<I, T, B, E: java::lang::Exception> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 }
 
 impl<I, T, B, E: java::lang::Exception> AbstractBuilder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder {// empty
 	}
 
 	/// Gets the closer consumer called by {@link #close()}.
 	/// @return the closer consumer called by {@link #close()}.
-	pub fn get_closer(&self) -> org::apache::commons::lang3::function::failable_consumer::FailableConsumer {
+	pub fn get_closer(&self) -> crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer {
 		return self.closer;
 	}
 
 	/// Gets the initializer supplier called by {@link #initialize()}.
 	/// @return the initializer supplier called by {@link #initialize()}.
-	pub fn get_initializer(&self) -> org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
+	pub fn get_initializer(&self) -> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
 		return self.initializer;
 	}
 
 	/// Sets the closer consumer called by {@link #close()}.
 	/// @param closer the consumer called by {@link #close()}.
 	/// @return {@code this} instance.
-	pub fn set_closer(&mut self, closer: &org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> B {
+	pub fn set_closer(&mut self, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> B {
 		self.closer = if closer != null { closer } else { FailableConsumer::nop() };
 		return self.as_this();
 	}
@@ -133,10 +133,10 @@ impl<I, T, B, E: java::lang::Exception> AbstractBuilder {
 	/// Sets the initializer supplier called by {@link #initialize()}.
 	/// @param initializer the supplier called by {@link #initialize()}.
 	/// @return {@code this} instance.
-	pub fn set_initializer(&mut self, initializer: &org::apache::commons::lang3::function::failable_supplier::FailableSupplier) -> B {
+	pub fn set_initializer(&mut self, initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier) -> B {
 		self.initializer = if initializer != null { initializer } else { FailableSupplier::nul() };
 		return self.as_this();
 	}
 }
 
-impl<I, T, B, E: java::lang::Exception> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractBuilder<I, T, B, E> {}
+impl<I, T, B, E: java::lang::Exception> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractBuilder<I, T, B, E> {}

@@ -26,7 +26,7 @@ impl TimeZones {
 	/// @return Same as {@link TimeZone#getTimeZone(String)}.
 	/// @since 3.20.0
 	pub fn get_time_zone(id: &java::lang::String) -> java::util::TimeZone {
-		return TimeZone::getTimeZone(if self.JAVA_25 && org::apache::commons::lang3::time::time_zones::TimeZones::map_short_i_ds() { ZoneId::SHORT_IDS.getOrDefault(id, id) } else { id });
+		return TimeZone::getTimeZone(if self.JAVA_25 && crate::org::apache::commons::lang3::time::time_zones::TimeZones::map_short_i_ds() { ZoneId::SHORT_IDS.getOrDefault(id, id) } else { id });
 	}
 
 	fn map_short_i_ds() -> bool {
@@ -41,7 +41,7 @@ impl TimeZones {
 		return ObjectUtils::get_if_null(time_zone, TimeZone::getDefault);
 	}
 
-	fn new() -> org::apache::commons::lang3::time::time_zones::TimeZones {}
+	fn new() -> crate::org::apache::commons::lang3::time::time_zones::TimeZones {}
 }
 
 pub static GMT: java::util::TimeZone = TimeZones::get_time_zone(GMT_ID);

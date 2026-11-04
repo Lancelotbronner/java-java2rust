@@ -12,11 +12,11 @@ impl CsmSingleReference {
 		return self.property;
 	}
 
-	pub fn new(property: &ObservableProperty) -> com::github::javaparser::printer::concretesyntaxmodel::csm_single_reference::CsmSingleReference {
+	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_single_reference::CsmSingleReference {
 		self.property = property;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
 		let child: Node = self.property.get_value_as_single_reference(node)?;
 		if child != null {
 			ConcreteSyntaxModel::generic_pretty_print(child, printer);
@@ -28,4 +28,4 @@ impl CsmSingleReference {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmSingleReference {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmSingleReference {}

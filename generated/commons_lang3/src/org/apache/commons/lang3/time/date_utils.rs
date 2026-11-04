@@ -66,7 +66,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	fn add(date: &java::util::Date, calendar_field: i32, amount: i32) -> java::util::Date {
-		org::apache::commons::lang3::time::date_utils::DateUtils::validate_date_not_null(date);
+		crate::org::apache::commons::lang3::time::date_utils::DateUtils::validate_date_not_null(date);
 		/* final */ let c: Calendar = Calendar::getInstance();
 		c.setTime(date);
 		c.add(calendar_field, amount);
@@ -80,7 +80,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_days(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::DAY_OF_MONTH, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::DAY_OF_MONTH, amount);
 	}
 
 	/// Adds a number of hours to a date returning a new object.
@@ -90,7 +90,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_hours(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::HOUR_OF_DAY, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::HOUR_OF_DAY, amount);
 	}
 
 	/// Adds a number of milliseconds to a date returning a new object.
@@ -100,7 +100,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_milliseconds(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::MILLISECOND, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::MILLISECOND, amount);
 	}
 
 	/// Adds a number of minutes to a date returning a new object.
@@ -110,7 +110,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_minutes(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::MINUTE, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::MINUTE, amount);
 	}
 
 	/// Adds a number of months to a date returning a new object.
@@ -120,7 +120,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_months(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::MONTH, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::MONTH, amount);
 	}
 
 	/// Adds a number of seconds to a date returning a new object.
@@ -130,7 +130,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_seconds(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::SECOND, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::SECOND, amount);
 	}
 
 	/// Adds a number of weeks to a date returning a new object.
@@ -140,7 +140,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_weeks(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::WEEK_OF_YEAR, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::WEEK_OF_YEAR, amount);
 	}
 
 	/// Adds a number of years to a date returning a new object.
@@ -150,7 +150,7 @@ impl DateUtils {
 	/// @return the new {@link Date} with the amount added.
 	/// @throws NullPointerException if the date is null.
 	pub fn add_years(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::YEAR, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::add(date, Calendar::YEAR, amount);
 	}
 
 	/// Gets a date ceiling, leaving the field specified as the most
@@ -167,7 +167,7 @@ impl DateUtils {
 	/// @since 2.5
 	pub fn ceiling(calendar: &java::util::Calendar, field: i32) -> java::util::Calendar {
 		Objects::requireNonNull(calendar, "calendar");
-		return org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, ModifyType::CEILING)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, ModifyType::CEILING)?;
 	}
 
 	/// Gets a date ceiling, leaving the field specified as the most
@@ -183,7 +183,7 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	/// @since 2.5
 	pub fn ceiling(date: &java::util::Date, field: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::modify(&org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::CEILING)?.getTime();
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::CEILING)?.getTime();
 	}
 
 	/// Gets a date ceiling, leaving the field specified as the most
@@ -202,12 +202,12 @@ impl DateUtils {
 	pub fn ceiling(date: &java::lang::Object, field: i32) -> java::util::Date {
 		Objects::requireNonNull(date, "date");
 		if date instanceof Date {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::ceiling(date as Date, field)?;
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::ceiling(date as Date, field)?;
 		}
 		if date instanceof Calendar {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::ceiling(date as Calendar, field)?.getTime();
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::ceiling(date as Calendar, field)?.getTime();
 		}
-		return Err(ClassCastException::new(format!("Could not find ceiling of for type: {a0 = date.getClass()}")));
+		return Err(ClassCastException::new("Could not find ceiling of for type: " + date.getClass()));
 	}
 
 	/// Gets a Calendar fragment for any unit.
@@ -254,7 +254,7 @@ impl DateUtils {
 			Calendar::MILLISECOND => {
 			},
 			_ => {
-				return Err(IllegalArgumentException::new(format!("The fragment {fragment} is not supported")));
+				return Err(IllegalArgumentException::new("The fragment " + fragment + " is not supported"));
 			}
 		}
 		return result;
@@ -269,10 +269,10 @@ impl DateUtils {
 	/// @throws IllegalArgumentException if fragment is not supported.
 	/// @since 2.4
 	fn get_fragment(date: &java::util::Date, fragment: i32, unit: &java::util::concurrent::TimeUnit) -> i64 {
-		org::apache::commons::lang3::time::date_utils::DateUtils::validate_date_not_null(date);
+		crate::org::apache::commons::lang3::time::date_utils::DateUtils::validate_date_not_null(date);
 		/* final */ let calendar: Calendar = Calendar::getInstance();
 		calendar.setTime(date);
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, unit)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, unit)?;
 	}
 
 	/// Gets the number of days within the
@@ -306,7 +306,7 @@ impl DateUtils {
 	/// fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_days(calendar: &java::util::Calendar, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::DAYS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::DAYS)?;
 	}
 
 	/// Gets the number of days within the
@@ -338,7 +338,7 @@ impl DateUtils {
 	/// @throws IllegalArgumentException if the fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_days(date: &java::util::Date, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::DAYS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::DAYS)?;
 	}
 
 	/// Gets the number of hours within the
@@ -370,7 +370,7 @@ impl DateUtils {
 	/// fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_hours(calendar: &java::util::Calendar, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::HOURS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::HOURS)?;
 	}
 
 	/// Gets the number of hours within the
@@ -402,7 +402,7 @@ impl DateUtils {
 	/// @throws IllegalArgumentException if the fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_hours(date: &java::util::Date, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::HOURS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::HOURS)?;
 	}
 
 	/// Gets the number of milliseconds within the
@@ -434,7 +434,7 @@ impl DateUtils {
 	/// fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_milliseconds(calendar: &java::util::Calendar, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::MILLISECONDS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::MILLISECONDS)?;
 	}
 
 	/// Gets the number of milliseconds within the
@@ -463,7 +463,7 @@ impl DateUtils {
 	/// @throws IllegalArgumentException if the fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_milliseconds(date: &java::util::Date, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::MILLISECONDS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::MILLISECONDS)?;
 	}
 
 	/// Gets the number of minutes within the
@@ -495,7 +495,7 @@ impl DateUtils {
 	/// fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_minutes(calendar: &java::util::Calendar, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::MINUTES)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::MINUTES)?;
 	}
 
 	/// Gets the number of minutes within the
@@ -527,7 +527,7 @@ impl DateUtils {
 	/// @throws IllegalArgumentException if the fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_minutes(date: &java::util::Date, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::MINUTES)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::MINUTES)?;
 	}
 
 	/// Gets the number of seconds within the
@@ -559,7 +559,7 @@ impl DateUtils {
 	/// fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_seconds(calendar: &java::util::Calendar, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::SECONDS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(calendar, fragment, TimeUnit::SECONDS)?;
 	}
 
 	/// Gets the number of seconds within the
@@ -591,7 +591,7 @@ impl DateUtils {
 	/// @throws IllegalArgumentException if the fragment is not supported.
 	/// @since 2.4
 	pub fn get_fragment_in_seconds(date: &java::util::Date, fragment: i32) -> i64 {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::SECONDS)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::get_fragment(date, fragment, TimeUnit::SECONDS)?;
 	}
 
 	/// Tests whether two calendar objects are on the same day ignoring time.
@@ -619,7 +619,7 @@ impl DateUtils {
 	/// @throws NullPointerException if either date is {@code null}.
 	/// @since 2.1
 	pub fn is_same_day(date1: &java::util::Date, date2: &java::util::Date) -> bool {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::is_same_day(&org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date1), &org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date2));
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::is_same_day(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date1), &crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date2));
 	}
 
 	/// Tests whether two calendar objects represent the same instant in time.
@@ -692,7 +692,7 @@ impl DateUtils {
 			},
 			self.RANGE_MONTH_MONDAY => {
 				//Set start to the first of the month
-				start = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::MONTH);
+				start = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::MONTH);
 				//Set end to the last of the month
 				end = start.clone() as Calendar;
 				end.add(Calendar::MONTH, 1);
@@ -711,8 +711,8 @@ impl DateUtils {
 			},
 			self.RANGE_WEEK_CENTER => {
 				//Set start and end to the current date
-				start = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::DATE);
-				end = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::DATE);
+				start = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::DATE);
+				end = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::DATE);
 				match range_style {
 					self.RANGE_WEEK_SUNDAY => {
 					},
@@ -733,7 +733,7 @@ impl DateUtils {
 				}
 			},
 			_ => {
-				return Err(IllegalArgumentException::new(format!("The range style {range_style} is not valid.")));
+				return Err(IllegalArgumentException::new("The range style " + range_style + " is not valid."));
 			}
 		}
 		if start_cutoff < Calendar::SUNDAY {
@@ -777,7 +777,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is {@code null}.
 	/// @throws IllegalArgumentException if the rangeStyle is invalid.
 	pub fn iterator(focus: &java::util::Date, range_style: i32) -> java::util::Iterator {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::iterator(&org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(focus), range_style)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::iterator(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(focus), range_style)?;
 	}
 
 	/// Constructs an {@link Iterator} over each day in a date
@@ -795,12 +795,12 @@ impl DateUtils {
 	pub fn iterator(calendar: &java::lang::Object, range_style: i32) -> java::util::Iterator {
 		Objects::requireNonNull(calendar, "calendar");
 		if calendar instanceof Date {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::iterator(calendar as Date, range_style)?;
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::iterator(calendar as Date, range_style)?;
 		}
 		if calendar instanceof Calendar {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::iterator(calendar as Calendar, range_style)?;
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::iterator(calendar as Calendar, range_style)?;
 		}
-		return Err(ClassCastException::new(format!("Could not iterate based on {calendar}")));
+		return Err(ClassCastException::new("Could not iterate based on " + calendar));
 	}
 
 	/// Internal calculation method.
@@ -932,7 +932,7 @@ impl DateUtils {
 				val.set(a_field[0], val.get(a_field[0]) - offset);
 			}
 		}
-		return Err(IllegalArgumentException::new(format!("The field {field} is not supported")));
+		return Err(IllegalArgumentException::new("The field " + field + " is not supported"));
 	}
 
 	/// Parses a string representing a date by trying a variety of different parsers,
@@ -950,7 +950,7 @@ impl DateUtils {
 	/// @throws ParseException if none of the date patterns were suitable (or there were none).
 	/// @since 3.2
 	pub fn parse_date(str: &java::lang::String, locale: &java::util::Locale, parse_patterns: &[java::lang::String]) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::parse_date_with_leniency(str, locale, parse_patterns, true)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::parse_date_with_leniency(str, locale, parse_patterns, true)?;
 	}
 
 	/// Parses a string representing a date by trying a variety of different parsers.
@@ -964,7 +964,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date string or pattern array is null.
 	/// @throws ParseException if none of the date patterns were suitable (or there were none).
 	pub fn parse_date(str: &java::lang::String, parse_patterns: &[java::lang::String]) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::parse_date(str, null, parse_patterns)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::parse_date(str, null, parse_patterns)?;
 	}
 
 	/// Parses a string representing a date by trying a variety of different parsers,
@@ -982,7 +982,7 @@ impl DateUtils {
 	/// @throws ParseException if none of the date patterns were suitable.
 	/// @since 3.2
 	pub fn parse_date_strictly(str: &java::lang::String, locale: &java::util::Locale, parse_patterns: &[java::lang::String]) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::parse_date_with_leniency(str, locale, parse_patterns, false)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::parse_date_with_leniency(str, locale, parse_patterns, false)?;
 	}
 
 	/// Parses a string representing a date by trying a variety of different parsers.
@@ -997,7 +997,7 @@ impl DateUtils {
 	/// @throws ParseException if none of the date patterns were suitable.
 	/// @since 2.5
 	pub fn parse_date_strictly(str: &java::lang::String, parse_patterns: &[java::lang::String]) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::parse_date_strictly(str, null, parse_patterns)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::parse_date_strictly(str, null, parse_patterns)?;
 	}
 
 	/// Parses a string representing a date by trying a variety of different parsers.
@@ -1038,7 +1038,7 @@ impl DateUtils {
 			}
 			pos.setIndex(0);
 		}
-		break 'try0 Err(ParseException::new(format!("Unable to parse the date: {date_str}"), -1));
+		break 'try0 Err(ParseException::new("Unable to parse the date: " + date_str, -1));
 	}
 
 	/// Rounds a date, leaving the field specified as the most
@@ -1065,7 +1065,7 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn round(calendar: &java::util::Calendar, field: i32) -> java::util::Calendar {
 		Objects::requireNonNull(calendar, "calendar");
-		return org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, ModifyType::ROUND)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, ModifyType::ROUND)?;
 	}
 
 	/// Rounds a date, leaving the field specified as the most
@@ -1091,7 +1091,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is null.
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn round(date: &java::util::Date, field: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::modify(&org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::ROUND)?.getTime();
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::ROUND)?.getTime();
 	}
 
 	/// Rounds a date, leaving the field specified as the most
@@ -1120,12 +1120,12 @@ impl DateUtils {
 	pub fn round(date: &java::lang::Object, field: i32) -> java::util::Date {
 		Objects::requireNonNull(date, "date");
 		if date instanceof Date {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::round(date as Date, field)?;
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::round(date as Date, field)?;
 		}
 		if date instanceof Calendar {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::round(date as Calendar, field)?.getTime();
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::round(date as Calendar, field)?.getTime();
 		}
-		return Err(ClassCastException::new(format!("Could not round {date}")));
+		return Err(ClassCastException::new("Could not round " + date));
 	}
 
 	/// Sets the specified field to a date returning a new object.
@@ -1138,7 +1138,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is null.
 	/// @since 2.4
 	fn set(date: &java::util::Date, calendar_field: i32, amount: i32) -> java::util::Date {
-		org::apache::commons::lang3::time::date_utils::DateUtils::validate_date_not_null(date);
+		crate::org::apache::commons::lang3::time::date_utils::DateUtils::validate_date_not_null(date);
 		// getInstance() returns a new object, so this method is thread safe.
 		/* final */ let c: Calendar = Calendar::getInstance();
 		c.setLenient(false);
@@ -1157,7 +1157,7 @@ impl DateUtils {
 	/// {@code 1 <= amount <= 31}.
 	/// @since 2.4
 	pub fn set_days(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::DAY_OF_MONTH, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::DAY_OF_MONTH, amount);
 	}
 
 	/// Sets the hours field to a date returning a new object.  Hours range
@@ -1171,7 +1171,7 @@ impl DateUtils {
 	/// {@code 0 <= amount <= 23}.
 	/// @since 2.4
 	pub fn set_hours(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::HOUR_OF_DAY, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::HOUR_OF_DAY, amount);
 	}
 
 	/// Sets the milliseconds field to a date returning a new object.
@@ -1184,7 +1184,7 @@ impl DateUtils {
 	/// {@code 0 <= amount <= 999}.
 	/// @since 2.4
 	pub fn set_milliseconds(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::MILLISECOND, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::MILLISECOND, amount);
 	}
 
 	/// Sets the minute field to a date returning a new object.
@@ -1197,7 +1197,7 @@ impl DateUtils {
 	/// {@code 0 <= amount <= 59}.
 	/// @since 2.4
 	pub fn set_minutes(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::MINUTE, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::MINUTE, amount);
 	}
 
 	/// Sets the months field to a date returning a new object.
@@ -1210,7 +1210,7 @@ impl DateUtils {
 	/// {@code 0 <= amount <= 11}.
 	/// @since 2.4
 	pub fn set_months(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::MONTH, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::MONTH, amount);
 	}
 
 	/// Sets the seconds field to a date returning a new object.
@@ -1223,7 +1223,7 @@ impl DateUtils {
 	/// {@code 0 <= amount <= 59}.
 	/// @since 2.4
 	pub fn set_seconds(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::SECOND, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::SECOND, amount);
 	}
 
 	/// Sets the years field to a date returning a new object.
@@ -1234,7 +1234,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is null.
 	/// @since 2.4
 	pub fn set_years(date: &java::util::Date, amount: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::YEAR, amount);
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::set(date, Calendar::YEAR, amount);
 	}
 
 	/// Converts a {@link Date} into a {@link Calendar}.
@@ -1264,7 +1264,7 @@ impl DateUtils {
 	/// @return a new LocalDateTime.
 	/// @since 3.19.0
 	pub fn to_local_date_time(date: &java::util::Date) -> java::time::LocalDateTime {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::to_local_date_time(date, &TimeZone::getDefault());
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_local_date_time(date, &TimeZone::getDefault());
 	}
 
 	/// Converts a {@link Date} to a {@link LocalDateTime}.
@@ -1273,7 +1273,7 @@ impl DateUtils {
 	/// @return a new LocalDateTime.
 	/// @since 3.19.0
 	pub fn to_local_date_time(date: &java::util::Date, time_zone: &java::util::TimeZone) -> java::time::LocalDateTime {
-		return LocalDateTime::ofInstant(&date.toInstant(), &org::apache::commons::lang3::time::date_utils::DateUtils::to_zone_id(time_zone));
+		return LocalDateTime::ofInstant(&date.toInstant(), &crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_zone_id(time_zone));
 	}
 
 	/// Converts a {@link Date} to a {@link OffsetDateTime}.
@@ -1281,7 +1281,7 @@ impl DateUtils {
 	/// @return a new OffsetDateTime.
 	/// @since 3.19.0
 	pub fn to_offset_date_time(date: &java::util::Date) -> java::time::OffsetDateTime {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::to_offset_date_time(date, &TimeZone::getDefault());
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_offset_date_time(date, &TimeZone::getDefault());
 	}
 
 	/// Converts a {@link Date} to a {@link OffsetDateTime}.
@@ -1290,7 +1290,7 @@ impl DateUtils {
 	/// @return a new OffsetDateTime.
 	/// @since 3.19.0
 	pub fn to_offset_date_time(date: &java::util::Date, time_zone: &java::util::TimeZone) -> java::time::OffsetDateTime {
-		return OffsetDateTime::ofInstant(&date.toInstant(), &org::apache::commons::lang3::time::date_utils::DateUtils::to_zone_id(time_zone));
+		return OffsetDateTime::ofInstant(&date.toInstant(), &crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_zone_id(time_zone));
 	}
 
 	/// Converts a {@link Date} to a {@link ZonedDateTime}.
@@ -1298,7 +1298,7 @@ impl DateUtils {
 	/// @return a new ZonedDateTime.
 	/// @since 3.19.0
 	pub fn to_zoned_date_time(date: &java::util::Date) -> java::time::ZonedDateTime {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::to_zoned_date_time(date, &TimeZone::getDefault());
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_zoned_date_time(date, &TimeZone::getDefault());
 	}
 
 	/// Converts a {@link Date} to a {@link ZonedDateTime}.
@@ -1307,7 +1307,7 @@ impl DateUtils {
 	/// @return a new ZonedDateTime.
 	/// @since 3.19.0
 	pub fn to_zoned_date_time(date: &java::util::Date, time_zone: &java::util::TimeZone) -> java::time::ZonedDateTime {
-		return ZonedDateTime::ofInstant(&date.toInstant(), &org::apache::commons::lang3::time::date_utils::DateUtils::to_zone_id(time_zone));
+		return ZonedDateTime::ofInstant(&date.toInstant(), &crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_zone_id(time_zone));
 	}
 
 	fn to_zone_id(time_zone: &java::util::TimeZone) -> java::time::ZoneId {
@@ -1327,7 +1327,7 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn truncate(date: &java::util::Calendar, field: i32) -> java::util::Calendar {
 		Objects::requireNonNull(date, "date");
-		return org::apache::commons::lang3::time::date_utils::DateUtils::modify(date.clone() as Calendar, field, ModifyType::TRUNCATE)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(date.clone() as Calendar, field, ModifyType::TRUNCATE)?;
 	}
 
 	/// Truncates a date, leaving the field specified as the most
@@ -1342,7 +1342,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is {@code null}.
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn truncate(date: &java::util::Date, field: i32) -> java::util::Date {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::modify(&org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::TRUNCATE)?.getTime();
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::TRUNCATE)?.getTime();
 	}
 
 	/// Truncates a date, leaving the field specified as the most
@@ -1360,12 +1360,12 @@ impl DateUtils {
 	pub fn truncate(date: &java::lang::Object, field: i32) -> java::util::Date {
 		Objects::requireNonNull(date, "date");
 		if date instanceof Date {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date as Date, field)?;
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date as Date, field)?;
 		}
 		if date instanceof Calendar {
-			return org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date as Calendar, field)?.getTime();
+			return crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date as Calendar, field)?.getTime();
 		}
-		return Err(ClassCastException::new(format!("Could not truncate {date}")));
+		return Err(ClassCastException::new("Could not truncate " + date));
 	}
 
 	/// Determines how two calendars compare up to no more than the specified
@@ -1380,8 +1380,8 @@ impl DateUtils {
 	/// @see #truncatedCompareTo(Date, Date, int)
 	/// @since 3.0
 	pub fn truncated_compare_to(cal1: &java::util::Calendar, cal2: &java::util::Calendar, field: i32) -> i32 {
-		/* final */ let truncated_cal1: Calendar = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(cal1, field)?;
-		/* final */ let truncated_cal2: Calendar = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(cal2, field)?;
+		/* final */ let truncated_cal1: Calendar = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(cal1, field)?;
+		/* final */ let truncated_cal2: Calendar = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(cal2, field)?;
 		return truncated_cal1.compareTo(truncated_cal2);
 	}
 
@@ -1397,8 +1397,8 @@ impl DateUtils {
 	/// @see #truncatedCompareTo(Date, Date, int)
 	/// @since 3.0
 	pub fn truncated_compare_to(date1: &java::util::Date, date2: &java::util::Date, field: i32) -> i32 {
-		/* final */ let truncated_date1: Date = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date1, field)?;
-		/* final */ let truncated_date2: Date = org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date2, field)?;
+		/* final */ let truncated_date1: Date = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date1, field)?;
+		/* final */ let truncated_date2: Date = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(date2, field)?;
 		return truncated_date1.compareTo(truncated_date2);
 	}
 
@@ -1413,7 +1413,7 @@ impl DateUtils {
 	/// @see #truncatedEquals(Date, Date, int)
 	/// @since 3.0
 	pub fn truncated_equals(cal1: &java::util::Calendar, cal2: &java::util::Calendar, field: i32) -> bool {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::truncated_compare_to(cal1, cal2, field)? == 0;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncated_compare_to(cal1, cal2, field)? == 0;
 	}
 
 	/// Determines if two dates are equal up to no more than the specified
@@ -1427,7 +1427,7 @@ impl DateUtils {
 	/// @see #truncatedEquals(Calendar, Calendar, int)
 	/// @since 3.0
 	pub fn truncated_equals(date1: &java::util::Date, date2: &java::util::Date, field: i32) -> bool {
-		return org::apache::commons::lang3::time::date_utils::DateUtils::truncated_compare_to(date1, date2, field)? == 0;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncated_compare_to(date1, date2, field)? == 0;
 	}
 
 	/// @param date Date to validate.
@@ -1436,7 +1436,7 @@ impl DateUtils {
 		Objects::requireNonNull(date, "date");
 	}
 
-	pub fn new() -> org::apache::commons::lang3::time::date_utils::DateUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::time::date_utils::DateUtils {// empty
 	}
 }
 
@@ -1449,7 +1449,7 @@ struct DateIterator {
 }
 
 impl DateIterator {
-	fn new(start_final: &java::util::Calendar, end_final: &java::util::Calendar) -> org::apache::commons::lang3::time::date_utils::DateIterator {
+	fn new(start_final: &java::util::Calendar, end_final: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::date_utils::DateIterator {
 		self.endFinal = end_final;
 		self.spot = start_final;
 		self.spot.add(Calendar::DATE, -1);

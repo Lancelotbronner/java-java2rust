@@ -9,7 +9,7 @@ pub struct CsmSequence {
 }
 
 impl CsmSequence {
-	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> com::github::javaparser::printer::concretesyntaxmodel::csm_sequence::CsmSequence {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_sequence::CsmSequence {
 		if elements == null {
 			return Err(NullPointerException::new());
 		}
@@ -23,7 +23,7 @@ impl CsmSequence {
 		return self.elements;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {
 		self.elements.forEach(|e| e.pretty_print(node, printer));
 	}
 
@@ -32,4 +32,4 @@ impl CsmSequence {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmSequence {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmSequence {}

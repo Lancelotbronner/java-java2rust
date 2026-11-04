@@ -6,7 +6,7 @@ use java::util::Optional;
 
 /// This is a common interface for MethodDeclaration and ConstructorDeclaration.
 /// @author Federico Tomassetti
-pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
+pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
 	/// The package name of the declaring type.
 	fn get_package_name(&self) -> java::lang::String {
 		return self.declaring_type().get_package_name();
@@ -20,7 +20,7 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 	/// The qualified name of the method composed by the qualfied name of the declaring type
 	/// followed by a dot and the name of the method.
 	fn get_qualified_name(&self) -> java::lang::String {
-		return format!("{a0 = self.declaring_type().get_qualified_name()}.{a1 = self.get_name()}");
+		return self.declaring_type().get_qualified_name() + "." + self.get_name();
 	}
 
 	/// The signature of the method.
@@ -41,22 +41,22 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 	/// The qualified signature of the method. It is composed by the qualified name of the declaring type
 	/// followed by the signature of the method.
 	fn get_qualified_signature(&self) -> java::lang::String {
-		return format!("{a0 = self.declaring_type().get_id()}.{a1 = self.get_signature()}");
+		return self.declaring_type().get_id() + "." + self.get_signature();
 	}
 
 	/// The type in which the method is declared.
-	fn declaring_type(&self) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+	fn declaring_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 
 	/// Number of params.
 	fn get_number_of_params(&self) -> i32;
 
 	/// Get the ParameterDeclaration at the corresponding position or throw IllegalArgumentException.
-	fn get_param(&self, i: i32) -> com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
+	fn get_param(&self, i: i32) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
 
 	/// Utility method to get the last ParameterDeclaration. It throws UnsupportedOperationException if the method
 	/// has no parameters.
 	/// The last parameter can be variadic and sometimes it needs to be handled in a special way.
-	fn get_last_param(&self) -> com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	fn get_last_param(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
 		if self.get_number_of_params() == 0 {
 			return Err(UnsupportedOperationException::new("This method has no typeParametersValues, therefore it has no a last parameter"));
 		}
@@ -102,7 +102,7 @@ pub trait ResolvedMethodLikeDeclaration: com::github::javaparser::resolution::de
 	/// @throws IllegalArgumentException if the index is negative or it is equal or greater than the value returned by
 	/// getNumberOfSpecifiedExceptions
 	/// @throws UnsupportedOperationException for those types of methods of constructor that do not declare exceptions
-	fn get_specified_exception(&self, index: i32) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn get_specified_exception(&self, index: i32) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 	fn get_specified_exceptions(&self) -> java::util::List {
 		if self.get_number_of_specified_exceptions() == 0 {

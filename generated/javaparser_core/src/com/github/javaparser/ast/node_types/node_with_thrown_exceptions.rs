@@ -4,21 +4,21 @@ use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::type::ReferenceType;
 
 /// A node that declares the types of exception it throws.
-pub trait NodeWithThrownExceptions<N: com::github::javaparser::ast::node::Node> {
-	fn set_thrown_exceptions(&self, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList) -> N;
+pub trait NodeWithThrownExceptions<N: crate::com::github::javaparser::ast::node::Node> {
+	fn set_thrown_exceptions(&self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn get_thrown_exceptions(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_thrown_exceptions(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
 	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
-	fn get_thrown_exception(&self, i: i32) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn get_thrown_exception(&self, i: i32) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
 		return self.get_thrown_exceptions().get(i);
 	}
 
 	/// Adds this type to the throws clause
 	/// @param throwType the exception type
 	/// @return this
-	fn add_thrown_exception(&self, throw_type: &com::github::javaparser::ast::type::reference_type::ReferenceType) -> N {
+	fn add_thrown_exception(&self, throw_type: &crate::com::github::javaparser::ast::type::reference_type::ReferenceType) -> N {
 		self.get_thrown_exceptions().add(throw_type);
 		return self as N;
 	}
@@ -28,7 +28,7 @@ pub trait NodeWithThrownExceptions<N: com::github::javaparser::ast::node::Node> 
 	/// @return this
 	fn add_thrown_exception(&self, clazz: &java::lang::Class) -> N {
 		self.try_add_import_to_parent_compilation_unit(clazz);
-		return self.add_thrown_exception(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_class_or_interface_type(&clazz.getSimpleName()));
+		return self.add_thrown_exception(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_class_or_interface_type(&clazz.getSimpleName()));
 	}
 
 	/// Check whether this elements throws this exception class.

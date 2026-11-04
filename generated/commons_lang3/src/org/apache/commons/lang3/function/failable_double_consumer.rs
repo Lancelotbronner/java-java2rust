@@ -8,7 +8,7 @@ pub trait FailableDoubleConsumer<E: java::lang::Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_double_consumer::FailableDoubleConsumer {
+	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_double_consumer::FailableDoubleConsumer {
 		return self.NOP;
 	}
 
@@ -21,7 +21,7 @@ pub trait FailableDoubleConsumer<E: java::lang::Throwable> {
 	/// @param after the operation to perform after this one.
 	/// @return a composed {@link FailableDoubleConsumer} like {@link DoubleConsumer#andThen(DoubleConsumer)}.
 	/// @throws NullPointerException when {@code after} is null.
-	fn and_then(&self, after: &org::apache::commons::lang3::function::failable_double_consumer::FailableDoubleConsumer) -> org::apache::commons::lang3::function::failable_double_consumer::FailableDoubleConsumer {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_double_consumer::FailableDoubleConsumer) -> crate::org::apache::commons::lang3::function::failable_double_consumer::FailableDoubleConsumer {
 		Objects::requireNonNull(after);
 		return |/* final */ t: f64| {
 			self.accept(t)?;

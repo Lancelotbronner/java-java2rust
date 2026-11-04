@@ -26,27 +26,27 @@ use java::util::stream::Collectors;
 /// <br>All annotations preceding the type will be set on this object, not on the type.
 /// JavaParser doesn't know if it they are applicable to the method or the type.
 /// @author Julio Vilmar Gesser
-pub trait VariableDeclarationExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList;
+pub trait VariableDeclarationExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Return the modifiers of this variable declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_variables(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
-	fn set_variables(&mut self, variables: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_variables(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn set_variables(&mut self, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 }
 
 pub struct VariableDeclarationExpr {
-	modifiers: com::github::javaparser::ast::node_list::NodeList,
-	annotations: com::github::javaparser::ast::node_list::NodeList,
-	variables: com::github::javaparser::ast::node_list::NodeList,
+	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	variables: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
+impl crate::com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -159,7 +159,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -183,7 +183,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -225,7 +225,7 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -250,14 +250,14 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr { self.accept(CloneVisitor::new(), null) as VariableDeclarationExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel { JavaParserMetaModel::variableDeclarationExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr { self.accept(CloneVisitor::new(), null) as VariableDeclarationExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel { JavaParserMetaModel::variableDeclarationExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -346,141 +346,141 @@ impl com::github::javaparser::ast::node::Node for VariableDeclarationExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for VariableDeclarationExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for VariableDeclarationExpr {
 	fn is_annotation_expr(&self) -> bool { false }
-	fn as_annotation_expr(&self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_array_access_expr(&self) -> bool { false }
-	fn as_array_access_expr(&self) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayAccessExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_array_access_expr(&self) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayAccessExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_array_creation_expr(&self) -> bool { false }
-	fn as_array_creation_expr(&self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayCreationExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_array_creation_expr(&self) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayCreationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_array_initializer_expr(&self) -> bool { false }
-	fn as_array_initializer_expr(&self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayInitializerExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_array_initializer_expr(&self) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayInitializerExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_assign_expr(&self) -> bool { false }
-	fn as_assign_expr(&self) -> com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AssignExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_assign_expr(&self) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AssignExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_binary_expr(&self) -> bool { false }
-	fn as_binary_expr(&self) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BinaryExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_binary_expr(&self) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BinaryExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_boolean_literal_expr(&self) -> bool { false }
-	fn as_boolean_literal_expr(&self) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BooleanLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_boolean_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BooleanLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_cast_expr(&self) -> bool { false }
-	fn as_cast_expr(&self) -> com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CastExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_cast_expr(&self) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CastExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_char_literal_expr(&self) -> bool { false }
-	fn as_char_literal_expr(&self) -> com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CharLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_char_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CharLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_expr(&self) -> bool { false }
-	fn as_class_expr(&self) -> com::github::javaparser::ast::expr::class_expr::ClassExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_class_expr(&self) -> crate::com::github::javaparser::ast::expr::class_expr::ClassExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_conditional_expr(&self) -> bool { false }
-	fn as_conditional_expr(&self) -> com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConditionalExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_conditional_expr(&self) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConditionalExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_double_literal_expr(&self) -> bool { false }
-	fn as_double_literal_expr(&self) -> com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not DoubleLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_double_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not DoubleLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enclosed_expr(&self) -> bool { false }
-	fn as_enclosed_expr(&self) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnclosedExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enclosed_expr(&self) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnclosedExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_field_access_expr(&self) -> bool { false }
-	fn as_field_access_expr(&self) -> com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldAccessExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_field_access_expr(&self) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldAccessExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_instance_of_expr(&self) -> bool { false }
-	fn as_instance_of_expr(&self) -> com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InstanceOfExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_instance_of_expr(&self) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InstanceOfExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_integer_literal_expr(&self) -> bool { false }
-	fn as_integer_literal_expr(&self) -> com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntegerLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_integer_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntegerLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_lambda_expr(&self) -> bool { false }
-	fn as_lambda_expr(&self) -> com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LambdaExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_lambda_expr(&self) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LambdaExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_literal_expr(&self) -> bool { false }
-	fn as_literal_expr(&self) -> com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_literal_string_value_expr(&self) -> bool { false }
-	fn as_literal_string_value_expr(&self) -> com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LiteralStringValueExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_literal_string_value_expr(&self) -> crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LiteralStringValueExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_long_literal_expr(&self) -> bool { false }
-	fn as_long_literal_expr(&self) -> com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LongLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_long_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LongLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_marker_annotation_expr(&self) -> bool { false }
-	fn as_marker_annotation_expr(&self) -> com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MarkerAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_marker_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MarkerAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_call_expr(&self) -> bool { false }
-	fn as_method_call_expr(&self) -> com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodCallExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_method_call_expr(&self) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodCallExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_reference_expr(&self) -> bool { false }
-	fn as_method_reference_expr(&self) -> com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodReferenceExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_method_reference_expr(&self) -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodReferenceExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_name_expr(&self) -> bool { false }
-	fn as_name_expr(&self) -> com::github::javaparser::ast::expr::name_expr::NameExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NameExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_name_expr(&self) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NameExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_normal_annotation_expr(&self) -> bool { false }
-	fn as_normal_annotation_expr(&self) -> com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NormalAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_normal_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NormalAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_null_literal_expr(&self) -> bool { false }
-	fn as_null_literal_expr(&self) -> com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NullLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_null_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NullLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_object_creation_expr(&self) -> bool { false }
-	fn as_object_creation_expr(&self) -> com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ObjectCreationExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_object_creation_expr(&self) -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ObjectCreationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_single_member_annotation_expr(&self) -> bool { false }
-	fn as_single_member_annotation_expr(&self) -> com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SingleMemberAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_single_member_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SingleMemberAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_string_literal_expr(&self) -> bool { false }
-	fn as_string_literal_expr(&self) -> com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not StringLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_string_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not StringLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_super_expr(&self) -> bool { false }
-	fn as_super_expr(&self) -> com::github::javaparser::ast::expr::super_expr::SuperExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SuperExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_super_expr(&self) -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SuperExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_this_expr(&self) -> bool { false }
-	fn as_this_expr(&self) -> com::github::javaparser::ast::expr::this_expr::ThisExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ThisExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_this_expr(&self) -> crate::com::github::javaparser::ast::expr::this_expr::ThisExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ThisExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_expr(&self) -> bool { false }
-	fn as_type_expr(&self) -> com::github::javaparser::ast::expr::type_expr::TypeExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_type_expr(&self) -> crate::com::github::javaparser::ast::expr::type_expr::TypeExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_unary_expr(&self) -> bool { false }
-	fn as_unary_expr(&self) -> com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnaryExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_unary_expr(&self) -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnaryExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_variable_declaration_expr(&self) -> bool { true }
-	fn as_variable_declaration_expr(&self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr { self }
+	fn as_variable_declaration_expr(&self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr { self }
 	fn if_annotation_expr(&self, action: &java::util::function::Consumer) {}
 	fn if_array_access_expr(&self, action: &java::util::function::Consumer) {}
 	fn if_array_creation_expr(&self, action: &java::util::function::Consumer) {}
@@ -516,7 +516,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for VariableDecl
 	fn if_unary_expr(&self, action: &java::util::function::Consumer) {}
 	fn if_variable_declaration_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	/// returns the type associated with the node.
-	fn calculate_resolved_type(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver().calculate_type(self) }
+	fn calculate_resolved_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver().calculate_type(self) }
 	fn to_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn to_array_access_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn to_array_creation_expr(&self) -> java::util::Optional { Optional::empty() }
@@ -552,14 +552,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for VariableDecl
 	fn to_unary_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn to_variable_declaration_expr(&self) -> java::util::Optional { Optional::of(self) }
 	fn is_switch_expr(&self) -> bool { false }
-	fn as_switch_expr(&self) -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SwitchExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_switch_expr(&self) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SwitchExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_switch_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_switch_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_text_block_literal_expr(&self) -> bool { false }
-	fn as_text_block_literal_expr(&self) -> com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TextBlockLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_text_block_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TextBlockLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_text_block_literal_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_text_block_literal_expr(&self, action: &java::util::function::Consumer) {}
@@ -622,48 +622,48 @@ impl com::github::javaparser::ast::expr::expression::Expression for VariableDecl
 		return scope.elides_type_arguments() && (!nwta.get_type_arguments().isPresent() || nwta.is_using_diamond_operator());
 	}
 	fn is_type_pattern_expr(&self) -> bool { false }
-	fn as_type_pattern_expr(&self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypePatternExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_type_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypePatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_type_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_type_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_component_pattern_expr(&self) -> bool { false }
-	fn as_component_pattern_expr(&self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ComponentPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_component_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ComponentPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_component_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_component_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_record_pattern_expr(&self) -> bool { false }
-	fn as_record_pattern_expr(&self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_record_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_record_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_record_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_match_all_pattern_expr(&self) -> bool { false }
-	fn as_match_all_pattern_expr(&self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MatchAllPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_match_all_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MatchAllPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_match_all_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_match_all_pattern_expr(&self, action: &java::util::function::Consumer) {}
 	fn is_pattern_expr(&self) -> bool { false }
-	fn as_pattern_expr(&self) -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PatternExpr, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
 	fn if_pattern_expr(&self, action: &java::util::function::Consumer) {}
 }
 
-impl com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr for VariableDeclarationExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
+impl crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr for VariableDeclarationExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
 	/// Return the modifiers of this variable declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList { self.modifiers }
-	fn get_variables(&self) -> com::github::javaparser::ast::node_list::NodeList { self.variables }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.modifiers }
+	fn get_variables(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.variables }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self;
 		}
@@ -675,8 +675,8 @@ impl com::github::javaparser::ast::expr::variable_declaration_expr::VariableDecl
 		self.set_as_parent_node_of(annotations);
 		return self;
 	}
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
 		if modifiers == self.modifiers {
 			return self;
 		}
@@ -688,8 +688,8 @@ impl com::github::javaparser::ast::expr::variable_declaration_expr::VariableDecl
 		self.set_as_parent_node_of(modifiers);
 		return self;
 	}
-	fn set_variables(&mut self, variables: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(variables)?;
+	fn set_variables(&mut self, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(variables)?;
 		if variables == self.variables {
 			return self;
 		}
@@ -704,39 +704,39 @@ impl com::github::javaparser::ast::expr::variable_declaration_expr::VariableDecl
 }
 
 impl VariableDeclarationExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		this(null, NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, variable_name: &java::lang::String) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		this(null, NodeList::new(), NodeList::new(), &com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)));
+	pub fn new(r#type: &crate::com::github::javaparser::ast::type::type::Type, variable_name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		this(null, NodeList::new(), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)));
 	}
 
-	pub fn new(var: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		this(null, NodeList::new(), NodeList::new(), &com::github::javaparser::ast::node_list::NodeList::node_list(var));
+	pub fn new(var: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		this(null, NodeList::new(), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(var));
 	}
 
-	pub fn new(r#type: &com::github::javaparser::ast::type::type::Type, variable_name: &java::lang::String, modifiers: &[com::github::javaparser::ast::modifier::Modifier]) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		this(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)));
+	pub fn new(r#type: &crate::com::github::javaparser::ast::type::type::Type, variable_name: &java::lang::String, modifiers: &[crate::com::github::javaparser::ast::modifier::Modifier]) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		this(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)));
 	}
 
-	pub fn new(var: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, modifiers: &[com::github::javaparser::ast::modifier::Modifier]) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		this(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &com::github::javaparser::ast::node_list::NodeList::node_list(var));
+	pub fn new(var: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, modifiers: &[crate::com::github::javaparser::ast::modifier::Modifier]) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+		this(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(var));
 	}
 
-	pub fn new(variables: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	pub fn new(variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		this(null, NodeList::new(), NodeList::new(), variables);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, variables: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		this(null, modifiers, NodeList::new(), variables);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, variables: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		this(null, modifiers, annotations, variables);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, variables: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		super(token_range);
 		self.set_modifiers(modifiers);
 		self.set_annotations(annotations);
@@ -745,22 +745,22 @@ impl VariableDeclarationExpr {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_variables::NodeWithVariables for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_variables::NodeWithVariables for VariableDeclarationExpr {}
 
 impl java::lang::Cloneable for VariableDeclarationExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for VariableDeclarationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for VariableDeclarationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for VariableDeclarationExpr {}

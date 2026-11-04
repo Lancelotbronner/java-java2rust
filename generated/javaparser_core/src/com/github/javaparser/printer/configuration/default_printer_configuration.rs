@@ -12,13 +12,13 @@ pub struct DefaultPrinterConfiguration {
 }
 
 impl DefaultPrinterConfiguration {
-	pub fn new() -> com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration {}
+	pub fn new() -> crate::com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration {}
 
 	// contains all available options
 	/*
 	     * add the specified option if it does not exist or replace the existing option
 	     */
-	pub fn add_option(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn add_option(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
 		self.remove_option(option);
 		self.default_options.add(option);
 		return self;
@@ -27,7 +27,7 @@ impl DefaultPrinterConfiguration {
 	/*
 	     * remove the specified option
 	     */
-	pub fn remove_option(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn remove_option(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
 		self.default_options.remove(option);
 		return self;
 	}
@@ -35,14 +35,14 @@ impl DefaultPrinterConfiguration {
 	/*
 	     * True if an option is activated
 	     */
-	pub fn is_activated(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> bool {
+	pub fn is_activated(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> bool {
 		return self.default_options.contains(option);
 	}
 
 	/*
 	     * returns the specified option
 	     */
-	pub fn get(&self, option: &com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional {
+	pub fn get(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional {
 		return self.default_options.stream().filter(|o| o.equals(option)).findFirst();
 	}
 
@@ -52,7 +52,7 @@ impl DefaultPrinterConfiguration {
 	}
 }
 
-impl com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration for DefaultPrinterConfiguration {}
+impl crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration for DefaultPrinterConfiguration {}
 
 pub enum ConfigOption {
 	OrderImports,

@@ -11,7 +11,7 @@ use java::util::Optional;
 pub struct AnnotationDeclarationMetaModel;
 
 impl AnnotationDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel {
 		super(super_base_node_meta_model, AnnotationDeclaration.class, "AnnotationDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

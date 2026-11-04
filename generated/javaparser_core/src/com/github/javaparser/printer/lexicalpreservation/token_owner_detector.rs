@@ -33,7 +33,7 @@ impl TokenOwnerDetector {
 	/// @param node the node to find the token owner for
 	/// @return the node that owns the tokens, never null
 	/// @throws IllegalArgumentException if node is null
-	fn find_token_owner(node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node::Node {
+	fn find_token_owner(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
 		if node == null {
 			return Err(IllegalArgumentException::new("node cannot be null"));
 		}
@@ -86,7 +86,7 @@ impl TokenOwnerDetector {
 	/// @param tokenOwner the actual owner of the tokens (as detected by findTokenOwner)
 	/// @param replacedNode the node being replaced in the AST
 	/// @return true if the tokenOwner's NodeText should be regenerated, false if normal LPP handling is sufficient
-	fn needs_regeneration(parent: &com::github::javaparser::ast::node::Node, token_owner: &com::github::javaparser::ast::node::Node, replaced_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn needs_regeneration(parent: &crate::com::github::javaparser::ast::node::Node, token_owner: &crate::com::github::javaparser::ast::node::Node, replaced_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		// Example: x = 5; → replacing 5 in AssignExpr
 		if token_owner.equals(parent) {
 			return false;
@@ -129,5 +129,5 @@ trait DetectionStrategy {
 	/// Attempts to find the token owner for the given node.
 	/// @param node the node to analyze
 	/// @return the token owner if this strategy applies, empty otherwise
-	fn detect(&self, node: &com::github::javaparser::ast::node::Node) -> java::util::Optional;
+	fn detect(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional;
 }

@@ -19,15 +19,15 @@ pub struct StatementMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl StatementMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel {
 		super(super_base_node_meta_model, Statement.class, "Statement", "com.github.javaparser.ast.stmt", true, false);
 	}
 
-	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel {
+	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel {
 		super(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
 	}
 }

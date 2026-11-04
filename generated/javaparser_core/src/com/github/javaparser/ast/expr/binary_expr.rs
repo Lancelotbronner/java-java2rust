@@ -18,24 +18,24 @@ use java::util::function::Consumer;
 /// <br>{@code a && b}
 /// <br>{@code 155 * 33}
 /// @author Julio Vilmar Gesser
-pub trait BinaryExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_left(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+pub trait BinaryExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_left(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	fn get_operator(&self) -> Operator;
-	fn get_right(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn set_left(&mut self, left: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
-	fn set_operator(&mut self, operator: &Operator) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
-	fn set_right(&mut self, right: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
+	fn get_right(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn set_left(&mut self, left: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
+	fn set_operator(&mut self, operator: &Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
+	fn set_right(&mut self, right: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
 }
 
 pub struct BinaryExpr {
-	left: com::github::javaparser::ast::expr::expression::Expression,
-	right: com::github::javaparser::ast::expr::expression::Expression,
+	left: crate::com::github::javaparser::ast::expr::expression::Expression,
+	right: crate::com::github::javaparser::ast::expr::expression::Expression,
 	operator: Operator,
 }
 
-impl com::github::javaparser::ast::node::Node for BinaryExpr {
+impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -152,7 +152,7 @@ impl com::github::javaparser::ast::node::Node for BinaryExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -189,14 +189,14 @@ impl com::github::javaparser::ast::node::Node for BinaryExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr { self.accept(CloneVisitor::new(), null) as BinaryExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::binary_expr_meta_model::BinaryExprMetaModel { JavaParserMetaModel::binaryExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr { self.accept(CloneVisitor::new(), null) as BinaryExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::binary_expr_meta_model::BinaryExprMetaModel { JavaParserMetaModel::binaryExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -275,7 +275,7 @@ impl com::github::javaparser::ast::node::Node for BinaryExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for BinaryExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for BinaryExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -287,7 +287,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for BinaryExpr {
 	fn is_assign_expr(&self)nullnull
 	fn as_assign_expr(&self)nullnull
 	fn is_binary_expr(&self) -> bool { true }
-	fn as_binary_expr(&self) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr { self }
+	fn as_binary_expr(&self) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr { self }
 	fn is_boolean_literal_expr(&self)nullnull
 	fn as_boolean_literal_expr(&self)nullnull
 	fn is_cast_expr(&self)nullnull
@@ -485,14 +485,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for BinaryExpr {
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::binary_expr::BinaryExpr for BinaryExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_left(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.left }
+impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for BinaryExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_left(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.left }
 	fn get_operator(&self) -> Operator { self.operator }
-	fn get_right(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.right }
-	fn set_left(&mut self, left: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(left)?;
+	fn get_right(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.right }
+	fn set_left(&mut self, left: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(left)?;
 		if left == self.left {
 			return self;
 		}
@@ -504,8 +504,8 @@ impl com::github::javaparser::ast::expr::binary_expr::BinaryExpr for BinaryExpr 
 		self.set_as_parent_node_of(left);
 		return self;
 	}
-	fn set_operator(&mut self, operator: &Operator) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(operator)?;
+	fn set_operator(&mut self, operator: &Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(operator)?;
 		if operator == self.operator {
 			return self;
 		}
@@ -513,8 +513,8 @@ impl com::github::javaparser::ast::expr::binary_expr::BinaryExpr for BinaryExpr 
 		self.operator = operator;
 		return self;
 	}
-	fn set_right(&mut self, right: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(right)?;
+	fn set_right(&mut self, right: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(right)?;
 		if right == self.right {
 			return self;
 		}
@@ -529,15 +529,15 @@ impl com::github::javaparser::ast::expr::binary_expr::BinaryExpr for BinaryExpr 
 }
 
 impl BinaryExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
 		this(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), Operator::EQUALS);
 	}
 
-	pub fn new(left: &com::github::javaparser::ast::expr::expression::Expression, right: &com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+	pub fn new(left: &crate::com::github::javaparser::ast::expr::expression::Expression, right: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
 		this(null, left, right, operator);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, left: &com::github::javaparser::ast::expr::expression::Expression, right: &com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, left: &crate::com::github::javaparser::ast::expr::expression::Expression, right: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
 		super(token_range);
 		self.set_left(left);
 		self.set_right(right);
@@ -548,15 +548,15 @@ impl BinaryExpr {
 
 impl java::lang::Cloneable for BinaryExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for BinaryExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for BinaryExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for BinaryExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for BinaryExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for BinaryExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for BinaryExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BinaryExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BinaryExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BinaryExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BinaryExpr {}
 
 pub enum Operator {
 	Or,

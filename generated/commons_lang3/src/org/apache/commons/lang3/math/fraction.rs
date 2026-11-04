@@ -46,7 +46,7 @@ impl Fraction {
 	/// @throws ArithmeticException if {@code |value| &gt; Integer.MAX_VALUE} or {@code value = NaN}
 	/// @throws ArithmeticException if the calculated denominator is {@code zero}
 	/// @throws ArithmeticException if the algorithm does not converge
-	pub fn get_fraction(mut value: f64) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn get_fraction(mut value: f64) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		/* final */ let sign: i32 = if value < 0 { -1 } else { 1 };
 		value = Math::abs(value);
 		if value > Integer::MAX_VALUE || Double::isNaN(value) {
@@ -100,7 +100,7 @@ impl Fraction {
 		if i == 25 {
 			return Err(ArithmeticException::new("Unable to convert double to fraction"));
 		}
-		return org::apache::commons::lang3::math::fraction::Fraction::get_reduced_fraction((numer0 + whole_number * denom0) * sign, denom0)?;
+		return crate::org::apache::commons::lang3::math::fraction::Fraction::get_reduced_fraction((numer0 + whole_number * denom0) * sign, denom0)?;
 	}
 
 	/// Creates a {@link Fraction} instance with the 2 parts of a fraction Y/Z.
@@ -111,7 +111,7 @@ impl Fraction {
 	/// @param denominator the denominator, for example the seven in 'three sevenths'
 	/// @return a new fraction instance
 	/// @throws ArithmeticException if the denominator is {@code zero} or the denominator is {@code negative} and the numerator is {@code Integer#MIN_VALUE}
-	pub fn get_fraction(mut numerator: i32, mut denominator: i32) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn get_fraction(mut numerator: i32, mut denominator: i32) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if denominator == 0 {
 			return Err(ArithmeticException::new("The denominator must not be zero"));
 		}
@@ -137,7 +137,7 @@ impl Fraction {
 	/// @throws ArithmeticException if the denominator is negative
 	/// @throws ArithmeticException if the numerator is negative
 	/// @throws ArithmeticException if the resulting numerator exceeds {@code Integer.MAX_VALUE}
-	pub fn get_fraction(whole: i32, numerator: i32, denominator: i32) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn get_fraction(whole: i32, numerator: i32, denominator: i32) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if denominator == 0 {
 			return Err(ArithmeticException::new("The denominator must not be zero"));
 		}
@@ -176,12 +176,12 @@ impl Fraction {
 	/// @return the new {@link Fraction} instance
 	/// @throws NullPointerException  if the string is {@code null}
 	/// @throws NumberFormatException if the number format is invalid
-	pub fn get_fraction(str: &mut java::lang::String) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn get_fraction(str: &mut java::lang::String) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		Objects::requireNonNull(str, "str");
 		// parse double format
 		let mut pos: i32 = str.indexOf('.');
 		if pos >= 0 {
-			return org::apache::commons::lang3::math::fraction::Fraction::get_fraction(&Double::parseDouble(str))?;
+			return crate::org::apache::commons::lang3::math::fraction::Fraction::get_fraction(&Double::parseDouble(str))?;
 		}
 		// parse X Y/Z format
 		pos = str.indexOf(' ');
@@ -194,17 +194,17 @@ impl Fraction {
 			}
 			/* final */ let numer: i32 = Integer::parseInt(&str.substring(0, pos));
 			/* final */ let denom: i32 = Integer::parseInt(&str.substring(pos + 1));
-			return org::apache::commons::lang3::math::fraction::Fraction::get_fraction(whole, numer, denom)?;
+			return crate::org::apache::commons::lang3::math::fraction::Fraction::get_fraction(whole, numer, denom)?;
 		}
 		// parse Y/Z format
 		pos = str.indexOf('/');
 		if pos < 0 {
 			// simple whole number
-			return org::apache::commons::lang3::math::fraction::Fraction::get_fraction(&Integer::parseInt(str), 1)?;
+			return crate::org::apache::commons::lang3::math::fraction::Fraction::get_fraction(&Integer::parseInt(str), 1)?;
 		}
 		/* final */ let numer: i32 = Integer::parseInt(&str.substring(0, pos));
 		/* final */ let denom: i32 = Integer::parseInt(&str.substring(pos + 1));
-		return org::apache::commons::lang3::math::fraction::Fraction::get_fraction(numer, denom)?;
+		return crate::org::apache::commons::lang3::math::fraction::Fraction::get_fraction(numer, denom)?;
 	}
 
 	/// Creates a reduced {@link Fraction} instance with the 2 parts of a fraction Y/Z.
@@ -218,7 +218,7 @@ impl Fraction {
 	/// @param denominator the denominator, for example the seven in 'three sevenths'
 	/// @return a new fraction instance, with the numerator and denominator reduced
 	/// @throws ArithmeticException if the denominator is {@code zero}
-	pub fn get_reduced_fraction(mut numerator: i32, mut denominator: i32) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn get_reduced_fraction(mut numerator: i32, mut denominator: i32) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if denominator == 0 {
 			return Err(ArithmeticException::new("The denominator must not be zero"));
 		}
@@ -239,7 +239,7 @@ impl Fraction {
 			denominator = -denominator;
 		}
 		// simplify fraction.
-		/* final */ let gcd: i32 = org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(numerator, denominator)?;
+		/* final */ let gcd: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(numerator, denominator)?;
 		numerator /= gcd;
 		denominator /= gcd;
 		return Fraction::new(numerator, denominator);
@@ -355,7 +355,7 @@ impl Fraction {
 		return s as i32;
 	}
 
-	fn new(numerator: i32, denominator: i32) -> org::apache::commons::lang3::math::fraction::Fraction {
+	fn new(numerator: i32, denominator: i32) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		self.numerator = numerator;
 		self.denominator = denominator;
 	}
@@ -368,7 +368,7 @@ impl Fraction {
 	/// The returned fraction is not reduced.
 	/// </p>
 	/// @return {@code this} if it is positive, or a new positive fraction instance with the opposite signed numerator
-	pub fn abs(&self) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn abs(&self) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if self.numerator >= 0 {
 			return self;
 		}
@@ -382,7 +382,7 @@ impl Fraction {
 	/// @throws NullPointerException if the fraction is {@code null}
 	/// @throws ArithmeticException if the resulting numerator or denominator exceeds
 	/// {@code Integer.MAX_VALUE}
-	pub fn add(&self, fraction: &org::apache::commons::lang3::math::fraction::Fraction) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn add(&self, fraction: &crate::org::apache::commons::lang3::math::fraction::Fraction) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		return self.add_sub(fraction, true)?;
 	}
 
@@ -394,7 +394,7 @@ impl Fraction {
 	/// @throws IllegalArgumentException if the fraction is {@code null}
 	/// @throws ArithmeticException if the resulting numerator or denominator
 	/// cannot be represented in an {@code int}.
-	fn add_sub(&self, fraction: &org::apache::commons::lang3::math::fraction::Fraction, is_add: bool) -> org::apache::commons::lang3::math::fraction::Fraction {
+	fn add_sub(&self, fraction: &crate::org::apache::commons::lang3::math::fraction::Fraction, is_add: bool) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		Objects::requireNonNull(fraction, "fraction");
 		// zero is identity for addition.
 		if self.numerator == 0 {
@@ -405,12 +405,12 @@ impl Fraction {
 		}
 		// if denominators are randomly distributed, d1 will be 1 about 61%
 		// of the time.
-		/* final */ let d1: i32 = org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(self.denominator, fraction.denominator)?;
+		/* final */ let d1: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(self.denominator, fraction.denominator)?;
 		if d1 == 1 {
 			// result is ((u*v' +/- u'v) / u'v')
-			/* final */ let uvp: i32 = org::apache::commons::lang3::math::fraction::Fraction::mul_and_check(self.numerator, fraction.denominator)?;
-			/* final */ let upv: i32 = org::apache::commons::lang3::math::fraction::Fraction::mul_and_check(fraction.numerator, self.denominator)?;
-			return Fraction::new(if is_add { org::apache::commons::lang3::math::fraction::Fraction::add_and_check(uvp, upv)? } else { org::apache::commons::lang3::math::fraction::Fraction::sub_and_check(uvp, upv)? }, &org::apache::commons::lang3::math::fraction::Fraction::mul_pos_and_check(self.denominator, fraction.denominator)?);
+			/* final */ let uvp: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::mul_and_check(self.numerator, fraction.denominator)?;
+			/* final */ let upv: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::mul_and_check(fraction.numerator, self.denominator)?;
+			return Fraction::new(if is_add { crate::org::apache::commons::lang3::math::fraction::Fraction::add_and_check(uvp, upv)? } else { crate::org::apache::commons::lang3::math::fraction::Fraction::sub_and_check(uvp, upv)? }, &crate::org::apache::commons::lang3::math::fraction::Fraction::mul_pos_and_check(self.denominator, fraction.denominator)?);
 		}
 		// the quantity 't' requires 65 bits of precision; see knuth 4.5.1
 		// exercise 7. we're going to use a BigInteger.
@@ -421,13 +421,13 @@ impl Fraction {
 		// but d2 doesn't need extra precision because
 		// d2 = gcd(t,d1) = gcd(t mod d1, d1)
 		/* final */ let tmodd1: i32 = t.mod(&BigInteger::valueOf(d1)).intValue();
-		/* final */ let d2: i32 = if tmodd1 == 0 { d1 } else { org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(tmodd1, d1)? };
+		/* final */ let d2: i32 = if tmodd1 == 0 { d1 } else { crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(tmodd1, d1)? };
 		// result is (t/d2) / (u'/d1)(v'/d2)
 		/* final */ let w: BigInteger = t.divide(&BigInteger::valueOf(d2));
 		if w.bitLength() > 31 {
 			return Err(ArithmeticException::new("overflow: numerator too large after multiply"));
 		}
-		return Fraction::new(&w.intValue(), &org::apache::commons::lang3::math::fraction::Fraction::mul_pos_and_check(self.denominator / d1, fraction.denominator / d2)?);
+		return Fraction::new(&w.intValue(), &crate::org::apache::commons::lang3::math::fraction::Fraction::mul_pos_and_check(self.denominator / d1, fraction.denominator / d2)?);
 	}
 
 	/// Compares this object to another based on size.
@@ -439,7 +439,7 @@ impl Fraction {
 	/// @return -1 if this is less, 0 if equal, +1 if greater
 	/// @throws ClassCastException   if the object is not a {@link Fraction}
 	/// @throws NullPointerException if the object is {@code null}
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::math::fraction::Fraction) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::math::fraction::Fraction) -> i32 {
 		if self == other {
 			return 0;
 		}
@@ -459,7 +459,7 @@ impl Fraction {
 	/// @throws ArithmeticException if the fraction to divide by is zero
 	/// @throws ArithmeticException if the resulting numerator or denominator exceeds
 	/// {@code Integer.MAX_VALUE}
-	pub fn divide_by(&self, fraction: &org::apache::commons::lang3::math::fraction::Fraction) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn divide_by(&self, fraction: &crate::org::apache::commons::lang3::math::fraction::Fraction) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		Objects::requireNonNull(fraction, "fraction");
 		if fraction.numerator == 0 {
 			return Err(ArithmeticException::new("The fraction to divide by must not be zero"));
@@ -560,7 +560,7 @@ impl Fraction {
 	/// </p>
 	/// @return a new fraction instance with the numerator and denominator inverted.
 	/// @throws ArithmeticException if the fraction represents zero.
-	pub fn invert(&self) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn invert(&self) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if self.numerator == 0 {
 			return Err(ArithmeticException::new("Unable to invert zero."));
 		}
@@ -587,16 +587,16 @@ impl Fraction {
 	/// @throws NullPointerException if the fraction is {@code null}
 	/// @throws ArithmeticException if the resulting numerator or denominator exceeds
 	/// {@code Integer.MAX_VALUE}
-	pub fn multiply_by(&self, fraction: &org::apache::commons::lang3::math::fraction::Fraction) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn multiply_by(&self, fraction: &crate::org::apache::commons::lang3::math::fraction::Fraction) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		Objects::requireNonNull(fraction, "fraction");
 		if self.numerator == 0 || fraction.numerator == 0 {
 			return self.ZERO;
 		}
 		// knuth 4.5.1
 		// make sure we don't overflow unless the result *must* overflow.
-		/* final */ let d1: i32 = org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(self.numerator, fraction.denominator)?;
-		/* final */ let d2: i32 = org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(fraction.numerator, self.denominator)?;
-		return org::apache::commons::lang3::math::fraction::Fraction::get_reduced_fraction(&org::apache::commons::lang3::math::fraction::Fraction::mul_and_check(self.numerator / d1, fraction.numerator / d2)?, &org::apache::commons::lang3::math::fraction::Fraction::mul_pos_and_check(self.denominator / d2, fraction.denominator / d1)?)?;
+		/* final */ let d1: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(self.numerator, fraction.denominator)?;
+		/* final */ let d2: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(fraction.numerator, self.denominator)?;
+		return crate::org::apache::commons::lang3::math::fraction::Fraction::get_reduced_fraction(&crate::org::apache::commons::lang3::math::fraction::Fraction::mul_and_check(self.numerator / d1, fraction.numerator / d2)?, &crate::org::apache::commons::lang3::math::fraction::Fraction::mul_pos_and_check(self.denominator / d2, fraction.denominator / d1)?)?;
 	}
 
 	/// Gets a fraction that is the negative (-fraction) of this one.
@@ -604,7 +604,7 @@ impl Fraction {
 	/// The returned fraction is not reduced.
 	/// </p>
 	/// @return a new fraction instance with the opposite signed numerator
-	pub fn negate(&self) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn negate(&self) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		// the positive range is one smaller than the negative range of an int.
 		if self.numerator == Integer::MIN_VALUE {
 			return Err(ArithmeticException::new("overflow: too large to negate"));
@@ -620,7 +620,7 @@ impl Fraction {
 	/// @return {@code this} if the power is one, {@link #ONE} if the power is zero (even if the fraction equals ZERO) or a new fraction instance raised to the
 	/// appropriate power
 	/// @throws ArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}
-	pub fn pow(&self, power: i32) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn pow(&self, power: i32) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if power == 1 {
 			return self;
 		}
@@ -647,15 +647,15 @@ impl Fraction {
 	/// For example, if this fraction represents 2/4, then the result will be 1/2.
 	/// </p>
 	/// @return a new reduced fraction instance, or this if no simplification possible
-	pub fn reduce(&self) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn reduce(&self) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if self.numerator == 0 {
 			return if self.equals(self.ZERO) { self } else { self.ZERO };
 		}
-		/* final */ let gcd: i32 = org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(&Math::abs(self.numerator), self.denominator)?;
+		/* final */ let gcd: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(&Math::abs(self.numerator), self.denominator)?;
 		if gcd == 1 {
 			return self;
 		}
-		return org::apache::commons::lang3::math::fraction::Fraction::get_fraction(self.numerator / gcd, self.denominator / gcd)?;
+		return crate::org::apache::commons::lang3::math::fraction::Fraction::get_fraction(self.numerator / gcd, self.denominator / gcd)?;
 	}
 
 	/// Subtracts the value of another fraction from the value of this one,
@@ -665,7 +665,7 @@ impl Fraction {
 	/// @throws NullPointerException if the fraction is {@code null}
 	/// @throws ArithmeticException if the resulting numerator or denominator
 	/// cannot be represented in an {@code int}.
-	pub fn subtract(&self, fraction: &org::apache::commons::lang3::math::fraction::Fraction) -> org::apache::commons::lang3::math::fraction::Fraction {
+	pub fn subtract(&self, fraction: &crate::org::apache::commons::lang3::math::fraction::Fraction) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		return self.add_sub(fraction, false)?;
 	}
 
@@ -692,10 +692,10 @@ impl Fraction {
 				if proper_numerator == 0 {
 					self.to_proper_string = Integer::toString(&self.get_proper_whole());
 				} else {
-					self.to_proper_string = format!("{a0 = self.get_proper_whole()} {proper_numerator}/{a1 = self.get_denominator()}");
+					self.to_proper_string = self.get_proper_whole() + " " + proper_numerator + "/" + self.get_denominator();
 				}
 			} else {
-				self.to_proper_string = format!("{a0 = self.get_numerator()}/{a1 = self.get_denominator()}");
+				self.to_proper_string = self.get_numerator() + "/" + self.get_denominator();
 			}
 		}
 		return self.to_proper_string;
@@ -708,7 +708,7 @@ impl Fraction {
 	/// @return a {@link String} form of the fraction
 	pub fn to_string(&mut self) -> java::lang::String {
 		if self.to_string == null {
-			self.to_string = format!("{a0 = self.get_numerator()}/{a1 = self.get_denominator()}");
+			self.to_string = self.get_numerator() + "/" + self.get_denominator();
 		}
 		return self.to_string;
 	}
@@ -718,26 +718,26 @@ impl java::lang::Comparable for Fraction {}
 
 impl java::io::Serializable for Fraction {}
 
-pub static ZERO: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(0, 1);
+pub static ZERO: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(0, 1);
 
-pub static ONE: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 1);
+pub static ONE: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 1);
 
-pub static ONE_HALF: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 2);
+pub static ONE_HALF: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 2);
 
-pub static ONE_THIRD: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 3);
+pub static ONE_THIRD: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 3);
 
-pub static TWO_THIRDS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 3);
+pub static TWO_THIRDS: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 3);
 
-pub static ONE_QUARTER: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 4);
+pub static ONE_QUARTER: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 4);
 
-pub static TWO_QUARTERS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 4);
+pub static TWO_QUARTERS: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 4);
 
-pub static THREE_QUARTERS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 4);
+pub static THREE_QUARTERS: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 4);
 
-pub static ONE_FIFTH: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 5);
+pub static ONE_FIFTH: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(1, 5);
 
-pub static TWO_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 5);
+pub static TWO_FIFTHS: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(2, 5);
 
-pub static THREE_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 5);
+pub static THREE_FIFTHS: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(3, 5);
 
-pub static FOUR_FIFTHS: org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(4, 5);
+pub static FOUR_FIFTHS: crate::org::apache::commons::lang3::math::fraction::Fraction = Fraction::new(4, 5);

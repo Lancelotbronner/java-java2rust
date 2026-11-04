@@ -17,17 +17,17 @@ pub struct MutableLong {
 impl MutableLong {
 	const serialVersionUID: i64 = 62986528375;
 
-	pub fn new() -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {}
 
-	pub fn new(value: i64) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: i64) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
 		self.value = value;
 	}
 
-	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
 		self.value = value.longValue();
 	}
 
-	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
 		self.value = Long::parseLong(value);
 	}
 
@@ -70,7 +70,7 @@ impl MutableLong {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::mutable::mutable_long::MutableLong) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong) -> i32 {
 		return Long::compare(self.value, other.value);
 	}
 
@@ -240,7 +240,7 @@ impl MutableLong {
 
 impl java::lang::Comparable for MutableLong {}
 
-impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableLong {}
+impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableLong {}
 
 impl java::util::function::Supplier for MutableLong {}
 

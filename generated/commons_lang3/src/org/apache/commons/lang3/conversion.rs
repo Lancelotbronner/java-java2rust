@@ -44,7 +44,7 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code src} is empty.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_be_msb0_to_hex_digit(src: &[bool]) -> u16 {
-		return org::apache::commons::lang3::conversion::Conversion::binary_be_msb0_to_hex_digit(src, 0)?;
+		return crate::org::apache::commons::lang3::conversion::Conversion::binary_be_msb0_to_hex_digit(src, 0)?;
 	}
 
 	/// Converts a binary (represented as boolean array) in big-endian MSB0 bit ordering to a hexadecimal digit.
@@ -64,7 +64,7 @@ impl Conversion {
 			if src.length == 0 {
 				return Err(IllegalArgumentException::new("Cannot convert an empty array."));
 			}
-			return Err(IndexOutOfBoundsException::new(format!("{src_pos} is not within array length {a0 = src.length}")));
+			return Err(IndexOutOfBoundsException::new(src_pos + " is not within array length " + src.length));
 		}
 		// Little-endian bit 0 position
 		/* final */ let pos: i32 = src.length - 1 - src_pos;
@@ -128,7 +128,7 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code src} is empty.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_to_hex_digit(src: &[bool]) -> u16 {
-		return org::apache::commons::lang3::conversion::Conversion::binary_to_hex_digit(src, 0)?;
+		return crate::org::apache::commons::lang3::conversion::Conversion::binary_to_hex_digit(src, 0)?;
 	}
 
 	/// Converts binary (represented as boolean array) to a hexadecimal digit using the default (LSB0) bit ordering.
@@ -177,7 +177,7 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code src} is empty, {@code src.length < 4} or {@code src.length > 8}.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_to_hex_digit_msb0_4bits(src: &[bool]) -> u16 {
-		return org::apache::commons::lang3::conversion::Conversion::binary_to_hex_digit_msb0_4bits(src, 0)?;
+		return crate::org::apache::commons::lang3::conversion::Conversion::binary_to_hex_digit_msb0_4bits(src, 0)?;
 	}
 
 	/// Converts binary (represented as boolean array) to a hexadecimal digit using the MSB0 bit ordering.
@@ -191,10 +191,10 @@ impl Conversion {
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_to_hex_digit_msb0_4bits(src: &[bool], src_pos: i32) -> u16 {
 		if src.length > Byte::SIZE {
-			return Err(IllegalArgumentException::new(format!("src.length > 8: src.length={a0 = src.length}")));
+			return Err(IllegalArgumentException::new("src.length > 8: src.length=" + src.length));
 		}
 		if src.length - src_pos < 4 {
-			return Err(IllegalArgumentException::new(format!("src.length - srcPos < 4: src.length={a0 = src.length}, srcPos={src_pos}")));
+			return Err(IllegalArgumentException::new("src.length - srcPos < 4: src.length=" + src.length + ", srcPos=" + src_pos));
 		}
 		if src[src_pos + 3] {
 			if src[src_pos + 2] {
@@ -392,7 +392,7 @@ impl Conversion {
 		if src.length - src_pos < 16 {
 			return Err(IllegalArgumentException::new("Need at least 16 bytes for UUID"));
 		}
-		return UUID::new(&org::apache::commons::lang3::conversion::Conversion::byte_array_to_long(src, src_pos, 0, 0, Byte::SIZE)?, &org::apache::commons::lang3::conversion::Conversion::byte_array_to_long(src, src_pos + 8, 0, 0, Byte::SIZE)?);
+		return UUID::new(&crate::org::apache::commons::lang3::conversion::Conversion::byte_array_to_long(src, src_pos, 0, 0, Byte::SIZE)?, &crate::org::apache::commons::lang3::conversion::Conversion::byte_array_to_long(src, src_pos + 8, 0, 0, Byte::SIZE)?);
 	}
 
 	/// Converts a byte into an array of boolean using the default (little-endian, LSB0) byte and bit ordering.
@@ -442,9 +442,9 @@ impl Conversion {
 			/* final */ let bits: i32 = 0xF & src /* signed */ >> shift;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -494,7 +494,7 @@ impl Conversion {
 			},
 			'F' => self.TTTT.clone(),
 			_ => {
-				return Err(IllegalArgumentException::new(format!("Cannot convert '{hex_char}' to a hexadecimal digit")));
+				return Err(IllegalArgumentException::new("Cannot convert '" + hex_char + "' to a hexadecimal digit"));
 			}
 		}
 	}
@@ -543,7 +543,7 @@ impl Conversion {
 			},
 			'F' => 0xF,
 			_ => {
-				return Err(IllegalArgumentException::new(format!("Cannot convert '{hex_char}' to a hexadecimal digit")));
+				return Err(IllegalArgumentException::new("Cannot convert '" + hex_char + "' to a hexadecimal digit"));
 			}
 		}
 	}
@@ -592,7 +592,7 @@ impl Conversion {
 			},
 			'F' => self.TTTT.clone(),
 			_ => {
-				return Err(IllegalArgumentException::new(format!("Cannot convert '{hex_char}' to a hexadecimal digit")));
+				return Err(IllegalArgumentException::new("Cannot convert '" + hex_char + "' to a hexadecimal digit"));
 			}
 		}
 	}
@@ -607,7 +607,7 @@ impl Conversion {
 	pub fn hex_digit_to_int(hex_char: u16) -> i32 {
 		/* final */ let digit: i32 = Character::digit(hex_char, 16);
 		if digit < 0 {
-			return Err(IllegalArgumentException::new(format!("Cannot convert '{hex_char}' to a hexadecimal digit")));
+			return Err(IllegalArgumentException::new("Cannot convert '" + hex_char + "' to a hexadecimal digit"));
 		}
 		return digit;
 	}
@@ -630,7 +630,7 @@ impl Conversion {
 		let mut out: i8 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i32 = (0xf & org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i32 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i32 = 0xf << shift;
 			out = (out & !mask | bits) as i8;
 		}
@@ -655,7 +655,7 @@ impl Conversion {
 		let mut out: i32 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i32 = (0xf & org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i32 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i32 = 0xf << shift;
 			out = out & !mask | bits;
 		}
@@ -680,7 +680,7 @@ impl Conversion {
 		let mut out: i64 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i64 = (0xf & org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i64 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i64 = 0xf << shift;
 			out = out & !mask | bits;
 		}
@@ -705,7 +705,7 @@ impl Conversion {
 		let mut out: i16 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i32 = (0xf & org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i32 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i32 = 0xf << shift;
 			out = (out & !mask | bits) as i16;
 		}
@@ -810,9 +810,9 @@ impl Conversion {
 			/* final */ let bits: i32 = 0xF & src /* signed */ >> shift;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -834,7 +834,7 @@ impl Conversion {
 	pub fn int_to_hex_digit(nibble: i32) -> u16 {
 		/* final */ let c: char = Character::forDigit(nibble, 16);
 		if c == Character::MIN_VALUE {
-			return Err(IllegalArgumentException::new(format!("nibble value not between 0 and 15: {nibble}")));
+			return Err(IllegalArgumentException::new("nibble value not between 0 and 15: " + nibble));
 		}
 		return c;
 	}
@@ -871,7 +871,7 @@ impl Conversion {
 			0xE => '7',
 			0xF => 'f',
 			_ => {
-				return Err(IllegalArgumentException::new(format!("nibble value not between 0 and 15: {nibble}")));
+				return Err(IllegalArgumentException::new("nibble value not between 0 and 15: " + nibble));
 			}
 		}
 	}
@@ -971,9 +971,9 @@ impl Conversion {
 			/* final */ let bits: i32 = (0xF & src /* signed */ >> shift) as i32;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -1153,9 +1153,9 @@ impl Conversion {
 			/* final */ let bits: i32 = 0xF & src /* signed */ >> shift;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -1177,14 +1177,14 @@ impl Conversion {
 		if n_bytes > 16 {
 			return Err(IllegalArgumentException::new("nBytes > 16"));
 		}
-		org::apache::commons::lang3::conversion::Conversion::long_to_byte_array(&src.getMostSignificantBits(), 0, dst, dst_pos, &Math::min(n_bytes, 8))?;
+		crate::org::apache::commons::lang3::conversion::Conversion::long_to_byte_array(&src.getMostSignificantBits(), 0, dst, dst_pos, &Math::min(n_bytes, 8))?;
 		if n_bytes >= 8 {
-			org::apache::commons::lang3::conversion::Conversion::long_to_byte_array(&src.getLeastSignificantBits(), 0, dst, dst_pos + 8, n_bytes - 8)?;
+			crate::org::apache::commons::lang3::conversion::Conversion::long_to_byte_array(&src.getLeastSignificantBits(), 0, dst, dst_pos + 8, n_bytes - 8)?;
 		}
 		return dst;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::conversion::Conversion {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::conversion::Conversion {// empty
 	}
 }
 

@@ -67,7 +67,7 @@ impl WordUtils {
 		let mut capitalize_next: bool = true;
 		for i in 0..buffer.length {
 			/* final */ let ch: char = buffer[i];
-			if org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
+			if crate::org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
 				capitalize_next = true;
 			} else if capitalize_next {
 				buffer[i] = Character::toTitleCase(ch);
@@ -120,7 +120,7 @@ impl WordUtils {
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
 		}
-		return org::apache::commons::lang3::text::word_utils::WordUtils::capitalize(&str.toLowerCase(), delimiters);
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::capitalize(&str.toLowerCase(), delimiters);
 	}
 
 	/// Checks if the String contains all words in the given array.
@@ -148,7 +148,7 @@ impl WordUtils {
 			if StringUtils::is_blank(w) {
 				return false;
 			}
-			/* final */ let p: Pattern = Pattern::compile(format!(".*\\b{a0 = Pattern::quote(&w.toString())}\\b.*"));
+			/* final */ let p: Pattern = Pattern::compile(".*\\b" + Pattern::quote(&w.toString()) + "\\b.*");
 			if !p.matcher(word).matches() {
 				return false;
 			}
@@ -208,7 +208,7 @@ impl WordUtils {
 		let mut last_was_gap: bool = true;
 		for i in 0..str_len {
 			/* final */ let ch: char = str.charAt(i);
-			if org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
+			if crate::org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
 				last_was_gap = true;
 				// ignore ch
 				continue;
@@ -314,7 +314,7 @@ impl WordUtils {
 		let mut uncapitalize_next: bool = true;
 		for i in 0..buffer.length {
 			/* final */ let ch: char = buffer[i];
-			if org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
+			if crate::org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
 				uncapitalize_next = true;
 			} else if uncapitalize_next {
 				buffer[i] = Character::toLowerCase(ch);
@@ -367,7 +367,7 @@ impl WordUtils {
 	/// @param wrapLength  the column to wrap the words at, less than 1 is treated as 1.
 	/// @return a line with newlines inserted, {@code null} if null input.
 	pub fn wrap(str: &java::lang::String, wrap_length: i32) -> java::lang::String {
-		return org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, null, false);
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, null, false);
 	}
 
 	/// Wraps a single line of text, identifying words by {@code ' '}.
@@ -439,7 +439,7 @@ impl WordUtils {
 	/// @param wrapLongWords  true if long words (such as URLs) should be wrapped.
 	/// @return a line with newlines inserted, {@code null} if null input.
 	pub fn wrap(str: &java::lang::String, wrap_length: i32, new_line_str: &java::lang::String, wrap_long_words: bool) -> java::lang::String {
-		return org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, new_line_str, wrap_long_words, " ");
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, new_line_str, wrap_long_words, " ");
 	}
 
 	/// Wraps a single line of text, identifying words by {@code wrapOn}.
@@ -594,5 +594,5 @@ impl WordUtils {
 		return wrapped_line.toString();
 	}
 
-	pub fn new() -> org::apache::commons::lang3::text::word_utils::WordUtils {}
+	pub fn new() -> crate::org::apache::commons::lang3::text::word_utils::WordUtils {}
 }

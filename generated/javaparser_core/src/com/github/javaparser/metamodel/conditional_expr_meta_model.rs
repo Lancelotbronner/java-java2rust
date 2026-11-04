@@ -18,13 +18,13 @@ pub struct ConditionalExprMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	condition_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	else_expr_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	then_expr_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	condition_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	else_expr_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	then_expr_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ConditionalExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel {
 		super(super_base_node_meta_model, ConditionalExpr.class, "ConditionalExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

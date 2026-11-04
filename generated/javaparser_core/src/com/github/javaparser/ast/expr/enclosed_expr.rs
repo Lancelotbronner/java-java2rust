@@ -15,21 +15,21 @@ use java::util::function::Consumer;
 /// An expression between ( ).
 /// <br>{@code (1+1)}
 /// @author Julio Vilmar Gesser
-pub trait EnclosedExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_inner(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+pub trait EnclosedExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_inner(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// Sets the inner expression
 	/// @param inner the inner expression, can be null
 	/// @return this, the EnclosedExpr
-	fn set_inner(&mut self, inner: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr;
+	fn set_inner(&mut self, inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr;
 }
 
 pub struct EnclosedExpr {
-	inner: com::github::javaparser::ast::expr::expression::Expression,
+	inner: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 
-impl com::github::javaparser::ast::node::Node for EnclosedExpr {
+impl crate::com::github::javaparser::ast::node::Node for EnclosedExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -146,7 +146,7 @@ impl com::github::javaparser::ast::node::Node for EnclosedExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -179,14 +179,14 @@ impl com::github::javaparser::ast::node::Node for EnclosedExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr { self.accept(CloneVisitor::new(), null) as EnclosedExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::enclosed_expr_meta_model::EnclosedExprMetaModel { JavaParserMetaModel::enclosedExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr { self.accept(CloneVisitor::new(), null) as EnclosedExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::enclosed_expr_meta_model::EnclosedExprMetaModel { JavaParserMetaModel::enclosedExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -261,7 +261,7 @@ impl com::github::javaparser::ast::node::Node for EnclosedExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for EnclosedExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for EnclosedExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -287,7 +287,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for EnclosedExpr
 	fn is_double_literal_expr(&self)nullnull
 	fn as_double_literal_expr(&self)nullnull
 	fn is_enclosed_expr(&self) -> bool { true }
-	fn as_enclosed_expr(&self) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr { self }
+	fn as_enclosed_expr(&self) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr { self }
 	fn is_field_access_expr(&self)nullnull
 	fn as_field_access_expr(&self)nullnull
 	fn is_instance_of_expr(&self)nullnull
@@ -473,15 +473,15 @@ impl com::github::javaparser::ast::expr::expression::Expression for EnclosedExpr
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr for EnclosedExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_inner(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.inner }
+impl crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr for EnclosedExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_inner(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.inner }
 	/// Sets the inner expression
 	/// @param inner the inner expression, can be null
 	/// @return this, the EnclosedExpr
-	fn set_inner(&mut self, inner: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(inner)?;
+	fn set_inner(&mut self, inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(inner)?;
 		if inner == self.inner {
 			return self;
 		}
@@ -496,15 +496,15 @@ impl com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr for Enclose
 }
 
 impl EnclosedExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
 		this(null, StringLiteralExpr::new());
 	}
 
-	pub fn new(inner: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
+	pub fn new(inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
 		this(null, inner);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, inner: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
 		super(token_range);
 		self.set_inner(inner);
 		self.custom_initialization();
@@ -513,12 +513,12 @@ impl EnclosedExpr {
 
 impl java::lang::Cloneable for EnclosedExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for EnclosedExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for EnclosedExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for EnclosedExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for EnclosedExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for EnclosedExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for EnclosedExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for EnclosedExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for EnclosedExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for EnclosedExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for EnclosedExpr {}

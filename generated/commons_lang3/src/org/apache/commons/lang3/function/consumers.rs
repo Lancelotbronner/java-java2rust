@@ -24,7 +24,7 @@ impl Consumers {
 		return self.NOP;
 	}
 
-	fn new() -> org::apache::commons::lang3::function::consumers::Consumers {// No instances.
+	fn new() -> crate::org::apache::commons::lang3::function::consumers::Consumers {// No instances.
 	}
 }
 

@@ -16,13 +16,13 @@ use java::util::Optional;
 use java::util::function::Consumer;
 
 /// A require directive in module-info.java. {@code require a.b.C;}
-pub trait ModuleRequiresDirective: com::github::javaparser::ast::modules::module_directive::ModuleDirective {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
+pub trait ModuleRequiresDirective: crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
 	/*
 	     * A requires static directive indicates that a module is required at compile time, but is optional at runtime.
 	     */
@@ -32,15 +32,15 @@ pub trait ModuleRequiresDirective: com::github::javaparser::ast::modules::module
 	     * To specify a dependency on another module and to ensure that other modules reading your module also read that dependency
 	     */
 	fn is_transitive(&self) -> bool;
-	fn set_transitive(&self, set: bool) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
+	fn set_transitive(&self, set: bool) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
 }
 
 pub struct ModuleRequiresDirective {
-	modifiers: com::github::javaparser::ast::node_list::NodeList,
-	name: com::github::javaparser::ast::expr::name::Name,
+	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
+	name: crate::com::github::javaparser::ast::expr::name::Name,
 }
 
-impl com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
+impl crate::com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -153,7 +153,7 @@ impl com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -165,7 +165,7 @@ impl com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -199,7 +199,7 @@ impl com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -212,14 +212,14 @@ impl com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self.accept(CloneVisitor::new(), null) as ModuleRequiresDirective }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::module_requires_directive_meta_model::ModuleRequiresDirectiveMetaModel { JavaParserMetaModel::moduleRequiresDirectiveMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self.accept(CloneVisitor::new(), null) as ModuleRequiresDirective }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::module_requires_directive_meta_model::ModuleRequiresDirectiveMetaModel { JavaParserMetaModel::moduleRequiresDirectiveMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -300,24 +300,24 @@ impl com::github::javaparser::ast::node::Node for ModuleRequiresDirective {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::modules::module_directive::ModuleDirective for ModuleRequiresDirective {
+impl crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective for ModuleRequiresDirective {
 	fn is_module_exports_stmt(&self) -> bool { false }
-	fn as_module_exports_stmt(&self) -> com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleExportsDirective", self)));
+	fn as_module_exports_stmt(&self) -> crate::com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleExportsDirective", self)));
 	}
 	fn is_module_opens_stmt(&self) -> bool { false }
-	fn as_module_opens_stmt(&self) -> com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleOpensDirective", self)));
+	fn as_module_opens_stmt(&self) -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleOpensDirective", self)));
 	}
 	fn is_module_provides_stmt(&self) -> bool { false }
-	fn as_module_provides_stmt(&self) -> com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleProvidesDirective", self)));
+	fn as_module_provides_stmt(&self) -> crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleProvidesDirective", self)));
 	}
 	fn is_module_requires_stmt(&self) -> bool { true }
-	fn as_module_requires_stmt(&self) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self }
+	fn as_module_requires_stmt(&self) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self }
 	fn is_module_uses_stmt(&self) -> bool { false }
-	fn as_module_uses_stmt(&self) -> com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleUsesDirective", self)));
+	fn as_module_uses_stmt(&self) -> crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not an ModuleUsesDirective", self)));
 	}
 	fn if_module_exports_stmt(&self, action: &java::util::function::Consumer) {}
 	fn if_module_opens_stmt(&self, action: &java::util::function::Consumer) {}
@@ -330,41 +330,41 @@ impl com::github::javaparser::ast::modules::module_directive::ModuleDirective fo
 	fn to_module_requires_stmt(&self) -> java::util::Optional { Optional::of(self) }
 	fn to_module_uses_stmt(&self) -> java::util::Optional { Optional::empty() }
 	fn is_module_exports_directive(&self) -> bool { false }
-	fn as_module_exports_directive(&self) -> com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleExportsDirective, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_module_exports_directive(&self) -> crate::com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleExportsDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_module_exports_directive(&self) -> java::util::Optional { Optional::empty() }
 	fn if_module_exports_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_opens_directive(&self) -> bool { false }
-	fn as_module_opens_directive(&self) -> com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleOpensDirective, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_module_opens_directive(&self) -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleOpensDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_module_opens_directive(&self) -> java::util::Optional { Optional::empty() }
 	fn if_module_opens_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_provides_directive(&self) -> bool { false }
-	fn as_module_provides_directive(&self) -> com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleProvidesDirective, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_module_provides_directive(&self) -> crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleProvidesDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_module_provides_directive(&self) -> java::util::Optional { Optional::empty() }
 	fn if_module_provides_directive(&self, action: &java::util::function::Consumer) {}
 	fn is_module_requires_directive(&self) -> bool { true }
-	fn as_module_requires_directive(&self) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self }
+	fn as_module_requires_directive(&self) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self }
 	fn to_module_requires_directive(&self) -> java::util::Optional { Optional::of(self) }
 	fn if_module_requires_directive(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn is_module_uses_directive(&self) -> bool { false }
-	fn as_module_uses_directive(&self) -> com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleUsesDirective, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_module_uses_directive(&self) -> crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ModuleUsesDirective, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_module_uses_directive(&self) -> java::util::Optional { Optional::empty() }
 	fn if_module_uses_directive(&self, action: &java::util::function::Consumer) {}
 }
 
-impl com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective for ModuleRequiresDirective {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList { self.modifiers }
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
+impl crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective for ModuleRequiresDirective {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.modifiers }
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
 		if modifiers == self.modifiers {
 			return self;
 		}
@@ -376,9 +376,9 @@ impl com::github::javaparser::ast::modules::module_requires_directive::ModuleReq
 		self.set_as_parent_node_of(modifiers);
 		return self;
 	}
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name { self.name }
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name { self.name }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -399,19 +399,19 @@ impl com::github::javaparser::ast::modules::module_requires_directive::ModuleReq
 	     * To specify a dependency on another module and to ensure that other modules reading your module also read that dependency
 	     */
 	fn is_transitive(&self) -> bool { self.has_modifier(Keyword::Transitive) }
-	fn set_transitive(&self, set: bool) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self.set_modifier(Keyword::Transitive, set) }
+	fn set_transitive(&self, set: bool) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective { self.set_modifier(Keyword::Transitive, set) }
 }
 
 impl ModuleRequiresDirective {
-	pub fn new() -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
+	pub fn new() -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
 		this(null, NodeList::new(), Name::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
 		this(null, modifiers, name);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
 		super(token_range);
 		self.set_modifiers(modifiers);
 		self.set_name(name);
@@ -419,20 +419,20 @@ impl ModuleRequiresDirective {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for ModuleRequiresDirective {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ModuleRequiresDirective {}
 
-impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ModuleRequiresDirective {}
 
 impl java::lang::Cloneable for ModuleRequiresDirective {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ModuleRequiresDirective {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ModuleRequiresDirective {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ModuleRequiresDirective {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ModuleRequiresDirective {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ModuleRequiresDirective {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ModuleRequiresDirective {}

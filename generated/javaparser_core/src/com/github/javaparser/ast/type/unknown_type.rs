@@ -20,30 +20,30 @@ use java::util::function::Consumer;
 /// <p>
 /// <br>In {@code DoubleToIntFunction d = }<b>{@code x}</b> {@code -> (int)x + 1;} the x parameter in bold has type UnknownType.
 /// @author Didier Villevalois
-pub trait UnknownType: com::github::javaparser::ast::type::type::Type {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait UnknownType: crate::com::github::javaparser::ast::type::type::Type {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// A {@link UnknownType} cannot be convertible to {@link ResolvedType}.
 	/// @param type      The type to be converted.
 	/// @param context   The current context.
 	/// @return The type resolved.
-	fn convert_to_usage(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn convert_to_usage(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 }
 
 pub struct UnknownType {
-	range: com::github::javaparser::range::Range,
-	token_range: com::github::javaparser::token_range::TokenRange,
-	parent_node: com::github::javaparser::ast::node::Node,
+	range: crate::com::github::javaparser::range::Range,
+	token_range: crate::com::github::javaparser::token_range::TokenRange,
+	parent_node: crate::com::github::javaparser::ast::node::Node,
 	child_nodes: java::util::ArrayList,
 	orphan_comments: java::util::ArrayList,
 	data: java::util::IdentityHashMap = null,
-	comment: com::github::javaparser::ast::comments::comment::Comment,
+	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
 	observers: java::util::ArrayList,
 	parsed: Parsedness = Parsedness::Parsed,
-	annotations: com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for UnknownType {
+impl crate::com::github::javaparser::ast::node::Node for UnknownType {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -52,18 +52,18 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
 	/*
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
-	fn create_default_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
-	fn create_default_printer(&self) -> com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
 	/*
 	     * returns a default printer configuration
 	     */
-	fn get_default_printer_configuration(&self) -> com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
+	fn get_default_printer_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
 	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.comment) }
@@ -71,7 +71,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.range) }
 	/// @return the range of tokens that this node covers.
 	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.token_range) }
-	fn set_token_range(&mut self, token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::node::Node {
+	fn set_token_range(&mut self, token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
 		self.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
 			self.range = null;
@@ -82,7 +82,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	}
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
-	fn set_range(&mut self, range: &com::github::javaparser::range::Range) -> com::github::javaparser::ast::node::Node {
+	fn set_range(&mut self, range: &crate::com::github::javaparser::range::Range) -> crate::com::github::javaparser::ast::node::Node {
 		if self.range == range {
 			return self;
 		}
@@ -92,7 +92,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_comment(&mut self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> com::github::javaparser::ast::node::Node {
+	fn set_comment(&mut self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
 		if self.comment == comment {
 			return self;
 		}
@@ -108,10 +108,10 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
+	fn set_line_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&mut self, comment: &java::lang::String) -> com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
+	fn set_block_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
@@ -156,12 +156,12 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.child_nodes) }
-	fn add_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) {
+	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
 		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
 		self.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
@@ -197,7 +197,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/// Assign a new parent to this node, removing it
 	/// from the list of children of the previous parent, if any.
 	/// @param newParentNode node to be set as parent
-	fn set_parent_node(&mut self, new_parent_node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node::Node {
+	fn set_parent_node(&mut self, new_parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
 		if new_parent_node == self.parent_node {
 			return self;
 		}
@@ -219,7 +219,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -247,7 +247,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/// @throws IllegalStateException if the key was not set in this node.
 	/// @see Node#containsData(DataKey)
 	/// @see DataKey
-	fn get_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> M {
+	fn get_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> M {
 		if self.data == null {
 			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
 		}
@@ -262,7 +262,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	fn find_data<M>(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
+	fn find_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -282,7 +282,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/// @param key    The singleton key for the data
 	/// @param object The data object
 	/// @see DataKey
-	fn set_data<M>(&mut self, key: &com::github::javaparser::ast::data_key::DataKey, object: M) {
+	fn set_data<M>(&mut self, key: &crate::com::github::javaparser::ast::data_key::DataKey, object: M) {
 		if self.data == null {
 			self.data = IdentityHashMap::new();
 		}
@@ -290,7 +290,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	}
 	/// @return does this node have data for this key?
 	/// @see DataKey
-	fn contains_data(&self, key: &com::github::javaparser::ast::data_key::DataKey) -> bool {
+	fn contains_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> bool {
 		if self.data == null {
 			return false;
 		}
@@ -298,12 +298,12 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	}
 	/// Remove data by key.
 	/// @see DataKey
-	fn remove_data(&self, key: &com::github::javaparser::ast::data_key::DataKey) {
+	fn remove_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) {
 		if self.data != null {
 			self.data.remove(key);
 		}
 	}
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -315,7 +315,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -340,31 +340,31 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 			self.get_parent_node().ifPresent(Node::remove);
 		}
 	}
-	fn get_parent_node_for_children(&self) -> com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &com::github::javaparser::ast::node::Node) {
+	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
 	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
-	fn unregister(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		self.observers.remove(observer);
 		self.observers.trimToSize();
 	}
-	fn register(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.observers.contains(observer) {
 			self.observers.add(observer);
 		}
 	}
-	fn register(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.observers.contains(observer) {
 			self.observers.add(observer);
 		}
 	}
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
-	fn register_for_subtree(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	fn register_for_subtree(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		self.register(observer);
 		self.get_child_nodes().forEach(|c| c.register_for_subtree(observer)?);
 		for property in self.get_meta_model().get_all_property_meta_models() {
@@ -376,8 +376,8 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 			}
 		}
 	}
-	fn is_registered(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.observers.contains(observer) }
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -389,18 +389,18 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 		}
 		return super.remove(node);
 	}
-	fn remove_comment(&mut self) -> com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
-	fn clone(&self) -> com::github::javaparser::ast::type::unknown_type::UnknownType { self.accept(CloneVisitor::new(), null) as UnknownType }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::unknown_type_meta_model::UnknownTypeMetaModel { JavaParserMetaModel::unknownTypeMetaModel }
+	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
+	fn clone(&self) -> crate::com::github::javaparser::ast::type::unknown_type::UnknownType { self.accept(CloneVisitor::new(), null) as UnknownType }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::unknown_type_meta_model::UnknownTypeMetaModel { JavaParserMetaModel::unknownTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.parsed }
 	/// Used by the parser to flag unparsable nodes.
-	fn set_parsed(&mut self, parsed: &Parsedness) -> com::github::javaparser::ast::node::Node {
+	fn set_parsed(&mut self, parsed: &Parsedness) -> crate::com::github::javaparser::ast::node::Node {
 		self.parsed = parsed;
 		return self;
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -413,7 +413,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 		return super.replace(node, replacement_node)?;
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
-	fn find_root_node(&self) -> com::github::javaparser::ast::node::Node {
+	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
 		let mut n: Node = self;
 		while n.get_parent_node().isPresent() {
 			n = n.get_parent_node().get();
@@ -451,7 +451,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 		// Default to the system line separator if it's not already set within the parsed node/code.
 		return LineSeparator::SYSTEM;
 	}
-	fn get_symbol_resolver(&self) -> com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
+	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(self.SYMBOL_RESOLVER_KEY) {
 			return cu.get_data(self.SYMBOL_RESOLVER_KEY)?;
 		}
@@ -555,7 +555,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	fn find_by_range(&self, range: &com::github::javaparser::range::Range) -> java::util::Optional {
+	fn find_by_range(&self, range: &crate::com::github::javaparser::range::Range) -> java::util::Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -577,7 +577,7 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
+	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(Node.class, |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
@@ -591,13 +591,13 @@ impl com::github::javaparser::ast::node::Node for UnknownType {
 	     */
 	fn is_phantom(&self) -> bool { true }
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
-	fn in_phantom_node(&self, node: &com::github::javaparser::ast::node::Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
+	fn in_phantom_node(&self, node: &crate::com::github::javaparser::ast::node::Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
 }
 
-impl com::github::javaparser::ast::type::type::Type for UnknownType {
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn get_annotation(&self, i: i32) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.get_annotations().get(i) }
-	fn set_annotations(&self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::unknown_type::UnknownType {
+impl crate::com::github::javaparser::ast::type::type::Type for UnknownType {
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn get_annotation(&self, i: i32) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.get_annotations().get(i) }
+	fn set_annotations(&self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::unknown_type::UnknownType {
 		if annotations.size() > 0 {
 			return Err(IllegalStateException::new("Inferred lambda types cannot be annotated."));
 		}
@@ -606,7 +606,7 @@ impl com::github::javaparser::ast::type::type::Type for UnknownType {
 	/// Finds the element type, meaning: the type without ArrayTypes around it.
 	/// <p>
 	/// In "{@code int[] a[];}", the element type is int.
-	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type { self }
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self }
 	/*
 	     * returns the array level that is 0 for non array type.
 	     */
@@ -614,42 +614,42 @@ impl com::github::javaparser::ast::type::type::Type for UnknownType {
 	fn to_descriptor(&self) -> java::lang::String { "" }
 	fn as_string(&self) -> java::lang::String { "" }
 	fn is_array_type(&self) -> bool { false }
-	fn as_array_type(&self) -> com::github::javaparser::ast::type::array_type::ArrayType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_array_type(&self) -> crate::com::github::javaparser::ast::type::array_type::ArrayType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_or_interface_type(&self) -> bool { false }
-	fn as_class_or_interface_type(&self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_class_or_interface_type(&self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_intersection_type(&self) -> bool { false }
-	fn as_intersection_type(&self) -> com::github::javaparser::ast::type::intersection_type::IntersectionType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntersectionType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_intersection_type(&self) -> crate::com::github::javaparser::ast::type::intersection_type::IntersectionType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntersectionType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_primitive_type(&self) -> bool { false }
-	fn as_primitive_type(&self) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PrimitiveType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_primitive_type(&self) -> crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PrimitiveType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_reference_type(&self) -> bool { false }
-	fn as_reference_type(&self) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ReferenceType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_reference_type(&self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ReferenceType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_parameter(&self) -> bool { false }
-	fn as_type_parameter(&self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeParameter, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_type_parameter(&self) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeParameter, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_union_type(&self) -> bool { false }
-	fn as_union_type(&self) -> com::github::javaparser::ast::type::union_type::UnionType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnionType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_union_type(&self) -> crate::com::github::javaparser::ast::type::union_type::UnionType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnionType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_unknown_type(&self) -> bool { true }
-	fn as_unknown_type(&self) -> com::github::javaparser::ast::type::unknown_type::UnknownType { self }
+	fn as_unknown_type(&self) -> crate::com::github::javaparser::ast::type::unknown_type::UnknownType { self }
 	fn is_void_type(&self) -> bool { false }
-	fn as_void_type(&self) -> com::github::javaparser::ast::type::void_type::VoidType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VoidType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_void_type(&self) -> crate::com::github::javaparser::ast::type::void_type::VoidType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VoidType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_wildcard_type(&self) -> bool { false }
-	fn as_wildcard_type(&self) -> com::github::javaparser::ast::type::wildcard_type::WildcardType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not WildcardType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_wildcard_type(&self) -> crate::com::github::javaparser::ast::type::wildcard_type::WildcardType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not WildcardType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn if_array_type(&self, action: &java::util::function::Consumer) {}
 	fn if_class_or_interface_type(&self, action: &java::util::function::Consumer) {}
@@ -661,7 +661,7 @@ impl com::github::javaparser::ast::type::type::Type for UnknownType {
 	fn if_unknown_type(&self, action: &java::util::function::Consumer) { action.accept(self) }
 	fn if_void_type(&self, action: &java::util::function::Consumer) {}
 	fn if_wildcard_type(&self, action: &java::util::function::Consumer) {}
-	fn resolve(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedReferenceType.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver()?.to_resolved_type(self, ResolvedReferenceType.class) }
 	fn to_array_type(&self) -> java::util::Optional { Optional::empty() }
 	fn to_class_or_interface_type(&self) -> java::util::Optional { Optional::empty() }
 	fn to_intersection_type(&self) -> java::util::Optional { Optional::empty() }
@@ -673,31 +673,31 @@ impl com::github::javaparser::ast::type::type::Type for UnknownType {
 	fn to_void_type(&self) -> java::util::Optional { Optional::empty() }
 	fn to_wildcard_type(&self) -> java::util::Optional { Optional::empty() }
 	fn is_var_type(&self) -> bool { false }
-	fn as_var_type(&self) -> com::github::javaparser::ast::type::var_type::VarType {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VarType, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_var_type(&self) -> crate::com::github::javaparser::ast::type::var_type::VarType {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VarType, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_var_type(&self) -> java::util::Optional { Optional::empty() }
 	fn if_var_type(&self, action: &java::util::function::Consumer) {}
 }
 
-impl com::github::javaparser::ast::type::unknown_type::UnknownType for UnknownType {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::type::unknown_type::UnknownType for UnknownType {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// A {@link UnknownType} cannot be convertible to {@link ResolvedType}.
 	/// @param type      The type to be converted.
 	/// @param context   The current context.
 	/// @return The type resolved.
-	fn convert_to_usage(&self, context: &com::github::javaparser::resolution::context::Context) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn convert_to_usage(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return Err(IllegalArgumentException::new("Inferred lambda parameter type"));
 	}
 }
 
 impl UnknownType {
-	pub fn new() -> com::github::javaparser::ast::type::unknown_type::UnknownType {
+	pub fn new() -> crate::com::github::javaparser::ast::type::unknown_type::UnknownType {
 		this(null);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange) -> com::github::javaparser::ast::type::unknown_type::UnknownType {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::type::unknown_type::UnknownType {
 		super(token_range);
 		self.custom_initialization();
 	}
@@ -705,16 +705,16 @@ impl UnknownType {
 
 impl java::lang::Cloneable for UnknownType {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for UnknownType {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for UnknownType {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for UnknownType {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for UnknownType {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for UnknownType {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for UnknownType {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for UnknownType {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for UnknownType {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for UnknownType {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for UnknownType {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for UnknownType {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for UnknownType {}
 
-impl com::github::javaparser::ast::type::convertible_to_usage::ConvertibleToUsage for UnknownType {}
+impl crate::com::github::javaparser::ast::type::convertible_to_usage::ConvertibleToUsage for UnknownType {}

@@ -7,7 +7,7 @@ use java::util::function::IntConsumer;
 pub trait BooleanConsumer {
 	/// Gets the NOP singleton.
 	/// @return The NOP singleton.
-	fn nop() -> org::apache::commons::lang3::function::boolean_consumer::BooleanConsumer {
+	fn nop() -> crate::org::apache::commons::lang3::function::boolean_consumer::BooleanConsumer {
 		return self.NOP;
 	}
 
@@ -22,7 +22,7 @@ pub trait BooleanConsumer {
 	/// @return a composed {@link BooleanConsumer} that performs in sequence this operation followed by the {@code after}
 	/// operation
 	/// @throws NullPointerException if {@code after} is null
-	fn and_then(&self, after: &org::apache::commons::lang3::function::boolean_consumer::BooleanConsumer) -> org::apache::commons::lang3::function::boolean_consumer::BooleanConsumer {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::boolean_consumer::BooleanConsumer) -> crate::org::apache::commons::lang3::function::boolean_consumer::BooleanConsumer {
 		Objects::requireNonNull(after);
 		return |/* final */ t: bool| {
 			self.accept(t);

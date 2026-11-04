@@ -5,5 +5,5 @@ use java::util::Optional;
 pub trait NodeWithTokenRange<N> {
 	fn get_token_range(&self) -> java::util::Optional;
 
-	fn set_token_range(&self, range: &com::github::javaparser::token_range::TokenRange) -> N;
+	fn set_token_range(&self, range: &crate::com::github::javaparser::token_range::TokenRange) -> N;
 }

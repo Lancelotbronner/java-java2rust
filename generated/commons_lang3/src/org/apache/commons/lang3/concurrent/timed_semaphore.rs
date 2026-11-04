@@ -104,11 +104,11 @@ impl TimedSemaphore {
 	/// Constructs a new Builder.
 	/// @return a new Builder.
 	/// @since 3.20.0
-	pub fn builder() -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn builder() -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		return Builder::new();
 	}
 
-	fn new(builder: &org::apache::commons::lang3::concurrent::timed_semaphore::Builder) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+	fn new(builder: &crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
 		Validate::inclusive_between(1, Long::MAX_VALUE, builder.period, "Time period must be greater than 0.")?;
 		self.period = builder.period;
 		self.unit = builder.timeUnit;
@@ -125,12 +125,12 @@ impl TimedSemaphore {
 		self.set_limit(builder.limit);
 	}
 
-	pub fn new(time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+	pub fn new(time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
 		this(null, time_period, time_unit, limit);
 	}
 
-	pub fn new(service: &java::util::concurrent::ScheduledExecutorService, time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
-		this(&org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
+	pub fn new(service: &java::util::concurrent::ScheduledExecutorService, time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+		this(&crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
 	}
 
 	/// A future object representing the timer task.
@@ -304,17 +304,17 @@ pub struct Builder {
 }
 
 impl Builder {
-	pub fn new() -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {// empty
 	}
 
-	pub fn get(&self) -> org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+	pub fn get(&self) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
 		return TimedSemaphore::new(self);
 	}
 
 	/// Sets the limit.
 	/// @param limit The limit.
 	/// @return {@code this} instance.
-	pub fn set_limit(&mut self, limit: i32) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn set_limit(&mut self, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		self.limit = limit;
 		return self;
 	}
@@ -322,7 +322,7 @@ impl Builder {
 	/// Sets the time period.
 	/// @param period The time period.
 	/// @return {@code this} instance.
-	pub fn set_period(&mut self, period: i64) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn set_period(&mut self, period: i64) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		self.period = period;
 		return self;
 	}
@@ -330,7 +330,7 @@ impl Builder {
 	/// Sets the executor service.
 	/// @param service The executor service.
 	/// @return {@code this} instance.
-	pub fn set_service(&mut self, service: &java::util::concurrent::ScheduledExecutorService) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn set_service(&mut self, service: &java::util::concurrent::ScheduledExecutorService) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		self.service = service;
 		return self;
 	}
@@ -338,7 +338,7 @@ impl Builder {
 	/// Sets the time unit for the period.
 	/// @param timeUnit The time unit for the period.
 	/// @return {@code this} instance.
-	pub fn set_time_unit(&mut self, time_unit: &java::util::concurrent::TimeUnit) -> org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+	pub fn set_time_unit(&mut self, time_unit: &java::util::concurrent::TimeUnit) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
 		self.timeUnit = time_unit;
 		return self;
 	}

@@ -9,9 +9,9 @@ pub struct ResolvedUnionType {
 }
 
 impl ResolvedUnionType {
-	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
 		if elements.size() < 2 {
-			return Err(IllegalArgumentException::new(format!("An union type should have at least two elements. This has {a0 = elements.size()}")));
+			return Err(IllegalArgumentException::new("An union type should have at least two elements. This has " + elements.size()));
 		}
 		self.elements = LinkedList::new(elements);
 	}
@@ -44,7 +44,7 @@ impl ResolvedUnionType {
 		return String::join(" | ", &self.elements.stream().map(ResolvedType::describe).collect(&Collectors::toList()));
 	}
 
-	pub fn is_assignable_by(&self, other: &com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		return self.elements.stream().allMatch(|e| e.is_assignable_by(other));
 	}
 
@@ -52,7 +52,7 @@ impl ResolvedUnionType {
 		return true;
 	}
 
-	pub fn as_union_type(&self) -> com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+	pub fn as_union_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
 		return self;
 	}
 
@@ -64,4 +64,4 @@ impl ResolvedUnionType {
 	}
 }
 
-impl com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedUnionType {}
+impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedUnionType {}

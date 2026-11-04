@@ -7,20 +7,20 @@ pub struct UnsolvedSymbolException {
 }
 
 impl UnsolvedSymbolException {
-	pub fn new(name: &java::lang::String) -> com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
+	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
 		this(name, null, null);
 	}
 
-	pub fn new(name: &java::lang::String, context: &java::lang::String) -> com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
+	pub fn new(name: &java::lang::String, context: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
 		this(name, context, null);
 	}
 
-	pub fn new(name: &java::lang::String, cause: &java::lang::Throwable) -> com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
+	pub fn new(name: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
 		this(name, null, cause);
 	}
 
-	pub fn new(name: &java::lang::String, context: &java::lang::String, cause: &java::lang::Throwable) -> com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		super(format!("Unsolved symbol{a0 = (if context != null { format!(" in {context}") } else { "" })} : {name}"), cause);
+	pub fn new(name: &java::lang::String, context: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
+		super("Unsolved symbol" + (if context != null { " in " + context } else { "" }) + " : " + name, cause);
 		self.name = name;
 		self.context = context;
 		self.cause = cause;
@@ -31,7 +31,7 @@ impl UnsolvedSymbolException {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("UnsolvedSymbolException{context='{a0 = self.context}', name='{a1 = self.name}', cause='{a2 = self.cause}'}");
+		return "UnsolvedSymbolException{" + "context='" + self.context + "'" + ", name='" + self.name + "'" + ", cause='" + self.cause + "'" + "}";
 	}
 }
 

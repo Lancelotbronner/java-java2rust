@@ -24,7 +24,7 @@ use java::util::Optional;
 struct TypeOwnerStrategy;
 
 impl TypeOwnerStrategy {
-	pub fn detect(&self, node: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	pub fn detect(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Check if this strategy applies
 		let r#type: Type = self.find_type_node(node);
 		if r#type == null {
@@ -39,7 +39,7 @@ impl TypeOwnerStrategy {
 	/// Returns the node itself if it's a Type, or searches ancestors.
 	/// @param node the node to analyze
 	/// @return the Type node, or null if not found or not in a type context
-	fn find_type_node(&self, node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::type::type::Type {
+	fn find_type_node(&self, node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::type::type::Type {
 		if node instanceof Type {
 			return node as Type;
 		}
@@ -64,7 +64,7 @@ impl TypeOwnerStrategy {
 	/// declaration.
 	/// @param type the type node (never null)
 	/// @return the token owner, or the type itself if no owner found
-	fn find_type_owner(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::node::Node {
+	fn find_type_owner(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::node::Node {
 		let mut current: Node = r#type;
 		while current != null {
 			let parent: Node = current.get_parent_node().orElse(null);
@@ -91,7 +91,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_variable_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	fn check_variable_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Local variable declaration
 		if parent instanceof VariableDeclarationExpr {
 			return Optional::of(parent);
@@ -111,7 +111,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_parameter_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	fn check_parameter_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Method/constructor parameter
 		if parent instanceof Parameter {
 			return Optional::of(parent);
@@ -127,7 +127,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_method_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	fn check_method_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Method return type
 		if parent instanceof MethodDeclaration {
 			let method: MethodDeclaration = parent as MethodDeclaration;
@@ -154,7 +154,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_class_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	fn check_class_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Class or interface declaration
 		if parent instanceof ClassOrInterfaceDeclaration {
 			let class_decl: ClassOrInterfaceDeclaration = parent as ClassOrInterfaceDeclaration;
@@ -194,7 +194,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_expression_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	fn check_expression_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Cast expression: (String) obj
 		if parent instanceof CastExpr {
 			let cast: CastExpr = parent as CastExpr;
@@ -227,7 +227,7 @@ impl TypeOwnerStrategy {
 	/// @param parent the potential owner
 	/// @param current the current node in the walk
 	/// @return the owner if this context applies
-	fn check_statement_context(&self, parent: &com::github::javaparser::ast::node::Node, current: &com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	fn check_statement_context(&self, parent: &crate::com::github::javaparser::ast::node::Node, current: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional {
 		// Explicit constructor invocation: this(...), super(...)
 		if parent instanceof ExplicitConstructorInvocationStmt {
 			return Optional::of(parent);
@@ -242,7 +242,7 @@ impl TypeOwnerStrategy {
 	/// @param types the list of types to check
 	/// @param node the node to search for
 	/// @return true if node is in the list or is a descendant of a type in the list
-	fn is_in_type_list(&self, types: &java::util::List, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn is_in_type_list(&self, types: &java::util::List, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		for r#type in types {
 			if r#type.equals(node) || self.is_ancestor_of(r#type, node) {
 				return true;
@@ -255,7 +255,7 @@ impl TypeOwnerStrategy {
 	/// @param potentialAncestor the potential ancestor
 	/// @param node the node to check
 	/// @return true if potentialAncestor is an ancestor of node
-	fn is_ancestor_of(&self, potential_ancestor: &com::github::javaparser::ast::node::Node, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn is_ancestor_of(&self, potential_ancestor: &crate::com::github::javaparser::ast::node::Node, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		let mut current: Node = node.get_parent_node().orElse(null);
 		while current != null {
 			if current.equals(potential_ancestor) {

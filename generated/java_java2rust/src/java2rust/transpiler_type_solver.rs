@@ -7,25 +7,25 @@ use javaparser_core::com::github::javaparser::resolution::model::SymbolReference
 use java::util::HashMap;
 
 pub struct TranspilerTypeSolver {
-	transpiler: java2rust::java_transpiler::JavaTranspiler,
+	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
 	types: java::util::HashMap,
-	parent: com::github::javaparser::resolution::type_solver::TypeSolver,
+	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
 impl TranspilerTypeSolver {
-	pub fn new(transpiler: &java2rust::java_transpiler::JavaTranspiler) -> java2rust::transpiler_type_solver::TranspilerTypeSolver {
+	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> crate::java2rust::transpiler_type_solver::TranspilerTypeSolver {
 		self.transpiler = transpiler;
 	}
 
-	pub fn get_parent(&self) -> com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
 		return self.parent;
 	}
 
-	pub fn set_parent(&mut self, parent: &com::github::javaparser::resolution::type_solver::TypeSolver) {
+	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) {
 		self.parent = parent;
 	}
 
-	pub fn try_to_solve_type(&self, name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let result: SymbolReference<ResolvedReferenceTypeDeclaration> = self.types.get(name);
 		if result == null {
 			return self.UNSOLVED;
@@ -33,7 +33,7 @@ impl TranspilerTypeSolver {
 		return result;
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let id: String = "%s.%s".formatted(qualified_module_name, simple_type_name);
 		return self.try_to_solve_type(id);
 	}
@@ -51,7 +51,7 @@ impl TranspilerTypeSolver {
 		}
 	}
 
-	fn visit(&self, node: &com::github::javaparser::ast::node::Node) {
+	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
 		if node instanceof TypeDeclaration<?> {
 			let resolved: ResolvedReferenceTypeDeclaration = td.resolve();
 			self.types.put(&resolved.get_id(), &SymbolReference::solved(resolved));
@@ -60,6 +60,6 @@ impl TranspilerTypeSolver {
 	}
 }
 
-impl com::github::javaparser::resolution::type_solver::TypeSolver for TranspilerTypeSolver {}
+impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for TranspilerTypeSolver {}
 
-static UNSOLVED: com::github::javaparser::resolution::model::symbol_reference::SymbolReference = SymbolReference::unsolved();
+static UNSOLVED: javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference = SymbolReference::unsolved();

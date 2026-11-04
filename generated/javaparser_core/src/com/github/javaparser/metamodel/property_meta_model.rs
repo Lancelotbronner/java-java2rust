@@ -6,7 +6,7 @@ use java::util::Optional;
 
 /// Meta-data about a property of a node in the AST.
 pub struct PropertyMetaModel {
-	containing_node_meta_model: com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel,
+	containing_node_meta_model: crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel,
 	name: java::lang::String,
 	r#type: java::lang::Class,
 	node_reference: java::util::Optional,
@@ -17,7 +17,7 @@ pub struct PropertyMetaModel {
 }
 
 impl PropertyMetaModel {
-	pub fn new(containing_node_meta_model: &com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel, name: &java::lang::String, r#type: &java::lang::Class, node_reference: &java::util::Optional, is_optional: bool, is_non_empty: bool, is_node_list: bool, has_wildcard: bool) -> com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel {
+	pub fn new(containing_node_meta_model: &crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel, name: &java::lang::String, r#type: &java::lang::Class, node_reference: &java::util::Optional, is_optional: bool, is_non_empty: bool, is_node_list: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel {
 		self.containingNodeMetaModel = containing_node_meta_model;
 		self.name = name;
 		self.type = r#type;
@@ -40,16 +40,16 @@ impl PropertyMetaModel {
 
 	/// @return the name used in the AST for the setter
 	pub fn get_setter_method_name(&self) -> java::lang::String {
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::setter_name(self.name);
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::setter_name(self.name);
 	}
 
 	/// @return the name used in the AST for the getter
 	pub fn get_getter_method_name(&self) -> java::lang::String {
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::getter_name(self.r#type, self.name);
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::getter_name(self.r#type, self.name);
 	}
 
 	/// @return the NodeMetaModel that "has" this property.
-	pub fn get_containing_node_meta_model(&self) -> com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
+	pub fn get_containing_node_meta_model(&self) -> crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
 		return self.containing_node_meta_model;
 	}
 
@@ -99,7 +99,7 @@ impl PropertyMetaModel {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("({a0 = self.get_type_name()})\t{a1 = self.containing_node_meta_model}#{a2 = self.name}");
+		return "(" + self.get_type_name() + ")\t" + self.containing_node_meta_model + "#" + self.name;
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
@@ -128,7 +128,7 @@ impl PropertyMetaModel {
 	/// @return the type of a single element of this property, so no Optional or NodeList.
 	pub fn get_type_name_generified(&self) -> java::lang::String {
 		if self.has_wildcard {
-			return format!("{a0 = self.get_type_name()}<?>");
+			return self.get_type_name() + "<?>";
 		}
 		return self.get_type_name();
 	}
@@ -141,7 +141,7 @@ impl PropertyMetaModel {
 	/// @return the type that is returned from getters in the AST.
 	pub fn get_type_name_for_getter(&self) -> java::lang::String {
 		if self.is_optional {
-			return format!("Optional<{a0 = self.get_type_name_for_setter()}>");
+			return "Optional<" + self.get_type_name_for_setter() + ">";
 		}
 		return self.get_type_name_for_setter();
 	}
@@ -149,7 +149,7 @@ impl PropertyMetaModel {
 	/// @return the type that is passed to setters in the AST.
 	pub fn get_type_name_for_setter(&self) -> java::lang::String {
 		if self.is_node_list {
-			return format!("NodeList<{a0 = self.get_type_name_generified()}>");
+			return "NodeList<" + self.get_type_name_generified() + ">";
 		}
 		return self.get_type_name_generified();
 	}
@@ -161,7 +161,7 @@ impl PropertyMetaModel {
 
 	/// The name of the field in the containing BaseNodeMetaModel for this property meta model.
 	pub fn get_meta_model_field_name(&self) -> java::lang::String {
-		return format!("{a0 = self.get_name()}PropertyMetaModel");
+		return self.get_name() + "PropertyMetaModel";
 	}
 
 	/// @return is this property an attribute, meaning: not a node?
@@ -171,7 +171,7 @@ impl PropertyMetaModel {
 
 	/// Introspects the node to get the value from this field.
 	/// Note that an optional empty field will return null here.
-	pub fn get_value(&self, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		let r0 = 'try0: {
 			{
 				let mut c: Class<?> = node.getClass();

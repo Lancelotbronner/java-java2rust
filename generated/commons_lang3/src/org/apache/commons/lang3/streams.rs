@@ -80,8 +80,8 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by
 	/// converting the stream.
-	pub fn stream<O>(stream: &java::util::Collection) -> org::apache::commons::lang3::streams::FailableStream {
-		return org::apache::commons::lang3::streams::Streams::stream(&stream.stream());
+	pub fn stream<O>(stream: &java::util::Collection) -> crate::org::apache::commons::lang3::streams::FailableStream {
+		return crate::org::apache::commons::lang3::streams::Streams::stream(&stream.stream());
 	}
 
 	/// Converts the given {@link Stream stream} into a {@link FailableStream}.
@@ -120,7 +120,7 @@ impl Streams {
 	/// @param stream The stream, which is being converted.
 	/// @return The {@link FailableStream}, which has been created by
 	/// converting the stream.
-	pub fn stream<O>(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn stream<O>(stream: &java::util::stream::Stream) -> crate::org::apache::commons::lang3::streams::FailableStream {
 		return FailableStream::new(stream);
 	}
 
@@ -134,7 +134,7 @@ impl Streams {
 		return ArrayCollector::new(element_type);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::streams::Streams {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::streams::Streams {// empty
 	}
 }
 
@@ -146,7 +146,7 @@ pub struct ArrayCollector<O> {
 }
 
 impl<O> ArrayCollector {
-	pub fn new(element_type: &java::lang::Class) -> org::apache::commons::lang3::streams::ArrayCollector {
+	pub fn new(element_type: &java::lang::Class) -> crate::org::apache::commons::lang3::streams::ArrayCollector {
 		self.elementType = element_type;
 	}
 
@@ -188,7 +188,7 @@ pub struct FailableStream<O> {
 }
 
 impl<O> FailableStream {
-	pub fn new(stream: &java::util::stream::Stream) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn new(stream: &java::util::stream::Stream) -> crate::org::apache::commons::lang3::streams::FailableStream {
 		self.stream = stream;
 	}
 
@@ -210,7 +210,7 @@ impl<O> FailableStream {
 	/// elements of this stream.
 	/// @return {@code true} If either all elements of the stream match the
 	/// provided predicate or the stream is empty, otherwise {@code false}.
-	pub fn all_match(&self, predicate: &org::apache::commons::lang3::functions::FailablePredicate) -> bool {
+	pub fn all_match(&self, predicate: &crate::org::apache::commons::lang3::functions::FailablePredicate) -> bool {
 		self.assert_not_terminated()?;
 		return self.stream().allMatch(&Functions::as_predicate(predicate));
 	}
@@ -229,7 +229,7 @@ impl<O> FailableStream {
 	/// elements of this stream.
 	/// @return {@code true} if any elements of the stream match the provided
 	/// predicate, otherwise {@code false}.
-	pub fn any_match(&self, predicate: &org::apache::commons::lang3::functions::FailablePredicate) -> bool {
+	pub fn any_match(&self, predicate: &crate::org::apache::commons::lang3::functions::FailablePredicate) -> bool {
 		self.assert_not_terminated()?;
 		return self.stream().anyMatch(&Functions::as_predicate(predicate));
 	}
@@ -357,7 +357,7 @@ impl<O> FailableStream {
 	/// @param predicate a non-interfering, stateless predicate to apply to each
 	/// element to determine if it should be included.
 	/// @return the new stream.
-	pub fn filter(&mut self, predicate: &org::apache::commons::lang3::functions::FailablePredicate) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn filter(&mut self, predicate: &crate::org::apache::commons::lang3::functions::FailablePredicate) -> crate::org::apache::commons::lang3::streams::FailableStream {
 		self.assert_not_terminated()?;
 		self.stream = self.stream.filter(&Functions::as_predicate(predicate));
 		return self;
@@ -377,7 +377,7 @@ impl<O> FailableStream {
 	/// responsible for providing the required synchronization.
 	/// </p>
 	/// @param action a non-interfering action to perform on the elements.
-	pub fn for_each(&mut self, action: &org::apache::commons::lang3::functions::FailableConsumer) /* thrown(java.lang.RuntimeException) */ {
+	pub fn for_each(&mut self, action: &crate::org::apache::commons::lang3::functions::FailableConsumer) /* thrown(java.lang.RuntimeException) */ {
 		self.make_terminated();
 		self.stream().forEach(&Functions::as_consumer(action)?);
 	}
@@ -397,7 +397,7 @@ impl<O> FailableStream {
 	/// @param <R> The element type of the new stream.
 	/// @param mapper A non-interfering, stateless function to apply to each element.
 	/// @return the new stream.
-	pub fn map<R>(&self, mapper: &org::apache::commons::lang3::functions::FailableFunction) -> org::apache::commons::lang3::streams::FailableStream {
+	pub fn map<R>(&self, mapper: &crate::org::apache::commons::lang3::functions::FailableFunction) -> crate::org::apache::commons::lang3::streams::FailableStream {
 		self.assert_not_terminated()?;
 		return FailableStream::new(&self.stream.map(&Functions::as_function(mapper)?));
 	}

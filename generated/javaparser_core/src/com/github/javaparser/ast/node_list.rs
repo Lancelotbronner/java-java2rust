@@ -21,20 +21,20 @@ use java::util::stream::Stream;
 /// @param <N> the type of nodes contained.
 pub struct NodeList<N> {
 	inner_list: java::util::List,
-	parent_node: com::github::javaparser::ast::node::Node,
+	parent_node: crate::com::github::javaparser::ast::node::Node,
 	observers: java::util::List,
 }
 
 impl<N> NodeList {
-	pub fn new() -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn new() -> crate::com::github::javaparser::ast::node_list::NodeList {
 		self.parent_node = null;
 	}
 
-	pub fn new(n: &java::util::Collection) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn new(n: &java::util::Collection) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		self.add_all(n);
 	}
 
-	pub fn new(n: &[N]) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn new(n: &[N]) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		self.add_all(&Arrays::asList(n));
 	}
 
@@ -51,7 +51,7 @@ impl<N> NodeList {
 		self.set_as_parent_node_of(node);
 	}
 
-	pub fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	pub fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		let index: i32 = self.inner_list.indexOf(node);
 		if index != -1 {
 			self.notify_element_removed(index, node);
@@ -68,19 +68,19 @@ impl<N> NodeList {
 		return self.remove(self.inner_list.size() - 1);
 	}
 
-	pub fn node_list<X>(nodes: &[X]) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn node_list<X>(nodes: &[X]) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		/* final */ let node_list: NodeList<X> = NodeList::new();
 		Collections::addAll(node_list, nodes);
 		return node_list;
 	}
 
-	pub fn node_list<X>(nodes: &java::util::Collection) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn node_list<X>(nodes: &java::util::Collection) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		/* final */ let node_list: NodeList<X> = NodeList::new();
 		node_list.add_all(nodes);
 		return node_list;
 	}
 
-	pub fn node_list<X>(nodes: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn node_list<X>(nodes: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		/* final */ let node_list: NodeList<X> = NodeList::new();
 		node_list.add_all(nodes);
 		return node_list;
@@ -105,7 +105,7 @@ impl<N> NodeList {
 
 	pub fn set(&self, index: i32, element: N) -> N {
 		if index < 0 || index >= self.inner_list.size() {
-			return Err(IllegalArgumentException::new(format!("Illegal index. The index should be between 0 and {a0 = self.inner_list.size()} excluded. It is instead {index}")));
+			return Err(IllegalArgumentException::new("Illegal index. The index should be between 0 and " + self.inner_list.size() + " excluded. It is instead " + index));
 		}
 		if element == self.inner_list.get(index) {
 			return element;
@@ -133,7 +133,7 @@ impl<N> NodeList {
 		self.inner_list.sort(comparator);
 	}
 
-	pub fn add_all(&self, other_list: &com::github::javaparser::ast::node_list::NodeList) {
+	pub fn add_all(&self, other_list: &crate::com::github::javaparser::ast::node_list::NodeList) {
 		for node in other_list {
 			self.add(node);
 		}
@@ -146,20 +146,20 @@ impl<N> NodeList {
 	}
 
 	/// Inserts the node before all other nodes.
-	pub fn add_first(&self, node: N) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn add_first(&self, node: N) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		self.add(0, node);
 		return self;
 	}
 
 	/// Inserts the node after all other nodes. (This is simply an alias for add.)
-	pub fn add_last(&self, node: N) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn add_last(&self, node: N) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		self.add(node);
 		return self;
 	}
 
 	/// Inserts the node after afterThisNode.
 	/// @throws IllegalArgumentException when afterThisNode is not in this list.
-	pub fn add_after(&self, node: N, after_this_node: N) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn add_after(&self, node: N, after_this_node: N) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let i: i32 = self.index_of(after_this_node);
 		if i == -1 {
 			return Err(IllegalArgumentException::new("Can't find node to insert after."));
@@ -170,7 +170,7 @@ impl<N> NodeList {
 
 	/// Inserts the node before beforeThisNode.
 	/// @throws IllegalArgumentException when beforeThisNode is not in this list.
-	pub fn add_before(&self, node: N, before_this_node: N) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn add_before(&self, node: N, before_this_node: N) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let i: i32 = self.index_of(before_this_node);
 		if i == -1 {
 			return Err(IllegalArgumentException::new("Can't find node to insert before."));
@@ -202,21 +202,21 @@ impl<N> NodeList {
 	/// Sets the parentNode
 	/// @param parentNode the parentNode
 	/// @return this, the NodeList
-	pub fn set_parent_node(&mut self, parent_node: &com::github::javaparser::ast::node::Node) -> com::github::javaparser::ast::node_list::NodeList {
+	pub fn set_parent_node(&mut self, parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		self.parent_node = parent_node;
 		self.set_as_parent_node_of(self.inner_list);
 		return self;
 	}
 
-	pub fn get_parent_node_for_children(&self) -> com::github::javaparser::ast::node::Node {
+	pub fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node {
 		return self.parent_node;
 	}
 
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
+	pub fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
 		return v.visit(self, arg);
 	}
 
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) {
+	pub fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) {
 		v.visit(self, arg);
 	}
 
@@ -357,29 +357,29 @@ impl<N> NodeList {
 		return self.inner_list.spliterator();
 	}
 
-	fn notify_element_added(&self, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) {
+	fn notify_element_added(&self, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
 		self.observers.forEach(|o| o.list_change(self, AstObserver::ListChangeType::ADDITION, index, node_added_or_removed));
 	}
 
-	fn notify_element_removed(&self, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) {
+	fn notify_element_removed(&self, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
 		self.observers.forEach(|o| o.list_change(self, AstObserver::ListChangeType::REMOVAL, index, node_added_or_removed));
 	}
 
-	fn notify_element_replaced(&self, index: i32, node_added_or_removed: &com::github::javaparser::ast::node::Node) {
+	fn notify_element_replaced(&self, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
 		self.observers.forEach(|o| o.list_replacement(self, index, &self.get(index), node_added_or_removed));
 	}
 
-	pub fn unregister(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	pub fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		self.observers.remove(observer);
 	}
 
-	pub fn register(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	pub fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		if !self.observers.contains(observer) {
 			self.observers.add(observer);
 		}
 	}
 
-	pub fn is_registered(&self, observer: &com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool {
+	pub fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool {
 		return self.observers.contains(observer);
 	}
 
@@ -420,7 +420,7 @@ impl<N> NodeList {
 		}
 	}
 
-	fn set_as_parent_node_of(&self, child_node: &com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
@@ -441,13 +441,13 @@ impl<N> java::lang::Iterable for NodeList<N> {}
 
 impl<N> java::lang::Iterable for NodeList<N> {}
 
-impl<N> com::github::javaparser::has_parent_node::HasParentNode for NodeList<N> {}
+impl<N> crate::com::github::javaparser::has_parent_node::HasParentNode for NodeList<N> {}
 
-impl<N> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
+impl<N> crate::com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
 
-impl<N> com::github::javaparser::ast::visitor::visitable::Visitable for NodeList<N> {}
+impl<N> crate::com::github::javaparser::ast::visitor::visitable::Visitable for NodeList<N> {}
 
-impl<N> com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
+impl<N> crate::com::github::javaparser::ast::observer::observable::Observable for NodeList<N> {}
 
 struct NodeListIterator {
 	iterator: java::util::ListIterator,
@@ -455,11 +455,11 @@ struct NodeListIterator {
 }
 
 impl NodeListIterator {
-	pub fn new(list: &java::util::List) -> com::github::javaparser::ast::node_list::NodeListIterator {
+	pub fn new(list: &java::util::List) -> crate::com::github::javaparser::ast::node_list::NodeListIterator {
 		self.iterator = list.listIterator();
 	}
 
-	pub fn new(list: &java::util::List, index: i32) -> com::github::javaparser::ast::node_list::NodeListIterator {
+	pub fn new(list: &java::util::List, index: i32) -> crate::com::github::javaparser::ast::node_list::NodeListIterator {
 		self.iterator = list.listIterator(index);
 	}
 
@@ -501,7 +501,7 @@ impl NodeListIterator {
 	pub fn set(&self, n: N) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = inner_list.indexOf(self.current);
 		if index < 0 || index >= inner_list.size() {
-			return Err(IllegalArgumentException::new(format!("Illegal index. The index should be between 0 and {a0 = inner_list.size()} excluded. It is instead {index}")));
+			return Err(IllegalArgumentException::new("Illegal index. The index should be between 0 and " + inner_list.size() + " excluded. It is instead " + index));
 		}
 		if n != inner_list.get(index) {
 			self.notify_element_replaced(index, n);

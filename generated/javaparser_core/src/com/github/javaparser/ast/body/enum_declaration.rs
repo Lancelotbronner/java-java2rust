@@ -19,26 +19,26 @@ use java::util::function::Consumer;
 
 /// The declaration of an enum.<br>{@code enum X { ... }}
 /// @author Julio Vilmar Gesser
-pub trait EnumDeclaration: com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_entries(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_entry(&self, i: i32) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
-	fn set_entry(&self, i: i32, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
-	fn add_entry(&self, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
-	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_entries(&mut self, entries: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
-	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
-	fn add_enum_constant(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+pub trait EnumDeclaration: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_entries(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_entry(&self, i: i32) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+	fn set_entry(&self, i: i32, element: &crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn add_entry(&self, element: &crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn get_implemented_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_entries(&mut self, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn set_implemented_types(&mut self, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn add_enum_constant(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
 }
 
 pub struct EnumDeclaration {
-	annotations: com::github::javaparser::ast::node_list::NodeList,
-	implemented_types: com::github::javaparser::ast::node_list::NodeList,
-	entries: com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	implemented_types: crate::com::github::javaparser::ast::node_list::NodeList,
+	entries: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for EnumDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for EnumDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -151,7 +151,7 @@ impl com::github::javaparser::ast::node::Node for EnumDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -169,7 +169,7 @@ impl com::github::javaparser::ast::node::Node for EnumDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -205,7 +205,7 @@ impl com::github::javaparser::ast::node::Node for EnumDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -224,14 +224,14 @@ impl com::github::javaparser::ast::node::Node for EnumDeclaration {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.accept(CloneVisitor::new(), null) as EnumDeclaration }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel { JavaParserMetaModel::enumDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.accept(CloneVisitor::new(), null) as EnumDeclaration }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel { JavaParserMetaModel::enumDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -314,10 +314,10 @@ impl com::github::javaparser::ast::node::Node for EnumDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for EnumDeclaration {
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration for EnumDeclaration {
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self as T;
 		}
@@ -330,46 +330,46 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for E
 		return self as T;
 	}
 	fn is_annotation_declaration(&self) -> bool { false }
-	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_annotation_member_declaration(&self) -> bool { false }
-	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_member_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_callable_declaration(&self) -> bool { false }
-	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_callable_declaration(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_or_interface_declaration(&self) -> bool { false }
-	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_class_or_interface_declaration(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_constructor_declaration(&self) -> bool { false }
-	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_compact_constructor_declaration(&self) -> bool { false }
-	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_compact_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_constant_declaration(&self) -> bool { false }
-	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_constant_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_declaration(&self) -> bool { true }
-	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self }
+	fn as_enum_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self }
 	fn is_field_declaration(&self) -> bool { false }
-	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_field_declaration(&self) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_initializer_declaration(&self) -> bool { false }
-	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_initializer_declaration(&self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_declaration(&self) -> bool { false }
-	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_method_declaration(&self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_declaration(&self)nullnull
 	fn as_type_declaration(&self)nullnull
@@ -398,14 +398,14 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for E
 	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_type_declaration(&self)nullnull
 	fn is_record_declaration(&self) -> bool { false }
-	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_record_declaration(&self) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
-impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for EnumDeclaration {
+impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration for EnumDeclaration {
 	/// Adds the given declaration to the specified type.
 	/// @param decl member declaration
 	fn add_member(&self, decl: null)nullnull
@@ -432,25 +432,25 @@ impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for E
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_nested_type(&self)nullnull
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedEnumDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedEnumDeclaration.class) }
 }
 
-impl com::github::javaparser::ast::body::enum_declaration::EnumDeclaration for EnumDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_entries(&self) -> com::github::javaparser::ast::node_list::NodeList { self.entries }
-	fn get_entry(&self, i: i32) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration { self.get_entries().get(i) }
-	fn set_entry(&self, i: i32, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+impl crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration for EnumDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_entries(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.entries }
+	fn get_entry(&self, i: i32) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration { self.get_entries().get(i) }
+	fn set_entry(&self, i: i32, element: &crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		self.get_entries().set(i, element)?;
 		return self;
 	}
-	fn add_entry(&self, element: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	fn add_entry(&self, element: &crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		self.get_entries().add(element);
 		return self;
 	}
-	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.implemented_types }
-	fn set_entries(&mut self, entries: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(entries)?;
+	fn get_implemented_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.implemented_types }
+	fn set_entries(&mut self, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(entries)?;
 		if entries == self.entries {
 			return self;
 		}
@@ -462,8 +462,8 @@ impl com::github::javaparser::ast::body::enum_declaration::EnumDeclaration for E
 		self.set_as_parent_node_of(entries);
 		return self;
 	}
-	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
+	fn set_implemented_types(&mut self, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
 		if implemented_types == self.implementedTypes {
 			return self;
 		}
@@ -475,8 +475,8 @@ impl com::github::javaparser::ast::body::enum_declaration::EnumDeclaration for E
 		self.set_as_parent_node_of(implemented_types);
 		return self;
 	}
-	fn add_enum_constant(&self, name: &java::lang::String) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
+	fn add_enum_constant(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
 		let enum_constant: EnumConstantDeclaration = EnumConstantDeclaration::new(name);
 		self.get_entries().add(enum_constant);
 		return enum_constant;
@@ -484,19 +484,19 @@ impl com::github::javaparser::ast::body::enum_declaration::EnumDeclaration for E
 }
 
 impl EnumDeclaration {
-	pub fn new() -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	pub fn new() -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &com::github::javaparser::ast::node_list::NodeList, entries: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, entries: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		this(null, modifiers, annotations, name, implemented_types, entries, members);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &com::github::javaparser::ast::node_list::NodeList, entries: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, entries: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		super(token_range, modifiers, annotations, name, members);
 		self.set_implemented_types(implemented_types);
 		self.set_entries(entries);
@@ -504,46 +504,46 @@ impl EnumDeclaration {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_implements::NodeWithImplements for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_implements::NodeWithImplements for EnumDeclaration {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for EnumDeclaration {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for EnumDeclaration {}
 
 impl java::lang::Cloneable for EnumDeclaration {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for EnumDeclaration {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for EnumDeclaration {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for EnumDeclaration {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for EnumDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for EnumDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for EnumDeclaration {}

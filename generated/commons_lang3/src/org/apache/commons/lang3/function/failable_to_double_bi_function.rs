@@ -11,7 +11,7 @@ pub trait FailableToDoubleBiFunction<T, U, E: java::lang::Throwable> {
 	/// @param <U> the type of the second argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_to_double_bi_function::FailableToDoubleBiFunction {
+	fn nop<T, U, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_to_double_bi_function::FailableToDoubleBiFunction {
 		return self.NOP;
 	}
 

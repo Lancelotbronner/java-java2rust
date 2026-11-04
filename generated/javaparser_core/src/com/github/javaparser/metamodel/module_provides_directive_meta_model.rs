@@ -18,12 +18,12 @@ pub struct ModuleProvidesDirectiveMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	name_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	with_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	with_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ModuleProvidesDirectiveMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::module_provides_directive_meta_model::ModuleProvidesDirectiveMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_provides_directive_meta_model::ModuleProvidesDirectiveMetaModel {
 		super(super_base_node_meta_model, ModuleProvidesDirective.class, "ModuleProvidesDirective", "com.github.javaparser.ast.modules", false, false);
 	}
 }

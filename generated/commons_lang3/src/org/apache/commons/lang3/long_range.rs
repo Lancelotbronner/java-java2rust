@@ -15,7 +15,7 @@ pub trait LongRange {
 
 pub struct LongRange;
 
-impl org::apache::commons::lang3::range::Range for LongRange {
+impl crate::org::apache::commons::lang3::range::Range for LongRange {
 	/// Checks whether the specified element occurs within this range.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
@@ -129,7 +129,7 @@ impl org::apache::commons::lang3::range::Range for LongRange {
 	fn to_string(&mut self)nullnull
 }
 
-impl org::apache::commons::lang3::long_range::LongRange for LongRange {
+impl crate::org::apache::commons::lang3::long_range::LongRange for LongRange {
 	/// Returns a sequential ordered {@code LongStream} from {@link #getMinimum()} (inclusive) to {@link #getMaximum()} (inclusive) by an incremental step of
 	/// {@code 1}.
 	/// @return a sequential {@code LongStream} for the range of {@code long} elements
@@ -150,8 +150,8 @@ impl LongRange {
 	/// @param fromInclusive the first value that defines the edge of the range, inclusive.
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
-	pub fn of(from_inclusive: i64, to_inclusive: i64) -> org::apache::commons::lang3::long_range::LongRange {
-		return org::apache::commons::lang3::long_range::LongRange::of(&Long::valueOf(from_inclusive), &Long::valueOf(to_inclusive));
+	pub fn of(from_inclusive: i64, to_inclusive: i64) -> crate::org::apache::commons::lang3::long_range::LongRange {
+		return crate::org::apache::commons::lang3::long_range::LongRange::of(&Long::valueOf(from_inclusive), &Long::valueOf(to_inclusive));
 	}
 
 	/// Creates a closed range with the specified minimum and maximum values (both inclusive).
@@ -165,11 +165,11 @@ impl LongRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: &java::lang::Long, to_inclusive: &java::lang::Long) -> org::apache::commons::lang3::long_range::LongRange {
+	pub fn of(from_inclusive: &java::lang::Long, to_inclusive: &java::lang::Long) -> crate::org::apache::commons::lang3::long_range::LongRange {
 		return LongRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: &java::lang::Long, number2: &java::lang::Long) -> org::apache::commons::lang3::long_range::LongRange {
+	fn new(number1: &java::lang::Long, number2: &java::lang::Long) -> crate::org::apache::commons::lang3::long_range::LongRange {
 		super(number1, number2, null);
 	}
 }

@@ -23,7 +23,7 @@ impl<L, M, R> Triple {
 	/// @param <R> the right element type.
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
-	pub fn empty_array<L, M, R>() -> &[org::apache::commons::lang3::tuple::triple::Triple] {
+	pub fn empty_array<L, M, R>() -> &[crate::org::apache::commons::lang3::tuple::triple::Triple] {
 		return self.EMPTY_ARRAY as [Triple<L, M, R>; _];
 	}
 
@@ -35,7 +35,7 @@ impl<L, M, R> Triple {
 	/// @param middle the middle element, may be null.
 	/// @param right  the right element, may be null.
 	/// @return an immutable triple formed from the three parameters, not null.
-	pub fn of<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::triple::Triple {
+	pub fn of<L, M, R>(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::triple::Triple {
 		return ImmutableTriple::of(left, middle, right);
 	}
 
@@ -49,11 +49,11 @@ impl<L, M, R> Triple {
 	/// @return an immutable triple formed from the three parameters, not null.
 	/// @throws NullPointerException if any input is null.
 	/// @since 3.13.0
-	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> org::apache::commons::lang3::tuple::triple::Triple {
+	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::triple::Triple {
 		return ImmutableTriple::of_non_null(left, middle, right);
 	}
 
-	pub fn new() -> org::apache::commons::lang3::tuple::triple::Triple {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::triple::Triple {// empty
 	}
 
 	/// Compares the triple based on the left element, followed by the middle element,
@@ -61,7 +61,7 @@ impl<L, M, R> Triple {
 	/// The types must be {@link Comparable}.
 	/// @param other  the other triple, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::tuple::triple::Triple) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::tuple::triple::Triple) -> i32 {
 		return CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_middle(), &other.get_middle()).append(&self.get_right(), &other.get_right()).to_comparison();
 	}
 
@@ -104,7 +104,7 @@ impl<L, M, R> Triple {
 	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
 	/// @return a string describing this object, not null.
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("({a0 = self.get_left()},{a1 = self.get_middle()},{a2 = self.get_right()})");
+		return "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")";
 	}
 
 	/// Formats the receiver using the given format.
@@ -123,4 +123,4 @@ impl<L, M, R> java::lang::Comparable for Triple<L, M, R> {}
 
 impl<L, M, R> java::io::Serializable for Triple<L, M, R> {}
 
-pub static EMPTY_ARRAY: &[org::apache::commons::lang3::tuple::triple::Triple] = ;
+pub static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::tuple::triple::Triple] = ;

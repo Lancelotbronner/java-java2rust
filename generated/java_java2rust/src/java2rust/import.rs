@@ -6,7 +6,7 @@ pub struct Import {
 }
 
 impl Import {
-	pub fn new(import_string: &java::lang::String, static_import: bool, wildcard_import: bool) -> java2rust::import::Import {
+	pub fn new(import_string: &java::lang::String, static_import: bool, wildcard_import: bool) -> crate::java2rust::import::Import {
 		self.importString = import_string;
 		self.staticImport = static_import;
 		self.wildcardImport = wildcard_import;

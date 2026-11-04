@@ -4,7 +4,7 @@ use crate::com::github::javaparser::printer::SourcePrinter;
 pub struct CsmUnindent;
 
 impl CsmUnindent {
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.IllegalStateException) */ {
 		printer.unindent()?;
 	}
 
@@ -17,4 +17,4 @@ impl CsmUnindent {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmUnindent {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmUnindent {}

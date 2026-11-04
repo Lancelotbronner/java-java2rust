@@ -9,12 +9,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayCreationLevelMetaModel {
-	annotations_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	dimension_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	dimension_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ArrayCreationLevelMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel {
 		super(super_base_node_meta_model, ArrayCreationLevel.class, "ArrayCreationLevel", "com.github.javaparser.ast", false, false);
 	}
 }

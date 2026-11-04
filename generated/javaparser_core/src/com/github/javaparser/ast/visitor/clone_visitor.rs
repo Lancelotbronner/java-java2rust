@@ -15,7 +15,7 @@ use java::util::Optional;
 pub struct CloneVisitor;
 
 impl CloneVisitor {
-	pub fn visit(&self, n: &com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let imports: NodeList<ImportDeclaration> = self.clone_list(&n.get_imports(), arg);
 		let module: ModuleDeclaration = self.clone_node(&n.get_module(), arg);
 		let package_declaration: PackageDeclaration = self.clone_node(&n.get_package_declaration(), arg);
@@ -29,7 +29,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::package_declaration::PackageDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -40,7 +40,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::type_parameter::TypeParameter, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let type_bound: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_type_bound(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
@@ -52,7 +52,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::line_comment::LineComment, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::comments::line_comment::LineComment, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: LineComment = LineComment::new(&n.get_token_range().orElse(null), &n.get_content());
 		r.set_comment(comment)?;
@@ -61,7 +61,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::block_comment::BlockComment, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::comments::block_comment::BlockComment, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: BlockComment = BlockComment::new(&n.get_token_range().orElse(null), &n.get_content());
 		r.set_comment(comment)?;
@@ -70,7 +70,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let extended_types: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_extended_types(), arg);
 		let implemented_types: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_implemented_types(), arg);
 		let permitted_types: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_permitted_types(), arg);
@@ -87,7 +87,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let entries: NodeList<EnumConstantDeclaration> = self.clone_list(&n.get_entries(), arg);
 		let implemented_types: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_implemented_types(), arg);
 		let members: NodeList<BodyDeclaration<?>> = self.clone_list(&n.get_members(), arg);
@@ -102,7 +102,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let arguments: NodeList<Expression> = self.clone_list(&n.get_arguments(), arg);
 		let class_body: NodeList<BodyDeclaration<?>> = self.clone_list(&n.get_class_body(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
@@ -115,7 +115,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let members: NodeList<BodyDeclaration<?>> = self.clone_list(&n.get_members(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
@@ -128,7 +128,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let default_value: Expression = self.clone_node(&n.get_default_value(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
@@ -142,7 +142,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::field_declaration::FieldDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let variables: NodeList<VariableDeclarator> = self.clone_list(&n.get_variables(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
@@ -154,7 +154,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let initializer: Expression = self.clone_node(&n.get_initializer(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
@@ -166,7 +166,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: BlockStmt = self.clone_node(&n.get_body(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
@@ -183,7 +183,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::method_declaration::MethodDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: BlockStmt = self.clone_node(&n.get_body(), arg);
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
@@ -201,7 +201,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::parameter::Parameter, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::parameter::Parameter, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
@@ -215,7 +215,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: BlockStmt = self.clone_node(&n.get_body(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -226,7 +226,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: TraditionalJavadocComment = TraditionalJavadocComment::new(&n.get_token_range().orElse(null), &n.get_content());
 		r.set_comment(comment)?;
@@ -235,7 +235,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let scope: ClassOrInterfaceType = self.clone_node(&n.get_scope(), arg);
 		let type_arguments: NodeList<Type> = self.clone_list(&n.get_type_arguments().orElse(null), arg);
@@ -248,7 +248,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: PrimitiveType = PrimitiveType::new(&n.get_token_range().orElse(null), &n.get_type(), annotations);
@@ -258,7 +258,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::array_type::ArrayType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let component_type: Type = self.clone_node(&n.get_component_type(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -269,7 +269,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::array_creation_level::ArrayCreationLevel, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let dimension: Expression = self.clone_node(&n.get_dimension(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -280,7 +280,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::intersection_type::IntersectionType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let elements: NodeList<ReferenceType> = self.clone_list(&n.get_elements(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -291,7 +291,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::union_type::UnionType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let elements: NodeList<ReferenceType> = self.clone_list(&n.get_elements(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -302,7 +302,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::void_type::VoidType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: VoidType = VoidType::new(&n.get_token_range().orElse(null));
@@ -312,7 +312,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::wildcard_type::WildcardType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let extended_type: ReferenceType = self.clone_node(&n.get_extended_type(), arg);
 		let super_type: ReferenceType = self.clone_node(&n.get_super_type(), arg);
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
@@ -324,7 +324,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::unknown_type::UnknownType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: UnknownType = UnknownType::new(&n.get_token_range().orElse(null));
@@ -334,7 +334,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let index: Expression = self.clone_node(&n.get_index(), arg);
 		let name: Expression = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -345,7 +345,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let element_type: Type = self.clone_node(&n.get_element_type(), arg);
 		let initializer: ArrayInitializerExpr = self.clone_node(&n.get_initializer(), arg);
 		let levels: NodeList<ArrayCreationLevel> = self.clone_list(&n.get_levels(), arg);
@@ -357,7 +357,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let values: NodeList<Expression> = self.clone_list(&n.get_values(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ArrayInitializerExpr = ArrayInitializerExpr::new(&n.get_token_range().orElse(null), values);
@@ -367,7 +367,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let target: Expression = self.clone_node(&n.get_target(), arg);
 		let value: Expression = self.clone_node(&n.get_value(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -378,7 +378,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let left: Expression = self.clone_node(&n.get_left(), arg);
 		let right: Expression = self.clone_node(&n.get_right(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -389,7 +389,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::cast_expr::CastExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::cast_expr::CastExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -400,7 +400,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::class_expr::ClassExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::class_expr::ClassExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ClassExpr = ClassExpr::new(&n.get_token_range().orElse(null), r#type);
@@ -410,7 +410,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let condition: Expression = self.clone_node(&n.get_condition(), arg);
 		let else_expr: Expression = self.clone_node(&n.get_else_expr(), arg);
 		let then_expr: Expression = self.clone_node(&n.get_then_expr(), arg);
@@ -422,7 +422,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let inner: Expression = self.clone_node(&n.get_inner(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: EnclosedExpr = EnclosedExpr::new(&n.get_token_range().orElse(null), inner);
@@ -432,7 +432,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let scope: Expression = self.clone_node(&n.get_scope(), arg);
 		let type_arguments: NodeList<Type> = self.clone_list(&n.get_type_arguments().orElse(null), arg);
@@ -444,7 +444,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let pattern: PatternExpr = self.clone_node(&n.get_pattern(), arg);
 		let r#type: ReferenceType = self.clone_node(&n.get_type(), arg);
@@ -456,7 +456,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: StringLiteralExpr = StringLiteralExpr::new(&n.get_token_range().orElse(null), &n.get_value());
 		r.set_comment(comment)?;
@@ -465,7 +465,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: IntegerLiteralExpr = IntegerLiteralExpr::new(&n.get_token_range().orElse(null), &n.get_value());
 		r.set_comment(comment)?;
@@ -474,7 +474,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: LongLiteralExpr = LongLiteralExpr::new(&n.get_token_range().orElse(null), &n.get_value());
 		r.set_comment(comment)?;
@@ -483,7 +483,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: CharLiteralExpr = CharLiteralExpr::new(&n.get_token_range().orElse(null), &n.get_value());
 		r.set_comment(comment)?;
@@ -492,7 +492,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: DoubleLiteralExpr = DoubleLiteralExpr::new(&n.get_token_range().orElse(null), &n.get_value());
 		r.set_comment(comment)?;
@@ -501,7 +501,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: BooleanLiteralExpr = BooleanLiteralExpr::new(&n.get_token_range().orElse(null), &n.is_value());
 		r.set_comment(comment)?;
@@ -510,7 +510,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: NullLiteralExpr = NullLiteralExpr::new(&n.get_token_range().orElse(null));
 		r.set_comment(comment)?;
@@ -519,7 +519,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let arguments: NodeList<Expression> = self.clone_list(&n.get_arguments(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let scope: Expression = self.clone_node(&n.get_scope(), arg);
@@ -532,7 +532,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::name_expr::NameExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name_expr::NameExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: NameExpr = NameExpr::new(&n.get_token_range().orElse(null), name);
@@ -542,7 +542,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let anonymous_class_body: NodeList<BodyDeclaration<?>> = self.clone_list(&n.get_anonymous_class_body().orElse(null), arg);
 		let arguments: NodeList<Expression> = self.clone_list(&n.get_arguments(), arg);
 		let scope: Expression = self.clone_node(&n.get_scope(), arg);
@@ -556,7 +556,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::name::Name, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let qualifier: Name = self.clone_node(&n.get_qualifier(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: Name = Name::new(&n.get_token_range().orElse(null), qualifier, &n.get_identifier());
@@ -566,7 +566,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::simple_name::SimpleName, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: SimpleName = SimpleName::new(&n.get_token_range().orElse(null), &n.get_identifier());
 		r.set_comment(comment)?;
@@ -575,7 +575,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::this_expr::ThisExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::this_expr::ThisExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let type_name: Name = self.clone_node(&n.get_type_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ThisExpr = ThisExpr::new(&n.get_token_range().orElse(null), type_name);
@@ -585,7 +585,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::super_expr::SuperExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::super_expr::SuperExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let type_name: Name = self.clone_node(&n.get_type_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: SuperExpr = SuperExpr::new(&n.get_token_range().orElse(null), type_name);
@@ -595,7 +595,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::unary_expr::UnaryExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: UnaryExpr = UnaryExpr::new(&n.get_token_range().orElse(null), expression, &n.get_operator());
@@ -605,7 +605,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let variables: NodeList<VariableDeclarator> = self.clone_list(&n.get_variables(), arg);
@@ -617,7 +617,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: MarkerAnnotationExpr = MarkerAnnotationExpr::new(&n.get_token_range().orElse(null), name);
@@ -627,7 +627,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let member_value: Expression = self.clone_node(&n.get_member_value(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -638,7 +638,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let pairs: NodeList<MemberValuePair> = self.clone_list(&n.get_pairs(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -649,7 +649,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::member_value_pair::MemberValuePair, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let value: Expression = self.clone_node(&n.get_value(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -660,7 +660,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let arguments: NodeList<Expression> = self.clone_list(&n.get_arguments(), arg);
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let type_arguments: NodeList<Type> = self.clone_list(&n.get_type_arguments().orElse(null), arg);
@@ -672,7 +672,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let class_declaration: ClassOrInterfaceDeclaration = self.clone_node(&n.get_class_declaration(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: LocalClassDeclarationStmt = LocalClassDeclarationStmt::new(&n.get_token_range().orElse(null), class_declaration);
@@ -682,7 +682,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let record_declaration: RecordDeclaration = self.clone_node(&n.get_record_declaration(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: LocalRecordDeclarationStmt = LocalRecordDeclarationStmt::new(&n.get_token_range().orElse(null), record_declaration);
@@ -692,7 +692,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::assert_stmt::AssertStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let check: Expression = self.clone_node(&n.get_check(), arg);
 		let message: Expression = self.clone_node(&n.get_message(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -703,7 +703,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let statements: NodeList<Statement> = self.clone_list(&n.get_statements(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: BlockStmt = BlockStmt::new(&n.get_token_range().orElse(null), statements);
@@ -713,7 +713,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let label: SimpleName = self.clone_node(&n.get_label(), arg);
 		let statement: Statement = self.clone_node(&n.get_statement(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -724,7 +724,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: EmptyStmt = EmptyStmt::new(&n.get_token_range().orElse(null));
 		r.set_comment(comment)?;
@@ -733,7 +733,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ExpressionStmt = ExpressionStmt::new(&n.get_token_range().orElse(null), expression);
@@ -743,7 +743,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let entries: NodeList<SwitchEntry> = self.clone_list(&n.get_entries(), arg);
 		let selector: Expression = self.clone_node(&n.get_selector(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -754,7 +754,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let guard: Expression = self.clone_node(&n.get_guard(), arg);
 		let labels: NodeList<Expression> = self.clone_list(&n.get_labels(), arg);
 		let statements: NodeList<Statement> = self.clone_list(&n.get_statements(), arg);
@@ -766,7 +766,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::break_stmt::BreakStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let label: SimpleName = self.clone_node(&n.get_label(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: BreakStmt = BreakStmt::new(&n.get_token_range().orElse(null), label);
@@ -776,7 +776,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::return_stmt::ReturnStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ReturnStmt = ReturnStmt::new(&n.get_token_range().orElse(null), expression);
@@ -786,7 +786,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::if_stmt::IfStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let condition: Expression = self.clone_node(&n.get_condition(), arg);
 		let else_stmt: Statement = self.clone_node(&n.get_else_stmt(), arg);
 		let then_stmt: Statement = self.clone_node(&n.get_then_stmt(), arg);
@@ -798,7 +798,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::while_stmt::WhileStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: Statement = self.clone_node(&n.get_body(), arg);
 		let condition: Expression = self.clone_node(&n.get_condition(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -809,7 +809,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let label: SimpleName = self.clone_node(&n.get_label(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ContinueStmt = ContinueStmt::new(&n.get_token_range().orElse(null), label);
@@ -819,7 +819,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::do_stmt::DoStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: Statement = self.clone_node(&n.get_body(), arg);
 		let condition: Expression = self.clone_node(&n.get_condition(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -830,7 +830,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: Statement = self.clone_node(&n.get_body(), arg);
 		let iterable: Expression = self.clone_node(&n.get_iterable(), arg);
 		let variable: VariableDeclarationExpr = self.clone_node(&n.get_variable(), arg);
@@ -842,7 +842,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::for_stmt::ForStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: Statement = self.clone_node(&n.get_body(), arg);
 		let compare: Expression = self.clone_node(&n.get_compare(), arg);
 		let initialization: NodeList<Expression> = self.clone_list(&n.get_initialization(), arg);
@@ -855,7 +855,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ThrowStmt = ThrowStmt::new(&n.get_token_range().orElse(null), expression);
@@ -865,7 +865,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: BlockStmt = self.clone_node(&n.get_body(), arg);
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -876,7 +876,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::try_stmt::TryStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let catch_clauses: NodeList<CatchClause> = self.clone_list(&n.get_catch_clauses(), arg);
 		let finally_block: BlockStmt = self.clone_node(&n.get_finally_block(), arg);
 		let resources: NodeList<Expression> = self.clone_list(&n.get_resources(), arg);
@@ -889,7 +889,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::catch_clause::CatchClause, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: BlockStmt = self.clone_node(&n.get_body(), arg);
 		let parameter: Parameter = self.clone_node(&n.get_parameter(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -900,7 +900,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: Statement = self.clone_node(&n.get_body(), arg);
 		let parameters: NodeList<Parameter> = self.clone_list(&n.get_parameters(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -911,7 +911,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let scope: Expression = self.clone_node(&n.get_scope(), arg);
 		let type_arguments: NodeList<Type> = self.clone_list(&n.get_type_arguments().orElse(null), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -922,7 +922,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_expr::TypeExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::type_expr::TypeExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: TypeExpr = TypeExpr::new(&n.get_token_range().orElse(null), r#type);
@@ -932,7 +932,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let new_nodes: NodeList<Node> = NodeList::new();
 		for node in n {
 			let result_node: Node = (node as Node).accept(self, arg) as Node;
@@ -943,7 +943,7 @@ impl CloneVisitor {
 		return new_nodes;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::import_declaration::ImportDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::node::Node {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::node::Node {
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ImportDeclaration = ImportDeclaration::new(&n.get_token_range().orElse(null), name, &n.is_static(), &n.is_asterisk(), &n.is_module());
@@ -953,7 +953,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let directives: NodeList<ModuleDirective> = self.clone_list(&n.get_directives(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
@@ -965,7 +965,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -998,14 +998,14 @@ impl CloneVisitor {
 		return r as T;
 	}
 
-	fn clone_list<N>(&self, list: &com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Object) -> com::github::javaparser::ast::node_list::NodeList {
+	fn clone_list<N>(&self, list: &crate::com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		if list == null {
 			unimplemented!();
 		}
 		return list.accept(self, arg) as NodeList<N>;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let module_names: NodeList<Name> = self.clone_list(&n.get_module_names(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -1016,7 +1016,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let with: NodeList<Name> = self.clone_list(&n.get_with(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -1027,7 +1027,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: ModuleUsesDirective = ModuleUsesDirective::new(&n.get_token_range().orElse(null), name);
@@ -1037,7 +1037,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let module_names: NodeList<Name> = self.clone_list(&n.get_module_names(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -1048,7 +1048,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: UnparsableStmt = UnparsableStmt::new(&n.get_token_range().orElse(null));
 		r.set_comment(comment)?;
@@ -1057,7 +1057,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let name: Name = self.clone_node(&n.get_name(), arg);
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
@@ -1069,7 +1069,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let annotations: NodeList<AnnotationExpr> = self.clone_list(&n.get_annotations(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: VarType = VarType::new(&n.get_token_range().orElse(null));
@@ -1079,7 +1079,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::modifier::Modifier, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modifier::Modifier, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: Modifier = Modifier::new(&n.get_token_range().orElse(null), &n.get_keyword());
 		r.set_comment(comment)?;
@@ -1088,7 +1088,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let entries: NodeList<SwitchEntry> = self.clone_list(&n.get_entries(), arg);
 		let selector: Expression = self.clone_node(&n.get_selector(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
@@ -1099,13 +1099,13 @@ impl CloneVisitor {
 		return r;
 	}
 
-	fn copy_data(&self, source: &com::github::javaparser::ast::node::Node, destination: &com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalStateException) */ {
+	fn copy_data(&self, source: &crate::com::github::javaparser::ast::node::Node, destination: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalStateException) */ {
 		for data_key in source.get_data_keys() {
 			destination.set_data(data_key, &source.get_data(data_key)?);
 		}
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::stmt::yield_stmt::YieldStmt, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let expression: Expression = self.clone_node(&n.get_expression(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: YieldStmt = YieldStmt::new(&n.get_token_range().orElse(null), expression);
@@ -1115,7 +1115,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: TextBlockLiteralExpr = TextBlockLiteralExpr::new(&n.get_token_range().orElse(null), &n.get_value());
 		r.set_comment(comment)?;
@@ -1124,7 +1124,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
 		let r#type: Type = self.clone_node(&n.get_type(), arg);
@@ -1136,7 +1136,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::record_declaration::RecordDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let implemented_types: NodeList<ClassOrInterfaceType> = self.clone_list(&n.get_implemented_types(), arg);
 		let parameters: NodeList<Parameter> = self.clone_list(&n.get_parameters(), arg);
 		let receiver_parameter: ReceiverParameter = self.clone_node(&n.get_receiver_parameter(), arg);
@@ -1153,7 +1153,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let body: BlockStmt = self.clone_node(&n.get_body(), arg);
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let name: SimpleName = self.clone_node(&n.get_name(), arg);
@@ -1168,7 +1168,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let pattern_list: NodeList<ComponentPatternExpr> = self.clone_list(&n.get_pattern_list(), arg);
 		let r#type: Type = self.clone_node(&n.get_type()?, arg);
@@ -1180,7 +1180,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: MatchAllPatternExpr = MatchAllPatternExpr::new(&n.get_token_range().orElse(null), modifiers);
@@ -1190,7 +1190,7 @@ impl CloneVisitor {
 		return r;
 	}
 
-	pub fn visit(&self, n: &com::github::javaparser::ast::comments::markdown_comment::MarkdownComment, arg: &java::lang::Object) -> com::github::javaparser::ast::visitor::visitable::Visitable {
+	pub fn visit(&self, n: &crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: MarkdownComment = MarkdownComment::new(&n.get_token_range().orElse(null), &n.get_content());
 		r.set_comment(comment)?;
@@ -1200,4 +1200,4 @@ impl CloneVisitor {
 	}
 }
 
-impl com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for CloneVisitor {}
+impl crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for CloneVisitor {}

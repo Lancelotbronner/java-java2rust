@@ -18,12 +18,12 @@ pub struct CatchClauseMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	body_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	parameter_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	parameter_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl CatchClauseMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::catch_clause_meta_model::CatchClauseMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::catch_clause_meta_model::CatchClauseMetaModel {
 		super(super_base_node_meta_model, CatchClause.class, "CatchClause", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

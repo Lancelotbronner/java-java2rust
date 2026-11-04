@@ -12,14 +12,14 @@ impl ClassLoaderUtils {
 	/// @return the system class loader's URLs, if any.
 	/// @since 3.13.0
 	pub fn get_system_u_r_ls() -> &[java::net::URL] {
-		return org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::get_u_r_ls(&ClassLoader::getSystemClassLoader());
+		return crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::get_u_r_ls(&ClassLoader::getSystemClassLoader());
 	}
 
 	/// Gets the current thread's context class loader's URLs, if any.
 	/// @return the current thread's context class loader's URLs, if any.
 	/// @since 3.13.0
 	pub fn get_thread_u_r_ls() -> &[java::net::URL] {
-		return org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::get_u_r_ls(&Thread::currentThread().getContextClassLoader());
+		return crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::get_u_r_ls(&Thread::currentThread().getContextClassLoader());
 	}
 
 	fn get_u_r_ls(cl: &java::lang::ClassLoader) -> &[java::net::URL] {
@@ -31,7 +31,7 @@ impl ClassLoaderUtils {
 	/// @return the formatted string.
 	pub fn to_string(class_loader: &java::lang::ClassLoader) -> java::lang::String {
 		if class_loader instanceof URLClassLoader {
-			return org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::to_string(class_loader as URLClassLoader);
+			return crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils::to_string(class_loader as URLClassLoader);
 		}
 		return Objects::toString(class_loader);
 	}
@@ -43,7 +43,7 @@ impl ClassLoaderUtils {
 		return if class_loader != null { class_loader + Arrays::toString(&class_loader.getURLs()) } else { "null" };
 	}
 
-	pub fn new() -> org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils {// empty
 	}
 }
 

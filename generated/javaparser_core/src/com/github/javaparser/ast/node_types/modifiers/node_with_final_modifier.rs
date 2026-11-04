@@ -3,7 +3,7 @@ use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
 
 /// A node that can be final.
-pub trait NodeWithFinalModifier: com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithFinalModifier: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> {
 	/// @return true, if the modifier {@code final} is explicitly added to this node. If the node is implicitly final
 	/// without an explicit modifier (e.g. records, and components of a record), this method should be overridden.
 	fn is_final(&self) -> bool {

@@ -14,7 +14,7 @@ pub trait FailableFunction<T, R, E: java::lang::Throwable> {
 	/// @param function   the argument to return.
 	/// @return the argument
 	/// @since 3.14.0
-	fn function<T, R, E: java::lang::Throwable>(function: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn function<T, R, E: java::lang::Throwable>(function: &crate::org::apache::commons::lang3::function::failable_function::FailableFunction) -> crate::org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return function;
 	}
 
@@ -22,7 +22,7 @@ pub trait FailableFunction<T, R, E: java::lang::Throwable> {
 	/// @param <T> the type of the input and output objects to the function
 	/// @param <E> The type of thrown exception or error.
 	/// @return a function that always returns its input argument
-	fn identity<T, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn identity<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return |t| t;
 	}
 
@@ -31,7 +31,7 @@ pub trait FailableFunction<T, R, E: java::lang::Throwable> {
 	/// @param <R> Return type.
 	/// @param <E> The type of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, R, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn nop<T, R, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_function::FailableFunction {
 		return self.NOP;
 	}
 
@@ -40,7 +40,7 @@ pub trait FailableFunction<T, R, E: java::lang::Throwable> {
 	/// @return a composed {@link FailableFunction} like {@link Function#andThen(Function)}.
 	/// @param after the operation to perform after this one.
 	/// @throws NullPointerException when {@code after} is null.
-	fn and_then<V>(&self, after: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn and_then<V>(&self, after: &crate::org::apache::commons::lang3::function::failable_function::FailableFunction) -> crate::org::apache::commons::lang3::function::failable_function::FailableFunction {
 		Objects::requireNonNull(after);
 		return |/* final */ t: &T| after.apply(&self.apply(t));
 	}
@@ -57,7 +57,7 @@ pub trait FailableFunction<T, R, E: java::lang::Throwable> {
 	/// @return a composed {@link FailableFunction} like {@link Function#compose(Function)}.
 	/// @throws NullPointerException if before is null.
 	/// @see #andThen(FailableFunction)
-	fn compose<V>(&self, before: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> org::apache::commons::lang3::function::failable_function::FailableFunction {
+	fn compose<V>(&self, before: &crate::org::apache::commons::lang3::function::failable_function::FailableFunction) -> crate::org::apache::commons::lang3::function::failable_function::FailableFunction {
 		Objects::requireNonNull(before);
 		return |/* final */ v: &V| self.apply(&before.apply(v)?)?;
 	}

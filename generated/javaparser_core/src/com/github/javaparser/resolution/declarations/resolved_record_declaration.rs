@@ -7,12 +7,12 @@ use java::util::Optional;
 /// node type, compared to classic class declarations.
 /// @author Federico Tomassetti
 /// @author Johannes Coetzee
-pub trait ResolvedRecordDeclaration: com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
+pub trait ResolvedRecordDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
 	fn is_record(&self) -> bool {
 		return true;
 	}
 
-	fn as_record(&self) -> com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration {
+	fn as_record(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration {
 		return self;
 	}
 

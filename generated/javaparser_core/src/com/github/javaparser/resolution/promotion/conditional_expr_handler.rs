@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::resolution::types::ResolvedType;
 
 pub trait ConditionalExprHandler {
-	fn resolve_type(&self) -> com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn resolve_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 }

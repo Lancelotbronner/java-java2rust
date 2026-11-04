@@ -19,7 +19,7 @@ impl Predicates {
 		return self.TRUE as Predicate<T>;
 	}
 
-	fn new() -> org::apache::commons::lang3::function::predicates::Predicates {// empty
+	fn new() -> crate::org::apache::commons::lang3::function::predicates::Predicates {// empty
 	}
 }
 

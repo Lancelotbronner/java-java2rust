@@ -48,7 +48,7 @@ impl Main {
 		}
 		let mut has_error: bool = false;
 		for dep in maven {
-			System::out.println(format!("=> {dep}"));
+			System::out.println("=> " + dep);
 			let r1 = 'try1: {
 				if let Err(e) = transpiler.add_maven_dependency(dep) {
 					return Err(e);

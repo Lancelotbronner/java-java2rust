@@ -8,10 +8,10 @@ use java::util::List;
 pub struct CsmOrphanCommentsEnding;
 
 impl CsmOrphanCommentsEnding {
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {
 		let everything: List<Node> = LinkedList::new();
 		everything.addAll(&node.get_child_nodes());
-		com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
+		crate::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;
 		}
@@ -31,4 +31,4 @@ impl CsmOrphanCommentsEnding {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmOrphanCommentsEnding {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmOrphanCommentsEnding {}

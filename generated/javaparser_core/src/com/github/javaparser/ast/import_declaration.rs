@@ -17,29 +17,29 @@ use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
 /// <br>{@code import static com.github.javaparser.JavaParser.parse;}
 /// <p>The name does not include the asterisk or the static keyword.</p>
 /// @author Julio Vilmar Gesser
-pub trait ImportDeclaration: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait ImportDeclaration: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// Retrieves the name of the import (.* is not included.)
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name;
 	/// Return if the import ends with "*".
 	fn is_asterisk(&self) -> bool;
 	fn is_module(&self) -> bool;
 	fn is_static(&self) -> bool;
-	fn set_asterisk(&mut self, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
-	fn set_static(&mut self, is_static: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
-	fn set_module(&mut self, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn set_asterisk(&mut self, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn set_static(&mut self, is_static: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn set_module(&mut self, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
 }
 
 pub struct ImportDeclaration {
-	name: com::github::javaparser::ast::expr::name::Name,
+	name: crate::com::github::javaparser::ast::expr::name::Name,
 	is_static: bool,
 	is_asterisk: bool,
 	is_module: bool,
 }
 
-impl com::github::javaparser::ast::node::Node for ImportDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -156,7 +156,7 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -189,14 +189,14 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration { self.accept(CloneVisitor::new(), null) as ImportDeclaration }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel { JavaParserMetaModel::importDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration { self.accept(CloneVisitor::new(), null) as ImportDeclaration }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel { JavaParserMetaModel::importDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -271,16 +271,16 @@ impl com::github::javaparser::ast::node::Node for ImportDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::import_declaration::ImportDeclaration for ImportDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::import_declaration::ImportDeclaration for ImportDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// Retrieves the name of the import (.* is not included.)
-	fn get_name(&self) -> com::github::javaparser::ast::expr::name::Name { self.name }
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::name::Name { self.name }
 	/// Return if the import ends with "*".
 	fn is_asterisk(&self) -> bool { self.is_asterisk }
 	fn is_module(&self) -> bool { self.is_module }
 	fn is_static(&self) -> bool { self.is_static }
-	fn set_asterisk(&mut self, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn set_asterisk(&mut self, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		if is_asterisk == self.isAsterisk {
 			return self;
 		}
@@ -288,8 +288,8 @@ impl com::github::javaparser::ast::import_declaration::ImportDeclaration for Imp
 		self.isAsterisk = is_asterisk;
 		return self;
 	}
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -301,7 +301,7 @@ impl com::github::javaparser::ast::import_declaration::ImportDeclaration for Imp
 		self.set_as_parent_node_of(name);
 		return self;
 	}
-	fn set_static(&mut self, is_static: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn set_static(&mut self, is_static: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		if is_static == self.isStatic {
 			return self;
 		}
@@ -309,7 +309,7 @@ impl com::github::javaparser::ast::import_declaration::ImportDeclaration for Imp
 		self.isStatic = is_static;
 		return self;
 	}
-	fn set_module(&mut self, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn set_module(&mut self, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		if is_module == self.isModule {
 			return self;
 		}
@@ -320,29 +320,29 @@ impl com::github::javaparser::ast::import_declaration::ImportDeclaration for Imp
 }
 
 impl ImportDeclaration {
-	fn new() -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn new() -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		this(null, Name::new(), false, false, false);
 	}
 
-	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		// create an import declaration of the form ‘x.*’.
-		this(null, &com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) }, is_module);
+		this(null, &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) }, is_module);
 	}
 
-	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		// create an import declaration of the form ‘x.*’.
-		this(null, &com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) });
+		this(null, &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) });
 	}
 
-	pub fn new(name: &com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		this(null, name, is_static, is_asterisk, is_module);
 	}
 
-	pub fn new(name: &com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		this(null, name, is_static, is_asterisk);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, name: &com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool, is_module: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		super(token_range);
 		self.set_name(name);
 		self.set_static(is_static);
@@ -351,7 +351,7 @@ impl ImportDeclaration {
 		self.custom_initialization();
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, name: &com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		super(token_range);
 		self.set_name(name);
 		self.set_static(is_static);
@@ -373,28 +373,28 @@ impl ImportDeclaration {
 	/// The name can have a qualifier.
 	/// For example, the java.util.Map class would have a qualifier ‘java.util’ and an identifier ‘name’
 	/// and the qualifier would have a qualifier ‘java’ and an identifier ‘util’ and so on.
-	fn get_name_from_string(name: &mut java::lang::String) -> com::github::javaparser::ast::expr::name::Name {
-		if !com::github::javaparser::ast::import_declaration::ImportDeclaration::is_qualified(name) {
+	fn get_name_from_string(name: &mut java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
+		if !crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::is_qualified(name) {
 			return Name::new(name);
 		}
-		if com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) {
+		if crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) {
 			name = name.substring(0, name.length() - 2);
 		}
 		let last_separator: i32 = name.lastIndexOf(".");
-		return Name::new(&com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(&name.substring(0, last_separator)), &name.substring(last_separator + 1));
+		return Name::new(&crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(&name.substring(0, last_separator)), &name.substring(last_separator + 1));
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ImportDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName for ImportDeclaration {}
 
 impl java::lang::Cloneable for ImportDeclaration {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ImportDeclaration {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ImportDeclaration {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ImportDeclaration {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ImportDeclaration {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ImportDeclaration {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ImportDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ImportDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ImportDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ImportDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ImportDeclaration {}

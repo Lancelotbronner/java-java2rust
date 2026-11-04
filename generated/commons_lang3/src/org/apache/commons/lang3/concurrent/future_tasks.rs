@@ -16,6 +16,6 @@ impl FutureTasks {
 		return future_task;
 	}
 
-	fn new() -> org::apache::commons::lang3::concurrent::future_tasks::FutureTasks {// No instances needed.
+	fn new() -> crate::org::apache::commons::lang3::concurrent::future_tasks::FutureTasks {// No instances needed.
 	}
 }

@@ -12,12 +12,12 @@ pub struct RustParams {
 }
 
 impl RustParams {
-	pub fn new(r#self: &/* Java */ java2rust::RustSelf /**/, java: &java::util::List) -> java2rust::rust_params::RustParams {
+	pub fn new(r#self: &/* Java */ java2rust::RustSelf /**/, java: &java::util::List) -> crate::java2rust::rust_params::RustParams {
 		self.self = r#self;
 		self.params = java.stream().map(RustParam::new).toList();
 	}
 
-	pub fn analyze(&mut self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for param in self.params {
 			param.analyze(transpiler);
 		}
@@ -51,11 +51,11 @@ impl RustParams {
 		self.cache = null;
 	}
 
-	pub fn java(&self, name: &java::lang::String) -> java2rust::rust_param::RustParam {
+	pub fn java(&self, name: &java::lang::String) -> crate::java2rust::rust_param::RustParam {
 		return self.params.stream().filter(|p| Objects::equals(&p.java.get_name_as_string(), name)).findFirst().orElse(null);
 	}
 
-	pub fn java(&self, parameter: &com::github::javaparser::ast::body::parameter::Parameter) -> java2rust::rust_param::RustParam {
+	pub fn java(&self, parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> crate::java2rust::rust_param::RustParam {
 		return self.params.stream().filter(|p| p.java == parameter).findFirst().orElse(null);
 	}
 
@@ -67,4 +67,4 @@ impl RustParams {
 	}
 }
 
-pub static EMPTY: java2rust::rust_params::RustParams = RustParams::new(null, &Collections::emptyList());
+pub static EMPTY: crate::java2rust::rust_params::RustParams = RustParams::new(null, &Collections::emptyList());

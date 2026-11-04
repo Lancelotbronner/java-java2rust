@@ -80,14 +80,14 @@ impl ToStringStyle {
 	/// @param value The object to lookup in the registry.
 	/// @return boolean {@code true} if the registry contains the given object.
 	fn is_registered(value: &java::lang::Object) -> bool {
-		return org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry().containsKey(value);
+		return crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry().containsKey(value);
 	}
 
 	/// Registers the given object. Used by the reflection methods to avoid infinite loops.
 	/// @param value The object to register.
 	fn register(value: &java::lang::Object) {
 		if value != null {
-			org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry().put(value, null);
+			crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry().put(value, null);
 		}
 	}
 
@@ -98,7 +98,7 @@ impl ToStringStyle {
 	/// @param value The object to unregister.
 	fn unregister(value: &java::lang::Object) {
 		if value != null {
-			/* final */ let m: Map<Object, Object> = org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
+			/* final */ let m: Map<Object, Object> = crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
 			m.remove(value);
 			if m.isEmpty() {
 				self.REGISTRY.remove();
@@ -106,7 +106,7 @@ impl ToStringStyle {
 		}
 	}
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::ToStringStyle {}
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {}
 
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
@@ -157,7 +157,7 @@ impl ToStringStyle {
 		} else if self.is_full_detail(full_detail) {
 			.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -184,7 +184,7 @@ impl ToStringStyle {
 		} else if self.is_full_detail(full_detail) {
 			.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -236,9 +236,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -263,9 +263,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -290,9 +290,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			self.append_summary(buffer, field_name, array);
+			.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -349,7 +349,7 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			self.append_detail(buffer, field_name, array);
+			.append_detail(buffer, field_name, array);
 		} else {
 			.append_summary(buffer, field_name, array);
 		}
@@ -361,7 +361,7 @@ impl ToStringStyle {
 	/// @param object the {@link Object} whose name to output.
 	fn append_class_name(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if self.is_use_class_name() && object != null {
-			org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
+			crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
 			if self.is_use_short_class_name() {
 				buffer.append(&self.get_short_class_name(&object.getClass()));
 			} else {
@@ -637,7 +637,7 @@ impl ToStringStyle {
 			self.remove_last_field_separator(buffer);
 		}
 		self.append_content_end(buffer);
-		org::apache::commons::lang3::builder::to_string_style::ToStringStyle::unregister(object);
+		crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::unregister(object);
 	}
 
 	/// Appends to the {@code toString} the field end.
@@ -668,7 +668,7 @@ impl ToStringStyle {
 	/// @param object the {@link Object} whose id to output.
 	fn append_identity_hash_code(&self, buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
 		if self.is_use_identity_hash_code() && object != null {
-			org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
+			crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(object);
 			buffer.append('@');
 			buffer.append(&ObjectUtils::identity_hash_code_hex(object));
 		}
@@ -690,11 +690,11 @@ impl ToStringStyle {
 	/// @param value     the value to add to the {@code toString}, not {@code null}.
 	/// @param detail    output detail or not.
 	fn append_internal(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, detail: bool) {
-		if org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(value instanceof Number || value instanceof Boolean || value instanceof Character) {
+		if crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::is_registered(value) && !(value instanceof Number || value instanceof Boolean || value instanceof Character) {
 			self.append_cyclic_object(buffer, field_name, value);
 			return;
 		}
-		org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(value);
+		crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(value);
 		let r0 = 'try0: {
 			if value instanceof Collection<?> {
 				if detail {
@@ -710,33 +710,33 @@ impl ToStringStyle {
 				}
 			} else if value instanceof [i64; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i64; _]);
+					self.append_detail(buffer, field_name, value as [i64; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i64; _]);
+					self.append_summary(buffer, field_name, value as [i64; _]);
 				}
 			} else if value instanceof [i32; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i32; _]);
+					self.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
 					.append_summary(buffer, field_name, value as [i32; _]);
 				}
 			} else if value instanceof [i16; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [i16; _]);
+					.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
 					.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [i8; _]);
+					.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i8; _]);
+					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
 			} else if value instanceof [char; _] {
 				if detail {
-					self.append_detail(buffer, field_name, value as [char; _]);
+					.append_detail(buffer, field_name, value as [char; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [char; _]);
+					self.append_summary(buffer, field_name, value as [char; _]);
 				}
 			} else if value instanceof [f64; _] {
 				if detail {
@@ -773,7 +773,7 @@ impl ToStringStyle {
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		org::apache::commons::lang3::builder::to_string_style::ToStringStyle::unregister(value);
+		crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::unregister(value);
 
 	}
 
@@ -1121,7 +1121,7 @@ impl ToStringStyle {
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
 	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
-		if Strings::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
+		if Strings::crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}
 	}
@@ -1300,19 +1300,19 @@ impl ToStringStyle {
 
 impl java::io::Serializable for ToStringStyle {}
 
-pub static DEFAULT_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = DefaultToStringStyle::new();
+pub static DEFAULT_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = DefaultToStringStyle::new();
 
-pub static MULTI_LINE_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = MultiLineToStringStyle::new();
+pub static MULTI_LINE_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = MultiLineToStringStyle::new();
 
-pub static NO_FIELD_NAMES_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoFieldNameToStringStyle::new();
+pub static NO_FIELD_NAMES_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoFieldNameToStringStyle::new();
 
-pub static SHORT_PREFIX_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = ShortPrefixToStringStyle::new();
+pub static SHORT_PREFIX_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = ShortPrefixToStringStyle::new();
 
-pub static SIMPLE_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = SimpleToStringStyle::new();
+pub static SIMPLE_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = SimpleToStringStyle::new();
 
-pub static NO_CLASS_NAME_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoClassNameToStringStyle::new();
+pub static NO_CLASS_NAME_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = NoClassNameToStringStyle::new();
 
-pub static JSON_STYLE: org::apache::commons::lang3::builder::to_string_style::ToStringStyle = JsonToStringStyle::new();
+pub static JSON_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = JsonToStringStyle::new();
 
 static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(WeakHashMap::new);
 
@@ -1325,7 +1325,7 @@ struct DefaultToStringStyle;
 impl DefaultToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::DefaultToStringStyle {}
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::DefaultToStringStyle {}
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
@@ -1349,7 +1349,7 @@ impl JsonToStringStyle {
 
 	const FIELD_NAME_QUOTE: java::lang::String = "\"";
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::JsonToStringStyle {
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::JsonToStringStyle {
 		self.set_use_class_name(false);
 		self.set_use_identity_hash_code(false);
 		self.set_content_start("{");
@@ -1535,11 +1535,11 @@ struct MultiLineToStringStyle;
 impl MultiLineToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::MultiLineToStringStyle {
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::MultiLineToStringStyle {
 		self.set_content_start("[");
-		self.set_field_separator(format!("{a0 = System::lineSeparator()}  "));
+		self.set_field_separator(System::lineSeparator() + "  ");
 		self.set_field_separator_at_start(true);
-		self.set_content_end(format!("{a0 = System::lineSeparator()}]"));
+		self.set_content_end(System::lineSeparator() + "]");
 	}
 
 	/// Ensure Singleton after serialization.
@@ -1560,7 +1560,7 @@ struct NoClassNameToStringStyle;
 impl NoClassNameToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::NoClassNameToStringStyle {
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::NoClassNameToStringStyle {
 		self.set_use_class_name(false);
 		self.set_use_identity_hash_code(false);
 	}
@@ -1583,7 +1583,7 @@ struct NoFieldNameToStringStyle;
 impl NoFieldNameToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::NoFieldNameToStringStyle {
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::NoFieldNameToStringStyle {
 		self.set_use_field_names(false);
 	}
 
@@ -1605,7 +1605,7 @@ struct ShortPrefixToStringStyle;
 impl ShortPrefixToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::ShortPrefixToStringStyle {
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ShortPrefixToStringStyle {
 		self.set_use_short_class_name(true);
 		self.set_use_identity_hash_code(false);
 	}
@@ -1628,7 +1628,7 @@ struct SimpleToStringStyle;
 impl SimpleToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> org::apache::commons::lang3::builder::to_string_style::SimpleToStringStyle {
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::SimpleToStringStyle {
 		self.set_use_class_name(false);
 		self.set_use_identity_hash_code(false);
 		self.set_use_field_names(false);

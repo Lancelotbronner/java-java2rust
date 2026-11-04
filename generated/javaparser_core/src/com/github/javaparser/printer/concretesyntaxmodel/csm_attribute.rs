@@ -14,11 +14,11 @@ impl CsmAttribute {
 		return self.property;
 	}
 
-	pub fn new(property: &ObservableProperty) -> com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
+	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
 		self.property = property;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
 		let value: Object = self.property.get_raw_value(node)?;
 		printer.print(&PrintingHelper::print_to_string(value));
 	}
@@ -26,28 +26,28 @@ impl CsmAttribute {
 	/// Obtain the token type corresponding to the specific value of the attribute.
 	/// For example, to the attribute "Operator" different token could correspond like PLUS or MINUS.
 	/// @param tokenText Operator's token text
-	pub fn get_token_type(&self, node: &com::github::javaparser::ast::node::Node, text: &java::lang::String, token_text: &java::lang::String) -> i32 {
+	pub fn get_token_type(&self, node: &crate::com::github::javaparser::ast::node::Node, text: &java::lang::String, token_text: &java::lang::String) -> i32 {
 		match self.property {
 			ObservableProperty::Identifier => GeneratedJavaParserConstants.IDENTIFIER,
 			ObservableProperty::Type => {
-				let expected_image: String = format!("\"{a0 = text.toLowerCase()}\"");
+				let expected_image: String = "\"" + text.toLowerCase() + "\"";
 				for i in 0..GeneratedJavaParserConstants.tokenImage.length {
 					if GeneratedJavaParserConstants.tokenImage[i].equals(expected_image) {
 						return i;
 					}
 				}
-				return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), text)));
+				return Err(RuntimeException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), text)));
 			},
 			ObservableProperty::Keyword => {
 			},
 			ObservableProperty::Operator => {
-				let expected_image: String = format!("\"{a0 = token_text.toLowerCase()}\"");
+				let expected_image: String = "\"" + token_text.toLowerCase() + "\"";
 				for i in 0..GeneratedJavaParserConstants.tokenImage.length {
 					if GeneratedJavaParserConstants.tokenImage[i].equals(expected_image) {
 						return i;
 					}
 				}
-				return Err(RuntimeException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), token_text)));
+				return Err(RuntimeException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Attribute '%s' does not corresponding to any expected value. Text: %s", &self.property.camel_case_name(), token_text)));
 			},
 			ObservableProperty::Value => {
 				if node instanceof IntegerLiteralExpr {
@@ -56,7 +56,7 @@ impl CsmAttribute {
 			},
 			ObservableProperty::Name => GeneratedJavaParserConstants.IDENTIFIER,
 		}
-		return Err(UnsupportedOperationException::new(format!("getTokenType does not know how to handle property {a0 = self.property} with text: {text}")));
+		return Err(UnsupportedOperationException::new("getTokenType does not know how to handle property " + self.property + " with text: " + text));
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -64,4 +64,4 @@ impl CsmAttribute {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmAttribute {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmAttribute {}

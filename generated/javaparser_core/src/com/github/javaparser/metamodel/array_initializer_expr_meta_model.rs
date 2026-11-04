@@ -9,11 +9,11 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayInitializerExprMetaModel {
-	values_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	values_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ArrayInitializerExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel {
 		super(super_base_node_meta_model, ArrayInitializerExpr.class, "ArrayInitializerExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -8,61 +8,61 @@ use java::util::Arrays;
 use java::util::Optional;
 use java::util::stream::Stream;
 
-pub trait NodeWithParameters<N: com::github::javaparser::ast::node::Node> {
-	fn get_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList;
+pub trait NodeWithParameters<N: crate::com::github::javaparser::ast::node::Node> {
+	fn get_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
-	fn get_parameter(&self, i: i32) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn get_parameter(&self, i: i32) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		return self.get_parameters().get(i);
 	}
 
 	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class);
 
-	fn set_parameter(&self, i: i32, parameter: &com::github::javaparser::ast::body::parameter::Parameter) -> N {
+	fn set_parameter(&self, i: i32, parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter) -> N {
 		self.get_parameters().set(i, parameter)?;
 		return self as N;
 	}
 
-	fn set_parameters(&self, parameters: &com::github::javaparser::ast::node_list::NodeList) -> N;
+	fn set_parameters(&self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn add_parameter(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> N {
+	fn add_parameter(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> N {
 		return self.add_parameter(Parameter::new(r#type, name));
 	}
 
 	fn add_parameter(&self, param_class: &java::lang::Class, name: &java::lang::String) -> N {
 		self.try_add_import_to_parent_compilation_unit(param_class);
-		return self.add_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&param_class.getSimpleName()), name);
+		return self.add_parameter(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&param_class.getSimpleName()), name);
 	}
 
 	/// Remember to import the class in the compilation unit yourself
 	/// @param className the name of the class, ex : org.test.Foo or Foo if you added manually the import
 	/// @param name      the name of the parameter
 	fn add_parameter(&self, class_name: &java::lang::String, name: &java::lang::String) -> N {
-		return self.add_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(class_name), name);
+		return self.add_parameter(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(class_name), name);
 	}
 
-	fn add_parameter(&self, parameter: &com::github::javaparser::ast::body::parameter::Parameter) -> N {
+	fn add_parameter(&self, parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter) -> N {
 		self.get_parameters().add(parameter);
 		return self as N;
 	}
 
-	fn add_and_get_parameter(&self, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn add_and_get_parameter(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		return self.add_and_get_parameter(Parameter::new(r#type, name));
 	}
 
-	fn add_and_get_parameter(&self, param_class: &java::lang::Class, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn add_and_get_parameter(&self, param_class: &java::lang::Class, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		self.try_add_import_to_parent_compilation_unit(param_class);
-		return self.add_and_get_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&param_class.getSimpleName()), name);
+		return self.add_and_get_parameter(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(&param_class.getSimpleName()), name);
 	}
 
 	/// Remember to import the class in the compilation unit yourself
 	/// @param className the name of the class, ex : org.test.Foo or Foo if you added manually the import
 	/// @param name      the name of the parameter
 	/// @return the {@link Parameter} created
-	fn add_and_get_parameter(&self, class_name: &java::lang::String, name: &java::lang::String) -> com::github::javaparser::ast::body::parameter::Parameter {
-		return self.add_and_get_parameter(&com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(class_name), name);
+	fn add_and_get_parameter(&self, class_name: &java::lang::String, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
+		return self.add_and_get_parameter(&crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_type(class_name), name);
 	}
 
-	fn add_and_get_parameter(&self, parameter: &com::github::javaparser::ast::body::parameter::Parameter) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn add_and_get_parameter(&self, parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		self.get_parameters().add(parameter);
 		return parameter;
 	}

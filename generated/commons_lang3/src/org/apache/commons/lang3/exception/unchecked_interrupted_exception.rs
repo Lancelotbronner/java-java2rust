@@ -5,7 +5,7 @@ pub struct UncheckedInterruptedException;
 impl UncheckedInterruptedException {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::unchecked_interrupted_exception::UncheckedInterruptedException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_interrupted_exception::UncheckedInterruptedException {
 		super(cause);
 	}
 }

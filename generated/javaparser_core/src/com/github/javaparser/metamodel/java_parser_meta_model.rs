@@ -7,7 +7,7 @@ use java::util::Optional;
 pub struct JavaParserMetaModel;
 
 impl JavaParserMetaModel {
-	fn new() -> com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel {}
+	fn new() -> crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel {}
 
 	fn initialize_constructor_parameters() {
 		self.body_declaration_meta_model.get_constructor_parameters().add(self.body_declaration_meta_model.annotationsPropertyMetaModel);
@@ -868,238 +868,238 @@ impl JavaParserMetaModel {
 
 static nodeMetaModels: java::util::List = ArrayList::new();
 
-pub static nodeMetaModel: com::github::javaparser::metamodel::node_meta_model::NodeMetaModel = NodeMetaModel::new(&Optional::empty());
+pub static nodeMetaModel: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel = NodeMetaModel::new(&Optional::empty());
 
-pub static bodyDeclarationMetaModel: com::github::javaparser::metamodel::body_declaration_meta_model::BodyDeclarationMetaModel = BodyDeclarationMetaModel::new(&Optional::of(node_meta_model));
+pub static bodyDeclarationMetaModel: crate::com::github::javaparser::metamodel::body_declaration_meta_model::BodyDeclarationMetaModel = BodyDeclarationMetaModel::new(&Optional::of(node_meta_model));
 
-pub static callableDeclarationMetaModel: com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel = CallableDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static callableDeclarationMetaModel: crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel = CallableDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static expressionMetaModel: com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel = ExpressionMetaModel::new(&Optional::of(node_meta_model));
+pub static expressionMetaModel: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel = ExpressionMetaModel::new(&Optional::of(node_meta_model));
 
-pub static statementMetaModel: com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel = StatementMetaModel::new(&Optional::of(node_meta_model));
+pub static statementMetaModel: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel = StatementMetaModel::new(&Optional::of(node_meta_model));
 
-pub static typeMetaModel: com::github::javaparser::metamodel::type_meta_model::TypeMetaModel = TypeMetaModel::new(&Optional::of(node_meta_model));
+pub static typeMetaModel: crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel = TypeMetaModel::new(&Optional::of(node_meta_model));
 
-pub static annotationExprMetaModel: com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel = AnnotationExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static annotationExprMetaModel: crate::com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel = AnnotationExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static referenceTypeMetaModel: com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel = ReferenceTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static referenceTypeMetaModel: crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel = ReferenceTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static typeDeclarationMetaModel: com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel = TypeDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static typeDeclarationMetaModel: crate::com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel = TypeDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static literalExprMetaModel: com::github::javaparser::metamodel::literal_expr_meta_model::LiteralExprMetaModel = LiteralExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static literalExprMetaModel: crate::com::github::javaparser::metamodel::literal_expr_meta_model::LiteralExprMetaModel = LiteralExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static literalStringValueExprMetaModel: com::github::javaparser::metamodel::literal_string_value_expr_meta_model::LiteralStringValueExprMetaModel = LiteralStringValueExprMetaModel::new(&Optional::of(literal_expr_meta_model));
+pub static literalStringValueExprMetaModel: crate::com::github::javaparser::metamodel::literal_string_value_expr_meta_model::LiteralStringValueExprMetaModel = LiteralStringValueExprMetaModel::new(&Optional::of(literal_expr_meta_model));
 
-pub static stringLiteralExprMetaModel: com::github::javaparser::metamodel::string_literal_expr_meta_model::StringLiteralExprMetaModel = StringLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
+pub static stringLiteralExprMetaModel: crate::com::github::javaparser::metamodel::string_literal_expr_meta_model::StringLiteralExprMetaModel = StringLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
 
-pub static moduleDeclarationMetaModel: com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel = ModuleDeclarationMetaModel::new(&Optional::of(node_meta_model));
+pub static moduleDeclarationMetaModel: crate::com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel = ModuleDeclarationMetaModel::new(&Optional::of(node_meta_model));
 
-pub static moduleDirectiveMetaModel: com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel = ModuleDirectiveMetaModel::new(&Optional::of(node_meta_model));
+pub static moduleDirectiveMetaModel: crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel = ModuleDirectiveMetaModel::new(&Optional::of(node_meta_model));
 
-pub static arrayCreationLevelMetaModel: com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel = ArrayCreationLevelMetaModel::new(&Optional::of(node_meta_model));
+pub static arrayCreationLevelMetaModel: crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel = ArrayCreationLevelMetaModel::new(&Optional::of(node_meta_model));
 
-pub static compilationUnitMetaModel: com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel = CompilationUnitMetaModel::new(&Optional::of(node_meta_model));
+pub static compilationUnitMetaModel: crate::com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel = CompilationUnitMetaModel::new(&Optional::of(node_meta_model));
 
-pub static importDeclarationMetaModel: com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel = ImportDeclarationMetaModel::new(&Optional::of(node_meta_model));
+pub static importDeclarationMetaModel: crate::com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel = ImportDeclarationMetaModel::new(&Optional::of(node_meta_model));
 
-pub static modifierMetaModel: com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel = ModifierMetaModel::new(&Optional::of(node_meta_model));
+pub static modifierMetaModel: crate::com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel = ModifierMetaModel::new(&Optional::of(node_meta_model));
 
-pub static packageDeclarationMetaModel: com::github::javaparser::metamodel::package_declaration_meta_model::PackageDeclarationMetaModel = PackageDeclarationMetaModel::new(&Optional::of(node_meta_model));
+pub static packageDeclarationMetaModel: crate::com::github::javaparser::metamodel::package_declaration_meta_model::PackageDeclarationMetaModel = PackageDeclarationMetaModel::new(&Optional::of(node_meta_model));
 
-pub static annotationDeclarationMetaModel: com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel = AnnotationDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
+pub static annotationDeclarationMetaModel: crate::com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel = AnnotationDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
 
-pub static annotationMemberDeclarationMetaModel: com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel = AnnotationMemberDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static annotationMemberDeclarationMetaModel: crate::com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel = AnnotationMemberDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static classOrInterfaceDeclarationMetaModel: com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel = ClassOrInterfaceDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
+pub static classOrInterfaceDeclarationMetaModel: crate::com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel = ClassOrInterfaceDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
 
-pub static constructorDeclarationMetaModel: com::github::javaparser::metamodel::constructor_declaration_meta_model::ConstructorDeclarationMetaModel = ConstructorDeclarationMetaModel::new(&Optional::of(callable_declaration_meta_model));
+pub static constructorDeclarationMetaModel: crate::com::github::javaparser::metamodel::constructor_declaration_meta_model::ConstructorDeclarationMetaModel = ConstructorDeclarationMetaModel::new(&Optional::of(callable_declaration_meta_model));
 
-pub static enumConstantDeclarationMetaModel: com::github::javaparser::metamodel::enum_constant_declaration_meta_model::EnumConstantDeclarationMetaModel = EnumConstantDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static enumConstantDeclarationMetaModel: crate::com::github::javaparser::metamodel::enum_constant_declaration_meta_model::EnumConstantDeclarationMetaModel = EnumConstantDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static enumDeclarationMetaModel: com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel = EnumDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
+pub static enumDeclarationMetaModel: crate::com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel = EnumDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
 
-pub static fieldDeclarationMetaModel: com::github::javaparser::metamodel::field_declaration_meta_model::FieldDeclarationMetaModel = FieldDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static fieldDeclarationMetaModel: crate::com::github::javaparser::metamodel::field_declaration_meta_model::FieldDeclarationMetaModel = FieldDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static initializerDeclarationMetaModel: com::github::javaparser::metamodel::initializer_declaration_meta_model::InitializerDeclarationMetaModel = InitializerDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static initializerDeclarationMetaModel: crate::com::github::javaparser::metamodel::initializer_declaration_meta_model::InitializerDeclarationMetaModel = InitializerDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static methodDeclarationMetaModel: com::github::javaparser::metamodel::method_declaration_meta_model::MethodDeclarationMetaModel = MethodDeclarationMetaModel::new(&Optional::of(callable_declaration_meta_model));
+pub static methodDeclarationMetaModel: crate::com::github::javaparser::metamodel::method_declaration_meta_model::MethodDeclarationMetaModel = MethodDeclarationMetaModel::new(&Optional::of(callable_declaration_meta_model));
 
-pub static parameterMetaModel: com::github::javaparser::metamodel::parameter_meta_model::ParameterMetaModel = ParameterMetaModel::new(&Optional::of(node_meta_model));
+pub static parameterMetaModel: crate::com::github::javaparser::metamodel::parameter_meta_model::ParameterMetaModel = ParameterMetaModel::new(&Optional::of(node_meta_model));
 
-pub static receiverParameterMetaModel: com::github::javaparser::metamodel::receiver_parameter_meta_model::ReceiverParameterMetaModel = ReceiverParameterMetaModel::new(&Optional::of(node_meta_model));
+pub static receiverParameterMetaModel: crate::com::github::javaparser::metamodel::receiver_parameter_meta_model::ReceiverParameterMetaModel = ReceiverParameterMetaModel::new(&Optional::of(node_meta_model));
 
-pub static recordDeclarationMetaModel: com::github::javaparser::metamodel::record_declaration_meta_model::RecordDeclarationMetaModel = RecordDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
+pub static recordDeclarationMetaModel: crate::com::github::javaparser::metamodel::record_declaration_meta_model::RecordDeclarationMetaModel = RecordDeclarationMetaModel::new(&Optional::of(type_declaration_meta_model));
 
-pub static compactConstructorDeclarationMetaModel: com::github::javaparser::metamodel::compact_constructor_declaration_meta_model::CompactConstructorDeclarationMetaModel = CompactConstructorDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
+pub static compactConstructorDeclarationMetaModel: crate::com::github::javaparser::metamodel::compact_constructor_declaration_meta_model::CompactConstructorDeclarationMetaModel = CompactConstructorDeclarationMetaModel::new(&Optional::of(body_declaration_meta_model));
 
-pub static variableDeclaratorMetaModel: com::github::javaparser::metamodel::variable_declarator_meta_model::VariableDeclaratorMetaModel = VariableDeclaratorMetaModel::new(&Optional::of(node_meta_model));
+pub static variableDeclaratorMetaModel: crate::com::github::javaparser::metamodel::variable_declarator_meta_model::VariableDeclaratorMetaModel = VariableDeclaratorMetaModel::new(&Optional::of(node_meta_model));
 
-pub static commentMetaModel: com::github::javaparser::metamodel::comment_meta_model::CommentMetaModel = CommentMetaModel::new(&Optional::of(node_meta_model));
+pub static commentMetaModel: crate::com::github::javaparser::metamodel::comment_meta_model::CommentMetaModel = CommentMetaModel::new(&Optional::of(node_meta_model));
 
-pub static javadocCommentMetaModel: com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel = JavadocCommentMetaModel::new(&Optional::of(comment_meta_model));
+pub static javadocCommentMetaModel: crate::com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel = JavadocCommentMetaModel::new(&Optional::of(comment_meta_model));
 
-pub static blockCommentMetaModel: com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel = BlockCommentMetaModel::new(&Optional::of(comment_meta_model));
+pub static blockCommentMetaModel: crate::com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel = BlockCommentMetaModel::new(&Optional::of(comment_meta_model));
 
-pub static traditionalJavadocCommentMetaModel: com::github::javaparser::metamodel::traditional_javadoc_comment_meta_model::TraditionalJavadocCommentMetaModel = TraditionalJavadocCommentMetaModel::new(&Optional::of(javadoc_comment_meta_model));
+pub static traditionalJavadocCommentMetaModel: crate::com::github::javaparser::metamodel::traditional_javadoc_comment_meta_model::TraditionalJavadocCommentMetaModel = TraditionalJavadocCommentMetaModel::new(&Optional::of(javadoc_comment_meta_model));
 
-pub static lineCommentMetaModel: com::github::javaparser::metamodel::line_comment_meta_model::LineCommentMetaModel = LineCommentMetaModel::new(&Optional::of(comment_meta_model));
+pub static lineCommentMetaModel: crate::com::github::javaparser::metamodel::line_comment_meta_model::LineCommentMetaModel = LineCommentMetaModel::new(&Optional::of(comment_meta_model));
 
-pub static markdownCommentMetaModel: com::github::javaparser::metamodel::markdown_comment_meta_model::MarkdownCommentMetaModel = MarkdownCommentMetaModel::new(&Optional::of(javadoc_comment_meta_model));
+pub static markdownCommentMetaModel: crate::com::github::javaparser::metamodel::markdown_comment_meta_model::MarkdownCommentMetaModel = MarkdownCommentMetaModel::new(&Optional::of(javadoc_comment_meta_model));
 
-pub static arrayAccessExprMetaModel: com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel = ArrayAccessExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static arrayAccessExprMetaModel: crate::com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel = ArrayAccessExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static arrayCreationExprMetaModel: com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel = ArrayCreationExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static arrayCreationExprMetaModel: crate::com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel = ArrayCreationExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static arrayInitializerExprMetaModel: com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel = ArrayInitializerExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static arrayInitializerExprMetaModel: crate::com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel = ArrayInitializerExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static assignExprMetaModel: com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel = AssignExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static assignExprMetaModel: crate::com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel = AssignExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static binaryExprMetaModel: com::github::javaparser::metamodel::binary_expr_meta_model::BinaryExprMetaModel = BinaryExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static binaryExprMetaModel: crate::com::github::javaparser::metamodel::binary_expr_meta_model::BinaryExprMetaModel = BinaryExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static booleanLiteralExprMetaModel: com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel = BooleanLiteralExprMetaModel::new(&Optional::of(literal_expr_meta_model));
+pub static booleanLiteralExprMetaModel: crate::com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel = BooleanLiteralExprMetaModel::new(&Optional::of(literal_expr_meta_model));
 
-pub static castExprMetaModel: com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel = CastExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static castExprMetaModel: crate::com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel = CastExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static charLiteralExprMetaModel: com::github::javaparser::metamodel::char_literal_expr_meta_model::CharLiteralExprMetaModel = CharLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
+pub static charLiteralExprMetaModel: crate::com::github::javaparser::metamodel::char_literal_expr_meta_model::CharLiteralExprMetaModel = CharLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
 
-pub static classExprMetaModel: com::github::javaparser::metamodel::class_expr_meta_model::ClassExprMetaModel = ClassExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static classExprMetaModel: crate::com::github::javaparser::metamodel::class_expr_meta_model::ClassExprMetaModel = ClassExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static conditionalExprMetaModel: com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel = ConditionalExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static conditionalExprMetaModel: crate::com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel = ConditionalExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static doubleLiteralExprMetaModel: com::github::javaparser::metamodel::double_literal_expr_meta_model::DoubleLiteralExprMetaModel = DoubleLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
+pub static doubleLiteralExprMetaModel: crate::com::github::javaparser::metamodel::double_literal_expr_meta_model::DoubleLiteralExprMetaModel = DoubleLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
 
-pub static enclosedExprMetaModel: com::github::javaparser::metamodel::enclosed_expr_meta_model::EnclosedExprMetaModel = EnclosedExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static enclosedExprMetaModel: crate::com::github::javaparser::metamodel::enclosed_expr_meta_model::EnclosedExprMetaModel = EnclosedExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static fieldAccessExprMetaModel: com::github::javaparser::metamodel::field_access_expr_meta_model::FieldAccessExprMetaModel = FieldAccessExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static fieldAccessExprMetaModel: crate::com::github::javaparser::metamodel::field_access_expr_meta_model::FieldAccessExprMetaModel = FieldAccessExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static instanceOfExprMetaModel: com::github::javaparser::metamodel::instance_of_expr_meta_model::InstanceOfExprMetaModel = InstanceOfExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static instanceOfExprMetaModel: crate::com::github::javaparser::metamodel::instance_of_expr_meta_model::InstanceOfExprMetaModel = InstanceOfExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static integerLiteralExprMetaModel: com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel = IntegerLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
+pub static integerLiteralExprMetaModel: crate::com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel = IntegerLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
 
-pub static lambdaExprMetaModel: com::github::javaparser::metamodel::lambda_expr_meta_model::LambdaExprMetaModel = LambdaExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static lambdaExprMetaModel: crate::com::github::javaparser::metamodel::lambda_expr_meta_model::LambdaExprMetaModel = LambdaExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static longLiteralExprMetaModel: com::github::javaparser::metamodel::long_literal_expr_meta_model::LongLiteralExprMetaModel = LongLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
+pub static longLiteralExprMetaModel: crate::com::github::javaparser::metamodel::long_literal_expr_meta_model::LongLiteralExprMetaModel = LongLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
 
-pub static markerAnnotationExprMetaModel: com::github::javaparser::metamodel::marker_annotation_expr_meta_model::MarkerAnnotationExprMetaModel = MarkerAnnotationExprMetaModel::new(&Optional::of(annotation_expr_meta_model));
+pub static markerAnnotationExprMetaModel: crate::com::github::javaparser::metamodel::marker_annotation_expr_meta_model::MarkerAnnotationExprMetaModel = MarkerAnnotationExprMetaModel::new(&Optional::of(annotation_expr_meta_model));
 
-pub static memberValuePairMetaModel: com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel = MemberValuePairMetaModel::new(&Optional::of(node_meta_model));
+pub static memberValuePairMetaModel: crate::com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel = MemberValuePairMetaModel::new(&Optional::of(node_meta_model));
 
-pub static methodCallExprMetaModel: com::github::javaparser::metamodel::method_call_expr_meta_model::MethodCallExprMetaModel = MethodCallExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static methodCallExprMetaModel: crate::com::github::javaparser::metamodel::method_call_expr_meta_model::MethodCallExprMetaModel = MethodCallExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static methodReferenceExprMetaModel: com::github::javaparser::metamodel::method_reference_expr_meta_model::MethodReferenceExprMetaModel = MethodReferenceExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static methodReferenceExprMetaModel: crate::com::github::javaparser::metamodel::method_reference_expr_meta_model::MethodReferenceExprMetaModel = MethodReferenceExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static nameExprMetaModel: com::github::javaparser::metamodel::name_expr_meta_model::NameExprMetaModel = NameExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static nameExprMetaModel: crate::com::github::javaparser::metamodel::name_expr_meta_model::NameExprMetaModel = NameExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static nameMetaModel: com::github::javaparser::metamodel::name_meta_model::NameMetaModel = NameMetaModel::new(&Optional::of(node_meta_model));
+pub static nameMetaModel: crate::com::github::javaparser::metamodel::name_meta_model::NameMetaModel = NameMetaModel::new(&Optional::of(node_meta_model));
 
-pub static normalAnnotationExprMetaModel: com::github::javaparser::metamodel::normal_annotation_expr_meta_model::NormalAnnotationExprMetaModel = NormalAnnotationExprMetaModel::new(&Optional::of(annotation_expr_meta_model));
+pub static normalAnnotationExprMetaModel: crate::com::github::javaparser::metamodel::normal_annotation_expr_meta_model::NormalAnnotationExprMetaModel = NormalAnnotationExprMetaModel::new(&Optional::of(annotation_expr_meta_model));
 
-pub static nullLiteralExprMetaModel: com::github::javaparser::metamodel::null_literal_expr_meta_model::NullLiteralExprMetaModel = NullLiteralExprMetaModel::new(&Optional::of(literal_expr_meta_model));
+pub static nullLiteralExprMetaModel: crate::com::github::javaparser::metamodel::null_literal_expr_meta_model::NullLiteralExprMetaModel = NullLiteralExprMetaModel::new(&Optional::of(literal_expr_meta_model));
 
-pub static objectCreationExprMetaModel: com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel = ObjectCreationExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static objectCreationExprMetaModel: crate::com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel = ObjectCreationExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static componentPatternExprMetaModel: com::github::javaparser::metamodel::component_pattern_expr_meta_model::ComponentPatternExprMetaModel = ComponentPatternExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static componentPatternExprMetaModel: crate::com::github::javaparser::metamodel::component_pattern_expr_meta_model::ComponentPatternExprMetaModel = ComponentPatternExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static patternExprMetaModel: com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel = PatternExprMetaModel::new(&Optional::of(component_pattern_expr_meta_model));
+pub static patternExprMetaModel: crate::com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel = PatternExprMetaModel::new(&Optional::of(component_pattern_expr_meta_model));
 
-pub static recordPatternExprMetaModel: com::github::javaparser::metamodel::record_pattern_expr_meta_model::RecordPatternExprMetaModel = RecordPatternExprMetaModel::new(&Optional::of(pattern_expr_meta_model));
+pub static recordPatternExprMetaModel: crate::com::github::javaparser::metamodel::record_pattern_expr_meta_model::RecordPatternExprMetaModel = RecordPatternExprMetaModel::new(&Optional::of(pattern_expr_meta_model));
 
-pub static singleMemberAnnotationExprMetaModel: com::github::javaparser::metamodel::single_member_annotation_expr_meta_model::SingleMemberAnnotationExprMetaModel = SingleMemberAnnotationExprMetaModel::new(&Optional::of(annotation_expr_meta_model));
+pub static singleMemberAnnotationExprMetaModel: crate::com::github::javaparser::metamodel::single_member_annotation_expr_meta_model::SingleMemberAnnotationExprMetaModel = SingleMemberAnnotationExprMetaModel::new(&Optional::of(annotation_expr_meta_model));
 
-pub static simpleNameMetaModel: com::github::javaparser::metamodel::simple_name_meta_model::SimpleNameMetaModel = SimpleNameMetaModel::new(&Optional::of(node_meta_model));
+pub static simpleNameMetaModel: crate::com::github::javaparser::metamodel::simple_name_meta_model::SimpleNameMetaModel = SimpleNameMetaModel::new(&Optional::of(node_meta_model));
 
-pub static superExprMetaModel: com::github::javaparser::metamodel::super_expr_meta_model::SuperExprMetaModel = SuperExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static superExprMetaModel: crate::com::github::javaparser::metamodel::super_expr_meta_model::SuperExprMetaModel = SuperExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static switchExprMetaModel: com::github::javaparser::metamodel::switch_expr_meta_model::SwitchExprMetaModel = SwitchExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static switchExprMetaModel: crate::com::github::javaparser::metamodel::switch_expr_meta_model::SwitchExprMetaModel = SwitchExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static textBlockLiteralExprMetaModel: com::github::javaparser::metamodel::text_block_literal_expr_meta_model::TextBlockLiteralExprMetaModel = TextBlockLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
+pub static textBlockLiteralExprMetaModel: crate::com::github::javaparser::metamodel::text_block_literal_expr_meta_model::TextBlockLiteralExprMetaModel = TextBlockLiteralExprMetaModel::new(&Optional::of(literal_string_value_expr_meta_model));
 
-pub static thisExprMetaModel: com::github::javaparser::metamodel::this_expr_meta_model::ThisExprMetaModel = ThisExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static thisExprMetaModel: crate::com::github::javaparser::metamodel::this_expr_meta_model::ThisExprMetaModel = ThisExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static typeExprMetaModel: com::github::javaparser::metamodel::type_expr_meta_model::TypeExprMetaModel = TypeExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static typeExprMetaModel: crate::com::github::javaparser::metamodel::type_expr_meta_model::TypeExprMetaModel = TypeExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static typePatternExprMetaModel: com::github::javaparser::metamodel::type_pattern_expr_meta_model::TypePatternExprMetaModel = TypePatternExprMetaModel::new(&Optional::of(pattern_expr_meta_model));
+pub static typePatternExprMetaModel: crate::com::github::javaparser::metamodel::type_pattern_expr_meta_model::TypePatternExprMetaModel = TypePatternExprMetaModel::new(&Optional::of(pattern_expr_meta_model));
 
-pub static unaryExprMetaModel: com::github::javaparser::metamodel::unary_expr_meta_model::UnaryExprMetaModel = UnaryExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static unaryExprMetaModel: crate::com::github::javaparser::metamodel::unary_expr_meta_model::UnaryExprMetaModel = UnaryExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static matchAllPatternExprMetaModel: com::github::javaparser::metamodel::match_all_pattern_expr_meta_model::MatchAllPatternExprMetaModel = MatchAllPatternExprMetaModel::new(&Optional::of(component_pattern_expr_meta_model));
+pub static matchAllPatternExprMetaModel: crate::com::github::javaparser::metamodel::match_all_pattern_expr_meta_model::MatchAllPatternExprMetaModel = MatchAllPatternExprMetaModel::new(&Optional::of(component_pattern_expr_meta_model));
 
-pub static variableDeclarationExprMetaModel: com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel = VariableDeclarationExprMetaModel::new(&Optional::of(expression_meta_model));
+pub static variableDeclarationExprMetaModel: crate::com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel = VariableDeclarationExprMetaModel::new(&Optional::of(expression_meta_model));
 
-pub static assertStmtMetaModel: com::github::javaparser::metamodel::assert_stmt_meta_model::AssertStmtMetaModel = AssertStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static assertStmtMetaModel: crate::com::github::javaparser::metamodel::assert_stmt_meta_model::AssertStmtMetaModel = AssertStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static blockStmtMetaModel: com::github::javaparser::metamodel::block_stmt_meta_model::BlockStmtMetaModel = BlockStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static blockStmtMetaModel: crate::com::github::javaparser::metamodel::block_stmt_meta_model::BlockStmtMetaModel = BlockStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static breakStmtMetaModel: com::github::javaparser::metamodel::break_stmt_meta_model::BreakStmtMetaModel = BreakStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static breakStmtMetaModel: crate::com::github::javaparser::metamodel::break_stmt_meta_model::BreakStmtMetaModel = BreakStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static catchClauseMetaModel: com::github::javaparser::metamodel::catch_clause_meta_model::CatchClauseMetaModel = CatchClauseMetaModel::new(&Optional::of(node_meta_model));
+pub static catchClauseMetaModel: crate::com::github::javaparser::metamodel::catch_clause_meta_model::CatchClauseMetaModel = CatchClauseMetaModel::new(&Optional::of(node_meta_model));
 
-pub static continueStmtMetaModel: com::github::javaparser::metamodel::continue_stmt_meta_model::ContinueStmtMetaModel = ContinueStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static continueStmtMetaModel: crate::com::github::javaparser::metamodel::continue_stmt_meta_model::ContinueStmtMetaModel = ContinueStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static doStmtMetaModel: com::github::javaparser::metamodel::do_stmt_meta_model::DoStmtMetaModel = DoStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static doStmtMetaModel: crate::com::github::javaparser::metamodel::do_stmt_meta_model::DoStmtMetaModel = DoStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static emptyStmtMetaModel: com::github::javaparser::metamodel::empty_stmt_meta_model::EmptyStmtMetaModel = EmptyStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static emptyStmtMetaModel: crate::com::github::javaparser::metamodel::empty_stmt_meta_model::EmptyStmtMetaModel = EmptyStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static explicitConstructorInvocationStmtMetaModel: com::github::javaparser::metamodel::explicit_constructor_invocation_stmt_meta_model::ExplicitConstructorInvocationStmtMetaModel = ExplicitConstructorInvocationStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static explicitConstructorInvocationStmtMetaModel: crate::com::github::javaparser::metamodel::explicit_constructor_invocation_stmt_meta_model::ExplicitConstructorInvocationStmtMetaModel = ExplicitConstructorInvocationStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static expressionStmtMetaModel: com::github::javaparser::metamodel::expression_stmt_meta_model::ExpressionStmtMetaModel = ExpressionStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static expressionStmtMetaModel: crate::com::github::javaparser::metamodel::expression_stmt_meta_model::ExpressionStmtMetaModel = ExpressionStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static forEachStmtMetaModel: com::github::javaparser::metamodel::for_each_stmt_meta_model::ForEachStmtMetaModel = ForEachStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static forEachStmtMetaModel: crate::com::github::javaparser::metamodel::for_each_stmt_meta_model::ForEachStmtMetaModel = ForEachStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static forStmtMetaModel: com::github::javaparser::metamodel::for_stmt_meta_model::ForStmtMetaModel = ForStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static forStmtMetaModel: crate::com::github::javaparser::metamodel::for_stmt_meta_model::ForStmtMetaModel = ForStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static ifStmtMetaModel: com::github::javaparser::metamodel::if_stmt_meta_model::IfStmtMetaModel = IfStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static ifStmtMetaModel: crate::com::github::javaparser::metamodel::if_stmt_meta_model::IfStmtMetaModel = IfStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static labeledStmtMetaModel: com::github::javaparser::metamodel::labeled_stmt_meta_model::LabeledStmtMetaModel = LabeledStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static labeledStmtMetaModel: crate::com::github::javaparser::metamodel::labeled_stmt_meta_model::LabeledStmtMetaModel = LabeledStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static localClassDeclarationStmtMetaModel: com::github::javaparser::metamodel::local_class_declaration_stmt_meta_model::LocalClassDeclarationStmtMetaModel = LocalClassDeclarationStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static localClassDeclarationStmtMetaModel: crate::com::github::javaparser::metamodel::local_class_declaration_stmt_meta_model::LocalClassDeclarationStmtMetaModel = LocalClassDeclarationStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static localRecordDeclarationStmtMetaModel: com::github::javaparser::metamodel::local_record_declaration_stmt_meta_model::LocalRecordDeclarationStmtMetaModel = LocalRecordDeclarationStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static localRecordDeclarationStmtMetaModel: crate::com::github::javaparser::metamodel::local_record_declaration_stmt_meta_model::LocalRecordDeclarationStmtMetaModel = LocalRecordDeclarationStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static returnStmtMetaModel: com::github::javaparser::metamodel::return_stmt_meta_model::ReturnStmtMetaModel = ReturnStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static returnStmtMetaModel: crate::com::github::javaparser::metamodel::return_stmt_meta_model::ReturnStmtMetaModel = ReturnStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static switchEntryMetaModel: com::github::javaparser::metamodel::switch_entry_meta_model::SwitchEntryMetaModel = SwitchEntryMetaModel::new(&Optional::of(node_meta_model));
+pub static switchEntryMetaModel: crate::com::github::javaparser::metamodel::switch_entry_meta_model::SwitchEntryMetaModel = SwitchEntryMetaModel::new(&Optional::of(node_meta_model));
 
-pub static switchStmtMetaModel: com::github::javaparser::metamodel::switch_stmt_meta_model::SwitchStmtMetaModel = SwitchStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static switchStmtMetaModel: crate::com::github::javaparser::metamodel::switch_stmt_meta_model::SwitchStmtMetaModel = SwitchStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static synchronizedStmtMetaModel: com::github::javaparser::metamodel::synchronized_stmt_meta_model::SynchronizedStmtMetaModel = SynchronizedStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static synchronizedStmtMetaModel: crate::com::github::javaparser::metamodel::synchronized_stmt_meta_model::SynchronizedStmtMetaModel = SynchronizedStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static throwStmtMetaModel: com::github::javaparser::metamodel::throw_stmt_meta_model::ThrowStmtMetaModel = ThrowStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static throwStmtMetaModel: crate::com::github::javaparser::metamodel::throw_stmt_meta_model::ThrowStmtMetaModel = ThrowStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static tryStmtMetaModel: com::github::javaparser::metamodel::try_stmt_meta_model::TryStmtMetaModel = TryStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static tryStmtMetaModel: crate::com::github::javaparser::metamodel::try_stmt_meta_model::TryStmtMetaModel = TryStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static unparsableStmtMetaModel: com::github::javaparser::metamodel::unparsable_stmt_meta_model::UnparsableStmtMetaModel = UnparsableStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static unparsableStmtMetaModel: crate::com::github::javaparser::metamodel::unparsable_stmt_meta_model::UnparsableStmtMetaModel = UnparsableStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static whileStmtMetaModel: com::github::javaparser::metamodel::while_stmt_meta_model::WhileStmtMetaModel = WhileStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static whileStmtMetaModel: crate::com::github::javaparser::metamodel::while_stmt_meta_model::WhileStmtMetaModel = WhileStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static yieldStmtMetaModel: com::github::javaparser::metamodel::yield_stmt_meta_model::YieldStmtMetaModel = YieldStmtMetaModel::new(&Optional::of(statement_meta_model));
+pub static yieldStmtMetaModel: crate::com::github::javaparser::metamodel::yield_stmt_meta_model::YieldStmtMetaModel = YieldStmtMetaModel::new(&Optional::of(statement_meta_model));
 
-pub static arrayTypeMetaModel: com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel = ArrayTypeMetaModel::new(&Optional::of(reference_type_meta_model));
+pub static arrayTypeMetaModel: crate::com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel = ArrayTypeMetaModel::new(&Optional::of(reference_type_meta_model));
 
-pub static classOrInterfaceTypeMetaModel: com::github::javaparser::metamodel::class_or_interface_type_meta_model::ClassOrInterfaceTypeMetaModel = ClassOrInterfaceTypeMetaModel::new(&Optional::of(reference_type_meta_model));
+pub static classOrInterfaceTypeMetaModel: crate::com::github::javaparser::metamodel::class_or_interface_type_meta_model::ClassOrInterfaceTypeMetaModel = ClassOrInterfaceTypeMetaModel::new(&Optional::of(reference_type_meta_model));
 
-pub static intersectionTypeMetaModel: com::github::javaparser::metamodel::intersection_type_meta_model::IntersectionTypeMetaModel = IntersectionTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static intersectionTypeMetaModel: crate::com::github::javaparser::metamodel::intersection_type_meta_model::IntersectionTypeMetaModel = IntersectionTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static primitiveTypeMetaModel: com::github::javaparser::metamodel::primitive_type_meta_model::PrimitiveTypeMetaModel = PrimitiveTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static primitiveTypeMetaModel: crate::com::github::javaparser::metamodel::primitive_type_meta_model::PrimitiveTypeMetaModel = PrimitiveTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static typeParameterMetaModel: com::github::javaparser::metamodel::type_parameter_meta_model::TypeParameterMetaModel = TypeParameterMetaModel::new(&Optional::of(reference_type_meta_model));
+pub static typeParameterMetaModel: crate::com::github::javaparser::metamodel::type_parameter_meta_model::TypeParameterMetaModel = TypeParameterMetaModel::new(&Optional::of(reference_type_meta_model));
 
-pub static unionTypeMetaModel: com::github::javaparser::metamodel::union_type_meta_model::UnionTypeMetaModel = UnionTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static unionTypeMetaModel: crate::com::github::javaparser::metamodel::union_type_meta_model::UnionTypeMetaModel = UnionTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static unknownTypeMetaModel: com::github::javaparser::metamodel::unknown_type_meta_model::UnknownTypeMetaModel = UnknownTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static unknownTypeMetaModel: crate::com::github::javaparser::metamodel::unknown_type_meta_model::UnknownTypeMetaModel = UnknownTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static varTypeMetaModel: com::github::javaparser::metamodel::var_type_meta_model::VarTypeMetaModel = VarTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static varTypeMetaModel: crate::com::github::javaparser::metamodel::var_type_meta_model::VarTypeMetaModel = VarTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static voidTypeMetaModel: com::github::javaparser::metamodel::void_type_meta_model::VoidTypeMetaModel = VoidTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static voidTypeMetaModel: crate::com::github::javaparser::metamodel::void_type_meta_model::VoidTypeMetaModel = VoidTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static wildcardTypeMetaModel: com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel = WildcardTypeMetaModel::new(&Optional::of(type_meta_model));
+pub static wildcardTypeMetaModel: crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel = WildcardTypeMetaModel::new(&Optional::of(type_meta_model));
 
-pub static moduleExportsDirectiveMetaModel: com::github::javaparser::metamodel::module_exports_directive_meta_model::ModuleExportsDirectiveMetaModel = ModuleExportsDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
+pub static moduleExportsDirectiveMetaModel: crate::com::github::javaparser::metamodel::module_exports_directive_meta_model::ModuleExportsDirectiveMetaModel = ModuleExportsDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
 
-pub static moduleOpensDirectiveMetaModel: com::github::javaparser::metamodel::module_opens_directive_meta_model::ModuleOpensDirectiveMetaModel = ModuleOpensDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
+pub static moduleOpensDirectiveMetaModel: crate::com::github::javaparser::metamodel::module_opens_directive_meta_model::ModuleOpensDirectiveMetaModel = ModuleOpensDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
 
-pub static moduleProvidesDirectiveMetaModel: com::github::javaparser::metamodel::module_provides_directive_meta_model::ModuleProvidesDirectiveMetaModel = ModuleProvidesDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
+pub static moduleProvidesDirectiveMetaModel: crate::com::github::javaparser::metamodel::module_provides_directive_meta_model::ModuleProvidesDirectiveMetaModel = ModuleProvidesDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
 
-pub static moduleRequiresDirectiveMetaModel: com::github::javaparser::metamodel::module_requires_directive_meta_model::ModuleRequiresDirectiveMetaModel = ModuleRequiresDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
+pub static moduleRequiresDirectiveMetaModel: crate::com::github::javaparser::metamodel::module_requires_directive_meta_model::ModuleRequiresDirectiveMetaModel = ModuleRequiresDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
 
-pub static moduleUsesDirectiveMetaModel: com::github::javaparser::metamodel::module_uses_directive_meta_model::ModuleUsesDirectiveMetaModel = ModuleUsesDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));
+pub static moduleUsesDirectiveMetaModel: crate::com::github::javaparser::metamodel::module_uses_directive_meta_model::ModuleUsesDirectiveMetaModel = ModuleUsesDirectiveMetaModel::new(&Optional::of(module_directive_meta_model));

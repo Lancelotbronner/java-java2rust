@@ -19,11 +19,11 @@ pub struct IndexTrackingIterator<T> {
 }
 
 impl<T> IndexTrackingIterator {
-	pub fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
+	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
 		this(elements, 0);
 	}
 
-	pub fn new(elements: &java::util::List, from_index: i32) -> com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
+	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
 		self.delegate = elements.listIterator(from_index);
 		// No element read yet
 		self.currentIndex = -1;

@@ -11,7 +11,7 @@ use java::util::List;
 
 /// Processes the generic AST into a Java 10 AST and validates it.
 pub struct Java10PostProcessor {
-	var_node_creator: com::github::javaparser::processor::Processor,
+	var_node_creator: crate::com::github::javaparser::processor::Processor,
 }
 
 impl Java10PostProcessor {
@@ -19,7 +19,7 @@ impl Java10PostProcessor {
 	    FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE.addAll(Arrays.asList(ClassExpr.class));
 	}
 
-	pub fn new() -> com::github::javaparser::ast::validator::postprocessors::java10_post_processor::Java10PostProcessor {
+	pub fn new() -> crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::Java10PostProcessor {
 		self.add(self.var_node_creator);
 	}
 }

@@ -32,13 +32,13 @@ impl<V> StrLookup {
 	/// @param <V> the type of the values supported by the lookup.
 	/// @param map  the map of keys to values, may be null.
 	/// @return a lookup using the map, not null.
-	pub fn map_lookup<V>(map: &java::util::Map) -> org::apache::commons::lang3::text::str_lookup::StrLookup {
+	pub fn map_lookup<V>(map: &java::util::Map) -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
 		return MapStrLookup::new(map);
 	}
 
 	/// Returns a lookup which always returns null.
 	/// @return a lookup that always returns null, not null.
-	pub fn none_lookup() -> org::apache::commons::lang3::text::str_lookup::StrLookup {
+	pub fn none_lookup() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
 		return self.NONE_LOOKUP;
 	}
 
@@ -52,11 +52,11 @@ impl<V> StrLookup {
 	/// If a null key is used, this lookup will throw a NullPointerException.
 	/// </p>
 	/// @return a lookup using system properties, not null.
-	pub fn system_properties_lookup() -> org::apache::commons::lang3::text::str_lookup::StrLookup {
+	pub fn system_properties_lookup() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
 		return self.SYSTEM_PROPERTIES_LOOKUP;
 	}
 
-	fn new() -> org::apache::commons::lang3::text::str_lookup::StrLookup {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {}
 
 	/// Looks up a String key to a String value.
 	/// <p>
@@ -85,9 +85,9 @@ impl<V> StrLookup {
 	pub fn lookup(&self, key: &java::lang::String) -> java::lang::String {}
 }
 
-static NONE_LOOKUP: org::apache::commons::lang3::text::str_lookup::StrLookup = MapStrLookup::new(null);
+static NONE_LOOKUP: crate::org::apache::commons::lang3::text::str_lookup::StrLookup = MapStrLookup::new(null);
 
-static SYSTEM_PROPERTIES_LOOKUP: org::apache::commons::lang3::text::str_lookup::StrLookup = SystemPropertiesStrLookup::new();
+static SYSTEM_PROPERTIES_LOOKUP: crate::org::apache::commons::lang3::text::str_lookup::StrLookup = SystemPropertiesStrLookup::new();
 
 /// Lookup implementation that uses a Map.
 /// @param <V> the type of mapped values.
@@ -96,7 +96,7 @@ struct MapStrLookup<V> {
 }
 
 impl<V> MapStrLookup {
-	fn new(map: &java::util::Map) -> org::apache::commons::lang3::text::str_lookup::MapStrLookup {
+	fn new(map: &java::util::Map) -> crate::org::apache::commons::lang3::text::str_lookup::MapStrLookup {
 		self.map = map;
 	}
 

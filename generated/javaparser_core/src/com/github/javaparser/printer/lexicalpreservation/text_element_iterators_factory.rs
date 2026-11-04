@@ -5,7 +5,7 @@ use java::util::List;
 struct TextElementIteratorsFactory;
 
 impl TextElementIteratorsFactory {
-	fn reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) -> java::util::Iterator {
+	fn reverse_iterator(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) -> java::util::Iterator {
 		let text_element: TextElement = node_text.get_text_element(index);
 		if text_element instanceof TokenTextElement {
 			return Anon::new(text_element as TokenTextElement);
@@ -13,21 +13,21 @@ impl TextElementIteratorsFactory {
 		if text_element instanceof ChildTextElement {
 			let child_text_element: ChildTextElement = text_element as ChildTextElement;
 			let text_for_child: NodeText = child_text_element.get_node_text_for_wrapped_node();
-			return com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::reverse_iterator(text_for_child);
+			return crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::reverse_iterator(text_for_child);
 		}
 		return Err(IllegalArgumentException::new());
 	}
 
-	pub fn reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::Iterator {
-		return com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::partial_reverse_iterator(node_text, node_text.number_of_elements() - 1);
+	pub fn reverse_iterator(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::Iterator {
+		return crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::partial_reverse_iterator(node_text, node_text.number_of_elements() - 1);
 	}
 
-	pub fn partial_reverse_iterator(node_text: &com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, from_index: i32) -> java::util::Iterator {
+	pub fn partial_reverse_iterator(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, from_index: i32) -> java::util::Iterator {
 		let elements: List<Iterator<TokenTextElement>> = LinkedList::new();
 		{
 			let mut i: i32 = from_index;
 			while i >= 0 {
-				elements.add(&com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::reverse_iterator(node_text, i)?);
+				elements.add(&crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::TextElementIteratorsFactory::reverse_iterator(node_text, i)?);
 				i -= 1;
 			}
 		}
@@ -36,7 +36,7 @@ impl TextElementIteratorsFactory {
 }
 
 struct CascadingIterator<E> {
-	next_provider: com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider,
+	next_provider: crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider,
 	current: java::util::Iterator,
 	next: java::util::Iterator,
 	last_returned_from_current: bool = false,
@@ -44,7 +44,7 @@ struct CascadingIterator<E> {
 }
 
 impl<E> CascadingIterator {
-	pub fn new(current: &java::util::Iterator, next_provider: &com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::CascadingIterator {
+	pub fn new(current: &java::util::Iterator, next_provider: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::CascadingIterator {
 		self.nextProvider = next_provider;
 		self.current = current;
 	}
@@ -112,7 +112,7 @@ struct SingleElementIterator<E> {
 }
 
 impl<E> SingleElementIterator {
-	fn new(element: E) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::SingleElementIterator {
+	fn new(element: E) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::SingleElementIterator {
 		self.element = element;
 	}
 
@@ -136,7 +136,7 @@ struct ComposedIterator<E> {
 }
 
 impl<E> ComposedIterator {
-	fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::ComposedIterator {
+	fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::ComposedIterator {
 		self.elements = elements;
 		self.curr_index = 0;
 	}

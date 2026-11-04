@@ -8,7 +8,7 @@ pub struct UncheckedException;
 impl UncheckedException {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::unchecked_exception::UncheckedException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException {
 		super(cause);
 	}
 }

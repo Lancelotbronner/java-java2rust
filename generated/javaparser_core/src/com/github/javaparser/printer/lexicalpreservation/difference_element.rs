@@ -1,20 +1,20 @@
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
 
 pub trait DifferenceElement {
-	fn added(element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	fn added(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return Added::new(element);
 	}
 
-	fn removed(element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	fn removed(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return Removed::new(element);
 	}
 
-	fn kept(element: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	fn kept(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return Kept::new(element);
 	}
 
 	/// Return the CsmElement considered in this DifferenceElement.
-	fn get_element(&self) -> com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
+	fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
 
 	fn is_added(&self) -> bool;
 
@@ -31,7 +31,7 @@ pub trait DifferenceElement {
 	     * with the specified line separator. The line separator parameter must be a {@code CsmToken} with a valid line
 	     * separator. By default this method returns the instance itself.
 	     */
-	fn replace_eol_tokens(&self, line_separator: &com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	fn replace_eol_tokens(&self, line_separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
 		return self;
 	}
 }

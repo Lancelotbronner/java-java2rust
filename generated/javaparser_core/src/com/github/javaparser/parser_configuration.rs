@@ -28,7 +28,7 @@ pub struct ParserConfiguration {
 	ignore_annotations_when_attributing_comments: bool = false,
 	lexical_preservation_enabled: bool = false,
 	preprocess_unicode_escapes: bool = false,
-	symbol_resolver: com::github::javaparser::resolution::symbol_resolver::SymbolResolver = null,
+	symbol_resolver: crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver = null,
 	tab_size: i32 = 1,
 	language_level: LanguageLevel = POPULAR,
 	character_encoding: java::nio::charset::Charset = Providers::UTF8,
@@ -36,7 +36,7 @@ pub struct ParserConfiguration {
 }
 
 impl ParserConfiguration {
-	pub fn new() -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn new() -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.processors.add(|| ParserConfiguration.UnicodeEscapeProcessor::new());
 		self.processors.add(|| ParserConfiguration.LineEndingProcessor::new());
 		self.processors.add(|| Anon::new());
@@ -51,7 +51,7 @@ impl ParserConfiguration {
 
 	/// Whether to run CommentsInserter, which will put the comments that were found in the source code into the comment
 	/// and javadoc fields of the nodes it thinks they refer to.
-	pub fn set_attribute_comments(&mut self, attribute_comments: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_attribute_comments(&mut self, attribute_comments: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.attributeComments = attribute_comments;
 		return self;
 	}
@@ -60,7 +60,7 @@ impl ParserConfiguration {
 		return self.do_not_assign_comments_preceding_empty_lines;
 	}
 
-	pub fn set_do_not_assign_comments_preceding_empty_lines(&mut self, do_not_assign_comments_preceding_empty_lines: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_do_not_assign_comments_preceding_empty_lines(&mut self, do_not_assign_comments_preceding_empty_lines: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.doNotAssignCommentsPrecedingEmptyLines = do_not_assign_comments_preceding_empty_lines;
 		return self;
 	}
@@ -69,12 +69,12 @@ impl ParserConfiguration {
 		return self.ignore_annotations_when_attributing_comments;
 	}
 
-	pub fn set_ignore_annotations_when_attributing_comments(&mut self, ignore_annotations_when_attributing_comments: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_ignore_annotations_when_attributing_comments(&mut self, ignore_annotations_when_attributing_comments: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.ignoreAnnotationsWhenAttributingComments = ignore_annotations_when_attributing_comments;
 		return self;
 	}
 
-	pub fn set_store_tokens(&mut self, store_tokens: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_store_tokens(&mut self, store_tokens: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.storeTokens = store_tokens;
 		if !store_tokens {
 			self.set_attribute_comments(false);
@@ -92,7 +92,7 @@ impl ParserConfiguration {
 
 	/// When a TAB character is encountered during parsing, the column position will be increased by this value.
 	/// By default it is 1.
-	pub fn set_tab_size(&mut self, tab_size: i32) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_tab_size(&mut self, tab_size: i32) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.tabSize = tab_size;
 		return self;
 	}
@@ -100,7 +100,7 @@ impl ParserConfiguration {
 	/// Disabled by default.
 	/// When this is enabled, LexicalPreservingPrinter.print can be used to reproduce
 	/// the original formatting of the file.
-	pub fn set_lexical_preservation_enabled(&mut self, lexical_preservation_enabled: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_lexical_preservation_enabled(&mut self, lexical_preservation_enabled: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.lexicalPreservationEnabled = lexical_preservation_enabled;
 		return self;
 	}
@@ -115,7 +115,7 @@ impl ParserConfiguration {
 	}
 
 	/// Set the SymbolResolver to be injected while parsing.
-	pub fn set_symbol_resolver(&mut self, symbol_resolver: &com::github::javaparser::resolution::symbol_resolver::SymbolResolver) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_symbol_resolver(&mut self, symbol_resolver: &crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.symbolResolver = symbol_resolver;
 		return self;
 	}
@@ -124,7 +124,7 @@ impl ParserConfiguration {
 		return self.processors;
 	}
 
-	pub fn set_language_level(&mut self, language_level: &LanguageLevel) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_language_level(&mut self, language_level: &LanguageLevel) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.languageLevel = language_level;
 		return self;
 	}
@@ -138,7 +138,7 @@ impl ParserConfiguration {
 	/// That means the AST will never contain literal unicode escapes. However,
 	/// positions in the AST will point to the original input, which is exactly the same as without this option.
 	/// Without this option enabled, the unicode escapes will not be processed and are transfered intact to the AST.
-	pub fn set_preprocess_unicode_escapes(&mut self, preprocess_unicode_escapes: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_preprocess_unicode_escapes(&mut self, preprocess_unicode_escapes: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.preprocessUnicodeEscapes = preprocess_unicode_escapes;
 		return self;
 	}
@@ -147,7 +147,7 @@ impl ParserConfiguration {
 		return self.preprocess_unicode_escapes;
 	}
 
-	pub fn set_detect_original_line_separator(&mut self, detect_original_line_separator: bool) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_detect_original_line_separator(&mut self, detect_original_line_separator: bool) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.detectOriginalLineSeparator = detect_original_line_separator;
 		return self;
 	}
@@ -161,7 +161,7 @@ impl ParserConfiguration {
 	}
 
 	/// The character encoding used for reading input from files and streams. By default UTF8 is used.
-	pub fn set_character_encoding(&mut self, character_encoding: &java::nio::charset::Charset) -> com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_character_encoding(&mut self, character_encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.characterEncoding = character_encoding;
 		return self;
 	}
@@ -206,7 +206,7 @@ pub enum LanguageLevel {
 }
 
 impl LanguageLevel {
-	pub fn validator(self) -> com::github::javaparser::ast::validator::validator::Validator {
+	pub fn validator(self) -> crate::com::github::javaparser::ast::validator::validator::Validator {
 		match self {
 			LanguageLevel::Java10 => Java1_0Validator::new(),
 			LanguageLevel::Java11 => Java1_1Validator::new(),
@@ -246,7 +246,7 @@ impl LanguageLevel {
 		}
 	}
 
-	pub fn post_processor(self) -> com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors {
+	pub fn post_processor(self) -> crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors {
 		match self {
 			LanguageLevel::Java10 => null,
 			LanguageLevel::Java11 => null,
@@ -292,11 +292,11 @@ impl LanguageLevel {
 }
 
 struct UnicodeEscapeProcessor {
-	_unicode_decoder: com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider,
+	_unicode_decoder: crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider,
 }
 
 impl UnicodeEscapeProcessor {
-	pub fn pre_process(&mut self, inner_provider: &com::github::javaparser::provider::Provider) -> com::github::javaparser::provider::Provider {
+	pub fn pre_process(&mut self, inner_provider: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::provider::Provider {
 		if self.is_preprocess_unicode_escapes() {
 			self._unicodeDecoder = UnicodeEscapeProcessingProvider::new(inner_provider);
 			return self._unicodeDecoder;
@@ -304,7 +304,7 @@ impl UnicodeEscapeProcessor {
 		return inner_provider;
 	}
 
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
 		if self.is_preprocess_unicode_escapes() {
 			result.get_result().ifPresent(|root| {
 				let mapping: PositionMapping = self._unicodeDecoder.get_position_mapping();
@@ -317,11 +317,11 @@ impl UnicodeEscapeProcessor {
 }
 
 struct LineEndingProcessor {
-	_line_ending_processing_provider: com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider,
+	_line_ending_processing_provider: crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider,
 }
 
 impl LineEndingProcessor {
-	pub fn pre_process(&mut self, inner_provider: &com::github::javaparser::provider::Provider) -> com::github::javaparser::provider::Provider {
+	pub fn pre_process(&mut self, inner_provider: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::provider::Provider {
 		if self.is_detect_original_line_separator() {
 			self._lineEndingProcessingProvider = LineEndingProcessingProvider::new(inner_provider);
 			return self._lineEndingProcessingProvider;
@@ -329,7 +329,7 @@ impl LineEndingProcessor {
 		return inner_provider;
 	}
 
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) {
 		if self.is_detect_original_line_separator() {
 			result.get_result().ifPresent(|root_node| {
 				let detected_line_separator: LineSeparator = self._lineEndingProcessingProvider.get_detected_line_ending();
@@ -346,7 +346,7 @@ impl LineEndingProcessor {
 struct Anon;
 
 impl Anon {
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
 		if configuration.is_attribute_comments() {
 			result.if_successful(|result_node| result.get_comments_collection().ifPresent(|comments| CommentsInserter::new(configuration).insert_comments(result_node, &comments.copy().get_comments())?));
 		}
@@ -356,7 +356,7 @@ impl Anon {
 struct Anon_2;
 
 impl Anon_2 {
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) {
 		let language_level: LanguageLevel = self.get_language_level();
 		if language_level != null {
 			if language_level.postProcessor != null {
@@ -372,7 +372,7 @@ impl Anon_2 {
 struct Anon_3;
 
 impl Anon_3 {
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) {
 		configuration.get_symbol_resolver().ifPresent(|symbol_resolver| result.if_successful(|result_node| {
 			if result_node instanceof CompilationUnit {
 				result_node.set_data(Node::SYMBOL_RESOLVER_KEY, symbol_resolver);
@@ -384,7 +384,7 @@ impl Anon_3 {
 struct Anon_4;
 
 impl Anon_4 {
-	pub fn post_process(&self, result: &com::github::javaparser::parse_result::ParseResult, configuration: &com::github::javaparser::parser_configuration::ParserConfiguration) {
+	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) {
 		if configuration.is_lexical_preservation_enabled() {
 			result.if_successful(|result_node| {
 				LexicalPreservingPrinter::setup(result_node);

@@ -6,15 +6,15 @@ pub struct CloneFailedException;
 impl CloneFailedException {
 	const serialVersionUID: i64 = 20091223;
 
-	pub fn new(message: &java::lang::String) -> org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
+	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
 		super(message);
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
+	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
 		super(message, cause);
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
 		super(cause);
 	}
 }

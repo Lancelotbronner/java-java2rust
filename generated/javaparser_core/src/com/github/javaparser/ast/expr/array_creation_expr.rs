@@ -20,35 +20,35 @@ use java::util::function::Consumer;
 /// <br>"int" is the element type.
 /// <br>All the brackets are stored in the levels field, from left to right.
 /// @author Julio Vilmar Gesser
-pub trait ArrayCreationExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait ArrayCreationExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_initializer(&self) -> java::util::Optional;
-	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type;
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::type::type::Type;
 	/// Sets the initializer
 	/// @param initializer the initializer, can be null
 	/// @return this, the ArrayCreationExpr
-	fn set_initializer(&mut self, initializer: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
-	fn set_element_type(&mut self, element_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
-	fn get_levels(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_levels(&mut self, levels: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn set_initializer(&mut self, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn set_element_type(&mut self, element_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn get_levels(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_levels(&mut self, levels: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 	/// Takes the element type and wraps it in an ArrayType for every array creation level.
-	fn created_type(&self) -> com::github::javaparser::ast::type::type::Type;
+	fn created_type(&self) -> crate::com::github::javaparser::ast::type::type::Type;
 	/// Sets this type to this class and try to import it to the {@link CompilationUnit} if needed
 	/// @param typeClass the type
 	/// @return this
-	fn set_element_type(&mut self, type_class: &java::lang::Class) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
-	fn set_element_type(&mut self, r#type: &java::lang::String) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
-	fn remove_initializer(&mut self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn set_element_type(&mut self, type_class: &java::lang::Class) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn set_element_type(&mut self, r#type: &java::lang::String) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn remove_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 }
 
 pub struct ArrayCreationExpr {
-	levels: com::github::javaparser::ast::node_list::NodeList,
-	element_type: com::github::javaparser::ast::type::type::Type,
-	initializer: com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr,
+	levels: crate::com::github::javaparser::ast::node_list::NodeList,
+	element_type: crate::com::github::javaparser::ast::type::type::Type,
+	initializer: crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr,
 }
 
-impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
+impl crate::com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -161,7 +161,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -179,7 +179,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -219,7 +219,7 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -238,14 +238,14 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.accept(CloneVisitor::new(), null) as ArrayCreationExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel { JavaParserMetaModel::arrayCreationExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.accept(CloneVisitor::new(), null) as ArrayCreationExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel { JavaParserMetaModel::arrayCreationExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -332,13 +332,13 @@ impl com::github::javaparser::ast::node::Node for ArrayCreationExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for ArrayCreationExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for ArrayCreationExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
 	fn as_array_access_expr(&self)nullnull
 	fn is_array_creation_expr(&self) -> bool { true }
-	fn as_array_creation_expr(&self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self }
+	fn as_array_creation_expr(&self) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self }
 	fn is_array_initializer_expr(&self)nullnull
 	fn as_array_initializer_expr(&self)nullnull
 	fn is_assign_expr(&self)nullnull
@@ -542,15 +542,15 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayCreatio
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr for ArrayCreationExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr for ArrayCreationExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_initializer(&self) -> java::util::Optional { Optional::ofNullable(self.initializer) }
-	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type { self.element_type }
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self.element_type }
 	/// Sets the initializer
 	/// @param initializer the initializer, can be null
 	/// @return this, the ArrayCreationExpr
-	fn set_initializer(&mut self, initializer: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn set_initializer(&mut self, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		if initializer == self.initializer {
 			return self;
 		}
@@ -562,8 +562,8 @@ impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr 
 		self.set_as_parent_node_of(initializer);
 		return self;
 	}
-	fn set_element_type(&mut self, element_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(element_type)?;
+	fn set_element_type(&mut self, element_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(element_type)?;
 		if element_type == self.elementType {
 			return self;
 		}
@@ -575,9 +575,9 @@ impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr 
 		self.set_as_parent_node_of(element_type);
 		return self;
 	}
-	fn get_levels(&self) -> com::github::javaparser::ast::node_list::NodeList { self.levels }
-	fn set_levels(&mut self, levels: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(levels)?;
+	fn get_levels(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.levels }
+	fn set_levels(&mut self, levels: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(levels)?;
 		if levels == self.levels {
 			return self;
 		}
@@ -590,15 +590,15 @@ impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr 
 		return self;
 	}
 	/// Takes the element type and wraps it in an ArrayType for every array creation level.
-	fn created_type(&self) -> com::github::javaparser::ast::type::type::Type {
+	fn created_type(&self) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut result: Type = self.element_type;
 		for i in 0..self.levels.size() {
 			result = ArrayType::new(result, ArrayType::Origin::TYPE, NodeList::new());
 		}
 		return result;
 	}
-	fn set_element_type(&mut self, element_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(element_type)?;
+	fn set_element_type(&mut self, element_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(element_type)?;
 		if element_type == self.elementType {
 			return self;
 		}
@@ -610,8 +610,8 @@ impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr 
 		self.set_as_parent_node_of(element_type);
 		return self;
 	}
-	fn set_element_type(&mut self, element_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(element_type)?;
+	fn set_element_type(&mut self, element_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(element_type)?;
 		if element_type == self.elementType {
 			return self;
 		}
@@ -623,23 +623,23 @@ impl com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr 
 		self.set_as_parent_node_of(element_type);
 		return self;
 	}
-	fn remove_initializer(&mut self) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.set_initializer(null as ArrayInitializerExpr) }
+	fn remove_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr { self.set_initializer(null as ArrayInitializerExpr) }
 }
 
 impl ArrayCreationExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		this(null, ClassOrInterfaceType::new(), NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
 	}
 
-	pub fn new(element_type: &com::github::javaparser::ast::type::type::Type, levels: &com::github::javaparser::ast::node_list::NodeList, initializer: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	pub fn new(element_type: &crate::com::github::javaparser::ast::type::type::Type, levels: &crate::com::github::javaparser::ast::node_list::NodeList, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		this(null, element_type, levels, initializer);
 	}
 
-	pub fn new(element_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	pub fn new(element_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		this(null, element_type, NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, element_type: &com::github::javaparser::ast::type::type::Type, levels: &com::github::javaparser::ast::node_list::NodeList, initializer: &com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, element_type: &crate::com::github::javaparser::ast::type::type::Type, levels: &crate::com::github::javaparser::ast::node_list::NodeList, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		super(token_range);
 		self.set_element_type(element_type);
 		self.set_levels(levels);
@@ -650,12 +650,12 @@ impl ArrayCreationExpr {
 
 impl java::lang::Cloneable for ArrayCreationExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ArrayCreationExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ArrayCreationExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ArrayCreationExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ArrayCreationExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ArrayCreationExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ArrayCreationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayCreationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayCreationExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayCreationExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayCreationExpr {}

@@ -16,9 +16,9 @@ pub struct MutableObject<T> {
 impl<T> MutableObject {
 	const serialVersionUID: i64 = 86241875189;
 
-	pub fn new() -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {}
 
-	pub fn new(value: T) -> org::apache::commons::lang3::mutable::mutable_object::MutableObject {
+	pub fn new(value: T) -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {
 		self.value = value;
 	}
 
@@ -69,7 +69,7 @@ impl<T> MutableObject {
 	}
 }
 
-impl<T> org::apache::commons::lang3::mutable::mutable::Mutable for MutableObject<T> {}
+impl<T> crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableObject<T> {}
 
 impl<T> java::util::function::Supplier for MutableObject<T> {}
 

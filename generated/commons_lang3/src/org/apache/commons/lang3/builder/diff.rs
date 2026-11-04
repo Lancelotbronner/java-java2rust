@@ -10,7 +10,7 @@ use crate::org::apache::commons::lang3::tuple::Pair;
 /// </p>
 /// @param <T> The type of object contained within this {@link Diff}. Differences between primitive objects are stored as their Object wrapper equivalent.
 /// @since 3.3
-pub trait Diff: org::apache::commons::lang3::tuple::pair::Pair {
+pub trait Diff: crate::org::apache::commons::lang3::tuple::pair::Pair {
 	/// Gets the name of the field.
 	/// @return the field name.
 	fn get_field_name(&self) -> java::lang::String;
@@ -30,7 +30,7 @@ pub struct Diff<T> {
 	field_name: java::lang::String,
 }
 
-impl org::apache::commons::lang3::tuple::pair::Pair for Diff {
+impl crate::org::apache::commons::lang3::tuple::pair::Pair for Diff {
 	/// Accepts this key and value as arguments to the given consumer.
 	/// @param <E> The kind of thrown exception or error.
 	/// @param consumer the consumer to call.
@@ -94,7 +94,7 @@ impl org::apache::commons::lang3::tuple::pair::Pair for Diff {
 	fn to_string(&self) -> java::lang::String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
 }
 
-impl org::apache::commons::lang3::builder::diff::Diff for Diff {
+impl crate::org::apache::commons::lang3::builder::diff::Diff for Diff {
 	/// Gets the name of the field.
 	/// @return the field name.
 	fn get_field_name(&self) -> java::lang::String { self.field_name }
@@ -114,12 +114,12 @@ impl org::apache::commons::lang3::builder::diff::Diff for Diff {
 impl<T> Diff {
 	const serialVersionUID: i64 = 1;
 
-	fn new(field_name: &java::lang::String) -> org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
 		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), Diff.class).get(Diff.class.getTypeParameters()[0]), Object.class);
 	}
 
-	fn new(field_name: &java::lang::String, r#type: &java::lang::reflect::Type) -> org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: &java::lang::String, r#type: &java::lang::reflect::Type) -> crate::org::apache::commons::lang3::builder::diff::Diff {
 		self.fieldName = Objects::requireNonNull(field_name);
 		self.type = Objects::requireNonNull(r#type);
 	}

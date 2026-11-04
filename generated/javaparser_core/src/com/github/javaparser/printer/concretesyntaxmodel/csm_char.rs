@@ -7,7 +7,7 @@ pub struct CsmChar {
 }
 
 impl CsmChar {
-	pub fn new(property: &ObservableProperty) -> com::github::javaparser::printer::concretesyntaxmodel::csm_char::CsmChar {
+	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_char::CsmChar {
 		self.property = property;
 	}
 
@@ -15,7 +15,7 @@ impl CsmChar {
 		return self.property;
 	}
 
-	pub fn pretty_print(&self, node: &com::github::javaparser::ast::node::Node, printer: &com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
 		printer.print("'");
 		printer.print(&self.property.get_value_as_string_attribute(node)?);
 		printer.print("'");
@@ -26,4 +26,4 @@ impl CsmChar {
 	}
 }
 
-impl com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmChar {}
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmChar {}

@@ -73,7 +73,7 @@ use crate::org::apache::commons::lang3::stream::Streams;
 /// further traversed. To get "deep" formatting, use an instance of {@link RecursiveToStringStyle}.
 /// </p>
 /// @since 2.0
-pub trait ReflectionToStringBuilder: org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
 	/// Returns whether or not to append the given {@link Field}.
 	/// <ul>
 	/// <li>Transient fields are appended only if {@link #isAppendTransients()} returns {@code true}.
@@ -127,7 +127,7 @@ pub trait ReflectionToStringBuilder: org::apache::commons::lang3::builder::to_st
 	/// @param array
 	/// the array to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn reflection_append_array(&self, array: &java::lang::Object) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
+	fn reflection_append_array(&self, array: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
 	/// Sets whether or not to append static fields.
 	/// @param appendStatics
 	/// Whether or not to append static fields.
@@ -141,7 +141,7 @@ pub trait ReflectionToStringBuilder: org::apache::commons::lang3::builder::to_st
 	/// @param excludeFieldNamesParam
 	/// The excludeFieldNames to excluding from toString or {@code null}.
 	/// @return {@code this}
-	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
+	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
 	/// Sets whether or not to append fields whose values are null.
 	/// @param excludeNullValues
 	/// Whether or not to append fields whose values are null.
@@ -152,7 +152,7 @@ pub trait ReflectionToStringBuilder: org::apache::commons::lang3::builder::to_st
 	/// The includeFieldNames that must be on toString or {@code null}.
 	/// @return {@code this}
 	/// @since 3.13.0
-	fn set_include_field_names(&mut self, include_field_names_param: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
+	fn set_include_field_names(&mut self, include_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
 	/// Sets the last super class to stop appending fields for.
 	/// @param clazz
 	/// The last super class to stop appending fields for.
@@ -170,7 +170,7 @@ pub struct ReflectionToStringBuilder {
 	up_to_class: java::lang::Class,
 }
 
-impl org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder for ReflectionToStringBuilder {
+impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder for ReflectionToStringBuilder {
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
@@ -471,7 +471,7 @@ impl org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder fo
 	}
 }
 
-impl org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder for ReflectionToStringBuilder {
+impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder for ReflectionToStringBuilder {
 	/// Returns whether or not to append the given {@link Field}.
 	/// <ul>
 	/// <li>Transient fields are appended only if {@link #isAppendTransients()} returns {@code true}.
@@ -577,7 +577,7 @@ impl org::apache::commons::lang3::builder::reflection_to_string_builder::Reflect
 	/// @param array
 	/// the array to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn reflection_append_array(&self, array: &java::lang::Object) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	fn reflection_append_array(&self, array: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		self.get_style().reflection_append_array_detail(&self.get_string_buffer(), null, array);
 		return self;
 	}
@@ -594,12 +594,12 @@ impl org::apache::commons::lang3::builder::reflection_to_string_builder::Reflect
 	/// @param excludeFieldNamesParam
 	/// The excludeFieldNames to excluding from toString or {@code null}.
 	/// @return {@code this}
-	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		if exclude_field_names_param == null {
 			self.excludeFieldNames = null;
 		} else {
 			// clone and remove nulls
-			self.excludeFieldNames = ArraySorter::sort(&org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names_param));
+			self.excludeFieldNames = ArraySorter::sort(&crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names_param));
 		}
 		return self;
 	}
@@ -613,12 +613,12 @@ impl org::apache::commons::lang3::builder::reflection_to_string_builder::Reflect
 	/// The includeFieldNames that must be on toString or {@code null}.
 	/// @return {@code this}
 	/// @since 3.13.0
-	fn set_include_field_names(&mut self, include_field_names_param: &[java::lang::String]) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	fn set_include_field_names(&mut self, include_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		if include_field_names_param == null {
 			self.includeFieldNames = null;
 		} else {
 			// clone and remove nulls
-			self.includeFieldNames = ArraySorter::sort(&org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(include_field_names_param));
+			self.includeFieldNames = ArraySorter::sort(&crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(include_field_names_param));
 		}
 		return self;
 	}
@@ -654,7 +654,7 @@ impl ReflectionToStringBuilder {
 		if collection == null {
 			return ArrayUtils::EMPTY_STRING_ARRAY;
 		}
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(&collection.toArray());
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(&collection.toArray());
 	}
 
 	/// Returns a new array of Strings without null elements. Internal method used to normalize exclude lists
@@ -685,7 +685,7 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	pub fn to_string(object: &java::lang::Object) -> java::lang::String {
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, null, false, false, null);
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, null, false, false, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -710,8 +710,8 @@ impl ReflectionToStringBuilder {
 	/// if the Object or {@link ToStringStyle} is {@code null}
 	/// @see ToStringExclude
 	/// @see ToStringSummary
-	pub fn to_string(object: &java::lang::Object, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, false, false, null);
+	pub fn to_string(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, false, false, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -741,8 +741,8 @@ impl ReflectionToStringBuilder {
 	/// if the Object is {@code null}
 	/// @see ToStringExclude
 	/// @see ToStringSummary
-	pub fn to_string(object: &java::lang::Object, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool) -> java::lang::String {
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, output_transients, false, null);
+	pub fn to_string(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool) -> java::lang::String {
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, output_transients, false, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -779,8 +779,8 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	/// @since 2.1
-	pub fn to_string(object: &java::lang::Object, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool) -> java::lang::String {
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, output_transients, output_statics, null);
+	pub fn to_string(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool) -> java::lang::String {
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, output_transients, output_statics, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -824,7 +824,7 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	/// @since 3.6
-	pub fn to_string<T>(object: T, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool, exclude_null_values: bool, reflect_up_to_class: &java::lang::Class) -> java::lang::String {
+	pub fn to_string<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool, exclude_null_values: bool, reflect_up_to_class: &java::lang::Class) -> java::lang::String {
 		return ReflectionToStringBuilder::new(object, style, null, reflect_up_to_class, output_transients, output_statics, exclude_null_values).to_string();
 	}
 
@@ -867,7 +867,7 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	/// @since 2.1
-	pub fn to_string<T>(object: T, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool, reflect_up_to_class: &java::lang::Class) -> java::lang::String {
+	pub fn to_string<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool, reflect_up_to_class: &java::lang::Class) -> java::lang::String {
 		return ReflectionToStringBuilder::new(object, style, null, reflect_up_to_class, output_transients, output_statics).to_string();
 	}
 
@@ -878,7 +878,7 @@ impl ReflectionToStringBuilder {
 	/// The field names to exclude. Null excludes nothing.
 	/// @return The toString value.
 	pub fn to_string_exclude(object: &java::lang::Object, exclude_field_names: &java::util::Collection) -> java::lang::String {
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string_exclude(object, &org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string_exclude(object, &crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
 	}
 
 	/// Builds a String for a toString method excluding the given field names.
@@ -899,7 +899,7 @@ impl ReflectionToStringBuilder {
 	/// @return The toString value.
 	/// @since 3.13.0
 	pub fn to_string_include(object: &java::lang::Object, include_field_names: &java::util::Collection) -> java::lang::String {
-		return org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string_include(object, &org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(include_field_names));
+		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string_include(object, &crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(include_field_names));
 	}
 
 	/// Builds a String for a toString method including the given field names.
@@ -914,26 +914,26 @@ impl ReflectionToStringBuilder {
 		return ReflectionToStringBuilder::new(object).set_include_field_names(include_field_names).to_string();
 	}
 
-	pub fn new(object: &java::lang::Object) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		super(object);
 	}
 
-	pub fn new(object: &java::lang::Object, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		super(object, style);
 	}
 
-	pub fn new(object: &java::lang::Object, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer) -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		super(object, style, buffer);
 	}
 
-	pub fn new<T>(object: T, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		super(object, style, buffer);
 		self.set_up_to_class(reflect_up_to_class)?;
 		self.set_append_transients(output_transients);
 		self.set_append_statics(output_statics);
 	}
 
-	pub fn new<T>(object: T, style: &org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool, exclude_null_values: bool) /* thrown(java.lang.IllegalArgumentException) */ -> org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool, exclude_null_values: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
 		super(object, style, buffer);
 		self.set_up_to_class(reflect_up_to_class)?;
 		self.set_append_transients(output_transients);
@@ -942,4 +942,4 @@ impl ReflectionToStringBuilder {
 	}
 }
 
-impl org::apache::commons::lang3::builder::builder::Builder for ReflectionToStringBuilder {}
+impl crate::org::apache::commons::lang3::builder::builder::Builder for ReflectionToStringBuilder {}

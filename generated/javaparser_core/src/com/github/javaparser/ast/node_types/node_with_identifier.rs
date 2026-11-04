@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
 use crate::com::github::javaparser::ast::Node;
 
-pub trait NodeWithIdentifier<N: com::github::javaparser::ast::node::Node> {
+pub trait NodeWithIdentifier<N: crate::com::github::javaparser::ast::node::Node> {
 	fn get_identifier(&self) -> java::lang::String;
 
 	fn set_identifier(&self, identifier: &java::lang::String) -> N;
@@ -11,7 +11,7 @@ pub trait NodeWithIdentifier<N: com::github::javaparser::ast::node::Node> {
 	}
 
 	fn set_id(&self, identifier: &java::lang::String) -> N {
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
+		crate::com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
 		return self.set_identifier(identifier);
 	}
 }

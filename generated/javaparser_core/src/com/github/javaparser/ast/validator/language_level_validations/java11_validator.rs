@@ -6,12 +6,12 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// This validator validates according to Java 11 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/11/">https://openjdk.java.net/projects/jdk/11/</a>
 pub struct Java11Validator {
-	var_only_on_local_variable_definition_and_for_and_try: com::github::javaparser::ast::validator::validator::Validator,
-	var_also_in_lambda_parameters: com::github::javaparser::ast::validator::validator::Validator,
+	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
+	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
 }
 
 impl Java11Validator {
-	pub fn new() -> com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator {
+	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator {
 		super();
 		{
 			/* 
@@ -23,8 +23,8 @@ impl Java11Validator {
 	}
 }
 
-impl com::github::javaparser::ast::validator::validator::Validator for Java11Validator {}
+impl crate::com::github::javaparser::ast::validator::validator::Validator for Java11Validator {}
 
-impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java11Validator {}
+impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java11Validator {}
 
 impl java::util::function::BiConsumer for Java11Validator {}

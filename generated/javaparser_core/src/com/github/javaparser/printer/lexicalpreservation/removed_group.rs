@@ -27,7 +27,7 @@ struct RemovedGroup {
 }
 
 impl RemovedGroup {
-	fn new(first_element_index: &java::lang::Integer, removed_list: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup {
+	fn new(first_element_index: &java::lang::Integer, removed_list: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup {
 		if first_element_index == null {
 			return Err(IllegalArgumentException::new("firstElementIndex should not be null"));
 		}
@@ -43,7 +43,7 @@ impl RemovedGroup {
 	/// @param removedList list of the consecutive Removed elements
 	/// @return a RemovedGroup object
 	/// @throws IllegalArgumentException if the firstElementIndex is null or the removedList is empty or null
-	pub fn of(first_element_index: &java::lang::Integer, removed_list: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup {
+	pub fn of(first_element_index: &java::lang::Integer, removed_list: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup {
 		return RemovedGroup::new(first_element_index, removed_list);
 	}
 
@@ -71,18 +71,18 @@ impl RemovedGroup {
 
 	/// Returns the first element of this RemovedGroup
 	/// @return the first element of this RemovedGroup
-	fn get_first_element(&self) -> com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	fn get_first_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
 		return self.removed_list.get(0);
 	}
 
 	/// Returns the last element of this RemovedGroup
 	/// @return the last element of this RemovedGroup
-	fn get_last_element(&self) -> com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	fn get_last_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
 		return self.removed_list.get(self.removed_list.size() - 1);
 	}
 
 	/// Returns true if the specified element is the last element of this RemovedGroup
-	fn is_last_element(&self, element: &com::github::javaparser::printer::lexicalpreservation::removed::Removed) -> bool {
+	fn is_last_element(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed) -> bool {
 		return self.get_last_element().equals(element);
 	}
 
@@ -100,7 +100,7 @@ impl RemovedGroup {
 		return self.has_only_whitespace(&self.get_first_element(), self.has_only_whitespace_in_front_function) && self.has_only_whitespace(&self.get_last_element(), self.has_only_whitespace_behind_function);
 	}
 
-	fn has_only_whitespace(&self, start_element: &com::github::javaparser::printer::lexicalpreservation::removed::Removed, has_only_whitespace_function: &java::util::function::Function) -> bool {
+	fn has_only_whitespace(&self, start_element: &crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed, has_only_whitespace_function: &java::util::function::Function) -> bool {
 		let mut has_only_whitespace: bool = false;
 		if start_element.is_child() {
 			let csm_child: CsmChild = start_element.get_element() as CsmChild;
@@ -118,7 +118,7 @@ impl RemovedGroup {
 		return has_only_whitespace;
 	}
 
-	fn has_only_white_space_for_token_function(&self, token: &com::github::javaparser::java_token::JavaToken, token_function: &java::util::function::Function) -> bool {
+	fn has_only_white_space_for_token_function(&self, token: &crate::com::github::javaparser::java_token::JavaToken, token_function: &java::util::function::Function) -> bool {
 		let token_result: Optional<JavaToken> = token_function.apply(token);
 		if token_result.isPresent() {
 			if TokenTypes::is_whitespace_but_not_end_of_line(&token_result.get().get_kind()) {
@@ -193,7 +193,7 @@ impl Anon {
 		return current_index < removed_list.size() && removed_list.get(current_index) != null;
 	}
 
-	pub fn next(&self) -> com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	pub fn next(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
 		return removed_list.get(current_index += 1 /* check: UnaryExpr */);
 	}
 }

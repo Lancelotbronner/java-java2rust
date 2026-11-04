@@ -9,23 +9,23 @@ use java::util::Optional;
 /// (Awkwardly named "Java"Token since JavaCC already generates an internal class Token.)
 /// It is a node in a double linked list called token list.
 pub struct JavaToken {
-	range: com::github::javaparser::range::Range,
+	range: crate::com::github::javaparser::range::Range,
 	kind: i32,
 	text: java::lang::String,
-	previous_token: com::github::javaparser::java_token::JavaToken = null,
-	next_token: com::github::javaparser::java_token::JavaToken = null,
+	previous_token: crate::com::github::javaparser::java_token::JavaToken = null,
+	next_token: crate::com::github::javaparser::java_token::JavaToken = null,
 }
 
 impl JavaToken {
-	fn new() -> com::github::javaparser::java_token::JavaToken {
+	fn new() -> crate::com::github::javaparser::java_token::JavaToken {
 		this(null, 0, "INVALID", null, null);
 	}
 
-	pub fn new(kind: i32, text: &java::lang::String) -> com::github::javaparser::java_token::JavaToken {
+	pub fn new(kind: i32, text: &java::lang::String) -> crate::com::github::javaparser::java_token::JavaToken {
 		this(null, kind, text, null, null);
 	}
 
-	fn new(token: &com::github::javaparser::token::Token, tokens: &java::util::List) -> com::github::javaparser::java_token::JavaToken {
+	fn new(token: &crate::com::github::javaparser::token::Token, tokens: &java::util::List) -> crate::com::github::javaparser::java_token::JavaToken {
 		// You could be puzzled by the following lines
 		//
 		// The reason why these lines are necessary is the fact that Java is ambiguous. There are cases where the
@@ -78,7 +78,7 @@ impl JavaToken {
 		}
 	}
 
-	pub fn new(kind: i32) -> com::github::javaparser::java_token::JavaToken {
+	pub fn new(kind: i32) -> crate::com::github::javaparser::java_token::JavaToken {
 		let mut content: String = GeneratedJavaParserConstants.tokenImage[kind];
 		if content.startsWith("\"") {
 			content = content.substring(1, content.length() - 1);
@@ -92,8 +92,8 @@ impl JavaToken {
 		self.text = content;
 	}
 
-	pub fn new(range: &com::github::javaparser::range::Range, kind: i32, text: &java::lang::String, previous_token: &com::github::javaparser::java_token::JavaToken, next_token: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::java_token::JavaToken {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(text)?;
+	pub fn new(range: &crate::com::github::javaparser::range::Range, kind: i32, text: &java::lang::String, previous_token: &crate::com::github::javaparser::java_token::JavaToken, next_token: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::java_token::JavaToken {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(text)?;
 		self.range = range;
 		self.kind = kind;
 		self.text = text;
@@ -132,7 +132,7 @@ impl JavaToken {
 		return Optional::ofNullable(self.previous_token);
 	}
 
-	pub fn set_range(&mut self, range: &com::github::javaparser::range::Range) {
+	pub fn set_range(&mut self, range: &crate::com::github::javaparser::range::Range) {
 		self.range = range;
 	}
 
@@ -145,13 +145,13 @@ impl JavaToken {
 	}
 
 	/// @return the token range that goes from the beginning to the end of the token list this token is a part of.
-	pub fn to_token_range(&self) -> com::github::javaparser::token_range::TokenRange {
+	pub fn to_token_range(&self) -> crate::com::github::javaparser::token_range::TokenRange {
 		return TokenRange::new(&self.find_first_token(), &self.find_last_token());
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
 		let text: String = self.get_text().replace("\n", "\\n").replace("\r", "\\r").replace("\r\n", "\\r\\n").replace("\t", "\\t");
-		return com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("\"%s\"   <%s>   %s", text, &self.get_kind(), &self.get_range().map(Range::toString).orElse("(?)-(?)"));
+		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("\"%s\"   <%s>   %s", text, &self.get_kind(), &self.get_range().map(Range::toString).orElse("(?)-(?)"));
 	}
 
 	/// Used by the parser while constructing nodes. No tokens should be invalid when the parser is done.
@@ -169,8 +169,8 @@ impl JavaToken {
 	}
 
 	/// Inserts newToken into the token list just before this token.
-	pub fn insert(&mut self, new_token: &mut com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
+	pub fn insert(&mut self, new_token: &mut crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_previous_token().ifPresent(|p| {
 			p.next_token = new_token;
 			new_token.previous_token = p;
@@ -180,8 +180,8 @@ impl JavaToken {
 	}
 
 	/// Inserts newToken into the token list just after this token.
-	pub fn insert_after(&mut self, new_token: &mut com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
+	pub fn insert_after(&mut self, new_token: &mut crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_next_token().ifPresent(|n| {
 			n.previous_token = new_token;
 			new_token.next_token = n;
@@ -199,8 +199,8 @@ impl JavaToken {
 	}
 
 	/// Replaces the current token with newToken.
-	pub fn replace_token(&self, new_token: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
+	pub fn replace_token(&self, new_token: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(new_token)?;
 		self.get_previous_token().ifPresent(|p| {
 			p.next_token = new_token;
 			new_token.previous_token = p;
@@ -212,7 +212,7 @@ impl JavaToken {
 	}
 
 	/// @return the last token in the token list.
-	pub fn find_last_token(&self) -> com::github::javaparser::java_token::JavaToken {
+	pub fn find_last_token(&self) -> crate::com::github::javaparser::java_token::JavaToken {
 		let mut current: JavaToken = self;
 		while current.get_next_token().isPresent() {
 			current = current.get_next_token().get();
@@ -221,7 +221,7 @@ impl JavaToken {
 	}
 
 	/// @return the first token in the token list.
-	pub fn find_first_token(&self) -> com::github::javaparser::java_token::JavaToken {
+	pub fn find_first_token(&self) -> crate::com::github::javaparser::java_token::JavaToken {
 		let mut current: JavaToken = self;
 		while current.get_previous_token().isPresent() {
 			current = current.get_previous_token().get();
@@ -253,7 +253,7 @@ impl JavaToken {
 	}
 }
 
-pub static INVALID: com::github::javaparser::java_token::JavaToken = JavaToken::new();
+pub static INVALID: crate::com::github::javaparser::java_token::JavaToken = JavaToken::new();
 
 pub enum Category {
 	WhitespaceNoEol,
@@ -779,7 +779,7 @@ impl Kind {
 			1 => Kind::Space,
 			0 => Kind::Eof,
 			_ => {
-				return Err(IllegalArgumentException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Token kind %i is unknown.", kind)));
+				return Err(IllegalArgumentException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("Token kind %i is unknown.", kind)));
 			}
 		}
 	}

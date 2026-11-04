@@ -41,7 +41,7 @@ use java::util::concurrent::ExecutorService;
 /// </pre>
 /// @param <T> the type of the object managed by this initializer class
 /// @since 3.0
-pub trait CallableBackgroundInitializer: org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+pub trait CallableBackgroundInitializer: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
 	/// Tests the passed in {@link Callable} and throws an exception if it is undefined.
 	/// @param callable the object to check.
 	/// @throws IllegalArgumentException if the {@link Callable} is <strong>null</strong>.
@@ -49,15 +49,15 @@ pub trait CallableBackgroundInitializer: org::apache::commons::lang3::concurrent
 }
 
 pub struct CallableBackgroundInitializer<T> {
-	closer: org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
-	initializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
+	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
+	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 	external_executor: java::util::concurrent::ExecutorService,
 	executor: java::util::concurrent::ExecutorService,
 	future: java::util::concurrent::Future,
 	callable: java::util::concurrent::Callable,
 }
 
-impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for CallableBackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for CallableBackgroundInitializer {
 	/// Calls the closer with the manager object.
 	/// @throws ConcurrentException Thrown by the closer.
 	/// @since 3.14.0
@@ -111,7 +111,7 @@ impl org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::A
 	}
 }
 
-impl org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for CallableBackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for CallableBackgroundInitializer {
 	/// The external executor service for executing tasks.
 	/// A reference to the executor service that is actually used.
 	/// Stores the handle to the background task.
@@ -243,7 +243,7 @@ impl org::apache::commons::lang3::concurrent::background_initializer::Background
 	}
 }
 
-impl org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer for CallableBackgroundInitializer {
+impl crate::org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer for CallableBackgroundInitializer {
 	/// Tests the passed in {@link Callable} and throws an exception if it is undefined.
 	/// @param callable the object to check.
 	/// @throws IllegalArgumentException if the {@link Callable} is <strong>null</strong>.
@@ -251,18 +251,18 @@ impl org::apache::commons::lang3::concurrent::callable_background_initializer::C
 }
 
 impl<T> CallableBackgroundInitializer {
-	pub fn new(call: &java::util::concurrent::Callable) -> org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
+	pub fn new(call: &java::util::concurrent::Callable) -> crate::org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
 		self.check_callable(call);
 		self.callable = call;
 	}
 
-	pub fn new(call: &java::util::concurrent::Callable, exec: &java::util::concurrent::ExecutorService) -> org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
+	pub fn new(call: &java::util::concurrent::Callable, exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
 		super(exec);
 		self.check_callable(call);
 		self.callable = call;
 	}
 }
 
-impl<T> org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for CallableBackgroundInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for CallableBackgroundInitializer<T> {}
 
-impl<T> org::apache::commons::lang3::function::failable_supplier::FailableSupplier for CallableBackgroundInitializer<T> {}
+impl<T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for CallableBackgroundInitializer<T> {}

@@ -18,17 +18,17 @@ pub struct SwitchEntryMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	comment_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	guard_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_default_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	labels_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	statements_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	switch_statement_entry_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	comment_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	guard_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	is_default_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	labels_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	statements_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	switch_statement_entry_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl SwitchEntryMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::switch_entry_meta_model::SwitchEntryMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::switch_entry_meta_model::SwitchEntryMetaModel {
 		super(super_base_node_meta_model, SwitchEntry.class, "SwitchEntry", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

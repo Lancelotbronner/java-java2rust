@@ -28,20 +28,20 @@ pub struct Memoizer<I, O> {
 }
 
 impl<I, O> Memoizer {
-	pub fn new(computable: &org::apache::commons::lang3::concurrent::computable::Computable) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		this(computable, false);
 	}
 
-	pub fn new(computable: &org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		self.recalculate = recalculate;
 		self.mappingFunction = |k| FutureTasks::run(|| computable.compute(k)?);
 	}
 
-	pub fn new(function: &java::util::function::Function) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(function: &java::util::function::Function) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		this(function, false);
 	}
 
-	pub fn new(function: &java::util::function::Function, recalculate: bool) -> org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(function: &java::util::function::Function, recalculate: bool) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		self.recalculate = recalculate;
 		self.mappingFunction = |k| FutureTasks::run(|| function.apply(k));
 	}
@@ -89,4 +89,4 @@ impl<I, O> Memoizer {
 	}
 }
 
-impl<I, O> org::apache::commons::lang3::concurrent::computable::Computable for Memoizer<I, O> {}
+impl<I, O> crate::org::apache::commons::lang3::concurrent::computable::Computable for Memoizer<I, O> {}

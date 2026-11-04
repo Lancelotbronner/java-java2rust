@@ -19,4 +19,4 @@ use crate::org::apache::commons::lang3::function::FailableSupplier;
 /// </p>
 /// @param <T> the type of the object managed by this initializer class.
 /// @since 3.0
-pub trait ConcurrentInitializer: org::apache::commons::lang3::function::failable_supplier::FailableSupplier<T> {}
+pub trait ConcurrentInitializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier<T> {}

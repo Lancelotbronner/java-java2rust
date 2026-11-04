@@ -47,7 +47,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 			};
 			match r0 {
 				Err(e @ ClassCastException) => {
-					break 'try0 Err(IllegalArgumentException::new(format!("No date time pattern for locale: {safe_locale}")));
+					break 'try0 Err(IllegalArgumentException::new("No date time pattern for locale: " + safe_locale));
 				},
 				Err(_) => (),
 				Ok(_) => {
@@ -107,7 +107,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	// This must remain private, see LANG-884
 	fn get_date_time_instance(&self, date_style: &java::lang::Integer, time_style: &java::lang::Integer, time_zone: &java::util::TimeZone, locale: &mut java::util::Locale) -> F {
 		locale = LocaleUtils::to_locale(locale);
-		return self.get_instance(&org::apache::commons::lang3::time::abstract_format_cache::AbstractFormatCache::get_pattern_for_style(date_style, time_style, locale), time_zone, locale);
+		return self.get_instance(&crate::org::apache::commons::lang3::time::abstract_format_cache::AbstractFormatCache::get_pattern_for_style(date_style, time_style, locale), time_zone, locale);
 	}
 
 	/// Gets a formatter instance using the default pattern in the
@@ -155,7 +155,7 @@ struct ArrayKey {
 }
 
 impl ArrayKey {
-	fn new(keys: &[java::lang::Object]) -> org::apache::commons::lang3::time::abstract_format_cache::ArrayKey {
+	fn new(keys: &[java::lang::Object]) -> crate::org::apache::commons::lang3::time::abstract_format_cache::ArrayKey {
 		self.keys = keys;
 		self.hashCode = Objects::hash(keys);
 	}

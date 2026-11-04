@@ -8,7 +8,7 @@ pub struct UncheckedExecutionException;
 impl UncheckedExecutionException {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new(cause: &java::lang::Throwable) -> org::apache::commons::lang3::concurrent::unchecked_execution_exception::UncheckedExecutionException {
+	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::unchecked_execution_exception::UncheckedExecutionException {
 		super(cause);
 	}
 }

@@ -20,7 +20,7 @@ impl CalendarUtils {
 	/// Creates a new instance based on the current time in the default time zone with the default {@link Category#FORMAT} locale.
 	/// @return a new instance.
 	/// @since 3.14.0
-	pub fn get_instance() -> org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
+	pub fn get_instance() -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
 		return CalendarUtils::new(&Calendar::getInstance());
 	}
 
@@ -28,7 +28,7 @@ impl CalendarUtils {
 	/// default time zone with the given locale.
 	/// @param locale the locale for the week data
 	/// @return a Calendar.
-	fn get_instance(locale: &java::util::Locale) -> org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
+	fn get_instance(locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
 		return CalendarUtils::new(&Calendar::getInstance(locale), locale);
 	}
 
@@ -37,7 +37,7 @@ impl CalendarUtils {
 	/// @return a LocalDateTime.
 	/// @since 3.17.0
 	pub fn to_local_date_time(calendar: &java::util::Calendar) -> java::time::LocalDateTime {
-		return LocalDateTime::ofInstant(&calendar.toInstant(), &org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zone_id(calendar));
+		return LocalDateTime::ofInstant(&calendar.toInstant(), &crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zone_id(calendar));
 	}
 
 	/// Converts a Calendar to a OffsetDateTime.
@@ -45,7 +45,7 @@ impl CalendarUtils {
 	/// @return a OffsetDateTime.
 	/// @since 3.17.0
 	pub fn to_offset_date_time(calendar: &java::util::Calendar) -> java::time::OffsetDateTime {
-		return OffsetDateTime::ofInstant(&calendar.toInstant(), &org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zone_id(calendar));
+		return OffsetDateTime::ofInstant(&calendar.toInstant(), &crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zone_id(calendar));
 	}
 
 	/// Converts a Calendar to a ZonedDateTime.
@@ -53,18 +53,18 @@ impl CalendarUtils {
 	/// @return a ZonedDateTime.
 	/// @since 3.17.0
 	pub fn to_zoned_date_time(calendar: &java::util::Calendar) -> java::time::ZonedDateTime {
-		return ZonedDateTime::ofInstant(&calendar.toInstant(), &org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zone_id(calendar));
+		return ZonedDateTime::ofInstant(&calendar.toInstant(), &crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zone_id(calendar));
 	}
 
 	fn to_zone_id(calendar: &java::util::Calendar) -> java::time::ZoneId {
 		return calendar.getTimeZone().toZoneId();
 	}
 
-	pub fn new(calendar: &java::util::Calendar) -> org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
+	pub fn new(calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
 		this(calendar, &Locale::getDefault());
 	}
 
-	fn new(calendar: &java::util::Calendar, locale: &java::util::Locale) -> org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
+	fn new(calendar: &java::util::Calendar, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
 		self.calendar = Objects::requireNonNull(calendar, "calendar");
 		self.locale = Objects::requireNonNull(locale, "locale");
 	}
@@ -132,22 +132,22 @@ impl CalendarUtils {
 	/// @return a LocalDateTime.
 	/// @since 3.17.0
 	pub fn to_local_date_time(&self) -> java::time::LocalDateTime {
-		return org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_local_date_time(self.calendar);
+		return crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_local_date_time(self.calendar);
 	}
 
 	/// Converts this instance to a {@link OffsetDateTime}.
 	/// @return a OffsetDateTime.
 	/// @since 3.17.0
 	pub fn to_offset_date_time(&self) -> java::time::OffsetDateTime {
-		return org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_offset_date_time(self.calendar);
+		return crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_offset_date_time(self.calendar);
 	}
 
 	/// Converts this instance to a {@link ZonedDateTime}.
 	/// @return a ZonedDateTime.
 	/// @since 3.17.0
 	pub fn to_zoned_date_time(&self) -> java::time::ZonedDateTime {
-		return org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zoned_date_time(self.calendar);
+		return crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::to_zoned_date_time(self.calendar);
 	}
 }
 
-pub static INSTANCE: org::apache::commons::lang3::time::calendar_utils::CalendarUtils = org::apache::commons::lang3::time::calendar_utils::CalendarUtils::get_instance();
+pub static INSTANCE: crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils = crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils::get_instance();

@@ -9,29 +9,29 @@ use java::util::LinkedList;
 /// A support class for code that outputs formatted source code.
 pub struct SourcePrinter {
 	end_of_line_character: java::lang::String,
-	indentation: com::github::javaparser::printer::configuration::indentation::Indentation,
+	indentation: crate::com::github::javaparser::printer::configuration::indentation::Indentation,
 	indents: java::util::Deque,
 	reindented_indents: java::util::Deque,
 	last_printed_indent: java::lang::String = "",
 	buf: java::lang::StringBuilder,
-	cursor: com::github::javaparser::position::Position,
+	cursor: crate::com::github::javaparser::position::Position,
 	indented: bool = false,
 }
 
 impl SourcePrinter {
-	fn new() -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new() -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		this(DefaultPrinterConfiguration::new());
 	}
 
-	fn new(configuration: &com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		this(&configuration.get_indentation(), &configuration.get_end_of_line_character());
 	}
 
-	fn new(configuration: &com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		this(&configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENTATION)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_string());
 	}
 
-	fn new(indentation: &com::github::javaparser::printer::configuration::indentation::Indentation, eol: &java::lang::String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(indentation: &crate::com::github::javaparser::printer::configuration::indentation::Indentation, eol: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.indentation = indentation;
 		self.endOfLineCharacter = eol;
 		self.indents.push("");
@@ -39,7 +39,7 @@ impl SourcePrinter {
 
 	/// Add the default indentation to the current indentation and push it on the indentation stack.
 	/// Does not actually output anything.
-	pub fn indent(&self) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn indent(&self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		let current_indent: String = self.indents.peek();
 		match self.indentation.get_type() {
 			IndentType::Spaces => {
@@ -59,7 +59,7 @@ impl SourcePrinter {
 
 	/// Add to the current indentation until it is reaches "column" and push it on the indentation stack.
 	/// Does not actually output anything.
-	pub fn indent_with_align_to(&self, column: i32) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn indent_with_align_to(&self, column: i32) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.indents.push(&self.calculate_indent_with_align_to(column)?);
 		return self;
 	}
@@ -107,7 +107,7 @@ impl SourcePrinter {
 
 	/// Pop the last indentation of the indentation stack.
 	/// Does not actually output anything.
-	pub fn unindent(&self) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn unindent(&self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		if self.indents.isEmpty() {
 			// the second time we over-unindent.
 			return Err(IllegalStateException::new("Indent/unindent calls are not well-balanced."));
@@ -131,7 +131,7 @@ impl SourcePrinter {
 	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
 	/// @return this instance, for nesting calls to method as fluent interface
 	/// @see SourcePrinter#println(String)
-	pub fn print(&mut self, arg: &java::lang::String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn print(&mut self, arg: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		if !self.indented {
 			self.last_printed_indent = self.indents.peek();
 			self.append(self.last_printed_indent);
@@ -149,7 +149,7 @@ impl SourcePrinter {
 	/// impredictably affect a correct computation of the current {@link #getCursor()} position.
 	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
 	/// @return this instance, for nesting calls to method as fluent interface
-	pub fn println(&mut self, arg: &java::lang::String) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn println(&mut self, arg: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.print(arg);
 		self.println();
 		return self;
@@ -157,7 +157,7 @@ impl SourcePrinter {
 
 	/// Append a newline to the buffer.
 	/// @return this instance, for nesting calls to method as fluent interface
-	pub fn println(&mut self) -> com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn println(&mut self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
 		self.buf.append(self.end_of_line_character);
 		// Start before the first column
 		self.cursor = Position::new(self.cursor.line + 1, Position::FIRST_COLUMN - 1);
@@ -172,7 +172,7 @@ impl SourcePrinter {
 	/// has been respected through all method calls, meaning the source string passed as argument to those method
 	/// calls did not contain newline/carriage-return characters.
 	/// @return the current cursor position (line, column).
-	pub fn get_cursor(&self) -> com::github::javaparser::position::Position {
+	pub fn get_cursor(&self) -> crate::com::github::javaparser::position::Position {
 		return self.cursor;
 	}
 

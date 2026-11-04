@@ -12,7 +12,7 @@ pub trait FailableBiConsumer<T, U, E: java::lang::Throwable> {
 	/// @param <U> Consumed type 2.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
+	fn nop<T, U, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
 		return self.NOP;
 	}
 
@@ -26,7 +26,7 @@ pub trait FailableBiConsumer<T, U, E: java::lang::Throwable> {
 	/// @param after the operation to perform after this one.
 	/// @return a composed {@link FailableBiConsumer} like {@link BiConsumer#andThen(BiConsumer)}.
 	/// @throws NullPointerException when {@code after} is null.
-	fn and_then(&self, after: &org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) -> org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
+	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) -> crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
 		Objects::requireNonNull(after);
 		return |t, u| {
 			self.accept(t, u)?;

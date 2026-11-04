@@ -16,14 +16,14 @@ pub struct TextElementList {
 }
 
 impl TextElementList {
-	pub fn new(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		self.elements = Objects::requireNonNull(elements, "elements cannot be null");
 	}
 
 	/// Creates a new TextElementList containing the given elements.
 	/// @param elements varargs of elements
 	/// @return a new list
-	pub fn of(elements: &[com::github::javaparser::printer::lexicalpreservation::text_element::TextElement]) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn of(elements: &[crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement]) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		return TextElementList::new(ArrayList::new(&Arrays::asList(elements)));
 	}
 
@@ -39,13 +39,13 @@ impl TextElementList {
 	/// @param elements the list to wrap (not copied)
 	/// @return a new TextElementList wrapping the given list
 	/// @throws NullPointerException if elements is null
-	pub fn of(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn of(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		return TextElementList::new(elements);
 	}
 
 	/// Creates an empty mutable TextElementList.
 	/// @return an empty list
-	pub fn empty() -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn empty() -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		return TextElementList::new(ArrayList::new());
 	}
 
@@ -53,7 +53,7 @@ impl TextElementList {
 	/// @param elements the list to copy
 	/// @return a new list with copied elements
 	/// @throws NullPointerException if elements is null
-	pub fn copy_of(elements: &java::util::List) -> com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn copy_of(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
 		return TextElementList::new(ArrayList::new(elements));
 	}
 
@@ -130,7 +130,7 @@ impl TextElementList {
 	}
 
 	// === MUTATION ===
-	pub fn insert(&self, index: i32, element: &com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	pub fn insert(&self, index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
 		Objects::requireNonNull(element, "element cannot be null");
 		self.elements.add(index, element);
 	}
@@ -146,14 +146,14 @@ impl TextElementList {
 
 	pub fn remove_range(&self, from_index: i32, to_index: i32) /* thrown(java.lang.IndexOutOfBoundsException) */ {
 		if !self.is_valid_index(from_index) || !self.is_valid_index(to_index) || from_index > to_index {
-			return Err(IndexOutOfBoundsException::new(format!("Invalid range: [{from_index}, {to_index}] for size {a0 = self.elements.size()}")));
+			return Err(IndexOutOfBoundsException::new("Invalid range: [" + from_index + ", " + to_index + "] for size " + self.elements.size()));
 		}
 		// toIndex is inclusive, subList.clear() expects exclusive upper bound
 		self.elements.subList(from_index, to_index + 1).clear();
 	}
 
 	// === ACCESS ===
-	pub fn get(&self, index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn get(&self, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
 		return self.elements.get(index);
 	}
 
@@ -204,12 +204,12 @@ impl TextElementList {
 	}
 
 	// === ITERATION ===
-	pub fn iterator(&self, from_index: i32) -> com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	pub fn iterator(&self, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
 		return TextElementIterator::new(self.elements, from_index);
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("TextElementList{size={a0 = self.elements.size()}}");
+		return "TextElementList{size=" + self.elements.size() + "}";
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
@@ -228,4 +228,4 @@ impl TextElementList {
 	}
 }
 
-impl com::github::javaparser::printer::lexicalpreservation::text_element_sequence::TextElementSequence for TextElementList {}
+impl crate::com::github::javaparser::printer::lexicalpreservation::text_element_sequence::TextElementSequence for TextElementList {}

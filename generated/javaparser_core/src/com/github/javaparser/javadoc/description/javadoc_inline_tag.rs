@@ -11,7 +11,7 @@ pub struct JavadocInlineTag {
 }
 
 impl JavadocInlineTag {
-	pub fn from_text(text: &mut java::lang::String) -> com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement {
+	pub fn from_text(text: &mut java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement {
 		if !text.startsWith("{@") {
 			return Err(IllegalArgumentException::new(&String::format("Expected to start with '{@'. Text '%s'", text)));
 		}
@@ -19,13 +19,13 @@ impl JavadocInlineTag {
 			return Err(IllegalArgumentException::new(&String::format("Expected to end with '}'. Text '%s'", text)));
 		}
 		text = text.substring(2, text.length() - 1);
-		let tag_name: String = com::github::javaparser::utils::utils::Utils::next_word(text);
+		let tag_name: String = crate::com::github::javaparser::utils::utils::Utils::next_word(text);
 		let r#type: Type = Type::from_name(tag_name);
 		let content: String = text.substring(&tag_name.length());
 		return JavadocInlineTag::new(tag_name, r#type, content);
 	}
 
-	pub fn new(tag_name: &java::lang::String, r#type: &Type, content: &java::lang::String) -> com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
+	pub fn new(tag_name: &java::lang::String, r#type: &Type, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
 		self.tagName = tag_name;
 		self.type = r#type;
 		self.content = content;
@@ -44,7 +44,7 @@ impl JavadocInlineTag {
 	}
 
 	pub fn to_text(&self) -> java::lang::String {
-		return format!("{@{a0 = self.tag_name}{a1 = self.content}}");
+		return "{@" + self.tag_name + self.content + "}";
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {
@@ -72,11 +72,11 @@ impl JavadocInlineTag {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("JavadocInlineTag{tagName='{a0 = self.tag_name}{a1 = '\''}, type={a2 = self.r#type}, content='{a3 = self.content}{a4 = '\''}{a5 = '}'}");
+		return "JavadocInlineTag{" + "tagName='" + self.tag_name + '\'' + ", type=" + self.r#type + ", content='" + self.content + '\'' + '}';
 	}
 }
 
-impl com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocInlineTag {}
+impl crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocInlineTag {}
 
 /// The type of tag: it could either correspond to a known tag (code, docRoot, etc.) or represent
 /// an unknown tag.

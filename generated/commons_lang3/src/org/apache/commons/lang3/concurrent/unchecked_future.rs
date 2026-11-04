@@ -26,14 +26,14 @@ pub trait UncheckedFuture: Future<V> {
 	/// @param futures The Futures to uncheck.
 	/// @return a new collection.
 	fn on<T>(futures: &java::util::Collection) -> java::util::Collection {
-		return org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture::map(futures).collect(&Collectors::toList());
+		return crate::org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture::map(futures).collect(&Collectors::toList());
 	}
 
 	/// Creates a new instance on the given Future.
 	/// @param <T> The result type returned by this Future's {@link #get()} and {@link #get(long, TimeUnit)} methods.
 	/// @param future The Future to uncheck.
 	/// @return a new instance.
-	fn on<T>(future: &java::util::concurrent::Future) -> org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture {
+	fn on<T>(future: &java::util::concurrent::Future) -> crate::org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture {
 		return UncheckedFutureImpl::new(future);
 	}
 

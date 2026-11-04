@@ -22,7 +22,7 @@ use crate::org::apache::commons::lang3::ClassUtils;
 /// <p>This will produce a toString of the format:
 /// {@code Person@7f54[name=Stephen,age=29,smoker=false,job=Job@43cd2[title=Manager]]}</p>
 /// @since 3.2
-pub trait RecursiveToStringStyle: org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
+pub trait RecursiveToStringStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
 	/// Returns whether or not to recursively format the given {@link Class}.
 	/// By default, this method always returns {@code true}, but may be overwritten by
 	/// subclasses to filter specific classes.
@@ -34,7 +34,7 @@ pub trait RecursiveToStringStyle: org::apache::commons::lang3::builder::to_strin
 
 pub struct RecursiveToStringStyle;
 
-impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for RecursiveToStringStyle {
+impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle for RecursiveToStringStyle {
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
 	/// @param fieldName the field name.
@@ -596,7 +596,7 @@ impl org::apache::commons::lang3::builder::to_string_style::ToStringStyle for Re
 	fn set_use_short_class_name(&mut self, use_short_class_name: null)nullnull
 }
 
-impl org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle for RecursiveToStringStyle {
+impl crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle for RecursiveToStringStyle {
 	/// Returns whether or not to recursively format the given {@link Class}.
 	/// By default, this method always returns {@code true}, but may be overwritten by
 	/// subclasses to filter specific classes.
@@ -609,7 +609,7 @@ impl org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveT
 impl RecursiveToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {}
+	pub fn new() -> crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {}
 }
 
 impl java::io::Serializable for RecursiveToStringStyle {}

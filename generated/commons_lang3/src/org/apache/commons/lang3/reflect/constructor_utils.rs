@@ -37,7 +37,7 @@ impl ConstructorUtils {
 	pub fn get_accessible_constructor<T>(cls: &java::lang::Class, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Constructor {
 		Objects::requireNonNull(cls, "cls");
 		let r0 = 'try0: {
-			return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(&cls.getConstructor(parameter_types));
+			return crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(&cls.getConstructor(parameter_types));
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -48,7 +48,7 @@ impl ConstructorUtils {
 				unimplemented!();
 			},
 			Ok(_) => {
-				return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(&cls.getConstructor(parameter_types));
+				return crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(&cls.getConstructor(parameter_types));
 			}
 		}
 	}
@@ -66,7 +66,7 @@ impl ConstructorUtils {
 	/// for a class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the package of the class.
 	pub fn get_accessible_constructor<T>(ctor: &java::lang::reflect::Constructor) -> java::lang::reflect::Constructor {
 		Objects::requireNonNull(ctor, "ctor");
-		return if MemberUtils::is_accessible(ctor) && org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::is_accessible(&ctor.getDeclaringClass()) { ctor } else { null };
+		return if MemberUtils::is_accessible(ctor) && crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::is_accessible(&ctor.getDeclaringClass()) { ctor } else { null };
 	}
 
 	/// Finds an accessible constructor with compatible parameters.
@@ -111,7 +111,7 @@ impl ConstructorUtils {
 			// compare parameters
 			if MemberUtils::is_matching_constructor(ctor, parameter_types) {
 				// get accessible version of constructor
-				ctor = org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(ctor);
+				ctor = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(ctor);
 				if ctor != null {
 					MemberUtils::set_accessible_workaround(ctor);
 					if result == null || MemberUtils::compare_constructor_fit(ctor, result, parameter_types) < 0 {
@@ -153,7 +153,7 @@ impl ConstructorUtils {
 	/// @see #invokeConstructor(Class, Object[], Class[])
 	pub fn invoke_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object]) -> T {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::invoke_constructor(cls, actuals, &ClassUtils::to_class(actuals))?;
+		return crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::invoke_constructor(cls, actuals, &ClassUtils::to_class(actuals))?;
 	}
 
 	/// Returns a new instance of the specified class choosing the right constructor from the list of parameter types.
@@ -186,9 +186,9 @@ impl ConstructorUtils {
 	/// @see Constructor#newInstance
 	pub fn invoke_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> T {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		/* final */ let ctor: Constructor<T> = org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_matching_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
+		/* final */ let ctor: Constructor<T> = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_matching_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
 		if ctor == null {
-			return Err(NoSuchMethodException::new(format!("No such accessible constructor on object: {a0 = cls.getName()}")));
+			return Err(NoSuchMethodException::new("No such accessible constructor on object: " + cls.getName()));
 		}
 		return ctor.newInstance(&MethodUtils::to_var_args(ctor, actuals));
 	}
@@ -222,7 +222,7 @@ impl ConstructorUtils {
 	/// @see #invokeExactConstructor(Class, Object[], Class[])
 	pub fn invoke_exact_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object]) -> T {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::invoke_exact_constructor(cls, actuals, &ClassUtils::to_class(actuals))?;
+		return crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::invoke_exact_constructor(cls, actuals, &ClassUtils::to_class(actuals))?;
 	}
 
 	/// Returns a new instance of the specified class choosing the right constructor from the list of parameter types.
@@ -253,9 +253,9 @@ impl ConstructorUtils {
 	/// package of the class.
 	/// @see Constructor#newInstance(Object...)
 	pub fn invoke_exact_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> T {
-		/* final */ let ctor: Constructor<T> = org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
+		/* final */ let ctor: Constructor<T> = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
 		if ctor == null {
-			return Err(NoSuchMethodException::new(format!("No such accessible constructor on object: {a0 = cls.getName()}")));
+			return Err(NoSuchMethodException::new("No such accessible constructor on object: " + cls.getName()));
 		}
 		return ctor.newInstance(&ArrayUtils::null_to_empty(args));
 	}
@@ -276,6 +276,6 @@ impl ConstructorUtils {
 		return true;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils {// empty
 	}
 }

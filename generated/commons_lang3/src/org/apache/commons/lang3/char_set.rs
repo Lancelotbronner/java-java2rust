@@ -76,7 +76,7 @@ impl CharSet {
 	/// @param setStrs  Strings to merge into the set, may be null
 	/// @return a CharSet instance
 	/// @since 2.4
-	pub fn get_instance(set_strs: &[java::lang::String]) -> org::apache::commons::lang3::char_set::CharSet {
+	pub fn get_instance(set_strs: &[java::lang::String]) -> crate::org::apache::commons::lang3::char_set::CharSet {
 		if set_strs == null {
 			unimplemented!();
 		}
@@ -89,7 +89,7 @@ impl CharSet {
 		return CharSet::new(set_strs);
 	}
 
-	fn new(set: &[java::lang::String]) -> org::apache::commons::lang3::char_set::CharSet {
+	fn new(set: &[java::lang::String]) -> crate::org::apache::commons::lang3::char_set::CharSet {
 		Stream::of(set).forEach(self::add);
 	}
 
@@ -158,7 +158,7 @@ impl CharSet {
 	// NOTE: This is no longer public as CharRange is no longer a public class.
 	//       It may be replaced when CharSet moves to Range.
 	/*public*/
-	fn get_char_ranges(&self) -> &[org::apache::commons::lang3::char_range::CharRange] {
+	fn get_char_ranges(&self) -> &[crate::org::apache::commons::lang3::char_range::CharRange] {
 		return self.set.toArray(CharRange::EMPTY_ARRAY);
 	}
 
@@ -178,14 +178,14 @@ impl CharSet {
 
 impl java::io::Serializable for CharSet {}
 
-pub static EMPTY: org::apache::commons::lang3::char_set::CharSet = CharSet::new(null as String);
+pub static EMPTY: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new(null as String);
 
-pub static ASCII_ALPHA: org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-zA-Z");
+pub static ASCII_ALPHA: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-zA-Z");
 
-pub static ASCII_ALPHA_LOWER: org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-z");
+pub static ASCII_ALPHA_LOWER: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-z");
 
-pub static ASCII_ALPHA_UPPER: org::apache::commons::lang3::char_set::CharSet = CharSet::new("A-Z");
+pub static ASCII_ALPHA_UPPER: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("A-Z");
 
-pub static ASCII_NUMERIC: org::apache::commons::lang3::char_set::CharSet = CharSet::new("0-9");
+pub static ASCII_NUMERIC: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("0-9");
 
 static COMMON: java::util::Map = Collections::synchronizedMap(HashMap::new());

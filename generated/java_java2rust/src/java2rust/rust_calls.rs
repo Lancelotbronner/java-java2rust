@@ -12,19 +12,19 @@ pub struct RustCalls {
 }
 
 impl RustCalls {
-	pub fn analyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.callees.clear();
 		self.unresolved_calls.stream().map(transpiler.registry::method).filter(Objects::nonNull).for_each(callees::add);
 		self.unresolved_calls.clear();
 		self.callees.forEach(self::addCaller);
 	}
 
-	pub fn add_caller(&self, caller: &java2rust::function_info::FunctionInfo) {
+	pub fn add_caller(&self, caller: &crate::java2rust::function_info::FunctionInfo) {
 		self.callers.add(caller);
 	}
 
 	/// /// {@code onSelf}: whether the call's receiver is the enclosing instance.
-	pub fn add_callee(&self, expr: &com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, on_self: bool) {
+	pub fn add_callee(&self, expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, on_self: bool) {
 		/* final */ let resolved: ResolvedMethodDeclaration = expr.resolve();
 		self.unresolved_calls.add(resolved);
 		if on_self {

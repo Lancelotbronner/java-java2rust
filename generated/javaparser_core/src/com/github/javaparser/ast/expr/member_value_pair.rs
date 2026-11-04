@@ -14,21 +14,21 @@ use crate::com::github::javaparser::metamodel::MemberValuePairMetaModel;
 /// A value for a member of an annotation.
 /// In {@code @Counters(a=15)} a=15 is a MemberValuePair. Its name is a, and its value is 15.
 /// @author Julio Vilmar Gesser
-pub trait MemberValuePair: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
-	fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
+pub trait MemberValuePair: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn get_value(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
+	fn set_value(&mut self, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
 }
 
 pub struct MemberValuePair {
-	name: com::github::javaparser::ast::expr::simple_name::SimpleName,
-	value: com::github::javaparser::ast::expr::expression::Expression,
+	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
+	value: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 
-impl com::github::javaparser::ast::node::Node for MemberValuePair {
+impl crate::com::github::javaparser::ast::node::Node for MemberValuePair {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -145,7 +145,7 @@ impl com::github::javaparser::ast::node::Node for MemberValuePair {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -182,14 +182,14 @@ impl com::github::javaparser::ast::node::Node for MemberValuePair {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair { self.accept(CloneVisitor::new(), null) as MemberValuePair }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel { JavaParserMetaModel::memberValuePairMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair { self.accept(CloneVisitor::new(), null) as MemberValuePair }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::member_value_pair_meta_model::MemberValuePairMetaModel { JavaParserMetaModel::memberValuePairMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -268,13 +268,13 @@ impl com::github::javaparser::ast::node::Node for MemberValuePair {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::member_value_pair::MemberValuePair for MemberValuePair {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
-	fn get_value(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.value }
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+impl crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair for MemberValuePair {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
+	fn get_value(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.value }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -286,8 +286,8 @@ impl com::github::javaparser::ast::expr::member_value_pair::MemberValuePair for 
 		self.set_as_parent_node_of(name);
 		return self;
 	}
-	fn set_value(&mut self, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
+	fn set_value(&mut self, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(value)?;
 		if value == self.value {
 			return self;
 		}
@@ -302,19 +302,19 @@ impl com::github::javaparser::ast::expr::member_value_pair::MemberValuePair for 
 }
 
 impl MemberValuePair {
-	pub fn new() -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
 		this(null, SimpleName::new(), StringLiteralExpr::new());
 	}
 
-	pub fn new(name: &java::lang::String, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+	pub fn new(name: &java::lang::String, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
 		this(null, SimpleName::new(name), value);
 	}
 
-	pub fn new(name: &com::github::javaparser::ast::expr::simple_name::SimpleName, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
 		this(null, name, value);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
 		super(token_range);
 		self.set_name(name);
 		self.set_value(value);
@@ -322,16 +322,16 @@ impl MemberValuePair {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for MemberValuePair {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for MemberValuePair {}
 
 impl java::lang::Cloneable for MemberValuePair {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for MemberValuePair {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for MemberValuePair {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for MemberValuePair {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for MemberValuePair {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for MemberValuePair {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for MemberValuePair {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for MemberValuePair {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for MemberValuePair {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for MemberValuePair {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for MemberValuePair {}

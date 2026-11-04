@@ -19,14 +19,14 @@ pub struct XmlPrinter {
 }
 
 impl XmlPrinter {
-	pub fn new(output_node_type: bool) -> com::github::javaparser::printer::xml_printer::XmlPrinter {
+	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::xml_printer::XmlPrinter {
 		self.outputNodeType = output_node_type;
 	}
 
 	/// Generate a xml string for given AST Node. Tag name of root element in the result document will be "root".
 	/// @param node AST node to be converted to XML
 	/// @return XML document corresponding to node
-	pub fn output(&self, node: &com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn output(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
 		return self.string_writer_output(node, "root")?.toString();
 	}
 
@@ -36,7 +36,7 @@ impl XmlPrinter {
 	/// @param name Tag name of root element in the resulting document
 	/// @param level Nesting level of node in tree. Not used.
 	/// @param builder Target object to receive the generated XML
-	pub fn output(&self, node: &com::github::javaparser::ast::node::Node, name: &java::lang::String, level: i32, builder: &java::lang::StringBuilder) /* thrown(com.github.javaparser.printer.RuntimeXMLStreamException) */ {
+	pub fn output(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String, level: i32, builder: &java::lang::StringBuilder) /* thrown(com.github.javaparser.printer.RuntimeXMLStreamException) */ {
 		builder.append(&self.string_writer_output(node, name)?.toString());
 	}
 
@@ -50,7 +50,7 @@ impl XmlPrinter {
 	/// @return Stringwriter filled with XML document
 	/// @throws RuntimeXMLStreamException Unchecked exception wrapping checked {@link XMLStreamException}, when any
 	/// error on producing XML output occours
-	pub fn string_writer_output(&self, node: &com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::io::StringWriter {
+	pub fn string_writer_output(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> java::io::StringWriter {
 		let string_writer: StringWriter = StringWriter::new();
 		let r0 = 'try0: {
 			self.output_document(node, name, string_writer);
@@ -78,7 +78,7 @@ impl XmlPrinter {
 	/// @param name Tag name of root element of document
 	/// @param writer Target to get the document writen to
 	/// @throws XMLStreamException When any error on outputting XML occours
-	pub fn output_document(&self, node: &com::github::javaparser::ast::node::Node, name: &java::lang::String, writer: &java::io::Writer) /* thrown(javax.xml.stream.XMLStreamException) */ {
+	pub fn output_document(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String, writer: &java::io::Writer) /* thrown(javax.xml.stream.XMLStreamException) */ {
 		let output_factory: XMLOutputFactory = XMLOutputFactory::newInstance();
 		let xml_writer: XMLStreamWriter = output_factory.createXMLStreamWriter(writer);
 		let r0 = 'try0: {
@@ -113,7 +113,7 @@ impl XmlPrinter {
 	/// @param xmlWriter Target to get document written to
 	/// @throws XMLStreamException When any error on outputting XML occours
 	/// @see outputNode(String, Node, XMLStreamWriter)
-	pub fn output_document(&self, node: &com::github::javaparser::ast::node::Node, name: &java::lang::String, xml_writer: &javax::xml::stream::XMLStreamWriter) /* thrown(javax.xml.stream.XMLStreamException) */ {
+	pub fn output_document(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String, xml_writer: &javax::xml::stream::XMLStreamWriter) /* thrown(javax.xml.stream.XMLStreamException) */ {
 		xml_writer.writeStartDocument();
 		self.output_node(node, name, xml_writer)?;
 		xml_writer.writeEndDocument();
@@ -136,10 +136,10 @@ impl XmlPrinter {
 	/// @param xmlWriter Target to get XML written to
 	/// @throws XMLStreamException When any error on outputting XML occours
 	/// @see outputDocument(String, Node, XMLStreamWriter)
-	pub fn output_node(&self, node: &com::github::javaparser::ast::node::Node, name: &java::lang::String, xml_writer: &javax::xml::stream::XMLStreamWriter) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException | javax.xml.stream.XMLStreamException) */ {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
-		com::github::javaparser::utils::utils::Utils::assert_not_null(xml_writer)?;
+	pub fn output_node(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String, xml_writer: &javax::xml::stream::XMLStreamWriter) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException | javax.xml.stream.XMLStreamException) */ {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
+		crate::com::github::javaparser::utils::utils::Utils::assert_non_empty(name)?;
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(xml_writer)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
 		let all_property_meta_models: List<PropertyMetaModel> = meta_model.get_all_property_meta_models();
 		let non_null_node: Predicate<PropertyMetaModel> = |property_meta_model| property_meta_model.get_value(node)? != null;
@@ -229,7 +229,7 @@ impl XmlPrinter {
 		xml_writer.writeEndElement();
 	}
 
-	pub fn print(node: &com::github::javaparser::ast::node::Node) /* thrown(com.github.javaparser.printer.RuntimeXMLStreamException) */ {
+	pub fn print(node: &crate::com::github::javaparser::ast::node::Node) /* thrown(com.github.javaparser.printer.RuntimeXMLStreamException) */ {
 		System::out.println(&XmlPrinter::new(true).output(node)?);
 	}
 }
@@ -244,7 +244,7 @@ static TYPE_CLASS: java::lang::Class = Type.class;
 struct RuntimeXMLStreamException;
 
 impl RuntimeXMLStreamException {
-	pub fn new(cause: &javax::xml::stream::XMLStreamException) -> com::github::javaparser::printer::xml_printer::RuntimeXMLStreamException {
+	pub fn new(cause: &javax::xml::stream::XMLStreamException) -> crate::com::github::javaparser::printer::xml_printer::RuntimeXMLStreamException {
 		super(cause);
 	}
 

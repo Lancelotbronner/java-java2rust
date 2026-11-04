@@ -9,21 +9,21 @@ use java::util::Optional;
 use java::util::stream::Collectors;
 
 /// A node which has a list of variables.
-pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
-	fn get_variables(&self) -> com::github::javaparser::ast::node_list::NodeList;
+pub trait NodeWithVariables<N: crate::com::github::javaparser::ast::node::Node> {
+	fn get_variables(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
-	fn set_variables(&self, variables: &com::github::javaparser::ast::node_list::NodeList) -> N;
+	fn set_variables(&self, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> N;
 
-	fn get_variable(&self, i: i32) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+	fn get_variable(&self, i: i32) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		return self.get_variables().get(i);
 	}
 
-	fn set_variable(&self, i: i32, variable_declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> N {
+	fn set_variable(&self, i: i32, variable_declarator: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> N {
 		self.get_variables().set(i, variable_declarator)?;
 		return self as N;
 	}
 
-	fn add_variable(&self, variable_declarator: &com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> N {
+	fn add_variable(&self, variable_declarator: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> N {
 		self.get_variables().add(variable_declarator);
 		return self as N;
 	}
@@ -35,7 +35,7 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 	/// <br>For {@code int a,b,c,d;} this is also int.
 	/// <br>For {@code int a,b[],c;} this is an assertion error since b is an int[], not an int.
 	/// <br>For {@code int a,b;}, then doing setType(String) on b, this is an assertion error. It is also a situation that you don't really want.
-	fn get_common_type(&self) -> com::github::javaparser::ast::type::type::Type {
+	fn get_common_type(&self) -> crate::com::github::javaparser::ast::type::type::Type {
 		let variables: NodeList<VariableDeclarator> = self.get_variables();
 		if variables.is_empty() {
 			return Err(AssertionError::new("There is no common type since there are no variables."));
@@ -54,7 +54,7 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 	/// <br>For {@code int a,b,c,d;} this is also int.
 	/// <br>For {@code int a,b[],c;} this is also int. Note: no mention of b being an array.
 	/// <br>For {@code int a,b;}, then doing setType(String) on b, then calling getElementType(). This is an assertion error. It is also a situation that you don't really want.
-	fn get_element_type(&self) -> com::github::javaparser::ast::type::type::Type {
+	fn get_element_type(&self) -> crate::com::github::javaparser::ast::type::type::Type {
 		let variables: NodeList<VariableDeclarator> = self.get_variables();
 		if variables.is_empty() {
 			return Err(AssertionError::new("There is no element type since there are no variables."));
@@ -71,7 +71,7 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 	/// Sets the type of all variables.
 	/// Erases any existing type.
 	/// This is a shortcut for setting a type on all variable declarators separately.
-	fn set_all_types(&self, new_type: &com::github::javaparser::ast::type::type::Type) -> N {
+	fn set_all_types(&self, new_type: &crate::com::github::javaparser::ast::type::type::Type) -> N {
 		for variable in self.get_variables() {
 			variable.set_type(new_type)?;
 		}
@@ -86,7 +86,7 @@ pub trait NodeWithVariables<N: com::github::javaparser::ast::node::Node> {
 	/// <br>For {@code int a,b[],c;} this is also int.
 	/// <br>For {@code int[] a[][],b[],c[][];} this is int[][].
 	fn get_maximum_common_type(&self) -> java::util::Optional {
-		return com::github::javaparser::ast::node_types::node_with_variables::NodeWithVariables::calculate_maximum_common_type(&self.get_variables().stream().map(|v| v.get_type()).collect(&Collectors::toList()));
+		return crate::com::github::javaparser::ast::node_types::node_with_variables::NodeWithVariables::calculate_maximum_common_type(&self.get_variables().stream().map(|v| v.get_type()).collect(&Collectors::toList()));
 	}
 
 	fn calculate_maximum_common_type(types: &java::util::List) -> java::util::Optional {
@@ -120,7 +120,7 @@ impl Helper {
 	// From the implementation point of view we start from the actual type and we remove how many array
 	// levels as needed to get the target level of arrays
 	// It returns null if the type has less array levels then the desired target
-	fn to_array_level(&self, r#type: &mut com::github::javaparser::ast::type::type::Type, level: i32) -> java::util::Optional {
+	fn to_array_level(&self, r#type: &mut crate::com::github::javaparser::ast::type::type::Type, level: i32) -> java::util::Optional {
 		if level > r#type.get_array_level() {
 			return Optional::empty();
 		}

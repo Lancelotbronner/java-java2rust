@@ -9,7 +9,7 @@ pub struct ObjectToStringComparator;
 impl ObjectToStringComparator {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {// empty
 	}
 
 	pub fn compare(&self, o1: &java::lang::Object, o2: &java::lang::Object) -> i32 {
@@ -42,4 +42,4 @@ impl java::util::Comparator for ObjectToStringComparator {}
 
 impl java::io::Serializable for ObjectToStringComparator {}
 
-pub static INSTANCE: org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator = ObjectToStringComparator::new();
+pub static INSTANCE: crate::org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator = ObjectToStringComparator::new();

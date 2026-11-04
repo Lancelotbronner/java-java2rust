@@ -64,7 +64,7 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function, Function, Function)
 	/// @since 3.19.0
 	pub fn apply_non_null<T, U, R>(value1: T, mapper1: &java::util::function::Function, mapper2: &java::util::function::Function) -> R {
-		return org::apache::commons::lang3::function::functions::Functions::apply_non_null(&org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2);
+		return crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(&crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2);
 	}
 
 	/// Applies values to a chain of functions, where a {@code null} can short-circuit each step. A function is only applied if the previous value is not
@@ -93,7 +93,7 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function, Function)
 	/// @since 3.19.0
 	pub fn apply_non_null<T, U, V, R>(value1: T, mapper1: &java::util::function::Function, mapper2: &java::util::function::Function, mapper3: &java::util::function::Function) -> R {
-		return org::apache::commons::lang3::function::functions::Functions::apply_non_null(&org::apache::commons::lang3::function::functions::Functions::apply_non_null(&org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2), mapper3);
+		return crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(&crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(&crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2), mapper3);
 	}
 
 	/// Starts a fluent chain like {@code function(foo::bar).andThen(...).andThen(...).apply(...);}
@@ -105,6 +105,6 @@ impl Functions {
 		return function;
 	}
 
-	fn new() -> org::apache::commons::lang3::function::functions::Functions {// no instances needed.
+	fn new() -> crate::org::apache::commons::lang3::function::functions::Functions {// no instances needed.
 	}
 }

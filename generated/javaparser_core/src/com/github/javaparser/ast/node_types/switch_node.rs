@@ -7,21 +7,21 @@ use java::util::Optional;
 
 /// The common interface of {@link com.github.javaparser.ast.expr.SwitchExpr} and {@link com.github.javaparser.ast.stmt.SwitchStmt}
 pub trait SwitchNode {
-	fn get_entries(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn get_entries(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 
-	fn get_entry(&self, i: i32) -> com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
+	fn get_entry(&self, i: i32) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
 
-	fn get_selector(&self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn get_selector(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 
-	fn set_entries(&self, entries: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::node_types::switch_node::SwitchNode;
+	fn set_entries(&self, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::node_types::switch_node::SwitchNode;
 
-	fn set_selector(&self, selector: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::node_types::switch_node::SwitchNode;
+	fn set_selector(&self, selector: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::node_types::switch_node::SwitchNode;
 
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool;
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool;
 
-	fn clone(&self) -> com::github::javaparser::ast::node_types::switch_node::SwitchNode;
+	fn clone(&self) -> crate::com::github::javaparser::ast::node_types::switch_node::SwitchNode;
 
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool;
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool;
 
 	fn get_comment(&self) -> java::util::Optional;
 

@@ -36,7 +36,7 @@ impl ClassPathUtils {
 	pub fn to_fully_qualified_name(context: &java::lang::Class, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_name(&context.getPackage(), resource_name);
+		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_name(&context.getPackage(), resource_name);
 	}
 
 	/// Returns the fully qualified name for the resource with name {@code resourceName} relative to the given context.
@@ -53,7 +53,7 @@ impl ClassPathUtils {
 	pub fn to_fully_qualified_name(context: &java::lang::Package, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return format!("{a0 = context.getName()}.{resource_name}");
+		return context.getName() + "." + resource_name;
 	}
 
 	/// Returns the fully qualified path for the resource with name {@code resourceName} relative to the given context.
@@ -70,7 +70,7 @@ impl ClassPathUtils {
 	pub fn to_fully_qualified_path(context: &java::lang::Class, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_path(&context.getPackage(), resource_name);
+		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_path(&context.getPackage(), resource_name);
 	}
 
 	/// Returns the fully qualified path for the resource with name {@code resourceName} relative to the given context.
@@ -87,9 +87,9 @@ impl ClassPathUtils {
 	pub fn to_fully_qualified_path(context: &java::lang::Package, resource_name: &java::lang::String) -> java::lang::String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return format!("{a0 = org::apache::commons::lang3::class_path_utils::ClassPathUtils::package_to_path(&context.getName())}/{resource_name}");
+		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::package_to_path(&context.getName()) + "/" + resource_name;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::class_path_utils::ClassPathUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils {// empty
 	}
 }

@@ -11,7 +11,7 @@ pub struct EclipseImportOrderingStrategy {
 }
 
 impl EclipseImportOrderingStrategy {
-	pub fn sort_imports(&self, nodes: &com::github::javaparser::ast::node_list::NodeList) -> java::util::List {
+	pub fn sort_imports(&self, nodes: &crate::com::github::javaparser::ast::node_list::NodeList) -> java::util::List {
 		let static_imports: NodeList<ImportDeclaration> = NodeList::new();
 		let java_imports: NodeList<ImportDeclaration> = NodeList::new();
 		let java_x_imports: NodeList<ImportDeclaration> = NodeList::new();
@@ -58,4 +58,4 @@ impl EclipseImportOrderingStrategy {
 	}
 }
 
-impl com::github::javaparser::printer::configuration::import_ordering_strategy::ImportOrderingStrategy for EclipseImportOrderingStrategy {}
+impl crate::com::github::javaparser::printer::configuration::import_ordering_strategy::ImportOrderingStrategy for EclipseImportOrderingStrategy {}

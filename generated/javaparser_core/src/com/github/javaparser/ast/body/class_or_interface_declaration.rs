@@ -25,44 +25,44 @@ use java::util::function::Consumer;
 
 /// A definition of a class or interface.<br>{@code class X { ... }}<br>{@code interface X { ... }}
 /// @author Julio Vilmar Gesser
-pub trait ClassOrInterfaceDeclaration: com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+pub trait ClassOrInterfaceDeclaration: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 	/// For LPP support, the name and modifiers of a compact class must be marked as phantom nodes. This is a
 	/// convenience method that updates the PHANTOM_KEY for all relevant nodes when isCompact is changed.
 	/// @param newIsCompact the new value of isCompact. Needed because observers are notified of the change
 	/// before the value of the field is changed.
 	fn process_is_compact_change(&self, new_is_compact: bool);
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_extended_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_permitted_types(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_extended_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_implemented_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_permitted_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	fn is_interface(&self) -> bool;
-	fn set_extended_types(&mut self, extended_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
-	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
-	fn set_permitted_types(&mut self, permitted_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
-	fn set_interface(&mut self, is_interface: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
-	fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_extended_types(&mut self, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_implemented_types(&mut self, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_permitted_types(&mut self, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_interface(&mut self, is_interface: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_type_parameters(&mut self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	/// @return is this class's parent a LocalClassDeclarationStmt ?
 	fn is_local_class_declaration(&self) -> bool;
 	/// @return is this an inner class?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_inner_class(&self) -> bool;
 	fn is_compact(&self) -> bool;
-	fn set_compact(&mut self, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn set_compact(&mut self, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 }
 
 pub struct ClassOrInterfaceDeclaration {
-	annotations: com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 	is_interface: bool,
 	is_compact: bool,
-	type_parameters: com::github::javaparser::ast::node_list::NodeList,
-	extended_types: com::github::javaparser::ast::node_list::NodeList,
-	implemented_types: com::github::javaparser::ast::node_list::NodeList,
-	permitted_types: com::github::javaparser::ast::node_list::NodeList,
+	type_parameters: crate::com::github::javaparser::ast::node_list::NodeList,
+	extended_types: crate::com::github::javaparser::ast::node_list::NodeList,
+	implemented_types: crate::com::github::javaparser::ast::node_list::NodeList,
+	permitted_types: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
-impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
 	fn custom_initialization(&self) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
 		// The LPP crashes if the name or modifiers of a class don't have a range, but since the compact class name
 		// is synthetic, this will always be the case for the implicit name and final modifier. There is already
@@ -183,7 +183,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -213,7 +213,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -261,7 +261,7 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -292,14 +292,14 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceDeclaration }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel { JavaParserMetaModel::classOrInterfaceDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceDeclaration }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel { JavaParserMetaModel::classOrInterfaceDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -394,10 +394,10 @@ impl com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for ClassOrInterfaceDeclaration {
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration for ClassOrInterfaceDeclaration {
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self as T;
 		}
@@ -410,46 +410,46 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for C
 		return self as T;
 	}
 	fn is_annotation_declaration(&self) -> bool { false }
-	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_annotation_member_declaration(&self) -> bool { false }
-	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_member_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_callable_declaration(&self) -> bool { false }
-	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_callable_declaration(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CallableDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_or_interface_declaration(&self) -> bool { true }
-	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self }
+	fn as_class_or_interface_declaration(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self }
 	fn is_constructor_declaration(&self) -> bool { false }
-	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_compact_constructor_declaration(&self) -> bool { false }
-	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_compact_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_constant_declaration(&self) -> bool { false }
-	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_constant_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_declaration(&self) -> bool { false }
-	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_field_declaration(&self) -> bool { false }
-	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_field_declaration(&self) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_initializer_declaration(&self) -> bool { false }
-	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_initializer_declaration(&self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_declaration(&self) -> bool { false }
-	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_method_declaration(&self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_declaration(&self)nullnull
 	fn as_type_declaration(&self)nullnull
@@ -478,14 +478,14 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for C
 	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_type_declaration(&self)nullnull
 	fn is_record_declaration(&self) -> bool { false }
-	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_record_declaration(&self) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
-impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for ClassOrInterfaceDeclaration {
+impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration for ClassOrInterfaceDeclaration {
 	/// Adds the given declaration to the specified type.
 	/// @param decl member declaration
 	fn add_member(&self, decl: null)nullnull
@@ -511,10 +511,10 @@ impl com::github::javaparser::ast::body::type_declaration::TypeDeclaration for C
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_nested_type(&self)nullnull
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedReferenceTypeDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedReferenceTypeDeclaration.class) }
 }
 
-impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration for ClassOrInterfaceDeclaration {
+impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration for ClassOrInterfaceDeclaration {
 	/// For LPP support, the name and modifiers of a compact class must be marked as phantom nodes. This is a
 	/// convenience method that updates the PHANTOM_KEY for all relevant nodes when isCompact is changed.
 	/// @param newIsCompact the new value of isCompact. Needed because observers are notified of the change
@@ -533,15 +533,15 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 			});
 		}
 	}
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_extended_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.extended_types }
-	fn get_implemented_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.implemented_types }
-	fn get_permitted_types(&self) -> com::github::javaparser::ast::node_list::NodeList { self.permitted_types }
-	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList { self.type_parameters }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_extended_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.extended_types }
+	fn get_implemented_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.implemented_types }
+	fn get_permitted_types(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.permitted_types }
+	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.type_parameters }
 	fn is_interface(&self) -> bool { self.is_interface }
-	fn set_extended_types(&mut self, extended_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(extended_types)?;
+	fn set_extended_types(&mut self, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(extended_types)?;
 		if extended_types == self.extendedTypes {
 			return self;
 		}
@@ -553,8 +553,8 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 		self.set_as_parent_node_of(extended_types);
 		return self;
 	}
-	fn set_implemented_types(&mut self, implemented_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
+	fn set_implemented_types(&mut self, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(implemented_types)?;
 		if implemented_types == self.implementedTypes {
 			return self;
 		}
@@ -566,8 +566,8 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 		self.set_as_parent_node_of(implemented_types);
 		return self;
 	}
-	fn set_permitted_types(&mut self, permitted_types: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(permitted_types)?;
+	fn set_permitted_types(&mut self, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(permitted_types)?;
 		if permitted_types == self.permittedTypes {
 			return self;
 		}
@@ -579,7 +579,7 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 		self.set_as_parent_node_of(permitted_types);
 		return self;
 	}
-	fn set_interface(&mut self, is_interface: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	fn set_interface(&mut self, is_interface: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		if is_interface == self.isInterface {
 			return self;
 		}
@@ -587,8 +587,8 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 		self.isInterface = is_interface;
 		return self;
 	}
-	fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_parameters)?;
+	fn set_type_parameters(&mut self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(type_parameters)?;
 		if type_parameters == self.typeParameters {
 			return self;
 		}
@@ -606,7 +606,7 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
 	fn is_inner_class(&self) -> bool { self.is_nested_type() && !self.is_interface && !self.is_static() }
 	fn is_compact(&self) -> bool { self.is_compact }
-	fn set_compact(&mut self, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	fn set_compact(&mut self, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		if is_compact == self.isCompact {
 			return self;
 		}
@@ -617,23 +617,23 @@ impl com::github::javaparser::ast::body::class_or_interface_declaration::ClassOr
 }
 
 impl ClassOrInterfaceDeclaration {
-	pub fn new() -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn new() -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		this(null, NodeList::new(), NodeList::new(), false, SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &java::lang::String) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		this(null, modifiers, NodeList::new(), is_interface, SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &com::github::javaparser::ast::node_list::NodeList, extended_types: &com::github::javaparser::ast::node_list::NodeList, implemented_types: &com::github::javaparser::ast::node_list::NodeList, permitted_types: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		this(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, is_compact);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &com::github::javaparser::ast::node_list::NodeList, extended_types: &com::github::javaparser::ast::node_list::NodeList, implemented_types: &com::github::javaparser::ast::node_list::NodeList, permitted_types: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		this(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, false);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &com::github::javaparser::ast::node_list::NodeList, extended_types: &com::github::javaparser::ast::node_list::NodeList, implemented_types: &com::github::javaparser::ast::node_list::NodeList, permitted_types: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		super(token_range, modifiers, annotations, name, members);
 		self.set_interface(is_interface);
 		self.set_type_parameters(type_parameters);
@@ -644,7 +644,7 @@ impl ClassOrInterfaceDeclaration {
 		self.custom_initialization();
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &com::github::javaparser::ast::node_list::NodeList, extended_types: &com::github::javaparser::ast::node_list::NodeList, implemented_types: &com::github::javaparser::ast::node_list::NodeList, permitted_types: &com::github::javaparser::ast::node_list::NodeList, members: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		super(token_range, modifiers, annotations, name, members);
 		self.set_interface(is_interface);
 		self.set_type_parameters(type_parameters);
@@ -655,66 +655,66 @@ impl ClassOrInterfaceDeclaration {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_implements::NodeWithImplements for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_implements::NodeWithImplements for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_extends::NodeWithExtends for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_extends::NodeWithExtends for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for ClassOrInterfaceDeclaration {}
 
 impl java::lang::Cloneable for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for ClassOrInterfaceDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for ClassOrInterfaceDeclaration {}
 
 struct Anon;
 
 impl Anon {
-	pub fn property_change(&self, observed_node: &com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.IllegalStateException) */ {
 		if !(observed_node instanceof ClassOrInterfaceDeclaration) {
 			return Err(IllegalStateException::new("It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration"));
 		}

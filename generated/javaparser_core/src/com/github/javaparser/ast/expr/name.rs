@@ -23,17 +23,17 @@ use java::util::Optional;
 /// You can construct one from a String with the {@link com.github.javaparser.StaticJavaParser#parseName(String)} method.
 /// @author Julio Vilmar Gesser
 /// @see SimpleName
-pub trait Name: com::github::javaparser::ast::node::Node {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait Name: crate::com::github::javaparser::ast::node::Node {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_identifier(&self) -> java::lang::String;
-	fn set_identifier(&mut self, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::name::Name;
+	fn set_identifier(&mut self, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name;
 	/// @return the complete qualified name. Only the identifiers and the dots, so no comments or whitespace.
 	fn as_string(&self) -> java::lang::String;
 	fn has_qualifier(&self) -> bool;
 	fn get_qualifier(&self) -> java::util::Optional;
-	fn set_qualifier(&mut self, qualifier: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::expr::name::Name;
-	fn remove_qualifier(&mut self) -> com::github::javaparser::ast::expr::name::Name;
+	fn set_qualifier(&mut self, qualifier: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::name::Name;
+	fn remove_qualifier(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name;
 	/// A top level name is a name that is not contained in a larger Name instance.
 	fn is_top_level(&self) -> bool;
 	/// An internal name is a name that constitutes a part of a larger Name instance.
@@ -42,10 +42,10 @@ pub trait Name: com::github::javaparser::ast::node::Node {
 
 pub struct Name {
 	identifier: java::lang::String,
-	qualifier: com::github::javaparser::ast::expr::name::Name,
+	qualifier: crate::com::github::javaparser::ast::expr::name::Name,
 }
 
-impl com::github::javaparser::ast::node::Node for Name {
+impl crate::com::github::javaparser::ast::node::Node for Name {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -158,7 +158,7 @@ impl com::github::javaparser::ast::node::Node for Name {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -170,7 +170,7 @@ impl com::github::javaparser::ast::node::Node for Name {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -200,7 +200,7 @@ impl com::github::javaparser::ast::node::Node for Name {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -213,14 +213,14 @@ impl com::github::javaparser::ast::node::Node for Name {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::name::Name { self.accept(CloneVisitor::new(), null) as Name }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::name_meta_model::NameMetaModel { JavaParserMetaModel::nameMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::name::Name { self.accept(CloneVisitor::new(), null) as Name }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::name_meta_model::NameMetaModel { JavaParserMetaModel::nameMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -297,12 +297,12 @@ impl com::github::javaparser::ast::node::Node for Name {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::name::Name for Name {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::name::Name for Name {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_identifier(&self) -> java::lang::String { self.identifier }
-	fn set_identifier(&mut self, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::name::Name {
-		com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
+	fn set_identifier(&mut self, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
+		crate::com::github::javaparser::utils::utils::Utils::assert_non_empty(identifier)?;
 		if identifier.equals(self.identifier) {
 			return self;
 		}
@@ -313,13 +313,13 @@ impl com::github::javaparser::ast::expr::name::Name for Name {
 	/// @return the complete qualified name. Only the identifiers and the dots, so no comments or whitespace.
 	fn as_string(&self) -> java::lang::String {
 		if self.qualifier != null {
-			return format!("{a0 = self.qualifier.as_string()}.{a1 = self.identifier}");
+			return self.qualifier.as_string() + "." + self.identifier;
 		}
 		return self.identifier;
 	}
 	fn has_qualifier(&self) -> bool { self.qualifier != null }
 	fn get_qualifier(&self) -> java::util::Optional { Optional::ofNullable(self.qualifier) }
-	fn set_qualifier(&mut self, qualifier: &com::github::javaparser::ast::expr::name::Name) -> com::github::javaparser::ast::expr::name::Name {
+	fn set_qualifier(&mut self, qualifier: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::name::Name {
 		if qualifier == self.qualifier {
 			return self;
 		}
@@ -331,7 +331,7 @@ impl com::github::javaparser::ast::expr::name::Name for Name {
 		self.set_as_parent_node_of(qualifier);
 		return self;
 	}
-	fn remove_qualifier(&mut self) -> com::github::javaparser::ast::expr::name::Name { self.set_qualifier(null as Name) }
+	fn remove_qualifier(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name { self.set_qualifier(null as Name) }
 	/// A top level name is a name that is not contained in a larger Name instance.
 	fn is_top_level(&self) -> bool { !self.is_internal() }
 	/// An internal name is a name that constitutes a part of a larger Name instance.
@@ -339,19 +339,19 @@ impl com::github::javaparser::ast::expr::name::Name for Name {
 }
 
 impl Name {
-	pub fn new() -> com::github::javaparser::ast::expr::name::Name {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::name::Name {
 		this(null, null, "empty");
 	}
 
-	pub fn new(identifier: &java::lang::String) -> com::github::javaparser::ast::expr::name::Name {
+	pub fn new(identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
 		this(null, null, identifier);
 	}
 
-	pub fn new(qualifier: &com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::name::Name {
+	pub fn new(qualifier: &crate::com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
 		this(null, qualifier, identifier);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, qualifier: &com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> com::github::javaparser::ast::expr::name::Name {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, qualifier: &crate::com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
 		super(token_range);
 		self.set_qualifier(qualifier);
 		self.set_identifier(identifier);
@@ -359,16 +359,16 @@ impl Name {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier for Name {}
+impl crate::com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier for Name {}
 
 impl java::lang::Cloneable for Name {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for Name {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for Name {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for Name {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for Name {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for Name {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for Name {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Name {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Name {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Name {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Name {}

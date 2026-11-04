@@ -8,14 +8,14 @@ pub trait FailableLongPredicate<E: java::lang::Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn false_predicate<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		return self.FALSE;
 	}
 
 	/// Gets the TRUE singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<E: java::lang::Throwable>() -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn true_predicate<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		return self.TRUE;
 	}
 
@@ -23,14 +23,14 @@ pub trait FailableLongPredicate<E: java::lang::Throwable> {
 	/// @param other a predicate that will be logically-ANDed with this predicate.
 	/// @return a composed {@link FailableLongPredicate} like {@link LongPredicate#and(LongPredicate)}.
 	/// @throws NullPointerException if other is null
-	fn and(&self, other: &org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate) -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn and(&self, other: &crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate) -> crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		Objects::requireNonNull(other);
 		return |t| self.test(t) && other.test(t);
 	}
 
 	/// Returns a predicate that negates this predicate.
 	/// @return a predicate that negates this predicate.
-	fn negate(&self) -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn negate(&self) -> crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		return |t| !self.test(t);
 	}
 
@@ -38,7 +38,7 @@ pub trait FailableLongPredicate<E: java::lang::Throwable> {
 	/// @param other a predicate that will be logically-ORed with this predicate.
 	/// @return a composed {@link FailableLongPredicate} like {@link LongPredicate#and(LongPredicate)}.
 	/// @throws NullPointerException if other is null
-	fn or(&self, other: &org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate) -> org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
+	fn or(&self, other: &crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate) -> crate::org::apache::commons::lang3::function::failable_long_predicate::FailableLongPredicate {
 		Objects::requireNonNull(other);
 		return |t| self.test(t) || other.test(t);
 	}

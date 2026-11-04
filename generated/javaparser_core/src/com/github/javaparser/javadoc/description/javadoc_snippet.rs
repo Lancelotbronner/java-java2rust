@@ -7,7 +7,7 @@ pub struct JavadocSnippet {
 }
 
 impl JavadocSnippet {
-	pub fn new(text: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> com::github::javaparser::javadoc::description::javadoc_snippet::JavadocSnippet {
+	pub fn new(text: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::com::github::javaparser::javadoc::description::javadoc_snippet::JavadocSnippet {
 		if text == null {
 			return Err(NullPointerException::new());
 		}
@@ -34,8 +34,8 @@ impl JavadocSnippet {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("JavadocSnippet{text='{a0 = self.text}{a1 = '\''}{a2 = '}'}");
+		return "JavadocSnippet{" + "text='" + self.text + '\'' + '}';
 	}
 }
 
-impl com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocSnippet {}
+impl crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocSnippet {}

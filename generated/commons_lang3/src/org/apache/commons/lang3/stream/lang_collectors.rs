@@ -67,7 +67,7 @@ impl LangCollectors {
 	/// @param delimiter the delimiter to be used between each element.
 	/// @return A {@code Collector} which concatenates Object elements, separated by the specified delimiter, in encounter order.
 	pub fn joining(delimiter: &java::lang::CharSequence) -> java::util::stream::Collector {
-		return org::apache::commons::lang3::stream::lang_collectors::LangCollectors::joining(delimiter, StringUtils::EMPTY, StringUtils::EMPTY);
+		return crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors::joining(delimiter, StringUtils::EMPTY, StringUtils::EMPTY);
 	}
 
 	/// Returns a {@code Collector} that concatenates the input elements, separated by the specified delimiter, with the
@@ -90,7 +90,7 @@ impl LangCollectors {
 	/// @return A {@code Collector} which concatenates CharSequence elements, separated by the specified delimiter, in
 	/// encounter order
 	pub fn joining(delimiter: &java::lang::CharSequence, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence) -> java::util::stream::Collector {
-		return org::apache::commons::lang3::stream::lang_collectors::LangCollectors::joining(delimiter, prefix, suffix, Objects::toString);
+		return crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors::joining(delimiter, prefix, suffix, Objects::toString);
 	}
 
 	/// Returns a {@code Collector} that concatenates the input elements, separated by the specified delimiter, with the specified prefix and suffix, in
@@ -116,7 +116,7 @@ impl LangCollectors {
 		return SimpleCollector::new(|| StringJoiner::new(delimiter, prefix, suffix), |a, t| a.add(&to_string.apply(t)), StringJoiner::merge, StringJoiner::toString, self.CH_NOID);
 	}
 
-	fn new() -> org::apache::commons::lang3::stream::lang_collectors::LangCollectors {// No instance
+	fn new() -> crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors {// No instance
 	}
 }
 
@@ -134,7 +134,7 @@ struct SimpleCollector<T, A, R> {
 }
 
 impl<T, A, R> SimpleCollector {
-	fn new(supplier: &java::util::function::Supplier, accumulator: &java::util::function::BiConsumer, combiner: &java::util::function::BinaryOperator, finisher: &java::util::function::Function, characteristics: &java::util::Set) -> org::apache::commons::lang3::stream::lang_collectors::SimpleCollector {
+	fn new(supplier: &java::util::function::Supplier, accumulator: &java::util::function::BiConsumer, combiner: &java::util::function::BinaryOperator, finisher: &java::util::function::Function, characteristics: &java::util::Set) -> crate::org::apache::commons::lang3::stream::lang_collectors::SimpleCollector {
 		self.supplier = supplier;
 		self.accumulator = accumulator;
 		self.combiner = combiner;

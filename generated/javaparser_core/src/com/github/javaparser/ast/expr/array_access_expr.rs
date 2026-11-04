@@ -15,21 +15,21 @@ use java::util::function::Consumer;
 /// Array brackets [] being used to get a value from an array.
 /// In <br>{@code getNames()[15*15]} the name expression is getNames() and the index expression is 15*15.
 /// @author Julio Vilmar Gesser
-pub trait ArrayAccessExpr: com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_index(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn get_name(&self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn set_index(&mut self, index: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr;
+pub trait ArrayAccessExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+	fn get_index(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn set_index(&mut self, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr;
 }
 
 pub struct ArrayAccessExpr {
-	name: com::github::javaparser::ast::expr::expression::Expression,
-	index: com::github::javaparser::ast::expr::expression::Expression,
+	name: crate::com::github::javaparser::ast::expr::expression::Expression,
+	index: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 
-impl com::github::javaparser::ast::node::Node for ArrayAccessExpr {
+impl crate::com::github::javaparser::ast::node::Node for ArrayAccessExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -146,7 +146,7 @@ impl com::github::javaparser::ast::node::Node for ArrayAccessExpr {
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -183,14 +183,14 @@ impl com::github::javaparser::ast::node::Node for ArrayAccessExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr { self.accept(CloneVisitor::new(), null) as ArrayAccessExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel { JavaParserMetaModel::arrayAccessExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr { self.accept(CloneVisitor::new(), null) as ArrayAccessExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel { JavaParserMetaModel::arrayAccessExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -269,11 +269,11 @@ impl com::github::javaparser::ast::node::Node for ArrayAccessExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for ArrayAccessExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for ArrayAccessExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self) -> bool { true }
-	fn as_array_access_expr(&self) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr { self }
+	fn as_array_access_expr(&self) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr { self }
 	fn is_array_creation_expr(&self)nullnull
 	fn as_array_creation_expr(&self)nullnull
 	fn is_array_initializer_expr(&self)nullnull
@@ -479,13 +479,13 @@ impl com::github::javaparser::ast::expr::expression::Expression for ArrayAccessE
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr for ArrayAccessExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_index(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.index }
-	fn get_name(&self) -> com::github::javaparser::ast::expr::expression::Expression { self.name }
-	fn set_index(&mut self, index: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(index)?;
+impl crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr for ArrayAccessExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_index(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.index }
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.name }
+	fn set_index(&mut self, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(index)?;
 		if index == self.index {
 			return self;
 		}
@@ -497,8 +497,8 @@ impl com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr for 
 		self.set_as_parent_node_of(index);
 		return self;
 	}
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -513,15 +513,15 @@ impl com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr for 
 }
 
 impl ArrayAccessExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
 		this(null, NameExpr::new(), IntegerLiteralExpr::new());
 	}
 
-	pub fn new(name: &com::github::javaparser::ast::expr::expression::Expression, index: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+	pub fn new(name: &crate::com::github::javaparser::ast::expr::expression::Expression, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
 		this(null, name, index);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, name: &com::github::javaparser::ast::expr::expression::Expression, index: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::expression::Expression, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
 		super(token_range);
 		self.set_name(name);
 		self.set_index(index);
@@ -531,12 +531,12 @@ impl ArrayAccessExpr {
 
 impl java::lang::Cloneable for ArrayAccessExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for ArrayAccessExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for ArrayAccessExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for ArrayAccessExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for ArrayAccessExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for ArrayAccessExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for ArrayAccessExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayAccessExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for ArrayAccessExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayAccessExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for ArrayAccessExpr {}

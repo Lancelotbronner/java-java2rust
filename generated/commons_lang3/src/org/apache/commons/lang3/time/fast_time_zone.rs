@@ -23,12 +23,12 @@ impl FastTimeZone {
 		}
 		/* final */ let m: Matcher = self.GMT_PATTERN.matcher(pattern);
 		if m.matches() {
-			/* final */ let hours: i32 = org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_int(&m.group(2));
-			/* final */ let minutes: i32 = org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_int(&m.group(4));
+			/* final */ let hours: i32 = crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_int(&m.group(2));
+			/* final */ let minutes: i32 = crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_int(&m.group(4));
 			if hours == 0 && minutes == 0 {
 				return self.GREENWICH;
 			}
-			return GmtTimeZone::new(&org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_sign(&m.group(1)), hours, minutes);
+			return GmtTimeZone::new(&crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_sign(&m.group(1)), hours, minutes);
 		}
 		unimplemented!();
 	}
@@ -40,7 +40,7 @@ impl FastTimeZone {
 	/// @param id A GMT custom id (or Olson id
 	/// @return A time zone
 	pub fn get_time_zone(id: &java::lang::String) -> java::util::TimeZone {
-		/* final */ let tz: TimeZone = org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::get_gmt_time_zone(id);
+		/* final */ let tz: TimeZone = crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::get_gmt_time_zone(id);
 		if tz != null {
 			return tz;
 		}
@@ -55,7 +55,7 @@ impl FastTimeZone {
 		return group != null && group.charAt(0) == '-';
 	}
 
-	fn new() -> org::apache::commons::lang3::time::fast_time_zone::FastTimeZone {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone {}
 }
 
 static GMT_PATTERN: java::util::regex::Pattern = Pattern::compile("^(?:(?i)GMT)?([+-])?(\\d\\d?)?(:?(\\d\\d?))?$");

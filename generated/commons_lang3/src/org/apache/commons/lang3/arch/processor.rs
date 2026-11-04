@@ -7,7 +7,7 @@ pub struct Processor {
 }
 
 impl Processor {
-	pub fn new(arch: &Arch, r#type: &Type) -> org::apache::commons::lang3::arch::processor::Processor {
+	pub fn new(arch: &Arch, r#type: &Type) -> crate::org::apache::commons::lang3::arch::processor::Processor {
 		self.arch = arch;
 		self.type = r#type;
 	}

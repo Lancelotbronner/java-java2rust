@@ -18,11 +18,11 @@ pub struct ContinueStmtMetaModel {
 	package_name: java::lang::String,
 	is_abstract: bool,
 	has_wildcard: bool,
-	label_property_meta_model: com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	label_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 
 impl ContinueStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> com::github::javaparser::metamodel::continue_stmt_meta_model::ContinueStmtMetaModel {
+	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::continue_stmt_meta_model::ContinueStmtMetaModel {
 		super(super_base_node_meta_model, ContinueStmt.class, "ContinueStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

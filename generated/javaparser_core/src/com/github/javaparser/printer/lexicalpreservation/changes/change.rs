@@ -5,14 +5,14 @@ use crate::com::github::javaparser::utils::Utils;
 
 /// This represents a change that has happened to a specific Node.
 pub trait Change {
-	fn evaluate(&self, csm_conditional: &com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn evaluate(&self, csm_conditional: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		match csm_conditional.get_condition() {
 			Condition::Flag => csm_conditional.get_properties().stream().anyMatch(|p| self.get_value(p, node) as Boolean),
 			Condition::IsNotEmpty => !Utils::value_is_null_or_empty(&self.get_value(&csm_conditional.get_property()?, node)),
 			Condition::IsEmpty => Utils::value_is_null_or_empty(&self.get_value(&csm_conditional.get_property()?, node)),
 			Condition::IsPresent => !Utils::value_is_null_or_empty_string_or_optional(&self.get_value(&csm_conditional.get_property()?, node)) && !self.is_evaluated_on_derived_property(&csm_conditional.get_property()?),
 			_ => {
-				return Err(UnsupportedOperationException::new(format!("{a0 = csm_conditional.get_property()?} {a1 = csm_conditional.get_condition()}")));
+				return Err(UnsupportedOperationException::new("" + csm_conditional.get_property()? + " " + csm_conditional.get_condition()));
 			}
 		}
 	}
@@ -80,5 +80,5 @@ pub trait Change {
 	     */
 	fn get_property(&self) -> ObservableProperty;
 
-	fn get_value(&self, property: &ObservableProperty, node: &com::github::javaparser::ast::node::Node) -> java::lang::Object;
+	fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object;
 }

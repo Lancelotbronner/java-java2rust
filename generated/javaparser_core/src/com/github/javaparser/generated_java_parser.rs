@@ -42,14 +42,14 @@ use crate::com::github::javaparser::ast::stmt::SwitchEntry::Type;
 
 trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/* Returns the last matched token */
-	fn get_current_token(&self) -> com::github::javaparser::token::Token;
+	fn get_current_token(&self) -> crate::com::github::javaparser::token::Token;
 	/* Changes the amount by which the horizontal position is increased when a tab character is encountered.
 	        One by default.*/
 	fn set_tab_size(&mut self, size: i32);
-	fn compilation_unit(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit;
+	fn compilation_unit(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 	/// Parses a compact class member (JEP 512) - either a method or field at the top level.
 	/// This is used when parsing compact source files with implicit classes.
-	fn compact_class_member(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn compact_class_member(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.4.1
 	/// <pre>{@code
 	/// PackageDeclaration:
@@ -57,7 +57,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// PackageModifier:
 	/// Annotation
 	/// }</pre>
-	fn package_declaration(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration;
+	fn package_declaration(&mut self) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration;
 	/// Import declaration types are not differentiated in the class hierarchy.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.5
 	/// <pre>{@code
@@ -78,7 +78,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StaticImportOnDemandDeclaration:
 	/// import static TypeName . * ;
 	/// }</pre>
-	fn import_declaration(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn import_declaration(&mut self) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
 	/*
 	 * Modifiers. We match all modifiers in a single rule to reduce the chances of
 	 * syntax errors for simple modifier mistakes. It will also enable us to give
@@ -111,7 +111,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	 *         Annotation public protected private
 	 * }</pre>
 	 */
-	fn modifiers(&mut self) -> com::github::javaparser::modifier_holder::ModifierHolder;
+	fn modifiers(&mut self) -> crate::com::github::javaparser::modifier_holder::ModifierHolder;
 	/*
 	 * Declaration syntax follows.
 	 */
@@ -142,7 +142,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// NormalInterfaceDeclaration:
 	/// {InterfaceModifier} interface TypeIdentifier [TypeParameters] [ExtendsInterfaces] InterfaceBody
 	/// }</pre>
-	fn class_or_interface_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+	fn class_or_interface_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10
 	/// <pre>{@code
 	/// RecordDeclaration:
@@ -167,7 +167,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// CompactConstructorDeclaration:
 	/// {ConstructorModifier} SimpleTypeName ConstructorBody
 	/// }</pre>
-	fn record_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+	fn record_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.4
 	/// <pre>{@code
 	/// Superclass:
@@ -186,7 +186,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceType:
 	/// ClassType
 	/// }</pre>
-	fn extends_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn extends_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.5
 	/// <pre>{@code
 	/// Superinterfaces:
@@ -207,7 +207,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceType:
 	/// ClassType
 	/// }</pre>
-	fn implements_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn implements_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.5
 	/// <pre>{@code
 	/// ClassPermits:
@@ -226,7 +226,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceType:
 	/// ClassType
 	/// }</pre>
-	fn permits_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn permits_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9
 	/// <pre>{@code
 	/// EnumDeclaration:
@@ -248,7 +248,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// EnumBodyDeclarations:
 	/// ; {ClassBodyDeclaration}
 	/// }</pre>
-	fn enum_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+	fn enum_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 	/// Note that the {@code EnumConstantModifier} is defined as an {@code Annotation}.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.9.1
 	/// <pre>{@code
@@ -262,7 +262,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// EnumBodyDeclarations:
 	/// ; {ClassBodyDeclaration}
 	/// }</pre>
-	fn enum_constant_declaration(&mut self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+	fn enum_constant_declaration(&mut self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
 	/// If the list inside the returned RangedList is null, there are no brackets.
 	/// If it is empty, there are brackets, but nothing is in them <>.
 	/// The normal case is that it contains TypeParameters, like <A, B, C>.
@@ -286,7 +286,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }</pre>
-	fn type_parameters(&mut self) -> com::github::javaparser::ranged_list::RangedList;
+	fn type_parameters(&mut self) -> crate::com::github::javaparser::ranged_list::RangedList;
 	/// Note that the {@code TypeParameterModifier} is defined as an {@code Annotation}.
 	/// Note that the annotations are passed as a parameter to this grammar entry.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
@@ -301,7 +301,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }</pre>
-	fn type_parameter(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	fn type_parameter(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.4
 	/// <pre>{@code
 	/// TypeBound:
@@ -325,7 +325,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// TypeVariable:
 	/// {Annotation} TypeIdentifier
 	/// }</pre>
-	fn type_bound(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn type_bound(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.1.6
 	/// <pre>{@code
 	/// ClassBody:
@@ -353,14 +353,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceDeclaration
 	/// ;
 	/// }</pre>
-	fn class_or_interface_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn class_or_interface_body(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Everything that can go into a "regular" class or interface declaration,
 	/// can also (usually) be included within a record.
 	/// Exceptions to this are handled within the validators.
 	/// Note: This is HEAVILY based on ClassOrInterfaceBody() and ClassOrInterfaceBodyDeclaration(),
 	/// and there may be some scope/potential to optimise this and merge some parts together.
 	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
-	fn record_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn record_body(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Almost identical to ClassOrInterfaceBodyDeclaration, but:
 	/// - with a CompactConstructorDeclaration
 	/// As a result, there may be some scope/potential to optimize this and merge some parts together.
@@ -387,14 +387,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceDeclaration
 	/// ;
 	/// }</pre>
-	fn record_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn record_body_declaration(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
 	/// https://openjdk.java.net/jeps/359#Grammar
 	/// <pre>{@code
 	/// CompactConstructorDeclaration:
 	/// {Annotation} {ConstructorModifier} [TypeParameters] SimpleTypeName
 	/// [Throws] ConstructorBody
 	/// }</pre>
-	fn compact_constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
+	fn compact_constructor_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
 	/// Note that {@code ClassDeclaration} and {@code InterfaceDeclaration} (in the JLS) include enum and annotation declarations.
 	/// Note that {@code InstanceInitializer} and {@code StaticInitializer} are treated as an {@code Initializer} with an
 	/// optional {@code static} modifier in JavaParser.
@@ -426,7 +426,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceDeclaration
 	/// ;
 	/// }</pre>
-	fn class_or_interface_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_body_declaration(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
 	/// <pre>{@code
 	/// FieldDeclaration:
@@ -441,7 +441,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn field_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+	fn field_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
 	/// <pre>{@code
 	/// VariableDeclarator:
@@ -452,7 +452,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn variable_declarator(&mut self, partial_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
 	/// <pre>{@code
 	/// VariableDeclaratorId:
@@ -476,14 +476,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn variable_declarator_id(&mut self) -> com::github::javaparser::utils::pair::Pair;
+	fn variable_declarator_id(&mut self) -> crate::com::github::javaparser::utils::pair::Pair;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.3
 	/// <pre>{@code
 	/// VariableInitializer:
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn variable_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn variable_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// An array initializer is written as a comma-separated list of expressions, enclosed by braces { and }.
 	/// A trailing comma may appear after the last expression in an array initializer and is ignored.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-10.html#jls-10.6
@@ -498,7 +498,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn array_initializer(&mut self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr;
+	fn array_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
 	/// <pre>{@code
 	/// MethodDeclaration:
@@ -511,11 +511,11 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn method_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_reference_type(&mut self) -> com::github::javaparser::ast::type::reference_type::ReferenceType;
+	fn annotated_reference_type(&mut self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_type(&mut self) -> com::github::javaparser::ast::type::type::Type;
+	fn annotated_type(&mut self) -> crate::com::github::javaparser::ast::type::type::Type;
 	/// The JLS refers to parameters as {@code FormalParameter}.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
 	/// <pre>{@code
@@ -538,7 +538,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn parameters(&mut self) -> com::github::javaparser::utils::pair::Pair;
+	fn parameters(&mut self) -> crate::com::github::javaparser::utils::pair::Pair;
 	/// Note: Similar, but not identical to, {@code FormalParameter}.
 	/// Note: Distinction between {@code LambdaParameters} and {@code InferredLambdaParameters} is presence of types.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.1
@@ -568,7 +568,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn lambda_parameters(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Note: Similar, but not identical to, {@code FormalParameter}.
 	/// Note: Distinction between {@code LambdaParameters} and {@code InferredLambdaParameters} is presence of types.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.1
@@ -598,7 +598,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn inferred_lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn inferred_lambda_parameters(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.1
 	/// <pre>{@code
 	/// FormalParameter:
@@ -610,7 +610,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Annotation
 	/// final
 	/// }</pre>
-	fn parameter(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter;
+	fn parameter(&mut self) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
 	/// <pre>{@code
@@ -619,7 +619,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter(&mut self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
+	fn receiver_parameter(&mut self) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-ReceiverParameter
 	/// <pre>{@code
@@ -628,7 +628,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter_id(&mut self) -> com::github::javaparser::ast::expr::name::Name;
+	fn receiver_parameter_id(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8
 	/// <pre>{@code
 	/// ConstructorDeclaration:
@@ -653,7 +653,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
 	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
 	/// }</pre>
-	fn constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+	fn constructor_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.8.7.1
 	/// <pre>{@code
 	/// ExplicitConstructorInvocation:
@@ -670,7 +670,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
 	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
 	/// }</pre>
-	fn explicit_constructor_invocation(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+	fn explicit_constructor_invocation(&mut self) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.5
 	/// <pre>{@code
 	/// Statement:
@@ -701,7 +701,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// TryStatement
 	/// YieldStatement
 	/// }</pre>
-	fn statements(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn statements(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.6
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.
 	/// <pre>{@code
@@ -712,7 +712,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StaticInitializer:
 	/// static Block
 	/// }</pre>
-	fn initializer_declaration(&mut self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
+	fn initializer_declaration(&mut self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
 	/*
 	 * Type, name and expression syntax follows.
 	 */
@@ -722,7 +722,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// PrimitiveType
 	/// ReferenceType
 	/// }<pre>
-	fn r#type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type;
+	fn r#type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type;
 	/// // TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
 	/// Note that an array of primitives is considered a reference type.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.1
@@ -749,22 +749,22 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn reference_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::reference_type::ReferenceType;
+	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType;
 	/// Array bracket pairs is referred to as {@code Dims} within the JLS.
 	/// <pre>{@code
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair;
+	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.9
 	/// <blockquote>
 	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
 	/// </blockquote>
-	fn intersection_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::intersection_type::IntersectionType;
+	fn intersection_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::intersection_type::IntersectionType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_class_or_interface_type(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn annotated_class_or_interface_type(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn class_or_interface_type(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn class_or_interface_type(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
 	/// <pre>{@code
 	/// TypeArguments:
@@ -775,7 +775,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReferenceType
 	/// Wildcard
 	/// }<pre>
-	fn type_arguments(&mut self) -> com::github::javaparser::ranged_list::RangedList;
+	fn type_arguments(&mut self) -> crate::com::github::javaparser::ranged_list::RangedList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
 	/// <pre>{@code
 	/// TypeArguments:
@@ -786,7 +786,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ReferenceType
 	/// Wildcard
 	/// }<pre>
-	fn type_argument(&mut self) -> com::github::javaparser::ast::type::type::Type;
+	fn type_argument(&mut self) -> crate::com::github::javaparser::ast::type::type::Type;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.5.1
 	/// <pre>{@code
 	/// Wildcard:
@@ -795,7 +795,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// extends ReferenceType
 	/// super ReferenceType
 	/// }<pre>
-	fn wildcard(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::wildcard_type::WildcardType;
+	fn wildcard(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::wildcard_type::WildcardType;
 	/// Note that {@code char} and {@code byte} are treated as an {@code IntegralType}, which is a subtype of {@code NumericType}.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.2
 	/// <pre>{@code
@@ -812,22 +812,22 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// (one of)
 	/// float double
 	/// }<pre>
-	fn primitive_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType;
+	fn primitive_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-8.html#jls-8.4.5
 	/// <pre>{@code
 	/// Result:
 	/// UnannType
 	/// void
 	/// }<pre>
-	fn result_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type;
+	fn result_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type;
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn name(&mut self) -> com::github::javaparser::ast::expr::name::Name;
+	fn name(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name;
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn simple_name(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn simple_name(&mut self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.8
 	/// <pre>{@code
 	/// Identifier:
@@ -861,7 +861,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/*
 	 * Expression syntax follows.
 	 */
-	fn expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.26
 	/// <pre>{@code
 	/// AssignmentExpression:
@@ -886,7 +886,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ConditionalOrExpression ? Expression : ConditionalExpression
 	/// ConditionalOrExpression ? Expression : LambdaExpression
 	/// }<pre>
-	fn conditional_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn conditional_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// <strong>
 	/// Note subtle distinctions between inclusive and exclusive expressions.
 	/// </strong>
@@ -896,7 +896,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ConditionalAndExpression
 	/// ConditionalOrExpression || ConditionalAndExpression
 	/// }<pre>
-	fn conditional_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn conditional_or_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// <strong>
 	/// Note subtle distinctions between inclusive and exclusive expressions.
 	/// </strong>
@@ -918,7 +918,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn conditional_and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn conditional_and_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// <strong>
 	/// Note subtle distinctions between inclusive and exclusive expressions.
 	/// </strong>
@@ -935,7 +935,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn inclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn inclusive_or_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// <strong>
 	/// Note subtle distinctions between inclusive and exclusive expressions.
 	/// </strong>
@@ -952,7 +952,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn exclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn exclusive_or_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// <strong>
 	/// Note subtle distinctions between inclusive and exclusive expressions.
 	/// </strong>
@@ -969,7 +969,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn and_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.21
 	/// <pre>{@code
@@ -989,14 +989,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// RelationalExpression >= ShiftExpression
 	/// RelationalExpression instanceof ReferenceType
 	/// }<pre>
-	fn equality_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn equality_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
 	/// <pre>{@code
 	/// Pattern:
 	/// TypePattern
 	/// RecordPattern
 	/// }<pre>
-	fn pattern_expression(&mut self) -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr;
+	fn pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr;
 	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
 	/// https://openjdk.org/jeps/456
 	/// <pre>{@code
@@ -1004,14 +1004,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Pattern
 	/// MatchAllPattern
 	/// }<pre>
-	fn component_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr;
+	fn component_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr;
 	/// https://openjdk.java.net/jeps/375
 	/// The instanceof grammar is extended accordingly:
 	/// <pre>{@code
 	/// TypePattern:
 	/// LocalVariableDeclaration
 	/// }<pre>
-	fn type_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+	fn type_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 	/// https://openjdk.org/jeps/440
 	/// https://openjdk.org/jeps/456
 	/// <pre><code>
@@ -1020,20 +1020,20 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ComponentPatternList:
 	/// ComponentPattern {, ComponentPattern }
 	/// </code></pre>
-	fn record_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr;
+	fn record_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr;
 	/// https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.30
 	/// https://openjdk.org/jeps/456
 	/// <pre>{@code
 	/// MatchAllPattern:
 	/// _
 	/// }<pre>
-	fn match_all_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
+	fn match_all_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
 	/// https://openjdk.org/jeps/440
 	/// <pre><code>
 	/// PatternList:
 	/// Pattern {, Pattern }
 	/// </code></pre>
-	fn pattern_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn pattern_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
 	/// <pre>{@code
@@ -1045,7 +1045,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// RelationalExpression >= ShiftExpression
 	/// RelationalExpression instanceof ReferenceType
 	/// }<pre>
-	fn instance_of_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn instance_of_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// // Note that instanceof is a {@code RelationalExpression} within the JLS, which differs from JavaParser
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.20
 	/// <pre>{@code
@@ -1068,7 +1068,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Pattern:
 	/// ReferenceType Identifier
 	/// }<pre>
-	fn relational_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn relational_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.19
 	/// <pre>{@code
 	/// ShiftExpression:
@@ -1077,7 +1077,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ShiftExpression >> AdditiveExpression
 	/// ShiftExpression >>> AdditiveExpression
 	/// }<pre>
-	fn shift_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn shift_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.18
 	/// <pre>{@code
 	/// AdditiveExpression:
@@ -1085,7 +1085,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AdditiveExpression + MultiplicativeExpression
 	/// AdditiveExpression - MultiplicativeExpression
 	/// }<pre>
-	fn additive_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn additive_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.17
 	/// <pre>{@code
 	/// MultiplicativeExpression:
@@ -1094,7 +1094,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// MultiplicativeExpression / UnaryExpression
 	/// MultiplicativeExpression % UnaryExpression
 	/// }<pre>
-	fn multiplicative_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn multiplicative_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// UnaryExpression:
@@ -1114,19 +1114,19 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// CastExpression
 	/// SwitchExpression
 	/// }<pre>
-	fn unary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn unary_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// PreIncrementExpression:
 	/// ++ UnaryExpression
 	/// }<pre>
-	fn pre_increment_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn pre_increment_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// PreDecrementExpression:
 	/// -- UnaryExpression
 	/// }<pre>
-	fn pre_decrement_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn pre_decrement_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// UnaryExpressionNotPlusMinus:
@@ -1136,7 +1136,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// CastExpression
 	/// SwitchExpression
 	/// }<pre>
-	fn unary_expression_not_plus_minus(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn unary_expression_not_plus_minus(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.15
 	/// <pre>{@code
 	/// PostfixExpression:
@@ -1145,7 +1145,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// PostIncrementExpression
 	/// PostDecrementExpression
 	/// }<pre>
-	fn postfix_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn postfix_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.16
 	/// <pre>{@code
 	/// CastExpression:
@@ -1158,7 +1158,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }<pre>
-	fn cast_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn cast_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.8
 	/// <pre>{@code
 	/// Primary:
@@ -1176,15 +1176,15 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// MethodInvocation
 	/// MethodReference
 	/// }<pre>
-	fn primary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_expression_without_super_suffix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_expression_without_super_suffix(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_prefix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_prefix(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_suffix(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_suffix(&mut self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_suffix_without_super(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn primary_suffix_without_super(&mut self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// Note that a Long Literal is defined as an {@code IntegerLiteral}, suffixed by "L"
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.1
 	/// <pre>{@code
@@ -1197,20 +1197,20 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// TextBlock
 	/// NullLiteral
 	/// }</pre>
-	fn literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn literal(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.3
 	/// <pre>{@code
 	/// BooleanLiteral:
 	/// (one of)
 	/// true false
 	/// }</pre>
-	fn boolean_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn boolean_literal(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.8
 	/// <pre>{@code
 	/// NullLiteral:
 	/// null
 	/// }</pre>
-	fn null_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn null_literal(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
 	/// <pre>{@code
 	/// MethodInvocation:
@@ -1223,13 +1223,13 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ArgumentList:
 	/// Expression {, Expression}
 	/// }</pre>
-	fn arguments(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn arguments(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.12
 	/// <pre>{@code
 	/// ArgumentList:
 	/// Expression {, Expression}
 	/// }</pre>
-	fn argument_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn argument_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.9
 	/// <pre>{@code
 	/// ClassInstanceCreationExpression:
@@ -1266,7 +1266,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn allocation_expression(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn allocation_expression(&mut self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.10
 	/// <pre>{@code
 	/// ArrayCreationExpression:
@@ -1284,7 +1284,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
+	fn array_creation(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 	/*
 	 * Statement syntax follows.
 	 */
@@ -1318,14 +1318,14 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// TryStatement
 	/// YieldStatement
 	/// }</pre>
-	fn statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	fn statement(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.10
 	/// <pre>{@code
 	/// AssertStatement:
 	/// assert Expression ;
 	/// assert Expression : Expression ;
 	/// }</pre>
-	fn assert_statement(&mut self) -> com::github::javaparser::ast::stmt::assert_stmt::AssertStmt;
+	fn assert_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt;
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.7
 	/// <pre>{@code
@@ -1334,7 +1334,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// LabeledStatementNoShortIf:
 	/// Identifier : StatementNoShortIf
 	/// }</pre>
-	fn labeled_statement(&mut self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
+	fn labeled_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.2
 	/// <pre>{@code
 	/// Block:
@@ -1346,7 +1346,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ClassDeclaration
 	/// Statement
 	/// }</pre>
-	fn block(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+	fn block(&mut self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 	/// Classes inside body statements can only be abstract or final. The semantic checks must check it.
 	/// TODO/FIXME: Note that the JLS specifies {@code ClassDeclaration} (thus {@code NormalClassDeclaration} and {@code EnumDeclaration}, but not interface.
 	/// TODO/FIXME: Is this a bug in the grammar?
@@ -1376,22 +1376,22 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// EnumDeclaration:
 	/// {ClassModifier} enum TypeIdentifier [Superinterfaces] EnumBody
 	/// }</pre>
-	fn block_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
-	fn variable_declaration_expression(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn block_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;
+	fn variable_declaration_expression(&mut self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.6
 	/// <pre>{@code
 	/// EmptyStatement:
 	/// ;
 	/// }</pre>
-	fn empty_statement(&mut self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
+	fn empty_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.27.2
 	/// <pre>{@code
 	/// LambdaBody:
 	/// Expression
 	/// Block
 	/// }</pre>
-	fn lambda_body(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
-	fn statement_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+	fn lambda_body(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;
+	fn statement_expression(&mut self) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
 	/// Note that the {@code SwitchExpression} and {@code SwitchStatemnt} are similar but different. // TODO: Why/How?
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.11
@@ -1416,7 +1416,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// CaseConstant:
 	/// ConditionalExpression
 	/// }</pre>
-	fn switch_statement(&mut self) -> com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt;
+	fn switch_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt;
 	/// Note that the {@code SwitchExpression} and {@code SwitchStatemnt} are similar but different. // TODO: Why/How?
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.28
@@ -1441,7 +1441,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// CaseConstant:
 	/// ConditionalExpression
 	/// }</pre>
-	fn switch_expression(&mut self) -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr;
+	fn switch_expression(&mut self) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr;
 	/// Note that the {@code SwitchBlock} (JLS) and {@code SwitchEntry} (JavaParser) are equivlent.
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.11.1
@@ -1467,7 +1467,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Guard:
 	/// when Expression
 	/// }</pre>
-	fn switch_entry(&mut self) -> com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
+	fn switch_entry(&mut self) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
 	/// This method provides special handling for the case
 	/// <pre>{@code
 	/// SwitchRule:
@@ -1478,7 +1478,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StatementExpression() production cannot be used since that only
 	/// supports a subset of expressions while any expression is supported
 	/// in the entry body.
-	fn switch_entry_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+	fn switch_entry_expression(&mut self) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.9
 	/// <pre>{@code
 	/// IfThenStatement:
@@ -1488,7 +1488,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// IfThenElseStatementNoShortIf:
 	/// if ( Expression ) StatementNoShortIf else StatementNoShortIf
 	/// }</pre>
-	fn if_statement(&mut self) -> com::github::javaparser::ast::stmt::if_stmt::IfStmt;
+	fn if_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
 	/// <pre>{@code
 	/// WhileStatement:
@@ -1496,13 +1496,13 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// WhileStatementNoShortIf:
 	/// while ( Expression ) StatementNoShortIf
 	/// }</pre>
-	fn while_statement(&mut self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt;
+	fn while_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.12
 	/// <pre>{@code
 	/// DoStatement:
 	/// do Statement while ( Expression ) ;
 	/// }</pre>
-	fn do_statement(&mut self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt;
+	fn do_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
 	/// <pre>{@code
 	/// ForStatement:
@@ -1512,7 +1512,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// BasicForStatementNoShortIf
 	/// EnhancedForStatementNoShortIf
 	/// }</pre>
-	fn for_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
+	fn for_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
 	/// <pre>{@code
 	/// BasicForStatement:
@@ -1527,7 +1527,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn for_init(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn for_init(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
 	/// <pre>{@code
 	/// BasicForStatement:
@@ -1542,7 +1542,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn expression_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn expression_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.14
 	/// <pre>{@code
 	/// BasicForStatement:
@@ -1557,43 +1557,43 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn for_update(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn for_update(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.15
 	/// <pre>{@code
 	/// BreakStatement:
 	/// break [Identifier] ;
 	/// }</pre>
-	fn break_statement(&mut self) -> com::github::javaparser::ast::stmt::break_stmt::BreakStmt;
+	fn break_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.21
 	/// <pre>{@code
 	/// YieldStatement:
 	/// yield Expression ;
 	/// }</pre>
-	fn yield_statement(&mut self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
+	fn yield_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.16
 	/// <pre>{@code
 	/// ContinueStatement:
 	/// continue [Identifier] ;
 	/// }</pre>
-	fn continue_statement(&mut self) -> com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt;
+	fn continue_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.17
 	/// <pre>{@code
 	/// ReturnStatement:
 	/// return [Expression] ;
 	/// }</pre>
-	fn return_statement(&mut self) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
+	fn return_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.18
 	/// <pre>{@code
 	/// ThrowStatement:
 	/// throw Expression ;
 	/// }</pre>
-	fn throw_statement(&mut self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
+	fn throw_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.19
 	/// <pre>{@code
 	/// SynchronizedStatement:
 	/// synchronized ( Expression ) Block
 	/// }</pre>
-	fn synchronized_statement(&mut self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt;
+	fn synchronized_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt;
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20
 	/// <pre>{@code
@@ -1622,7 +1622,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn try_statement(&mut self) -> com::github::javaparser::ast::stmt::try_stmt::TryStmt;
+	fn try_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
 	/// <pre>{@code
 	/// TryWithResourcesStatement:
@@ -1647,7 +1647,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resource_specification(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn resource_specification(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
 	/// <pre>{@code
 	/// ResourceList:
@@ -1668,7 +1668,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resources(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn resources(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// // TODO: Examine more closely.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-14.html#jls-14.20.3
 	/// <pre>{@code
@@ -1688,7 +1688,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resource(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn resource(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/* We use productions to match >>>, >> and > so that we can keep the
 	 * type declaration syntax with generics clean
 	 */
@@ -1702,7 +1702,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// MarkerAnnotation
 	/// SingleElementAnnotation
 	/// }<pre>
-	fn annotations(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn annotations(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7
 	/// <pre>{@code
 	/// Annotation:
@@ -1748,7 +1748,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// SingleElementAnnotation:
 	/// @ TypeName ( ElementValue )
 	/// }<pre>
-	fn annotation(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+	fn annotation(&mut self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
 	/// Note that {@code MemberValuePairs} (JavaParser) is synonymous with {@code ElementValuePairList} (JLS)
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
 	/// <pre>{@code
@@ -1759,7 +1759,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValuePair:
 	/// Identifier = ElementValue
 	/// }<pre>
-	fn member_value_pairs(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn member_value_pairs(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Note that {@code MemberValuePair} (JavaParser) is synonymous with {@code ElementValuePair} (JLS)
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
 	/// <pre>{@code
@@ -1774,7 +1774,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value_pair(&mut self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
+	fn member_value_pair(&mut self) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
 	/// Note that {@code MemberValue} (JavaParser) is synonymous with {@code ElementValue} (JLS)
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-ElementValue
@@ -1788,7 +1788,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn member_value(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/// Note that {@code MemberValueArrayInitializer} (JavaParser) is synonymous with {@code ElementValueArrayInitializer} (JLS)
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.7.1
 	/// <pre>{@code
@@ -1797,7 +1797,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value_array_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn member_value_array_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/* ANNOTATION TYPES */
 	/// <blockquote>
 	/// An annotation type declaration specifies a new annotation type, a special kind of interface type.
@@ -1808,7 +1808,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// AnnotationTypeDeclaration:
 	/// {InterfaceModifier} @ interface TypeIdentifier AnnotationTypeBody
 	/// }<pre>
-	fn annotation_type_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
+	fn annotation_type_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
 	/// <pre>{@code
 	/// AnnotationTypeBody:
@@ -1820,7 +1820,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// InterfaceDeclaration
 	/// ;
 	/// }<pre>
-	fn annotation_type_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList;
+	fn annotation_type_body(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList;
 	/// Note that {@code AnnotationTypeMemberDeclaration} (JLS) and {@code AnnotationBodyDeclaration} (JavaParser) are synonymous.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.1
 	/// <pre>{@code
@@ -1848,7 +1848,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn annotation_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn annotation_body_declaration(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
 	/// Note that {@code AnnotationTypeElementDeclaration} (JLS) and {@code AnnotationTypeMemberDeclaration} (JavaParser) are synonymous.
 	/// // TODO/FIXME: Consider missing `[Dims] (present in the JLS, but not the JavaParser grammar)
 	/// // TODO/FIXME: {AnnotationTypeElementModifier} UnannType Identifier ( ) [Dims] [DefaultValue] ;
@@ -1866,7 +1866,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn annotation_type_member_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn annotation_type_member_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-9.html#jls-9.6.2
 	/// <pre>{@code
 	/// DefaultValue:
@@ -1885,7 +1885,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn default_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
+	fn default_value(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
 	/* MODULES - Module syntax follows */
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-ModuleDirective
 	/// <pre>{@code
@@ -1899,38 +1899,38 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// (one of)
 	/// transitive static
 	/// }<pre>
-	fn module_directive(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective;
+	fn module_directive(&mut self) -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-7.html#jls-7.7
 	/// <pre>{@code
 	/// ModuleDeclaration:
 	/// {Annotation} [open] module Identifier {. Identifier} { {ModuleDirective} }
 	/// }<pre>
-	fn module_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn module_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 	/* Rules for matching partial inputs.
 	 * These rules are needed to properly terminate them -
 	 * if we simply use the usual rules, they will ignore everything in the provider
 	 * after they matched their desired input, which will lead to unexpected behaviour
 	 */
-	fn block_parse_start(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
-	fn block_statement_parse_start(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement;
-	fn import_declaration_parse_start(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration;
-	fn expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::expression::Expression;
-	fn annotation_parse_start(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
-	fn annotation_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
-	fn class_or_interface_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
-	fn class_or_interface_type_parse_start(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
-	fn result_type_parse_start(&mut self) -> com::github::javaparser::ast::type::type::Type;
-	fn variable_declaration_expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
-	fn explicit_constructor_invocation_parse_start(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
-	fn name_parse_start(&mut self) -> com::github::javaparser::ast::expr::name::Name;
-	fn simple_name_parse_start(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn parameter_parse_start(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter;
-	fn package_declaration_parse_start(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration;
-	fn type_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
-	fn module_declaration_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
-	fn module_directive_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective;
-	fn type_parameter_parse_start(&mut self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter;
-	fn method_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+	fn block_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+	fn block_statement_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;
+	fn import_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+	fn expression_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
+	fn annotation_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+	fn annotation_body_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_body_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+	fn class_or_interface_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType;
+	fn result_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn variable_declaration_expression_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+	fn explicit_constructor_invocation_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+	fn name_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name;
+	fn simple_name_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::parameter::Parameter;
+	fn package_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration;
+	fn type_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+	fn module_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+	fn module_directive_parse_start(&mut self) -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective;
+	fn type_parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter;
+	fn method_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 	fn jj_2_1(&mut self, xla: i32) -> bool;
 	fn jj_2_2(&mut self, xla: i32) -> bool;
 	fn jj_2_3(&mut self, xla: i32) -> bool;
@@ -2545,13 +2545,13 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	fn jj_3_r_271(&mut self) -> bool;
 	fn jj_3_r_439(&mut self) -> bool;
 	fn jj_3_r_458(&mut self) -> bool;
-	fn jj_consume_token(&mut self, kind: i32) -> com::github::javaparser::token::Token;
+	fn jj_consume_token(&mut self, kind: i32) -> crate::com::github::javaparser::token::Token;
 	fn jj_scan_token(&mut self, kind: i32) -> bool;
 	fn jj_ntk_f(&mut self) -> i32;
 	fn jj_add_error_token(&mut self, kind: i32, pos: i32);
 	/// Generate ParseException.
 	/// @return new Exception object. Never <code>null</code>
-	fn generate_parse_exception(&mut self) -> com::github::javaparser::parse_exception::ParseException;
+	fn generate_parse_exception(&mut self) -> crate::com::github::javaparser::parse_exception::ParseException;
 	/// @return Always <code>false</code>.
 	fn trace_enabled(&self) -> bool;
 	/// Enable tracing.
@@ -2563,22 +2563,22 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 }
 
 struct GeneratedJavaParser {
-	token_source: com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager,
-	jj_input_stream: com::github::javaparser::simple_char_stream::SimpleCharStream,
-	token: com::github::javaparser::token::Token,
-	jj_nt: com::github::javaparser::token::Token,
+	token_source: crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager,
+	jj_input_stream: crate::com::github::javaparser::simple_char_stream::SimpleCharStream,
+	token: crate::com::github::javaparser::token::Token,
+	jj_nt: crate::com::github::javaparser::token::Token,
 	jj_ntk: i32,
-	jj_scanpos: com::github::javaparser::token::Token,
-	jj_lastpos: com::github::javaparser::token::Token,
+	jj_scanpos: crate::com::github::javaparser::token::Token,
+	jj_lastpos: crate::com::github::javaparser::token::Token,
 	jj_la: i32,
 	jj_looking_ahead: bool = false,
 	jj_sem_l_a: bool,
 	jj_gen: i32,
 	jj_la1: &[i32] = : [i32; 191] = [0; 191],
-	jj_2_rtns: &[com::github::javaparser::generated_java_parser::JJCalls] = : [Option<JJCalls>; 80] = [None; 80],
+	jj_2_rtns: &[crate::com::github::javaparser::generated_java_parser::JJCalls] = : [Option<JJCalls>; 80] = [None; 80],
 	jj_rescan: bool = false,
 	jj_gc: i32 = 0,
-	jj_ls: com::github::javaparser::generated_java_parser::LookaheadSuccess,
+	jj_ls: crate::com::github::javaparser::generated_java_parser::LookaheadSuccess,
 	jj_expentries: java::util::List,
 	jj_expentry: &[i32],
 	jj_kind: i32 = -1,
@@ -2587,14 +2587,14 @@ struct GeneratedJavaParser {
 }
 
 impl GeneratedJavaParserBase for GeneratedJavaParser {
-	fn get_token_source(&self) -> com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager { self.token_source }
+	fn get_token_source(&self) -> crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager { self.token_source }
 	/// Reinitialise.
 	/// @param sDSL String representation to be parsed
 	fn re_init(&mut self, s_d_s_l: &java::lang::String) { self.re_init(StringProvider::new(s_d_s_l)) }
 	/* Returns the JavaParser specific token type of the last matched token */
-	fn token(&self) -> com::github::javaparser::java_token::JavaToken { self.token.javaToken }
+	fn token(&self) -> crate::com::github::javaparser::java_token::JavaToken { self.token.javaToken }
 	/// @return the next Token.
-	fn get_next_token(&mut self) -> com::github::javaparser::token::Token {
+	fn get_next_token(&mut self) -> crate::com::github::javaparser::token::Token {
 		if self.token.next != null {
 			self.token = self.token.next;
 		}else {self.token = self.token.next = self.token_source.get_next_token()?;
@@ -2605,7 +2605,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	}
 	/// @param index index to be retrieved
 	/// @return the specific Token.
-	fn get_token(&mut self, index: i32) -> com::github::javaparser::token::Token {
+	fn get_token(&mut self, index: i32) -> crate::com::github::javaparser::token::Token {
 		let mut t: Token = if self.jj_looking_ahead { self.jj_scanpos } else { self.token };
 		for i in 0..index {
 			if t.next == null {
@@ -2683,11 +2683,11 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 
 impl GeneratedJavaParser for GeneratedJavaParser {
 	/* Returns the last matched token */
-	fn get_current_token(&self) -> com::github::javaparser::token::Token { self.token }
+	fn get_current_token(&self) -> crate::com::github::javaparser::token::Token { self.token }
 	/* Changes the amount by which the horizontal position is increased when a tab character is encountered.
 	        One by default.*/
 	fn set_tab_size(&mut self, size: i32) { self.jj_input_stream.set_tab_size(size) }
-	fn compilation_unit(&mut self) -> com::github::javaparser::ast::compilation_unit::CompilationUnit {
+	fn compilation_unit(&mut self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		let mut package_declaration: PackageDeclaration = null;
 		let mut imports: NodeList<ImportDeclaration> = self.empty_node_list();
 		let mut r#in: ImportDeclaration = null;
@@ -3075,7 +3075,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	}
 	/// Parses a compact class member (JEP 512) - either a method or field at the top level.
 	/// This is used when parsing compact source files with implicit classes.
-	fn compact_class_member(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn compact_class_member(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut member: BodyDeclaration<?>;
 		if self.jj_2_3(2147483647) {
 			member = self.field_declaration(modifier)?;
@@ -3165,7 +3165,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PackageModifier:
 	/// Annotation
 	/// }</pre>
-	fn package_declaration(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
+	fn package_declaration(&mut self) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut name: Name;
 		let mut begin: JavaToken = INVALID;
@@ -3214,7 +3214,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StaticImportOnDemandDeclaration:
 	/// import static TypeName . * ;
 	/// }</pre>
-	fn import_declaration(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn import_declaration(&mut self) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		let mut name: Name;
 		let mut is_static: bool = false;
 		let mut is_asterisk: bool = false;
@@ -3337,7 +3337,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	 *         Annotation public protected private
 	 * }</pre>
 	 */
-	fn modifiers(&mut self) -> com::github::javaparser::modifier_holder::ModifierHolder {
+	fn modifiers(&mut self) -> crate::com::github::javaparser::modifier_holder::ModifierHolder {
 		let mut begin: JavaToken = INVALID;
 		let modifiers: NodeList<Modifier> = NodeList<Modifier>::new();
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
@@ -3471,7 +3471,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// NormalInterfaceDeclaration:
 	/// {InterfaceModifier} interface TypeIdentifier [TypeParameters] [ExtendsInterfaces] InterfaceBody
 	/// }</pre>
-	fn class_or_interface_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+	fn class_or_interface_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
 		let mut is_interface: bool;
 		let mut name: SimpleName;
 		let mut type_par: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
@@ -3565,7 +3565,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// CompactConstructorDeclaration:
 	/// {ConstructorModifier} SimpleTypeName ConstructorBody
 	/// }</pre>
-	fn record_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+	fn record_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
 		let mut name: SimpleName;
 		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter>;
 		let mut type_par: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
@@ -3620,7 +3620,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceType:
 	/// ClassType
 	/// }</pre>
-	fn extends_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn extends_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut extends_more_than_one: bool = false;
 		let ret: NodeList<ClassOrInterfaceType> = NodeList<ClassOrInterfaceType>::new();
 		let mut cit: ClassOrInterfaceType;
@@ -3668,7 +3668,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceType:
 	/// ClassType
 	/// }</pre>
-	fn implements_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn implements_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<ClassOrInterfaceType> = NodeList<ClassOrInterfaceType>::new();
 		let mut cit: ClassOrInterfaceType;
 		self.jj_consume_token(IMPLEMENTS)?;
@@ -3712,7 +3712,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceType:
 	/// ClassType
 	/// }</pre>
-	fn permits_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn permits_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<ClassOrInterfaceType> = NodeList<ClassOrInterfaceType>::new();
 		let mut cit: ClassOrInterfaceType;
 		self.jj_consume_token(PERMITS)?;
@@ -3759,7 +3759,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// EnumBodyDeclarations:
 	/// ; {ClassBodyDeclaration}
 	/// }</pre>
-	fn enum_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+	fn enum_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
 		let mut name: SimpleName;
 		let mut imp_list: NodeList<ClassOrInterfaceType> = self.empty_node_list();
 		let mut entry: EnumConstantDeclaration;
@@ -4083,7 +4083,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// EnumBodyDeclarations:
 	/// ; {ClassBodyDeclaration}
 	/// }</pre>
-	fn enum_constant_declaration(&mut self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+	fn enum_constant_declaration(&mut self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut ann: AnnotationExpr;
 		let mut name: SimpleName;
@@ -4153,7 +4153,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }</pre>
-	fn type_parameters(&mut self) -> com::github::javaparser::ranged_list::RangedList {
+	fn type_parameters(&mut self) -> crate::com::github::javaparser::ranged_list::RangedList {
 		let ret: RangedList<TypeParameter> = RangedList<TypeParameter>::new(NodeList<TypeParameter>::new());
 		let mut tp: TypeParameter;
 		let mut annotations: NodeList<AnnotationExpr>;
@@ -4201,7 +4201,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }</pre>
-	fn type_parameter(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	fn type_parameter(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
 		let mut name: SimpleName;
 		let mut type_bound: NodeList<ClassOrInterfaceType> = self.empty_node_list();
 		let mut begin: JavaToken;
@@ -4247,7 +4247,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TypeVariable:
 	/// {Annotation} TypeIdentifier
 	/// }</pre>
-	fn type_bound(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn type_bound(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<ClassOrInterfaceType> = self.empty_node_list();
 		let mut cit: ClassOrInterfaceType;
 		self.jj_consume_token(EXTENDS)?;
@@ -4300,7 +4300,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceDeclaration
 	/// ;
 	/// }</pre>
-	fn class_or_interface_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn class_or_interface_body(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
 		let mut member: BodyDeclaration;
 		self.jj_consume_token(LBRACE)?;
@@ -4524,7 +4524,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Note: This is HEAVILY based on ClassOrInterfaceBody() and ClassOrInterfaceBodyDeclaration(),
 	/// and there may be some scope/potential to optimise this and merge some parts together.
 	/// https://docs.oracle.com/javase/specs/jls/se16/html/jls-8.html#jls-8.10.2
-	fn record_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn record_body(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
 		let mut member: BodyDeclaration;
 		self.jj_consume_token(LBRACE)?;
@@ -4768,7 +4768,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceDeclaration
 	/// ;
 	/// }</pre>
-	fn record_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn record_body_declaration(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut modifiers: ModifierHolder;
 		let mut ret: BodyDeclaration<?>;
 		if self.jj_2_13(2) {
@@ -4982,7 +4982,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// {Annotation} {ConstructorModifier} [TypeParameters] SimpleTypeName
 	/// [Throws] ConstructorBody
 	/// }</pre>
-	fn compact_constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+	fn compact_constructor_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
 		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
 		let mut name: SimpleName;
 		let parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
@@ -5071,7 +5071,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceDeclaration
 	/// ;
 	/// }</pre>
-	fn class_or_interface_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn class_or_interface_body_declaration(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut modifiers: ModifierHolder;
 		let mut ret: BodyDeclaration<?>;
 		if self.jj_2_19(2) {
@@ -5291,7 +5291,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn field_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+	fn field_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
 		let mut partial_type: Type;
 		let variables: NodeList<VariableDeclarator> = NodeList<VariableDeclarator>::new();
 		let mut val: VariableDeclarator;
@@ -5331,7 +5331,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn variable_declarator(&mut self, partial_type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
+	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
 		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
 		let mut init: Expression = null;
 		id = self.variable_declarator_id()?;
@@ -5375,7 +5375,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn variable_declarator_id(&mut self) -> com::github::javaparser::utils::pair::Pair {
+	fn variable_declarator_id(&mut self) -> crate::com::github::javaparser::utils::pair::Pair {
 		let mut name: SimpleName;
 		let mut begin: JavaToken;
 		let mut array_bracket_pair: ArrayBracketPair;
@@ -5412,7 +5412,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn variable_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn variable_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			LBRACE => {
@@ -5546,7 +5546,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Expression
 	/// ArrayInitializer
 	/// }</pre>
-	fn array_initializer(&mut self) -> com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+	fn array_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
 		let mut values: NodeList<Expression> = self.empty_node_list();
 		let mut val: Expression;
 		let mut begin: JavaToken;
@@ -5699,7 +5699,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn method_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	fn method_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
 		let mut r#type: Type;
 		let mut name: SimpleName;
@@ -5788,7 +5788,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_reference_type(&mut self) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn annotated_reference_type(&mut self) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut r#type: ReferenceType;
 		annotations = self.annotations()?;
@@ -5801,7 +5801,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_type(&mut self) -> com::github::javaparser::ast::type::type::Type {
+	fn annotated_type(&mut self) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut r#type: Type;
 		annotations = self.annotations()?;
@@ -5835,7 +5835,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn parameters(&mut self) -> com::github::javaparser::utils::pair::Pair {
+	fn parameters(&mut self) -> crate::com::github::javaparser::utils::pair::Pair {
 		let mut ret: NodeList<Parameter> = self.empty_node_list();
 		let mut par: Parameter;
 		let mut rp: ReceiverParameter = null;
@@ -6073,7 +6073,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn lambda_parameters(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Parameter> = null;
 		let mut par: Parameter;
 		par = self.parameter()?;
@@ -6127,7 +6127,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn inferred_lambda_parameters(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn inferred_lambda_parameters(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Parameter> = null;
 		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
 		id = self.variable_declarator_id()?;
@@ -6163,7 +6163,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Annotation
 	/// final
 	/// }</pre>
-	fn parameter(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn parameter(&mut self) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		let mut modifier: ModifierHolder;
 		let mut partial_type: Type;
 		let mut is_var_arg: bool = false;
@@ -6201,7 +6201,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter(&mut self) -> com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
+	fn receiver_parameter(&mut self) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
 		let mut partial_type: Type;
 		let mut id: Name;
 		let mut annotations: NodeList<AnnotationExpr> = self.empty_node_list();
@@ -6223,7 +6223,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReceiverParameter:
 	/// {Annotation} UnannType [Identifier .] this
 	/// }</pre>
-	fn receiver_parameter_id(&mut self) -> com::github::javaparser::ast::expr::name::Name {
+	fn receiver_parameter_id(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name {
 		let mut ret: Name = null;
 		if self.jj_2_22(2147483647) {
 			ret = self.name()?;
@@ -6263,7 +6263,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
 	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
 	/// }</pre>
-	fn constructor_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+	fn constructor_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
 		let mut type_parameters: RangedList<TypeParameter> = RangedList<TypeParameter>::new(&self.empty_node_list());
 		let mut name: SimpleName;
 		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
@@ -6338,7 +6338,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ExpressionName . [TypeArguments] super ( [ArgumentList] ) ;
 	/// Primary . [TypeArguments] super ( [ArgumentList] ) ;
 	/// }</pre>
-	fn explicit_constructor_invocation(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+	fn explicit_constructor_invocation(&mut self) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
 		let mut is_this: bool = false;
 		let mut args: NodeList<Expression>;
 		let mut expr: Expression = null;
@@ -6515,7 +6515,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TryStatement
 	/// YieldStatement
 	/// }</pre>
-	fn statements(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn statements(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Statement> = self.empty_node_list();
 		let mut stmt: Statement;
 		'label_25: while true {
@@ -6542,7 +6542,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StaticInitializer:
 	/// static Block
 	/// }</pre>
-	fn initializer_declaration(&mut self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+	fn initializer_declaration(&mut self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
 		let mut body: BlockStmt;
 		let mut begin: JavaToken = INVALID;
 		let mut is_static: bool = false;
@@ -6575,7 +6575,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PrimitiveType
 	/// ReferenceType
 	/// }<pre>
-	fn r#type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type {
+	fn r#type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut ret: Type;
 		if self.jj_2_26(2147483647) {
 			ret = self.reference_type(annotations)?;
@@ -6638,7 +6638,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn reference_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::reference_type::ReferenceType {
+	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::reference_type::ReferenceType {
 		let mut r#type: Type;
 		let mut array_bracket_pair: ArrayBracketPair;
 		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
@@ -6724,7 +6724,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		{
 			if "" != null {
-				return com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(r#type, array_bracket_pairs) as ReferenceType;
+				return crate::com::github::javaparser::ast::type::array_type::ArrayType::wrap_in_array_types(r#type, array_bracket_pairs) as ReferenceType;
 			}
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
@@ -6734,7 +6734,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&mut self, origin: &Origin) -> com::github::javaparser::ast::type::array_type::ArrayBracketPair {
+	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::type::array_type::ArrayBracketPair {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut begin: JavaToken = INVALID;
 		annotations = self.annotations()?;
@@ -6752,7 +6752,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// <blockquote>
 	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
 	/// </blockquote>
-	fn intersection_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::intersection_type::IntersectionType {
+	fn intersection_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::intersection_type::IntersectionType {
 		let mut begin: JavaToken = INVALID;
 		let mut element_type: ReferenceType;
 		let mut elements: NodeList<ReferenceType> = self.empty_node_list();
@@ -6836,7 +6836,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn annotated_class_or_interface_type(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn annotated_class_or_interface_type(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut cit: ClassOrInterfaceType;
 		annotations = self.annotations()?;
@@ -6849,7 +6849,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	// TODO: JLS Has type and unannotated type, while JavaParser has type and annotated type.
-	fn class_or_interface_type(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn class_or_interface_type(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		let mut ret: ClassOrInterfaceType;
 		let mut name: SimpleName;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
@@ -6896,7 +6896,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReferenceType
 	/// Wildcard
 	/// }<pre>
-	fn type_arguments(&mut self) -> com::github::javaparser::ranged_list::RangedList {
+	fn type_arguments(&mut self) -> crate::com::github::javaparser::ranged_list::RangedList {
 		let ret: RangedList<Type> = RangedList<Type>::new(NodeList<Type>::new());
 		let mut r#type: Type;
 		self.jj_consume_token(LT)?;
@@ -7001,7 +7001,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReferenceType
 	/// Wildcard
 	/// }<pre>
-	fn type_argument(&mut self) -> com::github::javaparser::ast::type::type::Type {
+	fn type_argument(&mut self) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut ret: Type;
 		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;
@@ -7087,7 +7087,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// extends ReferenceType
 	/// super ReferenceType
 	/// }<pre>
-	fn wildcard(&mut self, first_annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::wildcard_type::WildcardType {
+	fn wildcard(&mut self, first_annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::wildcard_type::WildcardType {
 		let mut ext: ReferenceType = null;
 		let mut sup: ReferenceType = null;
 		let mut begin: JavaToken;
@@ -7144,7 +7144,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// (one of)
 	/// float double
 	/// }<pre>
-	fn primitive_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::primitive_type::PrimitiveType {
+	fn primitive_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::primitive_type::PrimitiveType {
 		let mut ret: PrimitiveType;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			BOOLEAN => {
@@ -7198,7 +7198,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// void
 	/// }<pre>
-	fn result_type(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::type::type::Type {
+	fn result_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut ret: Type;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			VOID => {
@@ -7278,7 +7278,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn name(&mut self) -> com::github::javaparser::ast::expr::name::Name {
+	fn name(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name {
 		let mut ret: Name;
 		self.identifier()?;
 		ret = Name::new(&self.token_range(), null, self.token.image);
@@ -7300,7 +7300,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// A {@code SimpleName} is just an identifier.
 	/// A {@code Name} can be a {@code SimpleName} or a {@code SimpleName} with qualifiers (e.g. a class or object reference).
 	/// Note that no disambiguation is made as to exactly what type of name it is - e.g. whether it is a package, subclass, or field. That happens within JavaParser, rather than the grammar.
-	fn simple_name(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	fn simple_name(&mut self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
 		let mut ret: SimpleName;
 		self.identifier()?;
 		ret = SimpleName::new(&self.token_range(), self.token.image);
@@ -7421,7 +7421,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/*
 	 * Expression syntax follows.
 	 */
-	fn expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut op: Operator;
 		let mut value: Expression;
@@ -7638,7 +7638,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ConditionalOrExpression ? Expression : ConditionalExpression
 	/// ConditionalOrExpression ? Expression : LambdaExpression
 	/// }<pre>
-	fn conditional_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn conditional_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut left: Expression;
 		let mut right: Expression;
@@ -7672,7 +7672,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ConditionalAndExpression
 	/// ConditionalOrExpression || ConditionalAndExpression
 	/// }<pre>
-	fn conditional_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn conditional_or_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
@@ -7718,7 +7718,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn conditional_and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn conditional_and_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
@@ -7759,7 +7759,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn inclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn inclusive_or_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
@@ -7800,7 +7800,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn exclusive_or_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn exclusive_or_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
@@ -7841,7 +7841,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ExclusiveOrExpression
 	/// InclusiveOrExpression | ExclusiveOrExpression
 	/// }<pre>
-	fn and_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn and_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		// First consider a higher-precedence operator, before considering the token as the left-hand part of this expression.
@@ -7885,7 +7885,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// RelationalExpression >= ShiftExpression
 	/// RelationalExpression instanceof ReferenceType
 	/// }<pre>
-	fn equality_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn equality_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		let mut op: Operator;
@@ -7934,7 +7934,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TypePattern
 	/// RecordPattern
 	/// }<pre>
-	fn pattern_expression(&mut self) -> com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
+	fn pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
 		let mut ret: PatternExpr;
 		if self.jj_2_34(2147483647) {
 			ret = self.type_pattern_expression()?;
@@ -8044,7 +8044,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Pattern
 	/// MatchAllPattern
 	/// }<pre>
-	fn component_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
+	fn component_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
 		let mut ret: ComponentPatternExpr;
 		if self.jj_2_35(2147483647) {
 			ret = self.match_all_pattern_expression()?;
@@ -8153,7 +8153,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TypePattern:
 	/// LocalVariableDeclaration
 	/// }<pre>
-	fn type_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
+	fn type_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
 		let mut modifier: ModifierHolder;
 		let mut r#type: Type;
 		let mut name: SimpleName;
@@ -8175,7 +8175,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ComponentPatternList:
 	/// ComponentPattern {, ComponentPattern }
 	/// </code></pre>
-	fn record_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
+	fn record_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
 		let mut modifier: ModifierHolder;
 		let mut r#type: ReferenceType;
 		let mut pattern_list: NodeList<ComponentPatternExpr>;
@@ -8195,7 +8195,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MatchAllPattern:
 	/// _
 	/// }<pre>
-	fn match_all_pattern_expression(&mut self) -> com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
+	fn match_all_pattern_expression(&mut self) -> crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
 		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
 		self.jj_consume_token(UNNAMED_PLACEHOLDER)?;
@@ -8211,7 +8211,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PatternList:
 	/// Pattern {, Pattern }
 	/// </code></pre>
-	fn pattern_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn pattern_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut pattern: ComponentPatternExpr;
 		let ret: NodeList<ComponentPatternExpr> = NodeList::new();
 		self.jj_consume_token(LPAREN)?;
@@ -8337,7 +8337,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// RelationalExpression >= ShiftExpression
 	/// RelationalExpression instanceof ReferenceType
 	/// }<pre>
-	fn instance_of_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn instance_of_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut r#type: ReferenceType;
 		let annotations: NodeList<AnnotationExpr>;
@@ -8453,7 +8453,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Pattern:
 	/// ReferenceType Identifier
 	/// }<pre>
-	fn relational_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn relational_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		let mut op: Operator;
@@ -8514,7 +8514,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ShiftExpression >> AdditiveExpression
 	/// ShiftExpression >>> AdditiveExpression
 	/// }<pre>
-	fn shift_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn shift_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		let mut op: Operator;
@@ -8559,7 +8559,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AdditiveExpression + MultiplicativeExpression
 	/// AdditiveExpression - MultiplicativeExpression
 	/// }<pre>
-	fn additive_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn additive_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		let mut op: Operator;
@@ -8608,7 +8608,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MultiplicativeExpression / UnaryExpression
 	/// MultiplicativeExpression % UnaryExpression
 	/// }<pre>
-	fn multiplicative_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn multiplicative_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut right: Expression;
 		let mut op: Operator;
@@ -8674,7 +8674,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// CastExpression
 	/// SwitchExpression
 	/// }<pre>
-	fn unary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn unary_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut op: Operator;
 		let mut begin: JavaToken = INVALID;
@@ -8819,7 +8819,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PreIncrementExpression:
 	/// ++ UnaryExpression
 	/// }<pre>
-	fn pre_increment_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn pre_increment_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut begin: JavaToken = INVALID;
 		self.jj_consume_token(INCR)?;
@@ -8838,7 +8838,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PreDecrementExpression:
 	/// -- UnaryExpression
 	/// }<pre>
-	fn pre_decrement_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn pre_decrement_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut begin: JavaToken;
 		self.jj_consume_token(DECR)?;
@@ -8861,7 +8861,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// CastExpression
 	/// SwitchExpression
 	/// }<pre>
-	fn unary_expression_not_plus_minus(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn unary_expression_not_plus_minus(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut op: Operator;
 		let mut begin: JavaToken = INVALID;
@@ -9009,7 +9009,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// PostIncrementExpression
 	/// PostDecrementExpression
 	/// }<pre>
-	fn postfix_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn postfix_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut op: Operator;
 		ret = self.primary_expression()?;
@@ -9052,7 +9052,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AdditionalBound:
 	/// & InterfaceType
 	/// }<pre>
-	fn cast_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn cast_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut reference_type: ReferenceType;
 		let mut primitive_type: PrimitiveType;
@@ -9180,7 +9180,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MethodInvocation
 	/// MethodReference
 	/// }<pre>
-	fn primary_expression(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_expression(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		ret = self.primary_prefix()?;
 		'label_44: while true {
@@ -9197,7 +9197,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_expression_without_super_suffix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_expression_without_super_suffix(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		ret = self.primary_prefix()?;
 		'label_45: while true {
@@ -9214,7 +9214,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_prefix(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_prefix(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression = null;
 		let mut name: SimpleName;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
@@ -9638,7 +9638,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_suffix(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_suffix(&mut self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		if self.jj_2_49(2) {
 			ret = self.primary_suffix_without_super(scope)?;
@@ -9664,7 +9664,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
 	/// // TODO: Unclear exactly which part of the JLS this relates to - a JavaParser-specific thing with no 1:1 mapping, perhaps?
-	fn primary_suffix_without_super(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn primary_suffix_without_super(&mut self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
 		let mut args: NodeList<Expression> = self.empty_node_list();
@@ -9747,7 +9747,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TextBlock
 	/// NullLiteral
 	/// }</pre>
-	fn literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn literal(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			INTEGER_LITERAL => {
@@ -9801,7 +9801,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// (one of)
 	/// true false
 	/// }</pre>
-	fn boolean_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn boolean_literal(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			TRUE => {
@@ -9830,7 +9830,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// NullLiteral:
 	/// null
 	/// }</pre>
-	fn null_literal(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn null_literal(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		self.jj_consume_token(NULL)?;
 		{
 			if "" != null {
@@ -9851,7 +9851,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ArgumentList:
 	/// Expression {, Expression}
 	/// }</pre>
-	fn arguments(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn arguments(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Expression> = self.empty_node_list();
 		self.jj_consume_token(LPAREN)?;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -9974,7 +9974,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ArgumentList:
 	/// Expression {, Expression}
 	/// }</pre>
-	fn argument_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn argument_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<Expression> = self.empty_node_list();
 		let mut expr: Expression;
 		expr = self.expression()?;
@@ -10035,7 +10035,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn allocation_expression(&mut self, scope: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn allocation_expression(&mut self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		let mut r#type: Type;
 		let mut type_args: RangedList<Type> = RangedList<Type>::new(null);
@@ -10174,7 +10174,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_creation(&mut self, begin: &com::github::javaparser::java_token::JavaToken, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn array_creation(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
 		let mut expr: Expression = null;
 		let mut array_initializer_expr: ArrayInitializerExpr = null;
 		let mut inits: NodeList<Expression> = self.empty_node_list();
@@ -10352,7 +10352,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// TryStatement
 	/// YieldStatement
 	/// }</pre>
-	fn statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+	fn statement(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement {
 		let mut ret: Statement;
 		let r0 = 'try0: {
 			if self.jj_2_53(2) {
@@ -10581,7 +10581,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// assert Expression ;
 	/// assert Expression : Expression ;
 	/// }</pre>
-	fn assert_statement(&mut self) -> com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
+	fn assert_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
 		let mut check: Expression;
 		let mut msg: Expression = null;
 		let mut begin: JavaToken;
@@ -10614,7 +10614,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// LabeledStatementNoShortIf:
 	/// Identifier : StatementNoShortIf
 	/// }</pre>
-	fn labeled_statement(&mut self) -> com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
+	fn labeled_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
 		let mut label: SimpleName;
 		let mut stmt: Statement;
 		let mut begin: JavaToken;
@@ -10640,7 +10640,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ClassDeclaration
 	/// Statement
 	/// }</pre>
-	fn block(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn block(&mut self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let mut stmts: NodeList<Statement> = self.empty_node_list();
 		let mut begin: JavaToken;
 		self.jj_consume_token(LBRACE)?;
@@ -10706,7 +10706,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// EnumDeclaration:
 	/// {ClassModifier} enum TypeIdentifier [Superinterfaces] EnumBody
 	/// }</pre>
-	fn block_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+	fn block_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement {
 		let mut ret: Statement;
 		let mut expr: Expression;
 		let mut type_decl: ClassOrInterfaceDeclaration;
@@ -10912,7 +10912,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn variable_declaration_expression(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	fn variable_declaration_expression(&mut self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		let mut modifier: ModifierHolder;
 		let mut partial_type: Type;
 		let variables: NodeList<VariableDeclarator> = NodeList<VariableDeclarator>::new();
@@ -10947,7 +10947,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// EmptyStatement:
 	/// ;
 	/// }</pre>
-	fn empty_statement(&mut self) -> com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
+	fn empty_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
 		self.jj_consume_token(SEMICOLON)?;
 		{
 			if "" != null {
@@ -10962,7 +10962,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Expression
 	/// Block
 	/// }</pre>
-	fn lambda_body(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+	fn lambda_body(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement {
 		let mut expr: Expression;
 		let mut n: Statement = null;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -11084,7 +11084,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn statement_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+	fn statement_expression(&mut self) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
 		let mut expr: Expression;
 		let mut op: Operator;
 		let mut value: Expression;
@@ -11299,7 +11299,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// CaseConstant:
 	/// ConditionalExpression
 	/// }</pre>
-	fn switch_statement(&mut self) -> com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
+	fn switch_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
 		let mut selector: Expression;
 		let mut entry: SwitchEntry;
 		let mut entries: NodeList<SwitchEntry> = self.empty_node_list();
@@ -11356,7 +11356,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// CaseConstant:
 	/// ConditionalExpression
 	/// }</pre>
-	fn switch_expression(&mut self) -> com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
+	fn switch_expression(&mut self) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
 		let mut selector: Expression;
 		let mut entry: SwitchEntry;
 		let mut entries: NodeList<SwitchEntry> = self.empty_node_list();
@@ -11414,7 +11414,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Guard:
 	/// when Expression
 	/// }</pre>
-	fn switch_entry(&mut self) -> com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
+	fn switch_entry(&mut self) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
 		let mut label: Expression = null;
 		let mut labels: NodeList<Expression> = self.empty_node_list();
 		let mut stmts: NodeList<Statement> = self.empty_node_list();
@@ -11746,7 +11746,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StatementExpression() production cannot be used since that only
 	/// supports a subset of expressions while any expression is supported
 	/// in the entry body.
-	fn switch_entry_expression(&mut self) -> com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
+	fn switch_entry_expression(&mut self) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
 		let mut expr: Expression;
 		expr = self.expression()?;
 		self.jj_consume_token(SEMICOLON)?;
@@ -11770,7 +11770,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// IfThenElseStatementNoShortIf:
 	/// if ( Expression ) StatementNoShortIf else StatementNoShortIf
 	/// }</pre>
-	fn if_statement(&mut self) -> com::github::javaparser::ast::stmt::if_stmt::IfStmt {
+	fn if_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt {
 		let mut condition: Expression;
 		let mut then_stmt: Statement;
 		let mut else_stmt: Statement = null;
@@ -11805,7 +11805,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// WhileStatementNoShortIf:
 	/// while ( Expression ) StatementNoShortIf
 	/// }</pre>
-	fn while_statement(&mut self) -> com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
+	fn while_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
 		let mut condition: Expression;
 		let mut body: Statement;
 		let mut begin: JavaToken;
@@ -11827,7 +11827,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// DoStatement:
 	/// do Statement while ( Expression ) ;
 	/// }</pre>
-	fn do_statement(&mut self) -> com::github::javaparser::ast::stmt::do_stmt::DoStmt {
+	fn do_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
 		let mut condition: Expression;
 		let mut body: Statement;
 		let mut begin: JavaToken;
@@ -11855,7 +11855,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// BasicForStatementNoShortIf
 	/// EnhancedForStatementNoShortIf
 	/// }</pre>
-	fn for_statement(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+	fn for_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement {
 		let mut var_expr: VariableDeclarationExpr = null;
 		let mut expr: Expression = null;
 		let mut init: NodeList<Expression> = self.empty_node_list();
@@ -12381,7 +12381,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn for_init(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn for_init(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Expression>;
 		let mut expr: Expression;
 		if self.jj_2_67(2147483647) {
@@ -12519,7 +12519,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn expression_list(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn expression_list(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<Expression> = NodeList<Expression>::new();
 		let mut expr: Expression;
 		expr = self.expression()?;
@@ -12558,7 +12558,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// StatementExpressionList:
 	/// StatementExpression {, StatementExpression}
 	/// }</pre>
-	fn for_update(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn for_update(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Expression>;
 		ret = self.expression_list()?;
 		{
@@ -12573,7 +12573,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// BreakStatement:
 	/// break [Identifier] ;
 	/// }</pre>
-	fn break_statement(&mut self) -> com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
+	fn break_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
 		let mut label: SimpleName = null;
 		let mut begin: JavaToken;
 		self.jj_consume_token(BREAK)?;
@@ -12638,7 +12638,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// YieldStatement:
 	/// yield Expression ;
 	/// }</pre>
-	fn yield_statement(&mut self) -> com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
+	fn yield_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
 		let mut value: Expression;
 		let mut begin: JavaToken;
 		self.jj_consume_token(YIELD)?;
@@ -12657,7 +12657,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ContinueStatement:
 	/// continue [Identifier] ;
 	/// }</pre>
-	fn continue_statement(&mut self) -> com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
+	fn continue_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
 		let mut label: SimpleName = null;
 		let mut begin: JavaToken;
 		self.jj_consume_token(CONTINUE)?;
@@ -12722,7 +12722,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ReturnStatement:
 	/// return [Expression] ;
 	/// }</pre>
-	fn return_statement(&mut self) -> com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
+	fn return_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
 		let mut expr: Expression = null;
 		let mut begin: JavaToken;
 		self.jj_consume_token(RETURN)?;
@@ -12847,7 +12847,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ThrowStatement:
 	/// throw Expression ;
 	/// }</pre>
-	fn throw_statement(&mut self) -> com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
+	fn throw_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
 		let mut expr: Expression;
 		let mut begin: JavaToken;
 		self.jj_consume_token(THROW)?;
@@ -12866,7 +12866,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// SynchronizedStatement:
 	/// synchronized ( Expression ) Block
 	/// }</pre>
-	fn synchronized_statement(&mut self) -> com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
+	fn synchronized_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
 		let mut expr: Expression;
 		let mut body: BlockStmt;
 		let mut begin: JavaToken;
@@ -12911,7 +12911,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn try_statement(&mut self) -> com::github::javaparser::ast::stmt::try_stmt::TryStmt {
+	fn try_statement(&mut self) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
 		let mut resources: NodeList<Expression> = self.empty_node_list();
 		let mut try_block: BlockStmt;
 		let mut finally_block: BlockStmt = null;
@@ -13022,7 +13022,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resource_specification(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn resource_specification(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut variables: NodeList<Expression>;
 		self.jj_consume_token(LPAREN)?;
 		variables = self.resources()?;
@@ -13059,7 +13059,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resources(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn resources(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let expressions: NodeList<Expression> = NodeList<Expression>::new();
 		let mut expr: Expression;
 		expr = self.resource()?;
@@ -13098,7 +13098,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// UnannType
 	/// var
 	/// }<pre>
-	fn resource(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn resource(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut expr: Expression;
 		if self.jj_2_70(2147483647) {
 			/* this is a bit more lenient than we need to be, e.g. allowing access modifiers like private*/ 
@@ -13234,7 +13234,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// MarkerAnnotation
 	/// SingleElementAnnotation
 	/// }<pre>
-	fn annotations(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn annotations(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut annotation: AnnotationExpr;
 		'label_57: while true {
@@ -13296,7 +13296,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// SingleElementAnnotation:
 	/// @ TypeName ( ElementValue )
 	/// }<pre>
-	fn annotation(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	fn annotation(&mut self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		let mut ret: AnnotationExpr;
 		let mut name: Name;
 		let mut pairs: NodeList<MemberValuePair> = self.empty_node_list();
@@ -13381,7 +13381,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValuePair:
 	/// Identifier = ElementValue
 	/// }<pre>
-	fn member_value_pairs(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn member_value_pairs(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let ret: NodeList<MemberValuePair> = NodeList<MemberValuePair>::new();
 		let mut pair: MemberValuePair;
 		pair = self.member_value_pair()?;
@@ -13420,7 +13420,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value_pair(&mut self) -> com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
+	fn member_value_pair(&mut self) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
 		let mut name: SimpleName;
 		let mut value: Expression;
 		let mut begin: JavaToken;
@@ -13448,7 +13448,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn member_value(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		if self.jj_2_74(2147483647) {
 			ret = self.annotation()?;
@@ -13580,7 +13580,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn member_value_array_initializer(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn member_value_array_initializer(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let ret: NodeList<Expression> = self.empty_node_list();
 		let mut member: Expression;
 		let mut begin: JavaToken;
@@ -13731,7 +13731,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// AnnotationTypeDeclaration:
 	/// {InterfaceModifier} @ interface TypeIdentifier AnnotationTypeBody
 	/// }<pre>
-	fn annotation_type_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+	fn annotation_type_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
 		let mut name: SimpleName;
 		let mut members: NodeList<BodyDeclaration<?>> = self.empty_node_list();
 		let mut begin: JavaToken = modifier.begin;
@@ -13758,7 +13758,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// InterfaceDeclaration
 	/// ;
 	/// }<pre>
-	fn annotation_type_body(&mut self) -> com::github::javaparser::ast::node_list::NodeList {
+	fn annotation_type_body(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<BodyDeclaration<?>> = self.empty_node_list();
 		let mut member: BodyDeclaration;
 		self.jj_consume_token(LBRACE)?;
@@ -13991,7 +13991,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn annotation_body_declaration(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn annotation_body_declaration(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut modifier: ModifierHolder;
 		let mut ret: BodyDeclaration;
 		modifier = self.modifiers()?;
@@ -14106,7 +14106,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }<pre>
-	fn annotation_type_member_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+	fn annotation_type_member_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
 		let mut r#type: Type;
 		let mut name: SimpleName;
 		let mut default_val: Expression = null;
@@ -14152,7 +14152,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ElementValueList:
 	/// ElementValue {, ElementValue}
 	/// }<pre>
-	fn default_value(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn default_value(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		self.jj_consume_token(_DEFAULT)?;
 		ret = self.member_value()?;
@@ -14176,7 +14176,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// (one of)
 	/// transitive static
 	/// }<pre>
-	fn module_directive(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+	fn module_directive(&mut self) -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective {
 		let mut modifiers: ModifierHolder;
 		let mut name: Name;
 		let mut tmp_name: Name;
@@ -14313,7 +14313,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ModuleDeclaration:
 	/// {Annotation} [open] module Identifier {. Identifier} { {ModuleDirective} }
 	/// }<pre>
-	fn module_declaration(&mut self, modifier: &com::github::javaparser::modifier_holder::ModifierHolder) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	fn module_declaration(&mut self, modifier: &crate::com::github::javaparser::modifier_holder::ModifierHolder) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		let mut directives: NodeList<ModuleDirective> = NodeList<ModuleDirective>::new();
 		let mut open: bool = false;
 		let mut directive: ModuleDirective;
@@ -14367,7 +14367,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	 * if we simply use the usual rules, they will ignore everything in the provider
 	 * after they matched their desired input, which will lead to unexpected behaviour
 	 */
-	fn block_parse_start(&mut self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn block_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let mut ret: BlockStmt;
 		ret = self.block()?;
 		self.jj_consume_token(0)?;
@@ -14378,7 +14378,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn block_statement_parse_start(&mut self) -> com::github::javaparser::ast::stmt::statement::Statement {
+	fn block_statement_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::statement::Statement {
 		let mut ret: Statement;
 		if self.jj_2_80(3) {
 			ret = self.block_statement()?;
@@ -14488,7 +14488,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn import_declaration_parse_start(&mut self) -> com::github::javaparser::ast::import_declaration::ImportDeclaration {
+	fn import_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
 		let mut ret: ImportDeclaration;
 		ret = self.import_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14499,7 +14499,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::expression::Expression {
+	fn expression_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::expression::Expression {
 		let mut ret: Expression;
 		ret = self.expression()?;
 		self.jj_consume_token(0)?;
@@ -14510,7 +14510,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn annotation_parse_start(&mut self) -> com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	fn annotation_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
 		let mut ret: AnnotationExpr;
 		ret = self.annotation()?;
 		self.jj_consume_token(0)?;
@@ -14521,7 +14521,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn annotation_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn annotation_body_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut ret: BodyDeclaration<?>;
 		ret = self.annotation_body_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14532,7 +14532,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn class_or_interface_body_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn class_or_interface_body_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 		let mut ret: BodyDeclaration<?>;
 		ret = self.class_or_interface_body_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14543,7 +14543,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn class_or_interface_type_parse_start(&mut self) -> com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
+	fn class_or_interface_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::class_or_interface_type::ClassOrInterfaceType {
 		let mut ret: ClassOrInterfaceType;
 		ret = self.annotated_class_or_interface_type()?;
 		self.jj_consume_token(0)?;
@@ -14554,7 +14554,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn result_type_parse_start(&mut self) -> com::github::javaparser::ast::type::type::Type {
+	fn result_type_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type::Type {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut ret: Type;
 		annotations = self.annotations()?;
@@ -14567,7 +14567,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn variable_declaration_expression_parse_start(&mut self) -> com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	fn variable_declaration_expression_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
 		let mut ret: VariableDeclarationExpr;
 		ret = self.variable_declaration_expression()?;
 		self.jj_consume_token(0)?;
@@ -14578,7 +14578,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn explicit_constructor_invocation_parse_start(&mut self) -> com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+	fn explicit_constructor_invocation_parse_start(&mut self) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
 		let mut ret: ExplicitConstructorInvocationStmt;
 		ret = self.explicit_constructor_invocation()?;
 		self.jj_consume_token(0)?;
@@ -14589,7 +14589,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn name_parse_start(&mut self) -> com::github::javaparser::ast::expr::name::Name {
+	fn name_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::name::Name {
 		let mut ret: Name;
 		ret = self.name()?;
 		self.jj_consume_token(0)?;
@@ -14600,7 +14600,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn simple_name_parse_start(&mut self) -> com::github::javaparser::ast::expr::simple_name::SimpleName {
+	fn simple_name_parse_start(&mut self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
 		let mut ret: SimpleName;
 		ret = self.simple_name()?;
 		self.jj_consume_token(0)?;
@@ -14611,7 +14611,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn parameter_parse_start(&mut self) -> com::github::javaparser::ast::body::parameter::Parameter {
+	fn parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
 		let mut ret: Parameter;
 		ret = self.parameter()?;
 		self.jj_consume_token(0)?;
@@ -14622,7 +14622,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn package_declaration_parse_start(&mut self) -> com::github::javaparser::ast::package_declaration::PackageDeclaration {
+	fn package_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
 		let mut ret: PackageDeclaration;
 		ret = self.package_declaration()?;
 		self.jj_consume_token(0)?;
@@ -14633,7 +14633,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn type_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	fn type_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
 		let mut ret: TypeDeclaration<?>;
 		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
@@ -14663,7 +14663,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn module_declaration_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
+	fn module_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
 		let mut ret: ModuleDeclaration;
 		let mut modifiers: ModifierHolder;
 		modifiers = self.modifiers()?;
@@ -14676,7 +14676,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn module_directive_parse_start(&mut self) -> com::github::javaparser::ast::modules::module_directive::ModuleDirective {
+	fn module_directive_parse_start(&mut self) -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective {
 		let mut ret: ModuleDirective;
 		ret = self.module_directive()?;
 		self.jj_consume_token(0)?;
@@ -14687,7 +14687,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn type_parameter_parse_start(&mut self) -> com::github::javaparser::ast::type::type_parameter::TypeParameter {
+	fn type_parameter_parse_start(&mut self) -> crate::com::github::javaparser::ast::type::type_parameter::TypeParameter {
 		let mut ret: TypeParameter;
 		let mut annotations: NodeList<AnnotationExpr>;
 		annotations = self.annotations()?;
@@ -14700,7 +14700,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return Err(IllegalStateException::new("Missing return statement in function"));
 	}
-	fn method_declaration_parse_start(&mut self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+	fn method_declaration_parse_start(&mut self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let mut ret: MethodDeclaration;
 		let mut modifier: ModifierHolder;
 		modifier = self.modifiers()?;
@@ -22026,7 +22026,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		}
 		return false;
 	}
-	fn jj_consume_token(&mut self, kind: i32) -> com::github::javaparser::token::Token {
+	fn jj_consume_token(&mut self, kind: i32) -> crate::com::github::javaparser::token::Token {
 		/* final */ let old_token: Token = self.token;
 		if self.token.next != null {
 			self.token = self.token.next;
@@ -22129,7 +22129,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	}
 	/// Generate ParseException.
 	/// @return new Exception object. Never <code>null</code>
-	fn generate_parse_exception(&mut self) -> com::github::javaparser::parse_exception::ParseException {
+	fn generate_parse_exception(&mut self) -> crate::com::github::javaparser::parse_exception::ParseException {
 		self.jj_expentries.clear();
 		let la1tokens: [bool; 153] = [false; 153];
 		if self.jj_kind >= 0 {
@@ -22643,7 +22643,7 @@ impl GeneratedJavaParser {
 		self.jj_la1_4 = : [i32; ] = [0; ];
 	}
 
-	pub fn new(stream: &com::github::javaparser::provider::Provider) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+	pub fn new(stream: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
 		self.jj_input_stream = SimpleCharStream::new(stream, 1, 1);
 		self.token_source = GeneratedJavaParserTokenManager::new(self.jj_input_stream);
 		self.token = Token::new();
@@ -22657,11 +22657,11 @@ impl GeneratedJavaParser {
 		}
 	}
 
-	pub fn new(s_d_s_l: &java::lang::String) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+	pub fn new(s_d_s_l: &java::lang::String) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
 		this(StringProvider::new(s_d_s_l));
 	}
 
-	pub fn new(tm: &com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) -> com::github::javaparser::generated_java_parser::GeneratedJavaParser {
+	pub fn new(tm: &crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
 		self.token_source = tm;
 		self.token = Token::new();
 		self.jj_ntk = -1;
@@ -22675,7 +22675,7 @@ impl GeneratedJavaParser {
 	}
 }
 
-impl com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants for GeneratedJavaParser {}
+impl crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants for GeneratedJavaParser {}
 
 static jj_la1_0: &[i32];
 
@@ -22693,7 +22693,7 @@ impl java::io::Serializable for LookaheadSuccess {}
 
 struct JJCalls {
 	gen: i32,
-	first: com::github::javaparser::token::Token,
+	first: crate::com::github::javaparser::token::Token,
 	arg: i32,
-	next: com::github::javaparser::generated_java_parser::JJCalls,
+	next: crate::com::github::javaparser::generated_java_parser::JJCalls,
 }

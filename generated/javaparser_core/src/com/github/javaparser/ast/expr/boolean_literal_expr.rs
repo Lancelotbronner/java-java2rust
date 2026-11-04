@@ -14,21 +14,21 @@ use java::util::function::Consumer;
 /// <br>{@code true}
 /// <br>{@code false}
 /// @author Julio Vilmar Gesser
-pub trait BooleanLiteralExpr: com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait BooleanLiteralExpr: crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	/// The code generator likes to generate an "is" getter for boolean, so this here is the generated version,
 	/// but "getValue" does the same and makes more sense.
 	fn is_value(&self) -> bool;
 	fn get_value(&self) -> bool;
-	fn set_value(&mut self, value: bool) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr;
+	fn set_value(&mut self, value: bool) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr;
 }
 
 pub struct BooleanLiteralExpr {
 	value: bool,
 }
 
-impl com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
+impl crate::com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -172,8 +172,8 @@ impl com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
 	/// @throws RuntimeException if it fails in an unexpected way
 	fn remove(&mut self)nullnull
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr { self.accept(CloneVisitor::new(), null) as BooleanLiteralExpr }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel { JavaParserMetaModel::booleanLiteralExprMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr { self.accept(CloneVisitor::new(), null) as BooleanLiteralExpr }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel { JavaParserMetaModel::booleanLiteralExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
@@ -248,7 +248,7 @@ impl com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::expression::Expression for BooleanLiteralExpr {
+impl crate::com::github::javaparser::ast::expr::expression::Expression for BooleanLiteralExpr {
 	fn is_annotation_expr(&self)nullnull
 	fn as_annotation_expr(&self)nullnull
 	fn is_array_access_expr(&self)nullnull
@@ -262,7 +262,7 @@ impl com::github::javaparser::ast::expr::expression::Expression for BooleanLiter
 	fn is_binary_expr(&self)nullnull
 	fn as_binary_expr(&self)nullnull
 	fn is_boolean_literal_expr(&self) -> bool { true }
-	fn as_boolean_literal_expr(&self) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr { self }
+	fn as_boolean_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr { self }
 	fn is_cast_expr(&self)nullnull
 	fn as_cast_expr(&self)nullnull
 	fn is_char_literal_expr(&self)nullnull
@@ -458,14 +458,14 @@ impl com::github::javaparser::ast::expr::expression::Expression for BooleanLiter
 	fn if_pattern_expr(&self, action: null)nullnull
 }
 
-impl com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr for BooleanLiteralExpr {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr for BooleanLiteralExpr {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// The code generator likes to generate an "is" getter for boolean, so this here is the generated version,
 	/// but "getValue" does the same and makes more sense.
 	fn is_value(&self) -> bool { self.value }
 	fn get_value(&self) -> bool { self.is_value() }
-	fn set_value(&mut self, value: bool) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
+	fn set_value(&mut self, value: bool) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
 		if value == self.value {
 			return self;
 		}
@@ -476,15 +476,15 @@ impl com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExp
 }
 
 impl BooleanLiteralExpr {
-	pub fn new() -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
+	pub fn new() -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
 		this(null, false);
 	}
 
-	pub fn new(value: bool) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
+	pub fn new(value: bool) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
 		this(null, value);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, value: bool) -> com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: bool) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
 		super(token_range);
 		self.set_value(value);
 		self.custom_initialization();
@@ -493,12 +493,12 @@ impl BooleanLiteralExpr {
 
 impl java::lang::Cloneable for BooleanLiteralExpr {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for BooleanLiteralExpr {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for BooleanLiteralExpr {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for BooleanLiteralExpr {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for BooleanLiteralExpr {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for BooleanLiteralExpr {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for BooleanLiteralExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BooleanLiteralExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for BooleanLiteralExpr {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BooleanLiteralExpr {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for BooleanLiteralExpr {}

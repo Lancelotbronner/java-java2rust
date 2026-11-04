@@ -9,10 +9,10 @@ pub struct UnicodeEscapeProcessingProvider {
 	_len: i32 = 0,
 	_pos: i32 = 0,
 	_backslash_seen: bool,
-	_input_line: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_output_line: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_mapping_builder: com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder,
-	_input: com::github::javaparser::provider::Provider,
+	_input_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
+	_output_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
+	_mapping_builder: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder,
+	_input: crate::com::github::javaparser::provider::Provider,
 }
 
 impl UnicodeEscapeProcessingProvider {
@@ -24,22 +24,22 @@ impl UnicodeEscapeProcessingProvider {
 
 	const EOF: i32 = -1;
 
-	pub fn new(input: &com::github::javaparser::provider::Provider) -> com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
+	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
 		this(2048, input);
 	}
 
-	pub fn new(buffer_size: i32, input: &com::github::javaparser::provider::Provider) -> com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
+	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
 		self._input = input;
 		self._data = : [Option<char>; buffer_size] = [None; buffer_size];
 	}
 
 	/// The {@link LineCounter} of the input file.
-	pub fn get_input_counter(&self) -> com::github::javaparser::unicode_escape_processing_provider::LineCounter {
+	pub fn get_input_counter(&self) -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
 		return self._inputLine;
 	}
 
 	/// The {@link LineCounter} of the output file.
-	pub fn get_output_counter(&self) -> com::github::javaparser::unicode_escape_processing_provider::LineCounter {
+	pub fn get_output_counter(&self) -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
 		return self._outputLine;
 	}
 
@@ -118,14 +118,14 @@ impl UnicodeEscapeProcessingProvider {
 	}
 
 	fn read_digits(&mut self, u_cnt: i32, next3: i32) -> i32 {
-		let digit3: i32 = com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next3);
+		let digit3: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next3);
 		if digit3 < 0 {
 			self.push_back(next3);
 			self.push_back_us(u_cnt);
 			return self.BACKSLASH;
 		}
 		let next2: i32 = self.next_input_char();
-		let digit2: i32 = com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next2);
+		let digit2: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next2);
 		if digit2 < 0 {
 			self.push_back(next2);
 			self.push_back(next3);
@@ -133,7 +133,7 @@ impl UnicodeEscapeProcessingProvider {
 			return self.BACKSLASH;
 		}
 		let next1: i32 = self.next_input_char();
-		let digit1: i32 = com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next1);
+		let digit1: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next1);
 		if digit1 < 0 {
 			self.push_back(next1);
 			self.push_back(next2);
@@ -142,7 +142,7 @@ impl UnicodeEscapeProcessingProvider {
 			return self.BACKSLASH;
 		}
 		let next0: i32 = self.next_input_char();
-		let digit0: i32 = com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next0);
+		let digit0: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next0);
 		if digit0 < 0 {
 			self.push_back(next0);
 			self.push_back(next1);
@@ -233,12 +233,12 @@ impl UnicodeEscapeProcessingProvider {
 	}
 
 	/// The {@link PositionMapping} being built during processing the file.
-	pub fn get_position_mapping(&self) -> com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
+	pub fn get_position_mapping(&self) -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
 		return self._mappingBuilder.get_mapping();
 	}
 }
 
-impl com::github::javaparser::provider::Provider for UnicodeEscapeProcessingProvider {}
+impl crate::com::github::javaparser::provider::Provider for UnicodeEscapeProcessingProvider {}
 
 impl java::io::Closeable for UnicodeEscapeProcessingProvider {}
 
@@ -250,7 +250,7 @@ pub struct PositionMapping {
 }
 
 impl PositionMapping {
-	pub fn new() -> com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
+	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
 		super();
 	}
 
@@ -264,7 +264,7 @@ impl PositionMapping {
 	}
 
 	/// Looks up the {@link PositionUpdate} for the given Position.
-	pub fn lookup(&self, position: &com::github::javaparser::position::Position) -> com::github::javaparser::unicode_escape_processing_provider::PositionUpdate {
+	pub fn lookup(&self, position: &crate::com::github::javaparser::position::Position) -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionUpdate {
 		let result: i32 = Collections::binarySearch(self._deltas, position);
 		if result >= 0 {
 			return self._deltas.get(result);
@@ -272,18 +272,18 @@ impl PositionMapping {
 		let insert_index: i32 = -result - 1;
 		if insert_index == 0 {
 			// Before the first delta info, identity mapping.
-			return PositionUpdate.com::github::javaparser::unicode_escape_processing_provider::PositionUpdate::NONE;
+			return PositionUpdate.crate::com::github::javaparser::unicode_escape_processing_provider::PositionUpdate::NONE;
 		}
 		return self._deltas.get(insert_index - 1);
 	}
 
 	/// Transforms the given {@link Position}.
-	pub fn transform(&self, pos: &com::github::javaparser::position::Position) -> com::github::javaparser::position::Position {
+	pub fn transform(&self, pos: &crate::com::github::javaparser::position::Position) -> crate::com::github::javaparser::position::Position {
 		return self.lookup(pos).transform(pos);
 	}
 
 	/// Transforms the given {@link Range}.
-	pub fn transform(&self, range: &com::github::javaparser::range::Range) -> com::github::javaparser::range::Range {
+	pub fn transform(&self, range: &crate::com::github::javaparser::range::Range) -> crate::com::github::javaparser::range::Range {
 		let begin: Position = self.transform(range.begin);
 		let end: Position = self.transform(range.end);
 		if begin == range.begin && end == range.end {
@@ -304,7 +304,7 @@ pub trait PositionUpdate {
 	fn transform_column(&self, column: i32) -> i32;
 
 	/// The transformed position.
-	fn transform(&self, pos: &com::github::javaparser::position::Position) -> com::github::javaparser::position::Position {
+	fn transform(&self, pos: &crate::com::github::javaparser::position::Position) -> crate::com::github::javaparser::position::Position {
 		let line: i32 = pos.line;
 		let column: i32 = pos.column;
 		let transformed_line: i32 = self.transform_line(line);
@@ -321,7 +321,7 @@ struct DeltaInfo {
 }
 
 impl DeltaInfo {
-	pub fn new(line: i32, column: i32, line_delta: i32, column_delta: i32) -> com::github::javaparser::unicode_escape_processing_provider::DeltaInfo {
+	pub fn new(line: i32, column: i32, line_delta: i32, column_delta: i32) -> crate::com::github::javaparser::unicode_escape_processing_provider::DeltaInfo {
 		super(line, column);
 		self._lineDelta = line_delta;
 		self._columnDelta = column_delta;
@@ -336,31 +336,31 @@ impl DeltaInfo {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return format!("({line}, {column}: {a0 = self._lineDelta}, {a1 = self._columnDelta})");
+		return "(" + line + ", " + column + ": " + self._lineDelta + ", " + self._columnDelta + ")";
 	}
 }
 
-impl com::github::javaparser::unicode_escape_processing_provider::PositionUpdate for DeltaInfo {}
+impl crate::com::github::javaparser::unicode_escape_processing_provider::PositionUpdate for DeltaInfo {}
 
 impl java::lang::Comparable for DeltaInfo {}
 
 struct PositionMappingBuilder {
-	_left: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_right: com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_mapping: com::github::javaparser::unicode_escape_processing_provider::PositionMapping,
+	_left: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
+	_right: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
+	_mapping: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping,
 	_line_delta: i32 = 0,
 	_column_delta: i32 = 0,
 }
 
 impl PositionMappingBuilder {
-	pub fn new(left: &com::github::javaparser::unicode_escape_processing_provider::LineCounter, right: &com::github::javaparser::unicode_escape_processing_provider::LineCounter) -> com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder {
+	pub fn new(left: &crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter, right: &crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter) -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder {
 		self._left = left;
 		self._right = right;
 		self.update();
 	}
 
 	/// The built {@link PositionMapping}.
-	pub fn get_mapping(&self) -> com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
+	pub fn get_mapping(&self) -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
 		return self._mapping;
 	}
 
@@ -385,7 +385,7 @@ pub struct LineCounter {
 }
 
 impl LineCounter {
-	pub fn new() -> com::github::javaparser::unicode_escape_processing_provider::LineCounter {
+	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
 		super();
 	}
 
@@ -400,7 +400,7 @@ impl LineCounter {
 	}
 
 	/// The current position.
-	pub fn get_position(&self) -> com::github::javaparser::position::Position {
+	pub fn get_position(&self) -> crate::com::github::javaparser::position::Position {
 		return Position::new(&self.get_line(), &self.get_column());
 	}
 

@@ -46,7 +46,7 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class or has more than 64 values.
 	/// @since 3.0.1
 	fn check_bit_vectorable<E: java::lang::Enum>(enum_class: &java::lang::Class) -> java::lang::Class {
-		/* final */ let constants: [E; _] = org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?.getEnumConstants();
+		/* final */ let constants: [E; _] = crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?.getEnumConstants();
 		Validate::is_true(constants.length <= Long::SIZE, self.CANNOT_STORE_S_S_VALUES_IN_S_BITS, &Integer::valueOf(constants.length), &enum_class.getSimpleName(), &Integer::valueOf(Long::SIZE))?;
 		return enum_class;
 	}
@@ -65,7 +65,7 @@ impl EnumUtils {
 	/// @see #generateBitVectors(Class, Iterable)
 	pub fn generate_bit_vector<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &[E]) -> i64 {
 		Validate::no_null_elements(values);
-		return org::apache::commons::lang3::enum_utils::EnumUtils::generate_bit_vector(enum_class, &Arrays::asList(values));
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::generate_bit_vector(enum_class, &Arrays::asList(values));
 	}
 
 	/// Creates a long bit vector representation of the given subset of an Enum.
@@ -82,7 +82,7 @@ impl EnumUtils {
 	/// @since 3.0.1
 	/// @see #generateBitVectors(Class, Iterable)
 	pub fn generate_bit_vector<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &java::lang::Iterable) -> i64 {
-		org::apache::commons::lang3::enum_utils::EnumUtils::check_bit_vectorable(enum_class)?;
+		crate::org::apache::commons::lang3::enum_utils::EnumUtils::check_bit_vectorable(enum_class)?;
 		Objects::requireNonNull(values, "values");
 		let mut total: i64 = 0;
 		for /* final */ constant in values {
@@ -104,7 +104,7 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class, or if any {@code values} {@code null}.
 	/// @since 3.2
 	pub fn generate_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &[E]) -> &[i64] {
-		org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
+		crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
 		Validate::no_null_elements(values);
 		/* final */ let condensed: EnumSet<E> = EnumSet::noneOf(enum_class);
 		Collections::addAll(condensed, values);
@@ -112,7 +112,7 @@ impl EnumUtils {
 		for /* final */ value in condensed {
 			result[value.ordinal() / Long::SIZE] |= 1 << value.ordinal() % Long::SIZE;
 		}
-		ArrayUtils.reverse(result);
+		ArrayUtils::reverse(result);
 		return result;
 	}
 
@@ -128,7 +128,7 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class, or if any {@code values} {@code null}.
 	/// @since 3.2
 	pub fn generate_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &java::lang::Iterable) -> &[i64] {
-		org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
+		crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
 		Objects::requireNonNull(values, "values");
 		/* final */ let condensed: EnumSet<E> = EnumSet::noneOf(enum_class);
 		values.forEach(|constant| condensed.add(&Objects::requireNonNull(constant, self.NULL_ELEMENTS_NOT_PERMITTED)));
@@ -148,7 +148,7 @@ impl EnumUtils {
 	/// @param enumName   the enum name, null returns null.
 	/// @return the enum, null if not found.
 	pub fn get_enum<E: java::lang::Enum>(enum_class: &java::lang::Class, enum_name: &java::lang::String) -> E {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_enum(enum_class, enum_name, null);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_enum(enum_class, enum_name, null);
 	}
 
 	/// Gets the enum for the class, returning {@code defaultEnum} if not found.
@@ -190,7 +190,7 @@ impl EnumUtils {
 	/// @return the enum, null if not found.
 	/// @since 3.8
 	pub fn get_enum_ignore_case<E: java::lang::Enum>(enum_class: &java::lang::Class, enum_name: &java::lang::String) -> E {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_enum_ignore_case(enum_class, enum_name, null);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_enum_ignore_case(enum_class, enum_name, null);
 	}
 
 	/// Gets the enum for the class, returning {@code defaultEnum} if not found.
@@ -203,7 +203,7 @@ impl EnumUtils {
 	/// @return the enum, default enum if not found.
 	/// @since 3.10
 	pub fn get_enum_ignore_case<E: java::lang::Enum>(enum_class: &java::lang::Class, enum_name: &java::lang::String, default_enum: E) -> E {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_first_enum_ignore_case(enum_class, enum_name, Enum::name, default_enum);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_first_enum_ignore_case(enum_class, enum_name, Enum::name, default_enum);
 	}
 
 	/// Gets the {@link List} of enums.
@@ -221,7 +221,7 @@ impl EnumUtils {
 	/// @param enumClass  the class of the enum to query, not null.
 	/// @return the modifiable map of enum names to enums, never null.
 	pub fn get_enum_map<E: java::lang::Enum>(enum_class: &java::lang::Class) -> java::util::Map {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_enum_map(enum_class, E::name);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_enum_map(enum_class, E::name);
 	}
 
 	/// Gets the {@link Map} of enums by name.
@@ -235,7 +235,7 @@ impl EnumUtils {
 	/// @return the modifiable map of enums, never null.
 	/// @since 3.13.0
 	pub fn get_enum_map<E: java::lang::Enum, K>(enum_class: &java::lang::Class, key_function: &java::util::function::Function) -> java::util::Map {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).collect(&Collectors::toMap(keyFunction::apply, &Function::identity()));
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).collect(&Collectors::toMap(keyFunction::apply, &Function::identity()));
 	}
 
 	/// Gets the enum for the class in a system property, returning {@code defaultEnum} if not found.
@@ -252,7 +252,7 @@ impl EnumUtils {
 	/// @return the enum, default enum if not found.
 	/// @since 3.13.0
 	pub fn get_enum_system_property<E: java::lang::Enum>(enum_class: &java::lang::Class, prop_name: &java::lang::String, default_enum: E) -> E {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_enum(enum_class, &SystemProperties::get_property(prop_name), default_enum);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_enum(enum_class, &SystemProperties::get_property(prop_name), default_enum);
 	}
 
 	/// Gets the enum for the class and value, returning {@code defaultEnum} if not found.
@@ -268,10 +268,10 @@ impl EnumUtils {
 	/// @return an enum, default enum if not found.
 	/// @since 3.18.0
 	pub fn get_first_enum<E: java::lang::Enum>(enum_class: &java::lang::Class, value: i32, to_int_function: &java::util::function::ToIntFunction, default_enum: E) -> E {
-		if !org::apache::commons::lang3::enum_utils::EnumUtils::is_enum(enum_class) {
+		if !crate::org::apache::commons::lang3::enum_utils::EnumUtils::is_enum(enum_class) {
 			return default_enum;
 		}
-		return org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).filter(|e| value == to_int_function.applyAsInt(e)).findFirst().orElse(default_enum);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).filter(|e| value == to_int_function.applyAsInt(e)).findFirst().orElse(default_enum);
 	}
 
 	/// Gets the enum for the class, returning {@code defaultEnum} if not found.
@@ -288,7 +288,7 @@ impl EnumUtils {
 		if enum_name == null {
 			return default_enum;
 		}
-		return org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).filter(|e| enum_name.equalsIgnoreCase(&string_function.apply(e))).findFirst().orElse(default_enum);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).filter(|e| enum_name.equalsIgnoreCase(&string_function.apply(e))).findFirst().orElse(default_enum);
 	}
 
 	fn is_enum<E: java::lang::Enum>(enum_class: &java::lang::Class) -> bool {
@@ -304,7 +304,7 @@ impl EnumUtils {
 	/// @param enumName  the enum name, null returns false.
 	/// @return true if the enum name is valid, otherwise false.
 	pub fn is_valid_enum<E: java::lang::Enum>(enum_class: &java::lang::Class, enum_name: &java::lang::String) -> bool {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_enum(enum_class, enum_name) != null;
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_enum(enum_class, enum_name) != null;
 	}
 
 	/// Checks if the specified name is a valid enum for the class.
@@ -318,7 +318,7 @@ impl EnumUtils {
 	/// @return true if the enum name is valid, otherwise false.
 	/// @since 3.8
 	pub fn is_valid_enum_ignore_case<E: java::lang::Enum>(enum_class: &java::lang::Class, enum_name: &java::lang::String) -> bool {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::get_enum_ignore_case(enum_class, enum_name) != null;
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::get_enum_ignore_case(enum_class, enum_name) != null;
 	}
 
 	/// Convert a long value created by {@link EnumUtils#generateBitVector} into the set of
@@ -332,7 +332,7 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class or has more than 64 values.
 	/// @since 3.0.1
 	pub fn process_bit_vector<E: java::lang::Enum>(enum_class: &java::lang::Class, value: i64) -> java::util::EnumSet {
-		return org::apache::commons::lang3::enum_utils::EnumUtils::process_bit_vectors(&org::apache::commons::lang3::enum_utils::EnumUtils::check_bit_vectorable(enum_class)?, value);
+		return crate::org::apache::commons::lang3::enum_utils::EnumUtils::process_bit_vectors(&crate::org::apache::commons::lang3::enum_utils::EnumUtils::check_bit_vectorable(enum_class)?, value);
 	}
 
 	/// Convert a {@code long[]} created by {@link EnumUtils#generateBitVectors} into the set of
@@ -346,10 +346,10 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class.
 	/// @since 3.2
 	pub fn process_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &[i64]) -> java::util::EnumSet {
-		/* final */ let results: EnumSet<E> = EnumSet::noneOf(&org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?);
-		/* final */ let lvalues: [i64; _] = ArrayUtils.clone(&Objects::requireNonNull(values, "values"));
+		/* final */ let results: EnumSet<E> = EnumSet::noneOf(&crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?);
+		/* final */ let lvalues: [i64; _] = ArrayUtils::clone(&Objects::requireNonNull(values, "values"));
 		ArrayUtils::reverse(lvalues);
-		org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).forEach(|constant| {
+		crate::org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).forEach(|constant| {
 			/* final */ let block: i32 = constant.ordinal() / Long::SIZE;
 			if block < lvalues.length && (lvalues[block] & 1 << constant.ordinal() % Long::SIZE) != 0 {
 				results.add(constant);
@@ -368,6 +368,6 @@ impl EnumUtils {
 		return if clazz != null { Streams::of(&clazz.getEnumConstants()) } else { Stream::empty() };
 	}
 
-	pub fn new() -> org::apache::commons::lang3::enum_utils::EnumUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::enum_utils::EnumUtils {// empty
 	}
 }

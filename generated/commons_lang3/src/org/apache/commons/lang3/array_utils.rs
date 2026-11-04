@@ -61,7 +61,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[bool], element: bool) -> &[bool] {
-		/* final */ let new_array: [bool; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Boolean::TYPE) as [bool; _];
+		/* final */ let new_array: [bool; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Boolean::TYPE) as [bool; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -94,7 +94,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[bool], index: i32, element: bool) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Boolean::valueOf(element), Boolean::TYPE)? as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Boolean::valueOf(element), Boolean::TYPE)? as [bool; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -117,7 +117,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[i8], element: i8) -> &[i8] {
-		/* final */ let new_array: [i8; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Byte::TYPE) as [i8; _];
+		/* final */ let new_array: [i8; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Byte::TYPE) as [i8; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -151,7 +151,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[i8], index: i32, element: i8) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Byte::valueOf(element), Byte::TYPE)? as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Byte::valueOf(element), Byte::TYPE)? as [i8; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -174,7 +174,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[u16], element: u16) -> &[u16] {
-		/* final */ let new_array: [char; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Character::TYPE) as [char; _];
+		/* final */ let new_array: [char; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Character::TYPE) as [char; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -209,7 +209,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[u16], index: i32, element: u16) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Character::valueOf(element), Character::TYPE)? as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Character::valueOf(element), Character::TYPE)? as [char; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -232,7 +232,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[f64], element: f64) -> &[f64] {
-		/* final */ let new_array: [f64; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Double::TYPE) as [f64; _];
+		/* final */ let new_array: [f64; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Double::TYPE) as [f64; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -266,7 +266,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[f64], index: i32, element: f64) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Double::valueOf(element), Double::TYPE)? as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Double::valueOf(element), Double::TYPE)? as [f64; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -289,7 +289,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[f32], element: f32) -> &[f32] {
-		/* final */ let new_array: [f32; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Float::TYPE) as [f32; _];
+		/* final */ let new_array: [f32; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Float::TYPE) as [f32; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -323,7 +323,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[f32], index: i32, element: f32) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Float::valueOf(element), Float::TYPE)? as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Float::valueOf(element), Float::TYPE)? as [f32; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -346,7 +346,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[i32], element: i32) -> &[i32] {
-		/* final */ let new_array: [i32; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Integer::TYPE) as [i32; _];
+		/* final */ let new_array: [i32; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Integer::TYPE) as [i32; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -380,7 +380,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[i32], index: i32, element: i32) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Integer::valueOf(element), Integer::TYPE)? as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Integer::valueOf(element), Integer::TYPE)? as [i32; _];
 	}
 
 	/// Inserts the specified element at the specified position in the array.
@@ -412,7 +412,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[i64], index: i32, element: i64) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Long::valueOf(element), Long::TYPE)? as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Long::valueOf(element), Long::TYPE)? as [i64; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -435,7 +435,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[i64], element: i64) -> &[i64] {
-		/* final */ let new_array: [i64; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Long::TYPE) as [i64; _];
+		/* final */ let new_array: [i64; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Long::TYPE) as [i64; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -451,7 +451,7 @@ impl ArrayUtils {
 	fn add(array: &java::lang::Object, index: i32, element: &java::lang::Object, clazz: &java::lang::Class) -> java::lang::Object {
 		if array == null {
 			if index != 0 {
-				return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: 0")));
+				return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: 0"));
 			}
 			/* final */ let joined_array: Object = Array::newInstance(clazz, 1);
 			Array::set(joined_array, 0, element);
@@ -459,9 +459,9 @@ impl ArrayUtils {
 		}
 		/* final */ let length: i32 = Array::getLength(array);
 		if index > length || index < 0 {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + length));
 		}
-		/* final */ let result: Object = org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, 0, 0, index, || Array::newInstance(clazz, length + 1));
+		/* final */ let result: Object = crate::org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, 0, 0, index, || Array::newInstance(clazz, length + 1));
 		Array::set(result, index, element);
 		if index < length {
 			System::arraycopy(array, index, result, index + 1, length - index);
@@ -498,7 +498,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add(array: &[i16], index: i32, element: i16) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Short::valueOf(element), Short::TYPE)? as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, &Short::valueOf(element), Short::TYPE)? as [i16; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -521,7 +521,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element
 	/// @since 2.1
 	pub fn add(array: &[i16], element: i16) -> &[i16] {
-		/* final */ let new_array: [i16; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Short::TYPE) as [i16; _];
+		/* final */ let new_array: [i16; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, Short::TYPE) as [i16; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -559,13 +559,13 @@ impl ArrayUtils {
 	pub fn add<T>(array: &[T], index: i32, element: T) -> &[T] {
 		/* final */ let mut clazz: Class<T>;
 		if array != null {
-			clazz = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+			clazz = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		} else if element != null {
 			clazz = ObjectUtils::get_class(element);
 		} else {
 			return Err(IllegalArgumentException::new("Array and element cannot both be null"));
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, element, clazz)? as [T; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, index, element, clazz)? as [T; _];
 	}
 
 	/// Copies the given array and adds the given element at the end of the new array.
@@ -604,7 +604,7 @@ impl ArrayUtils {
 		} else {
 			return Err(IllegalArgumentException::new("Arguments cannot both be null"));
 		}
-		/* final */ let new_array: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, r#type) as [T; _];
+		/* final */ let new_array: [T; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::copy_array_grow1(array, r#type) as [T; _];
 		new_array[new_array.length - 1] = element;
 		return new_array;
 	}
@@ -627,10 +627,10 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all(array1: &[bool], array2: &[bool]) -> &[bool] {
 		if array1 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
 		/* final */ let joined_array: [bool; array1.length + array2.length] = [false; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -656,7 +656,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all(array1: &[i8], array2: &[i8]) -> &[i8] {
 		if array1 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
+			return .clone(array2);
 		}
 		if array2 == null {
 			return .clone(array1);
@@ -688,7 +688,7 @@ impl ArrayUtils {
 			return .clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return .clone(array1);
 		}
 		/* final */ let joined_array: [Option<char>; array1.length + array2.length] = [None; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -714,10 +714,10 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all(array1: &[f64], array2: &[f64]) -> &[f64] {
 		if array1 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
 		/* final */ let joined_array: [f64; array1.length + array2.length] = [0.0; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -743,10 +743,10 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all(array1: &[f32], array2: &[f32]) -> &[f32] {
 		if array1 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
 		/* final */ let joined_array: [f32; array1.length + array2.length] = [0.0; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -772,10 +772,10 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all(array1: &[i32], array2: &[i32]) -> &[i32] {
 		if array1 == null {
-			return .clone(array2);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return .clone(array1);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
 		/* final */ let joined_array: [i32; array1.length + array2.length] = [0; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -801,10 +801,10 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all(array1: &[i64], array2: &[i64]) -> &[i64] {
 		if array1 == null {
-			return .clone(array2);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return .clone(array1);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
 		/* final */ let joined_array: [i64; array1.length + array2.length] = [0; array1.length + array2.length];
 		System::arraycopy(array1, 0, joined_array, 0, array1.length);
@@ -866,13 +866,13 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn add_all<T>(array1: &[T], array2: &[T]) -> &[T] {
 		if array1 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array2);
 		}
 		if array2 == null {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
-		/* final */ let type1: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array1);
-		/* final */ let joined_array: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array1, 0, 0, array1.length, || org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type1, array1.length + array2.length));
+		/* final */ let type1: Class<T> = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array1);
+		/* final */ let joined_array: [T; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array1, 0, 0, array1.length, || crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type1, array1.length + array2.length));
 		let r0 = 'try0: {
 			System::arraycopy(array2, 0, joined_array, array1.length, array2.length);
 			break 'try0 Ok(());
@@ -886,7 +886,7 @@ impl ArrayUtils {
 	             */ 
 				/* final */ let type2: Class<?> = array2.getClass().getComponentType();
 				if !type1.isAssignableFrom(type2) {
-					break 'try0 Err(IllegalArgumentException::new(format!("Cannot store {a0 = type2.getName()} in an array of {a1 = type1.getName()}"), ase));
+					break 'try0 Err(IllegalArgumentException::new("Cannot store " + type2.getName() + " in an array of " + type1.getName(), ase));
 				}
 				// No, so rethrow original
 				return Err(ase);
@@ -917,7 +917,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[bool], element: bool) -> &[bool] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -940,7 +940,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i8], element: i8) -> &[i8] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -963,7 +963,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[u16], element: u16) -> &[u16] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -986,7 +986,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[f64], element: f64) -> &[f64] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1009,7 +1009,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[f32], element: f32) -> &[f32] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1032,7 +1032,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i32], element: i32) -> &[i32] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1055,7 +1055,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i64], element: i64) -> &[i64] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1078,7 +1078,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i16], element: i16) -> &[i16] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1106,7 +1106,7 @@ impl ArrayUtils {
 	/// @throws IllegalArgumentException if both arguments are null
 	/// @since 3.10
 	pub fn add_first<T>(array: &[T], element: T) -> &[T] {
-		return if array == null { org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element)? } else { org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element)? } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
@@ -1123,7 +1123,7 @@ impl ArrayUtils {
 	/// @throws NullPointerException      if either {@code src} or {@code dest} is {@code null}.
 	/// @since 3.15.0
 	pub fn arraycopy<T>(source: T, source_pos: i32, dest_pos: i32, length: i32, allocator: &java::util::function::Function) -> T {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(source, source_pos, &allocator.apply(length), dest_pos, length);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(source, source_pos, &allocator.apply(length), dest_pos, length);
 	}
 
 	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
@@ -1140,7 +1140,7 @@ impl ArrayUtils {
 	/// @throws NullPointerException      if either {@code src} or {@code dest} is {@code null}.
 	/// @since 3.15.0
 	pub fn arraycopy<T>(source: T, source_pos: i32, dest_pos: i32, length: i32, allocator: &java::util::function::Supplier) -> T {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(source, source_pos, &allocator.get(), dest_pos, length);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(source, source_pos, &allocator.get(), dest_pos, length);
 	}
 
 	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
@@ -1263,7 +1263,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[bool], value_to_find: bool) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1278,7 +1278,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[i8], value_to_find: i8) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1294,7 +1294,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array contains the object
 	/// @since 2.1
 	pub fn contains(array: &[u16], value_to_find: u16) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1309,7 +1309,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[f64], value_to_find: f64) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if a value falling within the given tolerance is in the
@@ -1328,7 +1328,7 @@ impl ArrayUtils {
 	/// @param tolerance  the array contains the tolerance of the search
 	/// @return true if value falling within tolerance is in array
 	pub fn contains(array: &[f64], value_to_find: f64, tolerance: f64) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0, tolerance) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0, tolerance) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1343,7 +1343,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[f32], value_to_find: f32) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1358,7 +1358,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[i32], value_to_find: i32) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1373,7 +1373,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[i64], value_to_find: i64) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the object is in the given array.
@@ -1388,7 +1388,7 @@ impl ArrayUtils {
 	/// @param objectToFind  the object to find, may be {@code null}.
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[java::lang::Object], object_to_find: &java::lang::Object) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if the value is in the given array.
@@ -1403,7 +1403,7 @@ impl ArrayUtils {
 	/// @param valueToFind  the value to find
 	/// @return {@code true} if the array contains the object
 	pub fn contains(array: &[i16], value_to_find: i16) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find) != self.INDEX_NOT_FOUND;
 	}
 
 	/// Checks if any of the ints are in the given array.
@@ -1419,7 +1419,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array contains any of the ints
 	/// @since 3.18.0
 	pub fn contains_any(array: &[i32], objects_to_find: &[i32]) -> bool {
-		return IntStreams::of(objects_to_find).anyMatch(|e| org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
+		return IntStreams::of(objects_to_find).anyMatch(|e| crate::org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
 	}
 
 	/// Checks if any of the objects are in the given array.
@@ -1435,7 +1435,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array contains any of the objects
 	/// @since 3.13.0
 	pub fn contains_any(array: &[java::lang::Object], objects_to_find: &[java::lang::Object]) -> bool {
-		return Streams::of(objects_to_find).anyMatch(|e| org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
+		return Streams::of(objects_to_find).anyMatch(|e| crate::org::apache::commons::lang3::array_utils::ArrayUtils::contains(array, e));
 	}
 
 	/// Returns a copy of the given array of size 1 greater than the argument.
@@ -1461,7 +1461,7 @@ impl ArrayUtils {
 	/// @return the nTh element of an array or null if the index is out of bounds or the array is null.
 	/// @since 3.11
 	pub fn get<T>(array: &[T], index: i32) -> T {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get(array, index, null);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get(array, index, null);
 	}
 
 	/// Gets the nTh element of an array or a default value if the index is out of bounds.
@@ -1472,7 +1472,7 @@ impl ArrayUtils {
 	/// @return the nTh element of an array or a default value if the index is out of bounds.
 	/// @since 3.11
 	pub fn get<T>(array: &[T], index: i32, default_value: T) -> T {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_array_index_valid(array, index) { array[index] } else { default_value };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_index_valid(array, index) { array[index] } else { default_value };
 	}
 
 	/// Gets an array's component type.
@@ -1529,7 +1529,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[bool], value_to_find: bool) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1553,7 +1553,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1571,7 +1571,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[i8], value_to_find: i8) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1590,7 +1590,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1608,7 +1608,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[u16], value_to_find: u16) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1627,7 +1627,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1645,7 +1645,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[f64], value_to_find: f64) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value within a given tolerance in the array.
@@ -1661,7 +1661,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[f64], value_to_find: f64, tolerance: f64) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0, tolerance);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0, tolerance);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1680,7 +1680,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1711,7 +1711,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index, tolerance);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index, tolerance);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1729,7 +1729,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[f32], value_to_find: f32) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1748,7 +1748,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1766,7 +1766,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[i32], value_to_find: i32) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1785,7 +1785,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1803,7 +1803,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[i64], value_to_find: i64) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1822,7 +1822,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1840,7 +1840,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[java::lang::Object], object_to_find: &java::lang::Object) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, object_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, object_to_find, 0);
 	}
 
 	/// Finds the indices of the given object in the array starting at the given index.
@@ -1859,7 +1859,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1877,7 +1877,7 @@ impl ArrayUtils {
 	/// an empty BitSet if not found or {@code null} array input
 	/// @since 3.10
 	pub fn indexes_of(array: &[i16], value_to_find: i16) -> java::util::BitSet {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, value_to_find, 0);
 	}
 
 	/// Finds the indices of the given value in the array starting at the given index.
@@ -1896,7 +1896,7 @@ impl ArrayUtils {
 			return bit_set;
 		}
 		while start_index < array.length {
-			start_index = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
+			start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, start_index);
 			if start_index == self.INDEX_NOT_FOUND {
 				break;
 			}
@@ -1915,7 +1915,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[bool], value_to_find: bool) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -1933,10 +1933,10 @@ impl ArrayUtils {
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null}
 	/// array input
 	pub fn index_of(array: &[bool], value_to_find: bool, start_index: i32) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if value_to_find == array[i] {
 				return i;
 			}
@@ -1953,7 +1953,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[i8], value_to_find: i8) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -1973,7 +1973,7 @@ impl ArrayUtils {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if value_to_find == array[i] {
 				return i;
 			}
@@ -1991,7 +1991,7 @@ impl ArrayUtils {
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	/// @since 2.1
 	pub fn index_of(array: &[u16], value_to_find: u16) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -2012,7 +2012,7 @@ impl ArrayUtils {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if value_to_find == array[i] {
 				return i;
 			}
@@ -2029,7 +2029,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[f64], value_to_find: f64) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value within a given tolerance in the array.
@@ -2044,7 +2044,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[f64], value_to_find: f64, tolerance: f64) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0, tolerance);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0, tolerance);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -2061,11 +2061,11 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[f64], value_to_find: f64, start_index: i32) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let search_na_n: bool = Double::isNaN(value_to_find);
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			/* final */ let element: f64 = array[i];
 			if value_to_find == element || search_na_n && Double::isNaN(element) {
 				return i;
@@ -2091,12 +2091,12 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[f64], value_to_find: f64, start_index: i32, tolerance: f64) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let min: f64 = value_to_find - tolerance;
 		/* final */ let max: f64 = value_to_find + tolerance;
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if array[i] >= min && array[i] <= max {
 				return i;
 			}
@@ -2113,7 +2113,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[f32], value_to_find: f32) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -2130,11 +2130,11 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[f32], value_to_find: f32, start_index: i32) -> i32 {
-		if .is_empty(array) {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) {
 			return self.INDEX_NOT_FOUND;
 		}
 		/* final */ let search_na_n: bool = Float::isNaN(value_to_find);
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			/* final */ let element: f32 = array[i];
 			if value_to_find == element || search_na_n && Float::isNaN(element) {
 				return i;
@@ -2152,7 +2152,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[i32], value_to_find: i32) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -2172,7 +2172,7 @@ impl ArrayUtils {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if value_to_find == array[i] {
 				return i;
 			}
@@ -2189,7 +2189,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array, {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null}
 	/// array input
 	pub fn index_of(array: &[i64], value_to_find: i64) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -2209,7 +2209,7 @@ impl ArrayUtils {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if value_to_find == array[i] {
 				return i;
 			}
@@ -2226,7 +2226,7 @@ impl ArrayUtils {
 	/// @return the index of the object within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[java::lang::Object], object_to_find: &java::lang::Object) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, object_to_find, 0);
 	}
 
 	/// Finds the index of the given object in the array starting at the given index.
@@ -2246,7 +2246,7 @@ impl ArrayUtils {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		start_index = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
+		start_index = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index);
 		if object_to_find == null {
 			for i in start_index..array.length {
 				if array[i] == null {
@@ -2272,7 +2272,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn index_of(array: &[i16], value_to_find: i16) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, value_to_find, 0);
 	}
 
 	/// Finds the index of the given value in the array starting at the given index.
@@ -2292,7 +2292,7 @@ impl ArrayUtils {
 		if array == null {
 			return self.INDEX_NOT_FOUND;
 		}
-		for i in org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
+		for i in crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index)..array.length {
 			if value_to_find == array[i] {
 				return i;
 			}
@@ -2318,11 +2318,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [bool; array.length + values.length] = [false; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2353,11 +2353,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if .is_empty(values) {
-			return .clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [i8; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2389,10 +2389,10 @@ impl ArrayUtils {
 			unimplemented!();
 		}
 		if .is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [Option<char>; array.length + values.length] = [None; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2423,11 +2423,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [f64; array.length + values.length] = [0.0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2458,11 +2458,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if .is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [f32; array.length + values.length] = [0.0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2493,11 +2493,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [i32; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2529,10 +2529,10 @@ impl ArrayUtils {
 			unimplemented!();
 		}
 		if .is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [i64; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2563,11 +2563,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if .is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
 		/* final */ let result: [i16; array.length + values.length] = [0; array.length + values.length];
 		System::arraycopy(values, 0, result, index, values.length);
@@ -2606,15 +2606,15 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		if index < 0 || index > array.length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {a0 = array.length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
-		/* final */ let r#type: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+		/* final */ let r#type: Class<T> = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		/* final */ let length: i32 = array.length + values.length;
-		/* final */ let result: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, length);
+		/* final */ let result: [T; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, length);
 		System::arraycopy(values, 0, result, index, values.length);
 		if index > 0 {
 			System::arraycopy(array, 0, result, 0, index);
@@ -2629,7 +2629,7 @@ impl ArrayUtils {
 	/// @param array the array to test
 	/// @return {@code true} if the array is empty or {@code null}
 	fn is_array_empty(array: &java::lang::Object) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) == 0;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) == 0;
 	}
 
 	/// Tests whether a given array can safely be accessed at the given index.
@@ -2644,7 +2644,7 @@ impl ArrayUtils {
 	/// @return Whether the given index is safely-accessible in the given array
 	/// @since 3.8
 	pub fn is_array_index_valid<T>(array: &[T], index: i32) -> bool {
-		return index >= 0 && org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) > index;
+		return index >= 0 && crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) > index;
 	}
 
 	/// Tests whether an array of primitive booleans is empty or {@code null}.
@@ -2652,7 +2652,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[bool]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive bytes is empty or {@code null}.
@@ -2660,7 +2660,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[i8]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive chars is empty or {@code null}.
@@ -2668,7 +2668,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[u16]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive doubles is empty or {@code null}.
@@ -2676,7 +2676,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[f64]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive floats is empty or {@code null}.
@@ -2684,7 +2684,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[f32]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive ints is empty or {@code null}.
@@ -2692,7 +2692,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[i32]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive longs is empty or {@code null}.
@@ -2700,7 +2700,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[i64]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of Objects is empty or {@code null}.
@@ -2708,7 +2708,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[java::lang::Object]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether an array of primitive shorts is empty or {@code null}.
@@ -2716,7 +2716,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is empty or {@code null}
 	/// @since 2.1
 	pub fn is_empty(array: &[i16]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_array_empty(array);
 	}
 
 	/// Tests whether two arrays have equal content, using equals(), handling multidimensional arrays
@@ -2738,7 +2738,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty(array: &[bool]) -> bool {
-		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
+		return !crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
 	/// Tests whether an array of primitive bytes is not empty and not {@code null}.
@@ -2754,7 +2754,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty(array: &[u16]) -> bool {
-		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
+		return !.is_empty(array);
 	}
 
 	/// Tests whether an array of primitive doubles is not empty and not {@code null}.
@@ -2762,7 +2762,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty(array: &[f64]) -> bool {
-		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
+		return !crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
 	/// Tests whether an array of primitive floats is not empty and not {@code null}.
@@ -2770,7 +2770,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty(array: &[f32]) -> bool {
-		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
+		return !crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
 	/// Tests whether an array of primitive ints is not empty and not {@code null}.
@@ -2778,7 +2778,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty(array: &[i32]) -> bool {
-		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
+		return !.is_empty(array);
 	}
 
 	/// Tests whether an array of primitive longs is not empty and not {@code null}.
@@ -2786,7 +2786,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty(array: &[i64]) -> bool {
-		return !.is_empty(array);
+		return !crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
 	/// Tests whether an array of primitive shorts is not empty and not {@code null}.
@@ -2803,7 +2803,7 @@ impl ArrayUtils {
 	/// @return {@code true} if the array is not empty and not {@code null}
 	/// @since 2.5
 	pub fn is_not_empty<T>(array: &[T]) -> bool {
-		return !org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
+		return !crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2813,7 +2813,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[bool], array2: &[bool]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2823,7 +2823,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[i8], array2: &[i8]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2833,7 +2833,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[u16], array2: &[u16]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2843,7 +2843,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[f64], array2: &[f64]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2853,7 +2853,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[f32], array2: &[f32]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2863,7 +2863,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[i32], array2: &[i32]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2873,7 +2873,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[i64], array2: &[i64]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2887,7 +2887,7 @@ impl ArrayUtils {
 	/// {@code null} as an empty array
 	/// @since 3.11
 	pub fn is_same_length(array1: &java::lang::Object, array2: &java::lang::Object) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2900,7 +2900,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[java::lang::Object], array2: &[java::lang::Object]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same length, treating
@@ -2910,7 +2910,7 @@ impl ArrayUtils {
 	/// @return {@code true} if length of arrays matches, treating
 	/// {@code null} as an empty array
 	pub fn is_same_length(array1: &[i16], array2: &[i16]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array1) == crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array2);
 	}
 
 	/// Tests whether two arrays are the same type taking into account
@@ -2932,7 +2932,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[bool]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: bool = array[0];
@@ -2952,7 +2952,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[i8]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: i8 = array[0];
@@ -2972,7 +2972,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[u16]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: char = array[0];
@@ -2992,7 +2992,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[f64]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: f64 = array[0];
@@ -3012,7 +3012,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[f32]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: f32 = array[0];
@@ -3032,7 +3032,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[i32]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: i32 = array[0];
@@ -3052,7 +3052,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[i64]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: i64 = array[0];
@@ -3072,7 +3072,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted according to natural ordering
 	/// @since 3.4
 	pub fn is_sorted(array: &[i16]) -> bool {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: i16 = array[0];
@@ -3094,7 +3094,7 @@ impl ArrayUtils {
 	/// @return whether the array is sorted
 	/// @since 3.4
 	pub fn is_sorted<T: java::lang::Comparable>(array: &[T]) -> bool {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::is_sorted(array, Comparable::compareTo);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_sorted(array, Comparable::compareTo);
 	}
 
 	/// Tests whether the provided array is sorted according to the provided {@link Comparator}.
@@ -3106,7 +3106,7 @@ impl ArrayUtils {
 	/// @since 3.4
 	pub fn is_sorted<T>(array: &[T], comparator: &java::util::Comparator) -> bool {
 		Objects::requireNonNull(comparator, "comparator");
-		if org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array) < 2 {
 			return true;
 		}
 		let mut previous: T = array[0];
@@ -3131,7 +3131,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[bool], value_to_find: bool) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3148,7 +3148,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[bool], value_to_find: bool, mut start_index: i32) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
@@ -3175,7 +3175,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[i8], value_to_find: i8) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3220,7 +3220,7 @@ impl ArrayUtils {
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	/// @since 2.1
 	pub fn last_index_of(array: &[u16], value_to_find: u16) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3265,7 +3265,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[f64], value_to_find: f64) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value within a given tolerance in the array.
@@ -3280,7 +3280,7 @@ impl ArrayUtils {
 	/// @return the index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[f64], value_to_find: f64, tolerance: f64) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE, tolerance);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE, tolerance);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3297,7 +3297,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[f64], value_to_find: f64, mut start_index: i32) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
@@ -3332,7 +3332,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[f64], value_to_find: f64, mut start_index: i32, tolerance: f64) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
@@ -3361,7 +3361,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[f32], value_to_find: f32) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3378,7 +3378,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[f32], value_to_find: f32, mut start_index: i32) -> i32 {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || start_index < 0 {
+		if .is_empty(array) || start_index < 0 {
 			return self.INDEX_NOT_FOUND;
 		}
 		if start_index >= array.length {
@@ -3405,7 +3405,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[i32], value_to_find: i32) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3449,7 +3449,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[i64], value_to_find: i64) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3493,7 +3493,7 @@ impl ArrayUtils {
 	/// @return the last index of the object within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[java::lang::Object], object_to_find: &java::lang::Object) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, object_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, object_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given object in the array starting at the given index.
@@ -3549,7 +3549,7 @@ impl ArrayUtils {
 	/// @return the last index of the value within the array,
 	/// {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
 	pub fn last_index_of(array: &[i16], value_to_find: i16) -> i32 {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::last_index_of(array, value_to_find, Integer::MAX_VALUE);
 	}
 
 	/// Finds the last index of the given value in the array starting at the given index.
@@ -3593,8 +3593,8 @@ impl ArrayUtils {
 	/// @param mapper        a non-interfering, stateless function to apply to each element
 	/// @return a new array
 	/// @throws E Thrown when the mapper function fails.
-	fn map<T, R, E: java::lang::Throwable>(array: &[T], component_type: &java::lang::Class, mapper: &org::apache::commons::lang3::function::failable_function::FailableFunction) -> &[R] {
-		return ArrayFill::fill(&org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(component_type, array.length), |i| mapper.apply(array[i]))?;
+	fn map<T, R, E: java::lang::Throwable>(array: &[T], component_type: &java::lang::Class, mapper: &crate::org::apache::commons::lang3::function::failable_function::FailableFunction) -> &[R] {
+		return ArrayFill::fill(&crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(component_type, array.length), |i| mapper.apply(array[i]))?;
 	}
 
 	fn max0(other: i32) -> i32 {
@@ -3627,7 +3627,7 @@ impl ArrayUtils {
 	/// @return the same array, or defaultArray if {@code null} or empty input.
 	/// @since 3.15.0
 	pub fn null_to<T>(array: &[T], default_array: &[T]) -> &[T] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { default_array } else { array };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { default_array } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3643,7 +3643,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[bool]) -> &[bool] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_BOOLEAN_ARRAY } else { array };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_BOOLEAN_ARRAY } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3659,7 +3659,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Boolean]) -> &[java::lang::Boolean] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_BOOLEAN_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_BOOLEAN_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3691,7 +3691,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Byte]) -> &[java::lang::Byte] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_BYTE_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_BYTE_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3707,7 +3707,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[u16]) -> &[u16] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_CHAR_ARRAY } else { array };
+		return if .is_empty(array) { self.EMPTY_CHAR_ARRAY } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3723,7 +3723,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Character]) -> &[java::lang::Character] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_CHARACTER_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_CHARACTER_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3739,7 +3739,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 3.2
 	pub fn null_to_empty(array: &[java::lang::Class]) -> &[java::lang::Class] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_CLASS_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_CLASS_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3755,7 +3755,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[f64]) -> &[f64] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_DOUBLE_ARRAY } else { array };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_DOUBLE_ARRAY } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3771,7 +3771,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Double]) -> &[java::lang::Double] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_DOUBLE_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_DOUBLE_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3787,7 +3787,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[f32]) -> &[f32] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_FLOAT_ARRAY } else { array };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_FLOAT_ARRAY } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3803,7 +3803,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Float]) -> &[java::lang::Float] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_FLOAT_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_FLOAT_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3819,7 +3819,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[i32]) -> &[i32] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_INT_ARRAY } else { array };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_INT_ARRAY } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3835,7 +3835,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Integer]) -> &[java::lang::Integer] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_INTEGER_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_INTEGER_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3867,7 +3867,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Long]) -> &[java::lang::Long] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_LONG_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_LONG_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3883,7 +3883,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Object]) -> &[java::lang::Object] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3899,7 +3899,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[i16]) -> &[i16] {
-		return if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_SHORT_ARRAY } else { array };
+		return if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) { self.EMPTY_SHORT_ARRAY } else { array };
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3915,7 +3915,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::Short]) -> &[java::lang::Short] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_SHORT_OBJECT_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_SHORT_OBJECT_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3931,7 +3931,7 @@ impl ArrayUtils {
 	/// @return the same array, {@code public static} empty array if {@code null} or empty input
 	/// @since 2.5
 	pub fn null_to_empty(array: &[java::lang::String]) -> &[java::lang::String] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_STRING_ARRAY);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::null_to(array, self.EMPTY_STRING_ARRAY);
 	}
 
 	/// Defensive programming technique to change a {@code null}
@@ -3988,7 +3988,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[bool], index: i32) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [bool; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4018,7 +4018,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i8], index: i32) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i8; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4048,7 +4048,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[u16], index: i32) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [char; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4078,7 +4078,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[f64], index: i32) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [f64; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4108,7 +4108,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[f32], index: i32) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [f32; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4138,7 +4138,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i32], index: i32) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i32; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4168,7 +4168,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i64], index: i32) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i64; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4192,9 +4192,9 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	fn remove(array: &java::lang::Object, index: i32) -> java::lang::Object {
-		/* final */ let length: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
+		/* final */ let length: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
 		if index < 0 || index >= length {
-			return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {length}")));
+			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + length));
 		}
 		/* final */ let result: Object = Array::newInstance(&array.getClass().getComponentType(), length - 1);
 		System::arraycopy(array, 0, result, 0, index);
@@ -4231,7 +4231,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i16], index: i32) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i16; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4262,7 +4262,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove<T>(array: &[T], index: i32) -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [T; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [T; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4289,7 +4289,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[bool], indices: &[i32]) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [bool; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4320,7 +4320,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i8], indices: &[i32]) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i8; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4351,7 +4351,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[u16], indices: &[i32]) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [char; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4382,7 +4382,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[f64], indices: &[i32]) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [f64; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4413,7 +4413,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[f32], indices: &[i32]) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [f32; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4444,7 +4444,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i32], indices: &[i32]) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i32; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4475,7 +4475,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i64], indices: &[i32]) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i64; _];
 	}
 
 	/// Removes multiple array elements specified by index.
@@ -4487,10 +4487,10 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		/* final */ let length: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
+		/* final */ let length: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
 		// number of distinct indexes, i.e. number of entries that will be removed
 		let mut diff: i32 = 0;
-		/* final */ let cloned_indices: [i32; _] = ArraySorter.sort(&org::apache::commons::lang3::array_utils::ArrayUtils::clone(indices));
+		/* final */ let cloned_indices: [i32; _] = ArraySorter::sort(&crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(indices));
 		// identify length of result array
 		if .is_not_empty(cloned_indices) {
 			let mut i: i32 = cloned_indices.length;
@@ -4498,7 +4498,7 @@ impl ArrayUtils {
 			while i -= 1/* check: UnaryExpr */ >= 0 {
 				/* final */ let index: i32 = cloned_indices[i];
 				if index < 0 || index >= length {
-					return Err(IndexOutOfBoundsException::new(format!("Index: {index}, Length: {length}")));
+					return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + length));
 				}
 				if index >= prev_index {
 					continue;
@@ -4564,7 +4564,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i16], indices: &[i32]) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i16; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4592,7 +4592,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all<T>(array: &[T], indices: &[i32]) -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [T; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [T; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified boolean array.
@@ -4607,7 +4607,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(boolean[], boolean)}.
 	pub fn remove_all_occurences(array: &[bool], element: bool) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [bool; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified byte array.
@@ -4622,7 +4622,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(byte[], byte)}.
 	pub fn remove_all_occurences(array: &[i8], element: i8) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i8; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified char array.
@@ -4637,7 +4637,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(char[], char)}.
 	pub fn remove_all_occurences(array: &[u16], element: u16) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [char; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified double array.
@@ -4652,7 +4652,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(double[], double)}.
 	pub fn remove_all_occurences(array: &[f64], element: f64) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f64; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified float array.
@@ -4667,7 +4667,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(float[], float)}.
 	pub fn remove_all_occurences(array: &[f32], element: f32) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f32; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified int array.
@@ -4682,7 +4682,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(int[], int)}.
 	pub fn remove_all_occurences(array: &[i32], element: i32) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i32; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified long array.
@@ -4697,7 +4697,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(long[], long)}.
 	pub fn remove_all_occurences(array: &[i64], element: i64) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i64; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified short array.
@@ -4712,7 +4712,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(short[], short)}.
 	pub fn remove_all_occurences(array: &[i16], element: i16) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i16; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified array.
@@ -4728,7 +4728,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #removeAllOccurrences(Object[], Object)}.
 	pub fn remove_all_occurences<T>(array: &[T], element: T) -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [T; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [T; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified boolean array.
@@ -4742,7 +4742,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[bool], element: bool) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [bool; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified byte array.
@@ -4756,7 +4756,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[i8], element: i8) -> &[i8] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i8; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified char array.
@@ -4770,7 +4770,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[u16], element: u16) -> &[u16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [char; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified double array.
@@ -4784,7 +4784,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[f64], element: f64) -> &[f64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f64; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified float array.
@@ -4798,7 +4798,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[f32], element: f32) -> &[f32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [f32; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified int array.
@@ -4812,7 +4812,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[i32], element: i32) -> &[i32] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i32; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified long array.
@@ -4826,7 +4826,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[i64], element: i64) -> &[i64] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i64; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified short array.
@@ -4840,7 +4840,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences(array: &[i16], element: i16) -> &[i16] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [i16; _];
 	}
 
 	/// Removes the occurrences of the specified element from the specified array.
@@ -4855,7 +4855,7 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements except the occurrences of the specified element.
 	/// @since 3.10
 	pub fn remove_all_occurrences<T>(array: &[T], element: T) -> &[T] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [T; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::indexes_of(array, element)) as [T; _];
 	}
 
 	/// Removes multiple array elements specified by indices.
@@ -4867,7 +4867,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		/* final */ let src_length: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
+		/* final */ let src_length: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_length(array);
 		// No need to check maxIndex here, because method only currently called from removeElements()
 		// which guarantee to generate only valid bit entries.
 		//        final int maxIndex = indices.length();
@@ -4919,8 +4919,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[bool], element: bool) -> &[bool] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -4946,8 +4946,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { .remove(array, index) };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -4973,8 +4973,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[u16], element: u16) -> &[u16] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5000,8 +5000,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[f64], element: f64) -> &[f64] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5027,8 +5027,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[f32], element: f32) -> &[f32] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5054,7 +5054,7 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[i32], element: i32) -> &[i32] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
 		return if index == self.INDEX_NOT_FOUND { .clone(array) } else { .remove(array, index) };
 	}
 
@@ -5081,8 +5081,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[i64], element: i64) -> &[i64] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5108,8 +5108,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element(array: &[i16], element: i16) -> &[i16] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { .remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5136,8 +5136,8 @@ impl ArrayUtils {
 	/// occurrence of the specified element.
 	/// @since 2.1
 	pub fn remove_element<T>(array: &[T], element: &java::lang::Object) -> &[T] {
-		/* final */ let index: i32 = org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5165,13 +5165,13 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[bool], values: &[bool]) -> &[bool] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		// only two possible values here
 		/* final */ let occurrences: HashMap<Boolean, MutableInt> = HashMap::new(2);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Boolean::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Boolean::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5184,7 +5184,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [bool; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5212,12 +5212,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[i8], values: &[i8]) -> &[i8] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return .clone(array);
+		if .is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		/* final */ let occurrences: HashMap<Byte, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Byte::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Byte::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5230,7 +5230,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i8; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5258,12 +5258,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[u16], values: &[u16]) -> &[u16] {
-		if .is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+		if .is_empty(array) || .is_empty(values) {
 			return .clone(array);
 		}
 		/* final */ let occurrences: HashMap<Character, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Character::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Character::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5276,7 +5276,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [char; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5304,12 +5304,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[f64], values: &[f64]) -> &[f64] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		/* final */ let occurrences: HashMap<Double, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Double::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Double::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5322,7 +5322,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [f64; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5350,12 +5350,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[f32], values: &[f32]) -> &[f32] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || .is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || .is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		/* final */ let occurrences: HashMap<Float, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Float::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Float::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5368,7 +5368,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [f32; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5396,12 +5396,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[i32], values: &[i32]) -> &[i32] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || .is_empty(values) {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return .clone(array);
 		}
 		/* final */ let occurrences: HashMap<Integer, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Integer::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Integer::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5414,7 +5414,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i32; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5442,12 +5442,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[i64], values: &[i64]) -> &[i64] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || .is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || .is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		/* final */ let occurrences: HashMap<Long, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Long::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Long::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5460,7 +5460,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i64; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5488,12 +5488,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements(array: &[i16], values: &[i16]) -> &[i16] {
-		if .is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return .clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		/* final */ let occurrences: HashMap<Short, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Short::valueOf(v));
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Short::valueOf(v));
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5506,7 +5506,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [i16; _];
 	}
 
 	/// Removes occurrences of specified elements, in specified quantities,
@@ -5535,12 +5535,12 @@ impl ArrayUtils {
 	/// earliest-encountered occurrences of the specified elements.
 	/// @since 3.0.1
 	pub fn remove_elements<T>(array: &[T], values: &[T]) -> &[T] {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		/* final */ let occurrences: HashMap<T, MutableInt> = HashMap::new(values.length);
 		for /* final */ v in values {
-			org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, v);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, v);
 		}
 		/* final */ let to_remove: BitSet = BitSet::new();
 		for i in 0..array.length {
@@ -5553,7 +5553,7 @@ impl ArrayUtils {
 				to_remove.set(i);
 			}
 		}
-		/* final */ let result: [T; _] = org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [T; _];
+		/* final */ let result: [T; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_at(array, to_remove) as [T; _];
 		return result;
 	}
 
@@ -5566,7 +5566,7 @@ impl ArrayUtils {
 		if array == null {
 			return;
 		}
-		org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 	}
 
 	/// Reverses the order of the given array in the given range.
@@ -5685,7 +5685,7 @@ impl ArrayUtils {
 	/// @param array  the array to reverse, may be {@code null}
 	pub fn reverse(array: &[f64]) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 		}
 	}
 
@@ -5725,7 +5725,7 @@ impl ArrayUtils {
 	/// @param array  the array to reverse, may be {@code null}.
 	pub fn reverse(array: &[f32]) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+			.reverse(array, 0, array.length);
 		}
 	}
 
@@ -5765,7 +5765,7 @@ impl ArrayUtils {
 	/// @param array  the array to reverse, may be {@code null}.
 	pub fn reverse(array: &[i32]) {
 		if array != null {
-			.reverse(array, 0, array.length);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 		}
 	}
 
@@ -5848,7 +5848,7 @@ impl ArrayUtils {
 	/// @param array  the array to reverse, may be {@code null}.
 	pub fn reverse(array: &[java::lang::Object]) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 		}
 	}
 
@@ -5888,7 +5888,7 @@ impl ArrayUtils {
 	/// @param array  the array to reverse, may be {@code null}.
 	pub fn reverse(array: &[i16]) {
 		if array != null {
-			.reverse(array, 0, array.length);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::reverse(array, 0, array.length);
 		}
 	}
 
@@ -5967,7 +5967,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	pub fn shift(array: &[bool], offset: i32) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
@@ -5990,7 +5990,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6004,15 +6004,15 @@ impl ArrayUtils {
 		while n > 1 && offset > 0 {
 			/* final */ let n_offset: i32 = n - offset;
 			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6051,7 +6051,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6069,7 +6069,7 @@ impl ArrayUtils {
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
@@ -6112,7 +6112,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6130,7 +6130,7 @@ impl ArrayUtils {
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
@@ -6150,7 +6150,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	pub fn shift(array: &[f64], offset: i32) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
@@ -6173,7 +6173,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6187,15 +6187,15 @@ impl ArrayUtils {
 		while n > 1 && offset > 0 {
 			/* final */ let n_offset: i32 = n - offset;
 			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6211,7 +6211,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	pub fn shift(array: &[f32], offset: i32) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
@@ -6234,7 +6234,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6252,11 +6252,11 @@ impl ArrayUtils {
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6272,7 +6272,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	pub fn shift(array: &[i32], offset: i32) {
 		if array != null {
-			.shift(array, 0, array.length, offset);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
@@ -6295,7 +6295,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6309,15 +6309,15 @@ impl ArrayUtils {
 		while n > 1 && offset > 0 {
 			/* final */ let n_offset: i32 = n - offset;
 			if offset > n_offset {
-				.swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6333,7 +6333,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	pub fn shift(array: &[i64], offset: i32) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
@@ -6356,7 +6356,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6370,7 +6370,7 @@ impl ArrayUtils {
 		while n > 1 && offset > 0 {
 			/* final */ let n_offset: i32 = n - offset;
 			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
@@ -6378,7 +6378,7 @@ impl ArrayUtils {
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6394,7 +6394,7 @@ impl ArrayUtils {
 	/// @since 3.5
 	pub fn shift(array: &[java::lang::Object], offset: i32) {
 		if array != null {
-			org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::shift(array, 0, array.length, offset);
 		}
 	}
 
@@ -6417,7 +6417,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6431,15 +6431,15 @@ impl ArrayUtils {
 		while n > 1 && offset > 0 {
 			/* final */ let n_offset: i32 = n - offset;
 			if offset > n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n - n_offset, n_offset);
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6478,7 +6478,7 @@ impl ArrayUtils {
 		if array == null || start_index_inclusive >= array.length - 1 || end_index_exclusive <= 0 {
 			return;
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		let mut n: i32 = end_index_exclusive - start_index_inclusive;
 		if n <= 1 {
@@ -6496,11 +6496,11 @@ impl ArrayUtils {
 				n = offset;
 				offset -= n_offset;
 			} else if offset < n_offset {
-				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				start_index_inclusive += offset;
 				n = n_offset;
 			} else {
-				org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
+				.swap(array, start_index_inclusive, start_index_inclusive + n_offset, offset);
 				break;
 			}
 		}
@@ -6519,7 +6519,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[bool]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6530,7 +6530,7 @@ impl ArrayUtils {
 	/// @since 3.6
 	pub fn shuffle(array: &[bool], random: &java::util::Random) {
 		for i in ((1 + 1)..(array.length + 1)).rev() {
-			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
 		}
 	}
 
@@ -6547,7 +6547,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[i8]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6575,7 +6575,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[u16]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6603,7 +6603,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[f64]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6614,7 +6614,7 @@ impl ArrayUtils {
 	/// @since 3.6
 	pub fn shuffle(array: &[f64], random: &java::util::Random) {
 		for i in ((1 + 1)..(array.length + 1)).rev() {
-			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
 		}
 	}
 
@@ -6631,7 +6631,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[f32]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6642,7 +6642,7 @@ impl ArrayUtils {
 	/// @since 3.6
 	pub fn shuffle(array: &[f32], random: &java::util::Random) {
 		for i in ((1 + 1)..(array.length + 1)).rev() {
-			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
 		}
 	}
 
@@ -6659,7 +6659,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[i32]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6670,7 +6670,7 @@ impl ArrayUtils {
 	/// @since 3.6
 	pub fn shuffle(array: &[i32], random: &java::util::Random) {
 		for i in ((1 + 1)..(array.length + 1)).rev() {
-			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+			.swap(array, i - 1, &random.nextInt(i), 1);
 		}
 	}
 
@@ -6687,7 +6687,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[i64]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6715,7 +6715,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[java::lang::Object]) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6726,7 +6726,7 @@ impl ArrayUtils {
 	/// @since 3.6
 	pub fn shuffle(array: &[java::lang::Object], random: &java::util::Random) {
 		for i in ((1 + 1)..(array.length + 1)).rev() {
-			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+			crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
 		}
 	}
 
@@ -6743,7 +6743,7 @@ impl ArrayUtils {
 	/// @see <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle algorithm</a>
 	/// @since 3.6
 	pub fn shuffle(array: &[i16]) {
-		.shuffle(array, &org::apache::commons::lang3::array_utils::ArrayUtils::random());
+		.shuffle(array, &crate::org::apache::commons::lang3::array_utils::ArrayUtils::random());
 	}
 
 	/// Shuffles randomly the elements of the specified array using the <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher-Yates shuffle
@@ -6754,7 +6754,7 @@ impl ArrayUtils {
 	/// @since 3.6
 	pub fn shuffle(array: &[i16], random: &java::util::Random) {
 		for i in ((1 + 1)..(array.length + 1)).rev() {
-			org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, i - 1, &random.nextInt(i), 1);
+			.swap(array, i - 1, &random.nextInt(i), 1);
 		}
 	}
 
@@ -6812,7 +6812,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -6843,7 +6843,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -6874,7 +6874,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -6905,7 +6905,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -6936,7 +6936,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -6967,7 +6967,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -6998,7 +6998,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -7029,7 +7029,7 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
 		if new_size <= 0 {
@@ -7069,14 +7069,14 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		start_index_inclusive = org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
+		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
-		/* final */ let r#type: Class<T> = org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+		/* final */ let r#type: Class<T> = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		if new_size <= 0 {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, 0);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, 0);
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, start_index_inclusive, 0, new_size, || org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, new_size));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array, start_index_inclusive, 0, new_size, || crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, new_size));
 	}
 
 	/// Swaps two elements in the given boolean array.
@@ -7096,7 +7096,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[bool], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given boolean array.
@@ -7119,11 +7119,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [bool], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7181,8 +7181,8 @@ impl ArrayUtils {
 		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7237,11 +7237,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [u16], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7273,7 +7273,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[f64], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given double array.
@@ -7296,11 +7296,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [f64], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7332,7 +7332,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[f32], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given float array.
@@ -7355,11 +7355,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [f32], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7391,7 +7391,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[i32], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+		.swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given int array.
@@ -7417,8 +7417,8 @@ impl ArrayUtils {
 		if .is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7450,7 +7450,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[i64], offset1: i32, offset2: i32) {
-		.swap(array, offset1, offset2, 1);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given long array.
@@ -7473,11 +7473,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [i64], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7509,7 +7509,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[java::lang::Object], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given array.
@@ -7532,11 +7532,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [java::lang::Object], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		len = Math::min(&Math::min(len, array.length - offset1), array.length - offset2);
 		{
 			let mut i: i32 = 0;
@@ -7568,7 +7568,7 @@ impl ArrayUtils {
 	/// @param offset2 the index of the second element to swap
 	/// @since 3.5
 	pub fn swap(array: &[i16], offset1: i32, offset2: i32) {
-		org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
+		crate::org::apache::commons::lang3::array_utils::ArrayUtils::swap(array, offset1, offset2, 1);
 	}
 
 	/// Swaps a series of elements in the given short array.
@@ -7591,11 +7591,11 @@ impl ArrayUtils {
 	/// @param len the number of elements to swap starting with the given indices
 	/// @since 3.5
 	pub fn swap(array: &mut [i16], mut offset1: i32, mut offset2: i32, mut len: i32) {
-		if org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
+		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || offset1 >= array.length || offset2 >= array.length {
 			return;
 		}
-		offset1 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
-		offset2 = org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
+		offset1 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset1);
+		offset2 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(offset2);
 		if offset1 == offset2 {
 			return;
 		}
@@ -7690,11 +7690,11 @@ impl ArrayUtils {
 			} else if object instanceof [Object; _] {
 				/* final */ let entry: [Object; _] = object as [Object; _];
 				if entry.length < 2 {
-					return Err(IllegalArgumentException::new(format!("Array element {i}, '{object}', has a length less than 2")));
+					return Err(IllegalArgumentException::new("Array element " + i + ", '" + object + "', has a length less than 2"));
 				}
 				map.put(entry[0], entry[1]);
 			} else {
-				return Err(IllegalArgumentException::new(format!("Array element {i}, '{object}', is neither of type Map.Entry nor an Array")));
+				return Err(IllegalArgumentException::new("Array element " + i + ", '" + object + "', is neither of type Map.Entry nor an Array"));
 			}
 		}
 		return map;
@@ -7711,7 +7711,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_BOOLEAN_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Boolean>; array.length] = [None; array.length], |i| if array[i] { Boolean::TRUE } else { Boolean::FALSE });
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Boolean>; array.length] = [None; array.length], |i| if array[i] { Boolean::TRUE } else { Boolean::FALSE });
 	}
 
 	/// Converts an array of primitive bytes to objects.
@@ -7725,7 +7725,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_BYTE_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Byte>; array.length] = [None; array.length], |i| Byte::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Byte>; array.length] = [None; array.length], |i| Byte::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive chars to objects.
@@ -7739,7 +7739,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_CHARACTER_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Character>; array.length] = [None; array.length], |i| Character::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Character>; array.length] = [None; array.length], |i| Character::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive doubles to objects.
@@ -7753,7 +7753,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_DOUBLE_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Double>; array.length] = [None; array.length], |i| Double::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Double>; array.length] = [None; array.length], |i| Double::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive floats to objects.
@@ -7767,7 +7767,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_FLOAT_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Float>; array.length] = [None; array.length], |i| Float::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Float>; array.length] = [None; array.length], |i| Float::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive ints to objects.
@@ -7781,7 +7781,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_INTEGER_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Integer>; array.length] = [None; array.length], |i| Integer::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Integer>; array.length] = [None; array.length], |i| Integer::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive longs to objects.
@@ -7795,7 +7795,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_LONG_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Long>; array.length] = [None; array.length], |i| Long::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Long>; array.length] = [None; array.length], |i| Long::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive shorts to objects.
@@ -7809,7 +7809,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_SHORT_OBJECT_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Short>; array.length] = [None; array.length], |i| Short::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Short>; array.length] = [None; array.length], |i| Short::valueOf(array[i]));
 	}
 
 	/// Converts an array of object Booleans to primitives.
@@ -7822,7 +7822,7 @@ impl ArrayUtils {
 	/// @param array a {@link Boolean} array, may be {@code null}
 	/// @return a {@code boolean} array, {@code null} if null array input
 	pub fn to_primitive(array: &[java::lang::Boolean]) -> &[bool] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array, false);
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array, false);
 	}
 
 	/// Converts an array of object Booleans to primitives handling {@code null}.
@@ -8119,28 +8119,28 @@ impl ArrayUtils {
 		/* final */ let ct: Class<?> = array.getClass().getComponentType();
 		/* final */ let pt: Class<?> = ClassUtils::wrapper_to_primitive(ct);
 		if Boolean::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Boolean; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Boolean; _]);
 		}
 		if Character::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Character; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Character; _]);
 		}
 		if Byte::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Byte; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Byte; _]);
 		}
 		if Integer::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Integer; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Integer; _]);
 		}
 		if Long::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Long; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Long; _]);
 		}
 		if Short::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Short; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Short; _]);
 		}
 		if Double::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Double; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Double; _]);
 		}
 		if Float::TYPE.equals(pt) {
-			return org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Float; _]);
+			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Float; _]);
 		}
 		return array;
 	}
@@ -8199,7 +8199,7 @@ impl ArrayUtils {
 	/// @param array  the array to get a toString for, may be {@code null}
 	/// @return a String representation of the array, '{}' if null array input
 	pub fn to_string(array: &java::lang::Object) -> java::lang::String {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::to_string(array, "{}");
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_string(array, "{}");
 	}
 
 	/// Outputs an array as a String handling {@code null}s.
@@ -8217,7 +8217,7 @@ impl ArrayUtils {
 		if array == null {
 			return string_if_null;
 		}
-		return ToStringBuilder::new(array, ToStringStyle::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::SIMPLE_STYLE).append(array).to_string();
+		return ToStringBuilder::new(array, ToStringStyle::crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::SIMPLE_STYLE).append(array).to_string();
 	}
 
 	/// Returns an array containing the string representation of each element in the argument array.
@@ -8229,7 +8229,7 @@ impl ArrayUtils {
 	/// {@code null} if null array input
 	/// @since 3.6
 	pub fn to_string_array(array: &[java::lang::Object]) -> &[java::lang::String] {
-		return org::apache::commons::lang3::array_utils::ArrayUtils::to_string_array(array, "null");
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_string_array(array, "null");
 	}
 
 	/// Returns an array containing the string representation of each element in the argument
@@ -8248,10 +8248,10 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_STRING_ARRAY;
 		}
-		return org::apache::commons::lang3::array_utils::ArrayUtils::map(array, String.class, |e| Objects::toString(e, value_for_null_elements))?;
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::map(array, String.class, |e| Objects::toString(e, value_for_null_elements))?;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::array_utils::ArrayUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::array_utils::ArrayUtils {// empty
 	}
 }
 

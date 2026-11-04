@@ -24,7 +24,7 @@ impl Suppliers {
 		return self.NUL;
 	}
 
-	pub fn new() -> org::apache::commons::lang3::function::suppliers::Suppliers {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::function::suppliers::Suppliers {// empty
 	}
 }
 

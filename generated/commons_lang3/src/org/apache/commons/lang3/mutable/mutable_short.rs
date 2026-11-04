@@ -17,17 +17,17 @@ pub struct MutableShort {
 impl MutableShort {
 	const serialVersionUID: i64 = -2135791679;
 
-	pub fn new() -> org::apache::commons::lang3::mutable::mutable_short::MutableShort {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {}
 
-	pub fn new(value: &java::lang::Number) -> org::apache::commons::lang3::mutable::mutable_short::MutableShort {
+	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
 		self.value = value.shortValue();
 	}
 
-	pub fn new(value: i16) -> org::apache::commons::lang3::mutable::mutable_short::MutableShort {
+	pub fn new(value: i16) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
 		self.value = value;
 	}
 
-	pub fn new(value: &java::lang::String) -> org::apache::commons::lang3::mutable::mutable_short::MutableShort {
+	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
 		self.value = Short::parseShort(value);
 	}
 
@@ -70,7 +70,7 @@ impl MutableShort {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &org::apache::commons::lang3::mutable::mutable_short::MutableShort) -> i32 {
+	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort) -> i32 {
 		return Short::compare(self.value, other.value);
 	}
 
@@ -246,7 +246,7 @@ impl MutableShort {
 
 impl java::lang::Comparable for MutableShort {}
 
-impl org::apache::commons::lang3::mutable::mutable::Mutable for MutableShort {}
+impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableShort {}
 
 impl java::util::function::Supplier for MutableShort {}
 

@@ -12,15 +12,15 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 pub struct IterableStringTokenizer;
 
 impl IterableStringTokenizer {
-	pub fn new(str: &java::lang::String) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
+	pub fn new(str: &java::lang::String) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
 		super(str);
 	}
 
-	pub fn new(str: &java::lang::String, delim: &java::lang::String) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
+	pub fn new(str: &java::lang::String, delim: &java::lang::String) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
 		super(str, delim);
 	}
 
-	pub fn new(str: &java::lang::String, delim: &java::lang::String, return_delims: bool) -> org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
+	pub fn new(str: &java::lang::String, delim: &java::lang::String, return_delims: bool) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
 		super(str, delim, return_delims);
 	}
 

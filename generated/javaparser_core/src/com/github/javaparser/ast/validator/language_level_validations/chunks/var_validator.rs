@@ -16,11 +16,11 @@ pub struct VarValidator {
 }
 
 impl VarValidator {
-	pub fn new(var_allowed_in_lambda_parameters: bool) -> com::github::javaparser::ast::validator::language_level_validations::chunks::var_validator::VarValidator {
+	pub fn new(var_allowed_in_lambda_parameters: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::var_validator::VarValidator {
 		self.varAllowedInLambdaParameters = var_allowed_in_lambda_parameters;
 	}
 
-	pub fn accept(&self, node: &com::github::javaparser::ast::type::var_type::VarType, reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	pub fn accept(&self, node: &crate::com::github::javaparser::ast::type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		// };
 		if node.has_parent_node() && node.get_parent_node().get() instanceof TypePatternExpr {
 			return;
@@ -86,11 +86,11 @@ impl VarValidator {
 		});
 	}
 
-	fn report_illegal_position(&self, n: &com::github::javaparser::ast::type::var_type::VarType, reporter: &com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn report_illegal_position(&self, n: &crate::com::github::javaparser::ast::type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		reporter.report(n, "\"var\" is not allowed here.");
 	}
 }
 
-impl com::github::javaparser::ast::validator::typed_validator::TypedValidator for VarValidator {}
+impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for VarValidator {}
 
 impl java::util::function::BiConsumer for VarValidator {}

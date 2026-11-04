@@ -28,35 +28,35 @@ use java::util::function::Consumer;
 /// <br>All annotations preceding the type will be set on this object, not on the type. JavaParser doesn't know if it
 /// they are applicable to the method or the type.
 /// @author Julio Vilmar Gesser
-pub trait AnnotationMemberDeclaration: com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
+pub trait AnnotationMemberDeclaration: crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 	fn get_default_value(&self) -> java::util::Optional;
 	/// Return the modifiers of this member declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type;
-	fn remove_default_value(&mut self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn get_type(&self) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn remove_default_value(&mut self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
 	/// Sets the default value
 	/// @param defaultValue the default value, can be null
 	/// @return this, the AnnotationMemberDeclaration
-	fn set_default_value(&mut self, default_value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
-	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration;
+	fn set_default_value(&mut self, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration;
 }
 
 pub struct AnnotationMemberDeclaration {
-	modifiers: com::github::javaparser::ast::node_list::NodeList,
-	r#type: com::github::javaparser::ast::type::type::Type,
-	name: com::github::javaparser::ast::expr::simple_name::SimpleName,
-	default_value: com::github::javaparser::ast::expr::expression::Expression,
+	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
+	r#type: crate::com::github::javaparser::ast::type::type::Type,
+	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
+	default_value: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 
-impl com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -169,7 +169,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -187,7 +187,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -231,7 +231,7 @@ impl com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -250,14 +250,14 @@ impl com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration { self.accept(CloneVisitor::new(), null) as AnnotationMemberDeclaration }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel { JavaParserMetaModel::annotationMemberDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration { self.accept(CloneVisitor::new(), null) as AnnotationMemberDeclaration }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel { JavaParserMetaModel::annotationMemberDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -348,13 +348,13 @@ impl com::github::javaparser::ast::node::Node for AnnotationMemberDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for AnnotationMemberDeclaration {
+impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration for AnnotationMemberDeclaration {
 	fn get_annotations(&self)nullnull
 	fn set_annotations(&mut self, annotations: null)nullnull
 	fn is_annotation_declaration(&self)nullnull
 	fn as_annotation_declaration(&self)nullnull
 	fn is_annotation_member_declaration(&self) -> bool { true }
-	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration { self }
+	fn as_annotation_member_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration { self }
 	fn is_callable_declaration(&self)nullnull
 	fn as_callable_declaration(&self)nullnull
 	fn is_class_or_interface_declaration(&self)nullnull
@@ -405,21 +405,21 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for A
 	fn to_compact_constructor_declaration(&self)nullnull
 }
 
-impl com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration for AnnotationMemberDeclaration {
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+impl crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration for AnnotationMemberDeclaration {
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_default_value(&self) -> java::util::Optional { Optional::ofNullable(self.default_value) }
 	/// Return the modifiers of this member declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList { self.modifiers }
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
-	fn get_type(&self) -> com::github::javaparser::ast::type::type::Type { self.r#type }
-	fn remove_default_value(&mut self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration { self.set_default_value(null as Expression) }
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.modifiers }
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
+	fn get_type(&self) -> crate::com::github::javaparser::ast::type::type::Type { self.r#type }
+	fn remove_default_value(&mut self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration { self.set_default_value(null as Expression) }
 	/// Sets the default value
 	/// @param defaultValue the default value, can be null
 	/// @return this, the AnnotationMemberDeclaration
-	fn set_default_value(&mut self, default_value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+	fn set_default_value(&mut self, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
 		if default_value == self.defaultValue {
 			return self;
 		}
@@ -431,8 +431,8 @@ impl com::github::javaparser::ast::body::annotation_member_declaration::Annotati
 		self.set_as_parent_node_of(default_value);
 		return self;
 	}
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
 		if modifiers == self.modifiers {
 			return self;
 		}
@@ -444,8 +444,8 @@ impl com::github::javaparser::ast::body::annotation_member_declaration::Annotati
 		self.set_as_parent_node_of(modifiers);
 		return self;
 	}
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self;
 		}
@@ -457,8 +457,8 @@ impl com::github::javaparser::ast::body::annotation_member_declaration::Annotati
 		self.set_as_parent_node_of(name);
 		return self;
 	}
-	fn set_type(&mut self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
 		if r#type == self.type {
 			return self;
 		}
@@ -470,23 +470,23 @@ impl com::github::javaparser::ast::body::annotation_member_declaration::Annotati
 		self.set_as_parent_node_of(r#type);
 		return self;
 	}
-	fn resolve(&self) -> com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationMemberDeclaration.class) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedAnnotationMemberDeclaration.class) }
 }
 
 impl AnnotationMemberDeclaration {
-	pub fn new() -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+	pub fn new() -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
 		this(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new(), null);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &java::lang::String, default_value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &java::lang::String, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
 		this(null, modifiers, NodeList::new(), r#type, SimpleName::new(name), default_value);
 	}
 
-	pub fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, default_value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
 		this(null, modifiers, annotations, r#type, name, default_value);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, r#type: &com::github::javaparser::ast::type::type::Type, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, default_value: &com::github::javaparser::ast::expr::expression::Expression) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::type::type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
 		super(token_range, annotations);
 		self.set_modifiers(modifiers);
 		self.set_type(r#type);
@@ -496,32 +496,32 @@ impl AnnotationMemberDeclaration {
 	}
 }
 
-impl com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_type::NodeWithType for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_type::NodeWithType for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::resolution::resolvable::Resolvable for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::resolution::resolvable::Resolvable for AnnotationMemberDeclaration {}
 
 impl java::lang::Cloneable for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::has_parent_node::HasParentNode for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::has_parent_node::HasParentNode for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::observer::observable::Observable for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::observer::observable::Observable for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for AnnotationMemberDeclaration {}
 
-impl com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for AnnotationMemberDeclaration {}
+impl crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for AnnotationMemberDeclaration {}

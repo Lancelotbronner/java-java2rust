@@ -3,12 +3,12 @@ use crate::com::github::javaparser::ast::stmt::BlockStmt;
 use crate::com::github::javaparser::ast::stmt::EmptyStmt;
 use crate::com::github::javaparser::ast::stmt::Statement;
 
-pub trait NodeWithBody<N: com::github::javaparser::ast::node::Node> {
-	fn get_body(&self) -> com::github::javaparser::ast::stmt::statement::Statement;
+pub trait NodeWithBody<N: crate::com::github::javaparser::ast::node::Node> {
+	fn get_body(&self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;
 
-	fn set_body(&self, body: &com::github::javaparser::ast::stmt::statement::Statement) -> N;
+	fn set_body(&self, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> N;
 
-	fn create_block_statement_as_body(&self) -> com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
+	fn create_block_statement_as_body(&self) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
 		let b: BlockStmt = BlockStmt::new();
 		self.set_body(b);
 		return b;

@@ -21,28 +21,28 @@ use java::util::Optional;
 use java::util::function::Consumer;
 
 /// Represents a declaration which is callable eg. a method or a constructor.
-pub trait CallableDeclaration: com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
+pub trait CallableDeclaration: crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
 	/// Return the modifiers of this member declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> T;
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName;
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> T;
-	fn get_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_parameters(&mut self, parameters: &com::github::javaparser::ast::node_list::NodeList) -> T;
-	fn get_thrown_exceptions(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_thrown_exceptions(&mut self, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList) -> T;
-	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList;
-	fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> T;
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> T;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> T;
+	fn get_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_parameters(&mut self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> T;
+	fn get_thrown_exceptions(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_thrown_exceptions(&mut self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> T;
+	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList;
+	fn set_type_parameters(&mut self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> T;
 	fn append_throws_if_requested(&self, including_throws: bool) -> java::lang::String;
-	fn get_signature(&self) -> com::github::javaparser::ast::body::callable_declaration::Signature;
-	fn strip_annotations(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type;
-	fn strip_generics(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type;
-	fn get_type_with_varargs_as_array(&self, p: &com::github::javaparser::ast::body::parameter::Parameter) -> com::github::javaparser::ast::type::type::Type;
+	fn get_signature(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::Signature;
+	fn strip_annotations(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn strip_generics(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::type::type::Type;
+	fn get_type_with_varargs_as_array(&self, p: &crate::com::github::javaparser::ast::body::parameter::Parameter) -> crate::com::github::javaparser::ast::type::type::Type;
 	fn get_receiver_parameter(&self) -> java::util::Optional;
-	fn set_receiver_parameter(&mut self, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> T;
-	fn remove_receiver_parameter(&mut self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration;
+	fn set_receiver_parameter(&mut self, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> T;
+	fn remove_receiver_parameter(&mut self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration;
 	/*
 	     * Returns true if the method has a variable number of arguments
 	     */
@@ -54,16 +54,16 @@ pub trait CallableDeclaration: com::github::javaparser::ast::body::body_declarat
 }
 
 pub struct CallableDeclaration<T> {
-	annotations: com::github::javaparser::ast::node_list::NodeList,
-	modifiers: com::github::javaparser::ast::node_list::NodeList,
-	type_parameters: com::github::javaparser::ast::node_list::NodeList,
-	name: com::github::javaparser::ast::expr::simple_name::SimpleName,
-	parameters: com::github::javaparser::ast::node_list::NodeList,
-	thrown_exceptions: com::github::javaparser::ast::node_list::NodeList,
-	receiver_parameter: com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
+	type_parameters: crate::com::github::javaparser::ast::node_list::NodeList,
+	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
+	parameters: crate::com::github::javaparser::ast::node_list::NodeList,
+	thrown_exceptions: crate::com::github::javaparser::ast::node_list::NodeList,
+	receiver_parameter: crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter,
 }
 
-impl com::github::javaparser::ast::node::Node for CallableDeclaration {
+impl crate::com::github::javaparser::ast::node::Node for CallableDeclaration {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -176,7 +176,7 @@ impl com::github::javaparser::ast::node::Node for CallableDeclaration {
 	/// Remove data by key.
 	/// @see DataKey
 	fn remove_data(&self, key: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -212,7 +212,7 @@ impl com::github::javaparser::ast::node::Node for CallableDeclaration {
 		}
 		return super.remove(node);
 	}
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -270,7 +270,7 @@ impl com::github::javaparser::ast::node::Node for CallableDeclaration {
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
 	fn register_for_subtree(&self, observer: null)nullnull
 	fn is_registered(&self, observer: null)nullnull
-	fn remove(&mut self, node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -307,14 +307,14 @@ impl com::github::javaparser::ast::node::Node for CallableDeclaration {
 		return super.remove(node);
 	}
 	fn remove_comment(&mut self)nullnull
-	fn clone(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self.accept(CloneVisitor::new(), null) as CallableDeclaration<?> }
-	fn get_meta_model(&self) -> com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel { JavaParserMetaModel::callableDeclarationMetaModel }
+	fn clone(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self.accept(CloneVisitor::new(), null) as CallableDeclaration<?> }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel { JavaParserMetaModel::callableDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self)nullnull
 	/// Used by the parser to flag unparsable nodes.
 	fn set_parsed(&mut self, parsed: null)nullnull
-	fn replace(&mut self, node: &com::github::javaparser::ast::node::Node, replacement_node: &com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -419,10 +419,10 @@ impl com::github::javaparser::ast::node::Node for CallableDeclaration {
 	fn in_phantom_node(&self, node: null, levels: null)nullnull
 }
 
-impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for CallableDeclaration {
-	fn get_annotations(&self) -> com::github::javaparser::ast::node_list::NodeList { self.annotations }
-	fn set_annotations(&mut self, annotations: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
+impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration for CallableDeclaration {
+	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.annotations }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(annotations)?;
 		if annotations == self.annotations {
 			return self as T;
 		}
@@ -435,50 +435,50 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for C
 		return self as T;
 	}
 	fn is_annotation_declaration(&self) -> bool { false }
-	fn as_annotation_declaration(&self) -> com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_annotation_member_declaration(&self) -> bool { false }
-	fn as_annotation_member_declaration(&self) -> com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_annotation_member_declaration(&self) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationMemberDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_callable_declaration(&self) -> bool { true }
-	fn as_callable_declaration(&self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self }
+	fn as_callable_declaration(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self }
 	fn is_class_or_interface_declaration(&self) -> bool { false }
-	fn as_class_or_interface_declaration(&self) -> com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_class_or_interface_declaration(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassOrInterfaceDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_constructor_declaration(&self) -> bool { false }
-	fn as_constructor_declaration(&self) -> com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_compact_constructor_declaration(&self) -> bool { false }
-	fn as_compact_constructor_declaration(&self) -> com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_compact_constructor_declaration(&self) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CompactConstructorDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_constant_declaration(&self) -> bool { false }
-	fn as_enum_constant_declaration(&self) -> com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_constant_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumConstantDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enum_declaration(&self) -> bool { false }
-	fn as_enum_declaration(&self) -> com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_enum_declaration(&self) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnumDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_field_declaration(&self) -> bool { false }
-	fn as_field_declaration(&self) -> com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_field_declaration(&self) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_initializer_declaration(&self) -> bool { false }
-	fn as_initializer_declaration(&self) -> com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_initializer_declaration(&self) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InitializerDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_declaration(&self) -> bool { false }
-	fn as_method_declaration(&self) -> com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_method_declaration(&self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_declaration(&self) -> bool { false }
-	fn as_type_declaration(&self) -> com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_type_declaration(&self) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn if_annotation_declaration(&self, action: &java::util::function::Consumer) {}
 	fn if_annotation_member_declaration(&self, action: &java::util::function::Consumer) {}
@@ -505,20 +505,20 @@ impl com::github::javaparser::ast::body::body_declaration::BodyDeclaration for C
 	fn to_method_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_type_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn is_record_declaration(&self) -> bool { false }
-	fn as_record_declaration(&self) -> com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		return Err(IllegalStateException::new(&com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
+	fn as_record_declaration(&self) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
+		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordDeclaration, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn to_record_declaration(&self) -> java::util::Optional { Optional::empty() }
 	fn to_compact_constructor_declaration(&self) -> java::util::Optional { Optional::empty() }
 }
 
-impl com::github::javaparser::ast::body::callable_declaration::CallableDeclaration for CallableDeclaration {
+impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration for CallableDeclaration {
 	/// Return the modifiers of this member declaration.
 	/// @return modifiers
 	/// @see Modifier
-	fn get_modifiers(&self) -> com::github::javaparser::ast::node_list::NodeList { self.modifiers }
-	fn set_modifiers(&mut self, modifiers: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
+	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.modifiers }
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?;
 		if modifiers == self.modifiers {
 			return self as T;
 		}
@@ -530,9 +530,9 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		self.set_as_parent_node_of(modifiers);
 		return self as T;
 	}
-	fn get_name(&self) -> com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
-	fn set_name(&mut self, name: &com::github::javaparser::ast::expr::simple_name::SimpleName) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
+	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.name }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?;
 		if name == self.name {
 			return self as T;
 		}
@@ -544,9 +544,9 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		self.set_as_parent_node_of(name);
 		return self as T;
 	}
-	fn get_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList { self.parameters }
-	fn set_parameters(&mut self, parameters: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(parameters)?;
+	fn get_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.parameters }
+	fn set_parameters(&mut self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(parameters)?;
 		if parameters == self.parameters {
 			return self as T;
 		}
@@ -558,9 +558,9 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		self.set_as_parent_node_of(parameters);
 		return self as T;
 	}
-	fn get_thrown_exceptions(&self) -> com::github::javaparser::ast::node_list::NodeList { self.thrown_exceptions }
-	fn set_thrown_exceptions(&mut self, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(thrown_exceptions)?;
+	fn get_thrown_exceptions(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.thrown_exceptions }
+	fn set_thrown_exceptions(&mut self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(thrown_exceptions)?;
 		if thrown_exceptions == self.thrownExceptions {
 			return self as T;
 		}
@@ -572,9 +572,9 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		self.set_as_parent_node_of(thrown_exceptions);
 		return self as T;
 	}
-	fn get_type_parameters(&self) -> com::github::javaparser::ast::node_list::NodeList { self.type_parameters }
-	fn set_type_parameters(&mut self, type_parameters: &com::github::javaparser::ast::node_list::NodeList) -> T {
-		com::github::javaparser::utils::utils::Utils::assert_not_null(type_parameters)?;
+	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.type_parameters }
+	fn set_type_parameters(&mut self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> T {
+		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(type_parameters)?;
 		if type_parameters == self.typeParameters {
 			return self as T;
 		}
@@ -602,20 +602,20 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		}
 		return sb.toString();
 	}
-	fn get_signature(&self) -> com::github::javaparser::ast::body::callable_declaration::Signature { Signature::new(&self.get_name().get_identifier(), &self.get_parameters().stream().map(self::getTypeWithVarargsAsArray).map(self::stripGenerics).map(self::stripAnnotations).collect(&java::util::stream::Collectors::toList())) }
-	fn strip_annotations(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type {
+	fn get_signature(&self) -> crate::com::github::javaparser::ast::body::callable_declaration::Signature { Signature::new(&self.get_name().get_identifier(), &self.get_parameters().stream().map(self::getTypeWithVarargsAsArray).map(self::stripGenerics).map(self::stripAnnotations).collect(&java::util::stream::Collectors::toList())) }
+	fn strip_annotations(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::type::type::Type {
 		if r#type instanceof NodeWithAnnotations {
 			(r#type as NodeWithAnnotations).set_annotations(NodeList::new());
 		}
 		return r#type;
 	}
-	fn strip_generics(&self, r#type: &com::github::javaparser::ast::type::type::Type) -> com::github::javaparser::ast::type::type::Type {
+	fn strip_generics(&self, r#type: &crate::com::github::javaparser::ast::type::type::Type) -> crate::com::github::javaparser::ast::type::type::Type {
 		if r#type instanceof NodeWithTypeArguments {
 			(r#type as NodeWithTypeArguments).set_type_arguments(null as NodeList<Type>);
 		}
 		return r#type;
 	}
-	fn get_type_with_varargs_as_array(&self, p: &com::github::javaparser::ast::body::parameter::Parameter) -> com::github::javaparser::ast::type::type::Type {
+	fn get_type_with_varargs_as_array(&self, p: &crate::com::github::javaparser::ast::body::parameter::Parameter) -> crate::com::github::javaparser::ast::type::type::Type {
 		/*  A signature includes the varargs ellipsis.
 	        This is a field on parameter which we lose when we only get the type,
 	        so we represent it as an additional [] on the type. */ 
@@ -626,7 +626,7 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		return t;
 	}
 	fn get_receiver_parameter(&self) -> java::util::Optional { Optional::ofNullable(self.receiver_parameter) }
-	fn set_receiver_parameter(&mut self, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> T {
+	fn set_receiver_parameter(&mut self, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> T {
 		if receiver_parameter == self.receiverParameter {
 			return self as T;
 		}
@@ -638,7 +638,7 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 		self.set_as_parent_node_of(receiver_parameter);
 		return self as T;
 	}
-	fn remove_receiver_parameter(&mut self) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self.set_receiver_parameter(null as ReceiverParameter) }
+	fn remove_receiver_parameter(&mut self) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration { self.set_receiver_parameter(null as ReceiverParameter) }
 	/*
 	     * Returns true if the method has a variable number of arguments
 	     */
@@ -650,11 +650,11 @@ impl com::github::javaparser::ast::body::callable_declaration::CallableDeclarati
 }
 
 impl<T> CallableDeclaration {
-	fn new(modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+	fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
 		this(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
 	}
 
-	pub fn new(token_range: &com::github::javaparser::token_range::TokenRange, modifiers: &com::github::javaparser::ast::node_list::NodeList, annotations: &com::github::javaparser::ast::node_list::NodeList, type_parameters: &com::github::javaparser::ast::node_list::NodeList, name: &com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
 		super(token_range, annotations);
 		self.set_modifiers(modifiers);
 		self.set_type_parameters(type_parameters);
@@ -666,61 +666,61 @@ impl<T> CallableDeclaration {
 	}
 }
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_access_modifiers::NodeWithAccessModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_public_modifier::NodeWithPublicModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_private_modifier::NodeWithPrivateModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_protected_modifier::NodeWithProtectedModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_declaration::NodeWithDeclaration for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_declaration::NodeWithDeclaration for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_parameters::NodeWithParameters for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_parameters::NodeWithParameters for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_thrown_exceptions::NodeWithThrownExceptions for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_thrown_exceptions::NodeWithThrownExceptions for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_javadoc::NodeWithJavadoc for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_abstract_modifier::NodeWithAbstractModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_static_modifier::NodeWithStaticModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_final_modifier::NodeWithFinalModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::modifiers::node_with_strictfp_modifier::NodeWithStrictfpModifier for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers for CallableDeclaration<T> {}
 
 impl<T> java::lang::Cloneable for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::has_parent_node::HasParentNode for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::has_parent_node::HasParentNode for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::observer::observable::Observable for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::observer::observable::Observable for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::visitor::visitable::Visitable for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::visitor::visitable::Visitable for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for CallableDeclaration<T> {}
 
-impl<T> com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for CallableDeclaration<T> {}
+impl<T> crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations for CallableDeclaration<T> {}
 
 /// A method or constructor signature.
 /// <p/>Note that since JavaParser has no real knowledge of types - only the text found in the source file - using
@@ -731,7 +731,7 @@ pub struct Signature {
 }
 
 impl Signature {
-	fn new(name: &java::lang::String, parameter_types: &java::util::List) -> com::github::javaparser::ast::body::callable_declaration::Signature {
+	fn new(name: &java::lang::String, parameter_types: &java::util::List) -> crate::com::github::javaparser::ast::body::callable_declaration::Signature {
 		self.name = name;
 		self.parameterTypes = parameter_types;
 	}
@@ -768,7 +768,7 @@ impl Signature {
 	}
 
 	pub fn as_string(&self) -> java::lang::String {
-		return self.parameter_types.stream().map(Type::asString).collect(&java::util::stream::Collectors::joining(", ", format!("{a0 = self.name}("), ")"));
+		return self.parameter_types.stream().map(Type::asString).collect(&java::util::stream::Collectors::joining(", ", self.name + "(", ")"));
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

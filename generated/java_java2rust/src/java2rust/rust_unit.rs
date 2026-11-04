@@ -10,27 +10,27 @@ use java::nio::file::Path;
 use java::util::StringJoiner;
 
 pub struct RustUnit {
-	jar: java2rust::rust_jar::RustJar,
+	jar: crate::java2rust::rust_jar::RustJar,
 	path: java::nio::file::Path,
-	pkg: java2rust::rust_package::RustPackage,
-	java: com::github::javaparser::parse_result::ParseResult,
+	pkg: crate::java2rust::rust_package::RustPackage,
+	java: javaparser_core::com::github::javaparser::parse_result::ParseResult,
 	source: java::lang::String,
 }
 
 impl RustUnit {
-	pub fn new(jar: &java2rust::rust_jar::RustJar, pkg: &java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.io.IOException) */ -> crate::java2rust::rust_unit::RustUnit {
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
 		this(jar, path, pkg, &parser.parse(path)?);
 	}
 
-	pub fn new(jar: &java2rust::rust_jar::RustJar, path: &java::nio::file::Path, pkg: &java2rust::rust_package::RustPackage, java: &com::github::javaparser::parse_result::ParseResult) -> java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage, java: &javaparser_core::com::github::javaparser::parse_result::ParseResult) -> crate::java2rust::rust_unit::RustUnit {
 		self.jar = jar;
 		self.path = path;
 		self.pkg = pkg;
 		self.java = java;
 	}
 
-	pub fn preanalyze(&self, transpiler: &java2rust::java_transpiler::JavaTranspiler) {
+	pub fn preanalyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		if self.java.get_result().isEmpty() {
 			return;
 		}

@@ -4,21 +4,21 @@ use java::util::Optional;
 
 /// The range of tokens covered by this node.
 pub struct TokenRange {
-	begin: com::github::javaparser::java_token::JavaToken,
-	end: com::github::javaparser::java_token::JavaToken,
+	begin: crate::com::github::javaparser::java_token::JavaToken,
+	end: crate::com::github::javaparser::java_token::JavaToken,
 }
 
 impl TokenRange {
-	pub fn new(begin: &com::github::javaparser::java_token::JavaToken, end: &com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> com::github::javaparser::token_range::TokenRange {
-		self.begin = com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?;
-		self.end = com::github::javaparser::utils::utils::Utils::assert_not_null(end)?;
+	pub fn new(begin: &crate::com::github::javaparser::java_token::JavaToken, end: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::token_range::TokenRange {
+		self.begin = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?;
+		self.end = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(end)?;
 	}
 
-	pub fn get_begin(&self) -> com::github::javaparser::java_token::JavaToken {
+	pub fn get_begin(&self) -> crate::com::github::javaparser::java_token::JavaToken {
 		return self.begin;
 	}
 
-	pub fn get_end(&self) -> com::github::javaparser::java_token::JavaToken {
+	pub fn get_end(&self) -> crate::com::github::javaparser::java_token::JavaToken {
 		return self.end;
 	}
 
@@ -29,12 +29,12 @@ impl TokenRange {
 		return Optional::empty();
 	}
 
-	pub fn with_begin(&self, begin: &com::github::javaparser::java_token::JavaToken) -> com::github::javaparser::token_range::TokenRange {
-		return TokenRange::new(&com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?, self.end);
+	pub fn with_begin(&self, begin: &crate::com::github::javaparser::java_token::JavaToken) -> crate::com::github::javaparser::token_range::TokenRange {
+		return TokenRange::new(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?, self.end);
 	}
 
-	pub fn with_end(&self, end: &com::github::javaparser::java_token::JavaToken) -> com::github::javaparser::token_range::TokenRange {
-		return TokenRange::new(self.begin, &com::github::javaparser::utils::utils::Utils::assert_not_null(end)?);
+	pub fn with_end(&self, end: &crate::com::github::javaparser::java_token::JavaToken) -> crate::com::github::javaparser::token_range::TokenRange {
+		return TokenRange::new(self.begin, &crate::com::github::javaparser::utils::utils::Utils::assert_not_null(end)?);
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -52,7 +52,7 @@ impl TokenRange {
 
 impl java::lang::Iterable for TokenRange {}
 
-pub static INVALID: com::github::javaparser::token_range::TokenRange = TokenRange::new(JavaToken::com::github::javaparser::java_token::JavaToken::INVALID, JavaToken::com::github::javaparser::java_token::JavaToken::INVALID);
+pub static INVALID: crate::com::github::javaparser::token_range::TokenRange = TokenRange::new(JavaToken::crate::com::github::javaparser::java_token::JavaToken::INVALID, JavaToken::crate::com::github::javaparser::java_token::JavaToken::INVALID);
 
 struct Anon;
 
@@ -61,7 +61,7 @@ impl Anon {
 		return has_next;
 	}
 
-	pub fn next(&self) -> com::github::javaparser::java_token::JavaToken {
+	pub fn next(&self) -> crate::com::github::javaparser::java_token::JavaToken {
 		let retval: JavaToken = current;
 		if current == null {
 			return Err(IllegalStateException::new("Attempting to move past end of range."));

@@ -12,12 +12,12 @@ use java::util::stream::Collectors;
 /// by using another equals and hashcode visitor for those methods.
 pub struct VisitorSet<N> {
 	inner_set: java::util::Set,
-	hashcode_visitor: com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
-	equals_visitor: com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
+	hashcode_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
+	equals_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 }
 
 impl<N> VisitorSet {
-	pub fn new(hashcode_visitor: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> com::github::javaparser::utils::visitor_set::VisitorSet {
+	pub fn new(hashcode_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> crate::com::github::javaparser::utils::visitor_set::VisitorSet {
 		self.hashcodeVisitor = hashcode_visitor;
 		self.equalsVisitor = equals_visitor;
 	}
@@ -126,15 +126,15 @@ struct EqualsHashcodeOverridingFacade {
 }
 
 impl EqualsHashcodeOverridingFacade {
-	fn new(overridden: N) -> com::github::javaparser::utils::visitor_set::EqualsHashcodeOverridingFacade {
+	fn new(overridden: N) -> crate::com::github::javaparser::utils::visitor_set::EqualsHashcodeOverridingFacade {
 		self.overridden = overridden;
 	}
 
-	pub fn accept<R, A>(&self, v: &com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
+	pub fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
 		return Err(AssertionError::new());
 	}
 
-	pub fn accept<A>(&self, v: &com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) /* thrown(java.lang.AssertionError) */ {
+	pub fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) /* thrown(java.lang.AssertionError) */ {
 		return Err(AssertionError::new());
 	}
 
@@ -150,4 +150,4 @@ impl EqualsHashcodeOverridingFacade {
 	}
 }
 
-impl com::github::javaparser::ast::visitor::visitable::Visitable for EqualsHashcodeOverridingFacade {}
+impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for EqualsHashcodeOverridingFacade {}
