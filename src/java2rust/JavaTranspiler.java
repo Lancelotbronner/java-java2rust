@@ -86,6 +86,9 @@ public final class JavaTranspiler {
 	}
 
 	public void addSourceZip(String id, String name, Path path) throws IOException {
+		// A unit inside the jar is addressed as <jar path>/<entry>; the log shortens it to
+		// <jar file name>/<entry> (see {@link Diagnostics.sourceRoot}).
+		diagnostics.sourceRoot(path);
 		SourceZip zip = new SourceZip(path, StaticJavaParser.getParserConfiguration());
 		SourceZipTypeSolver solver = new SourceZipTypeSolver(zip);
 		solvers.add(solver);
@@ -116,6 +119,7 @@ public final class JavaTranspiler {
 		addJar(jar);
 		if (directories.contains(src))
 			return;
+		diagnostics.sourceRoot(input.toPath());
 		if (!addItem(src, src, jar, jar.lib))
 			return;
 		System.out.printf("\tParsed %s source files%n", jar.units.size());

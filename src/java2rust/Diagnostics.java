@@ -11,6 +11,8 @@ import com.github.javaparser.resolution.MethodAmbiguityException;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 
 import org.jspecify.annotations.Nullable;
@@ -35,6 +37,41 @@ public final class Diagnostics {
 	/// Every message produced by this run, deduplicated by its printed form,
 	/// in first-seen order.
 	private final Set<String> seen = new LinkedHashSet<>();
+
+	/// Roots that printed source paths are made relative to, in registration order.
+	/// A whole user path — `/Users/<name>/.m2/repository/info/picocli/picocli/4.7.7/…` —
+	/// states nothing a reader can act on and pushes the message itself off the line.
+	private final List<Path> roots = new ArrayList<>();
+
+	/// Registers where a `--sources` entry or a sources jar was read from, so a
+	/// diagnostic about a unit under it names that unit relative to the root:
+	/// `src/java2rust/RustCalls.java` for a source directory, `picocli-4.7.7-sources.jar/picocli/CommandLine.java`
+	/// for a jar entry — the jar's own file name is what identifies the dependency, the
+	/// repository layout above it is not information.
+	public void sourceRoot(final Path root) {
+		roots.add(root);
+	}
+
+	/// `file` as a diagnostic prints it: the subpath under the longest registered root
+	/// that contains it — prefixed with that root's own file name when the root is a jar
+	/// entry, since the entry alone would not say which dependency it came from — or the
+	/// path unchanged when no root matches (a unit parsed from a string, for one).
+	public String display(final Path file) {
+		String path = file.toString();
+		String sub = null;
+		String prefix = null;
+		String jar = "";
+		for (Path root : roots) {
+			String rootPath = root.toString();
+			if (!path.startsWith(rootPath + "/") || (prefix != null && rootPath.length() <= prefix.length()))
+				continue;
+			prefix = rootPath;
+			sub = path.substring(rootPath.length() + 1);
+			String name = root.getFileName().toString();
+			jar = name.endsWith(".jar") ? name + "/" : "";
+		}
+		return sub == null ? path : jar + sub;
+	}
 
 	/// Prints the message to stderr the first time this message is seen; later
 	/// duplicates are recorded but not printed.
@@ -113,13 +150,13 @@ public final class Diagnostics {
 	/// Where a node is, as `<file>:<line>:<col> in <Type>#<member>`; empty when
 	/// neither the file nor the node's range is known, which leaves the message
 	/// with its old, construct-only shape.
-	private static String locate(final @Nullable Node node) {
+	private String locate(final @Nullable Node node) {
 		if (node == null)
 			return "";
 		StringBuilder sb = new StringBuilder();
 		Path file = RustData.unitPath(node);
 		if (file != null)
-			sb.append(file);
+			sb.append(display(file));
 		Range range = node.getRange().orElse(null);
 		if (range != null) {
 			if (!sb.isEmpty())

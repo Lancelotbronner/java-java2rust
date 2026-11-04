@@ -1,26 +1,5 @@
 # Next Tasks
 
-## Feature: Reduce verbosity of stderr.log
-
-Full user paths aren't necessary.
-Maven dependencies can be shortened, they should be relative to their source jar.
-
-```
-// from:
-/Users/lancelot/.m2/repository/info/picocli/picocli/4.7.7/picocli-4.7.7-sources.jar/picocli/CommandLine.java:14934:100
-// to:
-picocli-4.7.7-sources.jar/picocli/CommandLine.java:14934:100
-```
-
-Source dependencies can be shortened, they should be relative to the `--sources` directory.
-
-```
-// from:
-/Users/lancelot/Developer/Languages/Rust/java-java2rust/src/java2rust/RustCalls.java:21:3
-// to:
-src/java2rust/RustCalls.java:21:3
-```
-
 ## Task: Re-generate `generated`
 
 Delete the `generated` folder and use `mvn -q compile exec:java` to re-generate it.

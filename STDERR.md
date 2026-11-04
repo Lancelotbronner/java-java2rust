@@ -39,11 +39,14 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after positions (2026-11-05, 3 sources) | 1208 | 1208 |
 | corpus with all 4 sources, before the noise fixes | 2751 | 2751 |
 | after the noise fixes (2026-11-05, 4 sources) | 1335 | 1335 |
+| after relative paths (2026-11-05, 4 sources) | 1333 | 1333 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
-1,335 (see the table under "What the current corpus log is"). Better *wording* does not shrink the log: with
-positions on every line, \`Diagnostics.error\`'s dedup is per occurrence, so a category keeps one line per node.
+1,335 and quick win 11 to 1,333 (see the table under "What the current corpus log is"). Better *wording* does not
+shrink the log: with positions on every line, `Diagnostics.error`'s dedup is per occurrence, so a category keeps one line
+per node. Shortening that line's prefix (11) changes the dedup key rather than the set of reports, so category counts
+shift by a few lines while the total barely moves.
 
 9033 of those 9532 lines were not messages at all: javaparser's resolution exceptions embed whole node
 dumps, so one diagnostic ran to hundreds of lines (`}`, `*`, `typeSolver=…`, `if (array == null) {` were the
@@ -123,30 +126,42 @@ most frequent "lines" in the old log.
     `UnsupportedOperationException: Unknown node type: ObjectCreationExpr` — so a reader can tell a solver refusal
     from an unbound name. Covered by `diagnosticsLabelAThrowableWithoutAMessage` (now expects `IllegalStateException:
     bad state`), `diagnosticsKeepTheKindOfASolverNameDump`.
+11. **A diagnostic's path is relative to where its unit was read from.** The position prefix led with the absolute
+    file — `/Users/…/java-java2rust/src/java2rust/RustCalls.java:21:3`, and for a jar entry the whole `~/.m2`
+    chain (`/Users/…/.m2/repository/info/picocli/picocli/4.7.7/picocli-4.7.7-sources.jar/picocli/CommandLine.java:14934:100`):
+    175 characters of path per line on average, in a log whose messages are cut at 400. `JavaTranspiler.addSourceDirectory`
+    and `addSourceZip` now register the root that read the unit (`Diagnostics.sourceRoot`) and `Diagnostics.display`
+    prints the path relative to the longest matching root, keeping a jar's own name in front of its entry: `src/java2rust/RustCalls.java:21:3`, `picocli-4.7.7-sources.jar/picocli/CommandLine.java:14934:100` — 100 characters on average.
+    Nothing stops being reported: the corpus went 1,335 → 1,333 lines, and because ~75 more message characters survive the cut the dedup key changes, so the unresolvable-call category measures 395 → 406 and the ambiguity one 237 → 233. Covered by
+    `DiagnosticsTest.diagnosticsNameAJarEntryRelativeToItsSourcesJar`, and the relative-path assertions in `diagnosticsPointAtTheOffendingNode` and `anUnresolvableStaticFieldTypeIsReportedNotFatal`.
 
 > Better *wording* does not shorten the log: with positions on every line, `Diagnostics.error`'s dedup is per
 > occurrence. Quick wins 6-9 removed lines because they stopped *reporting* failures that were already handled or
-> were not failures at all; 10 only made them readable.
+> were not failures at all; 10 made them readable and 11 shorter — 11 moved two lines and re-keyed the dedup without
+> adding or removing a report.
 
 ## What the current corpus log is
 
-> Re-measured on the 1,335-line corpus (4 sources, positions on, quick wins 6-10 applied): counts come from the
-> histogram recipe under "Measuring it". The 2026-11-04 shape (297 categories, `In <node class>:` prefixes) is
-> recorded in the counts table above; the categories below are what the log holds now.
+> Re-measured on the 1,333-line corpus (4 sources, positions on, quick wins 6-11 applied). Each count below is a
+> `grep -c` of the category's message shape with the position prefix stripped first — as in the recipe under
+> "Measuring it" — rather than a row of that recipe's 66-character window: since quick win 11 a category can span
+> several window rows, because more of each message survives `MESSAGE_LIMIT`. Measuring the old 1,335-line log the same
+> way gives the pair of figures quick win 11 quotes. The 2026-11-04 shape (297 categories, `In <node class>:` prefixes)
+> is recorded in the counts table above; the categories below are what the log holds now.
 | lines | message | shape / root cause | status |
 |---|---|---|---|
-| 386 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
+| 406 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
-| 237 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open |
+| 233 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open |
 | 91 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
-| 38 | `Cannot resolve this type '<name>'…` (33 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9) | open |
+| 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9) | open |
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
 | 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper` | corpus gap |
 | 10 | `Unknown identifier (not related to type solving) '<id>'` | the 6 later-declared nested types (see the section) + 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) | open / corpus gap |
 | 25 | `Cannot resolve this call …: UnsupportedOperationException: Unknown node type: ObjectCreationExpr` (18) / `IllegalArgumentException …` (7) | javaparser's facade rejects node kinds it does not model in that position | open |
-| 8 | `Cannot resolve this scoped name '<a.b>' …` | a qualified name the solver cannot bind | open |
+| 9 | `Cannot resolve this scoped name '<a.b>' …` (6 gave up + 3 unknown) | a qualified name the solver cannot bind | open |
 | 5 | `No param with index N. Number of params: N` (3) + `Unable to resolve method reference …` (1) + `The type of a method reference expr depends on the position and its return value` (1) | method-reference arity and inference in the solver | open |
 | 1 | `Cannot resolve the declared type of this static field: the resolution recursed until the stack ran out` | quick win 6's guard: what used to be a fatal crash is now one line | open |
 | 1 | `Cannot analyze this initializer: ClassCastException: class …ObjectCreationExpr cannot be cast to …BodyDeclaration` | see below | open |
@@ -238,7 +253,7 @@ The premise of this section was wrong: javaparser 3.28.2 stores positions by def
 Quick win 5 closes it: every node-bearing site passes the node to `Diagnostics.error(String, Node)`, which prefixes
 `<file>:<line>:<column> in <Type>#<member>: `. The prefixes in the tables above are the pre-change shape; after the
 change the same failure reads, for instance,
-`/…/src/a/A.java:5:13 in A#m: Cannot resolve this call of 'missingCall' (0 argument(s)): the symbol solver gave up: …`.
+`src/a/A.java:5:13 in A#m: Cannot resolve this call of 'missingCall' (0 argument(s)): the symbol solver gave up: …` — quick win 11 then leaves the path relative to the root that read the unit (`picocli-4.7.7-sources.jar/picocli/CommandLine.java:14934:100` for a jar entry).
 Residual: when javaparser writes a whole sentence as the unsolved symbol, `reason` can only quote that sentence —
 it is the solver's wording, not ours, and it still stops short of the reason (see the ambiguity section).
 

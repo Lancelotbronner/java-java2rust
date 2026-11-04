@@ -2,6 +2,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
@@ -97,10 +99,57 @@ public class DiagnosticsTest {
 		assertEquals(1, diagnostics.log().split("\n").length);
 	}
 
+	// A unit read from a Maven -sources.jar has no path a reader can open, so the log
+	// names the jar's own file and the entry inside it: the ~/.m2/repository/<group path>/
+	// <artifact>/<version>/ prefix states nothing actionable and pushes the message off the line.
+	@Test
+	public void diagnosticsNameAJarEntryRelativeToItsSourcesJar() throws Exception {
+		Path dir = Files.createTempDirectory("j2r");
+		Path zip = dir.resolve("probe-1.0-sources.jar");
+		String java = """
+			package a;
+			
+			public class A {
+				void m() { missingCall(); }
+			}
+			""";
+		try (ZipOutputStream entries = new ZipOutputStream(Files.newOutputStream(zip))) {
+			entries.putNextEntry(new ZipEntry("a/A.java"));
+			entries.write(java.getBytes());
+		}
+	
+		JavaTranspiler transpiler = new JavaTranspiler();
+		ParserConfiguration config = new ParserConfiguration();
+		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
+		config.setSymbolResolver(transpiler.solver);
+		StaticJavaParser.setConfiguration(config);
+		transpiler.addSourceZip("probe:probe:1.0", "probe", zip);
+	
+		Path output = dir.resolve("out");
+		PrintStream original = System.err;
+		try {
+			System.setErr(new PrintStream(new ByteArrayOutputStream()));
+			transpiler.preanalyze();
+			transpiler.analyze();
+			transpiler.generate(output);
+		} finally {
+			System.setErr(original);
+		}
+	
+		String log = Files.readString(output.resolve(Diagnostics.LOG_FILE));
+		assertTrue(
+			log.contains("probe-1.0-sources.jar/a/A.java:4:13 in A#m: "),
+			"expected the jar entry named by its own file in " + log);
+		assertTrue(
+			!log.contains(dir.toString()),
+			"expected the repository directory itself not to be printed in " + log);
+	}
 	// A diagnostic about a printed construct says where it came from: the unit's
 	// path, the node's line and column, and the declaration being printed, so it
 	// can be read against the source rather than against the visitor that caught
-	// the exception.
+	// the exception. The path is relative to the `--sources` directory it was read
+	// from: the full user path says nothing a reader can act on and pushes the
+	// message off the line (see {@link Diagnostics.sourceRoot}).
 	@Test
 	public void diagnosticsPointAtTheOffendingNode() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("pos_src");
@@ -113,14 +162,16 @@ public class DiagnosticsTest {
 			}
 			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
-		Path unit = source.resolve("src/a/A.java");
 
 		assertTrue(
-			log.contains(unit + ":4:2 in A: "),
-			"expected the unresolvable field type's position in " + log);
+			log.contains("src/a/A.java:4:2 in A: "),
+			"expected the field type's path relative to its sources directory in " + log);
 		assertTrue(
-			log.contains(unit + ":5:13 in A#m: "),
+			log.contains("src/a/A.java:5:13 in A#m: "),
 			"expected the unresolved call's position and enclosing method in " + log);
+		assertTrue(
+			!log.contains(source.toString()),
+			"expected the sources directory itself not to be printed in " + log);
 	}
 
 	// The solver converts a static field's type recursively and throws when the type or
@@ -140,10 +191,9 @@ public class DiagnosticsTest {
 			"""
 		;
 		String log = logOf(source, java, new ByteArrayOutputStream());
-		Path unit = source.resolve("src/a/A.java");
 
 		assertTrue(
-			log.contains(unit + ":4:30 in A: Cannot resolve the declared type of this static field"),
+			log.contains("src/a/A.java:4:30 in A: Cannot resolve the declared type of this static field"),
 			"expected the static field and its failed type in " + log);
 		long generated =
 			Files.walk(source.resolve("out")).filter((Path entry) -> entry.toString().endsWith("/a/a.rs")).count();
