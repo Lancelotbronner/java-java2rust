@@ -155,9 +155,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -182,9 +182,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -290,9 +290,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -349,9 +349,9 @@ impl ToStringStyle {
 		if array == null {
 			self.append_null_text(buffer, field_name);
 		} else if self.is_full_detail(full_detail) {
-			.append_detail(buffer, field_name, array);
+			self.append_detail(buffer, field_name, array);
 		} else {
-			.append_summary(buffer, field_name, array);
+			self.append_summary(buffer, field_name, array);
 		}
 		self.append_field_end(buffer, field_name);
 	}
@@ -712,29 +712,29 @@ impl ToStringStyle {
 				if detail {
 					self.append_detail(buffer, field_name, value as [i64; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i64; _]);
+					self.append_summary(buffer, field_name, value as [i64; _]);
 				}
 			} else if value instanceof [i32; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i32; _]);
+					self.append_detail(buffer, field_name, value as [i32; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [i32; _]);
 				}
 			} else if value instanceof [i16; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i16; _]);
+					self.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i16; _]);
+					self.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [i8; _]);
+					self.append_detail(buffer, field_name, value as [i8; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i8; _]);
+					self.append_summary(buffer, field_name, value as [i8; _]);
 				}
 			} else if value instanceof [char; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [char; _]);
+					self.append_detail(buffer, field_name, value as [char; _]);
 				} else {
 					self.append_summary(buffer, field_name, value as [char; _]);
 				}
@@ -748,7 +748,7 @@ impl ToStringStyle {
 				if detail {
 					self.append_detail(buffer, field_name, value as [f32; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [f32; _]);
+					self.append_summary(buffer, field_name, value as [f32; _]);
 				}
 			} else if value instanceof [bool; _] {
 				if detail {

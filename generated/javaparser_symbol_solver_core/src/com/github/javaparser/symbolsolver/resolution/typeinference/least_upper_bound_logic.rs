@@ -98,7 +98,7 @@ impl LeastUpperBoundLogic {
 		//
 		// In our running example, the only generic element of MEC is List, and Relevant(List) = { List<String>,
 		// List<Object> }.
-		let relevant_parameterizations: Multimap<ResolvedType, ResolvedType> = .relevant_parameterizations(minimal_erased_candidates, supertypes);
+		let relevant_parameterizations: Multimap<ResolvedType, ResolvedType> = self.relevant_parameterizations(minimal_erased_candidates, supertypes);
 		// We will now seek to find a type argument for List that contains (§4.5.1) both String and Object.
 		//
 		// This is done by means of the least containing parameterization (lcp) operation defined below.

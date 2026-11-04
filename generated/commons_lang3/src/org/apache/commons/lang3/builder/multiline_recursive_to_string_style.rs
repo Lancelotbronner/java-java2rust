@@ -458,7 +458,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				if detail {
 					self.append_detail(buffer, field_name, value as [i64; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i64; _]);
+					self.append_summary(buffer, field_name, value as [i64; _]);
 				}
 			} else if value instanceof [i32; _] {
 				if detail {
@@ -470,7 +470,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				if detail {
 					self.append_detail(buffer, field_name, value as [i16; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [i16; _]);
+					self.append_summary(buffer, field_name, value as [i16; _]);
 				}
 			} else if value instanceof [i8; _] {
 				if detail {
@@ -480,9 +480,9 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 				}
 			} else if value instanceof [char; _] {
 				if detail {
-					.append_detail(buffer, field_name, value as [char; _]);
+					self.append_detail(buffer, field_name, value as [char; _]);
 				} else {
-					.append_summary(buffer, field_name, value as [char; _]);
+					self.append_summary(buffer, field_name, value as [char; _]);
 				}
 			} else if value instanceof [f64; _] {
 				if detail {

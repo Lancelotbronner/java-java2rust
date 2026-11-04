@@ -339,6 +339,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 	}
 
+	/// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
+	/// the same description a resolved static call gets from
+	/// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
+	/// nothing registered to describe (an anonymous class with no id).
+	private @Nullable String typeReceiver(@Nullable RustItem owner) {
+		if (owner == null)
+			return null;
+		if (owner.resolved != null)
+			return transpiler.typeMapper.describe(owner.resolved);
+		return transpiler.registry.nameOf(owner.id());
+	}
+
 	/// Prints a non-type call scope (receiver) through its normal visitor
 	/// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
 	/// print unchanged. Type scopes (static calls) use printTypeScope instead.
@@ -831,6 +843,24 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					}
 				} catch (Throwable _) {
 					// The scope does not resolve either: leave the call as it printed.
+				}
+			else
+				// No scope at all: the receiver comes from the member the call sits in - a static
+				// one calls its declaring type (the D-PATH path a resolved static call reads off
+				// `resolved.declaringType()`), an instance one calls through `self.`. The declaring
+				// class is the method's own item, not the struct being printed: an `impl <super> for
+				// <sub>` re-render moves `self`, not where a static method lives. With neither,
+				// print the call bare - a stray `.member(...)` is what this fallback left.
+				if (method == null)
+					access = "";
+				else {
+					staticCall = method.isStatic();
+					scope = staticCall ? typeReceiver(method.item()) : "self";
+					if (scope == null) {
+						staticCall = false;
+						access = "";
+					} else
+						access = staticCall ? "::" : ".";
 				}
 		}
 

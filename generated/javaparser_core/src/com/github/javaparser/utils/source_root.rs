@@ -133,7 +133,7 @@ impl SourceRoot {
 			if !attrs.is_directory() && file.to_string().ends_with(".java") {
 				let relative: Path = self.root.relativize(&file.get_parent());
 				let r0 = 'try0: {
-					.try_to_parse(&relative.toString(), &file.get_file_name().to_string(), self.parser_configuration);
+					self.try_to_parse(&relative.toString(), &file.get_file_name().to_string(), self.parser_configuration);
 					break 'try0 Ok(());
 				};
 				match r0 {
@@ -269,7 +269,7 @@ impl SourceRoot {
 			let parse: ParallelParse = ParallelParse::new(path, |absolute_path, attrs| {
 				if !attrs.is_directory() && absolute_path.to_string().ends_with(".java") {
 					let r0 = 'try0: {
-						return .callback(absolute_path, configuration, callback);
+						return self.callback(absolute_path, configuration, callback);
 						break 'try0 Ok(());
 					};
 					match r0 {
@@ -278,7 +278,7 @@ impl SourceRoot {
 						},
 						Err(_) => (),
 						Ok(_) => {
-							return .callback(absolute_path, configuration, callback);
+							return self.callback(absolute_path, configuration, callback);
 						}
 					}
 				}

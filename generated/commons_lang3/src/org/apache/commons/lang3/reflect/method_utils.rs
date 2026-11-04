@@ -481,7 +481,7 @@ impl MethodUtils {
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @since 3.4
 	pub fn invoke_exact_method(object: &java::lang::Object, method_name: &java::lang::String) -> java::lang::Object {
-		return .invoke_exact_method(object, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_exact_method(object, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a method whose parameter types match exactly the object types.
@@ -628,7 +628,7 @@ impl MethodUtils {
 	/// @see SecurityManager#checkPermission
 	/// @since 3.5
 	pub fn invoke_method(object: &java::lang::Object, force_access: bool, method_name: &java::lang::String) -> java::lang::Object {
-		return .invoke_method(object, force_access, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, force_access, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.
@@ -723,7 +723,7 @@ impl MethodUtils {
 	/// @see SecurityManager#checkPermission
 	/// @since 3.4
 	pub fn invoke_method(object: &java::lang::Object, method_name: &java::lang::String) -> java::lang::Object {
-		return .invoke_method(object, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
+		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, method_name, ArrayUtils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.

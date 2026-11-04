@@ -266,7 +266,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
@@ -796,8 +796,8 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if self.get_variables().size() != 1 {
 			return Err(IllegalStateException::new("You can use this only when the field declares only 1 variable name"));
 		}
-		let parent_class: Optional<ClassOrInterfaceDeclaration> = .find_ancestor(ClassOrInterfaceDeclaration.class);
-		let parent_enum: Optional<EnumDeclaration> = .find_ancestor(EnumDeclaration.class);
+		let parent_class: Optional<ClassOrInterfaceDeclaration> = self.find_ancestor(ClassOrInterfaceDeclaration.class);
+		let parent_enum: Optional<EnumDeclaration> = self.find_ancestor(EnumDeclaration.class);
 		if !(parent_class.isPresent() || parent_enum.isPresent()) || (parent_class.isPresent() && parent_class.get().is_interface()) {
 			return Err(IllegalStateException::new("You can use this only when the field is attached to a class or an enum"));
 		}
@@ -821,8 +821,8 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if self.get_variables().size() != 1 {
 			return Err(IllegalStateException::new("You can use this only when the field declares only 1 variable name"));
 		}
-		let parent_class: Optional<ClassOrInterfaceDeclaration> = .find_ancestor(ClassOrInterfaceDeclaration.class);
-		let parent_enum: Optional<EnumDeclaration> = .find_ancestor(EnumDeclaration.class);
+		let parent_class: Optional<ClassOrInterfaceDeclaration> = self.find_ancestor(ClassOrInterfaceDeclaration.class);
+		let parent_enum: Optional<EnumDeclaration> = self.find_ancestor(EnumDeclaration.class);
 		if !(parent_class.isPresent() || parent_enum.isPresent()) || (parent_class.isPresent() && parent_class.get().is_interface()) {
 			return Err(IllegalStateException::new("You can use this only when the field is attached to a class or an enum"));
 		}
@@ -858,7 +858,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 	     * Returns true if the field is declared in an interface
 	     */
 	fn is_declared_in_interface(&self) -> bool {
-		let parent_type: Optional<TypeDeclaration> = .find_ancestor(TypeDeclaration.class);
+		let parent_type: Optional<TypeDeclaration> = self.find_ancestor(TypeDeclaration.class);
 		return parent_type.filter(BodyDeclaration::isClassOrInterfaceDeclaration).map(BodyDeclaration::asClassOrInterfaceDeclaration).map(ClassOrInterfaceDeclaration::isInterface).orElse(false);
 	}
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration { self.get_symbol_resolver().resolve_declaration(self, ResolvedFieldDeclaration.class) }

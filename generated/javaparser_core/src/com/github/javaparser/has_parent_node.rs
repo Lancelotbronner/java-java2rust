@@ -64,6 +64,6 @@ pub trait HasParentNode: crate::com::github::javaparser::ast::observer::observab
 	/// @return {@code true} if this node is a descendant of the given node, and {@code false} otherwise.
 	/// @see Node#isAncestorOf(Node)
 	fn is_descendant_of(&self, ancestor: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return .find_ancestor(|n| n == ancestor, Node.class).is_present();
+		return self.find_ancestor(|n| n == ancestor, Node.class).is_present();
 	}
 }

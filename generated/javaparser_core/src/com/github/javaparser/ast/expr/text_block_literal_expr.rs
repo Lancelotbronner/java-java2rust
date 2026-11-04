@@ -226,7 +226,7 @@ impl crate::com::github::javaparser::ast::node::Node for TextBlockLiteralExpr {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
@@ -915,7 +915,7 @@ impl crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlo
 		/*  If the last line in the list of individual lines (i.e., the line with the closing delimiter) is blank, then add it to the set of determining lines.
 	        (The indentation of the closing delimiter should influence the indentation of the content as a whole -- a "significant trailing line" policy.) */ 
 		/*  Compute the common white space prefix of the set of determining lines, by counting the number of leading white space characters on each line and taking the minimum count. */ 
-		let common_white_space_prefix_size: i32 = java::util::stream::IntStream::range(0, raw_lines.length).mapToObj(|nr| Pair::new(nr, raw_lines[nr])).filter(|l| !.empty_or_whitespace(l.b) || .is_last_line(raw_lines, l.a)).map(|l| .indent_size(l.b)).min(Integer::compare).or_else(0);
+		let common_white_space_prefix_size: i32 = java::util::stream::IntStream::range(0, raw_lines.length).mapToObj(|nr| Pair::new(nr, raw_lines[nr])).filter(|l| !self.empty_or_whitespace(l.b) || self.is_last_line(raw_lines, l.a)).map(|l| self.indent_size(l.b)).min(Integer::compare).or_else(0);
 		/*  Remove all trailing white space from all lines in the modified list of individual lines from step 5.
 	        This step collapses wholly-whitespace lines in the modified list so that they are empty, but does not discard them. */ 
 		return Arrays::stream(raw_lines).map(|l| if l.length() < common_white_space_prefix_size { l } else { l.substring(common_white_space_prefix_size) }).map(self::trimTrailing);

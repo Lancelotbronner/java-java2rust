@@ -63,6 +63,7 @@ impl crate::java2rust::function_info::FunctionInfo for MethodInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
+	fn is_static(&self) -> bool { self.java.is_static() }
 	fn prepare(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.base.typarams.analyze(self.resolved, transpiler);
 		self.base.params.analyze(transpiler);

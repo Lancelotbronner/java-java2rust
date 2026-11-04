@@ -29,6 +29,11 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	fn to_string(&self) -> java::lang::String;
 	fn get_source(&self) -> java::lang::String;
 	fn print_type_args(&mut self, args: &java::util::List, arg: &java::lang::Object);
+	/// /// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
+	/// /// the same description a resolved static call gets from
+	/// /// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
+	/// /// nothing registered to describe (an anonymous class with no id).
+	fn type_receiver(&self, owner: &crate::java2rust::rust_item::RustItem) -> java::lang::String;
 	/// /// Prints a non-type call scope (receiver) through its normal visitor
 	/// /// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
 	/// /// print unchanged. Type scopes (static calls) use printTypeScope instead.
@@ -838,6 +843,19 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			}
 			self.printer.print(">");
 		}
+	}
+	/// /// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
+	/// /// the same description a resolved static call gets from
+	/// /// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
+	/// /// nothing registered to describe (an anonymous class with no id).
+	fn type_receiver(&self, owner: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
+		if owner == null {
+			unimplemented!();
+		}
+		if owner.resolved != null {
+			return self.transpiler.typeMapper.describe(owner.resolved);
+		}
+		return self.transpiler.registry.name_of(&owner.id());
 	}
 	/// /// Prints a non-type call scope (receiver) through its normal visitor
 	/// /// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`

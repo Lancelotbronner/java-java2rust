@@ -4970,7 +4970,7 @@ impl Range {
 	}
 
 	fn option_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		return if member.is_annotation_present(Option.class) { .adjust_for_type(&Range::value_of(&member.get_annotation(Option.class).arity()), member) } else { Range::new(0, 0, false, true, "0") };
+		return if member.is_annotation_present(Option.class) { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(Option.class).arity()), member) } else { Range::new(0, 0, false, true, "0") };
 	}
 
 	/// Returns a new {@code Range} based on the {@link Parameters#arity()} annotation on the specified field,
@@ -4983,7 +4983,7 @@ impl Range {
 
 	fn parameter_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
 		if member.is_annotation_present(Parameters.class) {
-			return .adjust_for_type(&Range::value_of(&member.get_annotation(Parameters.class).arity()), member);
+			return crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(Parameters.class).arity()), member);
 		} else {
 			return if member.is_method_parameter() { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(""), member) } else { Range::new(0, 0, false, true, "0") };
 		}
@@ -7012,24 +7012,24 @@ impl CommandSpec {
 	/// @since 3.7
 	pub fn update_command_attributes(&self, cmd: &/* Java */ picocli::CommandLine::Command /**/, factory: &crate::picocli::command_line::IFactory) {
 		self.parser().update_separator(&self.interpolator.interpolate(&cmd.separator()));
-		.update_exit_code_on_success(&cmd.exit_code_on_success());
-		.update_exit_code_on_usage_help(&cmd.exit_code_on_usage_help());
-		.update_exit_code_on_version_help(&cmd.exit_code_on_version_help());
-		.update_exit_code_on_invalid_input(&cmd.exit_code_on_invalid_input());
-		.update_exit_code_on_execution_exception(&cmd.exit_code_on_execution_exception());
-		.aliases(&cmd.aliases());
-		.update_name(&cmd.name());
-		.update_version(&cmd.version());
-		.update_help_command(&cmd.help_command());
-		.update_subcommands_repeatable(&cmd.subcommands_repeatable());
-		.update_add_method_subcommands(&cmd.add_method_subcommands());
+		self.update_exit_code_on_success(&cmd.exit_code_on_success());
+		self.update_exit_code_on_usage_help(&cmd.exit_code_on_usage_help());
+		self.update_exit_code_on_version_help(&cmd.exit_code_on_version_help());
+		self.update_exit_code_on_invalid_input(&cmd.exit_code_on_invalid_input());
+		self.update_exit_code_on_execution_exception(&cmd.exit_code_on_execution_exception());
+		self.aliases(&cmd.aliases());
+		self.update_name(&cmd.name());
+		self.update_version(&cmd.version());
+		self.update_help_command(&cmd.help_command());
+		self.update_subcommands_repeatable(&cmd.subcommands_repeatable());
+		self.update_add_method_subcommands(&cmd.add_method_subcommands());
 		self.usage_message().update_from_command(cmd, self, factory != null);
-		.update_scope_type(&cmd.scope());
+		self.update_scope_type(&cmd.scope());
 		if factory != null {
-			.update_model_transformer(&cmd.model_transformer(), factory);
-			.update_version_provider(&cmd.version_provider(), factory);
-			.init_default_value_provider(&cmd.default_value_provider(), factory);
-			.update_preprocessor(&cmd.preprocessor(), factory);
+			self.update_model_transformer(&cmd.model_transformer(), factory);
+			self.update_version_provider(&cmd.version_provider(), factory);
+			self.init_default_value_provider(&cmd.default_value_provider(), factory);
+			self.update_preprocessor(&cmd.preprocessor(), factory);
 		}
 	}
 
@@ -7852,7 +7852,7 @@ impl UsageMessageSpec {
 	}
 
 	fn arr(&self, localized: &[java::lang::String], value: &[java::lang::String], default_value: &[java::lang::String]) -> &[java::lang::String] {
-		return .interpolate(if localized != null { localized } else { (if value != null { value.clone() } else { default_value }) });
+		return self.interpolate(if localized != null { localized } else { (if value != null { value.clone() } else { default_value }) });
 	}
 
 	fn resource_str(&mut self, key: &java::lang::String) -> java::lang::String {
@@ -8281,7 +8281,7 @@ impl UsageMessageSpec {
 	}
 
 	fn update_from_command(&mut self, cmd: &/* Java */ picocli::CommandLine::Command /**/, command_spec: &crate::picocli::command_line::CommandSpec, load_resource_bundle: bool) {
-		if !.empty(&cmd.resource_bundle()) {
+		if !self.empty(&cmd.resource_bundle()) {
 			// else preserve superclass bundle
 			if load_resource_bundle {
 				// error if resource bundle does not exist
@@ -8301,79 +8301,79 @@ impl UsageMessageSpec {
 				}
 			}
 		}
-		if .is_non_default(&cmd.abbreviate_synopsis(), self.DEFAULT_ABBREVIATE_SYNOPSIS) {
+		if self.is_non_default(&cmd.abbreviate_synopsis(), self.DEFAULT_ABBREVIATE_SYNOPSIS) {
 			self.abbreviate_synopsis = cmd.abbreviate_synopsis();
 		}
-		if .is_non_default(&cmd.usage_help_auto_width(), self.DEFAULT_USAGE_AUTO_WIDTH) {
+		if self.is_non_default(&cmd.usage_help_auto_width(), self.DEFAULT_USAGE_AUTO_WIDTH) {
 			self.auto_width = cmd.usage_help_auto_width();
 		}
-		if .is_non_default(&cmd.command_list_heading(), self.DEFAULT_COMMAND_LIST_HEADING) {
+		if self.is_non_default(&cmd.command_list_heading(), self.DEFAULT_COMMAND_LIST_HEADING) {
 			self.command_list_heading = cmd.command_list_heading();
 		}
-		if .is_non_default(&cmd.custom_synopsis(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.custom_synopsis(), self.DEFAULT_MULTI_LINE) {
 			self.custom_synopsis = cmd.custom_synopsis().clone();
 		}
-		if .is_non_default(&cmd.description(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.description(), self.DEFAULT_MULTI_LINE) {
 			self.description = cmd.description().clone();
 		}
-		if .is_non_default(&cmd.description_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.description_heading(), self.DEFAULT_SINGLE_VALUE) {
 			self.description_heading = cmd.description_heading();
 		}
-		if .is_non_default(&cmd.exit_code_list(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.exit_code_list(), self.DEFAULT_MULTI_LINE) {
 			self.exit_code_list_strings = cmd.exit_code_list().clone();
 		}
-		if .is_non_default(&cmd.exit_code_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.exit_code_list_heading(), self.DEFAULT_SINGLE_VALUE) {
 			self.exit_code_list_heading = cmd.exit_code_list_heading();
 		}
-		if .is_non_default(&cmd.footer(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.footer(), self.DEFAULT_MULTI_LINE) {
 			self.footer = cmd.footer().clone();
 		}
-		if .is_non_default(&cmd.footer_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.footer_heading(), self.DEFAULT_SINGLE_VALUE) {
 			self.footer_heading = cmd.footer_heading();
 		}
-		if .is_non_default(&cmd.header(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.header(), self.DEFAULT_MULTI_LINE) {
 			self.header = cmd.header().clone();
 		}
-		if .is_non_default(&cmd.header_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.header_heading(), self.DEFAULT_SINGLE_VALUE) {
 			self.header_heading = cmd.header_heading();
 		}
-		if .is_non_default(&cmd.hidden(), self.DEFAULT_HIDDEN) {
+		if self.is_non_default(&cmd.hidden(), self.DEFAULT_HIDDEN) {
 			self.hidden = cmd.hidden();
 		}
 		//if (isNonDefault(cmd.longOptionsMaxWidth(), DEFAULT_USAGE_LONG_OPTIONS_WIDTH)){longOptionsMaxWidth = cmd.longOptionsMaxWidth();}
-		if .is_non_default(&cmd.option_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.option_list_heading(), self.DEFAULT_SINGLE_VALUE) {
 			self.option_list_heading = cmd.option_list_heading();
 		}
-		if .is_non_default(&cmd.parameter_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.parameter_list_heading(), self.DEFAULT_SINGLE_VALUE) {
 			self.parameter_list_heading = cmd.parameter_list_heading();
 		}
-		if .is_non_default(&cmd.required_option_marker(), self.DEFAULT_REQUIRED_OPTION_MARKER) {
+		if self.is_non_default(&cmd.required_option_marker(), self.DEFAULT_REQUIRED_OPTION_MARKER) {
 			self.required_option_marker = cmd.required_option_marker();
 		}
-		if .is_non_default(&cmd.show_at_file_in_usage_help(), self.DEFAULT_SHOW_AT_FILE) {
+		if self.is_non_default(&cmd.show_at_file_in_usage_help(), self.DEFAULT_SHOW_AT_FILE) {
 			self.show_at_file_in_usage_help = cmd.show_at_file_in_usage_help();
 		}
-		if .is_non_default(&cmd.show_default_values(), self.DEFAULT_SHOW_DEFAULT_VALUES) {
+		if self.is_non_default(&cmd.show_default_values(), self.DEFAULT_SHOW_DEFAULT_VALUES) {
 			self.show_default_values = cmd.show_default_values();
 		}
-		if .is_non_default(&cmd.show_end_of_options_delimiter_in_usage_help(), self.DEFAULT_SHOW_END_OF_OPTIONS) {
+		if self.is_non_default(&cmd.show_end_of_options_delimiter_in_usage_help(), self.DEFAULT_SHOW_END_OF_OPTIONS) {
 			self.show_end_of_options_delimiter_in_usage_help = cmd.show_end_of_options_delimiter_in_usage_help();
 		}
-		if .is_non_default(&cmd.sort_options(), self.DEFAULT_SORT_OPTIONS) {
+		if self.is_non_default(&cmd.sort_options(), self.DEFAULT_SORT_OPTIONS) {
 			self.sort_options = cmd.sort_options();
 		}
-		if .is_non_default(&cmd.sort_synopsis(), self.DEFAULT_SORT_SYNOPSIS) {
+		if self.is_non_default(&cmd.sort_synopsis(), self.DEFAULT_SORT_SYNOPSIS) {
 			self.sort_synopsis = cmd.sort_synopsis();
 		}
-		if .is_non_default(&cmd.synopsis_heading(), self.DEFAULT_SYNOPSIS_HEADING) {
+		if self.is_non_default(&cmd.synopsis_heading(), self.DEFAULT_SYNOPSIS_HEADING) {
 			self.synopsis_heading = cmd.synopsis_heading();
 		}
-		if .is_non_default(&cmd.synopsis_subcommand_label(), self.DEFAULT_SYNOPSIS_SUBCOMMANDS) {
+		if self.is_non_default(&cmd.synopsis_subcommand_label(), self.DEFAULT_SYNOPSIS_SUBCOMMANDS) {
 			self.synopsis_subcommand_label = cmd.synopsis_subcommand_label();
 		}
 		// validate
-		if .is_non_default(&cmd.usage_help_width(), self.DEFAULT_USAGE_WIDTH) {
-			.width(&cmd.usage_help_width());
+		if self.is_non_default(&cmd.usage_help_width(), self.DEFAULT_USAGE_WIDTH) {
+			self.width(&cmd.usage_help_width());
 		}
 	}
 
@@ -9941,7 +9941,7 @@ impl<T> Builder {
 		this(annotated_element);
 		self.arity = Range::option_arity(annotated_element);
 		self.required = option.required();
-		self.param_label = .infer_label(&option.param_label(), annotated_element);
+		self.param_label = self.infer_label(&option.param_label(), annotated_element);
 		self.hide_param_syntax = option.hide_param_syntax();
 		self.interactive = option.interactive();
 		self.echo = option.echo();
@@ -9981,7 +9981,7 @@ impl<T> Builder {
 		if parameters == null {
 			self.param_label = crate::picocli::command_line::Builder::infer_label(null, annotated_element);
 		} else {
-			self.param_label = .infer_label(&parameters.param_label(), annotated_element);
+			self.param_label = self.infer_label(&parameters.param_label(), annotated_element);
 			self.hide_param_syntax = parameters.hide_param_syntax();
 			self.interactive = parameters.interactive();
 			self.echo = parameters.echo();
@@ -10632,7 +10632,7 @@ impl OptionSpec {
 	/// Returns one or more option names. The returned array will contain at least one option name.
 	/// @see Option#names()
 	pub fn names(&self) -> &[java::lang::String] {
-		return .interpolate(&self.names.clone());
+		return self.interpolate(&self.names.clone());
 	}
 
 	/// Returns the longest {@linkplain #names() option name}.
@@ -11934,7 +11934,7 @@ impl UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(getter, null);
 	}
 
-	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.IllegalArgumentException | java.lang.Exception) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
 		if getter == null && setter == null {
 			return Err(IllegalArgumentException::new("Getter and setter cannot both be null"));
 		}
@@ -13213,7 +13213,7 @@ impl CommandReflection {
 		if result.version_provider() == null {
 			return;
 		}
-		.init_from_annotated_members(ObjectScope::new(&result.version_provider()), &cmd.version_provider(), result, null, factory, |tm| {
+		crate::picocli::command_line::CommandReflection::init_from_annotated_members(ObjectScope::new(&result.version_provider()), &cmd.version_provider(), result, null, factory, |tm| {
 			return tm.is_spec() && !(tm.is_arg_group() || tm.is_unmatched() || tm.is_mixin() || tm.is_option() || tm.is_parameter() || tm.is_parent_command());
 		});
 	}

@@ -24,6 +24,7 @@ impl crate::java2rust::function_info::FunctionInfo for InitInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
+	fn is_static(&self) -> bool { self.java.is_static() }
 	/// /// Analyzes the type and value parameters (no-op when absent).
 	fn prepare(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
 	/// /// Adds the exceptions declared on the declaration.

@@ -20,6 +20,11 @@ public class InitInfo extends FunctionInfo {
 	}
 
 	@Override
+	boolean isStatic() {
+		return java.isStatic();
+	}
+
+	@Override
 	public String toString() {
 		return "init %s".formatted(java.getBody());
 	}

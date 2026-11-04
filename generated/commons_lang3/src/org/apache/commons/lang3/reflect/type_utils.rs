@@ -1256,7 +1256,7 @@ impl TypeUtils {
 	}
 }
 
-static AMP_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<Type>::builder().set_delimiter(" & ").set_element_appender(|a, e| a.append(&.to_string(e))).get();
+static AMP_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<Type>::builder().set_delimiter(" & ").set_element_appender(|a, e| a.append(&to_string(e))).get();
 
 static CTJ_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<TypeVariable<Class<?>>>::builder().set_delimiter(", ").set_element_appender(|a, e| a.append(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
 

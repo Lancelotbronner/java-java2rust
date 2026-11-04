@@ -228,7 +228,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchExpr {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.

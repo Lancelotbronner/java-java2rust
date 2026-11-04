@@ -3247,7 +3247,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return .join(array, delimiter, 0, array.length);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3436,7 +3436,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return .join(array, delimiter, 0, array.length);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3695,7 +3695,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return .join(array, separator, 0, array.length);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, separator, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3856,7 +3856,7 @@ impl StringUtils {
 		if array == null {
 			unimplemented!();
 		}
-		return .join(array, delimiter, 0, array.length);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(array, delimiter, 0, array.length);
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3914,7 +3914,7 @@ impl StringUtils {
 	/// @since 2.0
 	/// @since 3.0 Changed signature to use varargs
 	pub fn join<T>(elements: &[T]) -> java::lang::String {
-		return .join(elements, null);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(elements, null);
 	}
 
 	/// Joins the elements of the provided varargs into a single String containing the provided elements.
@@ -6636,7 +6636,7 @@ impl StringUtils {
 	/// @param strs the array to remove whitespace from, may be null.
 	/// @return the stripped Strings, {@code null} if null array input.
 	pub fn strip_all(strs: &[java::lang::String]) -> &[java::lang::String] {
-		return .strip_all(strs, null);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::strip_all(strs, null);
 	}
 
 	/// Strips any of a set of characters from the start and end of every String in an array.

@@ -106,4 +106,37 @@ public class NameTest {
 			""");
 	}
 
+	// When the scope is absent entirely the receiver still has to come from somewhere:
+	// the member the call sits in - an instance member calls through `self.`, a static one
+	// through its declaring type, the same D-PATH type path a resolved static sibling call
+	// gets from `resolved.declaringType()` (otherwise the call prints as invalid Rust like
+	// `.tool(1);`).
+	@Test
+	public void unresolvedCallInAnInstanceMemberQualifiesWithSelf() {
+		Java2Rust.assertConversion(
+			"class A { void m() { tool(1); } }", """
+			struct A;
+
+			impl A {
+				fn m(&self) {
+					self.tool(1);
+				}
+			}
+			""");
+	}
+
+	@Test
+	public void unresolvedCallInAStaticMemberQualifiesWithItsType() {
+		Java2Rust.assertConversion(
+			"class A { static void m() { tool(1); } }", """
+			struct A;
+
+			impl A {
+				fn m() {
+					crate::A::tool(1);
+				}
+			}
+			""");
+	}
+
 }

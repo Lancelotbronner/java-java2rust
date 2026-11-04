@@ -39,7 +39,7 @@ impl TypeSolverBuilder {
 	/// @param typeSolver The type solver to be added.
 	/// @return the current builder.
 	pub fn with(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
-		.check_not_null(type_solver, "The typeSolver can't be null!");
+		self.check_not_null(type_solver, "The typeSolver can't be null!");
 		self.type_solvers.add(type_solver);
 		return self;
 	}

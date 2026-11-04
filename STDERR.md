@@ -276,10 +276,16 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | this task's code (`sourceRoot`/`display`) | 1,349 | 1,016 | 33 |
 | the `::` fix (an unresolved call's type scope) | 1,336 | 1,003 | 32 |
 | the analyze-order fix (`analyzeMembers`/`analyzeTypes`) | 1,345 | 1,012 | 30 |
+| the enclosing-member receiver fix (unqualified unresolved calls) | 1,337 | 1,004 | 46 |
 
-The last row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
+The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
 The analyze-order row is different in kind: it moves `array_utils.rs` by 2 (32 -> 30 there, 37 -> 35 tree-wide) and adds nine unresolvable calls, because a crate's method bodies are now analyzed while no crate has done its type-level pass, so a few resolutions that used an earlier crate's type data fall back. Its `generated/` diff is large (192 files) but is mostly signature rewriting — 6,130 parameters printing `: null` and 10,398 `)null` return types became real types, counted on both trees with the same recipe — so read that diff as output, not noise.
+
+The receiver row is the opposite sign: `array_utils.rs` gains 16 `ArrayUtils::clone(` call paths (30 -> 46) because static sibling
+	calls now print through their declaring type, and the call-ambiguity family loses eight lines (1,012 -> 1,004) - inside the band's
+	own churn, with no family appearing that was previously empty. Its `generated/` diff is 151 files, 474 insertions / 449 deletions,
+	and no added line still carries an empty-receiver call.
 
 A comment — a semantics-free change to the corpus's own sources — moves the log by eleven lines and adds seven
 unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a

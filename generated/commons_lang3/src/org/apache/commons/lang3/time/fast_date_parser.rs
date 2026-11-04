@@ -87,7 +87,7 @@ impl FastDateParser {
 				values.put(key_lc, v);
 			}
 		});
-		sorted.forEach(|symbol| .simple_quote(regex, symbol).append('|'));
+		sorted.forEach(|symbol| crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::simple_quote(regex, symbol).append('|'));
 		return values;
 	}
 

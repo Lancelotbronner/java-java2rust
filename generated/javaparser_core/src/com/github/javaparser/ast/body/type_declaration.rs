@@ -239,7 +239,7 @@ impl crate::com::github::javaparser::ast::node::Node for TypeDeclaration {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { .find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
@@ -801,7 +801,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 		if self.is_top_level_type() {
 			return self.find_compilation_unit().map(|cu| cu.get_package_declaration().map(|pd| pd.get_name_as_string()).map(|pkg| pkg + "." + self.get_name_as_string()).orElseGet(|| self.get_name_as_string()));
 		}
-		return .find_ancestor(TypeDeclaration.class).map(|td| td as TypeDeclaration<?>).flat_map(|td| td.get_fully_qualified_name().map(|fqn| fqn + "." + self.get_name_as_string()));
+		return self.find_ancestor(TypeDeclaration.class).map(|td| td as TypeDeclaration<?>).flat_map(|td| td.get_fully_qualified_name().map(|fqn| fqn + "." + self.get_name_as_string()));
 	}
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .

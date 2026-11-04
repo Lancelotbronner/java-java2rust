@@ -351,7 +351,7 @@ impl Node {
 	}
 
 	pub fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) {
-		.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz));
+		self.find_ancestor(CompilationUnit.class).if_present(|p| p.add_import(clazz));
 	}
 
 	/// Recursively finds all nodes of a certain type.

@@ -49,6 +49,14 @@ public abstract class FunctionInfo {
 		render(transpiler);
 	}
 
+	/// Whether this member is static, which decides how an unqualified call inside
+	/// it finds its receiver (a static member through its declaring type, an instance one
+	/// through `self`). Constructors are never static; methods and initializer blocks ask
+	/// their declaration.
+	boolean isStatic() {
+		return false;
+	}
+
 	/// Analyzes the type and value parameters (no-op when absent).
 	protected void prepare(JavaTranspiler transpiler) {}
 

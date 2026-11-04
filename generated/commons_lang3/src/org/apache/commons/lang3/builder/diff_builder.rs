@@ -277,7 +277,7 @@ impl<T> DiffBuilder {
 				return self.append(field_name, lhs as [bool; _], rhs as [bool; _]);
 			}
 			if test instanceof [i8; _] {
-				return .append(field_name, lhs as [i8; _], rhs as [i8; _]);
+				return self.append(field_name, lhs as [i8; _], rhs as [i8; _]);
 			}
 			if test instanceof [char; _] {
 				return self.append(field_name, lhs as [char; _], rhs as [char; _]);
@@ -295,7 +295,7 @@ impl<T> DiffBuilder {
 				return self.append(field_name, lhs as [i64; _], rhs as [i64; _]);
 			}
 			if test instanceof [i16; _] {
-				return .append(field_name, lhs as [i16; _], rhs as [i16; _]);
+				return self.append(field_name, lhs as [i16; _], rhs as [i16; _]);
 			}
 			return self.append(field_name, lhs as [Object; _], rhs as [Object; _]);
 		}

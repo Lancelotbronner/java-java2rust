@@ -32,7 +32,7 @@ impl WordUtils {
 	/// @see #uncapitalize(String)
 	/// @see #capitalizeFully(String)
 	pub fn capitalize(str: &java::lang::String) -> java::lang::String {
-		return .capitalize(str, null);
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::capitalize(str, null);
 	}
 
 	/// Capitalizes all the delimiter separated words in a String.
@@ -92,7 +92,7 @@ impl WordUtils {
 	/// @param str  the String to capitalize, may be null.
 	/// @return capitalized String, {@code null} if null String input.
 	pub fn capitalize_fully(str: &java::lang::String) -> java::lang::String {
-		return .capitalize_fully(str, null);
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::capitalize_fully(str, null);
 	}
 
 	/// Converts all the delimiter separated words in a String into capitalized words,
@@ -172,7 +172,7 @@ impl WordUtils {
 	/// @see #initials(String,char[])
 	/// @since 2.2
 	pub fn initials(str: &java::lang::String) -> java::lang::String {
-		return .initials(str, null);
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::initials(str, null);
 	}
 
 	/// Extracts the initial characters from each word in the String.
@@ -283,7 +283,7 @@ impl WordUtils {
 	/// @return uncapitalized String, {@code null} if null String input.
 	/// @see #capitalize(String)
 	pub fn uncapitalize(str: &java::lang::String) -> java::lang::String {
-		return .uncapitalize(str, null);
+		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::uncapitalize(str, null);
 	}
 
 	/// Uncapitalizes all the whitespace separated words in a String.

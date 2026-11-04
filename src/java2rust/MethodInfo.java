@@ -146,6 +146,11 @@ public class MethodInfo extends FunctionInfo {
 	}
 
 	@Override
+	boolean isStatic() {
+		return java.isStatic();
+	}
+
+	@Override
 	public String toString() {
 		return commentPrefix() + attributesPrefix() + visibility + (isGen ? "gen fn " : "fn ") + name + typarams + params + returnType + (hasBody() ? body : " {}");
 	}

@@ -73,11 +73,11 @@ impl JarTypeSolver {
 		this(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
 	}
 
-	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		self.add_path_to_jar(path_to_jar_or_class_file_hierarchy)?;
 	}
 
-	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		self.add_path_to_jar(&self.dump_to_temp_file(jar_input_stream).getAbsolutePath())?;
 	}
 
@@ -131,7 +131,7 @@ impl JarTypeSolver {
 
 	fn register_module_info(&mut self) {
 		if self.known_classes.containsKey(MODULE_INFO_CLASS_NAME) {
-			let module_info: CtClass = .get_class_from_pool(MODULE_INFO_CLASS_NAME);
+			let module_info: CtClass = self.get_class_from_pool(MODULE_INFO_CLASS_NAME);
 			self.module_to_exported_packages = JavassistModuleHelper::get_module_with_exported_packages(module_info);
 		}
 	}

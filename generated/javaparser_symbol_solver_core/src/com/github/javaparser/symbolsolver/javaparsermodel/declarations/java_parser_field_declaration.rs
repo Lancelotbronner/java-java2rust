@@ -19,7 +19,7 @@ pub struct JavaParserFieldDeclaration {
 }
 
 impl JavaParserFieldDeclaration {
-	pub fn new(variable_declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_field_declaration::JavaParserFieldDeclaration {
+	pub fn new(variable_declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_field_declaration::JavaParserFieldDeclaration {
 		if type_solver == null {
 			return Err(IllegalArgumentException::new("typeSolver should not be null"));
 		}

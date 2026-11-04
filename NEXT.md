@@ -1,27 +1,5 @@
 # Next Tasks
 
-## Bug: Some expressions lose their qualifiers
-
-Here are some diffs introduced in the last few patches, they've reverted to incorrect (and invalid Rust) expressions.
-
-Quantified: 99 live sites. `generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs:5608` (`.reverse(array, 0, array.length);`) starts a **statement**, right after `if array != null {`.
-
-While fixing the `::` item this turned out **not** to be a dropped `this`: the Java call is unqualified — stderr logs
-`ArrayUtils.java:1193:54 in ArrayUtils#addFirst: Cannot resolve this call of 'insert' (3 argument(s)): several overloads match these arguments… —
-so `n.getScope()` is genuinely empty and `RustVisitor.printScope` (line 345) has nothing to print. The receiver has to come
-from the call's enclosing `TypeDeclaration` (a static enclosing member → `Type::member`, an instance one → `self.`), which the
-`visit(MethodCallExpr)` fallback does not consult today: it now recovers the separator for an **explicit** type scope, and leaves an empty scope empty.
-
-```diff
--	return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
-+	return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { .insert(0, array, element) };
-```
-
-```diff
--	return !crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array);
-+	return !.is_empty(array);
-```
-
 ## Bug: `++`/`--` inside an expression becomes a statement-style assignment
 
 `RustVisitor.visit(UnaryExpr)` rewrites a prefix/postfix increment as `x += 1` even when the
@@ -150,3 +128,28 @@ Suspected site: `src/java2rust/TypeMapper.java` line 28 (`return "/* %s */ %s"`)
 
 Suspected site: `src/java2rust/TypeMapper.java` (lines 30, 124) and `RustRender.java` (line 230). stderr.log: yes
 (line 1346, `Unknown identifier (not related to type solving) 'java2rust.TypeMapper'`).
+
+
+## Bug: A static member is printed as an instance member
+
+Probe: `class A { static int f; static void m() { f = g(1); } static int g(int x) { return x; } }` prints
+
+```rust
+struct A {
+	static f: i32;
+}
+
+impl A {
+	fn m() {
+		self.f = crate::A::g(1);
+	}
+	fn g(&self, x: i32) -> i32 {
+		return x;
+	}
+}
+```
+
+Two symptoms of one gap — the transpiler never asks whether the *enclosing member* is static outside the call receiver just fixed:
+
+- the static field read prints `self.f` in a method with no `self` parameter (`visit(NameExpr)`'s field path, around `baseDepth`, assumes an instance receiver; a static enclosing member should print the declaring type the way `RustVisitor.typeReceiver` now does for calls).
+- the static method `g` takes `&self`, though no caller can pass one (`TypeMapper.needsRef`/`RustCalls.selfCalls` decide self-ness without consulting `FunctionInfo.isStatic()`).

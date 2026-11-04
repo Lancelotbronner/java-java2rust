@@ -59,7 +59,7 @@ impl DefaultCacheStats {
 	/// guaranteed not to throw an exception). If you require specific handling, we recommend
 	/// implementing your own stats collector.
 	pub fn request_count(&self) -> i64 {
-		return .saturated_add(self.hit_count, self.miss_count);
+		return self.saturated_add(self.hit_count, self.miss_count);
 	}
 
 	/// Returns the number of times {@link Cache} lookup methods have returned a cached value.
@@ -102,7 +102,7 @@ impl DefaultCacheStats {
 	/// guaranteed not to throw an exception). If you require specific handling, we recommend
 	/// implementing your own stats collector.
 	pub fn load_count(&self) -> i64 {
-		return .saturated_add(self.load_success_count, self.load_exception_count);
+		return self.saturated_add(self.load_success_count, self.load_exception_count);
 	}
 
 	/// Returns the number of times {@link Cache} lookup methods have successfully loaded a new value.
@@ -136,7 +136,7 @@ impl DefaultCacheStats {
 	/// guaranteed not to throw an exception). If you require specific handling, we recommend
 	/// implementing your own stats collector.
 	pub fn load_exception_rate(&self) -> f64 {
-		let total_load_count: i64 = .saturated_add(self.load_success_count, self.load_exception_count);
+		let total_load_count: i64 = self.saturated_add(self.load_success_count, self.load_exception_count);
 		return if (total_load_count == 0) { 0.0 } else { self.load_exception_count as f64 / total_load_count };
 	}
 
@@ -153,7 +153,7 @@ impl DefaultCacheStats {
 	/// guaranteed not to throw an exception). If you require specific handling, we recommend
 	/// implementing your own stats collector.
 	pub fn average_load_penalty(&self) -> f64 {
-		let total_load_count: i64 = .saturated_add(self.load_success_count, self.load_exception_count);
+		let total_load_count: i64 = self.saturated_add(self.load_success_count, self.load_exception_count);
 		return if (total_load_count == 0) { 0.0 } else { self.total_load_time as f64 / total_load_count };
 	}
 
@@ -167,7 +167,7 @@ impl DefaultCacheStats {
 	/// and {@code other}. Negative values, which aren't supported by {@code ICacheStats} will be
 	/// rounded up to zero.
 	pub fn minus(&self, other: &javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
-		return DefaultCacheStats::new(&Math::max(0, &.saturated_subtract(self.hit_count, &other.hit_count())), &Math::max(0, &.saturated_subtract(self.miss_count, &other.miss_count())), &Math::max(0, &.saturated_subtract(self.load_success_count, &other.load_success_count())), &Math::max(0, &.saturated_subtract(self.load_exception_count, &other.load_exception_count())), &Math::max(0, &.saturated_subtract(self.total_load_time, &other.total_load_time())), &Math::max(0, &.saturated_subtract(self.eviction_count, &other.eviction_count())));
+		return DefaultCacheStats::new(&Math::max(0, &self.saturated_subtract(self.hit_count, &other.hit_count())), &Math::max(0, &self.saturated_subtract(self.miss_count, &other.miss_count())), &Math::max(0, &self.saturated_subtract(self.load_success_count, &other.load_success_count())), &Math::max(0, &self.saturated_subtract(self.load_exception_count, &other.load_exception_count())), &Math::max(0, &self.saturated_subtract(self.total_load_time, &other.total_load_time())), &Math::max(0, &self.saturated_subtract(self.eviction_count, &other.eviction_count())));
 	}
 
 	/// Returns a new {@code ICacheStats} representing the sum of this {@code ICacheStats} and {@code
@@ -177,7 +177,7 @@ impl DefaultCacheStats {
 	/// implementing your own stats collector.
 	/// @since 11.0
 	pub fn plus(&self, other: &javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
-		return DefaultCacheStats::new(&.saturated_add(self.hit_count, &other.hit_count()), &.saturated_add(self.miss_count, &other.miss_count()), &.saturated_add(self.load_success_count, &other.load_success_count()), &.saturated_add(self.load_exception_count, &other.load_exception_count()), &.saturated_add(self.total_load_time, &other.total_load_time()), &.saturated_add(self.eviction_count, &other.eviction_count()));
+		return DefaultCacheStats::new(&self.saturated_add(self.hit_count, &other.hit_count()), &self.saturated_add(self.miss_count, &other.miss_count()), &self.saturated_add(self.load_success_count, &other.load_success_count()), &self.saturated_add(self.load_exception_count, &other.load_exception_count()), &self.saturated_add(self.total_load_time, &other.total_load_time()), &self.saturated_add(self.eviction_count, &other.eviction_count()));
 	}
 
 	pub fn hash_code(&self) -> i32 {

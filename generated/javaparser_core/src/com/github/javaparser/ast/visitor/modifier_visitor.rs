@@ -1122,7 +1122,7 @@ impl<A> ModifierVisitor {
 	}
 
 	fn modify_list<N>(&self, list: &java::util::Optional, arg: A) -> crate::com::github::javaparser::ast::node_list::NodeList {
-		return list.map(|ns| .modify_list(ns, arg)).or_else(null);
+		return list.map(|ns| self.modify_list(ns, arg)).or_else(null);
 	}
 
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
