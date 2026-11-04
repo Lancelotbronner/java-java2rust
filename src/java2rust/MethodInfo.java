@@ -12,6 +12,7 @@ import com.github.javaparser.ast.stmt.YieldStmt;
 import com.github.javaparser.ast.type.ReferenceType;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,7 +72,7 @@ public class MethodInfo extends FunctionInfo {
 		returnType = java.getType().isVoidType() ? "" : " -> %s".formatted(successType);
 		if (java.getBody().isPresent()) {
 			body = " " + transpiler.describe(java.getBody().orElse(null), this);
-			inline = inlineBody(transpiler);
+			inline = inlineBody(transpiler, null);
 		}
 		// WS4 pin (canConvertMultipleResourcesToRust): a value-returning fn does
 		// not carry the thrown comment (its Err model is open — see the
@@ -87,8 +88,10 @@ public class MethodInfo extends FunctionInfo {
 	}
 
 	/// For one-statement bodies, the statement's expression rendered bare
-	/// (no `return` keyword, no `;`) — used by impl-for entries.
-	private String inlineBody(JavaTranspiler transpiler) {
+	/// (no `return` keyword, no `;`) — used by impl-for entries. `target` prints
+	/// the body for another struct, whose `self` reaches inherited fields through
+	/// `base`; null keeps the declaring class.
+	private String inlineBody(JavaTranspiler transpiler, @Nullable RustItem target) {
 		BlockStmt b = java.getBody().get();
 		if (b.getStatements().size() != 1)
 			return null;
@@ -101,7 +104,7 @@ public class MethodInfo extends FunctionInfo {
 		try {
 			RustVisitor v = new RustVisitor(transpiler);
 			v.method = this;
-			v.item = item;
+			v.item = target != null ? target : item;
 			expr.accept(v, null);
 			return v.toString();
 		} catch (Throwable t) {
@@ -163,5 +166,29 @@ public class MethodInfo extends FunctionInfo {
 	public String toImplMethod() {
 		String b = inline != null ? " { " + inline + " }" : (hasBody() ? body : " {}");
 		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
+	}
+
+	/// Renders this method as the impl-block entry of another struct: the body is
+	/// re-rendered with that struct as the owner of `self`, which is what routes an
+	/// inherited field through the struct’s `base` chain.
+	public String toImplMethod(JavaTranspiler transpiler, RustItem target) {
+		if (target == null || target == item)
+			return toImplMethod();
+		String inlined = hasBody() ? inlineBody(transpiler, target) : null;
+		String block = inlined != null ? null : bodyFor(transpiler, target);
+		String b = inlined != null ? " { " + inlined + " }" : (block != null ? block : " {}");
+		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
+	}
+
+	/// The method’s body block rendered with `target` as the owner of `self`.
+	private String bodyFor(JavaTranspiler transpiler, RustItem target) {
+		BlockStmt block = java.getBody().orElse(null);
+		if (block == null)
+			return null;
+		RustVisitor v = new RustVisitor(transpiler);
+		v.method = this;
+		v.item = target;
+		block.accept(v, null);
+		return " " + v.toString();
 	}
 }

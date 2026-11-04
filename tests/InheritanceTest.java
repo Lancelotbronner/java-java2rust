@@ -2,8 +2,9 @@ import org.junit.jupiter.api.Test;
 
 public class InheritanceTest {
 
-	// Output decision: subclasses flatten inherited fields into their own struct
-	// instead of holding an inline base field.
+	// Output decision: a subclass composes its superclass as a `base` field
+	// (`struct B { base: A, … }`); inherited fields are reached through
+	// `self.base.` instead of being flattened into the subclass struct.
 
 	@Test
 	public void canConvertClassWithExtends() {
@@ -17,7 +18,7 @@ public class InheritanceTest {
 			}
 
 			struct B {
-				b: i32,
+				base: A,
 				c: i32 = 5,
 			}
 			""";
@@ -36,7 +37,7 @@ public class InheritanceTest {
 			}
 
 			struct B {
-				x: i32 = 10,
+				base: A,
 				y: i32 = 20,
 			}
 			""";
@@ -146,13 +147,13 @@ public class InheritanceTest {
 			}
 
 			struct B {
-				x: i32,
+				base: A,
 				y: i32,
 			}
 
 			impl A for B {
 				fn get_x(&self) -> i32 { 0 }
-				fn set_x(&mut self, x: i32) { self.x = x }
+				fn set_x(&mut self, x: i32) { self.base.x = x }
 			}
 
 			impl B for B {
@@ -166,24 +167,62 @@ public class InheritanceTest {
 			}
 
 			struct C {
-				x: i32,
-				y: i32,
+				base: B,
 				z: i32,
 			}
 
 			impl A for C {
 				fn get_x(&self) -> i32 { 0 }
-				fn set_x(&mut self, x: i32) { self.x = x }
+				fn set_x(&mut self, x: i32) { self.base.base.x = x }
 			}
 
 			impl B for C {
-				fn get_y(&self) -> i32 { self.y }
-				fn set_y(&mut self, y: i32) { self.y = y }
+				fn get_y(&self) -> i32 { self.base.y }
+				fn set_y(&mut self, y: i32) { self.base.y = y }
 			}
 
 			impl C for C {
 				fn get_z(&self) -> i32 { self.z }
 				fn set_z(&mut self, z: i32) { self.z = z }
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// Rollback of D7: the subclass struct holds its superclass as `base`; a field of
+	// the superclass is read and written through `self.base.`, and that write is what
+	// makes `write` take `&mut self`.
+	@Test
+	public void canConvertInheritedFieldAccessToRust() {
+		String java = """
+			class A {
+				int x;
+			}
+
+			class B extends A {
+				int y;
+				int sum() { return x + this.y; }
+				void write(int v) { x = v; }
+			}
+			""";
+		String expected = """
+			struct A {
+				x: i32,
+			}
+
+			trait B {
+				fn sum(&self) -> i32;
+				fn write(&mut self, v: i32);
+			}
+
+			struct B {
+				base: A,
+				y: i32,
+			}
+
+			impl B for B {
+				fn sum(&self) -> i32 { self.base.x + self.y }
+				fn write(&mut self, v: i32) { self.base.x = v }
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -278,7 +317,8 @@ public class InheritanceTest {
 					fn helper(&self) {}
 				}""");
 	}
-	// D7: superclass fields are flattened into the subclass struct (no `base: crate::A` field)
+	// A subclass composes its superclass (`struct B { base: A, }`); `super(…)` itself
+	// still has no Rust lowering.
 	@Test
 	public void canConvertConstructorDelegationToRust() {
 		String java = """
@@ -302,7 +342,7 @@ public class InheritanceTest {
 		}
 		
 		struct B {
-			x: i32,
+			base: A,
 		}
 
 		impl B {

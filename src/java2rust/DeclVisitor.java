@@ -17,9 +17,7 @@ import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayDeque;
 import java.util.ListIterator;
-import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -105,20 +103,15 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 					n,
 					decl,
 					RustVisibility.pub(n.isPublic()));
-			// D7: flatten superclass fields into this struct (farthest ancestor first).
-			Deque<ResolvedClassDeclaration> chain = new ArrayDeque<>();
+			// A subclass composes its superclass rather than flattening its fields:
+			// `struct B { base: A, … }`. Only a superclass that actually carries fields
+			// is composed — inherited behaviour travels through the hierarchy traits, so
+			// an empty superclass contributes nothing.
 			Optional<ResolvedClassDeclaration> sup = superclass(decl);
-			while (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
-				chain.addFirst(sup.get());
-				sup = superclass(sup.get());
-			}
-			for (ResolvedClassDeclaration ancestor : chain) {
-				RustItem ac = transpiler.registry.item(ancestor.getId());
-				if (!(ac != null && ac.java instanceof ClassOrInterfaceDeclaration a) || a.isInterface())
-					continue;
-				for (FieldInfo field : ac.fields)
-					if (!item.fields.contains(field))
-						item.fields.add(field);
+			if (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
+				RustItem composed = transpiler.registry.item(sup.get().getId());
+				if (composed != null && !composed.fields.isEmpty())
+					item.fields.add(new BaseFieldInfo(composed));
 			}
 		}
 		transpiler.registry.register(item);
@@ -294,9 +287,27 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	/// Whether a bare name resolves to a field of the enclosing class.
 	private boolean instanceField(NameExpr n) {
 		try {
-			ResolvedValueDeclaration resolved = n.resolve();
-			return resolved.isField()
-				&& Objects.equals(items.peek().id(), resolved.asField().declaringType().getId());
+			return reachableField(n.resolve());
+		} catch (Throwable _) {
+			return false;
+		}
+	}
+
+	/// Whether a resolved field is reachable through `self`: declared by the
+	/// enclosing class or held by one of its composed superclasses (a `base` hop
+	/// per step up the chain) — writing through either mutates the instance.
+	private boolean reachableField(ResolvedValueDeclaration resolved) {
+		try {
+			if (!resolved.isField())
+				return false;
+			RustItem item = items.peek();
+			String declaringId = resolved.asField().declaringType().getId();
+			if (Objects.equals(item.id(), declaringId))
+				return true;
+			for (RustItem sup : TypeInfo.supers(item.resolved.asClass(), transpiler))
+				if (Objects.equals(sup.id(), declaringId))
+					return true;
+			return false;
 		} catch (Throwable _) {
 			return false;
 		}
@@ -346,9 +357,8 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 				if (param != null)
 					param.isMutable = true;
 			}
-			if (resolved.isField())
-				if (Objects.equals(items.peek().id(), resolved.asField().declaringType().getId()))
-					mutateInstance();
+			if (reachableField(resolved))
+				mutateInstance();
 		} catch (UnsolvedSymbolException _) {
 			//TODO: This name is a type name, like Optional in Optional.map
 		}

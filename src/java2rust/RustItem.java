@@ -25,8 +25,9 @@ public class RustItem {
 	public final @Nullable ResolvedReferenceTypeDeclaration resolved;
 	public final TypeInfo info = new TypeInfo();
 	public final List<FunctionInfo> methods = new ArrayList<>();
-	/// Instance (non-static) fields, in source order; flattened superclass
-	/// fields are shared {@link FieldInfo} instances (D7).
+	/// Instance (non-static) fields, in source order; a class that extends
+	/// another registered class gets {@link BaseFieldInfo} first, holding the
+	/// superclass as `base: <superclass>` instead of flattening its fields.
 	public final List<FieldInfo> fields = new ArrayList<>();
 	public final List<StaticInfo> statics = new ArrayList<>();
 

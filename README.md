@@ -16,7 +16,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - Parameters that are mutated are emitted as `mut`
   - Promotes to `const` when possible
   - Methods take `&mut self` if fields are modified (directly or indirectly) and `&self` otherwise; the mutation follows calls made on `this` or one of the class’s own fields, so callers of a mutating method become `&mut self` too
-  - Static methods take no `self`; interfaces/abstract classes become `trait`s, subclasses chain with supertraits and `impl` blocks
+  - Static methods take no `self`; interfaces/abstract classes become `trait`s, subclasses chain with supertraits and `impl` blocks and compose their superclass as a `base: <superclass>` field (inherited fields are reached through `self.base.`, not flattened into the subclass)
   - `throw` becomes `return Err(…)`; a call graph (`RustCalls`) tracks thrown exceptions, though generated error propagation beyond direct throws is still partial
   - *currently no analysis for `&mut` parameter types*
 - Converts statements and expressions to Rust

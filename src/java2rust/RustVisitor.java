@@ -502,6 +502,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 		String access = ".";
 		String name = n.getNameAsString();
+		String hops = "";
 		try {
 			ResolvedValueDeclaration value = n.resolve();
 			boolean isStatic;
@@ -530,6 +531,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			//						value));
 
 			access = isStatic ? "::" : ".";
+			// `this.field` for a field held by a composed superclass walks its `base` chain.
+			if (value.isField() && n.getScope() instanceof ThisExpr)
+				hops = "base.".repeat(Math.max(0, baseDepth(value.asField().declaringType().getId())));
 
 			ResolvedType ty = value.getType();
 			if (ty.isReferenceType()) {
@@ -556,7 +560,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				transpiler.diagnostics.errorEveryTime("In FieldAccessExpr: %s".formatted(e));
 		}
 
-		printer.print(access + name);
+		printer.print(access + hops + name);
 	}
 
 	@Override
@@ -846,10 +850,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		try {
 			ResolvedValueDeclaration resolved = n.resolve();
 			if (resolved.isField() && item != null) {
-				// D-T12-1: a field of another (flattened) class prints bare;
-				// the enclosing class's own field prints as `self.`.
-				if (Objects.equals(item.id(), resolved.asField().declaringType().getId()))
+				// The enclosing class's own field prints as `self.`, one inherited through
+				// the composed superclass as `self.base.` (one `base.` per hop — D7
+				// rollback); a field of an unrelated class stays bare (D-T12-1).
+				int depth = baseDepth(resolved.asField().declaringType().getId());
+				if (depth >= 0) {
 					printer.print("self.");
+						printer.print("base.".repeat(depth));
+				}
 				printer.print(name);
 			} else if (resolved instanceof JavaParserEnumConstantDeclaration || resolved instanceof ReflectionEnumConstantDeclaration) {
 				// WS7: enum constants print as `<Enum>::<Variant>` (Color::Red).
@@ -894,6 +902,25 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print(name);
 
 		printOrphanCommentsEnding(n);
+	}
+
+	/// How far up the composed superclass chain a field’s declaring class sits
+	/// from the class being printed: 0 for its own field, n for n `base.` hops,
+	/// -1 for a field of a class this one does not extend (printed bare).
+	private int baseDepth(String declaringId) {
+		try {
+			if (Objects.equals(item.id(), declaringId))
+				return 0;
+			int depth = 1;
+			for (RustItem sup : TypeInfo.supers(item.resolved.asClass(), transpiler)) {
+				if (Objects.equals(sup.id(), declaringId))
+					return depth;
+				depth++;
+			}
+			return -1;
+		} catch (Throwable t) {
+			return -1;
+		}
 	}
 
 	/// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name

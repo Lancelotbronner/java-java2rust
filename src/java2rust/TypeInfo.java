@@ -79,8 +79,10 @@ public class TypeInfo {
 		return list;
 	}
 
-	/// The superclass chain, nearest first (`java.lang.Object` excluded).
-	private static List<RustItem> supers(ResolvedClassDeclaration decl, JavaTranspiler transpiler) {
+	/// The superclass chain, nearest first: `java.lang.Object` excluded, only
+	/// registered class items — the same chain a subclass composes as `base` fields,
+	/// so a field access can count the `base` hops with it.
+	public static List<RustItem> supers(ResolvedClassDeclaration decl, JavaTranspiler transpiler) {
 		List<RustItem> list = new ArrayList<>();
 		Optional<ResolvedClassDeclaration> sup = superclass(decl);
 		while (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
@@ -167,9 +169,9 @@ public class TypeInfo {
 		for (RustItem a : chain) {
 			List<MethodInfo> methods = ownTraitMethods(a, supers(a.resolved.asClass(), transpiler));
 			if (!methods.isEmpty())
-				traitImpls.add(implFor(a, item, methods, supers));
+				traitImpls.add(implFor(a, item, methods, supers, transpiler));
 		}
-		traitImpls.add(implFor(item, item, own, supers));
+		traitImpls.add(implFor(item, item, own, supers, transpiler));
 	}
 
 	/// One `impl <T> for <S>` block; each trait method is resolved to the
@@ -178,12 +180,15 @@ public class TypeInfo {
 		RustItem traitOwner,
 		RustItem item,
 		List<MethodInfo> traitMethods,
-		List<RustItem> supers
+		List<RustItem> supers,
+		JavaTranspiler transpiler
 	) {
 		StringJoiner body = new StringJoiner(
 			"\n", "impl %s for %s {\n".formatted(traitOwner.implPath(), item.name), "\n}");
+		// The body is rendered for the struct implementing the trait: an inherited
+		// field is reached through that struct’s `base` chain.
 		for (MethodInfo m : traitMethods)
-			body.add("\t" + RustItem.reindent(nearest(m, item, supers).toImplMethod()));
+			body.add("\t" + RustItem.reindent(nearest(m, item, supers).toImplMethod(transpiler, item)));
 		return body.toString();
 	}
 
