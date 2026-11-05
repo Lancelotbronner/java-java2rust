@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::resolution::TypeSolver;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use crate::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::resolution::types::ResolvedTypeVariable;
-use crate::com::github::javaparser::resolution::types::ResolvedWildcard;
+use crate::com::github::javaparser::resolution::type_solver::TypeSolver;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable;
+use crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard;
 use java::util::HashSet;
 use java::util::Set;
 use java::util::stream::Collectors;

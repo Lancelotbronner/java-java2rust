@@ -7,7 +7,7 @@ use java::util::Objects;
 use java::util::TimeZone;
 use java::util::concurrent::ConcurrentHashMap;
 use java::util::concurrent::ConcurrentMap;
-use crate::org::apache::commons::lang3::LocaleUtils;
+use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
 
 // TODO: Before making public move from getDateTimeInstance(Integer, ...) to int; or some other approach.
 struct AbstractFormatCache<F: java::text::Format> {

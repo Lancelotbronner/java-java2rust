@@ -1,5 +1,5 @@
 use java::util::concurrent::ExecutionException;
-use crate::org::apache::commons::lang3::exception::UncheckedException;
+use crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException;
 
 /// Unchecked {@link ExecutionException}.
 /// @since 3.13.0

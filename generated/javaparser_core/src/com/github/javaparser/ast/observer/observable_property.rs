@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::utils::utils::Utils;
 use java::lang::reflect::InvocationTargetException;
 use java::util::Arrays;
 use java::util::Collection;

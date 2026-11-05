@@ -1,4 +1,4 @@
-use crate::org::apache::commons::lang3::BooleanUtils;
+use crate::org::apache::commons::lang3::boolean_utils::BooleanUtils;
 
 /// Utility methods focusing on inheritance.
 /// @since 3.2

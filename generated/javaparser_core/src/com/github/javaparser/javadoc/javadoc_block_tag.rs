@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::utils::Utils::nextWord;
-use crate::com::github::javaparser::utils::Utils::screamingToCamelCase;
-use crate::com::github::javaparser::javadoc::description::JavadocDescription;
+use crate::com::github::javaparser::utils::utils::Utils::nextWord;
+use crate::com::github::javaparser::utils::utils::Utils::screamingToCamelCase;
+use crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription;
 use java::util::Optional;
 
 /// A block tag.

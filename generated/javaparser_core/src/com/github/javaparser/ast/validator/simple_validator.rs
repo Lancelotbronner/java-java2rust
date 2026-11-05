@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::function::BiConsumer;
 use java::util::function::Predicate;
 

@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::ast::expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER;
-use javaparser_core::com::github::javaparser::ast::Node;
+use javaparser_core::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER;
+use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::expr;
-use javaparser_core::com::github::javaparser::ast::visitor::GenericVisitorWithDefaults;
+use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults;
 use java::util;
 
 pub trait PatternVariableVisitor: crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults {}

@@ -1,5 +1,5 @@
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// Works with {@link ToStringBuilder} to create a "deep" {@code toString}.
 /// But instead a single line like the {@link RecursiveToStringStyle} this creates a multiline String

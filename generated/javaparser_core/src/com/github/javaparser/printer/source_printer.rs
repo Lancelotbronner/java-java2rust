@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::Position;
+use crate::com::github::javaparser::position::Position;
 use crate::com::github::javaparser::printer::configuration;
 use crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption;
 use crate::com::github::javaparser::printer::configuration::indentation::IndentType;
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::utils::utils::Utils;
 use java::util::Deque;
 use java::util::LinkedList;
 

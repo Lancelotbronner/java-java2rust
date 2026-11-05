@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use java::util;
 use java::util::stream::Collectors;
 

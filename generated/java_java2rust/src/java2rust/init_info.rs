@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::ast::body::BodyDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::InitializerDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::TypeDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 
 /// /// Info for an `InitializerDeclaration` (static block), stored on the node
 /// /// (see {@link RustData}).

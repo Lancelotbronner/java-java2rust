@@ -1,16 +1,16 @@
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::expr::LambdaExpr;
-use javaparser_core::com::github::javaparser::resolution::MethodUsage;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::logic::FunctionalInterfaceLogic;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::LazyType;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr;
+use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
 use javaparser_core::com::github::javaparser::resolution::types;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
-use javaparser_core::com::github::javaparser::utils::Pair;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
+use javaparser_core::com::github::javaparser::utils::pair::Pair;
 use java::util;
 
 /// The term "type" is used loosely in this chapter to include type-like syntax that contains inference variables.

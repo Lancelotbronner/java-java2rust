@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::JavaParser;
-use javaparser_core::com::github::javaparser::StaticJavaParser;
-use javaparser_core::com::github::javaparser::utils::SourceZip;
+use javaparser_core::com::github::javaparser::java_parser::JavaParser;
+use javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::utils::source_zip::SourceZip;
 // use org::apache::commons::io::FilenameUtils;  // no such package in this run
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 use java::io::IOException;

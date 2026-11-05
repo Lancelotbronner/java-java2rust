@@ -1,8 +1,8 @@
 use java::lang::reflect::Type;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::reflect::TypeUtils;
-use crate::org::apache::commons::lang3::tuple::Pair;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils;
+use crate::org::apache::commons::lang3::tuple::pair::Pair;
 
 /// A {@link Diff} contains the differences between two {@link Diffable} class fields.
 /// <p>

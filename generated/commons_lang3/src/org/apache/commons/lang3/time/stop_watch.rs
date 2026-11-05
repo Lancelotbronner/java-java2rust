@@ -6,11 +6,11 @@ use java::util::List;
 use java::util::Objects;
 use java::util::concurrent::TimeUnit;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableRunnable;
-use crate::org::apache::commons::lang3::function::FailableSupplier;
-use crate::org::apache::commons::lang3::tuple::ImmutablePair;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_runnable::FailableRunnable;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
+use crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair;
 
 /// {@link StopWatch} provides a convenient API for timings.
 /// <p>

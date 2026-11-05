@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::utils::CodeGenerationUtils::f;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::ModuleDirectiveMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel;
 use java::util::Optional;
 use java::util::function::Consumer;
 

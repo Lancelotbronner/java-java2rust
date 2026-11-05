@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::Comparator;
 use java::util::Optional;
 

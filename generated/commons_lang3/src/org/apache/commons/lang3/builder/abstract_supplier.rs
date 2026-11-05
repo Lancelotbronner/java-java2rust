@@ -1,4 +1,4 @@
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// Abstracts supplying an instance of {@code T}. Use to implement the builder pattern.
 /// @param <T> The type of results supplied by this supplier.

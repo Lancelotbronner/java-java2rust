@@ -3,7 +3,7 @@ use java::lang::reflect::Constructor;
 use java::lang::reflect::Member;
 use java::lang::reflect::Method;
 use java::lang::reflect::Modifier;
-use crate::org::apache::commons::lang3::ClassUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
 
 /// Contains common code for working with {@link java.lang.reflect.Method Methods}/{@link java.lang.reflect.Constructor Constructors},
 /// extracted and refactored from {@link MethodUtils} when it was imported from Commons BeanUtils.

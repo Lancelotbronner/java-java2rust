@@ -1,14 +1,14 @@
-use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::stmt::BlockStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::ForEachStmt;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserSymbolDeclaration;
+use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_symbol_declaration::JavaParserSymbolDeclaration;
 use java::util::Collections;
 use java::util::List;
 

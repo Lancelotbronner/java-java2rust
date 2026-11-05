@@ -18,10 +18,10 @@ use crate::picocli::command_line::Command;
 use crate::picocli::command_line::HelpCommand;
 use crate::picocli::command_line::IExecutionExceptionHandler;
 use crate::picocli::command_line::IFactory;
-// use picocli::CommandLine::Model::ArgSpec;  // no such package in this run
-// use picocli::CommandLine::Model::CommandSpec;  // no such package in this run
-// use picocli::CommandLine::Model::OptionSpec;  // no such package in this run
-// use picocli::CommandLine::Model::PositionalParamSpec;  // no such package in this run
+use crate::picocli::command_line::ArgSpec;
+use crate::picocli::command_line::CommandSpec;
+use crate::picocli::command_line::OptionSpec;
+use crate::picocli::command_line::PositionalParamSpec;
 use crate::picocli::command_line::Option;
 use crate::picocli::command_line::Parameters;
 use crate::picocli::command_line::ParseResult;

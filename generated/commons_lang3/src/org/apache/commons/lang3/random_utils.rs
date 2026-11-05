@@ -4,7 +4,7 @@ use java::security::Security;
 use java::util::Random;
 use java::util::concurrent::ThreadLocalRandom;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::exception::UncheckedException;
+use crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException;
 
 /// Supplements the standard {@link Random} class.
 /// <p>

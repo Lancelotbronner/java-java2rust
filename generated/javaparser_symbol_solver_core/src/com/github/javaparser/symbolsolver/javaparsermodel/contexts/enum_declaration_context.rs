@@ -1,14 +1,14 @@
-use javaparser_core::com::github::javaparser::ast::body::EnumConstantDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserEnumConstantDeclaration;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserEnumDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_constant_declaration::JavaParserEnumConstantDeclaration;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration;
 use java::util::List;
 
 /// @author Federico Tomassetti

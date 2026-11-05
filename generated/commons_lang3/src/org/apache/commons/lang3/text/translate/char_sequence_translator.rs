@@ -4,7 +4,7 @@ use java::io::UncheckedIOException;
 use java::io::Writer;
 use java::util::Locale;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::ArrayUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
 
 /// An API for translating text.
 /// Its core use is to escape and unescape text. Because escaping and unescaping

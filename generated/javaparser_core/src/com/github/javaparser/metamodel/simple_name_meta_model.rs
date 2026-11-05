@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::SimpleName;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

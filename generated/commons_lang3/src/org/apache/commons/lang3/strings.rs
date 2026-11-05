@@ -1,6 +1,6 @@
-use crate::org::apache::commons::lang3::StringUtils::INDEX_NOT_FOUND;
-use crate::org::apache::commons::lang3::builder::AbstractSupplier;
-use crate::org::apache::commons::lang3::function::ToBooleanBiFunction;
+use crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
+use crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier;
+use crate::org::apache::commons::lang3::function::to_boolean_bi_function::ToBooleanBiFunction;
 
 /// String operations where you choose case-sensitive {@link #CS} vs. case-insensitive {@link #CI} through a singleton instance.
 /// @see CharSequenceUtils

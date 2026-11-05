@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::SimpleName;
+use crate::com::github::javaparser::utils::utils::Utils::assertNonEmpty;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 use java::util::Optional;
 
 /// A node that has an optional label.

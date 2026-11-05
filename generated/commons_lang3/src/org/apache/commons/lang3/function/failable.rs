@@ -13,8 +13,8 @@ use java::util::function::Function;
 use java::util::function::Predicate;
 use java::util::function::Supplier;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 use crate::org::apache::commons::lang3::stream::streams::FailableStream;
 
 /// This class provides utility functions, and classes for working with the {@code java.util.function} package, or more

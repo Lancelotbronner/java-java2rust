@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Modifier;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::expr::AnnotationExpr;
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::ast::modifier::Modifier;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 
 /// Helper class for {@link GeneratedJavaParser}
 struct ModifierHolder {

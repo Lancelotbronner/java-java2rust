@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::printer::Printer;
+use crate::com::github::javaparser::printer::printer::Printer;
 use crate::com::github::javaparser::printer::configuration::indentation::IndentType;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::Arrays;
 use java::util::HashSet;
 use java::util::Optional;

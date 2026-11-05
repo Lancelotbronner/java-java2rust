@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::comments::Comment;
-use crate::com::github::javaparser::ast::expr::Expression;
-use crate::com::github::javaparser::ast::stmt::SwitchEntry;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::comments::comment::Comment;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
+use crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
 use java::util::Optional;
 
 /// The common interface of {@link com.github.javaparser.ast.expr.SwitchExpr} and {@link com.github.javaparser.ast.stmt.SwitchStmt}

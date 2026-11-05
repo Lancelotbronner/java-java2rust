@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::ast::modifier::Keyword::STATIC;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::node_types::NodeWithModifiers;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers;
 
 /// A node that can be static.
 pub trait NodeWithStaticModifier: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> {

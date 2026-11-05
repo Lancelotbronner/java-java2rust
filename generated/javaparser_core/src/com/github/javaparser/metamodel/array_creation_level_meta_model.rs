@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::ArrayCreationLevel;
+use crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
 use crate::com::github::javaparser::ast::Generated;
 use java::util::Optional;
 

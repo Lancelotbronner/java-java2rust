@@ -1,15 +1,15 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
-use crate::com::github::javaparser::ast::expr::AnnotationExpr;
-use crate::com::github::javaparser::ast::expr::Expression;
-use crate::com::github::javaparser::ast::expr::IntegerLiteralExpr;
-use crate::com::github::javaparser::ast::node_types::NodeWithAnnotations;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::ArrayCreationLevelMetaModel;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
+use crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
+use crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr;
+use crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
 use crate::com::github::javaparser::metamodel::OptionalProperty;
 use java::util::Optional;
 

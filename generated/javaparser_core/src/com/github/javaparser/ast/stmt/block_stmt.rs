@@ -1,16 +1,16 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::node_types::NodeWithStatements;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::BlockStmtMetaModel;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::node_types::node_with_statements::NodeWithStatements;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::block_stmt_meta_model::BlockStmtMetaModel;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
 use java::util::Optional;
 use java::util::function::Consumer;
 

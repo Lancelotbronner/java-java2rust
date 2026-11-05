@@ -1,9 +1,9 @@
-use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::Parameter;
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 
 /// This should not be used to represent fields of parameters.
 /// Eventually this should be renamed in JavaParserVariableDeclaration.

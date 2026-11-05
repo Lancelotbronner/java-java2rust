@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
 use javaparser_core::com::github::javaparser::quality::NotNull;
 
 /// /// An instance (non-static) struct/enum field, stored on its

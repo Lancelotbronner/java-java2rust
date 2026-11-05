@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::NodeList;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
 use javaparser_core::com::github::javaparser::ast::stmt;
-use javaparser_core::com::github::javaparser::ast::visitor::GenericVisitorWithDefaults;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::List;
 use java::util::Optional;
 

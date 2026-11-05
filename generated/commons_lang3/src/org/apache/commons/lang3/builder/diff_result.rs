@@ -2,7 +2,7 @@ use java::util::Collections;
 use java::util::Iterator;
 use java::util::List;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// A {@link DiffResult} contains a collection of the differences between two
 /// {@link Diffable} objects. Typically these differences are displayed using

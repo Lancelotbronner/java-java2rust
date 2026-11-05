@@ -1,9 +1,9 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::expr::BinaryExpr;
-use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::PatternVariableResult;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::PatternVariableVisitor;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
+use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor;
 use java::util;
 
 pub trait BinaryExprContext: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext {

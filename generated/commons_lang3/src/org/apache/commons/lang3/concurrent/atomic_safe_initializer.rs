@@ -1,7 +1,7 @@
 use java::util::concurrent::atomic::AtomicReference;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// A specialized {@link ConcurrentInitializer} implementation which is similar
 /// to {@link AtomicInitializer}, but ensures that the {@link #initialize()}

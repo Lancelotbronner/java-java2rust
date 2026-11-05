@@ -1,14 +1,14 @@
-use crate::com::github::javaparser::utils::StringEscapeUtils::escapeJava;
-use crate::com::github::javaparser::utils::StringEscapeUtils::unescapeJava;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils::escapeJava;
+use crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils::unescapeJava;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::StringLiteralExprMetaModel;
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::string_literal_expr_meta_model::StringLiteralExprMetaModel;
+use crate::com::github::javaparser::utils::utils::Utils;
 use java::util::Optional;
 use java::util::function::Consumer;
 

@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::body::AnnotationDeclaration;
+use crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

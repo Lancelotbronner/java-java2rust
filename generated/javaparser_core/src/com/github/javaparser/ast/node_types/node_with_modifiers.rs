@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::NodeList::toNodeList;
-use crate::com::github::javaparser::ast::AccessSpecifier;
-use crate::com::github::javaparser::ast::Modifier;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
+use crate::com::github::javaparser::ast::node_list::NodeList::toNodeList;
+use crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use crate::com::github::javaparser::ast::modifier::Modifier;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
 use java::util::Arrays;
 use java::util::List;
 

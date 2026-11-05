@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::expr::SwitchExpr;
-use crate::com::github::javaparser::ast::stmt::SwitchEntry;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::TypedValidator;
+use crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr;
+use crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator;
 
 pub struct SwitchExprValidator;
 

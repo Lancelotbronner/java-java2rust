@@ -5,11 +5,11 @@ use java::util::Map;
 use java::util::Map::Entry;
 use java::util::Objects;
 use java::util::WeakHashMap;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::StringEscapeUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::Strings;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::string_escape_utils::StringEscapeUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::strings::Strings;
 
 /// Controls {@link String} formatting for {@link ToStringBuilder}. The main public interface is always via {@link ToStringBuilder}.
 /// <p>

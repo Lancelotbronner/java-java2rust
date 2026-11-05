@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::stmt::BlockStmt;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 use java::util::Optional;
 
 /// A node with a body that is a BlockStmt, which is optional.

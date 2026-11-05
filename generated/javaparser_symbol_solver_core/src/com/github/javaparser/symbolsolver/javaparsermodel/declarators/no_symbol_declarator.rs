@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 use java::util::Collections;
 use java::util::List;
 

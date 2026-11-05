@@ -1,9 +1,9 @@
 use java::lang::annotation::Annotation;
 use java::lang::reflect::Method;
 use java::util::Arrays;
-use crate::org::apache::commons::lang3::builder::ToStringBuilder;
-use crate::org::apache::commons::lang3::builder::ToStringStyle;
-use crate::org::apache::commons::lang3::exception::UncheckedException;
+use crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder;
+use crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle;
+use crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException;
 
 /// Helper methods for working with {@link Annotation} instances.
 /// <p>This class contains various utility methods that make working with

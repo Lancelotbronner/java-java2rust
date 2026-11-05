@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmIndent;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmUnindent;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_indent::CsmIndent;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_unindent::CsmUnindent;
 
 pub struct Added {
 	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,

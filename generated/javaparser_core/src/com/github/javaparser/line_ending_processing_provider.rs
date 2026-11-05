@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::io::IOException;
 use java::util::HashMap;
 use java::util::Map;

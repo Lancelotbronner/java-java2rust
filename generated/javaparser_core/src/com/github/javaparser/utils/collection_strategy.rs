@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::JavaParser;
-use crate::com::github::javaparser::ParseProblemException;
-use crate::com::github::javaparser::ParseResult;
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::ast::CompilationUnit;
+use crate::com::github::javaparser::java_parser::JavaParser;
+use crate::com::github::javaparser::parse_problem_exception::ParseProblemException;
+use crate::com::github::javaparser::parse_result::ParseResult;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use java::io::IOException;
 use java::nio::file::FileSystems;
 use java::nio::file::Path;

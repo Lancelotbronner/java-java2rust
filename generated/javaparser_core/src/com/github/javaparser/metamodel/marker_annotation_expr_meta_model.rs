@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::MarkerAnnotationExpr;
+use crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

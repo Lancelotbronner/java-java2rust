@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use javaparser_core::com::github::javaparser::resolution::model::Value;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::model::value::Value;
 use java::util::Optional;
 
 /// @author Johannes Coetzee

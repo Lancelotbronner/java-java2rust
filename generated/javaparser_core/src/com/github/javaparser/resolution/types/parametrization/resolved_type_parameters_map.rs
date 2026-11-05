@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::resolution::types::ResolvedTypeVariable;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable;
 use java::util;
 
 /// A map of values associated to TypeParameters.

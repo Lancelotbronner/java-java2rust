@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::resolution::cache::Cache;
-use javaparser_core::com::github::javaparser::resolution::cache::CacheStats;
+use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
+use javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
 use java::util::Optional;
 
 /// A cache implementation that does not store any information.

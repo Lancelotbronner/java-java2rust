@@ -1,20 +1,20 @@
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::ast::ImportDeclaration;
-use crate::com::github::javaparser::ast::Modifier;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+use crate::com::github::javaparser::ast::modifier::Modifier;
+use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body;
 use crate::com::github::javaparser::ast::expr;
-use crate::com::github::javaparser::ast::modules::ModuleDeclaration;
-use crate::com::github::javaparser::ast::node_types::NodeWithIdentifier;
-use crate::com::github::javaparser::ast::node_types::NodeWithTypeArguments;
-use crate::com::github::javaparser::ast::node_types::NodeWithTypeParameters;
+use crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
+use crate::com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier;
+use crate::com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments;
+use crate::com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters;
 use crate::com::github::javaparser::ast::stmt;
-use crate::com::github::javaparser::ast::r#type::UnionType;
+use crate::com::github::javaparser::ast::r#type::union_type::UnionType;
 use crate::com::github::javaparser::ast::validator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::CommonValidators;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::ModifierValidator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::NoBinaryIntegerLiteralsValidator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::NoUnderscoresInIntegerLiteralsValidator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::common_validators::CommonValidators;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_binary_integer_literals_validator::NoBinaryIntegerLiteralsValidator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator;
 
 /// This validator validates according to Java 1.0 syntax rules.
 pub struct Java1_0Validator {

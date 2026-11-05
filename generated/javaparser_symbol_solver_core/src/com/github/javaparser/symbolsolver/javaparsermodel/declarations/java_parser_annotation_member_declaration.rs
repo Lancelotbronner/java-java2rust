@@ -1,12 +1,12 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::AnnotationMemberDeclaration;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedAnnotationMemberDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFactory;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory;
 use java::util::Optional;
 
 /// @author Federico Tomassetti

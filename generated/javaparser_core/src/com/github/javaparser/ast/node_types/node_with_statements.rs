@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::StaticJavaParser::parseStatement;
-use crate::com::github::javaparser::JavaParser;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::expr::Expression;
-use crate::com::github::javaparser::ast::expr::NameExpr;
-use crate::com::github::javaparser::ast::stmt::ExpressionStmt;
-use crate::com::github::javaparser::ast::stmt::Statement;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseStatement;
+use crate::com::github::javaparser::java_parser::JavaParser;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
+use crate::com::github::javaparser::ast::expr::name_expr::NameExpr;
+use crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+use crate::com::github::javaparser::ast::stmt::statement::Statement;
 
 /// A node that contains a list of statements.
 pub trait NodeWithStatements<N: crate::com::github::javaparser::ast::node::Node> {

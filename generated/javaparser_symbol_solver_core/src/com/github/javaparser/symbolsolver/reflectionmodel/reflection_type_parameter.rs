@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodLikeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParametrizable;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 use java::lang::reflect::Constructor;
 use java::lang::reflect::GenericDeclaration;
 use java::lang::reflect::Method;

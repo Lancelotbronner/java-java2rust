@@ -1,6 +1,6 @@
 use java::util::List;
 use java::util::Set;
-use crate::org::apache::commons::lang3::tuple::Pair;
+use crate::org::apache::commons::lang3::tuple::pair::Pair;
 
 /// Allows the storage and retrieval of contextual information based on label-value
 /// pairs for exceptions.

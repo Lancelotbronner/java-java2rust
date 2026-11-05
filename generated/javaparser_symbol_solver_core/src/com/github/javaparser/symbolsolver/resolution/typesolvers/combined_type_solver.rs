@@ -1,9 +1,9 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::cache::Cache;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::symbolsolver::cache::InMemoryCache;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::symbolsolver::cache::in_memory_cache::InMemoryCache;
 use java::util;
 use java::util::function::Predicate;
 

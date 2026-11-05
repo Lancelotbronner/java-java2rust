@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::ast::body::Parameter;
+use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
 
 pub struct RustParam {
 	java: javaparser_core::com::github::javaparser::ast::body::parameter::Parameter,

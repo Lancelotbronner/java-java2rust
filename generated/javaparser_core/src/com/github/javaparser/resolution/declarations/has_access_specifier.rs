@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::AccessSpecifier;
+use crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 
 /// Anything which can have an AccessSpecifier.
 /// @author Federico Tomassetti

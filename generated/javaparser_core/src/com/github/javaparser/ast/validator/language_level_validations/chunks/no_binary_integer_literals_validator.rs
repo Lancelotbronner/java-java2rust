@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::expr::IntegerLiteralExpr;
-use crate::com::github::javaparser::ast::expr::LiteralStringValueExpr;
-use crate::com::github::javaparser::ast::expr::LongLiteralExpr;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::VisitorValidator;
+use crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr;
+use crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr;
+use crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator;
 
 pub trait NoBinaryIntegerLiteralsValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
 

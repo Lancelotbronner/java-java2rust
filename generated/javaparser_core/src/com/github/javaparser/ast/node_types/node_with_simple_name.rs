@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::NameExpr;
-use crate::com::github::javaparser::ast::expr::SimpleName;
+use crate::com::github::javaparser::utils::utils::Utils::assertNonEmpty;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::name_expr::NameExpr;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 
 /// A node with a name.
 /// <p>

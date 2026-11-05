@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::ast::CompilationUnit;
-use javaparser_core::com::github::javaparser::ast::DataKey;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::InitializerDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+use javaparser_core::com::github::javaparser::ast::data_key::DataKey;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use java::nio::file::Path;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 

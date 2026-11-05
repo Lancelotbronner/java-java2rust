@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use crate::com::github::javaparser::resolution::model::SymbolReference;
+use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 
 /// An element able to find TypeDeclaration from their name.
 /// TypeSolvers are organized in hierarchies.

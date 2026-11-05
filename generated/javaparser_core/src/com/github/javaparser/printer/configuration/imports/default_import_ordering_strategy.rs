@@ -1,8 +1,8 @@
 use java::util::Comparator::comparingInt;
-use crate::com::github::javaparser::ast::ImportDeclaration;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::node_types::NodeWithName;
-use crate::com::github::javaparser::printer::configuration::ImportOrderingStrategy;
+use crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName;
+use crate::com::github::javaparser::printer::configuration::import_ordering_strategy::ImportOrderingStrategy;
 use java::util::Collections;
 use java::util::Comparator;
 use java::util::List;

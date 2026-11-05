@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::Collections::singletonList;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::List;
 
 /// Thrown when parsing problems occur during parsing with the static methods on JavaParser.

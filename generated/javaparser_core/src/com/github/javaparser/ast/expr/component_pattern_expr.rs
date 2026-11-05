@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::metamodel::ComponentPatternExprMetaModel;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::metamodel::component_pattern_expr_meta_model::ComponentPatternExprMetaModel;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
 use java::util::Optional;
 use java::util::function::Consumer;
 

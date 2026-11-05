@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::utils::CodeGenerationUtils::getterName;
-use crate::com::github::javaparser::utils::CodeGenerationUtils::setterName;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::getterName;
+use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::setterName;
+use crate::com::github::javaparser::ast::node::Node;
 use java::lang::reflect::Field;
 use java::util::Optional;
 

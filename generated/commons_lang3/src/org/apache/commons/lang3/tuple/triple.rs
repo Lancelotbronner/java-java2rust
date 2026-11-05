@@ -1,6 +1,6 @@
 use java::io::Serializable;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::builder::CompareToBuilder;
+use crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder;
 
 /// A triple consisting of three elements.
 /// <p>This class is an abstract implementation defining the basic API.

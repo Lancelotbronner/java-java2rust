@@ -1,8 +1,8 @@
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::MethodUsage;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::core::resolution::MethodUsageResolutionCapability;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::core::resolution::method_usage_resolution_capability::MethodUsageResolutionCapability;
 use java::util::List;
 use java::util::Optional;
 

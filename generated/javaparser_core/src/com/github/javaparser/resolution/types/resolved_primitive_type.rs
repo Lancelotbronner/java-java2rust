@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::TypeUtils;
+use crate::com::github::javaparser::utils::type_utils::TypeUtils;
 use java::util::Arrays;
 use java::util::Collections;
 use java::util::List;

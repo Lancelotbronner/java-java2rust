@@ -6,9 +6,9 @@ use java::util::GregorianCalendar;
 use java::util::Objects;
 use java::util::TimeZone;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::Strings;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::strings::Strings;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Duration formatting utilities and constants. The following table describes the tokens
 /// used in the pattern language for formatting.

@@ -1,8 +1,8 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedEnumConstantDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::lang::reflect::Field;
 
 pub struct ReflectionEnumConstantDeclaration {

@@ -1,11 +1,11 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::InitializerDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
-use javaparser_core::com::github::javaparser::ast::expr::VariableDeclarationExpr;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 use javaparser_core::com::github::javaparser::ast::stmt;
-use javaparser_core::com::github::javaparser::ast::visitor::GenericVisitor;
-use javaparser_core::com::github::javaparser::ast::visitor::GenericVisitorAdapter;
+use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor_adapter::GenericVisitorAdapter;
 use java::util::List;
 
 /// Consider Control Flow to determine which statements are reachable.

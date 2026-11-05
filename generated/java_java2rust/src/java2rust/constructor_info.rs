@@ -1,12 +1,12 @@
-use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::RecordDeclaration;
-use javaparser_core::com::github::javaparser::ast::stmt::BlockStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
-use javaparser_core::com::github::javaparser::ast::r#type::ReferenceType;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedConstructorDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_core::com::github::javaparser::ast::stmt::Statement;
+use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+use javaparser_core::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use javaparser_core::com::github::javaparser::ast::stmt::statement::Statement;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::stream::Collectors;
 

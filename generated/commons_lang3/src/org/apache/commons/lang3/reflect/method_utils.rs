@@ -18,12 +18,12 @@ use java::util::Set;
 use java::util::TreeMap;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
 use crate::org::apache::commons::lang3::class_utils::Interfaces;
-use crate::org::apache::commons::lang3::Validate;
-use crate::org::apache::commons::lang3::stream::LangCollectors;
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::validate::Validate;
+use crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 /// Utility reflection methods focused on {@link Method}s, originally from Commons BeanUtils.
 /// Differences from the BeanUtils version may be noted, especially where similar functionality

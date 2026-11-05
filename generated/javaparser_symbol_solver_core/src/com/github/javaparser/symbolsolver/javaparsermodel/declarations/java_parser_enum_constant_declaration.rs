@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedEnumConstantDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::Optional;
 
 /// @author Federico Tomassetti

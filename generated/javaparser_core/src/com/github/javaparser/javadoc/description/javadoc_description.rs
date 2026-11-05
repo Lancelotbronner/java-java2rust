@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::Pair;
+use crate::com::github::javaparser::utils::pair::Pair;
 use java::util::LinkedList;
 use java::util::List;
 

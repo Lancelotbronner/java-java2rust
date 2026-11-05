@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::utils::Utils::nextWord;
-use crate::com::github::javaparser::utils::Utils::screamingToCamelCase;
+use crate::com::github::javaparser::utils::utils::Utils::nextWord;
+use crate::com::github::javaparser::utils::utils::Utils::screamingToCamelCase;
 
 /// An inline tag contained in a Javadoc description.
 /// <p>

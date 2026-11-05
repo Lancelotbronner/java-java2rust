@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::CodeGenerationUtils::f;
+use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
 use java::util::Objects;
 
 /// Simply a pair of objects.

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 
 /// Runs a validator on all nodes of a certain type.
 pub struct SingleNodeTypeValidator<N> {

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// This is a virtual type used to represent null values.
 /// @author Federico Tomassetti

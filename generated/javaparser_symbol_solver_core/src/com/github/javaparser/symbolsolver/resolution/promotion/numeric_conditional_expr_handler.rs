@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::resolution::promotion::ConditionalExprHandler;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedPrimitiveType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::Arrays;
 use java::util::HashMap;
 use java::util::List;

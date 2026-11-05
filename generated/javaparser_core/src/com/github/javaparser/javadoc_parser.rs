@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::utils;
-use crate::com::github::javaparser::ast::comments::JavadocComment;
-use crate::com::github::javaparser::javadoc::Javadoc;
-use crate::com::github::javaparser::javadoc::JavadocBlockTag;
-use crate::com::github::javaparser::javadoc::description::JavadocDescription;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::utils::utils::Utils::*;
+use crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
+use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
+use crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag;
+use crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::Arrays;
 use java::util::Collections;
 use java::util::List;

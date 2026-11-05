@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::body::TypeDeclaration;
-use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::expr::SimpleName;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+use crate::com::github::javaparser::ast::expr::name::Name;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 
 /// Validates that "record" cannot be used as identifier for type declarations (e.g., classes, enums, and records).
 /// For details, see <a href="https://openjdk.java.net/jeps/395">JEP 395</a>

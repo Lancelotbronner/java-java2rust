@@ -4,8 +4,8 @@ use java::util::Arrays;
 use java::util::List;
 use java::util::Objects;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ObjectUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
 
 /// Assists in implementing {@link Diffable#diff(Object)} methods.
 /// <p>

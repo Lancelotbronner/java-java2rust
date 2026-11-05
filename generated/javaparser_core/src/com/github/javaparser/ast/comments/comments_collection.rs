@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node::NODE_BY_BEGIN_POSITION;
-use crate::com::github::javaparser::Range;
+use crate::com::github::javaparser::ast::node::Node::NODE_BY_BEGIN_POSITION;
+use crate::com::github::javaparser::range::Range;
 use java::util::Collection;
 use java::util::Set;
 use java::util::TreeSet;

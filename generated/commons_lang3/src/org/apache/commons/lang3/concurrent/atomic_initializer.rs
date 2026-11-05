@@ -1,6 +1,6 @@
 use java::util::concurrent::atomic::AtomicReference;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// A specialized implementation of the {@link ConcurrentInitializer} interface
 /// based on an {@link AtomicReference} variable.

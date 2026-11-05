@@ -1,16 +1,16 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
-use javaparser_core::com::github::javaparser::ast::r#type::TypeParameter;
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
+use javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use javaparser_core::com::github::javaparser::resolution::declarations;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
-use crate::com::github::javaparser::symbolsolver::logic::AbstractTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
+use crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration;
 use java::util;
 
 /// @author Federico Tomassetti

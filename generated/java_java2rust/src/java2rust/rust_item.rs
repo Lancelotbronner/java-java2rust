@@ -1,6 +1,6 @@
 use javaparser_core::com::github::javaparser::ast::body;
-use javaparser_core::com::github::javaparser::ast::expr::ObjectCreationExpr;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::ArrayList;
 use java::util::List;

@@ -4,7 +4,7 @@ use java::util::concurrent::ConcurrentMap;
 use java::util::concurrent::ExecutionException;
 use java::util::concurrent::Future;
 use java::util::function::Function;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
 
 /// Definition of an interface for a wrapper around a calculation that takes a single parameter and returns a result. The
 /// results for the calculation will be cached for future requests.

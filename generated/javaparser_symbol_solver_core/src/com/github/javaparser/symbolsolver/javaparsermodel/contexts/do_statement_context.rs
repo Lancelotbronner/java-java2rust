@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
-use javaparser_core::com::github::javaparser::ast::stmt::DoStmt;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::NormalCompletionVisitor;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::PatternVariableResult;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::PatternVariableVisitor;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+use javaparser_core::com::github::javaparser::ast::stmt::do_stmt::DoStmt;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::normal_completion_visitor::NormalCompletionVisitor;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor;
 use java::util::LinkedList;
 use java::util::List;
 

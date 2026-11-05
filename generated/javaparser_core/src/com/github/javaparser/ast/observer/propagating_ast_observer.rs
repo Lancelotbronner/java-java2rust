@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
 
 /// This AstObserver attach itself to all new nodes added to the nodes already observed.
 pub struct PropagatingAstObserver;

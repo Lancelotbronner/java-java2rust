@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodLikeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util;
 use java::util::stream::Collectors;
 // use javassist::CtBehavior;  // no such package in this run

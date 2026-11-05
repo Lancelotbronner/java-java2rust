@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper::isProperType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::BoundSet;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::ConstraintFormula;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula;
 
 /// A type argument S is contained by a type argument T
 /// @author Federico Tomassetti

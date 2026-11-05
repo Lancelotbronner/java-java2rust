@@ -1,15 +1,15 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::body::RecordDeclaration;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::LocalRecordDeclarationStmtMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::local_record_declaration_stmt_meta_model::LocalRecordDeclarationStmtMetaModel;
 use java::util::Optional;
 use java::util::function::Consumer;
 

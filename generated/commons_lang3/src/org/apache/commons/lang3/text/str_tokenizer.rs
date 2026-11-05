@@ -5,8 +5,8 @@ use java::util::List;
 use java::util::ListIterator;
 use java::util::NoSuchElementException;
 use java::util::StringTokenizer;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// Tokenizes a string based on delimiters (separators)
 /// and supporting quoting and ignored character concepts.

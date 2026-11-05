@@ -1,10 +1,10 @@
-use javaparser_core::com::github::javaparser::ParserConfiguration;
-use javaparser_core::com::github::javaparser::StaticJavaParser;
-use javaparser_core::com::github::javaparser::ast::comments::BlockComment;
-use javaparser_core::com::github::javaparser::ast::comments::Comment;
-use javaparser_core::com::github::javaparser::ast::comments::JavadocComment;
-use javaparser_core::com::github::javaparser::ast::comments::LineComment;
-use commons_lang3::org::apache::commons::lang3::ArrayUtils;
+use javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration;
+use javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::ast::comments::block_comment::BlockComment;
+use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
+use javaparser_core::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
+use javaparser_core::com::github::javaparser::ast::comments::line_comment::LineComment;
+use commons_lang3::org::apache::commons::lang3::array_utils::ArrayUtils;
 use java::util::Set;
 use java::util::StringJoiner;
 

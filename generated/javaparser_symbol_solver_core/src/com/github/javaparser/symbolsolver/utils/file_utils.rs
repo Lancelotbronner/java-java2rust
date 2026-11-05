@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::utils::Utils;
+use javaparser_core::com::github::javaparser::utils::utils::Utils;
 use java::io::File;
 
 pub struct FileUtils;

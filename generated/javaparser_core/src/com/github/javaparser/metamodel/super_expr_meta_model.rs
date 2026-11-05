@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::SuperExpr;
+use crate::com::github::javaparser::ast::expr::super_expr::SuperExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

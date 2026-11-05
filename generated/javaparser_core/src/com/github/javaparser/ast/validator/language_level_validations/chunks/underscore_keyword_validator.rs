@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::expr::SimpleName;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::VisitorValidator;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::name::Name;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator;
 
 pub trait UnderscoreKeywordValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
 

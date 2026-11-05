@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::r#type::UnionType;
+use crate::com::github::javaparser::ast::r#type::union_type::UnionType;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

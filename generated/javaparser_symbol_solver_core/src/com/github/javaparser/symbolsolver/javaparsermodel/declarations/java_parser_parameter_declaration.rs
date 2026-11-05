@@ -1,13 +1,13 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::Parameter;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::Value;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedArrayType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFactory;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::LambdaExprContext;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::value::Value;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::lambda_expr_context::LambdaExprContext;
 use java::util::Optional;
 
 /// @author Federico Tomassetti

@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::resolution::SymbolDeclarator;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 
 /// @author Federico Tomassetti
 pub struct AbstractSymbolDeclarator<N> {

@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::symbolsolver::logic::AbstractTypeDeclaration::isRecordType;
-use javaparser_core::com::github::javaparser::ast::AccessSpecifier;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::isRecordType;
+use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::lang::reflect::Constructor;
 use java::util::Arrays;
 use java::util::List;

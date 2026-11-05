@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
 
 /// An Observer for an AST element (either a Node or a NodeList).
 pub trait AstObserver {

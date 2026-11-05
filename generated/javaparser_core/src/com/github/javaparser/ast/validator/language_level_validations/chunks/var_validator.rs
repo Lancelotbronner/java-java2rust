@@ -1,14 +1,14 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::body::Parameter;
-use crate::com::github::javaparser::ast::body::VariableDeclarator;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::body::parameter::Parameter;
+use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use crate::com::github::javaparser::ast::expr;
-use crate::com::github::javaparser::ast::stmt::ExpressionStmt;
-use crate::com::github::javaparser::ast::stmt::ForEachStmt;
-use crate::com::github::javaparser::ast::stmt::ForStmt;
-use crate::com::github::javaparser::ast::stmt::TryStmt;
-use crate::com::github::javaparser::ast::r#type::VarType;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::TypedValidator;
+use crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+use crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt;
+use crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt;
+use crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
+use crate::com::github::javaparser::ast::r#type::var_type::VarType;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator;
 use java::util::Optional;
 
 pub struct VarValidator {

@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::HashSet;

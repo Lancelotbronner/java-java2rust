@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::body::FieldDeclaration;
-use crate::com::github::javaparser::ast::r#type::Type;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
 use java::util::Arrays;
 use java::util::List;
 use java::util::Optional;

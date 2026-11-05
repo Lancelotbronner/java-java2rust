@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::comments::Comment;
-use crate::com::github::javaparser::ast::comments::JavadocComment;
-use crate::com::github::javaparser::ast::comments::MarkdownComment;
-use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
-use crate::com::github::javaparser::javadoc::Javadoc;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::comments::comment::Comment;
+use crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
+use crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment;
+use crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment;
+use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
 use java::util::Optional;
 
 /// A node that can be documented with a Javadoc comment.

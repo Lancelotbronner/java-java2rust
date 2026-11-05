@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::TextBlockLiteralExpr;
+use crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

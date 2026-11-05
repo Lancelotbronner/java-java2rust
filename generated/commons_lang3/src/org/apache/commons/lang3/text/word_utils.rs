@@ -1,7 +1,7 @@
 use java::util::regex::Matcher;
 use java::util::regex::Pattern;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// Operations on Strings that contain words.
 /// <p>This class tries to handle {@code null} input gracefully.

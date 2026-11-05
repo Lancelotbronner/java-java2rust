@@ -1,7 +1,7 @@
 use java::util::Arrays;
-use crate::org::apache::commons::lang3::ArraySorter;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::array_sorter::ArraySorter;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// A matcher class that can be queried to determine if a character array
 /// portion matches.

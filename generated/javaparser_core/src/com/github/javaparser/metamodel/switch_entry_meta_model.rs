@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::SwitchEntry;
+use crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

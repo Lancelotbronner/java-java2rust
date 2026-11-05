@@ -1,5 +1,5 @@
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// This class provides a generic implementation of the lazy initialization pattern.
 /// <p>

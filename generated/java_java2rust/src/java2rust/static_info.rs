@@ -1,14 +1,14 @@
-use javaparser_core::com::github::javaparser::ast::body::FieldDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr::BinaryExpr;
-use javaparser_core::com::github::javaparser::ast::expr::CastExpr;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::expr::FieldAccessExpr;
-use javaparser_core::com::github::javaparser::ast::expr::LiteralExpr;
-use javaparser_core::com::github::javaparser::ast::expr::NameExpr;
-use javaparser_core::com::github::javaparser::ast::expr::UnaryExpr;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedFieldDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
+use javaparser_core::com::github::javaparser::ast::expr::cast_expr::CastExpr;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr;
+use javaparser_core::com::github::javaparser::ast::expr::literal_expr::LiteralExpr;
+use javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr;
+use javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 

@@ -1,6 +1,6 @@
 use java::util::Map;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::SystemProperties;
+use crate::org::apache::commons::lang3::system_properties::SystemProperties;
 
 /// Lookup a String key to a String value.
 /// <p>

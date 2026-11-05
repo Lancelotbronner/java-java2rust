@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
 
 /// No change. The Node is not mutated.
 pub struct NoChange;

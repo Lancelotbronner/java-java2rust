@@ -5,9 +5,9 @@ use java::util::Objects;
 use java::util::Set;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::Strings;
-use crate::org::apache::commons::lang3::tuple::ImmutablePair;
-use crate::org::apache::commons::lang3::tuple::Pair;
+use crate::org::apache::commons::lang3::strings::Strings;
+use crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair;
+use crate::org::apache::commons::lang3::tuple::pair::Pair;
 
 /// Default implementation of the context storing the label-value pairs for contexted exceptions.
 /// <p>

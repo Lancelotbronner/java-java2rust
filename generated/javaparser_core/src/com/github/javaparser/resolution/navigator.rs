@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::ast::CompilationUnit;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body;
-use crate::com::github::javaparser::ast::expr::MethodCallExpr;
-use crate::com::github::javaparser::ast::expr::NameExpr;
-use crate::com::github::javaparser::ast::expr::SimpleName;
-use crate::com::github::javaparser::ast::stmt::ReturnStmt;
-use crate::com::github::javaparser::ast::stmt::SwitchStmt;
+use crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr;
+use crate::com::github::javaparser::ast::expr::name_expr::NameExpr;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
+use crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
+use crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt;
 use java::util::Optional;
 use java::util::function::Predicate;
 

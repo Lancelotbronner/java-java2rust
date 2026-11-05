@@ -1,12 +1,12 @@
-use crate::com::github::javaparser::ast::NodeList::toNodeList;
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::ModifierMetaModel;
+use crate::com::github::javaparser::ast::node_list::NodeList::toNodeList;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel;
 use java::util::Arrays;
 
 /// A modifier, like private, public, or volatile.

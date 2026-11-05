@@ -1,6 +1,6 @@
 use java::io::IOException;
 use java::io::Writer;
-use crate::org::apache::commons::lang3::ArrayUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
 
 /// Executes a sequence of translators one after the other. Execution ends whenever
 /// the first translator consumes code points from the input.

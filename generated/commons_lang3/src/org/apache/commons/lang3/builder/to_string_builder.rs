@@ -1,5 +1,5 @@
 use java::util::Objects;
-use crate::org::apache::commons::lang3::ObjectUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
 
 /// Assists in implementing {@link Object#toString()} methods.
 /// <p>This class enables a good and consistent {@code toString()} to be built for any

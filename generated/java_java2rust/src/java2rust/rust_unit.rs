@@ -1,8 +1,8 @@
-use javaparser_core::com::github::javaparser::JavaParser;
-use javaparser_core::com::github::javaparser::ParseResult;
-use javaparser_core::com::github::javaparser::Problem;
-use javaparser_core::com::github::javaparser::StaticJavaParser;
-use javaparser_core::com::github::javaparser::ast::CompilationUnit;
+use javaparser_core::com::github::javaparser::java_parser::JavaParser;
+use javaparser_core::com::github::javaparser::parse_result::ParseResult;
+use javaparser_core::com::github::javaparser::problem::Problem;
+use javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::io::IOException;
 use java::nio::file::Files;

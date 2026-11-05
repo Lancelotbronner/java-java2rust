@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::resolution::TypeSolver;
-use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
+use crate::com::github::javaparser::resolution::type_solver::TypeSolver;
+use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
 use crate::com::github::javaparser::resolution::types;
 use java::util;
 use java::util::stream::Collectors;

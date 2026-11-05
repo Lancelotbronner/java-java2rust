@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::AccessSpecifier;
-use crate::com::github::javaparser::resolution::MethodUsage;
-use crate::com::github::javaparser::resolution::UnsolvedSymbolException;
-use crate::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use crate::com::github::javaparser::resolution::method_usage::MethodUsage;
+use crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::io::Serializable;
 use java::util;
 use java::util::function::Function;

@@ -1,15 +1,15 @@
-use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
-use javaparser_core::com::github::javaparser::ast::comments::Comment;
-use javaparser_core::com::github::javaparser::ast::expr::AnnotationExpr;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::stmt::BlockStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::ExpressionStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::ReturnStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::Statement;
-use javaparser_core::com::github::javaparser::ast::stmt::YieldStmt;
-use javaparser_core::com::github::javaparser::ast::r#type::ReferenceType;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
+use javaparser_core::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::statement::Statement;
+use javaparser_core::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
+use javaparser_core::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::ArrayList;
 use java::util::List;

@@ -1,7 +1,7 @@
 use java::util::HashMap;
 use java::util::Map;
-use crate::org::apache::commons::lang3::arch::Processor;
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::arch::processor::Processor;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 /// Provides methods for identifying the architecture of the current JVM based on the {@code "os.arch"} system property.
 /// <p>

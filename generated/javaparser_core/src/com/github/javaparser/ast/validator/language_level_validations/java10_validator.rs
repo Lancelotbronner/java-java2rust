@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::r#type::VarType;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::VarValidator;
+use crate::com::github::javaparser::ast::r#type::var_type::VarType;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::var_validator::VarValidator;
 
 /// This validator validates according to Java 10 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>

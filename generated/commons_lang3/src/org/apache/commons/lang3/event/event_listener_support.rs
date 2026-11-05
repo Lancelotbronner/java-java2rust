@@ -11,10 +11,10 @@ use java::util::ArrayList;
 use java::util::List;
 use java::util::Objects;
 use java::util::concurrent::CopyOnWriteArrayList;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::Validate;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
 
 /// Manages a list of event listeners of a given generic type. This class provides {@link #addListener(Object)} and {@link #removeListener(Object)} methods for
 /// managing listeners, as well as a {@link #fire()} method for firing events to the listeners.

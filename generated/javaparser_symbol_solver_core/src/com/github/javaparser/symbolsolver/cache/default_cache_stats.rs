@@ -1,7 +1,7 @@
 // use com::google::common::math::LongMath::saturatedAdd;  // no such package in this run
 // use com::google::common::math::LongMath::saturatedSubtract;  // no such package in this run
-use javaparser_core::com::github::javaparser::resolution::cache::Cache;
-use javaparser_core::com::github::javaparser::resolution::cache::CacheStats;
+use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
+use javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
 use java::util::Arrays;
 
 /// Statistics about the performance of a {@link Cache}. Instances of this class are immutable.

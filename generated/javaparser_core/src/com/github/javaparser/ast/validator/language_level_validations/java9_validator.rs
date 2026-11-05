@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::stmt::TryStmt;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::ModifierValidator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::UnderscoreKeywordValidator;
+use crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator;
 
 /// This validator validates according to Java 9 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk9/">https://openjdk.java.net/projects/jdk9/</a>

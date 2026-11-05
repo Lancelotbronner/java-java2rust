@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::ParseResult;
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::Processor;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::ClassExpr;
-use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
-use crate::com::github::javaparser::ast::r#type::VarType;
+use crate::com::github::javaparser::parse_result::ParseResult;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::processor::Processor;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::class_expr::ClassExpr;
+use crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::var_type::VarType;
 use java::util::ArrayList;
 use java::util::Arrays;
 use java::util::List;

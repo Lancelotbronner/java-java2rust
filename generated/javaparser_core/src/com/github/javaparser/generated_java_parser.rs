@@ -29,16 +29,16 @@ use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::stmt;
 use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::utils;
-use crate::com::github::javaparser::JavaToken::INVALID;
+use crate::com::github::javaparser::java_token::JavaToken::INVALID;
 use crate::com::github::javaparser::ast::node::Parsedness::UNPARSABLE;
-use crate::com::github::javaparser::utils;
-use crate::com::github::javaparser::ast;
-use crate::com::github::javaparser;
-use crate::com::github::javaparser;
-use crate::com::github::javaparser;
-use crate::com::github::javaparser::ast::r#type;
-use crate::com::github::javaparser;
-use crate::com::github::javaparser::ast::stmt::switch_entry;
+use crate::com::github::javaparser::utils::utils::Utils::*;
+use crate::com::github::javaparser::ast::node_list::NodeList::*;
+use crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser::*;
+use crate::com::github::javaparser::range::Range::*;
+use crate::com::github::javaparser::position::Position::*;
+use crate::com::github::javaparser::ast::r#type::array_type::ArrayType::*;
+use crate::com::github::javaparser::generated_java_parser_token_manager_base::GeneratedJavaParserTokenManagerBase::*;
+use crate::com::github::javaparser::ast::stmt::switch_entry::Type::*;
 
 trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/* Returns the last matched token */

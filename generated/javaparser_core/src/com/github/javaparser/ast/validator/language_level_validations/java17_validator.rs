@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use crate::com::github::javaparser::ast::validator::SimpleValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
 
 /// This validator validates according to Java 17 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/17/">https://openjdk.java.net/projects/jdk/17/</a>

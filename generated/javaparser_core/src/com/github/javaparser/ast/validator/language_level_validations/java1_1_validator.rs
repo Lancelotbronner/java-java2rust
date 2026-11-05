@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use crate::com::github::javaparser::ast::stmt::LocalClassDeclarationStmt;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
 
 /// This validator validates according to Java 1.1 syntax rules.
 pub struct Java1_1Validator {

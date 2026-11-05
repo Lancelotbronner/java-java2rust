@@ -1,8 +1,8 @@
 use java::lang::reflect::Constructor;
 use java::lang::reflect::InvocationTargetException;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
 
 /// Utility reflection methods focused on constructors, modeled after {@link MethodUtils}.
 /// <h2>Known Limitations</h2>

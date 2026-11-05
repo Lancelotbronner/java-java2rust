@@ -3,7 +3,7 @@ use java::io::Writer;
 use java::util::Arrays;
 use java::util::Collections;
 use java::util::EnumSet;
-use crate::org::apache::commons::lang3::CharUtils;
+use crate::org::apache::commons::lang3::char_utils::CharUtils;
 
 /// Translate XML numeric entities of the form &amp;#[xX]?\d+;? to the specific code point.
 /// Note that the semicolon is optional.

@@ -1,16 +1,16 @@
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
 use crate::com::github::javaparser::metamodel::OptionalProperty;
-use crate::com::github::javaparser::metamodel::ThisExprMetaModel;
-use crate::com::github::javaparser::resolution::Resolvable;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
+use crate::com::github::javaparser::metamodel::this_expr_meta_model::ThisExprMetaModel;
+use crate::com::github::javaparser::resolution::resolvable::Resolvable;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
 use java::util::Optional;
 use java::util::function::Consumer;
 

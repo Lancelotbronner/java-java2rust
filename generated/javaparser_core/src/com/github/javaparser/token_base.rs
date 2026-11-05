@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::GeneratedJavaParserConstants::GT;
+use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants::GT;
 
 /// Base class for the generated {@link Token}
 struct TokenBase {

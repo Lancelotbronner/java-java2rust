@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ParserConfiguration;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 use java::nio::file::Path;
 use java::util::ArrayList;
 use java::util::List;

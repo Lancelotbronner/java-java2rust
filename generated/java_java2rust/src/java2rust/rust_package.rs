@@ -1,12 +1,12 @@
-use javaparser_core::com::github::javaparser::ast::ImportDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::RecordDeclaration;
-use javaparser_core::com::github::javaparser::ast::comments::Comment;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedRecordDeclaration;
-use commons_lang3::org::apache::commons::lang3::StringUtils;
+use javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration;
+use commons_lang3::org::apache::commons::lang3::string_utils::StringUtils;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::io::IOException;

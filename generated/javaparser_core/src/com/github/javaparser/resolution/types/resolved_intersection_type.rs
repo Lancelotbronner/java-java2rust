@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use java::util;
 use java::util::stream::Collectors;
 

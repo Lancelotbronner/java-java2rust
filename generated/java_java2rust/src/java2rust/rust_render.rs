@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::RecordDeclaration;
-use javaparser_core::com::github::javaparser::ast::comments::Comment;
+use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::ArrayList;
 use java::util::List;

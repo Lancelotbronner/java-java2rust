@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::CompilationUnit;
+use crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use crate::com::github::javaparser::ast::Generated;
 use java::util::Optional;
 

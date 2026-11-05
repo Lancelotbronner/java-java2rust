@@ -12,7 +12,7 @@ use java::util::NoSuchElementException;
 use java::util::Objects;
 use java::util::TimeZone;
 use java::util::concurrent::TimeUnit;
-use crate::org::apache::commons::lang3::LocaleUtils;
+use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
 
 /// A suite of utilities surrounding the use of the
 /// {@link java.util.Calendar} and {@link java.util.Date} object.

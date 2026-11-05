@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::ParseStart::COMPILATION_UNIT;
-use crate::com::github::javaparser::Providers::provider;
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::JavaParser;
-use crate::com::github::javaparser::ParseResult;
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::ast::CompilationUnit;
+use crate::com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT;
+use crate::com::github::javaparser::providers::Providers::provider;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::java_parser::JavaParser;
+use crate::com::github::javaparser::parse_result::ParseResult;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use java::io::IOException;
 use java::nio::file::Path;
 use java::nio::file::Paths;

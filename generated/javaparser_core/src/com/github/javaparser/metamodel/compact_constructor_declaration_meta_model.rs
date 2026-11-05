@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::body::CompactConstructorDeclaration;
+use crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

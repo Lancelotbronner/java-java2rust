@@ -1,15 +1,15 @@
-use javaparser_core::com::github::javaparser::ast::AccessSpecifier;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::MethodUsage;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::core::resolution::TypeVariableResolutionCapability;
-use crate::com::github::javaparser::symbolsolver::declarations::common::MethodDeclarationCommonLogic;
+use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::core::resolution::type_variable_resolution_capability::TypeVariableResolutionCapability;
+use crate::com::github::javaparser::symbolsolver::declarations::common::method_declaration_common_logic::MethodDeclarationCommonLogic;
 use java::lang::reflect::Modifier;
 use java::util::List;
 // use javassist::CtMethod;  // no such package in this run

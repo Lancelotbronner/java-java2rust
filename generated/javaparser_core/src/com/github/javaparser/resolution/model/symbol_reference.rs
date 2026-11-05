@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::quality::Nullable;
-use crate::com::github::javaparser::resolution::UnsolvedSymbolException;
-use crate::com::github::javaparser::resolution::declarations::ResolvedDeclaration;
+use crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration;
 use java::util::Optional;
 
 /// A reference to a symbol. It can solved or not solved. If solved the corresponding

@@ -1,8 +1,8 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::logic::AbstractTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration;
 use java::lang::annotation::Inherited;
 use java::util::Collections;
 use java::util::List;

@@ -1,10 +1,10 @@
 use java::lang::reflect::Field;
 use java::lang::reflect::Modifier;
 use java::util::Arrays;
-use crate::org::apache::commons::lang3::ArraySorter;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::reflect::FieldUtils;
+use crate::org::apache::commons::lang3::array_sorter::ArraySorter;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils;
 
 /// Assists in implementing {@link Diffable#diff(Object)} methods.
 /// <p>

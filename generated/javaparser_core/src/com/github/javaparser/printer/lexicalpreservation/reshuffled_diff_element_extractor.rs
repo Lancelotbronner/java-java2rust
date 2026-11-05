@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmMix;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
 use java::util;
 
 pub struct ReshuffledDiffElementExtractor {

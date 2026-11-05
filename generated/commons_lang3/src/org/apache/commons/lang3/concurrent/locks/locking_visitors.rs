@@ -5,11 +5,11 @@ use java::util::concurrent::locks::ReentrantLock;
 use java::util::concurrent::locks::ReentrantReadWriteLock;
 use java::util::concurrent::locks::StampedLock;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::builder::AbstractSupplier;
-use crate::org::apache::commons::lang3::function::Failable;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableFunction;
-use crate::org::apache::commons::lang3::function::Suppliers;
+use crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier;
+use crate::org::apache::commons::lang3::function::failable::Failable;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_function::FailableFunction;
+use crate::org::apache::commons::lang3::function::suppliers::Suppliers;
 
 /// Combines the monitor and visitor pattern to work with {@link Lock}s as an alternative to synchronization.
 /// <p>

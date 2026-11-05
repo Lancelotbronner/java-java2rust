@@ -1,5 +1,5 @@
 use java::util::function::Predicate;
-use crate::org::apache::commons::lang3::ObjectUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
 
 /// Helper translating {@link Comparable#compareTo} results to booleans.
 /// <p>Example: {@code boolean x = ComparableUtils.is(myComparable).lessThanOrEqualTo(otherComparable)}</p>

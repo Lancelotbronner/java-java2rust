@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::LabeledStmt;
+use crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

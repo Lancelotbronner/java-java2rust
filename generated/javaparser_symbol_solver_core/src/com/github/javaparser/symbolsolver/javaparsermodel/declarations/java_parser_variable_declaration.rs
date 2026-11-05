@@ -1,11 +1,11 @@
-use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr::VariableDeclarationExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
+use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
 use java::util::Optional;
 
 /// @author Federico Tomassetti

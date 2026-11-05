@@ -1,4 +1,4 @@
-use crate::org::apache::commons::lang3::math::NumberUtils;
+use crate::org::apache::commons::lang3::math::number_utils::NumberUtils;
 
 /// Enumerates all known versions of the Java specification. This is intended to mirror available values from the <em>java.specification.version</em> System
 /// property.

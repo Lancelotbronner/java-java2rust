@@ -9,7 +9,7 @@ use java::util::function::Function;
 use java::util::function::ToIntFunction;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 /// Provides methods for Java enums.
 /// <p>#ThreadSafe#</p>

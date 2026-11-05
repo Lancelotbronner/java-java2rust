@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::StaticJavaParser::parseName;
-use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::Name;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseName;
+use crate::com::github::javaparser::utils::utils::Utils::assertNonEmpty;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::name::Name;
 
 /// A node with a (qualified) name.
 /// <p>

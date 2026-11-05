@@ -1,12 +1,12 @@
-use javaparser_core::com::github::javaparser::ast::expr::InstanceOfExpr;
-use javaparser_core::com::github::javaparser::ast::expr::PatternExpr;
-use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserSymbolDeclaration;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserTypePatternDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr;
+use javaparser_core::com::github::javaparser::ast::expr::pattern_expr::PatternExpr;
+use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_symbol_declaration::JavaParserSymbolDeclaration;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_pattern_declaration::JavaParserTypePatternDeclaration;
 use java::util::Optional;
 
 /// @author Roger Howell

@@ -1,22 +1,22 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::expr::AnnotationExpr;
-use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::node_types::NodeWithAnnotations;
-use crate::com::github::javaparser::ast::node_types::NodeWithName;
-use crate::com::github::javaparser::ast::node_types::NodeWithType;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
-use crate::com::github::javaparser::ast::r#type::Type;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::ReceiverParameterMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use crate::com::github::javaparser::ast::expr::name::Name;
+use crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;
+use crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName;
+use crate::com::github::javaparser::ast::node_types::node_with_type::NodeWithType;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::receiver_parameter_meta_model::ReceiverParameterMetaModel;
 
 /// The <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.4.1-220">receiver parameter</a> feature of Java.
 /// <br>All annotations preceding the type will be set on this object, not on the type.

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
 
 pub trait DifferenceElement {
 	fn added(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {

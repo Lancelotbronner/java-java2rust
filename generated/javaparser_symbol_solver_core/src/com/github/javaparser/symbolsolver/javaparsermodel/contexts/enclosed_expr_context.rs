@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::ast::expr::EnclosedExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 
 pub struct EnclosedExprContext {
 	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext,

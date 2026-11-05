@@ -5,7 +5,7 @@ use java::util::concurrent::TimeUnit;
 use java::util::concurrent::TimeoutException;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::exception::UncheckedInterruptedException;
+use crate::org::apache::commons::lang3::exception::unchecked_interrupted_exception::UncheckedInterruptedException;
 
 /// An {@link Future} that throws unchecked instead checked exceptions.
 /// @param <V> The result type returned by this Future's {@link #get()} and {@link #get(long, TimeUnit)} methods.

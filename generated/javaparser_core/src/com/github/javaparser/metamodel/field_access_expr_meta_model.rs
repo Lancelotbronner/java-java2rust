@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::FieldAccessExpr;
+use crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

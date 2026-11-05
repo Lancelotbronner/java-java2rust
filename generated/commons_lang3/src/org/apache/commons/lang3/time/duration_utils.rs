@@ -5,13 +5,13 @@ use java::time::temporal::Temporal;
 use java::time::temporal::TemporalUnit;
 use java::util::Objects;
 use java::util::concurrent::TimeUnit;
-use crate::org::apache::commons::lang3::LongRange;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::function::FailableBiConsumer;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableRunnable;
-use crate::org::apache::commons::lang3::math::NumberUtils;
+use crate::org::apache::commons::lang3::long_range::LongRange;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_runnable::FailableRunnable;
+use crate::org::apache::commons::lang3::math::number_utils::NumberUtils;
 
 /// Utilities for {@link Duration}.
 /// @since 3.12.0

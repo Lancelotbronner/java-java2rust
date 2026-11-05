@@ -1,21 +1,21 @@
-use javaparser_core::com::github::javaparser::ast::ImportDeclaration;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::PackageDeclaration;
+use javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::package_declaration::PackageDeclaration;
 use javaparser_core::com::github::javaparser::ast::body;
 use javaparser_core::com::github::javaparser::ast::expr;
 use javaparser_core::com::github::javaparser::ast::modules;
-use javaparser_core::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::ReturnStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::TryStmt;
-use javaparser_core::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
-use javaparser_core::com::github::javaparser::ast::r#type::TypeParameter;
-use javaparser_core::com::github::javaparser::resolution::Context;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFactory;
+use javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
+use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
+use javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
+use javaparser_core::com::github::javaparser::resolution::context::Context;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory;
 
 /// NameLogic contains a set of static methods to implement the abstraction of a "Name" as defined
 /// in Chapter 6 of the JLS. This code could be moved to an interface or base class in a successive version of

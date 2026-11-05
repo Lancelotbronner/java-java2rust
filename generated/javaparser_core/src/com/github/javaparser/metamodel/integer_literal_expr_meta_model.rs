@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::IntegerLiteralExpr;
+use crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

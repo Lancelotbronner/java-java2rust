@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::UnsolvedSymbolException;
+use crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use java::util::Optional;
 use java::util::Set;
 

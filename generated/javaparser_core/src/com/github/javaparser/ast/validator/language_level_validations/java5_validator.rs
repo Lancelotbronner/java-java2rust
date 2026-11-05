@@ -1,15 +1,15 @@
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::expr::VariableDeclarationExpr;
-use crate::com::github::javaparser::ast::node_types::NodeWithTypeArguments;
-use crate::com::github::javaparser::ast::stmt::ForEachStmt;
-use crate::com::github::javaparser::ast::r#type::PrimitiveType;
-use crate::com::github::javaparser::ast::r#type::Type;
-use crate::com::github::javaparser::ast::validator::ReservedKeywordValidator;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::TreeVisitorValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+use crate::com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments;
+use crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt;
+use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
+use crate::com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::tree_visitor_validator::TreeVisitorValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
 use java::util::Optional;
 
 /// This validator validates according to Java 5 syntax rules.

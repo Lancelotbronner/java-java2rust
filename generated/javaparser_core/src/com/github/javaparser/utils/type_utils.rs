@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::r#type::primitive_type::Primitive;
-use crate::com::github::javaparser::ast::r#type::VoidType;
+use crate::com::github::javaparser::ast::r#type::void_type::VoidType;
 use java::lang::reflect::Method;
 use java::util::Optional;
 

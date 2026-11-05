@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::Optional;
 
 /// A declaration that can be potentially associated with an AST node.

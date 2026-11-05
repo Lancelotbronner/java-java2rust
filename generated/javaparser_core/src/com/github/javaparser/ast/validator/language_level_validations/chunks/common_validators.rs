@@ -1,13 +1,13 @@
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use crate::com::github::javaparser::ast::body::InitializerDeclaration;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
 use crate::com::github::javaparser::ast::expr;
-use crate::com::github::javaparser::ast::validator::SimpleValidator;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::TreeVisitorValidator;
-use crate::com::github::javaparser::ast::validator::Validators;
-use crate::com::github::javaparser::metamodel::NodeMetaModel;
-use crate::com::github::javaparser::metamodel::PropertyMetaModel;
+use crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::tree_visitor_validator::TreeVisitorValidator;
+use crate::com::github::javaparser::ast::validator::validators::Validators;
+use crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel;
+use crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel;
 
 /// Contains validations that are valid for every Java version.
 pub struct CommonValidators {

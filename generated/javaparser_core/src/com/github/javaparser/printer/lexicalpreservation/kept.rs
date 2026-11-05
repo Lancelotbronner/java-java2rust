@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::TokenTypes;
-use crate::com::github::javaparser::ast::r#type::PrimitiveType;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmIndent;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmUnindent;
+use crate::com::github::javaparser::token_types::TokenTypes;
+use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_indent::CsmIndent;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_unindent::CsmUnindent;
 
 pub struct Kept {
 	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,

@@ -5,7 +5,7 @@ use java::util::Objects;
 use java::util::StringTokenizer;
 use java::util::stream::Stream;
 use java::util::stream::StreamSupport;
-use crate::org::apache::commons::lang3::ArrayUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
 
 /// A {@link StringTokenizer} that implements {@link Iterable}{@code <String>} and conversion methods {@link #toList()} and {@link #toStream()}.
 /// @since 3.18.0

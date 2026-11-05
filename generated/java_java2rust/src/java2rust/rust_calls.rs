@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::ast::expr::MethodCallExpr;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 use java::util::HashSet;
 use java::util::Objects;
 use java::util::Set;

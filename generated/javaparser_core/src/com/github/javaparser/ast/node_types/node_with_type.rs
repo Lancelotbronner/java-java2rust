@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::StaticJavaParser::parseType;
-use crate::com::github::javaparser::utils::Utils::assertNonEmpty;
-use crate::com::github::javaparser::ast::CompilationUnit;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::r#type::Type;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseType;
+use crate::com::github::javaparser::utils::utils::Utils::assertNonEmpty;
+use crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
 
 /// A node with a type.
 /// <p>

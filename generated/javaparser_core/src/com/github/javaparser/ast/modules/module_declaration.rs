@@ -1,20 +1,20 @@
-use crate::com::github::javaparser::StaticJavaParser::parseModuleDirective;
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseModuleDirective;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::expr::AnnotationExpr;
-use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::node_types::NodeWithAnnotations;
-use crate::com::github::javaparser::ast::node_types::NodeWithName;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::ModuleDeclarationMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use crate::com::github::javaparser::ast::expr::name::Name;
+use crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;
+use crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel;
 
 /// A Java 9 Jigsaw module declaration. {@code @Foo module com.github.abc { requires a.B; }}
 pub trait ModuleDeclaration: crate::com::github::javaparser::ast::node::Node {

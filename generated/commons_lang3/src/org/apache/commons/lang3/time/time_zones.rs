@@ -1,9 +1,9 @@
 use java::time::ZoneId;
 use java::util::TimeZone;
-use crate::org::apache::commons::lang3::JavaVersion;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::SystemProperties;
-use crate::org::apache::commons::lang3::SystemUtils;
+use crate::org::apache::commons::lang3::java_version::JavaVersion;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::system_properties::SystemProperties;
+use crate::org::apache::commons::lang3::system_utils::SystemUtils;
 
 /// Helps dealing with {@link java.util.TimeZone}s.
 /// @since 3.7

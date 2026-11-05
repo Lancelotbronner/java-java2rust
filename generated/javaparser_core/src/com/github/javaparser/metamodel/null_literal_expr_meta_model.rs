@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::NullLiteralExpr;
+use crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

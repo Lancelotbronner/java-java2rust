@@ -1,9 +1,9 @@
-use javaparser_core::com::github::javaparser::ast::AccessSpecifier;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedFieldDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParametrizable;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::lang::reflect::Modifier;
 // use javassist::CtField;  // no such package in this run
 // use javassist::bytecode::BadBytecode;  // no such package in this run

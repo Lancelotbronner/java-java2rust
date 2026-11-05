@@ -1,14 +1,14 @@
-use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
-use javaparser_core::com::github::javaparser::ast::AccessSpecifier;
-use javaparser_core::com::github::javaparser::ast::Modifier;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::TypeDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedFieldDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
+use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
+use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use javaparser_core::com::github::javaparser::ast::modifier::Modifier;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
 use java::util::Optional;
 
 /// @author Federico Tomassetti

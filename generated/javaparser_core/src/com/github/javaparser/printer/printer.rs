@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 
 /// Printer interface defines the API for a printer.
 /// A printer outputs the AST as formatted Java source code.

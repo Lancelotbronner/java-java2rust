@@ -1,14 +1,14 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::body::Parameter;
-use crate::com::github::javaparser::ast::body::VariableDeclarator;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::body::parameter::Parameter;
+use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use crate::com::github::javaparser::ast::expr;
-use crate::com::github::javaparser::ast::stmt::CatchClause;
-use crate::com::github::javaparser::ast::stmt::ForStmt;
-use crate::com::github::javaparser::ast::stmt::SwitchEntry;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
-use crate::com::github::javaparser::resolution::Navigator;
+use crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause;
+use crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt;
+use crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
+use crate::com::github::javaparser::resolution::navigator::Navigator;
 use java::util::List;
 use java::util::stream::Collectors;
 

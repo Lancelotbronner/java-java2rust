@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::printer::configuration::DefaultPrinterConfiguration;
-use crate::com::github::javaparser::printer::configuration::PrinterConfiguration;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration;
+use crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration;
 use java::util::function::Function;
 
 /// Pretty printer for AST nodes.

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ParserConfiguration;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 
 /// Suggestion to upgrade the Java language level.
 /// A message that can be used to tell the user that a feature is

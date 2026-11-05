@@ -7,12 +7,12 @@ use java::util::Arrays;
 use java::util::Iterator;
 use java::util::List;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::CharUtils;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::Strings;
-use crate::org::apache::commons::lang3::builder::Builder;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::char_utils::CharUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::strings::Strings;
+use crate::org::apache::commons::lang3::builder::builder::Builder;
 
 /// Builds a string from constituent parts providing a more flexible and powerful API
 /// than StringBuffer.

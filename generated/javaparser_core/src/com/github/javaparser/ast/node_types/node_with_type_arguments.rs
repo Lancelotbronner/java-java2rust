@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::NodeList::nodeList;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::r#type::Type;
+use crate::com::github::javaparser::ast::node_list::NodeList::nodeList;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
 use crate::com::github::javaparser::metamodel::DerivedProperty;
 use java::util::Optional;
 

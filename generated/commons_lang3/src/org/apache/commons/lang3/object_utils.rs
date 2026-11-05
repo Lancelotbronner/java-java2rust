@@ -15,13 +15,13 @@ use java::util::TreeSet;
 use java::util::function::Consumer;
 use java::util::function::Supplier;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::exception::CloneFailedException;
-use crate::org::apache::commons::lang3::function::Consumers;
-use crate::org::apache::commons::lang3::function::Suppliers;
-use crate::org::apache::commons::lang3::mutable::MutableInt;
-use crate::org::apache::commons::lang3::stream::Streams;
-use crate::org::apache::commons::lang3::text::StrBuilder;
-use crate::org::apache::commons::lang3::time::DurationUtils;
+use crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException;
+use crate::org::apache::commons::lang3::function::consumers::Consumers;
+use crate::org::apache::commons::lang3::function::suppliers::Suppliers;
+use crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
+use crate::org::apache::commons::lang3::text::str_builder::StrBuilder;
+use crate::org::apache::commons::lang3::time::duration_utils::DurationUtils;
 
 //@Immutable
 pub struct ObjectUtils;

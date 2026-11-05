@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::comments::Comment;
+use crate::com::github::javaparser::range::Range;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::comments::comment::Comment;
 use java::util::Optional;
 
 /// Represent the position of a child node in the NodeText of its parent.

@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::resolution::MethodUsage;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::List;
 
 /// A MethodType is an ordered 4-tuple consisting of:

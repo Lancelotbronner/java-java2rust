@@ -19,11 +19,11 @@ use java::util::stream::Collector;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
 use java::util::stream::StreamSupport;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::function::Failable;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableFunction;
-use crate::org::apache::commons::lang3::function::FailablePredicate;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::function::failable::Failable;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_function::FailableFunction;
+use crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate;
 
 /// Provides utility functions, and classes for working with the {@link java.util.stream} package, or more generally, with Java 8 lambdas. More specifically, it
 /// attempts to address the fact that lambdas are supposed not to throw Exceptions, at least not checked Exceptions, AKA instances of {@link Exception}. This

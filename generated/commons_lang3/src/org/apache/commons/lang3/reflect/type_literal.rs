@@ -1,6 +1,6 @@
 use java::lang::reflect::Type;
 use java::lang::reflect::TypeVariable;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Type literal comparable to {@code javax.enterprise.util.TypeLiteral},
 /// made generally available outside the JEE context. Allows the passing around of

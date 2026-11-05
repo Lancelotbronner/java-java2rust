@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::resolution::promotion::ConditionalExprHandler;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /*
  * Boolean conditional expressions are standalone expressions

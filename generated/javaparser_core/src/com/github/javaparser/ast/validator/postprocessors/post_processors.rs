@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ParseResult;
-use crate::com::github::javaparser::ParserConfiguration;
-use crate::com::github::javaparser::Processor;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::parse_result::ParseResult;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+use crate::com::github::javaparser::processor::Processor;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::ArrayList;
 use java::util::Arrays;
 use java::util::List;

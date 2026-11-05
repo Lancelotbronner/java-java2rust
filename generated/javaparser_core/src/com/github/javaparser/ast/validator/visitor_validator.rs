@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::visitor::VoidVisitorAdapter;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter;
 
 /// A validator that uses a visitor for validation.
 /// This class is the visitor too.

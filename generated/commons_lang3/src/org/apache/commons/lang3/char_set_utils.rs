@@ -1,4 +1,4 @@
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 /// Operations on {@link CharSet} instances.
 /// <p>This class handles {@code null} input gracefully.

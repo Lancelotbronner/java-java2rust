@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::resolution::Context;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::context::Context;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// Convert a {@link Type} into a {@link ResolvedType}.
 pub trait ConvertibleToUsage {

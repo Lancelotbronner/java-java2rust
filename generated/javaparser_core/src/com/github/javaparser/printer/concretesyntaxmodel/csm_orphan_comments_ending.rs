@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::utils::PositionUtils::sortByBeginPosition;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::comments::Comment;
-use crate::com::github::javaparser::printer::SourcePrinter;
+use crate::com::github::javaparser::utils::position_utils::PositionUtils::sortByBeginPosition;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::comments::comment::Comment;
+use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 use java::util::LinkedList;
 use java::util::List;
 

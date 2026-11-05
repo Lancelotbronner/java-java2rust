@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::utils::Utils::capitalize;
-use crate::com::github::javaparser::utils::Utils::decapitalize;
+use crate::com::github::javaparser::utils::utils::Utils::capitalize;
+use crate::com::github::javaparser::utils::utils::Utils::decapitalize;
 use java::io::File;
 use java::net::URISyntaxException;
 use java::nio::file::Path;

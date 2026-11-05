@@ -13,10 +13,10 @@ use java::util::Locale;
 use java::util::TimeZone;
 use java::util::concurrent::ConcurrentHashMap;
 use java::util::concurrent::ConcurrentMap;
-use crate::org::apache::commons::lang3::CharUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::LocaleUtils;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
+use crate::org::apache::commons::lang3::char_utils::CharUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
 
 /// FastDatePrinter is a fast and thread-safe version of
 /// {@link java.text.SimpleDateFormat}.

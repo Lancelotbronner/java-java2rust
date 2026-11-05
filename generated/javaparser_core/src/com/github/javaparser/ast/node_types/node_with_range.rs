@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::Position;
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::position::Position;
+use crate::com::github::javaparser::range::Range;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::Optional;
 
 /// A node that has a Range, which is every Node.

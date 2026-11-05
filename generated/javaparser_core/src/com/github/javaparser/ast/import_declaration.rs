@@ -1,13 +1,13 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::TokenRange;
-use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::node_types::NodeWithName;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::ImportDeclarationMetaModel;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::token_range::TokenRange;
+use crate::com::github::javaparser::ast::expr::name::Name;
+use crate::com::github::javaparser::ast::node_types::node_with_name::NodeWithName;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
+use crate::com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
 
 /// An import declaration.
 /// <br>{@code import com.github.javaparser.JavaParser;}

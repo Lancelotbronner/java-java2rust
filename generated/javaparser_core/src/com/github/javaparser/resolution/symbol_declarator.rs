@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 use java::util::List;
 
 /// @author Federico Tomassetti

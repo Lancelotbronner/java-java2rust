@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::ast::body::RecordDeclaration;
-use crate::com::github::javaparser::ast::expr::SwitchExpr;
-use crate::com::github::javaparser::ast::validator::RecordAsTypeIdentifierNotAllowed;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::RecordDeclarationValidator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::SwitchExprValidator;
+use crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr;
+use crate::com::github::javaparser::ast::validator::record_as_type_identifier_not_allowed::RecordAsTypeIdentifierNotAllowed;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::record_declaration_validator::RecordDeclarationValidator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::switch_expr_validator::SwitchExprValidator;
 
 /// This validator validates according to Java 14 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/14/">https://openjdk.java.net/projects/jdk/14/</a>

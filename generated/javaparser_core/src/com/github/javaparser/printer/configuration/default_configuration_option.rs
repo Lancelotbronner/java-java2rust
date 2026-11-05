@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption;
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::utils::utils::Utils;
 
 /*
  * An option is a pair of ConfigOption and a currentValue

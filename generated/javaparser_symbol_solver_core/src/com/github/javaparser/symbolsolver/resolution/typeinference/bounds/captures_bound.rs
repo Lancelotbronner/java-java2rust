@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::Bound;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::InferenceVariable;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::InferenceVariableSubstitution;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution;
 use java::util::List;
 use java::util::Set;
 

@@ -10,7 +10,7 @@ use java::util::function::Supplier;
 use java::util::stream::Collector;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// Implementations of {@link Collector} that implement various reduction operations.
 /// <p>

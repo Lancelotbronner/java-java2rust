@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 
 /// A validator that can be run on a node to check for semantic errors.
 /// It is fully up to the implementor how to do this.

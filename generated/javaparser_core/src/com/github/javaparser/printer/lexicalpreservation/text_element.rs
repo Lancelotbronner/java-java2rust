@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::GeneratedJavaParserConstants;
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants;
+use crate::com::github::javaparser::range::Range;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::Optional;
 
 pub struct TextElement;

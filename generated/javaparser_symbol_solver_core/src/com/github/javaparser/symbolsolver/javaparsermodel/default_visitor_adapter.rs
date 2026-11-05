@@ -1,15 +1,15 @@
 use javaparser_core::com::github::javaparser::ast;
 use javaparser_core::com::github::javaparser::ast::body;
-use javaparser_core::com::github::javaparser::ast::comments::BlockComment;
-use javaparser_core::com::github::javaparser::ast::comments::LineComment;
-use javaparser_core::com::github::javaparser::ast::comments::MarkdownComment;
-use javaparser_core::com::github::javaparser::ast::comments::TraditionalJavadocComment;
+use javaparser_core::com::github::javaparser::ast::comments::block_comment::BlockComment;
+use javaparser_core::com::github::javaparser::ast::comments::line_comment::LineComment;
+use javaparser_core::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment;
+use javaparser_core::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment;
 use javaparser_core::com::github::javaparser::ast::expr;
 use javaparser_core::com::github::javaparser::ast::modules;
 use javaparser_core::com::github::javaparser::ast::stmt;
 use javaparser_core::com::github::javaparser::ast::r#type;
-use javaparser_core::com::github::javaparser::ast::visitor::GenericVisitor;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 pub struct DefaultVisitorAdapter;
 

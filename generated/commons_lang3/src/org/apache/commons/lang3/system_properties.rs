@@ -4,7 +4,7 @@ use java::util::function::BooleanSupplier;
 use java::util::function::IntSupplier;
 use java::util::function::LongSupplier;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::function::Suppliers;
+use crate::org::apache::commons::lang3::function::suppliers::Suppliers;
 
 /// Accesses current <a href="https://docs.oracle.com/en/java/javase/25/docs/api/system-properties.html">System Property</a> names and values.
 /// @see <a href="https://docs.oracle.com/en/java/javase/25/docs/api/system-properties.html">System Properties</a>

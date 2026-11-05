@@ -1,6 +1,6 @@
 use java::util::List;
 use java::util::Set;
-use crate::org::apache::commons::lang3::tuple::Pair;
+use crate::org::apache::commons::lang3::tuple::pair::Pair;
 
 /// A runtime exception that provides an easy and safe way to add contextual information.
 /// <p>

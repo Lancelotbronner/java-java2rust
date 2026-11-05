@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::LocalClassDeclarationStmt;
+use crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

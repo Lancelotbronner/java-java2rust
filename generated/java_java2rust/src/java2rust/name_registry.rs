@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::Collection;

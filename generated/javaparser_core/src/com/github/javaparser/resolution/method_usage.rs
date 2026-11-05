@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::resolution::types::parametrization::ResolvedTypeParametersMap;
-use crate::com::github::javaparser::resolution::types::parametrization::ResolvedTypeParametrized;
+use crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap;
+use crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized;
 use java::util;
 
 /// This is basically a MethodDeclaration with some TypeParameters defined.

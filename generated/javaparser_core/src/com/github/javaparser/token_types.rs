@@ -1,5 +1,5 @@
-use crate::com::github::javaparser;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants::*;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 
 /// Complements GeneratedJavaParserConstants
 pub struct TokenTypes;

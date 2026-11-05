@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::io;
 use java::nio::charset::Charset;
 use java::nio::file::Files;

@@ -4,8 +4,8 @@ use java::util::concurrent::ExecutionException;
 use java::util::concurrent::ExecutorService;
 use java::util::concurrent::Executors;
 use java::util::concurrent::Future;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// A class that allows complex initialization operations in a background task.
 /// <p>

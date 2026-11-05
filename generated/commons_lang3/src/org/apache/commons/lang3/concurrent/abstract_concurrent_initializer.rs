@@ -1,8 +1,8 @@
 use java::util::Objects;
-use crate::org::apache::commons::lang3::builder::AbstractSupplier;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
-use crate::org::apache::commons::lang3::function::FailableConsumer;
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
+use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// Abstracts and defines operations for {@link ConcurrentInitializer} implementations.
 /// @param <T> the type of the object managed by this initializer class.

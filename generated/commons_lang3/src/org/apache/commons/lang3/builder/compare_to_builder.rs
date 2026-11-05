@@ -4,8 +4,8 @@ use java::lang::reflect::Modifier;
 use java::util::Collection;
 use java::util::Comparator;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ObjectUtils;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
 
 /// Assists in implementing {@link Comparable#compareTo(Object)} methods.
 /// <p>It is consistent with {@code equals(Object)} and

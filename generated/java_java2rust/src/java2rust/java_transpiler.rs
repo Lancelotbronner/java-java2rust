@@ -1,16 +1,16 @@
-use javaparser_core::com::github::javaparser::ParserConfiguration;
-use javaparser_core::com::github::javaparser::StaticJavaParser;
-use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::stmt::Statement;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::CombinedTypeSolver;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::JarTypeSolver;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::ReflectionTypeSolver;
-use javaparser_core::com::github::javaparser::utils::SourceZip;
-use crate::javaparser::SourceZipTypeSolver;
+use javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration;
+use javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::ast::stmt::statement::Statement;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::java_symbol_solver::JavaSymbolSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver;
+use javaparser_core::com::github::javaparser::utils::source_zip::SourceZip;
+use crate::javaparser::source_zip_type_solver::SourceZipTypeSolver;
 // use org::apache::commons::io::FilenameUtils;  // no such package in this run
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run

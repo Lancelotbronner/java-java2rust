@@ -1,15 +1,15 @@
 use java::io::IOException;
 use java::io::Writer;
-use crate::org::apache::commons::lang3::text::translate::AggregateTranslator;
-use crate::org::apache::commons::lang3::text::translate::CharSequenceTranslator;
-use crate::org::apache::commons::lang3::text::translate::EntityArrays;
-use crate::org::apache::commons::lang3::text::translate::JavaUnicodeEscaper;
-use crate::org::apache::commons::lang3::text::translate::LookupTranslator;
-use crate::org::apache::commons::lang3::text::translate::NumericEntityEscaper;
-use crate::org::apache::commons::lang3::text::translate::NumericEntityUnescaper;
-use crate::org::apache::commons::lang3::text::translate::OctalUnescaper;
-use crate::org::apache::commons::lang3::text::translate::UnicodeUnescaper;
-use crate::org::apache::commons::lang3::text::translate::UnicodeUnpairedSurrogateRemover;
+use crate::org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator;
+use crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator;
+use crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays;
+use crate::org::apache::commons::lang3::text::translate::java_unicode_escaper::JavaUnicodeEscaper;
+use crate::org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator;
+use crate::org::apache::commons::lang3::text::translate::numeric_entity_escaper::NumericEntityEscaper;
+use crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper;
+use crate::org::apache::commons::lang3::text::translate::octal_unescaper::OctalUnescaper;
+use crate::org::apache::commons::lang3::text::translate::unicode_unescaper::UnicodeUnescaper;
+use crate::org::apache::commons::lang3::text::translate::unicode_unpaired_surrogate_remover::UnicodeUnpairedSurrogateRemover;
 
 /// Escapes and unescapes {@link String}s for
 /// Java, Java Script, HTML and XML.

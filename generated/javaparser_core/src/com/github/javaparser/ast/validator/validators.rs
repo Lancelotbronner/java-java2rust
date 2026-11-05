@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::ArrayList;
 use java::util::Arrays;
 use java::util::List;

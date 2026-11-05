@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::StaticJavaParser::parseExpression;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::expr::Expression;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseExpression;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
 use java::util::function::Function;
 
 /// A node with arguments.

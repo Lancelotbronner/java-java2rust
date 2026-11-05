@@ -1,5 +1,5 @@
 use java::util::Objects;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Provides IEEE-754r variants of NumberUtils methods.
 /// <p>See: <a href="https://en.wikipedia.org/wiki/IEEE_754r">https://en.wikipedia.org/wiki/IEEE_754r</a></p>

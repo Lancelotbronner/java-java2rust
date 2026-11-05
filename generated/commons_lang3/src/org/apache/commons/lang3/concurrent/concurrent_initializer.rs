@@ -1,4 +1,4 @@
-use crate::org::apache::commons::lang3::function::FailableSupplier;
+use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// Defines the thread-safe initialization of objects.
 /// <p>

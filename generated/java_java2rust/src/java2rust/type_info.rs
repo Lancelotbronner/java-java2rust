@@ -1,13 +1,13 @@
-use javaparser_core::com::github::javaparser::ast::CompilationUnit;
-use javaparser_core::com::github::javaparser::ast::NodeList;
-use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::EnumDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::RecordDeclaration;
-use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::r#type::Type;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
+use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
+use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::ArrayList;
 use java::util::Collections;

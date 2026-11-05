@@ -4,7 +4,7 @@ use java::lang::reflect::Proxy;
 use java::util::Arrays;
 use java::util::HashSet;
 use java::util::Set;
-use crate::org::apache::commons::lang3::reflect::MethodUtils;
+use crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils;
 
 /// Provides some useful event-based utility methods.
 /// @since 3.0

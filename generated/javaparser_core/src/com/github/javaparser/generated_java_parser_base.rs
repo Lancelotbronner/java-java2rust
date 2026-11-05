@@ -1,18 +1,18 @@
 use crate::com::github::javaparser::ast;
-use crate::com::github::javaparser::ast::body::BodyDeclaration;
-use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use crate::com::github::javaparser::ast::body::Parameter;
-use crate::com::github::javaparser::ast::body::TypeDeclaration;
-use crate::com::github::javaparser::ast::comments::CommentsCollection;
+use crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
+use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use crate::com::github::javaparser::ast::body::parameter::Parameter;
+use crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
+use crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection;
 use crate::com::github::javaparser::ast::expr;
-use crate::com::github::javaparser::ast::stmt::Statement;
+use crate::com::github::javaparser::ast::stmt::statement::Statement;
 use crate::com::github::javaparser::ast::r#type;
-use crate::com::github::javaparser::utils::Pair;
+use crate::com::github::javaparser::utils::pair::Pair;
 use java::util;
-use crate::com::github::javaparser::GeneratedJavaParserConstants::EOF;
-use crate::com::github::javaparser::ast::r#type::ArrayType::unwrapArrayTypes;
-use crate::com::github::javaparser::ast::r#type::ArrayType::wrapInArrayTypes;
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants::EOF;
+use crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrapArrayTypes;
+use crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrapInArrayTypes;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 
 /// Base class for {@link GeneratedJavaParser}
 struct GeneratedJavaParserBase {

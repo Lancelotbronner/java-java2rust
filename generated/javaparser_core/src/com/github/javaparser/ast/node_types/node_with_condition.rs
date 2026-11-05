@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::Expression;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
 
 pub trait NodeWithCondition<N: crate::com::github::javaparser::ast::node::Node> {
 	fn get_condition(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;

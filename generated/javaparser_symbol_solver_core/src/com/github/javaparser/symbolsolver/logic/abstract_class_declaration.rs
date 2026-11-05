@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
-use javaparser_core::com::github::javaparser::resolution::logic::MethodResolutionCapability;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
+use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 use java::util::ArrayList;
 use java::util::List;
 

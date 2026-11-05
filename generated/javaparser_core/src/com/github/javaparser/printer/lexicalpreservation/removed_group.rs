@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::JavaToken;
-use crate::com::github::javaparser::TokenRange;
-use crate::com::github::javaparser::TokenTypes;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
+use crate::com::github::javaparser::java_token::JavaToken;
+use crate::com::github::javaparser::token_range::TokenRange;
+use crate::com::github::javaparser::token_types::TokenTypes;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
 use java::util::Iterator;
 use java::util::List;
 use java::util::Optional;

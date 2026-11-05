@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 
 /// @author Federico Tomassetti
 pub trait ObjectProvider {

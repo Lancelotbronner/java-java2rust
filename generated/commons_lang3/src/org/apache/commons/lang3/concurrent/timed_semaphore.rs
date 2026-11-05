@@ -3,7 +3,7 @@ use java::util::concurrent::ScheduledFuture;
 use java::util::concurrent::ScheduledThreadPoolExecutor;
 use java::util::concurrent::TimeUnit;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// A specialized <em>semaphore</em> implementation that provides a number of permits in a given time frame.
 /// <p>

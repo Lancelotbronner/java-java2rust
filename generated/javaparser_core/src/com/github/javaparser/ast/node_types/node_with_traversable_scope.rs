@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::expr::Expression;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
 use java::util::Optional;
 
 /// Represents a node which has a scope expression that can be traversed/walked.

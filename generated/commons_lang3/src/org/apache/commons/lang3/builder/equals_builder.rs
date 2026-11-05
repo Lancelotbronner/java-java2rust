@@ -6,9 +6,9 @@ use java::util::Collection;
 use java::util::HashSet;
 use java::util::List;
 use java::util::Set;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::tuple::Pair;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::tuple::pair::Pair;
 
 /// Assists in implementing {@link Object#equals(Object)} methods.
 /// <p>This class provides methods to build a good equals method for any

@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::expr::Expression;
-use crate::com::github::javaparser::ast::stmt::TryStmt;
-use crate::com::github::javaparser::ast::r#type::UnionType;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
+use crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
+use crate::com::github::javaparser::ast::r#type::union_type::UnionType;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
 
 /// This validator validates according to Java 7 syntax rules.
 pub struct Java7Validator {

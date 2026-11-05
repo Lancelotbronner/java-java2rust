@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::LinkedList;
 use java::util::List;
 

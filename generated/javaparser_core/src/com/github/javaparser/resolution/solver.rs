@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::r#type::Type;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use crate::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use crate::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::resolution::model::Value;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::resolution::model::value::Value;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::List;
 use java::util::Optional;
 

@@ -1,5 +1,5 @@
 use java::nio::file::FileVisitResult;
-use crate::com::github::javaparser::ParserConfiguration;
+use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 use java::io::IOException;
 use java::nio::file;
 use java::nio::file::attribute::BasicFileAttributes;

@@ -3,6 +3,7 @@ import java.nio.file.Path;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
+import java2rust.Diagnostics;
 import java2rust.JavaTranspiler;
 import org.junit.jupiter.api.Test;
 
@@ -124,8 +125,8 @@ public class ImportPackageTest {
 	// identifier): every printed module path must escape the collision as `r#type`
 	// — the parent’s `mod` declaration, an imported name, a type path — while the
 	// module file on disk keeps the bare name, because `mod r#type;` reads `type.rs`.
-	// The import keeps the package-level path shape of the import model; only
-	// its keyword segment is escaped.
+	// A `use` line names the module its type is printed in, so the escaped segment shows
+	// on the same path a body prints.
 	@Test
 	public void canEscapeKeywordModuleNames() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("kw_src");
@@ -152,8 +153,8 @@ public class ImportPackageTest {
 		
 		assertEquals(
 			"""
-				use crate::r#type::Holder;
-				
+				use crate::r#type::holder::Holder;
+
 				pub struct A {
 					h: crate::r#type::holder::Holder,
 				}
@@ -211,7 +212,7 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
-				use lib_src::org::other::Helper;
+				use lib_src::org::other::helper::Helper;
 
 				pub struct A {
 					h: lib_src::org::other::helper::Helper,
@@ -279,7 +280,7 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
-				use crate::org::other::Helper;
+				use crate::org::other::helper::Helper;
 
 				pub struct A;
 
@@ -312,7 +313,7 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
-				use lib_src::org::other::Helper;
+				use lib_src::org::other::helper::Helper;
 
 				pub struct A;
 
@@ -325,6 +326,125 @@ public class ImportPackageTest {
 				}
 				""".trim(),
 			Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
+	}
+
+	// A `use` line has to end where its type is printed: a run makes a module per package
+	// directory *and* per `.java` file (cf. JavaTranspiler.addSubItem), so a package
+	// has no type of its own while a body already reaches the type through NameRegistry. A
+	// type nested in a class is flattened into that same file module beside its owner (D-T12),
+	// so its import names the enclosing class where a package would be and resolves there instead
+	// of reporting a missing package; a static member hangs below its type and `import a.b.*;` still
+	// stops at the package.
+	@Test
+	public void canNameAnImportByTheModuleThatPrintsItsType() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("home_src");
+		Files.createDirectories(source.resolve("src/com/app/nested"));
+		Files.writeString(
+			source.resolve("src/com/app/CommandLine.java"),
+			"""
+				package com.app;
+				
+				public class CommandLine {
+					private Model m;
+					
+					public class Model {
+						private Spec s;
+						
+						public class Spec {
+							private int x;
+						}
+					}
+				}
+				""");
+		Files.writeString(
+			source.resolve("src/com/app/Helper.java"),
+			"""
+				package com.app;
+				
+				public class Helper {
+					public static Helper SHARED = null;
+					public int n;
+				}
+				""");
+		Files.writeString(
+			source.resolve("src/com/app/nested/Thing.java"),
+			"""
+				package com.app.nested;
+				
+				public class Thing {
+					public int x;
+				}
+				""");
+		Files.writeString(
+			source.resolve("src/com/app/A.java"),
+			"""
+				package com.app;
+				
+				import com.app.CommandLine.Model;
+				import com.app.CommandLine.Model.Spec;
+				import static com.app.Helper.SHARED;
+				import static com.app.Helper.*;
+				import com.app.nested.*;
+				
+				public class A {
+					public void z(Model m, Spec s, Thing t) { }
+				}
+				""");
+		Path output = source.resolve("out");
+		generate(output, source);
+
+		assertEquals(
+			"""
+				use crate::com::app::command_line::Model;
+				use crate::com::app::command_line::Spec;
+				use crate::com::app::helper::Helper::SHARED;
+				use crate::com::app::helper::Helper::*;
+				use crate::com::app::nested;
+				
+				pub struct A;
+				
+				impl A {
+					pub fn z(&self, m: &crate::com::app::command_line::Model, s: &crate::com::app::command_line::Spec, t: &crate::com::app::nested::thing::Thing) {}
+				}
+				""".trim(),
+			Files.readString(output.resolve("home_src/src/com/app/a.rs")).trim());
+		// The nested imports used to be commented out with `no package
+		// com.app.command_line.model in this run`.
+		String log = Files.readString(output.resolve(Diagnostics.LOG_FILE));
+		assertTrue(!log.contains("no package"), "expected no missing-package report: " + log);
+	}
+
+	// Nothing of that name is registered when the run never parsed the type, so the import
+	// keeps its own segments, D-PATH rooted at the package that is on disk — the shape before
+	// the type lookup. It still names a module that declares no type: that gap is a type this
+	// run does not have, which {@link NameRegistry} cannot invent.
+	@Test
+	public void canFallBackToPackageLevelForAnUnregisteredType() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("fallback_src");
+		Files.createDirectories(source.resolve("src/com/app"));
+		Files.writeString(
+			source.resolve("src/com/app/A.java"),
+			"""
+				package com.app;
+				
+				import com.app.Missing;
+				
+				public class A {
+					public int x;
+				}
+				""");
+		Path output = source.resolve("out");
+		generate(output, source);
+
+		assertEquals(
+			"""
+				use crate::com::app::Missing;
+				
+				pub struct A {
+					x: i32,
+				}
+				""".trim(),
+			Files.readString(output.resolve("fallback_src/src/com/app/a.rs")).trim());
 	}
 		/// Runs the pipeline over source directories, with the symbol resolver configured
 	/// the way {@link JavaTranspiler.transpile} does it for a single snippet.

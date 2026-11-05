@@ -15,12 +15,12 @@ use java::util::Map;
 use java::util::Objects;
 use java::util::Set;
 use java::util::TreeSet;
-use crate::org::apache::commons::lang3::AppendableJoiner;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::Validate;
-use crate::org::apache::commons::lang3::builder::Builder;
+use crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
+use crate::org::apache::commons::lang3::builder::builder::Builder;
 
 /// Utility methods focusing on type inspection, particularly with regard to generics.
 /// @since 3.0

@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::HasParentNode;
-use crate::com::github::javaparser::ast::observer::AstObserver;
-use crate::com::github::javaparser::ast::observer::Observable;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::Visitable;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
+use crate::com::github::javaparser::has_parent_node::HasParentNode;
+use crate::com::github::javaparser::ast::observer::ast_observer::AstObserver;
+use crate::com::github::javaparser::ast::observer::observable::Observable;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::visitable::Visitable;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::InternalProperty;
 use java::util;
 use java::util::function::Consumer;

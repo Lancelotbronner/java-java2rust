@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::LongLiteralExpr;
+use crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

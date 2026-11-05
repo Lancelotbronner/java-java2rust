@@ -1,6 +1,6 @@
 use java::io::IOException;
 use java::io::Writer;
-use crate::org::apache::commons::lang3::CharUtils;
+use crate::org::apache::commons::lang3::char_utils::CharUtils;
 
 /// Translate escaped octal Strings back to their octal values.
 /// For example, "\45" should go back to being the specific value (a %).

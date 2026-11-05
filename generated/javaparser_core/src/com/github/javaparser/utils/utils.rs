@@ -1,6 +1,6 @@
 use java::util::Arrays::asList;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::UnaryExpr;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr;
 use java::io::IOException;
 use java::io::Reader;
 use java::util;

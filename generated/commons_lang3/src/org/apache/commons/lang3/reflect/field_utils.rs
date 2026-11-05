@@ -7,12 +7,12 @@ use java::util::Collections;
 use java::util::List;
 use java::util::Objects;
 use java::util::stream::Collectors;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::JavaVersion;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::SystemUtils;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::java_version::JavaVersion;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::system_utils::SystemUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Utilities for working with {@link Field}s by reflection. Adapted and refactored from the dormant [reflect] Commons
 /// sandbox component.

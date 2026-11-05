@@ -1,15 +1,15 @@
-use javaparser_core::com::github::javaparser::ast::CompilationUnit;
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::expr::AnnotationExpr;
-use javaparser_core::com::github::javaparser::ast::node_types::NodeWithAnnotations;
-use javaparser_core::com::github::javaparser::ast::node_types::NodeWithMembers;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedConstructorDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFactory;
+use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use javaparser_core::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;
+use javaparser_core::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory;
 // use com::google::common::collect::ImmutableList;  // no such package in this run
 use java::util::List;
 use java::util::Optional;

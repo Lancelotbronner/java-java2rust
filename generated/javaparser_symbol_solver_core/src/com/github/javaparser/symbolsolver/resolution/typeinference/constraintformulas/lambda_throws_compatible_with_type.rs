@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::ast::expr::LambdaExpr;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::BoundSet;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::ConstraintFormula;
+use javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula;
 
 /// The checked exceptions thrown by the body of the LambdaExpression are declared by the throws clause of the
 /// function type derived from T.

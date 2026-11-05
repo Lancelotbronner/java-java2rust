@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::MethodCallExpr;
+use crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::resolution::types::ResolvedWildcard;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard;
 use java::util::Optional;
 
 /// @author Federico Tomassetti

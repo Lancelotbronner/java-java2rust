@@ -4,9 +4,22 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 188 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 190 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-11-05** (`mvn test`, freshly re-verified): **188 run, 188 pass, 0 fail, 0 errors** — no regressions.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **190 run, 190 pass, 0 fail, 0 errors** — no regressions.
+A `use` line now names the module that **prints** its type: `RustImport.analyze` looks the imported
+type up in `NameRegistry` (`RustImport.type` = `registry.item(typeId())`, `typeId()` dropping the
+member segments through `belowType()` — 0 for `import T;` and `import static T.*;`, 1 for
+`import static T.m;`, -1 for a package's `import p.*;`, which never names a type) and
+`toString(RustJar)` prints `type.path()` in its own crate, `type.absolutePath()` from another —
+the per-**file** module (`use crate::com::app::command_line::Model;` for `CommandLine.Model`, whose
+D-T12 item lives in `command_line.rs` beside its owner). A member import hangs below its type
+(`use …::Helper::SHARED;`), an on-demand package import stays at the package
+(`use crate::com::app::other;`), and an unregistered type falls back to the package this run printed
+(`canFallBackToPackageLevelForAnUnregisteredType`). Measured over `generated/`: 4,209 live `use`
+lines name a type in its file module and 11 of the 105 commented lines are rescued (`no package`
+105 -> 94); 305 static-member lines still end below a type whose non-constant static prints at
+module level (D-CONST) and 367 name annotation declarations, which `DeclVisitor` never registers.
 A constructor now builds its value as a local and yields it: `ConstructorInfo.render` describes the body, then splices
 `let mut self_ = <Class> { <one entry per field> };` in after the block’s `{` and ends the body with `self_` as the function’s value
 (`ConstructorInfo.RECEIVER`), because Rust has no binding for `self` before the value exists — `let mut self = …` is rejected outright
@@ -132,7 +145,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `InnerClassTest.java` | 4 | inner / member classes, anonymous class expressions (incl. ctor args), nested type members printed by path |
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
-| `ImportPackageTest.java` | 10 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths, member paths printed whole, `use` lines rooted at a printed module, unresolved imports kept as comments |
+| `ImportPackageTest.java` | 12 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths, member paths printed whole, `use` lines rooted at the module that prints their type (the per-file module), unresolved imports kept as comments |
 | `DiagnosticsTest.java` | 16 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; corpus runs report instead of dying |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
@@ -253,6 +266,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `use` lines rooted at the module spelling this run printed (a package path normalized through `moduleName`: `a.barBaz` -> `crate::a::bar_baz`) | 1.0 | `ImportPackageTest`: canCrateNameTypePathsFromAnotherCrate, canEscapeKeywordModuleNames, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate | Pass |
 | An `import` of a package this run never printed stays a comment; stderr names the missing package | 1.0 | `ImportPackageTest`: canCommentOutAnImportOfACrateThisRunNeverGenerated, canCommentOutAnImportWhosePackageMatchesOnlyShallowly; `DiagnosticsTest`: useOfAPackageThisRunNeverGeneratedIsReported | Pass |
 | Member reached through its declaring type: static field, nested class, enum constant — path printed whole, never spliced behind the scope | 1.0 | `ImportPackageTest`: canPrintAStaticMemberThroughItsDeclaringType, canPrintAStaticMemberOfAnotherModuleInTheSameCrate, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate | Pass |
+| A `use` line names the module this run prints its type in (the per-file module; a nested class after D-T12; a member import hangs below its type; an on-demand package import stays put) | 1.0 | `ImportPackageTest`: canNameAnImportByTheModuleThatPrintsItsType, canFallBackToPackageLevelForAnUnregisteredType | Pass |
 | JDK types as `java` crate paths, primitives still mapped (D-JDK) | 1.0 | `JdkTypeTest`: jdkTypesPrintAsJavaCratePaths, primitivesKeepRustMappingWhileBoxedTypesFollowTheJdkCrate | Pass |
 | Diagnostic persistence (`stderr.log` beside generated crates; one line per message, `MESSAGE_LIMIT` cut) | — | `DiagnosticsTest`: diagnosticsArePersistedWithGeneratedSources, diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants | Pass |
 | Diagnostic position + failure-kind wording (`<file>:<line>:<col> in <Type>#<member>: ` prefix; `Diagnostics.reason` naming stack overflow / ambiguity / unsolved symbol / messageless throwable) | — | `DiagnosticsTest`: diagnosticsPointAtTheOffendingNode, diagnosticsLeadWithTheUnsolvedSymbol, diagnosticsCallAnAmbiguityAnAmbiguity, diagnosticsLabelAThrowableWithoutAMessage | Pass |

@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::JavaToken;
+use crate::com::github::javaparser::java_token::JavaToken;
 use crate::com::github::javaparser::java_token::Kind;
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::range::Range;
+use crate::com::github::javaparser::ast::node::Node;
 use java::util::Optional;
 
 pub trait TokenTextElement: crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {

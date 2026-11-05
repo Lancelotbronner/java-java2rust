@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::printer::Stringable;
+use crate::com::github::javaparser::printer::stringable::Stringable;
 
 struct PrintingHelper;
 

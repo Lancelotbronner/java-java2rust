@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::symbolsolver::utils::ModuleLayerHelper;
+use crate::com::github::javaparser::symbolsolver::utils::module_layer_helper::ModuleLayerHelper;
 use java::util::ArrayList;
 use java::util::Optional;
 use java::util::function::Predicate;

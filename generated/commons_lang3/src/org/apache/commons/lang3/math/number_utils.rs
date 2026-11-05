@@ -3,9 +3,9 @@ use java::math::BigDecimal;
 use java::math::BigInteger;
 use java::math::RoundingMode;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::CharUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::char_utils::CharUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Provides extra functionality for Java Number classes.
 /// @since 2.0

@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::Expression;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
 use java::util::Optional;
 
 /// Represents a node which has a required scope expression eg. field access (object.method).

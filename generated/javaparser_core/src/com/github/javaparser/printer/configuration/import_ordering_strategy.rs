@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::ImportDeclaration;
-use crate::com::github::javaparser::ast::NodeList;
+use crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+use crate::com::github::javaparser::ast::node_list::NodeList;
 use java::util::List;
 
 pub trait ImportOrderingStrategy {

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::Iterator;
 use java::util::Optional;
 

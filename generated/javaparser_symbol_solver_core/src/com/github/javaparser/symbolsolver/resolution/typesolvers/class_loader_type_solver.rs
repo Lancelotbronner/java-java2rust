@@ -1,8 +1,8 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionFactory;
-use crate::com::github::javaparser::symbolsolver::utils::ModuleLayerHelper;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory;
+use crate::com::github::javaparser::symbolsolver::utils::module_layer_helper::ModuleLayerHelper;
 use java::util;
 
 /// This TypeSolver wraps a ClassLoader. It can solve all types that the given ClassLoader can load.

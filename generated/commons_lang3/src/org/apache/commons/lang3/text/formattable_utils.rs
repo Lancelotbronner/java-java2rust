@@ -1,9 +1,9 @@
 use java::util::Formattable;
 use java::util::FormattableFlags;
 use java::util::Formatter;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Provides utilities for working with the {@link Formattable} interface.
 /// <p>The {@link Formattable} interface provides basic control over formatting

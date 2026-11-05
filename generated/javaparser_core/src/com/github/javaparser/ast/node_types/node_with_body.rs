@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::stmt::BlockStmt;
-use crate::com::github::javaparser::ast::stmt::EmptyStmt;
-use crate::com::github::javaparser::ast::stmt::Statement;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
+use crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
+use crate::com::github::javaparser::ast::stmt::statement::Statement;
 
 pub trait NodeWithBody<N: crate::com::github::javaparser::ast::node::Node> {
 	fn get_body(&self) -> crate::com::github::javaparser::ast::stmt::statement::Statement;

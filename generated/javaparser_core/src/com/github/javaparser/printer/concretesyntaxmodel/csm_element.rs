@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::TokenTypes::eolTokenKind;
-use crate::com::github::javaparser::TokenTypes::spaceTokenKind;
-use crate::com::github::javaparser::GeneratedJavaParserConstants;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::printer::SourcePrinter;
-use crate::com::github::javaparser::printer::lexicalpreservation::TextElement;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::token_types::TokenTypes::eolTokenKind;
+use crate::com::github::javaparser::token_types::TokenTypes::spaceTokenKind;
+use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
+use crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::Arrays;
 use java::util::List;
 

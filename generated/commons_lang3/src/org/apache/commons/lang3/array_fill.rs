@@ -1,6 +1,6 @@
 use java::util::Arrays;
 use java::util::function::IntFunction;
-use crate::org::apache::commons::lang3::function::FailableIntFunction;
+use crate::org::apache::commons::lang3::function::failable_int_function::FailableIntFunction;
 
 /// Fills and returns arrays in the fluent style.
 /// @since 3.14.0

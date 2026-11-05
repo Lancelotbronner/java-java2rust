@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::utils::CodeGenerationUtils::f;
-use crate::com::github::javaparser::Problem;
-use crate::com::github::javaparser::TokenRange;
-use crate::com::github::javaparser::ast::node_types::NodeWithTokenRange;
-use crate::com::github::javaparser::ast::validator::language_level_validations::UpgradeJavaMessage;
+use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
+use crate::com::github::javaparser::problem::Problem;
+use crate::com::github::javaparser::token_range::TokenRange;
+use crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange;
+use crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage;
 use java::util::function::Consumer;
 
 /// A simple interface where validators can report found problems.

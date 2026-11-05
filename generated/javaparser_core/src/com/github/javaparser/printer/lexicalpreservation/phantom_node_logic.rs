@@ -1,8 +1,8 @@
 use java::util::Collections::synchronizedMap;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::observer::AstObserver;
-use crate::com::github::javaparser::ast::observer::AstObserverAdapter;
-use crate::com::github::javaparser::ast::r#type::UnknownType;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::observer::ast_observer::AstObserver;
+use crate::com::github::javaparser::ast::observer::ast_observer_adapter::AstObserverAdapter;
+use crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType;
 use java::util::IdentityHashMap;
 use java::util::Map;
 

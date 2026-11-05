@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
+use crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

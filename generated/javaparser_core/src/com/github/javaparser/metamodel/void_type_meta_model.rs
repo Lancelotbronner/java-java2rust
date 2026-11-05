@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::r#type::VoidType;
+use crate::com::github::javaparser::ast::r#type::void_type::VoidType;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

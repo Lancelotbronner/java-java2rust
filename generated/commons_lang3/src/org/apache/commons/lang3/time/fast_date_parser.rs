@@ -25,9 +25,9 @@ use java::util::concurrent::ConcurrentMap;
 use java::util::regex::Matcher;
 use java::util::regex::Pattern;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::ArraySorter;
-use crate::org::apache::commons::lang3::CharUtils;
-use crate::org::apache::commons::lang3::LocaleUtils;
+use crate::org::apache::commons::lang3::array_sorter::ArraySorter;
+use crate::org::apache::commons::lang3::char_utils::CharUtils;
+use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
 
 /// FastDateParser is a fast and thread-safe version of {@link java.text.SimpleDateFormat}.
 /// <p>

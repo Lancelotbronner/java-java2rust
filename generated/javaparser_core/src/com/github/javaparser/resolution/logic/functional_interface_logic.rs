@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::resolution::MethodUsage;
-use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::method_usage::MethodUsage;
+use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::lang::reflect::Method;
 use java::lang::reflect::Modifier;
 use java::lang::reflect::Parameter;

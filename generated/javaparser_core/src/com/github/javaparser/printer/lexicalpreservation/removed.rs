@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::r#type::PrimitiveType;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmToken;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
 
 pub struct Removed {
 	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,

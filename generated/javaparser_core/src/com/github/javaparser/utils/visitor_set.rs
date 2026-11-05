@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::visitor::GenericVisitor;
-use crate::com::github::javaparser::ast::visitor::Visitable;
-use crate::com::github::javaparser::ast::visitor::VoidVisitor;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
+use crate::com::github::javaparser::ast::visitor::visitable::Visitable;
+use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use java::util::Collection;
 use java::util::HashSet;
 use java::util::Iterator;

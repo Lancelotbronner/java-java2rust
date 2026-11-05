@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// Declaration of a value.
 /// @author Federico Tomassetti

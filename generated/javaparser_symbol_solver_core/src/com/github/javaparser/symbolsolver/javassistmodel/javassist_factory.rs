@@ -1,11 +1,11 @@
-use javaparser_core::com::github::javaparser::ast::AccessSpecifier;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedArrayType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedPrimitiveType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedVoidType;
+use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType;
 use java::lang::reflect::Modifier;
 // use javassist::CtClass;  // no such package in this run
 // use javassist::NotFoundException;  // no such package in this run

@@ -4,26 +4,26 @@ use javaparser_core::com::github::javaparser::ast::comments;
 use javaparser_core::com::github::javaparser::ast::expr;
 use javaparser_core::com::github::javaparser::ast::stmt;
 use javaparser_core::com::github::javaparser::ast::r#type;
-use javaparser_core::com::github::javaparser::ast::visitor::VoidVisitorAdapter;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserEnumConstantDeclaration;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserFieldDeclaration;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserParameterDeclaration;
+use javaparser_core::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_constant_declaration::JavaParserEnumConstantDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_field_declaration::JavaParserFieldDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_parameter_declaration::JavaParserParameterDeclaration;
 use javaparser_core::com::github::javaparser::quality::NotNull;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserVariableDeclaration;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserTypePatternDeclaration;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionEnumConstantDeclaration;
-use commons_lang3::org::apache::commons::lang3::StringUtils;
-use commons_lang3::org::apache::commons::lang3::Strings;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_variable_declaration::JavaParserVariableDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_pattern_declaration::JavaParserTypePatternDeclaration;
+use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::reflectionmodel::reflection_enum_constant_declaration::ReflectionEnumConstantDeclaration;
+use commons_lang3::org::apache::commons::lang3::string_utils::StringUtils;
+use commons_lang3::org::apache::commons::lang3::strings::Strings;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util;
 use java::util::stream::Collectors;
-use javaparser_core::com::github::javaparser::utils::PositionUtils::sortByBeginPosition;
-use javaparser_core::com::github::javaparser::utils::Utils::isNullOrEmpty;
+use javaparser_core::com::github::javaparser::utils::position_utils::PositionUtils::sortByBeginPosition;
+use javaparser_core::com::github::javaparser::utils::utils::Utils::isNullOrEmpty;
 use java::util::Collections::reverse;
 
 pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {

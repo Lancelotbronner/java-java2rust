@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::ContinueStmt;
+use crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

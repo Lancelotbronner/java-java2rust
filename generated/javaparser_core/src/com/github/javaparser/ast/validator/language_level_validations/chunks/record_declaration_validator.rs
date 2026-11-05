@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Modifier;
-use crate::com::github::javaparser::ast::body::RecordDeclaration;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::TypedValidator;
+use crate::com::github::javaparser::ast::modifier::Modifier;
+use crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator;
 
 pub struct RecordDeclarationValidator;
 

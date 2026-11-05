@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::stmt::BlockStmt;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 
 /// A node with a body that is a BlockStmt.
 pub trait NodeWithBlockStmt<N: crate::com::github::javaparser::ast::node::Node> {

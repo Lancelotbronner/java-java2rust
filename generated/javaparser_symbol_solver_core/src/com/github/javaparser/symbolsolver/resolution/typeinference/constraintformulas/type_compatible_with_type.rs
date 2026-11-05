@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper::isCompatibleInALooseInvocationContext;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper::isProperType;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::BoundSet;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::ConstraintFormula;
-use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::ReflectionTypeSolver;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isCompatibleInALooseInvocationContext;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula;
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver;
 
 /// A type S is compatible in a loose invocation context with type T
 /// @author Federico Tomassetti

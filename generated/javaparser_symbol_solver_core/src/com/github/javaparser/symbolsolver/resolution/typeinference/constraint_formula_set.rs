@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use java::util::LinkedList;
 use java::util::List;
 

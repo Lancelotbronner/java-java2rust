@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::observer::Observable;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::observer::observable::Observable;
 use java::util::Optional;
 use java::util::function::Predicate;
 

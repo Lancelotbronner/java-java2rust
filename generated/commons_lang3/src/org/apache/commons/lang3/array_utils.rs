@@ -15,14 +15,14 @@ use java::util::concurrent::ThreadLocalRandom;
 use java::util::function::Function;
 use java::util::function::IntFunction;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::builder::EqualsBuilder;
-use crate::org::apache::commons::lang3::builder::HashCodeBuilder;
-use crate::org::apache::commons::lang3::builder::ToStringBuilder;
-use crate::org::apache::commons::lang3::builder::ToStringStyle;
-use crate::org::apache::commons::lang3::function::FailableFunction;
-use crate::org::apache::commons::lang3::mutable::MutableInt;
-use crate::org::apache::commons::lang3::stream::IntStreams;
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder;
+use crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder;
+use crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder;
+use crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle;
+use crate::org::apache::commons::lang3::function::failable_function::FailableFunction;
+use crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt;
+use crate::org::apache::commons::lang3::stream::int_streams::IntStreams;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 /// Operations on arrays, primitive arrays (like {@code int[]}) and
 /// primitive wrapper arrays (like {@code Integer[]}).
@@ -1078,7 +1078,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i16], element: i16) -> &[i16] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -4974,7 +4974,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[u16], element: u16) -> &[u16] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5055,7 +5055,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i32], element: i32) -> &[i32] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5082,7 +5082,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i64], element: i64) -> &[i64] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the

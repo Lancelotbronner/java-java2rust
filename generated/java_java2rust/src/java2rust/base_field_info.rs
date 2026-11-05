@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
+use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 
 /// /// The composed superclass field of a subclass struct (`base: <superclass>`).

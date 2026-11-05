@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use crate::com::github::javaparser::ast::validator::SingleNodeTypeValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::ModifierValidator;
+use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator;
 
 /// This validator validates according to Java 8 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk8/">https://openjdk.java.net/projects/jdk8/</a>

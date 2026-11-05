@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper::isProperType;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::NullType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedIntersectionType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::BoundSet;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::ConstraintFormula;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::SubtypeOfBound;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::null_type::NullType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_intersection_type::ResolvedIntersectionType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::subtype_of_bound::SubtypeOfBound;
 
 /// A reference type S is a subtype of a reference type T
 /// @author Federico Tomassetti

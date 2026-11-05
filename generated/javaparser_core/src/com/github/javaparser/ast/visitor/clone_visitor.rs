@@ -1,10 +1,10 @@
 use crate::com::github::javaparser::ast;
 use crate::com::github::javaparser::ast::body;
-use crate::com::github::javaparser::ast::comments::BlockComment;
-use crate::com::github::javaparser::ast::comments::Comment;
-use crate::com::github::javaparser::ast::comments::LineComment;
-use crate::com::github::javaparser::ast::comments::MarkdownComment;
-use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
+use crate::com::github::javaparser::ast::comments::block_comment::BlockComment;
+use crate::com::github::javaparser::ast::comments::comment::Comment;
+use crate::com::github::javaparser::ast::comments::line_comment::LineComment;
+use crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment;
+use crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
 use crate::com::github::javaparser::ast::stmt;

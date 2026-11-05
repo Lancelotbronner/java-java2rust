@@ -7,7 +7,7 @@ use java::util::function::BiConsumer;
 use java::util::function::BiFunction;
 use java::util::function::Function;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::exception::UncheckedIllegalAccessException;
+use crate::org::apache::commons::lang3::exception::unchecked_illegal_access_exception::UncheckedIllegalAccessException;
 
 /// Converts {@link Method} objects to lambdas.
 /// <p>

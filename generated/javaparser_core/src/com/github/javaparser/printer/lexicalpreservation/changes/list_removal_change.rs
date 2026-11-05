@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
+use crate::com::github::javaparser::range::Range;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
 use java::util::Optional;
 
 /// The removal of an element from a list.

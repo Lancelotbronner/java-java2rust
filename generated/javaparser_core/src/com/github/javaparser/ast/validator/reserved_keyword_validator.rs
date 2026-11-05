@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::utils::CodeGenerationUtils::f;
-use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::expr::SimpleName;
+use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
+use crate::com::github::javaparser::ast::expr::name::Name;
+use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 
 /// Validates that identifiers are not keywords - this for the few keywords that the parser
 /// accepts because they were added after Java 1.0.

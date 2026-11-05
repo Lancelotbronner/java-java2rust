@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::comments::CommentsCollection;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::nio::file::Path;
 use java::util::List;
 use java::util::Optional;

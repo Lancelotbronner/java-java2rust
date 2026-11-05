@@ -6,10 +6,10 @@ use java::util::Comparator;
 use java::util::HashSet;
 use java::util::Objects;
 use java::util::Set;
-use crate::org::apache::commons::lang3::ArraySorter;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ObjectUtils;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::array_sorter::ArraySorter;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Assists in implementing {@link Object#hashCode()} methods.
 /// <p>

@@ -2,7 +2,7 @@ use java::util::concurrent::ExecutionException;
 use java::util::concurrent::Future;
 use java::util::concurrent::TimeUnit;
 use java::util::concurrent::TimeoutException;
-use crate::org::apache::commons::lang3::exception::UncheckedInterruptedException;
+use crate::org::apache::commons::lang3::exception::unchecked_interrupted_exception::UncheckedInterruptedException;
 
 /// An {@link Future} implementation that throws unchecked instead of checked exceptions.
 /// @param <V> The result type returned by this UncheckedFuture's {@link #get()} and {@link #get(long, TimeUnit)} methods.

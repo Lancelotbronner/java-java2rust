@@ -1,6 +1,6 @@
-use javaparser_core::com::github::javaparser::ast::expr::LambdaExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
+use javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util;
 
 /// @author Federico Tomassetti

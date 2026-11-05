@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::modules::ModuleProvidesDirective;
+use crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

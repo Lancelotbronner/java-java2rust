@@ -1,6 +1,6 @@
 use java::io::Serializable;
 use java::util::concurrent::atomic::AtomicBoolean;
-use crate::org::apache::commons::lang3::BooleanUtils;
+use crate::org::apache::commons::lang3::boolean_utils::BooleanUtils;
 
 /// A mutable {@code boolean} wrapper.
 /// <p>

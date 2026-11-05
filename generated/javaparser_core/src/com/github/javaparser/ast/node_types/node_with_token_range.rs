@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::token_range::TokenRange;
 use java::util::Optional;
 
 /// A node that has a Range, which is every Node.

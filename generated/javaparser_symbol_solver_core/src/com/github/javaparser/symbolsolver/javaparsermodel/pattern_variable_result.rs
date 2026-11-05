@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
+use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 use java::util::LinkedList;
 use java::util::List;
 

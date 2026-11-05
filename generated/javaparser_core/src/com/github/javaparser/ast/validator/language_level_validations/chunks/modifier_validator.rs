@@ -1,16 +1,16 @@
-use crate::com::github::javaparser::ast::modifier;
+use crate::com::github::javaparser::ast::modifier::Keyword::*;
 use java::util::Arrays::asList;
-use crate::com::github::javaparser::ast::Modifier;
+use crate::com::github::javaparser::ast::modifier::Modifier;
 use crate::com::github::javaparser::ast::body;
-use crate::com::github::javaparser::ast::expr::LambdaExpr;
-use crate::com::github::javaparser::ast::expr::VariableDeclarationExpr;
-use crate::com::github::javaparser::ast::modules::ModuleRequiresDirective;
-use crate::com::github::javaparser::ast::node_types::NodeWithModifiers;
-use crate::com::github::javaparser::ast::node_types::NodeWithTokenRange;
-use crate::com::github::javaparser::ast::stmt::CatchClause;
-use crate::com::github::javaparser::ast::validator::ProblemReporter;
-use crate::com::github::javaparser::ast::validator::VisitorValidator;
-use crate::com::github::javaparser::utils::SeparatedItemStringBuilder;
+use crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr;
+use crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+use crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
+use crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers;
+use crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange;
+use crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause;
+use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
+use crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator;
+use crate::com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder;
 use java::util::ArrayList;
 use java::util::List;
 

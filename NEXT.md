@@ -1,21 +1,6 @@
 # Next Tasks
 
 
-## Bug: a live `use` line names its type one module too high
-
-The crate root is right, but 3,616 of the 5,130 live `use` lines in `generated/` still name a type at the **package**
-level while the type is printed in the per-**file** module beneath it:
-`generated/javaparser_core/src/com/github/javaparser/ast/body/variable_declarator.rs:1` transpiled
-`import com.github.javaparser.ast.body.VariableDeclarator;` into `use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;`, whereas the struct is declared in
-`src/com/github/javaparser/ast/body/variable_declarator.rs` — a run makes a `RustPackage` for every directory level
-**and** every `.java` file (`JavaTranspiler.addSubItem`, `RustJar.sources`), and `RustPackage.generate` writes a
-`mod.rs` that holds only `pub mod …;` lines (38 `mod.rs` among that crate's 627 `.rs`), so nothing re-exports the
-type at package level. The type segment has to become the file module: `ast::body::variable_declarator::VariableDeclarator`,
-which means asking where the type's `RustItem` actually lives instead of echoing the import's segments — the same
-ownership `NameRegistry`'s registered path already knows, and what a body needs to print to agree with the import.
-The other live lines split as measured: 1,219 are on-demand imports of a module (`use crate::com::github::javaparser::ast;`) and
-74 really do name a type in the module they point at; 104 lines in 49 files are comments (the unresolved-import case, closed).
-
 ## Bug: An array value is printed by value where the model declares a slice
 
 An array member prints as a slice (`int[] p` -> `p: &[i32]`, the `T[]` -> `&[T]` mapping), but an array **value** prints
@@ -332,3 +317,41 @@ so they emit `unused_mut` warnings. A constructor's receiver mutability is knowa
 settles a method's — over `RustCalls` minus the calls made on the `self_` local — and printing a no-arg `fn
 new()` for a fielded class that declares no constructor would carry the 29 lost defaults and answer the 82
 `new` lookups in one move.
+
+## Finding: a `use` line now names the module that prints its type
+
+The fix resolved the gap by asking `NameRegistry` for the registered item an import names
+(`RustImport.type` from `typeId()`), because a run makes a module per directory **and** per
+`.java` file while a package directory writes a `mod.rs` of `pub mod` lines only — the package
+level names no type. Measured over `generated/` afterwards, the 7,412 live `use` lines split **4,209** naming a type in its
+**file** module, 2,264 rooted at an assumed crate this run never prints (D-JDK's `java::`
+and `javax::`), 367 type imports still at package level, 305 static-member imports and
+267 on-demand module imports; 94 lines stay commented, the `no package` stderr family falling 105 -> 94 as 11
+imports resolved while `Cannot resolve this call of` moved +1 to 1,007, inside the ±11 band.
+
+- **305 static-member `use` lines print a path Rust cannot resolve.** An `import static T.m;`
+  now prints `use <module>::T::m;`, but D-CONST puts a non-constant static at **module** level
+  after the item, so the member hangs off the module rather than the type (`error[E0117]`); a
+  body reaching the same member as `T::m` has the same problem. Closing it means naming the
+  statics inside the item's own namespace (Rust forbids a `static` field inside `impl`, so a
+  nested module or an equivalent scheme) or dropping the type segment from the printed path —
+  and the body side is already pinned by Coverage's static-member rows, so change both together.
+- **367 live lines name one of 8 types this run never registered**: `Generated` 217,
+  `AllFieldsConstructor` 97, `OptionalProperty` 28, `NonEmptyProperty` 9, `DerivedProperty` 6,
+  `NotNull` 4, `InternalProperty` 4, `Nullable` 2 — every one a Java **annotation declaration**
+  (`public @interface`), which `DeclVisitor` has no case for (`AnnotationTypeDeclaration`
+  appears nowhere in `src/`), so such a type gets neither a `RustItem` nor a module file and
+  its import can only fall back to package level. Transpiling annotation declarations is its
+  own item, not a follow-up of this one.
+- Pitfall worth keeping: a `use` checker has to model the per-file module. The same tree reads
+  4,514 'chain breaks partway' under a package-only checker and 4,209 'type named in its file
+  module' under one that knows `RustPackage` writes `<file>.rs`; the first number looks like a
+  failure count and is not one, and a checker that forgets a crate name is a valid root also
+  counts the 2,264 correct foreign-crate lines as failures.
+
+- One `use` line stays unresolved **by design**: `import picocli.CommandLine.Model.*;`
+  (`CommandLine.java:47`) is an on-demand import of a **nested class** used as a namespace —
+  `belowType()` returns -1 and `typeId()` reports no item, so it falls back to package level and
+  is commented out (it is the one `no package picocli…` line left of the 94). Printing it as
+  `use …::command_line::Model::*;` is the obvious shape; whether a class may be a wildcard
+  namespace at all is a design question, hence this note rather than a fix.

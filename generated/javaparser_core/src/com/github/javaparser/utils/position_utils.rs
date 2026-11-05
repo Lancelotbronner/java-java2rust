@@ -1,14 +1,14 @@
 use java::lang::Integer::signum;
-use crate::com::github::javaparser::Position;
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::ast::Modifier;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
-use crate::com::github::javaparser::ast::body::FieldDeclaration;
-use crate::com::github::javaparser::ast::body::MethodDeclaration;
-use crate::com::github::javaparser::ast::expr::AnnotationExpr;
-use crate::com::github::javaparser::ast::node_types::NodeWithAnnotations;
+use crate::com::github::javaparser::position::Position;
+use crate::com::github::javaparser::range::Range;
+use crate::com::github::javaparser::ast::modifier::Modifier;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
+use crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+use crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
+use crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
+use crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;
 use java::util::Comparator;
 use java::util::List;
 

@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::ast::body::Parameter;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserSymbolDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_symbol_declaration::JavaParserSymbolDeclaration;
 use java::util::LinkedList;
 use java::util::List;
 

@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::resolution::MethodAmbiguityException;
-use crate::com::github::javaparser::resolution::MethodUsage;
-use crate::com::github::javaparser::resolution::TypeSolver;
+use crate::com::github::javaparser::resolution::method_ambiguity_exception::MethodAmbiguityException;
+use crate::com::github::javaparser::resolution::method_usage::MethodUsage;
+use crate::com::github::javaparser::resolution::type_solver::TypeSolver;
 use crate::com::github::javaparser::resolution::declarations;
-use crate::com::github::javaparser::resolution::model::LambdaArgumentTypePlaceholder;
-use crate::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
+use crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder;
+use crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
 use crate::com::github::javaparser::resolution::types;
 use java::util;
 use java::util::concurrent::ConcurrentHashMap;

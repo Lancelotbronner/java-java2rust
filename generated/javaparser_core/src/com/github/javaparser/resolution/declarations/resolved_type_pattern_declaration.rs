@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::expr::TypePatternExpr;
+use crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 
 /// Declaration of a type pattern expression.
 /// <p>

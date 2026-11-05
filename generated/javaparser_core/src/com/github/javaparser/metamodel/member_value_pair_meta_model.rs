@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::MemberValuePair;
+use crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

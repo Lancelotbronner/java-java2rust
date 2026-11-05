@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::BinaryExpr;
+use crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

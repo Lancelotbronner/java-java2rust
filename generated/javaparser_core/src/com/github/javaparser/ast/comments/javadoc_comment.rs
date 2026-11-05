@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::StaticJavaParser::parseJavadoc;
-use crate::com::github::javaparser::TokenRange;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseJavadoc;
+use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::visitor::CloneVisitor;
-use crate::com::github::javaparser::javadoc::Javadoc;
-use crate::com::github::javaparser::metamodel::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::JavadocCommentMetaModel;
+use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
+use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
+use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
+use crate::com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel;
 use java::util::Optional;
 use java::util::function::Consumer;
 

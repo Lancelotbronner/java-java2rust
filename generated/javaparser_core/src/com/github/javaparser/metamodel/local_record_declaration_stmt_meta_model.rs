@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::LocalRecordDeclarationStmt;
+use crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

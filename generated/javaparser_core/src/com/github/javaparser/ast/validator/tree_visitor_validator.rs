@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 
 /// A validator that walks the whole tree, visiting every node.
 pub struct TreeVisitorValidator {

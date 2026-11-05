@@ -12,9 +12,9 @@ use java::util::Set;
 use java::util::function::Supplier;
 use java::util::regex::Pattern;
 use java::util::stream::Collectors;
-use crate::org::apache::commons::lang3::function::Suppliers;
-use crate::org::apache::commons::lang3::stream::LangCollectors;
-use crate::org::apache::commons::lang3::stream::Streams;
+use crate::org::apache::commons::lang3::function::suppliers::Suppliers;
+use crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors;
+use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 //@Immutable
 pub struct StringUtils;

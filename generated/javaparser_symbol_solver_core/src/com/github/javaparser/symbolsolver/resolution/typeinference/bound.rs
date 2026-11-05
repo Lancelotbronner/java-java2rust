@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::FalseBound;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::false_bound::FalseBound;
 use java::util::Optional;
 use java::util::Set;
 

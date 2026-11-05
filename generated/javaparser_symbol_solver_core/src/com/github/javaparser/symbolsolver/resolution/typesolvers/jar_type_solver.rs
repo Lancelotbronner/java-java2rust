@@ -1,11 +1,11 @@
-use crate::com::github::javaparser::symbolsolver::utils::JavassistModuleHelper::MODULE_INFO_CLASS_NAME;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::symbolsolver::javassistmodel::JavassistFactory;
-use crate::com::github::javaparser::symbolsolver::utils::JavassistModuleHelper;
-use javaparser_core::com::github::javaparser::utils::Pair;
+use crate::com::github::javaparser::symbolsolver::utils::javassist_module_helper::JavassistModuleHelper::MODULE_INFO_CLASS_NAME;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_factory::JavassistFactory;
+use crate::com::github::javaparser::symbolsolver::utils::javassist_module_helper::JavassistModuleHelper;
+use javaparser_core::com::github::javaparser::utils::pair::Pair;
 use java::io;
 use java::nio::file::Files;
 use java::nio::file::Path;
@@ -75,7 +75,7 @@ impl JarTypeSolver {
 		self_
 	}
 
-	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
 			class_pool: null,
 			known_classes: null,
@@ -87,7 +87,7 @@ impl JarTypeSolver {
 		self_
 	}
 
-	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
 			class_pool: null,
 			known_classes: null,

@@ -23,15 +23,15 @@ use java::util::concurrent::Callable;
 use java::util::concurrent::atomic::AtomicInteger;
 use java::util::regex::Matcher;
 use java::util::regex::Pattern;
-// use picocli::CommandLine::Help::Ansi::IStyle;  // no such package in this run
-// use picocli::CommandLine::Help::Ansi::Style;  // no such package in this run
-// use picocli::CommandLine::Help::Ansi::Text;  // no such package in this run
+use crate::picocli::command_line::IStyle;
+use crate::picocli::command_line::Style;
+use crate::picocli::command_line::Text;
 // use picocli::CommandLine::Model;  // no such package in this run
-// use picocli::CommandLine::ParseResult::GroupMatchContainer;  // no such package in this run
+use crate::picocli::command_line::GroupMatchContainer;
 use java::util::Locale::ENGLISH;
-// use picocli::CommandLine::Help::Column::Overflow::SPAN;  // no such package in this run
-// use picocli::CommandLine::Help::Column::Overflow::TRUNCATE;  // no such package in this run
-// use picocli::CommandLine::Help::Column::Overflow::WRAP;  // no such package in this run
+use crate::picocli::command_line::Overflow::SPAN;
+use crate::picocli::command_line::Overflow::TRUNCATE;
+use crate::picocli::command_line::Overflow::WRAP;
 
 /// <p>
 /// CommandLine interpreter that uses reflection to initialize an annotated user object with values obtained from the

@@ -1,9 +1,9 @@
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParametrizable;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_core::com::github::javaparser::utils::Pair;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use javaparser_core::com::github::javaparser::utils::pair::Pair;
 use java::util::ArrayList;
 use java::util::List;
 use java::util::StringJoiner;

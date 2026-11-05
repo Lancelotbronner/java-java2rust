@@ -1,5 +1,5 @@
 use java::util::Collection;
-use crate::org::apache::commons::lang3::ClassUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
 
 /// Works with {@link ToStringBuilder} to create a "deep" {@code toString}.
 /// <p>To use this class write code as follows:</p>

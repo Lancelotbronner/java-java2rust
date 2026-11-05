@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::ast::comments::JavadocComment;
-use crate::com::github::javaparser::ast::comments::MarkdownComment;
-use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
-use crate::com::github::javaparser::javadoc::description::JavadocDescription;
-use crate::com::github::javaparser::utils::LineSeparator;
+use crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
+use crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment;
+use crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment;
+use crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription;
+use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::LinkedList;
 use java::util::List;
 

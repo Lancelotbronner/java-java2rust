@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::utils::Utils::decapitalize;
+use crate::com::github::javaparser::utils::utils::Utils::decapitalize;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
 use java::lang::reflect::Constructor;
 use java::lang::reflect::InvocationTargetException;
 use java::util::ArrayList;

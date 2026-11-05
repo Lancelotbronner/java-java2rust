@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::Objects;
 
 /// A position in a source file. Lines and columns start counting at 1.

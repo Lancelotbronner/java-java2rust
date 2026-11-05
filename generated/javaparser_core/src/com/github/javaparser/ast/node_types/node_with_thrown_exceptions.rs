@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::StaticJavaParser::parseClassOrInterfaceType;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::r#type::ReferenceType;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseClassOrInterfaceType;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
 
 /// A node that declares the types of exception it throws.
 pub trait NodeWithThrownExceptions<N: crate::com::github::javaparser::ast::node::Node> {

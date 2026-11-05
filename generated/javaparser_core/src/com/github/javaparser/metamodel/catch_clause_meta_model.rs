@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::stmt::CatchClause;
+use crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

@@ -1,9 +1,9 @@
-use crate::com::github::javaparser::utils::Utils::assertNotNull;
+use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::stream::Collectors::toList;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::metamodel::NodeMetaModel;
-use crate::com::github::javaparser::metamodel::PropertyMetaModel;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel;
+use crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel;
 use java::util::List;
 
 /// Outputs a YAML file containing the AST meant for inspecting it.

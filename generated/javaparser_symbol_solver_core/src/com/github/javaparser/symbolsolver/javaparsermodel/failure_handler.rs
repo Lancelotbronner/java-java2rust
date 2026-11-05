@@ -1,4 +1,4 @@
-use javaparser_core::com::github::javaparser::resolution::UnsolvedSymbolException;
+use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use java::util::HashMap;
 use java::util::Map;
 use java::util::function::Function;

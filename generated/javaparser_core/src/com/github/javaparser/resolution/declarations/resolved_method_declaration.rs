@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// A declaration of a method (either in an interface, a class, an enum or an annotation).
 /// @author Federico Tomassetti

@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::expr::Expression;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

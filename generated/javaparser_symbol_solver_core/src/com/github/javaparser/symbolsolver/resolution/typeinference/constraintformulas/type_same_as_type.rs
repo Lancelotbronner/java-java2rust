@@ -1,8 +1,8 @@
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper::isProperType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::BoundSet;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::ConstraintFormula;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::SameAsBound;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::same_as_bound::SameAsBound;
 use java::util::List;
 
 /// A type S is the same as a type T (§4.3.4), or a type argument S is the same as type argument T

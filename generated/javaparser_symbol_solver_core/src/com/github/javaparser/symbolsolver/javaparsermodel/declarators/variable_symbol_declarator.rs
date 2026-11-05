@@ -1,8 +1,8 @@
-use javaparser_core::com::github::javaparser::ast::body::FieldDeclaration;
-use javaparser_core::com::github::javaparser::ast::expr::VariableDeclarationExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserSymbolDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
+use javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_symbol_declaration::JavaParserSymbolDeclaration;
 use java::util::ArrayList;
 use java::util::List;
 use java::util::stream::Collectors;

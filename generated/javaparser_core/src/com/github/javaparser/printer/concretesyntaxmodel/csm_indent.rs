@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::printer::SourcePrinter;
-use crate::com::github::javaparser::printer::lexicalpreservation::TextElement;
-use crate::com::github::javaparser::printer::lexicalpreservation::TokenTextElement;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
+use crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement;
+use crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement;
 
 pub struct CsmIndent;
 

@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::ast::validator::ReservedKeywordValidator;
-use crate::com::github::javaparser::ast::validator::Validator;
-use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::ModifierValidator;
+use crate::com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator;
+use crate::com::github::javaparser::ast::validator::validator::Validator;
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator;
 
 /// This validator validates according to Java 1.2 syntax rules.
 pub struct Java1_2Validator {

@@ -6,9 +6,9 @@ use java::util::Collection;
 use java::util::Locale;
 use java::util::Map;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::LocaleUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::Validate;
+use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
 
 /// Extends {@link java.text.MessageFormat} to allow pluggable/additional formatting
 /// options for embedded format elements.  Client code should specify a registry

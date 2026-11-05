@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::utils;
-use crate::com::github::javaparser::printer::PrettyPrinter;
+use crate::com::github::javaparser::utils::utils::Utils::*;
+use crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter;
 use crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption;
 use crate::com::github::javaparser::printer::configuration::indentation::IndentType;
 use java::util::Optional;

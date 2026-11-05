@@ -1,14 +1,14 @@
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::LazyType;
-use javaparser_core::com::github::javaparser::resolution::model::typesystem::NullType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedWildcard;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType;
+use javaparser_core::com::github::javaparser::resolution::model::typesystem::null_type::NullType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType;
 use javaparser_core::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder;
-use javaparser_core::com::github::javaparser::utils::Pair;
+use javaparser_core::com::github::javaparser::utils::pair::Pair;
 // use com::google::common::collect::Lists;  // no such package in this run
 // use com::google::common::collect::Multimap;  // no such package in this run
 // use com::google::common::collect::Multimaps;  // no such package in this run

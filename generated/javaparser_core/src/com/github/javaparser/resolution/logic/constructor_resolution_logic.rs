@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::resolution::MethodAmbiguityException;
-use crate::com::github::javaparser::resolution::TypeSolver;
-use crate::com::github::javaparser::resolution::declarations::ResolvedConstructorDeclaration;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::model::SymbolReference;
-use crate::com::github::javaparser::resolution::types::ResolvedArrayType;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::method_ambiguity_exception::MethodAmbiguityException;
+use crate::com::github::javaparser::resolution::type_solver::TypeSolver;
+use crate::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+use crate::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::ArrayList;
 use java::util::HashMap;
 use java::util::List;

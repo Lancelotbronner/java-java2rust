@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::MatchAllPatternExpr;
+use crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

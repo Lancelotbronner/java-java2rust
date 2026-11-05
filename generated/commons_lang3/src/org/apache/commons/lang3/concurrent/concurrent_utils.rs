@@ -2,8 +2,8 @@ use java::util::concurrent::ConcurrentMap;
 use java::util::concurrent::ExecutionException;
 use java::util::concurrent::Future;
 use java::util::concurrent::TimeUnit;
-use crate::org::apache::commons::lang3::Validate;
-use crate::org::apache::commons::lang3::exception::ExceptionUtils;
+use crate::org::apache::commons::lang3::validate::Validate;
+use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils;
 
 /// A utility class providing functionality related to the {@code
 /// java.util.concurrent} package.

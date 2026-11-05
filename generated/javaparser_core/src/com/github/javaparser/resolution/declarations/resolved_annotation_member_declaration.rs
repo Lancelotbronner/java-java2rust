@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::expr::Expression;
+use crate::com::github::javaparser::ast::expr::expression::Expression;
 
 /// @author Federico Tomassetti
 pub trait ResolvedAnnotationMemberDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {

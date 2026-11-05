@@ -1,5 +1,5 @@
-use javaparser_core::com::github::javaparser::ast::expr::UnaryExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 
 pub struct UnaryExprContext {
 	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext,

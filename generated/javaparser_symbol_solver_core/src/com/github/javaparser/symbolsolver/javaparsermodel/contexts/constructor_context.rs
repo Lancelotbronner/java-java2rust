@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::ast::Node;
-use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
-use javaparser_core::com::github::javaparser::ast::body::Parameter;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::ast::node::Node;
+use javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use java::util::Collections;
 use java::util::List;
 

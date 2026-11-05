@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::expr::VariableDeclarationExpr;
+use crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

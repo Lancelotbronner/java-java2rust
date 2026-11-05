@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmConditional;
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional;
+use crate::com::github::javaparser::utils::utils::Utils;
 
 /// This represents a change that has happened to a specific Node.
 pub trait Change {

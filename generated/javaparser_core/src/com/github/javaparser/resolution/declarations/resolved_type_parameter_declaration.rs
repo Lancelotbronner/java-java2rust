@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::resolution::types::ResolvedReferenceType;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::List;
 use java::util::Optional;
 

@@ -1,9 +1,9 @@
 use java::io::Serializable;
 use java::util::Map;
 use java::util::Objects;
-use crate::org::apache::commons::lang3::builder::CompareToBuilder;
-use crate::org::apache::commons::lang3::function::FailableBiConsumer;
-use crate::org::apache::commons::lang3::function::FailableBiFunction;
+use crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder;
+use crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer;
+use crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction;
 
 /// A pair consisting of two elements.
 /// <p>This class is an abstract implementation defining the basic API.

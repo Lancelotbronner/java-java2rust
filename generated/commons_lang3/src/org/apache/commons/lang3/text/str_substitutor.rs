@@ -5,7 +5,7 @@ use java::util::List;
 use java::util::Map;
 use java::util::Objects;
 use java::util::Properties;
-use crate::org::apache::commons::lang3::StringUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
 
 /// Substitutes variables within a string by values.
 /// <p>

@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::ast::Node;
+use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body;
 use crate::com::github::javaparser::ast::expr;
-use crate::com::github::javaparser::ast::stmt::ExplicitConstructorInvocationStmt;
-use crate::com::github::javaparser::ast::stmt::ExpressionStmt;
-use crate::com::github::javaparser::ast::r#type::Type;
-use crate::com::github::javaparser::utils::Optionals;
+use crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+use crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
+use crate::com::github::javaparser::ast::r#type::r#type::Type;
+use crate::com::github::javaparser::utils::optionals::Optionals;
 use java::util::List;
 use java::util::Optional;
 

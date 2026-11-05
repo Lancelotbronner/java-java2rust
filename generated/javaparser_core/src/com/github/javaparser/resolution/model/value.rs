@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// Any type of value.
 /// @author Federico Tomassetti

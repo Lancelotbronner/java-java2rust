@@ -2,8 +2,8 @@ use java::io::IOException;
 use java::util::Iterator;
 use java::util::StringJoiner;
 use java::util::function::Supplier;
-use crate::org::apache::commons::lang3::exception::UncheckedException;
-use crate::org::apache::commons::lang3::function::FailableBiConsumer;
+use crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException;
+use crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer;
 
 /// Joins an array or {@link Iterable} into an existing {@link Appendable} like a {@link StringBuilder}; with the goal for call sites to avoid creating
 /// intermediary Strings. This is like {@link String#join(CharSequence, CharSequence...)}, {@link String#join(CharSequence, Iterable)}, and {@link StringJoiner}.

@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::printer::lexicalpreservation::IndentationConstants::STANDARD_INDENTATION_SIZE;
-use crate::com::github::javaparser::GeneratedJavaParserConstants;
+use crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE;
+use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants;
 use java::util::ArrayList;
 use java::util::Collections;
 use java::util::List;

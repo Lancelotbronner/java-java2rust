@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::StaticJavaParser::parseTypeParameter;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::r#type::TypeParameter;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseTypeParameter;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 
 /// A node that can have type parameters.
 /// <pre>

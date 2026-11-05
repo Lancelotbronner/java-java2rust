@@ -10,11 +10,11 @@ use java::util::Objects;
 use java::util::StringTokenizer;
 use java::util::function::Consumer;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::ArrayUtils;
-use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::StringUtils;
-use crate::org::apache::commons::lang3::reflect::MethodUtils;
-use crate::org::apache::commons::lang3::util::IterableStringTokenizer;
+use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
+use crate::org::apache::commons::lang3::class_utils::ClassUtils;
+use crate::org::apache::commons::lang3::string_utils::StringUtils;
+use crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils;
+use crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer;
 
 /// Provides utilities for manipulating and examining
 /// {@link Throwable} objects.

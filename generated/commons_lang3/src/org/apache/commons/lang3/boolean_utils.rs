@@ -2,7 +2,7 @@ use java::util::Arrays;
 use java::util::Collections;
 use java::util::List;
 use java::util::function::Consumer;
-use crate::org::apache::commons::lang3::math::NumberUtils;
+use crate::org::apache::commons::lang3::math::number_utils::NumberUtils;
 
 /// Operations on boolean primitives and Boolean objects.
 /// <p>This class tries to handle {@code null} input gracefully.

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use crate::com::github::javaparser::resolution::types;
 use java::util::Map;
 use java::util::function::Function;

@@ -1,7 +1,7 @@
-use javaparser_core::com::github::javaparser::ast::expr::ArrayAccessExpr;
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use javaparser_core::com::github::javaparser::resolution::model::SymbolReference;
+use javaparser_core::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
+use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 
 /// <p>
 /// Required to prevent recursive access to the "parent node" (not necessarily the same as the "parent context").

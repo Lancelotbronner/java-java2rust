@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::Generated;
-use crate::com::github::javaparser::ast::Modifier;
+use crate::com::github::javaparser::ast::modifier::Modifier;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

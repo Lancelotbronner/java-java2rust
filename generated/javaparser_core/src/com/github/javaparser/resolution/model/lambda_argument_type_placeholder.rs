@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::resolution::declarations::ResolvedMethodLikeDeclaration;
-use crate::com::github::javaparser::resolution::types::ResolvedType;
+use crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
+use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::Optional;
 
 /// Placeholder used to represent a lambda argument type while it is being

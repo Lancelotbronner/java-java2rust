@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::printer::SourcePrinter;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 use java::util::List;
 use java::util::Objects;
 use java::util::stream::Collectors;

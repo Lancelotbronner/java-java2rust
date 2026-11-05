@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::printer::Printer;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::printer::printer::Printer;
 
 pub struct DefaultLexicalPreservingPrinter;
 

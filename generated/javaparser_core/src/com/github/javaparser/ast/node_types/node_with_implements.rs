@@ -1,7 +1,7 @@
-use crate::com::github::javaparser::StaticJavaParser::parseClassOrInterfaceType;
-use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseClassOrInterfaceType;
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::ast::node_list::NodeList;
+use crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 
 /// A node that implements other types.
 pub trait NodeWithImplements<N: crate::com::github::javaparser::ast::node::Node> {

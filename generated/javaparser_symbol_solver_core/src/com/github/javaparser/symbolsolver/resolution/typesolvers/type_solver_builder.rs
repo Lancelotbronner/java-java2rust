@@ -1,5 +1,5 @@
 // use com::google::common::base::Preconditions::checkNotNull;  // no such package in this run
-use javaparser_core::com::github::javaparser::resolution::TypeSolver;
+use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use java::io::File;
 use java::io::IOException;
 use java::nio::file::Path;

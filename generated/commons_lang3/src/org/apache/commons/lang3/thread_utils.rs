@@ -6,8 +6,8 @@ use java::util::function::Function;
 use java::util::function::Predicate;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::function::Predicates;
-use crate::org::apache::commons::lang3::time::DurationUtils;
+use crate::org::apache::commons::lang3::function::predicates::Predicates;
+use crate::org::apache::commons::lang3::time::duration_utils::DurationUtils;
 
 /// Helpers for {@link Thread} and {@link ThreadGroup}.
 /// <p>
