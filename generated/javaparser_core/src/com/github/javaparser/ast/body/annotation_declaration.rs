@@ -786,19 +786,19 @@ impl crate::com::github::javaparser::ast::body::annotation_declaration::Annotati
 
 impl AnnotationDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
+		AnnotationDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
+		AnnotationDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		this(null, modifiers, annotations, name, members);
+		AnnotationDeclaration::new(null, modifiers, annotations, name, members);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		super(token_range, modifiers, annotations, name, members);
+		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
 		self.custom_initialization();
 	}
 }

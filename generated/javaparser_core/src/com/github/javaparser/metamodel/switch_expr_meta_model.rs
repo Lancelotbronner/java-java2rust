@@ -15,6 +15,6 @@ pub struct SwitchExprMetaModel {
 
 impl SwitchExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::switch_expr_meta_model::SwitchExprMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<SwitchExpr>(), "SwitchExpr", "com.github.javaparser.ast.expr", false, false);
+		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<SwitchExpr>(), "SwitchExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

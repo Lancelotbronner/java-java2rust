@@ -732,15 +732,15 @@ impl crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt for BlockS
 
 impl BlockStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
-		this(null, NodeList::new());
+		BlockStmt::new(null, NodeList::new());
 	}
 
 	pub fn new(statements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
-		this(null, statements);
+		BlockStmt::new(null, statements);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, statements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_statements(statements);
 		self.custom_initialization();
 	}

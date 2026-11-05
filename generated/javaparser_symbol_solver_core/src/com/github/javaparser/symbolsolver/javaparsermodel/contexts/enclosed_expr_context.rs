@@ -5,7 +5,7 @@ pub struct EnclosedExprContext;
 
 impl EnclosedExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::enclosed_expr_context::EnclosedExprContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

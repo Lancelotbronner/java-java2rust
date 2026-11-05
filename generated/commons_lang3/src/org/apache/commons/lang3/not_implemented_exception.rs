@@ -28,29 +28,29 @@ impl NotImplementedException {
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		this(message, null as String);
+		NotImplementedException::new(message, null as String);
 	}
 
 	pub fn new(message: &java::lang::String, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		super(message);
+		UnsupportedOperationException::new(message);
 		self.code = code;
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		this(message, cause, null);
+		NotImplementedException::new(message, cause, null);
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		super(message, cause);
+		UnsupportedOperationException::new(message, cause);
 		self.code = code;
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		this(cause, null);
+		NotImplementedException::new(cause, null);
 	}
 
 	pub fn new(cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		super(cause);
+		UnsupportedOperationException::new(cause);
 		self.code = code;
 	}
 

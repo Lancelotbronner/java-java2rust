@@ -231,7 +231,7 @@ impl FastDateFormat {
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
-		this(pattern, time_zone, locale, null);
+		FastDateFormat::new(pattern, time_zone, locale, null);
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {

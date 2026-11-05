@@ -1014,19 +1014,19 @@ impl crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessEx
 
 impl FieldAccessExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		this(null, ThisExpr::new(), null, SimpleName::new());
+		FieldAccessExpr::new(null, ThisExpr::new(), null, SimpleName::new());
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		this(null, scope, null, SimpleName::new(name));
+		FieldAccessExpr::new(null, scope, null, SimpleName::new(name));
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		this(null, scope, type_arguments, name);
+		FieldAccessExpr::new(null, scope, type_arguments, name);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_scope(scope);
 		self.set_type_arguments(type_arguments);
 		self.set_name(name);

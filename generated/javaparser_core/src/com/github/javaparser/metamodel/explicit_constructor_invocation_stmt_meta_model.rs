@@ -18,6 +18,6 @@ pub struct ExplicitConstructorInvocationStmtMetaModel {
 
 impl ExplicitConstructorInvocationStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::explicit_constructor_invocation_stmt_meta_model::ExplicitConstructorInvocationStmtMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ExplicitConstructorInvocationStmt>(), "ExplicitConstructorInvocationStmt", "com.github.javaparser.ast.stmt", false, false);
+		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ExplicitConstructorInvocationStmt>(), "ExplicitConstructorInvocationStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

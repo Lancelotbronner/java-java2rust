@@ -17,6 +17,6 @@ pub struct ImportDeclarationMetaModel {
 
 impl ImportDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::import_declaration_meta_model::ImportDeclarationMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ImportDeclaration>(), "ImportDeclaration", "com.github.javaparser.ast", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ImportDeclaration>(), "ImportDeclaration", "com.github.javaparser.ast", false, false);
 	}
 }

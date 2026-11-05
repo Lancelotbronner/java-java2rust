@@ -13,15 +13,15 @@ pub struct IterableStringTokenizer;
 
 impl IterableStringTokenizer {
 	pub fn new(str: &java::lang::String) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
-		super(str);
+		StringTokenizer::new(str);
 	}
 
 	pub fn new(str: &java::lang::String, delim: &java::lang::String) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
-		super(str, delim);
+		StringTokenizer::new(str, delim);
 	}
 
 	pub fn new(str: &java::lang::String, delim: &java::lang::String, return_delims: bool) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {
-		super(str, delim, return_delims);
+		StringTokenizer::new(str, delim, return_delims);
 	}
 
 	pub fn iterator(&self) -> java::util::Iterator {

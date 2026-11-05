@@ -66,18 +66,18 @@ impl JarTypeSolver {
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::nio::file::Path) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		this(&path_to_jar_or_class_file_hierarchy.toFile());
+		JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.toFile());
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::io::File) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		this(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
+		JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
 	}
 
-	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		self.add_path_to_jar(path_to_jar_or_class_file_hierarchy)?;
 	}
 
-	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		self.add_path_to_jar(&self.dump_to_temp_file(jar_input_stream).getAbsolutePath())?;
 	}
 

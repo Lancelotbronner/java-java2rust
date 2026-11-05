@@ -13,10 +13,10 @@ pub struct ModuleDirectiveMetaModel;
 
 impl ModuleDirectiveMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ModuleDirective>(), "ModuleDirective", "com.github.javaparser.ast.modules", true, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ModuleDirective>(), "ModuleDirective", "com.github.javaparser.ast.modules", true, false);
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel {
-		super(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
+		NodeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
 	}
 }

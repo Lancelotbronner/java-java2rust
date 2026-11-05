@@ -12,7 +12,7 @@ pub struct UpgradeJavaMessage {
 
 impl UpgradeJavaMessage {
 	fn new(reason: &java::lang::String, level: &LanguageLevel) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
-		this(reason, level, true);
+		UpgradeJavaMessage::new(reason, level, true);
 	}
 
 	fn new(reason: &java::lang::String, level: &LanguageLevel, upgrade_needed: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {

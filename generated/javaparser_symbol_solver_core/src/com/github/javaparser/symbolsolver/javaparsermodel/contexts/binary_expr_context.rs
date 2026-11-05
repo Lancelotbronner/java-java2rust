@@ -332,7 +332,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::bi
 
 impl BinaryExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::binary_expr_context::BinaryExprContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

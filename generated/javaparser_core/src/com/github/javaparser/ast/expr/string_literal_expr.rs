@@ -916,15 +916,15 @@ impl crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiter
 
 impl StringLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
-		this(null, "empty");
+		StringLiteralExpr::new(null, "empty");
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
-		this(null, &Utils::escape_end_of_lines(value));
+		StringLiteralExpr::new(null, &Utils::escape_end_of_lines(value));
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
-		super(token_range, value);
+		LiteralStringValueExpr::new(token_range, value);
 		self.custom_initialization();
 	}
 }

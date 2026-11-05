@@ -923,15 +923,15 @@ impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr
 
 impl CastExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		this(null, ClassOrInterfaceType::new(), NameExpr::new());
+		CastExpr::new(null, ClassOrInterfaceType::new(), NameExpr::new());
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		this(null, r#type, expression);
+		CastExpr::new(null, r#type, expression);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_type(r#type);
 		self.set_expression(expression);
 		self.custom_initialization();

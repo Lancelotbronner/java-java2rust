@@ -697,11 +697,11 @@ impl crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt for EmptyS
 
 impl EmptyStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
-		this(null);
+		EmptyStmt::new(null);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.custom_initialization();
 	}
 }

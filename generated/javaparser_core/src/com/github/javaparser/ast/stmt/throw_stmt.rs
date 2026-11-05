@@ -725,15 +725,15 @@ impl crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt for ThrowS
 
 impl ThrowStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
-		this(null, NameExpr::new());
+		ThrowStmt::new(null, NameExpr::new());
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
-		this(null, expression);
+		ThrowStmt::new(null, expression);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_expression(expression);
 		self.custom_initialization();
 	}

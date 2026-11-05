@@ -15,15 +15,15 @@ impl ConcurrentException {
 	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
-		super(message);
+		Exception::new(message);
 	}
 
 	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
-		super(msg, &ConcurrentUtils::checked_exception(cause));
+		Exception::new(msg, &ConcurrentUtils::checked_exception(cause));
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
-		super(&ConcurrentUtils::checked_exception(cause));
+		Exception::new(&ConcurrentUtils::checked_exception(cause));
 	}
 }
 

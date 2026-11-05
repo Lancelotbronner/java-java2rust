@@ -14,6 +14,6 @@ pub struct BreakStmtMetaModel {
 
 impl BreakStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::break_stmt_meta_model::BreakStmtMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<BreakStmt>(), "BreakStmt", "com.github.javaparser.ast.stmt", false, false);
+		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BreakStmt>(), "BreakStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

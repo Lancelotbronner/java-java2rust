@@ -16,6 +16,6 @@ pub struct PackageDeclarationMetaModel {
 
 impl PackageDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::package_declaration_meta_model::PackageDeclarationMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<PackageDeclaration>(), "PackageDeclaration", "com.github.javaparser.ast", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PackageDeclaration>(), "PackageDeclaration", "com.github.javaparser.ast", false, false);
 	}
 }

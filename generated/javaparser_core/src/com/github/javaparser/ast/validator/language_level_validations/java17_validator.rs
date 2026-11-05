@@ -13,7 +13,7 @@ pub struct Java17Validator {
 
 impl Java17Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java17_validator::Java17Validator {
-		super();
+		Java16Validator::new();
 		// Released Language Features
 		// Sealed Classes - https://openjdk.java.net/jeps/409
 		self.add(self.sealed_not_allowed_as_identifier);

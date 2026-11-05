@@ -700,15 +700,15 @@ impl crate::com::github::javaparser::ast::r#type::array_type::ArrayType for Arra
 
 impl ArrayType {
 	pub fn new(component_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		this(null, component_type, origin, annotations);
+		ArrayType::new(null, component_type, origin, annotations);
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, annotations: &[crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr]) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		this(r#type, Origin::TYPE, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
+		ArrayType::new(r#type, Origin::TYPE, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, component_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		super(token_range, annotations);
+		ReferenceType::new(token_range, annotations);
 		self.set_component_type(component_type);
 		self.set_origin(origin);
 		self.custom_initialization();

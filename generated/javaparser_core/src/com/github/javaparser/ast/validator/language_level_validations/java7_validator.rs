@@ -12,7 +12,7 @@ pub struct Java7Validator {
 
 impl Java7Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java7_validator::Java7Validator {
-		super();
+		Java6Validator::new();
 		self.remove(self.base.base.generics_without_diamond_operator)?;
 		self.replace(self.base.base.base.base.base.base.base.try_without_resources, self.try_with_limited_resources);
 		self.remove(self.base.base.base.base.base.base.base.no_binary_integer_literals)?;

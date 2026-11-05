@@ -22921,7 +22921,7 @@ impl GeneratedJavaParser {
 	}
 
 	pub fn new(s_d_s_l: &java::lang::String) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		this(StringProvider::new(s_d_s_l));
+		GeneratedJavaParser::new(StringProvider::new(s_d_s_l));
 	}
 
 	pub fn new(tm: &crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {

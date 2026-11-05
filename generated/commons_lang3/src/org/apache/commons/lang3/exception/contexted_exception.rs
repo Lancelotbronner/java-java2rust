@@ -72,17 +72,17 @@ impl ContextedException {
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
-		super(message);
+		Exception::new(message);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
-		super(message, cause);
+		Exception::new(message, cause);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, context: &mut crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
-		super(message, cause);
+		Exception::new(message, cause);
 		if context == null {
 			context = DefaultExceptionContext::new();
 		}
@@ -90,7 +90,7 @@ impl ContextedException {
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
-		super(cause);
+		Exception::new(cause);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 

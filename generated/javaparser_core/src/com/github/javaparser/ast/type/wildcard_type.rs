@@ -771,26 +771,26 @@ impl crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType fo
 
 impl WildcardType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		this(null, null, null, NodeList::new());
+		WildcardType::new(null, null, null, NodeList::new());
 	}
 
 	pub fn new(extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		this(null, extended_type, null, NodeList::new());
+		WildcardType::new(null, extended_type, null, NodeList::new());
 	}
 
 	pub fn new(extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, super_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		this(null, extended_type, super_type, annotations);
+		WildcardType::new(null, extended_type, super_type, annotations);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, super_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		super(token_range, annotations);
+		Type::new(token_range, annotations);
 		self.set_extended_type(extended_type);
 		self.set_super_type(super_type);
 		self.custom_initialization();
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, super_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		super(token_range);
+		Type::new(token_range);
 		self.set_extended_type(extended_type);
 		self.set_super_type(super_type);
 		self.custom_initialization();

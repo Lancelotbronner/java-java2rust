@@ -54,7 +54,7 @@ impl CsmConditional {
 	}
 
 	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
-		this(property, condition, then_element, CsmNone::new());
+		CsmConditional::new(property, condition, then_element, CsmNone::new());
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {

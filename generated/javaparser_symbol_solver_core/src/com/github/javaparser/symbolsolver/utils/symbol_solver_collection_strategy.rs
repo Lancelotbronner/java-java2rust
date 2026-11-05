@@ -22,7 +22,7 @@ pub struct SymbolSolverCollectionStrategy {
 
 impl SymbolSolverCollectionStrategy {
 	pub fn new() -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {
-		this(ParserConfiguration::new());
+		SymbolSolverCollectionStrategy::new(ParserConfiguration::new());
 	}
 
 	pub fn new(parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {

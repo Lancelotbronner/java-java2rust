@@ -8,7 +8,7 @@ pub struct Java25Validator {
 
 impl Java25Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java25_validator::Java25Validator {
-		super();
+		Java24Validator::new();
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_module_imports)?;
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.explicit_constructor_invocation_must_be_first_statement)?;
 	}

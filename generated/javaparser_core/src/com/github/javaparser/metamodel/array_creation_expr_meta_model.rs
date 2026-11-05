@@ -16,6 +16,6 @@ pub struct ArrayCreationExprMetaModel {
 
 impl ArrayCreationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ArrayCreationExpr>(), "ArrayCreationExpr", "com.github.javaparser.ast.expr", false, false);
+		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayCreationExpr>(), "ArrayCreationExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

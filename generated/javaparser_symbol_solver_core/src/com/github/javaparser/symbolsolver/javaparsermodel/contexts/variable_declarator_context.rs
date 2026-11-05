@@ -275,7 +275,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::va
 
 impl VariableDeclaratorContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::variable_declarator_context::VariableDeclaratorContext {
-		super(wrapped_node, type_solver);
+		AbstractJavaParserContext::new(wrapped_node, type_solver);
 	}
 }
 

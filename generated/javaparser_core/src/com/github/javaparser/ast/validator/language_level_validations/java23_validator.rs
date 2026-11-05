@@ -7,7 +7,7 @@ pub struct Java23Validator {
 
 impl Java23Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java23_validator::Java23Validator {
-		super();
+		Java22Validator::new();
 	}
 }
 

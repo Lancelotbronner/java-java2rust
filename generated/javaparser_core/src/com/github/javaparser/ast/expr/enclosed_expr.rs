@@ -903,15 +903,15 @@ impl crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr for 
 
 impl EnclosedExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		this(null, StringLiteralExpr::new());
+		EnclosedExpr::new(null, StringLiteralExpr::new());
 	}
 
 	pub fn new(inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		this(null, inner);
+		EnclosedExpr::new(null, inner);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_inner(inner);
 		self.custom_initialization();
 	}

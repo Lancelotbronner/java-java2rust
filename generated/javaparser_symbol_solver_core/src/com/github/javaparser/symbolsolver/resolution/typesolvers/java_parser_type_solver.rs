@@ -42,27 +42,27 @@ impl JavaParserTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
 	pub fn new(src_dir: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		this(&src_dir.toPath());
+		JavaParserTypeSolver::new(&src_dir.toPath());
 	}
 
 	pub fn new(src_dir: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		this(File::new(src_dir));
+		JavaParserTypeSolver::new(File::new(src_dir));
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		this(src_dir, &ParserConfiguration::new().set_language_level(BLEEDING_EDGE));
+		JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(BLEEDING_EDGE));
 	}
 
 	pub fn new(src_dir: &java::io::File, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		this(&src_dir.toPath(), parser_configuration);
+		JavaParserTypeSolver::new(&src_dir.toPath(), parser_configuration);
 	}
 
 	pub fn new(src_dir: &java::lang::String, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		this(File::new(src_dir), parser_configuration);
+		JavaParserTypeSolver::new(File::new(src_dir), parser_configuration);
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		this(src_dir, parser_configuration, self.CACHE_SIZE_UNSET);
+		JavaParserTypeSolver::new(src_dir, parser_configuration, self.CACHE_SIZE_UNSET);
 	}
 
 	fn build_cache<TKey, TValue>(&self, cache_size_limit: i64) -> javaparser_core::com::github::javaparser::resolution::cache::cache::Cache {

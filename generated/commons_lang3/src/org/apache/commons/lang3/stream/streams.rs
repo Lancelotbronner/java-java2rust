@@ -392,7 +392,7 @@ struct EnumerationSpliterator<T> {
 
 impl<T> EnumerationSpliterator {
 	fn new(estimated_size: i64, additional_characteristics: i32, enumeration: &java::util::Enumeration) -> crate::org::apache::commons::lang3::stream::streams::EnumerationSpliterator {
-		super(estimated_size, additional_characteristics);
+		AbstractSpliterator::new(estimated_size, additional_characteristics);
 		self.enumeration = Objects::requireNonNull(enumeration, "enumeration");
 	}
 

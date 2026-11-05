@@ -496,7 +496,7 @@ impl RandomStringUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		this(self.SECURE_SUPPLIER);
+		RandomStringUtils::new(self.SECURE_SUPPLIER);
 	}
 
 	fn new(random: &java::util::function::Supplier) -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {

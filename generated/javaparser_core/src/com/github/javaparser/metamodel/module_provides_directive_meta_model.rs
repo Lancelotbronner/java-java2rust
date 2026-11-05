@@ -15,6 +15,6 @@ pub struct ModuleProvidesDirectiveMetaModel {
 
 impl ModuleProvidesDirectiveMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_provides_directive_meta_model::ModuleProvidesDirectiveMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ModuleProvidesDirective>(), "ModuleProvidesDirective", "com.github.javaparser.ast.modules", false, false);
+		ModuleDirectiveMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ModuleProvidesDirective>(), "ModuleProvidesDirective", "com.github.javaparser.ast.modules", false, false);
 	}
 }

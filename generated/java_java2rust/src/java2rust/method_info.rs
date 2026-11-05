@@ -188,7 +188,7 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 
 impl MethodInfo {
 	pub fn new(item: &crate::java2rust::rust_item::RustItem, java: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) /* thrown(java.lang.IllegalArgumentException) */ -> crate::java2rust::method_info::MethodInfo {
-		super(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), &RustVisibility::r#pub(&java.is_public()), // D9: static methods are associated functions — no `&self`.
+		FunctionInfo::new(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), &RustVisibility::r#pub(&java.is_public()), // D9: static methods are associated functions — no `&self`.
 		RustParams::new(if java.is_static() { null } else { crate::java2rust::rust_self::RustSelf::REF }, &java.get_parameters()));
 		self.java = java;
 		self.resolved = if resolved == null { java.resolve() } else { resolved };

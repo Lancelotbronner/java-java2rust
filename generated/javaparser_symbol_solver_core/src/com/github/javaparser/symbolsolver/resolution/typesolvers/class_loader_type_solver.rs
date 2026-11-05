@@ -22,7 +22,7 @@ impl ClassLoaderTypeSolver {
 	}
 
 	pub fn new(class_loader: &java::lang::ClassLoader, module_layers: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::class_loader_type_solver::ClassLoaderTypeSolver {
-		this(class_loader);
+		ClassLoaderTypeSolver::new(class_loader);
 		self.set_module_packages_from_layers(module_layers);
 	}
 

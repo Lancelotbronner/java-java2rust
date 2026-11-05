@@ -332,7 +332,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 
 impl RustPackage {
 	fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, r#crate: &crate::java2rust::rust_jar::RustJar) -> crate::java2rust::rust_package::RustPackage {
-		super(name, module, visibility, null, null, null);
+		RustItem::new(name, module, visibility, null, null, null);
 		self.crate = r#crate;
 		let trunk: List = self.ancestors_without_top().map(RustPackage::use).toList().reversed();
 		self.id = StringUtils::join(trunk, ".");

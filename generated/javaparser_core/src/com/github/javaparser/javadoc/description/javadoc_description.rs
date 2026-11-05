@@ -44,7 +44,7 @@ impl JavadocDescription {
 	}
 
 	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
-		this();
+		JavadocDescription::new();
 		self.elements.addAll(elements);
 	}
 

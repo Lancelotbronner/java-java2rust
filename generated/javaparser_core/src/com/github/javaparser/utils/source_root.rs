@@ -50,7 +50,7 @@ impl SourceRoot {
 	}
 
 	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		this(root);
+		SourceRoot::new(root);
 		self.set_parser_configuration(parser_configuration);
 	}
 

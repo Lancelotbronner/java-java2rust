@@ -516,21 +516,49 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ExplicitConstructorInvocationStmt n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		if (n.isThis()) {
+		// A constructor prints as `fn new(…) -> <class>`, so both delegation forms are calls
+		// of that `new`: neither `this` nor `super` is a Rust name (`super` is a keyword), so
+		// neither can be printed. The callee is the class being constructed, named bare like
+		// every other construction in the model (`ArrayList::new(…)`, D1).
+		final String target = constructorTarget(n);
+		if (target != null) {
+			printer.print("%s::new".formatted(target));
 			if (n.getTypeArguments().isPresent())
 				printTypeArgs(n.getTypeArguments().get(), arg);
-			printer.print("this");
+			printArguments(n.getArguments(), arg);
+			printer.print(";");
+		} else if (declaresNoSuperclass(n)) {
+			// `super(…)` of a class with no `extends` clause constructs `java.lang.Object`,
+			// which the model never represents — there is nothing to print.
 		} else {
-			if (n.getExpression().isPresent()) {
-				n.getExpression().get().accept(this, arg);
-				printer.print(".");
-			}
-			if (n.getTypeArguments().isPresent())
-				printTypeArgs(n.getTypeArguments().get(), arg);
-			printer.print("super");
+			// `outer.super(…)` needs the enclosing instance the model drops.
+			printer.startComment();
+			printer.print("ExplicitConstructorInvocationStmt");
+			printer.println(n.toString());
+			printer.endComment();
 		}
-		printArguments(n.getArguments(), arg);
-		printer.print(";");
+	}
+
+	/// The class a delegation statement constructs: the item itself for `this(…)`, the
+	/// declared superclass for `super(…)` — the same name the subclass struct and its
+	/// `base` field carry. Null when there is no such name (`java.lang.Object`, an
+	/// outer-qualified invocation, an item the visitor was not given).
+	private @Nullable String constructorTarget(final ExplicitConstructorInvocationStmt n) {
+		if (item == null || n.getExpression().isPresent())
+			return null;
+		if (n.isThis())
+			return item.name;
+		if (!(item.java instanceof ClassOrInterfaceDeclaration d) || d.getExtendedTypes().isEmpty())
+			return null;
+		return d.getExtendedTypes().get(0).getName().asString();
+	}
+
+	/// True for the enclosing declaration of a `super(…)` that has no `extends` clause,
+	/// i.e. one whose superclass is `java.lang.Object`.
+	private boolean declaresNoSuperclass(final ExplicitConstructorInvocationStmt n) {
+		return item != null
+			&& item.java instanceof ClassOrInterfaceDeclaration d
+			&& d.getExtendedTypes().isEmpty();
 	}
 
 	@Override

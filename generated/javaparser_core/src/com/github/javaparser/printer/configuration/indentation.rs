@@ -15,7 +15,7 @@ impl Indentation {
 	}
 
 	pub fn new(r#type: &IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
-		this(r#type, self.DEFAULT_SIZE);
+		Indentation::new(r#type, self.DEFAULT_SIZE);
 	}
 
 	/*

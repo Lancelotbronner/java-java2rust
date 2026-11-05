@@ -633,15 +633,15 @@ impl Modifier {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		this(Keyword::PUBLIC);
+		Modifier::new(Keyword::PUBLIC);
 	}
 
 	pub fn new(keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
-		this(null, keyword);
+		Modifier::new(null, keyword);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
-		super(token_range);
+		Node::new(token_range);
 		self.set_keyword(keyword);
 		self.custom_initialization();
 	}

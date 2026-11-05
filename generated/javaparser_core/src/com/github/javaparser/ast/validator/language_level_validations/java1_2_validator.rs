@@ -11,7 +11,7 @@ pub struct Java1_2Validator {
 
 impl Java1_2Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java1_2_validator::Java1_2Validator {
-		super();
+		Java1_1Validator::new();
 		self.replace(self.base.base.modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods, self.modifiers_without_default_and_static_interface_methods_and_private_interface_methods);
 		self.add(self.strictfp_not_allowed);
 	}

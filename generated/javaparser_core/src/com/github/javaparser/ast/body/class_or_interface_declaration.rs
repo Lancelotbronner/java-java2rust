@@ -956,23 +956,23 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 
 impl ClassOrInterfaceDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		this(null, NodeList::new(), NodeList::new(), false, SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		ClassOrInterfaceDeclaration::new(null, NodeList::new(), NodeList::new(), false, SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		this(null, modifiers, NodeList::new(), is_interface, SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		ClassOrInterfaceDeclaration::new(null, modifiers, NodeList::new(), is_interface, SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		this(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, is_compact);
+		ClassOrInterfaceDeclaration::new(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, is_compact);
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		this(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, false);
+		ClassOrInterfaceDeclaration::new(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, false);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		super(token_range, modifiers, annotations, name, members);
+		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
 		self.set_interface(is_interface);
 		self.set_type_parameters(type_parameters);
 		self.set_extended_types(extended_types);
@@ -983,7 +983,7 @@ impl ClassOrInterfaceDeclaration {
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		super(token_range, modifiers, annotations, name, members);
+		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
 		self.set_interface(is_interface);
 		self.set_type_parameters(type_parameters);
 		self.set_extended_types(extended_types);

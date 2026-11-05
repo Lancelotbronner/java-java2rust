@@ -12,7 +12,7 @@ pub struct Java1_1Validator {
 
 impl Java1_1Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java1_1_validator::Java1_1Validator {
-		super();
+		Java1_0Validator::new();
 		self.replace(self.base.no_inner_classes, self.inner_classes);
 		self.remove(self.base.no_reflection)?;
 	}

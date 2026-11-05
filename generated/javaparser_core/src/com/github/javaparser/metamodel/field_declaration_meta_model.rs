@@ -17,6 +17,6 @@ pub struct FieldDeclarationMetaModel {
 
 impl FieldDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::field_declaration_meta_model::FieldDeclarationMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<FieldDeclaration>(), "FieldDeclaration", "com.github.javaparser.ast.body", false, false);
+		BodyDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<FieldDeclaration>(), "FieldDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

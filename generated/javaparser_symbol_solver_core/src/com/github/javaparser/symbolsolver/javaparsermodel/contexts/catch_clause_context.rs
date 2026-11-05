@@ -311,7 +311,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ca
 
 impl CatchClauseContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::catch_clause::CatchClause, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::catch_clause_context::CatchClauseContext {
-		super(wrapped_node, type_solver);
+		AbstractJavaParserContext::new(wrapped_node, type_solver);
 	}
 }
 

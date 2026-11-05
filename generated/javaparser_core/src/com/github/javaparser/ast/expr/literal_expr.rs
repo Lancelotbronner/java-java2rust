@@ -865,11 +865,11 @@ impl crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr for Li
 
 impl LiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
-		this(null);
+		LiteralExpr::new(null);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.custom_initialization();
 	}
 }

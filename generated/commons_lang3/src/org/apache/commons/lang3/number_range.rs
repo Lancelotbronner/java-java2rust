@@ -12,7 +12,7 @@ impl<N: java::lang::Number> NumberRange {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new(number1: N, number2: N, comp: &java::util::Comparator) -> crate::org::apache::commons::lang3::number_range::NumberRange {
-		super(number1, number2, comp);
+		Range::new(number1, number2, comp);
 	}
 }
 

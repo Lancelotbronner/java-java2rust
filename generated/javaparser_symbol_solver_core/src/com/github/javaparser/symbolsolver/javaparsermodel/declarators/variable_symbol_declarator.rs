@@ -35,7 +35,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 
 impl VariableSymbolDeclarator {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::variable_symbol_declarator::VariableSymbolDeclarator {
-		super(wrapped_node, type_solver);
+		AbstractSymbolDeclarator::new(wrapped_node, type_solver);
 		wrapped_node.get_parent_node().ifPresent(|p| {
 			if java::lang::instance_of::<FieldDeclaration>(p) {
 				return Err(IllegalArgumentException::new());

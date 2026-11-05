@@ -347,7 +347,7 @@ impl ClassOrInterfaceDeclarationContext {
 	pub const JAVA_BASE_MODULE_NAME: java::lang::String = "java.base";
 
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::class_or_interface_declaration_context::ClassOrInterfaceDeclarationContext {
-		super(wrapped_node, type_solver);
+		AbstractJavaParserContext::new(wrapped_node, type_solver);
 		self.javaParserTypeDeclarationAdapter = JavaParserTypeDeclarationAdapter::new(wrapped_node, type_solver, &self.get_declaration(), self);
 	}
 }

@@ -902,19 +902,19 @@ impl crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralEx
 
 impl CharLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		this(null, "?");
+		CharLiteralExpr::new(null, "?");
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		this(null, value);
+		CharLiteralExpr::new(null, value);
 	}
 
 	pub fn new(value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		this(null, &StringEscapeUtils::escape_java(&String::valueOf(value)));
+		CharLiteralExpr::new(null, &StringEscapeUtils::escape_java(&String::valueOf(value)));
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		super(token_range, value);
+		LiteralStringValueExpr::new(token_range, value);
 		self.custom_initialization();
 	}
 

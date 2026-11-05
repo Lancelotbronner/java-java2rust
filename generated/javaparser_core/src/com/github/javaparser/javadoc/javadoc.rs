@@ -25,7 +25,7 @@ impl Javadoc {
 	}
 
 	pub fn new(description: &crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription, is_markdown_comment: bool) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		this(description);
+		Javadoc::new(description);
 		self.isMarkdownComment = is_markdown_comment;
 	}
 

@@ -14,6 +14,6 @@ pub struct ModifierMetaModel {
 
 impl ModifierMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<Modifier>(), "Modifier", "com.github.javaparser.ast", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Modifier>(), "Modifier", "com.github.javaparser.ast", false, false);
 	}
 }

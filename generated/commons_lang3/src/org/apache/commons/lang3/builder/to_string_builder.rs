@@ -134,11 +134,11 @@ impl ToStringBuilder {
 	}
 
 	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
-		this(object, null, null);
+		ToStringBuilder::new(object, null, null);
 	}
 
 	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
-		this(object, style, null);
+		ToStringBuilder::new(object, style, null);
 	}
 
 	pub fn new(object: &java::lang::Object, style: &mut crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &mut java::lang::StringBuffer) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {

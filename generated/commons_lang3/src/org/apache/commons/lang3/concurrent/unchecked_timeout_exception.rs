@@ -9,7 +9,7 @@ impl UncheckedTimeoutException {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::unchecked_timeout_exception::UncheckedTimeoutException {
-		super(cause);
+		UncheckedException::new(cause);
 	}
 }
 

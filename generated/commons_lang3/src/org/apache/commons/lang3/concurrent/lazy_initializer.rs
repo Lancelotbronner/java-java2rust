@@ -160,7 +160,7 @@ impl<T> LazyInitializer {
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
-		super(initializer, closer);
+		AbstractConcurrentInitializer::new(initializer, closer);
 	}
 }
 

@@ -4,7 +4,7 @@ pub struct Java12PreviewValidator;
 
 impl Java12PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java12_preview_validator::Java12PreviewValidator {
-		super();
+		Java12Validator::new();
 		// Incubator
 		// No new incubator language features added within Java 12
 		// Preview

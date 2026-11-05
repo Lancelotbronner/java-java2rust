@@ -585,7 +585,7 @@ impl CompilationUnitContext {
 	const DEFAULT_PACKAGE: java::lang::String = "java.lang";
 
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::compilation_unit_context::CompilationUnitContext {
-		super(wrapped_node, type_solver);
+		AbstractJavaParserContext::new(wrapped_node, type_solver);
 	}
 }
 

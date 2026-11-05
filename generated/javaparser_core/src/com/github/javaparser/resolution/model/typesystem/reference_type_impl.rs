@@ -496,11 +496,11 @@ impl ReferenceTypeImpl {
 	}
 
 	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl {
-		super(type_declaration);
+		ResolvedReferenceType::new(type_declaration);
 	}
 
 	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl {
-		super(type_declaration, type_arguments);
+		ResolvedReferenceType::new(type_declaration, type_arguments);
 	}
 }
 

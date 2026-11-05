@@ -24,7 +24,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 
 impl ParameterSymbolDeclarator {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::parameter_symbol_declarator::ParameterSymbolDeclarator {
-		super(wrapped_node, type_solver);
+		AbstractSymbolDeclarator::new(wrapped_node, type_solver);
 	}
 }
 

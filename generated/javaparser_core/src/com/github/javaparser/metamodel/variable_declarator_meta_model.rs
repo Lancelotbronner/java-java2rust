@@ -17,6 +17,6 @@ pub struct VariableDeclaratorMetaModel {
 
 impl VariableDeclaratorMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::variable_declarator_meta_model::VariableDeclaratorMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<VariableDeclarator>(), "VariableDeclarator", "com.github.javaparser.ast.body", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<VariableDeclarator>(), "VariableDeclarator", "com.github.javaparser.ast.body", false, false);
 	}
 }

@@ -287,7 +287,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 
 impl<N> ExpressionContext {
 	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext {
-		super(wrapped_node, type_solver);
+		AbstractJavaParserContext::new(wrapped_node, type_solver);
 	}
 }
 

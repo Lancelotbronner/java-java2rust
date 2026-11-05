@@ -307,7 +307,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::in
 
 impl InstanceOfExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::instance_of_expr_context::InstanceOfExprContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

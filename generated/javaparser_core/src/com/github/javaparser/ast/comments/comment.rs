@@ -683,11 +683,11 @@ impl crate::com::github::javaparser::ast::comments::comment::Comment for Comment
 
 impl Comment {
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::comment::Comment {
-		this(null, content);
+		Comment::new(null, content);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::comment::Comment {
-		super(token_range);
+		Node::new(token_range);
 		self.set_content(content);
 		self.custom_initialization();
 	}

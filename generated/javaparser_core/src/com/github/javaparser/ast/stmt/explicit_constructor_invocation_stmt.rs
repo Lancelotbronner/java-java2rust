@@ -879,19 +879,19 @@ impl crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_
 
 impl ExplicitConstructorInvocationStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		this(null, null, true, null, NodeList::new());
+		ExplicitConstructorInvocationStmt::new(null, null, true, null, NodeList::new());
 	}
 
 	pub fn new(is_this: bool, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		this(null, null, is_this, expression, arguments);
+		ExplicitConstructorInvocationStmt::new(null, null, is_this, expression, arguments);
 	}
 
 	pub fn new(type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, is_this: bool, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		this(null, type_arguments, is_this, expression, arguments);
+		ExplicitConstructorInvocationStmt::new(null, type_arguments, is_this, expression, arguments);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, is_this: bool, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_type_arguments(type_arguments);
 		self.set_this(is_this);
 		self.set_expression(expression);

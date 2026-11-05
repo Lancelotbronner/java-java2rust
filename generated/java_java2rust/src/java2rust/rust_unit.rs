@@ -20,7 +20,7 @@ pub struct RustUnit {
 impl RustUnit {
 	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.io.IOException) */ -> crate::java2rust::rust_unit::RustUnit {
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
-		this(jar, path, pkg, &parser.parse(path)?);
+		RustUnit::new(jar, path, pkg, &parser.parse(path)?);
 	}
 
 	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage, java: &javaparser_core::com::github::javaparser::parse_result::ParseResult) -> crate::java2rust::rust_unit::RustUnit {

@@ -1187,19 +1187,19 @@ impl CompilationUnit {
 	const JAVA_LANG: java::lang::String = "java.lang";
 
 	pub fn new() -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		this(null, null, NodeList::new(), NodeList::new(), null);
+		CompilationUnit::new(null, null, NodeList::new(), NodeList::new(), null);
 	}
 
 	pub fn new(package_declaration: &java::lang::String) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		this(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList::new(), NodeList::new(), null);
+		CompilationUnit::new(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList::new(), NodeList::new(), null);
 	}
 
 	pub fn new(package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &crate::com::github::javaparser::ast::node_list::NodeList, types: &crate::com::github::javaparser::ast::node_list::NodeList, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		this(null, package_declaration, imports, types, module);
+		CompilationUnit::new(null, package_declaration, imports, types, module);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &crate::com::github::javaparser::ast::node_list::NodeList, types: &crate::com::github::javaparser::ast::node_list::NodeList, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		super(token_range);
+		Node::new(token_range);
 		self.set_package_declaration(package_declaration);
 		self.set_imports(imports);
 		self.set_types(types);
@@ -1235,7 +1235,7 @@ pub struct Storage {
 
 impl Storage {
 	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::Storage {
-		this(compilation_unit, path, UTF8);
+		Storage::new(compilation_unit, path, UTF8);
 	}
 
 	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::ast::compilation_unit::Storage {

@@ -53,7 +53,7 @@ pub struct Java1_0Validator {
 
 impl Java1_0Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java1_0_validator::Java1_0Validator {
-		super(CommonValidators::new());
+		Validators::new(CommonValidators::new());
 		self.add(self.modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods);
 		self.add(self.no_assert_keyword);
 		self.add(self.no_inner_classes);

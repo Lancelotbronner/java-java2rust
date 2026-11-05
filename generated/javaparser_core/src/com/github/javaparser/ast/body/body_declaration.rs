@@ -725,21 +725,21 @@ impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaratio
 
 impl<T> BodyDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		this(null, NodeList::new());
+		BodyDeclaration::new(null, NodeList::new());
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		this(null, annotations);
+		BodyDeclaration::new(null, annotations);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		super(token_range);
+		Node::new(token_range);
 		self.set_annotations(annotations);
 		self.custom_initialization();
 	}
 
 	fn new(range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		this(range, NodeList::new());
+		BodyDeclaration::new(range, NodeList::new());
 	}
 }
 

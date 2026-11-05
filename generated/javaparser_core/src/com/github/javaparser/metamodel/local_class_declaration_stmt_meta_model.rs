@@ -14,6 +14,6 @@ pub struct LocalClassDeclarationStmtMetaModel {
 
 impl LocalClassDeclarationStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::local_class_declaration_stmt_meta_model::LocalClassDeclarationStmtMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<LocalClassDeclarationStmt>(), "LocalClassDeclarationStmt", "com.github.javaparser.ast.stmt", false, false);
+		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LocalClassDeclarationStmt>(), "LocalClassDeclarationStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

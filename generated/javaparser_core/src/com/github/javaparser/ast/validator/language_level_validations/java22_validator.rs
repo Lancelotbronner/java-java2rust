@@ -68,7 +68,7 @@ impl Java22Validator {
 	}
 
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator {
-		super();
+		Java21Validator::new();
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.underscore_keyword_validator)?;
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_multi_pattern_case_labels)?;
 		self.add(self.unnamed_var_only_where_allowed_by_jep456);

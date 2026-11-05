@@ -17,7 +17,7 @@ pub struct Java14Validator {
 
 impl Java14Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java14_validator::Java14Validator {
-		super();
+		Java13Validator::new();
 		// Released Language Features
 		{
 			/* 

@@ -18,6 +18,6 @@ pub struct TryStmtMetaModel {
 
 impl TryStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::try_stmt_meta_model::TryStmtMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<TryStmt>(), "TryStmt", "com.github.javaparser.ast.stmt", false, false);
+		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TryStmt>(), "TryStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

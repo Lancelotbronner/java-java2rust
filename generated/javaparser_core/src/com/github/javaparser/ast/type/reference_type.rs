@@ -665,15 +665,15 @@ impl crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType 
 
 impl ReferenceType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
-		this(null, NodeList::new());
+		ReferenceType::new(null, NodeList::new());
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
-		this(null, annotations);
+		ReferenceType::new(null, annotations);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
-		super(token_range, annotations);
+		Type::new(token_range, annotations);
 		self.custom_initialization();
 	}
 }

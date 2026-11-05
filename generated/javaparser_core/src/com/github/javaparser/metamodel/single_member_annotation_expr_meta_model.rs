@@ -15,6 +15,6 @@ pub struct SingleMemberAnnotationExprMetaModel {
 
 impl SingleMemberAnnotationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::single_member_annotation_expr_meta_model::SingleMemberAnnotationExprMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<SingleMemberAnnotationExpr>(), "SingleMemberAnnotationExpr", "com.github.javaparser.ast.expr", false, false);
+		AnnotationExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<SingleMemberAnnotationExpr>(), "SingleMemberAnnotationExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

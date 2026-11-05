@@ -19,7 +19,7 @@ pub struct ProjectRoot {
 
 impl ProjectRoot {
 	pub fn new(root: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
-		this(root, ParserConfiguration::new());
+		ProjectRoot::new(root, ParserConfiguration::new());
 	}
 
 	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {

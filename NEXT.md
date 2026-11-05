@@ -1,17 +1,37 @@
 # Next Tasks
 
 
-## Bug: `this(…)` / `super(…)` printed as a statement
+## Bug: `super.<member>` printed as the keyword `super`
 
-881 live statement lines in 418 files. Constructors should print a **struct literal** rather than use `self`, so
-these two forms disappear with that work.
+1,120 lines in 148 files still print a qualified receiver Rust has no name for — 662 of them at statement start, in
+15 files. This is the sibling of the delegation statement closed at the same commit: `RustVisitor.visit(SuperExpr)`
+prints the literal `super`, and rustc rejects that keyword in this position (the delegation shape measured
+`error[E0433]: too many leading 'super' keywords within 'crate'`).
 
-- `generated/java_java2rust/src/java2rust/rust_unit.rs:23`: `this(jar, path, pkg, &parser.parse(path)?);`
-- `generated/java_java2rust/src/java2rust/rust_package.rs:325`: `super(name, module, visibility, null, null, null);`
+- Statements: `generated/java_java2rust/src/java2rust/rust_package.rs:72` `super.analyze_members(transpiler);`,
+  `generated/commons_lang3/src/org/apache/commons/lang3/concurrent/threshold_circuit_breaker.rs:59` `super.close();`
+- Expressions: `generated/commons_lang3/src/org/apache/commons/lang3/double_range.rs:81`
+  `fn fit(&self, element: f64) -> f64 { super.fit(element).doubleValue() }`, `long_range.rs:89` the same with `longValue()`.
+- `SuperThisTest.canConvertSuperThisAccessToRust` already records the gap in its D24 comment ("`super.m()` still has
+  no Rust lowering"), so its pin keeps the literal.
+- Settle the design before coding: under D7 the field form is `self.base.<field>`, but a **method** call cannot just
+  route through `self` — Java `super.m()` bypasses the subclass override, Rust trait dispatch does not. Choose the
+  callee (`self.base.m(…)` for a composed base vs `Base::m(self)` for an interface hop) and pin both shapes.
 
-Suspected site: `RustVisitor.visit(ExplicitConstructorInvocationStmt)` (line 486). stderr.log: yes — 7 lines read
-`Cannot analyze this constructor: 'CtClass' …`.
+## Bug: a constructor body still assembles its value through `self`
 
+`ConstructorInfo.render` keeps its TODO — body should start with `let mut self = MyType {}` and end with `self` — so
+`fn new(x: i32) -> crate::A { self.x = x; }` has no binding for `self`, and a field the constructor never assigns has
+no entry at all. Measured blockers on the current corpus:
+
+- 72 struct fields print a Java initializer as a Rust default (`generated/java_java2rust/src/java2rust/rust_visitor.rs:140`
+  `is_var_decl_stmt: bool = true,`): rustfmt parses it, rustc says `error[E0658]: default values on fields are experimental`
+  (rust-lang issue #132162). Those defaults belong in the constructor literal, not the struct.
+- Every unassigned field needs its Java default (`0` / `false` / `null`) in the literal, which needs the class field list
+  (`RustItem.fields`) at the print site.
+- Closing delegation made this more visible, not less: 879 `<Name>::new(args)` calls now sit inside bodies that never bind
+  `self`, and a call to a `new` a struct does not declare is `error[E0599]: no associated function or constant named
+  `new` found for struct `A`` (measured against `A::new(5);`).
 ## Bug: `use` rooted at a crate that `generated` does not contain
 
 47 `use javassist::` lines (18 files), 3 `use javax::xml::stream::`, 24 `use commons_lang3::org::jspecify::annotations::…` —
@@ -219,3 +239,21 @@ and `Err(e) if java::lang::instance_of::<Throwable>(e) => {` — all parse under
 the arm behind the other two `warning: unreachable pattern`. A `match` arm's semantics (guard vs body,
 fallback order) need a scratch `rustc` run against stub types, not the snippet validator: pin expectations
 to the shape rustc treats as the intended one.
+
+## Finding: a NEXT line pointer is a hint, and a corpus count depends on the recipe you ran
+
+- The delegation item blamed `RustVisitor.visit(ExplicitConstructorInvocationStmt)` at "line 486"; the visit was at
+  **517**, and it already had a raw-Java fallback comment — the two printed forms came from the happy path, which the
+  item never mentioned. Grep the visit name before editing; never trust a remembered line number.
+- javaparser 3.28.2, proven from `javaparser-core-3.28.2-sources.jar` during this item: `ClassOrInterfaceDeclaration`
+  has `getExtendedTypes()` (a `NodeList<ClassOrInterfaceType>`) and **no** superclass accessor; `ClassOrInterfaceType`
+  has `getName()` returning a `SimpleName` and `getNameWithScope()`, and **no** `getSimpleName()`; `ExplicitConstructorInvocationStmt`
+  gives `isThis()`, `getExpression()` (the outer-instance qualifier), `getTypeArguments()`, `resolve()`. Unzip the one
+  path you need and grep once — a guessed accessor costs a compile cycle (`getSimpleName()` was exactly that here).
+- Counts do not transfer between recipes: `super.` is 1,120 lines / 148 files, but only 662 lines / 15 files at statement
+  start; `this.` looks like 768 lines and is 755 lines of doc-comment prose plus 13 unrelated matches. Count the shape
+  you intend to change, and count the same shape on both trees before quoting a delta.
+- The delegation fix needed **two** corpus runs to read at all: `stderr.log` 1,333 → 1,348 on the change, then 1,341 from
+  the identical build. Re-run the same build before attributing any log movement to the change — the ambiguous-overload
+  family alone moves ±15 between launches (see the drift table in `STDERR.md`).
+

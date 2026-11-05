@@ -179,7 +179,7 @@ struct ClassLoaderAwareObjectInputStream {
 
 impl ClassLoaderAwareObjectInputStream {
 	fn new(r#in: &java::io::InputStream, class_loader: &java::lang::ClassLoader) /* thrown(java.io.IOException) */ -> crate::org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
-		super(r#in);
+		ObjectInputStream::new(r#in);
 		self.classLoader = class_loader;
 	}
 

@@ -15,6 +15,6 @@ pub struct ArrayCreationLevelMetaModel {
 
 impl ArrayCreationLevelMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ArrayCreationLevel>(), "ArrayCreationLevel", "com.github.javaparser.ast", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayCreationLevel>(), "ArrayCreationLevel", "com.github.javaparser.ast", false, false);
 	}
 }

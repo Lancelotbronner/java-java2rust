@@ -524,7 +524,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::la
 
 impl LambdaExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::lambda_expr_context::LambdaExprContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

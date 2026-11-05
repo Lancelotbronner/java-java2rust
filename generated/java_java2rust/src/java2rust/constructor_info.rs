@@ -66,7 +66,7 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 
 impl ConstructorInfo {
 	pub fn new(item: &crate::java2rust::rust_item::RustItem, java: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration) -> crate::java2rust::constructor_info::ConstructorInfo {
-		super(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), "new", &RustVisibility::r#pub(&java.is_public()), RustParams::new(null, &java.get_parameters()));
+		FunctionInfo::new(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), "new", &RustVisibility::r#pub(&java.is_public()), RustParams::new(null, &java.get_parameters()));
 		self.java = java;
 		self.resolved = if resolved == null { java.resolve() } else { resolved };
 	}

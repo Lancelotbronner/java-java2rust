@@ -15,7 +15,7 @@ pub struct Java9Validator {
 
 impl Java9Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java9_validator::Java9Validator {
-		super();
+		Java8Validator::new();
 		// Released Language Features
 		/* 
 	         * Note there is no validator that validates that "var" is not used in Java 9 and lower, since

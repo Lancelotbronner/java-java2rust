@@ -73,7 +73,7 @@ impl StrBuilder {
 	const serialVersionUID: i64 = 7628716375283629643;
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
-		this(self.CAPACITY);
+		StrBuilder::new(self.CAPACITY);
 	}
 
 	pub fn new(mut initial_capacity: i32) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {

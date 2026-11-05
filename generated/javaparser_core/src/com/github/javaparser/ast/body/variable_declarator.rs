@@ -689,27 +689,27 @@ impl crate::com::github::javaparser::ast::body::variable_declarator::VariableDec
 
 impl VariableDeclarator {
 	pub fn new() -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, ClassOrInterfaceType::new(), SimpleName::new(), null);
+		VariableDeclarator::new(null, ClassOrInterfaceType::new(), SimpleName::new(), null);
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, variable_name: &java::lang::String) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, r#type, SimpleName::new(variable_name), null);
+		VariableDeclarator::new(null, r#type, SimpleName::new(variable_name), null);
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, r#type, name, null);
+		VariableDeclarator::new(null, r#type, name, null);
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, variable_name: &java::lang::String, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, r#type, SimpleName::new(variable_name), initializer);
+		VariableDeclarator::new(null, r#type, SimpleName::new(variable_name), initializer);
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		this(null, r#type, name, initializer);
+		VariableDeclarator::new(null, r#type, name, initializer);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		super(token_range);
+		Node::new(token_range);
 		self.set_type(r#type);
 		self.set_name(name);
 		self.set_initializer(initializer);

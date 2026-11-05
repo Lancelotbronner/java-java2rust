@@ -5,7 +5,7 @@ pub struct Java1_3Validator {
 
 impl Java1_3Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java1_3_validator::Java1_3Validator {
-		super();
+		Java1_2Validator::new();
 	}
 }
 

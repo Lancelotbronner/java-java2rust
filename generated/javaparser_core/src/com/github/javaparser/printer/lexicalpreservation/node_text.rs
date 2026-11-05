@@ -20,7 +20,7 @@ impl NodeText {
 	}
 
 	fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		this(LinkedList::new());
+		NodeText::new(LinkedList::new());
 	}
 
 	//

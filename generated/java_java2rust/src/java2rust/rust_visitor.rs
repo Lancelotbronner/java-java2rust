@@ -62,6 +62,14 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
 	fn print_ternary_branch(&mut self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object);
 	fn remove_plus_and_suffix(&self, value: &mut java::lang::String, search_strings: &[java::lang::CharSequence]) -> java::lang::String;
+	/// /// The class a delegation statement constructs: the item itself for `this(…)`, the
+	/// /// declared superclass for `super(…)` — the same name the subclass struct and its
+	/// /// `base` field carry. Null when there is no such name (`java.lang.Object`, an
+	/// /// outer-qualified invocation, an item the visitor was not given).
+	fn constructor_target(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> java::lang::String;
+	/// /// True for the enclosing declaration of a `super(…)` that has no `extends` clause,
+	/// /// i.e. one whose superclass is `java.lang.Object`.
+	fn declares_no_superclass(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> bool;
 	/// /// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
 	/// /// keys a static field: its declaring type. Null for the declaration kinds that have none.
 	fn declaring_type(&self, value: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> java::lang::String;
@@ -976,6 +984,25 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		value = value.replace("d.", ".");
 		return value;
 	}
+	/// /// The class a delegation statement constructs: the item itself for `this(…)`, the
+	/// /// declared superclass for `super(…)` — the same name the subclass struct and its
+	/// /// `base` field carry. Null when there is no such name (`java.lang.Object`, an
+	/// /// outer-qualified invocation, an item the visitor was not given).
+	fn constructor_target(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> java::lang::String {
+		if self.item == null || n.get_expression().isPresent() {
+			unimplemented!();
+		}
+		if n.is_this() {
+			return self.item.name;
+		}
+		if !(java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.item.java)) || d.get_extended_types().is_empty() {
+			unimplemented!();
+		}
+		return d.get_extended_types().get(0).get_name().as_string();
+	}
+	/// /// True for the enclosing declaration of a `super(…)` that has no `extends` clause,
+	/// /// i.e. one whose superclass is `java.lang.Object`.
+	fn declares_no_superclass(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> bool { self.item != null && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.item.java) && d.get_extended_types().is_empty() }
 	/// /// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
 	/// /// keys a static field: its declaring type. Null for the declaration kinds that have none.
 	fn declaring_type(&self, value: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> java::lang::String {

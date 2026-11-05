@@ -1066,26 +1066,26 @@ impl ReflectionToStringBuilder {
 	}
 
 	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		super(object);
+		ToStringBuilder::new(object);
 	}
 
 	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		super(object, style);
+		ToStringBuilder::new(object, style);
 	}
 
 	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		super(object, style, buffer);
+		ToStringBuilder::new(object, style, buffer);
 	}
 
 	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		super(object, style, buffer);
+		ToStringBuilder::new(object, style, buffer);
 		self.set_up_to_class(reflect_up_to_class)?;
 		self.set_append_transients(output_transients);
 		self.set_append_statics(output_statics);
 	}
 
 	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool, exclude_null_values: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		super(object, style, buffer);
+		ToStringBuilder::new(object, style, buffer);
 		self.set_up_to_class(reflect_up_to_class)?;
 		self.set_append_transients(output_transients);
 		self.set_append_statics(output_statics);

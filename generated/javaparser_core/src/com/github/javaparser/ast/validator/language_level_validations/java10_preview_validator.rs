@@ -4,7 +4,7 @@ pub struct Java10PreviewValidator;
 
 impl Java10PreviewValidator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_preview_validator::Java10PreviewValidator {
-		super();
+		Java10Validator::new();
 	// Incubator
 	// No incubator language features added within Java 10
 	// Preview

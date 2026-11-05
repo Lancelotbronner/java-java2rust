@@ -19,6 +19,6 @@ pub struct ObjectCreationExprMetaModel {
 
 impl ObjectCreationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<ObjectCreationExpr>(), "ObjectCreationExpr", "com.github.javaparser.ast.expr", false, false);
+		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ObjectCreationExpr>(), "ObjectCreationExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

@@ -20,6 +20,6 @@ pub struct SwitchEntryMetaModel {
 
 impl SwitchEntryMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::switch_entry_meta_model::SwitchEntryMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<SwitchEntry>(), "SwitchEntry", "com.github.javaparser.ast.stmt", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<SwitchEntry>(), "SwitchEntry", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

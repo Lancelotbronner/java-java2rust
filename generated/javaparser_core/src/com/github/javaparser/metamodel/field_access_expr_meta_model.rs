@@ -17,6 +17,6 @@ pub struct FieldAccessExprMetaModel {
 
 impl FieldAccessExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::field_access_expr_meta_model::FieldAccessExprMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<FieldAccessExpr>(), "FieldAccessExpr", "com.github.javaparser.ast.expr", false, false);
+		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<FieldAccessExpr>(), "FieldAccessExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

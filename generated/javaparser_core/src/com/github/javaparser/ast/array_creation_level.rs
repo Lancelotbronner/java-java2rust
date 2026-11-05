@@ -647,23 +647,23 @@ impl crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLev
 
 impl ArrayCreationLevel {
 	pub fn new() -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		this(null, null, NodeList::new());
+		ArrayCreationLevel::new(null, null, NodeList::new());
 	}
 
 	pub fn new(dimension: i32) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		this(null, IntegerLiteralExpr::new("" + dimension), NodeList::new());
+		ArrayCreationLevel::new(null, IntegerLiteralExpr::new("" + dimension), NodeList::new());
 	}
 
 	pub fn new(dimension: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		this(null, dimension, NodeList::new());
+		ArrayCreationLevel::new(null, dimension, NodeList::new());
 	}
 
 	pub fn new(dimension: &crate::com::github::javaparser::ast::expr::expression::Expression, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		this(null, dimension, annotations);
+		ArrayCreationLevel::new(null, dimension, annotations);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, dimension: &crate::com::github::javaparser::ast::expr::expression::Expression, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		super(token_range);
+		Node::new(token_range);
 		self.set_dimension(dimension);
 		self.set_annotations(annotations);
 		self.custom_initialization();

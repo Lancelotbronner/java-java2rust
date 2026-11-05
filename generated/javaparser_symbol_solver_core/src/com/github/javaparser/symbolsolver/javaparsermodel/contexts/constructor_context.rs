@@ -341,7 +341,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 
 impl ConstructorContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::constructor_context::ConstructorContext {
-		super(wrapped_node, type_solver);
+		AbstractMethodLikeDeclarationContext::new(wrapped_node, type_solver);
 	}
 }
 

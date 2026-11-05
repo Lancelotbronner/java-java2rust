@@ -640,19 +640,19 @@ impl crate::com::github::javaparser::ast::package_declaration::PackageDeclaratio
 
 impl PackageDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		this(null, NodeList::new(), Name::new());
+		PackageDeclaration::new(null, NodeList::new(), Name::new());
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		this(null, NodeList::new(), name);
+		PackageDeclaration::new(null, NodeList::new(), name);
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		this(null, annotations, name);
+		PackageDeclaration::new(null, annotations, name);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		super(token_range);
+		Node::new(token_range);
 		self.set_annotations(annotations);
 		self.set_name(name);
 		self.custom_initialization();

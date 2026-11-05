@@ -258,7 +258,7 @@ impl<T> CallableBackgroundInitializer {
 	}
 
 	pub fn new(call: &java::util::concurrent::Callable, exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
-		super(exec);
+		BackgroundInitializer::new(exec);
 		self.check_callable(call);
 		self.callable = call;
 	}

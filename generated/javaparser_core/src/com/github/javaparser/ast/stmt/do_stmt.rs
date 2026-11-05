@@ -750,15 +750,15 @@ impl crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt for DoStmt {
 
 impl DoStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		this(null, ReturnStmt::new(), BooleanLiteralExpr::new());
+		DoStmt::new(null, ReturnStmt::new(), BooleanLiteralExpr::new());
 	}
 
 	pub fn new(body: &crate::com::github::javaparser::ast::stmt::statement::Statement, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		this(null, body, condition);
+		DoStmt::new(null, body, condition);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, body: &crate::com::github::javaparser::ast::stmt::statement::Statement, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_body(body);
 		self.set_condition(condition);
 		self.custom_initialization();

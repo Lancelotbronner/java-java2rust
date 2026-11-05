@@ -1024,19 +1024,19 @@ impl crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreati
 
 impl ArrayCreationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		this(null, ClassOrInterfaceType::new(), NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
+		ArrayCreationExpr::new(null, ClassOrInterfaceType::new(), NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
 	}
 
 	pub fn new(element_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, levels: &crate::com::github::javaparser::ast::node_list::NodeList, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		this(null, element_type, levels, initializer);
+		ArrayCreationExpr::new(null, element_type, levels, initializer);
 	}
 
 	pub fn new(element_type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		this(null, element_type, NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
+		ArrayCreationExpr::new(null, element_type, NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, element_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, levels: &crate::com::github::javaparser::ast::node_list::NodeList, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_element_type(element_type);
 		self.set_levels(levels);
 		self.set_initializer(initializer);

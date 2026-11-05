@@ -727,19 +727,19 @@ impl PrimitiveType {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		this(null, Primitive::INT, NodeList::new());
+		PrimitiveType::new(null, Primitive::INT, NodeList::new());
 	}
 
 	pub fn new(r#type: &Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		this(null, r#type, NodeList::new());
+		PrimitiveType::new(null, r#type, NodeList::new());
 	}
 
 	pub fn new(r#type: &Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		this(null, r#type, annotations);
+		PrimitiveType::new(null, r#type, annotations);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		super(token_range, annotations);
+		Type::new(token_range, annotations);
 		self.set_type(r#type);
 		self.custom_initialization();
 	}

@@ -639,19 +639,19 @@ impl crate::com::github::javaparser::ast::expr::name::Name for Name {
 
 impl Name {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::name::Name {
-		this(null, null, "empty");
+		Name::new(null, null, "empty");
 	}
 
 	pub fn new(identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
-		this(null, null, identifier);
+		Name::new(null, null, identifier);
 	}
 
 	pub fn new(qualifier: &crate::com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
-		this(null, qualifier, identifier);
+		Name::new(null, qualifier, identifier);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, qualifier: &crate::com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
-		super(token_range);
+		Node::new(token_range);
 		self.set_qualifier(qualifier);
 		self.set_identifier(identifier);
 		self.custom_initialization();

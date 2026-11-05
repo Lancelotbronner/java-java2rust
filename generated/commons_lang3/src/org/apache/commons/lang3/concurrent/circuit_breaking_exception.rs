@@ -9,15 +9,15 @@ impl CircuitBreakingException {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::circuit_breaking_exception::CircuitBreakingException {}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::circuit_breaking_exception::CircuitBreakingException {
-		super(message);
+		RuntimeException::new(message);
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::circuit_breaking_exception::CircuitBreakingException {
-		super(message, cause);
+		RuntimeException::new(message, cause);
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::circuit_breaking_exception::CircuitBreakingException {
-		super(cause);
+		RuntimeException::new(cause);
 	}
 }
 

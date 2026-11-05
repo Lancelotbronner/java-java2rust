@@ -938,15 +938,15 @@ impl crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr for Assi
 
 impl AssignExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		this(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
+		AssignExpr::new(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
 	}
 
 	pub fn new(target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		this(null, target, value, operator);
+		AssignExpr::new(null, target, value, operator);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_target(target);
 		self.set_value(value);
 		self.set_operator(operator);

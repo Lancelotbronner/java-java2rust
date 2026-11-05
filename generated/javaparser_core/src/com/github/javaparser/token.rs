@@ -60,7 +60,7 @@ impl Token {
 	pub fn new() -> crate::com::github::javaparser::token::Token {}
 
 	pub fn new(n_kind: i32) -> crate::com::github::javaparser::token::Token {
-		this(n_kind, null);
+		Token::new(n_kind, null);
 	}
 
 	pub fn new(n_kind: i32, s_image: &java::lang::String) -> crate::com::github::javaparser::token::Token {

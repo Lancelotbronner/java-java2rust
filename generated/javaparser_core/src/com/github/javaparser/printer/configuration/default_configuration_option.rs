@@ -11,7 +11,7 @@ pub struct DefaultConfigurationOption {
 
 impl DefaultConfigurationOption {
 	pub fn new(config_option: &ConfigOption) -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
-		this(config_option, null);
+		DefaultConfigurationOption::new(config_option, null);
 	}
 
 	pub fn new(config_option: &ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {

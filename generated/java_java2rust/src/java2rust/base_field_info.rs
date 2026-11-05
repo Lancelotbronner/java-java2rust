@@ -32,7 +32,7 @@ impl crate::java2rust::base_field_info::BaseFieldInfo for BaseFieldInfo {
 impl BaseFieldInfo {
 	fn new(superclass: &crate::java2rust::rust_item::RustItem) -> crate::java2rust::base_field_info::BaseFieldInfo {
 		// supplies the `base` name.
-		super(VariableDeclarator::new(ClassOrInterfaceType::new(superclass.name), "base"));
+		FieldInfo::new(VariableDeclarator::new(ClassOrInterfaceType::new(superclass.name), "base"));
 		self.superclass = superclass;
 	}
 }

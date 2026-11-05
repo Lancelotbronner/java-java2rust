@@ -66,11 +66,11 @@ impl<T> DiffBuilder {
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		this(left, right, style, true);
+		DiffBuilder::new(left, right, style, true);
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		this(left, right, style, test_objects_equals, self.TO_STRING_FORMAT);
+		DiffBuilder::new(left, right, style, test_objects_equals, self.TO_STRING_FORMAT);
 	}
 
 	fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
@@ -430,7 +430,7 @@ impl<T> SDiff {
 	const serialVersionUID: i64 = 1;
 
 	fn new(field_name: &java::lang::String, left_supplier: &crate::org::apache::commons::lang3::builder::diff_builder::SerializableSupplier, right_supplier: &crate::org::apache::commons::lang3::builder::diff_builder::SerializableSupplier, r#type: &java::lang::Class) -> crate::org::apache::commons::lang3::builder::diff_builder::SDiff {
-		super(field_name, r#type);
+		Diff::new(field_name, r#type);
 		self.leftSupplier = Objects::requireNonNull(left_supplier);
 		self.rightSupplier = Objects::requireNonNull(right_supplier);
 	}

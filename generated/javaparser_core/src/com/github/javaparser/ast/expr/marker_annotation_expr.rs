@@ -899,19 +899,19 @@ impl crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAn
 
 impl MarkerAnnotationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
-		this(null, Name::new());
+		MarkerAnnotationExpr::new(null, Name::new());
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
-		this(null, &crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(name));
+		MarkerAnnotationExpr::new(null, &crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(name));
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
-		this(null, name);
+		MarkerAnnotationExpr::new(null, name);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
-		super(token_range, name);
+		AnnotationExpr::new(token_range, name);
 		self.custom_initialization();
 	}
 }

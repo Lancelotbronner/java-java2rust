@@ -30,7 +30,7 @@ impl JavadocBlockTag {
 	}
 
 	pub fn new(tag_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
-		this(&Type::from_name(tag_name), content);
+		JavadocBlockTag::new(&Type::from_name(tag_name), content);
 		self.tagName = tag_name;
 	}
 

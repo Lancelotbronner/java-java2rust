@@ -702,15 +702,15 @@ impl crate::com::github::javaparser::ast::body::initializer_declaration::Initial
 
 impl InitializerDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		this(null, false, BlockStmt::new());
+		InitializerDeclaration::new(null, false, BlockStmt::new());
 	}
 
 	pub fn new(is_static: bool, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		this(null, is_static, body);
+		InitializerDeclaration::new(null, is_static, body);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, is_static: bool, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		super(token_range);
+		BodyDeclaration::new(token_range);
 		self.set_static(is_static);
 		self.set_body(body);
 		self.custom_initialization();

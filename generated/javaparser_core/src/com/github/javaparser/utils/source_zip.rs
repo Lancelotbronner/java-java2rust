@@ -23,7 +23,7 @@ pub struct SourceZip {
 
 impl SourceZip {
 	pub fn new(zip_path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::source_zip::SourceZip {
-		this(zip_path, ParserConfiguration::new());
+		SourceZip::new(zip_path, ParserConfiguration::new());
 	}
 
 	pub fn new(zip_path: &java::nio::file::Path, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::source_zip::SourceZip {

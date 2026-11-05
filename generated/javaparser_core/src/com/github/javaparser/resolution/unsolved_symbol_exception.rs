@@ -8,19 +8,19 @@ pub struct UnsolvedSymbolException {
 
 impl UnsolvedSymbolException {
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		this(name, null, null);
+		UnsolvedSymbolException::new(name, null, null);
 	}
 
 	pub fn new(name: &java::lang::String, context: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		this(name, context, null);
+		UnsolvedSymbolException::new(name, context, null);
 	}
 
 	pub fn new(name: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		this(name, null, cause);
+		UnsolvedSymbolException::new(name, null, cause);
 	}
 
 	pub fn new(name: &java::lang::String, context: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		super("Unsolved symbol" + (if context != null { " in " + context } else { "" }) + " : " + name, cause);
+		RuntimeException::new("Unsolved symbol" + (if context != null { " in " + context } else { "" }) + " : " + name, cause);
 		self.name = name;
 		self.context = context;
 		self.cause = cause;

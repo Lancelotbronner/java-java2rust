@@ -15,6 +15,6 @@ pub struct CatchClauseMetaModel {
 
 impl CatchClauseMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::catch_clause_meta_model::CatchClauseMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<CatchClause>(), "CatchClause", "com.github.javaparser.ast.stmt", false, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<CatchClause>(), "CatchClause", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

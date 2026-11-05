@@ -264,7 +264,7 @@ impl LongRange {
 	}
 
 	fn new(number1: &java::lang::Long, number2: &java::lang::Long) -> crate::org::apache::commons::lang3::long_range::LongRange {
-		super(number1, number2, null);
+		NumberRange::new(number1, number2, null);
 	}
 }
 

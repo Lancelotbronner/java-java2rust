@@ -51,4 +51,30 @@ public class SuperThisTest {
 				}""");
 	}
 
+	// A constructor-delegation statement calls the constructed class's `new`: `super(…)`
+	// names the declared superclass, printing bare exactly as a JDK construction does
+	// elsewhere (`IllegalStateException::new(…)`); `this(…)` names the item's own struct.
+	@Test
+	public void canPrintConstructorDelegationAsANewCall() {
+		Java2Rust.assertConversion(
+			"""
+				public class Blown extends RuntimeException {
+					Blown(String message) {
+						super(message);
+						this.hashCode();
+					}
+				}
+				""", """
+				pub struct Blown;
+
+				impl Blown {
+					fn new(message: &java::lang::String) -> crate::Blown {
+						RuntimeException::new(message);
+						self.hashCode();
+					}
+				}
+
+				impl java::io::Serializable for Blown {}""");
+	}
+
 }

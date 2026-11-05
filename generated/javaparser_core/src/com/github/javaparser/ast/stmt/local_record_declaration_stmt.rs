@@ -722,15 +722,15 @@ impl crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::L
 
 impl LocalRecordDeclarationStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
-		this(null, RecordDeclaration::new());
+		LocalRecordDeclarationStmt::new(null, RecordDeclaration::new());
 	}
 
 	pub fn new(record_declaration: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration) -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
-		this(null, record_declaration);
+		LocalRecordDeclarationStmt::new(null, record_declaration);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, record_declaration: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration) -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_record_declaration(record_declaration);
 		self.custom_initialization();
 	}

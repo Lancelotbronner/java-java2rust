@@ -75,7 +75,7 @@ impl<T> ReflectionDiffBuilder {
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
-		this(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null);
+		ReflectionDiffBuilder::new(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null);
 	}
 
 	fn accept(&self, field: &java::lang::reflect::Field) -> bool {

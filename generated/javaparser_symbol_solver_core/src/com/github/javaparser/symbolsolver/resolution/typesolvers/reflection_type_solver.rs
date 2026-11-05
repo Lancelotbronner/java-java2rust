@@ -98,7 +98,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typesolvers::refl
 
 impl ReflectionTypeSolver {
 	pub fn new(class_filter: &java::util::function::Predicate) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		super(&java::lang::class_of::<ReflectionTypeSolver>().getClassLoader());
+		ClassLoaderTypeSolver::new(&java::lang::class_of::<ReflectionTypeSolver>().getClassLoader());
 		self.classFilter = class_filter;
 		let boot_module_layer: Optional = ModuleLayerHelper::get_boot_module_layer();
 		if boot_module_layer.isPresent() {
@@ -109,11 +109,11 @@ impl ReflectionTypeSolver {
 	}
 
 	pub fn new(jre_only: bool) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		this(if jre_only { self.JRE_ONLY } else { self.ALL_CLASSES });
+		ReflectionTypeSolver::new(if jre_only { self.JRE_ONLY } else { self.ALL_CLASSES });
 	}
 
 	pub fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		this(true);
+		ReflectionTypeSolver::new(true);
 	}
 }
 

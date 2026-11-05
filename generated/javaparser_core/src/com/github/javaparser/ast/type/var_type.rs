@@ -721,11 +721,11 @@ impl crate::com::github::javaparser::ast::r#type::var_type::VarType for VarType 
 
 impl VarType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::var_type::VarType {
-		this(null);
+		VarType::new(null);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::r#type::var_type::VarType {
-		super(token_range);
+		Type::new(token_range);
 		self.custom_initialization();
 	}
 }

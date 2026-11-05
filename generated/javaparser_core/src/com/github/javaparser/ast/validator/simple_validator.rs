@@ -8,7 +8,7 @@ pub struct SimpleValidator<N>;
 
 impl<N> SimpleValidator {
 	pub fn new(r#type: &java::lang::Class, condition: &java::util::function::Predicate, problem_supplier: &java::util::function::BiConsumer) -> crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator {
-		super(r#type, |node, problem_reporter| {
+		SingleNodeTypeValidator::new(r#type, |node, problem_reporter| {
 			if condition.test(node) {
 				problem_supplier.accept(node, problem_reporter);
 			}

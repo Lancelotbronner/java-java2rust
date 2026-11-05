@@ -354,8 +354,10 @@ public class InheritanceTest {
 					fn helper(&self) {}
 				}""");
 	}
-	// A subclass composes its superclass (`struct B { base: A, }`); `super(…)` itself
-	// still has no Rust lowering.
+	// A constructor-delegation statement calls the constructed class's `new`: `this(…)`
+	// names the item's own struct, `super(…)` the declared superclass the subclass also
+	// composes as `base: A`. `super()` of a class with no `extends` clause builds
+	// `java.lang.Object`, which the model never represents, so it prints nothing.
 	@Test
 	public void canConvertConstructorDelegationToRust() {
 		String java = """
@@ -369,11 +371,10 @@ public class InheritanceTest {
 		
 		impl A {
 			fn new() -> crate::A {
-				this(5);
+				A::new(5);
 			}
-		
+
 			fn new(x: i32) -> crate::A {
-				super();
 				self.x = x;
 			}
 		}
@@ -384,7 +385,7 @@ public class InheritanceTest {
 
 		impl B {
 			fn new() -> crate::B {
-				super(3);
+				A::new(3);
 			}
 		}
 		""";

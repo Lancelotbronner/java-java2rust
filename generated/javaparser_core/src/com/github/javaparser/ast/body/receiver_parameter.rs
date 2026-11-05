@@ -661,23 +661,23 @@ impl crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverPara
 
 impl ReceiverParameter {
 	pub fn new() -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, NodeList::new(), ClassOrInterfaceType::new(), Name::new());
+		ReceiverParameter::new(null, NodeList::new(), ClassOrInterfaceType::new(), Name::new());
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, NodeList::new(), r#type, name);
+		ReceiverParameter::new(null, NodeList::new(), r#type, name);
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, NodeList::new(), r#type, Name::new(name));
+		ReceiverParameter::new(null, NodeList::new(), r#type, Name::new(name));
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		this(null, annotations, r#type, name);
+		ReceiverParameter::new(null, annotations, r#type, name);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		super(token_range);
+		Node::new(token_range);
 		self.set_annotations(annotations);
 		self.set_type(r#type);
 		self.set_name(name);

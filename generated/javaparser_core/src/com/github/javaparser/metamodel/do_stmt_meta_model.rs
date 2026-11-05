@@ -15,6 +15,6 @@ pub struct DoStmtMetaModel {
 
 impl DoStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::do_stmt_meta_model::DoStmtMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<DoStmt>(), "DoStmt", "com.github.javaparser.ast.stmt", false, false);
+		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<DoStmt>(), "DoStmt", "com.github.javaparser.ast.stmt", false, false);
 	}
 }

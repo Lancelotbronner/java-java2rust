@@ -304,16 +304,16 @@ impl crate::com::github::javaparser::simple_char_stream::SimpleCharStream for Si
 
 impl SimpleCharStream {
 	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
-		super(startline, startcolumn, buffersize);
+		AbstractCharStream::new(startline, startcolumn, buffersize);
 		self.input_stream = dstream;
 	}
 
 	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
-		this(dstream, startline, startcolumn, self.base.DEFAULT_BUF_SIZE);
+		SimpleCharStream::new(dstream, startline, startcolumn, self.base.DEFAULT_BUF_SIZE);
 	}
 
 	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
-		this(dstream, 1, 1, self.base.DEFAULT_BUF_SIZE);
+		SimpleCharStream::new(dstream, 1, 1, self.base.DEFAULT_BUF_SIZE);
 	}
 }
 

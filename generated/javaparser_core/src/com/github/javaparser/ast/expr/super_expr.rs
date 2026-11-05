@@ -913,15 +913,15 @@ impl crate::com::github::javaparser::ast::expr::super_expr::SuperExpr for SuperE
 
 impl SuperExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
-		this(null, null);
+		SuperExpr::new(null, null);
 	}
 
 	pub fn new(type_name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
-		this(null, type_name);
+		SuperExpr::new(null, type_name);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, type_name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_type_name(type_name);
 		self.custom_initialization();
 	}

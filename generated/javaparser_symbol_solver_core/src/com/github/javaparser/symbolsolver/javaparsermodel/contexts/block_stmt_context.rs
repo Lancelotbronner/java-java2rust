@@ -388,7 +388,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::bl
 
 impl BlockStmtContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::block_stmt_context::BlockStmtContext {
-		super(wrapped_node, type_solver);
+		StatementContext::new(wrapped_node, type_solver);
 	}
 }
 

@@ -416,11 +416,11 @@ impl<O> ReadWriteLockVisitor {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
-		super(builder);
+		LockVisitor::new(builder);
 	}
 
 	fn new(object: O, read_write_lock: &java::util::concurrent::locks::ReadWriteLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
-		super(object, read_write_lock, readWriteLock::readLock, readWriteLock::writeLock);
+		LockVisitor::new(object, read_write_lock, readWriteLock::readLock, readWriteLock::writeLock);
 	}
 }
 
@@ -468,11 +468,11 @@ impl<O> ReentrantLockVisitor {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		super(builder);
+		LockVisitor::new(builder);
 	}
 
 	fn new(object: O, reentrant_lock: &java::util::concurrent::locks::ReentrantLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		super(object, reentrant_lock, || reentrant_lock, || reentrant_lock);
+		LockVisitor::new(object, reentrant_lock, || reentrant_lock, || reentrant_lock);
 	}
 }
 
@@ -519,11 +519,11 @@ impl<O> StampedLockVisitor {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
-		super(builder);
+		LockVisitor::new(builder);
 	}
 
 	fn new(object: O, stamped_lock: &java::util::concurrent::locks::StampedLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
-		super(object, stamped_lock, stampedLock::asReadLock, stampedLock::asWriteLock);
+		LockVisitor::new(object, stamped_lock, stampedLock::asReadLock, stampedLock::asWriteLock);
 	}
 }
 

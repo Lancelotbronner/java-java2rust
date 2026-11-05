@@ -19,7 +19,7 @@ impl LineEndingProcessingProvider {
 	const DEFAULT_BUFFER_SIZE: i32 = 2048;
 
 	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
-		this(self.DEFAULT_BUFFER_SIZE, input);
+		LineEndingProcessingProvider::new(self.DEFAULT_BUFFER_SIZE, input);
 	}
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {

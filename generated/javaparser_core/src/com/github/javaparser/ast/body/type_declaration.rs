@@ -811,19 +811,19 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 
 impl<T> TypeDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
+		TypeDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
+		TypeDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		this(null, modifiers, annotations, name, members);
+		TypeDeclaration::new(null, modifiers, annotations, name, members);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		super(token_range, annotations);
+		BodyDeclaration::new(token_range, annotations);
 		self.set_modifiers(modifiers);
 		self.set_name(name);
 		self.set_members(members);

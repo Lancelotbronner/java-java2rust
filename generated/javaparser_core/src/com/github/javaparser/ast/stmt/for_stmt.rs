@@ -871,15 +871,15 @@ impl crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt for ForStmt {
 
 impl ForStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt {
-		this(null, NodeList::new(), BooleanLiteralExpr::new(), NodeList::new(), ReturnStmt::new());
+		ForStmt::new(null, NodeList::new(), BooleanLiteralExpr::new(), NodeList::new(), ReturnStmt::new());
 	}
 
 	pub fn new(initialization: &crate::com::github::javaparser::ast::node_list::NodeList, compare: &crate::com::github::javaparser::ast::expr::expression::Expression, update: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt {
-		this(null, initialization, compare, update, body);
+		ForStmt::new(null, initialization, compare, update, body);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, initialization: &crate::com::github::javaparser::ast::node_list::NodeList, compare: &crate::com::github::javaparser::ast::expr::expression::Expression, update: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_initialization(initialization);
 		self.set_compare(compare);
 		self.set_update(update);

@@ -870,11 +870,11 @@ impl crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralEx
 
 impl NullLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {
-		this(null);
+		NullLiteralExpr::new(null);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {
-		super(token_range);
+		LiteralExpr::new(token_range);
 		self.custom_initialization();
 	}
 }

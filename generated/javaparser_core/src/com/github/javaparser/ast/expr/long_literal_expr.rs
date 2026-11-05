@@ -958,20 +958,20 @@ impl LongLiteralExpr {
 	pub const MAX_63_BIT_UNSIGNED_VALUE_AS_STRING: java::lang::String = "9223372036854775808L";
 
 	pub fn new() -> crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
-		this(null, "0");
+		LongLiteralExpr::new(null, "0");
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
-		this(null, value);
+		LongLiteralExpr::new(null, value);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
-		super(token_range, value);
+		LiteralStringValueExpr::new(token_range, value);
 		self.custom_initialization();
 	}
 
 	pub fn new(value: i64) -> crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
-		this(null, &String::valueOf(value));
+		LongLiteralExpr::new(null, &String::valueOf(value));
 	}
 }
 

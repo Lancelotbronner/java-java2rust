@@ -16,10 +16,10 @@ pub struct TypeMetaModel {
 
 impl TypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<Type>(), "Type", "com.github.javaparser.ast.type", true, false);
+		NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Type>(), "Type", "com.github.javaparser.ast.type", true, false);
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel {
-		super(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
+		NodeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
 	}
 }

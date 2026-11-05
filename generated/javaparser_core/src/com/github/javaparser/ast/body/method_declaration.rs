@@ -936,27 +936,27 @@ impl crate::com::github::javaparser::ast::body::method_declaration::MethodDeclar
 
 impl MethodDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, NodeList::new(), NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new(), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		MethodDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new(), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, NodeList::new(), NodeList::new(), r#type, SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		MethodDeclaration::new(null, modifiers, NodeList::new(), NodeList::new(), r#type, SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, NodeList::new(), NodeList::new(), r#type, SimpleName::new(name), parameters, NodeList::new(), BlockStmt::new(), null);
+		MethodDeclaration::new(null, modifiers, NodeList::new(), NodeList::new(), r#type, SimpleName::new(name), parameters, NodeList::new(), BlockStmt::new(), null);
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, annotations, type_parameters, r#type, name, parameters, thrown_exceptions, body, null);
+		MethodDeclaration::new(null, modifiers, annotations, type_parameters, r#type, name, parameters, thrown_exceptions, body, null);
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		this(null, modifiers, annotations, type_parameters, r#type, name, parameters, thrown_exceptions, body, receiver_parameter);
+		MethodDeclaration::new(null, modifiers, annotations, type_parameters, r#type, name, parameters, thrown_exceptions, body, receiver_parameter);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
-		super(token_range, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
+		CallableDeclaration::new(token_range, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
 		self.set_type(r#type);
 		self.set_body(body);
 		self.custom_initialization();

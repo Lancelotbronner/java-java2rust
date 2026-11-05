@@ -950,20 +950,20 @@ impl IntegerLiteralExpr {
 	pub const MAX_31_BIT_UNSIGNED_VALUE_AS_LONG: i64 = 2147483648;
 
 	pub fn new() -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		this(null, "0");
+		IntegerLiteralExpr::new(null, "0");
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		this(null, value);
+		IntegerLiteralExpr::new(null, value);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		super(token_range, value);
+		LiteralStringValueExpr::new(token_range, value);
 		self.custom_initialization();
 	}
 
 	pub fn new(value: i32) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		this(null, &String::valueOf(value));
+		IntegerLiteralExpr::new(null, &String::valueOf(value));
 	}
 }
 

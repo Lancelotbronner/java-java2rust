@@ -349,7 +349,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::tr
 
 impl TryWithResourceContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::try_stmt::TryStmt, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::try_with_resource_context::TryWithResourceContext {
-		super(wrapped_node, type_solver);
+		StatementContext::new(wrapped_node, type_solver);
 	}
 }
 

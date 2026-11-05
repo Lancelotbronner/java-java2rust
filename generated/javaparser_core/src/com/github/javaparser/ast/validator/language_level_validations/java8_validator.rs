@@ -14,7 +14,7 @@ pub struct Java8Validator {
 
 impl Java8Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java8_validator::Java8Validator {
-		super();
+		Java7Validator::new();
 		self.replace(self.base.base.base.base.base.base.modifiers_without_default_and_static_interface_methods_and_private_interface_methods, self.modifiers_without_private_interface_methods);
 		self.add(self.default_methods_in_interface);
 		self.remove(self.base.base.base.base.base.base.base.base.no_lambdas)?;

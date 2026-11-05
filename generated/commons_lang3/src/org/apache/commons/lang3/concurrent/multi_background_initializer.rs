@@ -332,7 +332,7 @@ impl MultiBackgroundInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {}
 
 	pub fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
-		super(exec);
+		BackgroundInitializer::new(exec);
 	}
 }
 

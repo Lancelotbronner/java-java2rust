@@ -17,11 +17,11 @@ impl ConcurrentRuntimeException {
 	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {}
 
 	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
-		super(msg, &ConcurrentUtils::checked_exception(cause));
+		RuntimeException::new(msg, &ConcurrentUtils::checked_exception(cause));
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
-		super(&ConcurrentUtils::checked_exception(cause));
+		RuntimeException::new(&ConcurrentUtils::checked_exception(cause));
 	}
 }
 

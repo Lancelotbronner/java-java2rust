@@ -10,15 +10,15 @@ impl SerializationException {
 	pub fn new() -> crate::org::apache::commons::lang3::serialization_exception::SerializationException {}
 
 	pub fn new(msg: &java::lang::String) -> crate::org::apache::commons::lang3::serialization_exception::SerializationException {
-		super(msg);
+		RuntimeException::new(msg);
 	}
 
 	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::serialization_exception::SerializationException {
-		super(msg, cause);
+		RuntimeException::new(msg, cause);
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::serialization_exception::SerializationException {
-		super(cause);
+		RuntimeException::new(cause);
 	}
 }
 

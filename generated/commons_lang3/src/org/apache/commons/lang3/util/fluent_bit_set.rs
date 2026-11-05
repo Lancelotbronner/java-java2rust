@@ -16,7 +16,7 @@ impl FluentBitSet {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
-		this(BitSet::new());
+		FluentBitSet::new(BitSet::new());
 	}
 
 	pub fn new(set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
@@ -24,7 +24,7 @@ impl FluentBitSet {
 	}
 
 	pub fn new(nbits: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
-		this(BitSet::new(nbits));
+		FluentBitSet::new(BitSet::new(nbits));
 	}
 
 	/// Performs a logical <strong>AND</strong> of this target bit set with the argument bit set. This bit set is modified so that each

@@ -16,6 +16,6 @@ pub struct RecordPatternExprMetaModel {
 
 impl RecordPatternExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::record_pattern_expr_meta_model::RecordPatternExprMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<RecordPatternExpr>(), "RecordPatternExpr", "com.github.javaparser.ast.expr", false, false);
+		PatternExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<RecordPatternExpr>(), "RecordPatternExpr", "com.github.javaparser.ast.expr", false, false);
 	}
 }

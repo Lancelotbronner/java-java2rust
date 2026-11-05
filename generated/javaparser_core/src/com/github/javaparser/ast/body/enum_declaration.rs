@@ -828,19 +828,19 @@ impl crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaratio
 
 impl EnumDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		this(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		EnumDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		this(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new());
+		EnumDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new());
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, entries: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		this(null, modifiers, annotations, name, implemented_types, entries, members);
+		EnumDeclaration::new(null, modifiers, annotations, name, implemented_types, entries, members);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, entries: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		super(token_range, modifiers, annotations, name, members);
+		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
 		self.set_implemented_types(implemented_types);
 		self.set_entries(entries);
 		self.custom_initialization();

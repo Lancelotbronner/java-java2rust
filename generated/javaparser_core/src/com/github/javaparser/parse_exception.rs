@@ -37,22 +37,22 @@ impl ParseException {
 	const EOL: java::lang::String = "\n";
 
 	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> crate::com::github::javaparser::parse_exception::ParseException {
-		this(current_token_val, expected_token_sequences_val, token_image_val, null);
+		ParseException::new(current_token_val, expected_token_sequences_val, token_image_val, null);
 	}
 
 	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
-		super(&crate::com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name));
+		Exception::new(&crate::com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name));
 		self.current_token = current_token_val;
 		self.expected_token_sequences = expected_token_sequences_val;
 		self.token_image = token_image_val;
 	}
 
 	pub fn new() -> crate::com::github::javaparser::parse_exception::ParseException {
-		super();
+		Exception::new();
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
-		super(message);
+		Exception::new(message);
 	}
 
 	/// The following constructors are for use by you for whatever

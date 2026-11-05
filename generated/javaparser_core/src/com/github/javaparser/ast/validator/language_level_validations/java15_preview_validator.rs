@@ -4,7 +4,7 @@ pub struct Java15PreviewValidator;
 
 impl Java15PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java15_preview_validator::Java15PreviewValidator {
-		super();
+		Java15Validator::new();
 		// Incubator
 		// No new incubator language features added within Java 15
 		// Preview

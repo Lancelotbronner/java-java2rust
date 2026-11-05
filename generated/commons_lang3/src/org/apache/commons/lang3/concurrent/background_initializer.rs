@@ -384,7 +384,7 @@ impl<T> BackgroundInitializer {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
-		this(null);
+		BackgroundInitializer::new(null);
 	}
 
 	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
@@ -392,7 +392,7 @@ impl<T> BackgroundInitializer {
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
-		super(initializer, closer);
+		AbstractConcurrentInitializer::new(initializer, closer);
 		self.set_external_executor(exec)?;
 	}
 }

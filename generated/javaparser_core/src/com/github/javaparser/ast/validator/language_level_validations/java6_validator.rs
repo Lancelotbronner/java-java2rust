@@ -5,7 +5,7 @@ pub struct Java6Validator {
 
 impl Java6Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java6_validator::Java6Validator {
-		super();
+		Java5Validator::new();
 	}
 }
 

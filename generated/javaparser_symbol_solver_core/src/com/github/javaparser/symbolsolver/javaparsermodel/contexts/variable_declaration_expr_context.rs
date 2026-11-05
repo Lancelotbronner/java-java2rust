@@ -296,7 +296,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::va
 
 impl VariableDeclarationExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::variable_declaration_expr_context::VariableDeclarationExprContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

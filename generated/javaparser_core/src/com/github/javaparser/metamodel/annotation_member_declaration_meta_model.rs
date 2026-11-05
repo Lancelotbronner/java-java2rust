@@ -17,6 +17,6 @@ pub struct AnnotationMemberDeclarationMetaModel {
 
 impl AnnotationMemberDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel {
-		super(super_base_node_meta_model, java::lang::class_of::<AnnotationMemberDeclaration>(), "AnnotationMemberDeclaration", "com.github.javaparser.ast.body", false, false);
+		BodyDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AnnotationMemberDeclaration>(), "AnnotationMemberDeclaration", "com.github.javaparser.ast.body", false, false);
 	}
 }

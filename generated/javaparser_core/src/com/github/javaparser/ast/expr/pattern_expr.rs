@@ -896,7 +896,7 @@ impl PatternExpr {
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
-		super(token_range);
+		ComponentPatternExpr::new(token_range);
 		self.set_type(r#type);
 		self.custom_initialization();
 	}

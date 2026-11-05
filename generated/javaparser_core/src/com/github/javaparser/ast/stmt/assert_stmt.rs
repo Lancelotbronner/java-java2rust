@@ -766,19 +766,19 @@ impl crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt for Asse
 
 impl AssertStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		this(null, BooleanLiteralExpr::new(), null);
+		AssertStmt::new(null, BooleanLiteralExpr::new(), null);
 	}
 
 	pub fn new(check: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		this(null, check, null);
+		AssertStmt::new(null, check, null);
 	}
 
 	pub fn new(check: &crate::com::github::javaparser::ast::expr::expression::Expression, message: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		this(null, check, message);
+		AssertStmt::new(null, check, message);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, check: &crate::com::github::javaparser::ast::expr::expression::Expression, message: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_check(check);
 		self.set_message(message);
 		self.custom_initialization();

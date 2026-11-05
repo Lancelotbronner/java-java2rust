@@ -252,7 +252,7 @@ impl DoubleRange {
 	}
 
 	fn new(number1: &java::lang::Double, number2: &java::lang::Double) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
-		super(number1, number2, null);
+		NumberRange::new(number1, number2, null);
 	}
 }
 

@@ -683,15 +683,15 @@ impl crate::com::github::javaparser::ast::modules::module_opens_directive::Modul
 
 impl ModuleOpensDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		this(null, Name::new(), NodeList::new());
+		ModuleOpensDirective::new(null, Name::new(), NodeList::new());
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, module_names: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		this(null, name, module_names);
+		ModuleOpensDirective::new(null, name, module_names);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, module_names: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		super(token_range);
+		ModuleDirective::new(token_range);
 		self.set_name(name);
 		self.set_module_names(module_names);
 		self.custom_initialization();

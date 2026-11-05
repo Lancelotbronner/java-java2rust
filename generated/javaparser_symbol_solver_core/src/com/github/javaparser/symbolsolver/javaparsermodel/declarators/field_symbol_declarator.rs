@@ -27,7 +27,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 
 impl FieldSymbolDeclarator {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::field_symbol_declarator::FieldSymbolDeclarator {
-		super(wrapped_node, type_solver);
+		AbstractSymbolDeclarator::new(wrapped_node, type_solver);
 	}
 }
 

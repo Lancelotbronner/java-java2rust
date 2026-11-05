@@ -1029,19 +1029,19 @@ impl crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr
 
 impl InstanceOfExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		this(null, NameExpr::new(), ClassOrInterfaceType::new(), null);
+		InstanceOfExpr::new(null, NameExpr::new(), ClassOrInterfaceType::new(), null);
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		this(null, expression, r#type, null);
+		InstanceOfExpr::new(null, expression, r#type, null);
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, pattern: &crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		this(null, expression, r#type, pattern);
+		InstanceOfExpr::new(null, expression, r#type, pattern);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, pattern: &crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_expression(expression);
 		self.set_type(r#type);
 		self.set_pattern(pattern);

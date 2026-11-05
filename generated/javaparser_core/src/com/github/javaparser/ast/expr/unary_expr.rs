@@ -919,15 +919,15 @@ impl crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr for UnaryE
 
 impl UnaryExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
-		this(null, IntegerLiteralExpr::new(), Operator::POSTFIX_INCREMENT);
+		UnaryExpr::new(null, IntegerLiteralExpr::new(), Operator::POSTFIX_INCREMENT);
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
-		this(null, expression, operator);
+		UnaryExpr::new(null, expression, operator);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_expression(expression);
 		self.set_operator(operator);
 		self.custom_initialization();

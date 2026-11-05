@@ -12,7 +12,7 @@ pub struct Java11Validator {
 
 impl Java11Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator {
-		super();
+		Java10Validator::new();
 		{
 			/* 
 	             * Java 10 released local variable type inference in for and try-with (JEP286).

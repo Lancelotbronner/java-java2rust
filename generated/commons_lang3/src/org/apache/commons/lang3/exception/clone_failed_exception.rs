@@ -7,15 +7,15 @@ impl CloneFailedException {
 	const serialVersionUID: i64 = 20091223;
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
-		super(message);
+		RuntimeException::new(message);
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
-		super(message, cause);
+		RuntimeException::new(message, cause);
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::clone_failed_exception::CloneFailedException {
-		super(cause);
+		RuntimeException::new(cause);
 	}
 }
 

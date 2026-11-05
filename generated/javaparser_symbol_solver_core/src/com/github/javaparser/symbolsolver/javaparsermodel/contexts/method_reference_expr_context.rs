@@ -450,7 +450,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 
 impl MethodReferenceExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::method_reference_expr_context::MethodReferenceExprContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

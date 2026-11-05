@@ -920,20 +920,20 @@ impl crate::com::github::javaparser::ast::expr::name_expr::NameExpr for NameExpr
 
 impl NameExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		this(null, SimpleName::new());
+		NameExpr::new(null, SimpleName::new());
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		this(null, SimpleName::new(name));
+		NameExpr::new(null, SimpleName::new(name));
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		this(&name.get_token_range().orElse(null), name);
+		NameExpr::new(&name.get_token_range().orElse(null), name);
 		self.set_range(&name.get_range().orElse(null));
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_name(name);
 		self.custom_initialization();
 	}

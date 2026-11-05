@@ -898,20 +898,20 @@ impl crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiter
 
 impl DoubleLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		this(null, "0");
+		DoubleLiteralExpr::new(null, "0");
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		this(null, value);
+		DoubleLiteralExpr::new(null, value);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		super(token_range, value);
+		LiteralStringValueExpr::new(token_range, value);
 		self.custom_initialization();
 	}
 
 	pub fn new(value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		this(null, &String::valueOf(value));
+		DoubleLiteralExpr::new(null, &String::valueOf(value));
 	}
 }
 

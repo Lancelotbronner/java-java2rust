@@ -906,15 +906,15 @@ impl crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr 
 
 impl AnnotationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		this(null, Name::new());
+		AnnotationExpr::new(null, Name::new());
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		this(null, name);
+		AnnotationExpr::new(null, name);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_name(name);
 		self.custom_initialization();
 	}

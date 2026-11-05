@@ -72,17 +72,17 @@ impl ContextedRuntimeException {
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		super(message);
+		RuntimeException::new(message);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		super(message, cause);
+		RuntimeException::new(message, cause);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, context: &mut crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		super(message, cause);
+		RuntimeException::new(message, cause);
 		if context == null {
 			context = DefaultExceptionContext::new();
 		}
@@ -90,7 +90,7 @@ impl ContextedRuntimeException {
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		super(cause);
+		RuntimeException::new(cause);
 		self.exception_context = DefaultExceptionContext::new();
 	}
 

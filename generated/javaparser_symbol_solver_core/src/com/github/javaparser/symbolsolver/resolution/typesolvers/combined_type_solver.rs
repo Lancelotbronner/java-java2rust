@@ -19,19 +19,19 @@ pub struct CombinedTypeSolver {
 
 impl CombinedTypeSolver {
 	pub fn new(elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		this(&Arrays::asList(elements));
+		CombinedTypeSolver::new(&Arrays::asList(elements));
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		this(exception_handler, &Arrays::asList(elements));
+		CombinedTypeSolver::new(exception_handler, &Arrays::asList(elements));
 	}
 
 	pub fn new(elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		this(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_NONE, elements);
+		CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_NONE, elements);
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		this(exception_handler, elements, &InMemoryCache::create());
+		CombinedTypeSolver::new(exception_handler, elements, &InMemoryCache::create());
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable, type_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {

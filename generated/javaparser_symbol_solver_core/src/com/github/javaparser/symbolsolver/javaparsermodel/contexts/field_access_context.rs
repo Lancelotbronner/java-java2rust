@@ -347,7 +347,7 @@ impl FieldAccessContext {
 	const ARRAY_LENGTH_FIELD_NAME: java::lang::String = "length";
 
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::field_access_context::FieldAccessContext {
-		super(wrapped_node, type_solver);
+		ExpressionContext::new(wrapped_node, type_solver);
 	}
 }
 

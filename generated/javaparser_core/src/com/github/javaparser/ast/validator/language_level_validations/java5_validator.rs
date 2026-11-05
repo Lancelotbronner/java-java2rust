@@ -23,7 +23,7 @@ pub struct Java5Validator {
 
 impl Java5Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java5_validator::Java5Validator {
-		super();
+		Java1_4Validator::new();
 		self.replace(self.base.base.base.base.base.no_generics, self.generics_without_diamond_operator);
 		self.add(self.no_primitive_generic_arguments);
 		self.add(self.enum_not_allowed);

@@ -685,11 +685,11 @@ impl crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType for 
 
 impl UnknownType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType {
-		this(null);
+		UnknownType::new(null);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType {
-		super(token_range);
+		Type::new(token_range);
 		self.custom_initialization();
 	}
 }

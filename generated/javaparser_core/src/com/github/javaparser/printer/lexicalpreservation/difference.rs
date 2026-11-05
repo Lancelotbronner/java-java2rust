@@ -928,7 +928,7 @@ struct EnforcingIndentationContext {
 
 impl EnforcingIndentationContext {
 	pub fn new(start: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
-		this(start, 0);
+		EnforcingIndentationContext::new(start, 0);
 	}
 
 	pub fn new(start: i32, extra_characters: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {

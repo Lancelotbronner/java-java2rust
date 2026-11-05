@@ -15,7 +15,7 @@ pub struct AbstractConcurrentInitializer<T, E: java::lang::Exception> {
 
 impl<T, E: java::lang::Exception> AbstractConcurrentInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
-		this(&FailableSupplier::nul(), &FailableConsumer::nop());
+		AbstractConcurrentInitializer::new(&FailableSupplier::nul(), &FailableConsumer::nop());
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {

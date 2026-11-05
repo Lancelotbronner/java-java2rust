@@ -917,15 +917,15 @@ impl crate::com::github::javaparser::ast::expr::single_member_annotation_expr::S
 
 impl SingleMemberAnnotationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
-		this(null, Name::new(), StringLiteralExpr::new());
+		SingleMemberAnnotationExpr::new(null, Name::new(), StringLiteralExpr::new());
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, member_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
-		this(null, name, member_value);
+		SingleMemberAnnotationExpr::new(null, name, member_value);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, member_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
-		super(token_range, name);
+		AnnotationExpr::new(token_range, name);
 		self.set_member_value(member_value);
 		self.custom_initialization();
 	}

@@ -697,11 +697,11 @@ impl crate::com::github::javaparser::ast::r#type::intersection_type::Intersectio
 
 impl IntersectionType {
 	pub fn new(elements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType {
-		this(null, elements);
+		IntersectionType::new(null, elements);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, elements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType {
-		super(token_range);
+		Type::new(token_range);
 		self.set_elements(elements);
 		self.custom_initialization();
 	}

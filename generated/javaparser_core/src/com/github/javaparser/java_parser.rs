@@ -37,7 +37,7 @@ pub struct JavaParser {
 
 impl JavaParser {
 	pub fn new() -> crate::com::github::javaparser::java_parser::JavaParser {
-		this(ParserConfiguration::new());
+		JavaParser::new(ParserConfiguration::new());
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::java_parser::JavaParser {

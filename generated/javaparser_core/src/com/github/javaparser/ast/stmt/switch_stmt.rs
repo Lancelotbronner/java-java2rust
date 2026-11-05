@@ -789,15 +789,15 @@ impl crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt for Swit
 
 impl SwitchStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		this(null, NameExpr::new(), NodeList::new());
+		SwitchStmt::new(null, NameExpr::new(), NodeList::new());
 	}
 
 	pub fn new(selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		this(null, selector, entries);
+		SwitchStmt::new(null, selector, entries);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_selector(selector);
 		self.set_entries(entries);
 		self.custom_initialization();

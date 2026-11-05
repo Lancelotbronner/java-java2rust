@@ -6,7 +6,7 @@ pub struct Java16Validator {
 
 impl Java16Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java16_validator::Java16Validator {
-		super();
+		Java15Validator::new();
 		// Released Language Features
 		// Pattern Matching for instanceof released within Java 16 - https://openjdk.java.net/jeps/305
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_pattern_matching_instance_of)?;

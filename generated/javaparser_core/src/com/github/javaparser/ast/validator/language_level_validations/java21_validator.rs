@@ -6,7 +6,7 @@ pub struct Java21Validator {
 
 impl Java21Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java21_validator::Java21Validator {
-		super();
+		Java20Validator::new();
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_null_default)?;
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_patterns)?;
 		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_record_patterns)?;

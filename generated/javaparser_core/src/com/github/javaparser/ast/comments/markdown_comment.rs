@@ -733,15 +733,15 @@ impl crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownCo
 
 impl MarkdownComment {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
-		this(null, "empty");
+		MarkdownComment::new(null, "empty");
 	}
 
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
-		this(null, content);
+		MarkdownComment::new(null, content);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment {
-		super(token_range, content);
+		JavadocComment::new(token_range, content);
 		self.custom_initialization();
 	}
 }

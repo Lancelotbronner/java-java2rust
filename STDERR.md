@@ -292,6 +292,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the class-literal fix (`X.class` -> `java::lang::class_of::<T>()`) | 1,345 | 1,012 | 46 |
 | the JDK type-argument fix (a JDK type printed from source syntax drops its `<…>`) | 1,340 | 1,007 | 46 |
 | the catch-arm guard (`Err(e @ T)` -> `Err(e) if java::lang::instance_of::<T>(e) =>`) | 1,333 | 1,000 | 46 |
+| the constructor-delegation fix (a `this(args)`/`super(args)` statement -> `<class>::new(args)`) | 1,348 | 1,015 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -303,6 +304,8 @@ The receiver row is the opposite sign: `array_utils.rs` gains 16 `ArrayUtils::cl
 	and no added line still carries an empty-receiver call.
 
 The increment row is print-only: an increment whose value is read prints as a Rust block expression instead of a compound assignment, so all 183 `/* check: UnaryExpr */` review tags disappear (34 files -> 0; 150 of the sites postfix, 33 prefix). The log drops four lines (1,004 -> 1,000) - the band's own churn, with no family appearing that was previously empty - and `array_utils.rs` keeps its 46 `ArrayUtils::clone(` paths. Its `generated/` diff is 45 files, 314 insertions / 301 deletions; the `)?` error-propagation marker count is the same on both trees (11,124), so the pairs inside it that differ only by a trailing `?` are the diff algorithm aligning similar lines, not a change in error propagation.
+
+The constructor-delegation row is print-only, and it is the first row that needs two runs before it can be read at all: replacing 881 `this(…)`/`super(…` statements with 879 `<Name>::new(…` calls adds no report, yet the log measured 1,333 -> **1,348** on that run. The same code re-ran at **1,341**, the whole difference inside the ambiguous-overload pair (`Cannot resolve this call of` 1,000 -> 1,015 -> 1,008, "several overloads match" 233 -> 248 -> 241) with `Cannot analyze this constructor` flat at 15 - the band, not the fix. Two sites printed nothing rather than a call: `PositionMapping` (source line 312) and `LineCounter` (source line 507) in `unicode_escape_processing_provider.rs`, whose classes carry no `extends` clause, so their `super()` builds `java.lang.Object`. The fallback comment is dead in this corpus: 0 lines are the bare node name, while the 158 lines spelling `ExplicitConstructorInvocationStmt` are javaparser's own signatures, `use` lines and this repo's two new helpers. `array_utils.rs` keeps its 46 `ArrayUtils::clone(`, and `super.` stays exactly where it was - 1,120 lines in 148 files, unchanged on both trees, because that family is a qualified receiver, not a delegation statement.
 
 A comment — a semantics-free change to the corpus's own sources — moves the log by eleven lines and adds seven
 unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a
@@ -598,4 +601,13 @@ is the arm loop in `visit(TryStmt)`.
   same arm compiles with a `Copy` payload handle (only `unused variable` warnings). The model already prints class
   values as references (`fn log(&self, t: &java::lang::Throwable)`), so the assumed `java` crate is taken to hand out
   `Copy`/reference-like exception handles; nothing here works that assumption around.
+
+### A constructor-delegation statement printed `this(…)` or `super(…)` (resolved 2026-11-05)
+
+- NEXT pointed at `RustVisitor.visit(ExplicitConstructorInvocationStmt)` "line 486"; the visit was at **517**, and it printed the Java node verbatim inside a block comment only when the printer had no name to use - both delegation forms reached it through a different route and printed `this(args);` / `super(args);` straight out.
+- Neither name exists in Rust: `super` is a keyword (measured: `super(3);` -> `error[E0433]: too many leading 'super' keywords within 'crate'`) and `this` is never declared - the model's `fn new` takes no `self`, per the constructor rule. So the callee is the class being constructed, named bare exactly as every other construction in the model (`ArrayList::new()`): `this(args)` -> `<RustItem.name>::new(args)`, `super(args)` -> the declared superclass from `ClassOrInterfaceDeclaration.getExtendedTypes().get(0)` (3.28.2 has no `getSuperClass`/`getFirstSuperclass`, and `ClassOrInterfaceType` has no `getSimpleName()` - `getName().asString()`), type arguments kept through `printTypeArgs`.
+- Corpus: all 881 statement lines (438 `this(…`, 443 `super(…`, 418 files) became calls or disappeared - 879 `<Name>::new(` lines, 2 Object-supers dropped; `grep -rInE '^[[:space:]]*(this|super)\(' generated --include='*.rs'` returns nothing. The example NEXT gave, `rust_package.rs:325`, now reads `RustItem::new(name, module, visibility, null, null, null);`.
+- The 7 stderr lines NEXT quoted, `Cannot analyze this constructor: 'CtClass' …`, are a different family and stayed at 15 lines before and after: that report comes from `ConstructorInfo.render` needing a resolved declaring type, and delegation printing is downstream of it. Constructor *bodies* still assemble their value through `self` (`ConstructorInfo.render`'s TODO) and `super.<method>(…)` still prints the literal `super` (`RustVisitor.visit(SuperExpr)`, 1,120 lines / 148 files) - both open work, now NEXT items.
+- Tests: `SuperThisTest.canPrintConstructorDelegationAsANewCall` (new; pins `RuntimeException::new(message)` from a `super(message)` in a class extending a JDK exception, next to the `self.hashCode()` line the model still prints) and `InheritanceTest.canConvertConstructorDelegationToRust` (re-pinned: `A::new(5)`, a dropped `super()`, `A::new(3)`); `cli.Main tests tests` 158 -> **159 valid / 4 invalid**, the 4 unchanged `PatternSwitchTest` previews.
+
 

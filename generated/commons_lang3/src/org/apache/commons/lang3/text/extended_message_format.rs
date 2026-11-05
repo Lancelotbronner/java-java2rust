@@ -63,22 +63,22 @@ impl ExtendedMessageFormat {
 	const QUOTE: u16 = '\'';
 
 	pub fn new(pattern: &java::lang::String) -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
-		this(pattern, &Locale::getDefault());
+		ExtendedMessageFormat::new(pattern, &Locale::getDefault());
 	}
 
 	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
-		this(pattern, locale, null);
+		ExtendedMessageFormat::new(pattern, locale, null);
 	}
 
 	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale, registry: &java::util::Map) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
-		super(self.EMPTY_PATTERN);
+		MessageFormat::new(self.EMPTY_PATTERN);
 		self.setLocale(&LocaleUtils::to_locale(locale));
 		self.registry = registry;
 		self.apply_pattern(pattern)?;
 	}
 
 	pub fn new(pattern: &java::lang::String, registry: &java::util::Map) -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
-		this(pattern, &Locale::getDefault(), registry);
+		ExtendedMessageFormat::new(pattern, &Locale::getDefault(), registry);
 	}
 
 	/// Consume a quoted string, adding it to {@code appendTo} if

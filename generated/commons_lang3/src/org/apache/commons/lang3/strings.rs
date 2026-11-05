@@ -1053,7 +1053,7 @@ struct CiStrings;
 
 impl CiStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CiStrings {
-		super(true, null_is_less);
+		Strings::new(true, null_is_less);
 	}
 
 	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {
@@ -1160,7 +1160,7 @@ struct CsStrings;
 
 impl CsStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CsStrings {
-		super(false, null_is_less);
+		Strings::new(false, null_is_less);
 	}
 
 	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {

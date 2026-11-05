@@ -27,11 +27,11 @@ impl MethodUsage {
 	}
 
 	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
-		this(declaration, param_types, return_type, &declaration.get_specified_exceptions(), &ResolvedTypeParametersMap::empty());
+		MethodUsage::new(declaration, param_types, return_type, &declaration.get_specified_exceptions(), &ResolvedTypeParametersMap::empty());
 	}
 
 	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
-		this(declaration, param_types, return_type, exception_types, &ResolvedTypeParametersMap::empty());
+		MethodUsage::new(declaration, param_types, return_type, exception_types, &ResolvedTypeParametersMap::empty());
 	}
 
 	fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {

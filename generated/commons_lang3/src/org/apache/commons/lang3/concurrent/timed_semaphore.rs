@@ -126,11 +126,11 @@ impl TimedSemaphore {
 	}
 
 	pub fn new(time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
-		this(null, time_period, time_unit, limit);
+		TimedSemaphore::new(null, time_period, time_unit, limit);
 	}
 
 	pub fn new(service: &java::util::concurrent::ScheduledExecutorService, time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
-		this(&crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
+		TimedSemaphore::new(&crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
 	}
 
 	/// A future object representing the timer task.

@@ -1078,11 +1078,11 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for Expre
 
 impl Expression {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::expression::Expression {
-		this(null);
+		Expression::new(null);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::expression::Expression {
-		super(token_range);
+		Node::new(token_range);
 		self.custom_initialization();
 	}
 }

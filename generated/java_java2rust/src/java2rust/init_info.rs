@@ -44,7 +44,7 @@ impl crate::java2rust::init_info::InitInfo for InitInfo {
 
 impl InitInfo {
 	pub fn new(item: &crate::java2rust::rust_item::RustItem, java: &javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> crate::java2rust::init_info::InitInfo {
-		super(item, &crate::java2rust::init_info::InitInfo::id(java), "init", crate::java2rust::rust_visibility::RustVisibility::INFERRED, crate::java2rust::rust_params::RustParams::EMPTY);
+		FunctionInfo::new(item, &crate::java2rust::init_info::InitInfo::id(java), "init", crate::java2rust::rust_visibility::RustVisibility::INFERRED, crate::java2rust::rust_params::RustParams::EMPTY);
 		self.java = java;
 	}
 

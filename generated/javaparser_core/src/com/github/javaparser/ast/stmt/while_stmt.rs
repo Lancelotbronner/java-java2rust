@@ -751,15 +751,15 @@ impl crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt for WhileS
 
 impl WhileStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		this(null, BooleanLiteralExpr::new(), ReturnStmt::new());
+		WhileStmt::new(null, BooleanLiteralExpr::new(), ReturnStmt::new());
 	}
 
 	pub fn new(condition: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		this(null, condition, body);
+		WhileStmt::new(null, condition, body);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, condition: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_condition(condition);
 		self.set_body(body);
 		self.custom_initialization();

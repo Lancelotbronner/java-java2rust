@@ -61,7 +61,7 @@ impl CalendarUtils {
 	}
 
 	pub fn new(calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
-		this(calendar, &Locale::getDefault());
+		CalendarUtils::new(calendar, &Locale::getDefault());
 	}
 
 	fn new(calendar: &java::util::Calendar, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {

@@ -4,7 +4,7 @@ pub struct Java17PreviewValidator;
 
 impl Java17PreviewValidator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java17_preview_validator::Java17PreviewValidator {
-		super();
+		Java17Validator::new();
 	// Incubator
 	// No new incubator language features added in Java 17
 	// Preview

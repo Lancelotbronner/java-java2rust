@@ -11,7 +11,7 @@ pub struct Java10Validator {
 
 impl Java10Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator {
-		super();
+		Java9Validator::new();
 		// Released Language Features
 		{
 			/* 

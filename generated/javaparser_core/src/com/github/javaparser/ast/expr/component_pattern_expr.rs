@@ -901,7 +901,7 @@ impl ComponentPatternExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.custom_initialization();
 	}
 }

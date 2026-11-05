@@ -71,7 +71,7 @@ impl UncheckedFutureImpl for UncheckedFutureImpl {
 
 impl<V> UncheckedFutureImpl {
 	fn new(future: &java::util::concurrent::Future) -> crate::org::apache::commons::lang3::concurrent::unchecked_future_impl::UncheckedFutureImpl {
-		super(future);
+		AbstractFutureProxy::new(future);
 	}
 }
 

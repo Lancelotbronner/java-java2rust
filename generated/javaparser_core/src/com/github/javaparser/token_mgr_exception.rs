@@ -118,12 +118,12 @@ impl TokenMgrException {
 	pub fn new() -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {}
 
 	pub fn new(message: &java::lang::String, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
-		super(message);
+		RuntimeException::new(message);
 		self.error_code = reason;
 	}
 
 	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
-		this(&crate::com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
+		TokenMgrException::new(&crate::com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
 	}
 }
 

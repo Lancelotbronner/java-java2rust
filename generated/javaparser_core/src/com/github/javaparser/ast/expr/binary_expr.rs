@@ -936,15 +936,15 @@ impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for Bina
 
 impl BinaryExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		this(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), Operator::EQUALS);
+		BinaryExpr::new(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), Operator::EQUALS);
 	}
 
 	pub fn new(left: &crate::com::github::javaparser::ast::expr::expression::Expression, right: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		this(null, left, right, operator);
+		BinaryExpr::new(null, left, right, operator);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, left: &crate::com::github::javaparser::ast::expr::expression::Expression, right: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		super(token_range);
+		Expression::new(token_range);
 		self.set_left(left);
 		self.set_right(right);
 		self.set_operator(operator);

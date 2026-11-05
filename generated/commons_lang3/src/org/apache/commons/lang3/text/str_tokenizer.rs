@@ -175,27 +175,27 @@ impl StrTokenizer {
 	}
 
 	pub fn new(input: &[u16], delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input);
+		StrTokenizer::new(input);
 		self.set_delimiter_char(delim);
 	}
 
 	pub fn new(input: &[u16], delim: u16, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input, delim);
+		StrTokenizer::new(input, delim);
 		self.set_quote_char(quote);
 	}
 
 	pub fn new(input: &[u16], delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input);
+		StrTokenizer::new(input);
 		self.set_delimiter_string(delim);
 	}
 
 	pub fn new(input: &[u16], delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input);
+		StrTokenizer::new(input);
 		self.set_delimiter_matcher(delim);
 	}
 
 	pub fn new(input: &[u16], delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input, delim);
+		StrTokenizer::new(input, delim);
 		self.set_quote_matcher(quote);
 	}
 
@@ -208,27 +208,27 @@ impl StrTokenizer {
 	}
 
 	pub fn new(input: &java::lang::String, delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input);
+		StrTokenizer::new(input);
 		self.set_delimiter_char(delim);
 	}
 
 	pub fn new(input: &java::lang::String, delim: u16, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input, delim);
+		StrTokenizer::new(input, delim);
 		self.set_quote_char(quote);
 	}
 
 	pub fn new(input: &java::lang::String, delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input);
+		StrTokenizer::new(input);
 		self.set_delimiter_string(delim);
 	}
 
 	pub fn new(input: &java::lang::String, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input);
+		StrTokenizer::new(input);
 		self.set_delimiter_matcher(delim);
 	}
 
 	pub fn new(input: &java::lang::String, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		this(input, delim);
+		StrTokenizer::new(input, delim);
 		self.set_quote_matcher(quote);
 	}
 

@@ -810,15 +810,15 @@ impl crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt for IfStmt {
 
 impl IfStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt {
-		this(null, BooleanLiteralExpr::new(), ReturnStmt::new(), null);
+		IfStmt::new(null, BooleanLiteralExpr::new(), ReturnStmt::new(), null);
 	}
 
 	pub fn new(condition: &crate::com::github::javaparser::ast::expr::expression::Expression, then_stmt: &crate::com::github::javaparser::ast::stmt::statement::Statement, else_stmt: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt {
-		this(null, condition, then_stmt, else_stmt);
+		IfStmt::new(null, condition, then_stmt, else_stmt);
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, condition: &crate::com::github::javaparser::ast::expr::expression::Expression, then_stmt: &crate::com::github::javaparser::ast::stmt::statement::Statement, else_stmt: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::if_stmt::IfStmt {
-		super(token_range);
+		Statement::new(token_range);
 		self.set_condition(condition);
 		self.set_then_stmt(then_stmt);
 		self.set_else_stmt(else_stmt);

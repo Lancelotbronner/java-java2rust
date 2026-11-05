@@ -25,7 +25,7 @@ impl UnicodeEscapeProcessingProvider {
 	const EOF: i32 = -1;
 
 	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
-		this(2048, input);
+		UnicodeEscapeProcessingProvider::new(2048, input);
 	}
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
@@ -250,9 +250,7 @@ pub struct PositionMapping {
 }
 
 impl PositionMapping {
-	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
-		super();
-	}
+	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {}
 
 	/// Whether this is the identity transformation.
 	pub fn is_empty(&self) -> bool {
@@ -321,7 +319,7 @@ struct DeltaInfo {
 
 impl DeltaInfo {
 	pub fn new(line: i32, column: i32, line_delta: i32, column_delta: i32) -> crate::com::github::javaparser::unicode_escape_processing_provider::DeltaInfo {
-		super(line, column);
+		Position::new(line, column);
 		self._lineDelta = line_delta;
 		self._columnDelta = column_delta;
 	}
@@ -384,9 +382,7 @@ pub struct LineCounter {
 }
 
 impl LineCounter {
-	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
-		super();
-	}
+	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {}
 
 	/// The line of the currently processed input character.
 	pub fn get_line(&self) -> i32 {
