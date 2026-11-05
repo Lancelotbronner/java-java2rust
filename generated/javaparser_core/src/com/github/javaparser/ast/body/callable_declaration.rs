@@ -15,7 +15,7 @@ use crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
 use crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::OptionalProperty;
+use crate::com::github::javaparser::metamodel::optional_property::OptionalProperty;
 use java::util::List;
 use java::util::Optional;
 use java::util::function::Consumer;

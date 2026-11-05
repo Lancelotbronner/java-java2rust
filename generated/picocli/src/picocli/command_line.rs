@@ -133,10 +133,6 @@ pub struct CommandLine {
 impl CommandLine {
 	pub const VERSION: java::lang::String = "4.7.7";
 
-	pub const NULL_VALUE: java::lang::String = crate::picocli::command_line::ArgSpec::NULL_VALUE;
-
-	pub const NULL_VALUE: java::lang::String = crate::picocli::command_line::ArgSpec::NULL_VALUE;
-
 	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
 		let mut self_ = CommandLine::new(command, DefaultFactory::new());
 		self_
@@ -4149,11 +4145,411 @@ pub enum ScopeType {
 	Inherit
 }
 
+/// <p>
+/// Annotate fields in your class with {@code @Option} and picocli will initialize these fields when matching
+/// arguments are specified on the command line. In the case of command methods (annotated with {@code @Command}),
+/// command options can be defined by annotating method parameters with {@code @Option}.
+/// </p><p>
+/// Command class example:
+/// </p>
+/// <pre>
+/// import static picocli.CommandLine.*;
+/// public class MyClass {
+/// &#064;Parameters(description = "Any number of input files")
+/// private List&lt;File&gt; files = new ArrayList&lt;File&gt;();
+/// &#064;Option(names = { "-o", "--out" }, description = "Output file (default: print to console)")
+/// private File outputFile;
+/// &#064;Option(names = { "-v", "--verbose"}, description = "Verbose mode. Helpful for troubleshooting. Multiple -v options increase the verbosity.")
+/// private boolean[] verbose;
+/// &#064;Option(names = { "-h", "--help", "-?", "-help"}, usageHelp = true, description = "Display this help and exit")
+/// private boolean help;
+/// }
+/// </pre>
+/// <p>
+/// A field cannot be annotated with both {@code @Parameters} and {@code @Option} or a
+/// {@code ParameterException} is thrown.
+/// </p>
+pub trait Option {
+	fn names(&self) -> &[java::lang::String];
+
+	fn required(&self) -> bool;
+
+	fn help(&self) -> bool;
+
+	fn usage_help(&self) -> bool;
+
+	fn version_help(&self) -> bool;
+
+	fn description(&self) -> &[java::lang::String];
+
+	fn arity(&self) -> java::lang::String;
+
+	fn param_label(&self) -> java::lang::String;
+
+	fn hide_param_syntax(&self) -> bool;
+
+	fn r#type(&self) -> &[java::lang::Class];
+
+	fn converter(&self) -> &[java::lang::Class];
+
+	fn split(&self) -> java::lang::String;
+
+	fn split_synopsis_label(&self) -> java::lang::String;
+
+	fn hidden(&self) -> bool;
+
+	fn default_value(&self) -> java::lang::String;
+
+	fn show_default_value(&self) -> Visibility;
+
+	fn completion_candidates(&self) -> java::lang::Class;
+
+	fn interactive(&self) -> bool;
+
+	fn echo(&self) -> bool;
+
+	fn prompt(&self) -> java::lang::String;
+
+	fn description_key(&self) -> java::lang::String;
+
+	fn order(&self) -> i32;
+
+	fn negatable(&self) -> bool;
+
+	fn scope(&self) -> ScopeType;
+
+	fn fallback_value(&self) -> java::lang::String;
+
+	fn map_fallback_value(&self) -> java::lang::String;
+
+	fn parameter_consumer(&self) -> java::lang::Class;
+
+	fn preprocessor(&self) -> java::lang::Class;
+}
+
+/// <p>
+/// Fields annotated with {@code @Parameters} will be initialized with positional parameters. By specifying the
+/// {@link #index()} attribute you can pick the exact position or a range of positional parameters to apply. If no
+/// index is specified, the field will get all positional parameters (and so it should be an array or a collection).
+/// </p><p>
+/// In the case of command methods (annotated with {@code @Command}), method parameters may be annotated with {@code @Parameters},
+/// but are are considered positional parameters by default, unless they are annotated with {@code @Option}.
+/// </p><p>
+/// Command class example:
+/// </p>
+/// <pre>
+/// import static picocli.CommandLine.*;
+/// public class MyCalcParameters {
+/// &#064;Parameters(description = "Any number of input numbers")
+/// private List&lt;BigDecimal&gt; files = new ArrayList&lt;BigDecimal&gt;();
+/// &#064;Option(names = { "-h", "--help" }, usageHelp = true, description = "Display this help and exit")
+/// private boolean help;
+/// }
+/// </pre><p>
+/// A field cannot be annotated with both {@code @Parameters} and {@code @Option} or a {@code ParameterException}
+/// is thrown.</p>
+pub trait Parameters {
+	fn index(&self) -> java::lang::String;
+
+	fn description(&self) -> &[java::lang::String];
+
+	fn arity(&self) -> java::lang::String;
+
+	fn param_label(&self) -> java::lang::String;
+
+	fn hide_param_syntax(&self) -> bool;
+
+	fn r#type(&self) -> &[java::lang::Class];
+
+	fn converter(&self) -> &[java::lang::Class];
+
+	fn split(&self) -> java::lang::String;
+
+	fn split_synopsis_label(&self) -> java::lang::String;
+
+	fn hidden(&self) -> bool;
+
+	fn default_value(&self) -> java::lang::String;
+
+	fn show_default_value(&self) -> Visibility;
+
+	fn completion_candidates(&self) -> java::lang::Class;
+
+	fn interactive(&self) -> bool;
+
+	fn echo(&self) -> bool;
+
+	fn prompt(&self) -> java::lang::String;
+
+	fn description_key(&self) -> java::lang::String;
+
+	fn scope(&self) -> ScopeType;
+
+	fn parameter_consumer(&self) -> java::lang::Class;
+
+	fn map_fallback_value(&self) -> java::lang::String;
+
+	fn preprocessor(&self) -> java::lang::Class;
+}
+
+/// <p>
+/// Fields annotated with {@code @ParentCommand} will be initialized with the parent command of the current subcommand.
+/// If the current command does not have a parent command, this annotation has no effect.
+/// </p><p>
+/// Parent commands often define options that apply to all the subcommands.
+/// This annotation offers a convenient way to inject a reference to the parent command into a subcommand, so the
+/// subcommand can access its parent options. For example:
+/// </p><pre>
+/// &#064;Command(name = "top", subcommands = Sub.class)
+/// class Top implements Runnable {
+/// &#064;Option(names = {"-d", "--directory"}, description = "this option applies to all subcommands")
+/// File baseDirectory;
+/// public void run() { System.out.println("Hello from top"); }
+/// }
+/// &#064;Command(name = "sub")
+/// class Sub implements Runnable {
+/// &#064;ParentCommand
+/// private Top parent;
+/// public void run() {
+/// System.out.println("Subcommand: parent command 'directory' is " + parent.baseDirectory);
+/// }
+/// }
+/// </pre>
+/// @since 2.2
+pub trait ParentCommand {}
+
+/// Fields annotated with {@code @Unmatched} will be initialized with the list of unmatched command line arguments, if any.
+/// If this annotation is found, picocli automatically sets {@linkplain CommandLine#setUnmatchedArgumentsAllowed(boolean) unmatchedArgumentsAllowed} to {@code true}.
+/// @see CommandLine#isUnmatchedArgumentsAllowed()
+/// @since 3.0
+pub trait Unmatched {}
+
+/// <p>
+/// Fields annotated with {@code @Mixin} are "expanded" into the current command: {@link Option @Option} and
+/// {@link Parameters @Parameters} in the mixin class are added to the options and positional parameters of this command.
+/// A {@link DuplicateOptionAnnotationsException} is thrown if any of the options in the mixin has the same name as
+/// an option in this command.
+/// </p><p>
+/// The {@code Mixin} annotation provides a way to reuse common options and parameters without subclassing. For example:
+/// </p><pre>
+/// &#064;Command(name="HelloWorld")
+/// class HelloWorld implements Runnable {
+/// // adds the --help and --version options to this command
+/// &#064;Mixin
+/// private HelpOptions options = new HelpOptions();
+/// &#064;Option(names = {"-u", "--userName"}, required = true, description = "The user name")
+/// String userName;
+/// public void run() { System.out.println("Hello, " + userName); }
+/// }
+/// // Common reusable help options.
+/// class HelpOptions {
+/// &#064;Option(names = { "-h", "--help"}, usageHelp = true, description = "Display this help and exit")
+/// private boolean help;
+/// &#064;Option(names = { "-V", "--version"}, versionHelp = true, description = "Display version info and exit")
+/// private boolean versionHelp;
+/// }
+/// </pre>
+/// @since 3.0
+pub trait Mixin {
+	fn name(&self) -> java::lang::String;
+}
+
+/// Fields annotated with {@code @Spec} will be initialized with the {@code CommandSpec} for the command the field is part of. Example usage:
+/// <pre>
+/// class InjectSpecExample implements Runnable {
+/// &#064;Spec CommandSpec commandSpec;
+/// //...
+/// public void run() {
+/// // do something with the injected objects
+/// }
+/// }
+/// </pre>
+/// @since 3.2
+pub trait Spec {
+	fn value(&self) -> Target;
+}
+
 /// Identifies what kind of {@code CommandSpec} should be injected.
 /// @since 4.3.0
 enum Target {
 	Self,
 	Mixee
+}
+
+/// <p>Annotate your class with {@code @Command} when you want more control over the format of the generated help
+/// message. From 3.6, methods can also be annotated with {@code @Command}, where the method parameters define the
+/// command options and positional parameters.
+/// </p><pre>
+/// &#064;Command(name              = "Encrypt", mixinStandardHelpOptions = true,
+/// description         = "Encrypt FILE(s), or standard input, to standard output or to the output file.",
+/// version             = "Encrypt version 1.0",
+/// footer              = "Copyright (c) 2017",
+/// exitCodeListHeading = "Exit Codes:%n",
+/// exitCodeList        = { " 0:Successful program execution.",
+/// "64:Invalid input: an unknown option or invalid parameter was specified.",
+/// "70:Execution exception: an exception occurred while executing the business logic."}
+/// )
+/// public class Encrypt {
+/// &#064;Parameters(paramLabel = "FILE", description = "Any number of input files")
+/// private List&lt;File&gt; files = new ArrayList&lt;File&gt;();
+/// &#064;Option(names = { "-o", "--out" }, description = "Output file (default: print to console)")
+/// private File outputFile;
+/// &#064;Option(names = { "-v", "--verbose"}, description = "Verbose mode. Helpful for troubleshooting. Multiple -v options increase the verbosity.")
+/// private boolean[] verbose;
+/// }</pre>
+/// <p>
+/// The structure of a help message looks like this:
+/// </p><ul>
+/// <li>[header]</li>
+/// <li>[synopsis]: {@code Usage: <commandName> [OPTIONS] [FILE...]}</li>
+/// <li>[description]</li>
+/// <li>[parameter list]: {@code      [FILE...]   Any number of input files}</li>
+/// <li>[option list]: {@code   -h, --help   prints this help message and exits}</li>
+/// <li>[exit code list]</li>
+/// <li>[footer]</li>
+/// </ul>
+pub trait Command {
+	fn name(&self) -> java::lang::String;
+
+	fn aliases(&self) -> &[java::lang::String];
+
+	fn subcommands(&self) -> &[java::lang::Class];
+
+	fn subcommands_repeatable(&self) -> bool;
+
+	fn add_method_subcommands(&self) -> bool;
+
+	fn separator(&self) -> java::lang::String;
+
+	fn version(&self) -> &[java::lang::String];
+
+	fn version_provider(&self) -> java::lang::Class;
+
+	fn mixin_standard_help_options(&self) -> bool;
+
+	fn help_command(&self) -> bool;
+
+	fn header_heading(&self) -> java::lang::String;
+
+	fn header(&self) -> &[java::lang::String];
+
+	fn synopsis_heading(&self) -> java::lang::String;
+
+	fn abbreviate_synopsis(&self) -> bool;
+
+	fn custom_synopsis(&self) -> &[java::lang::String];
+
+	fn synopsis_subcommand_label(&self) -> java::lang::String;
+
+	fn description_heading(&self) -> java::lang::String;
+
+	fn description(&self) -> &[java::lang::String];
+
+	fn parameter_list_heading(&self) -> java::lang::String;
+
+	fn option_list_heading(&self) -> java::lang::String;
+
+	fn sort_options(&self) -> bool;
+
+	fn sort_synopsis(&self) -> bool;
+
+	fn required_option_marker(&self) -> u16;
+
+	fn default_value_provider(&self) -> java::lang::Class;
+
+	fn show_default_values(&self) -> bool;
+
+	fn show_at_file_in_usage_help(&self) -> bool;
+
+	fn show_end_of_options_delimiter_in_usage_help(&self) -> bool;
+
+	fn command_list_heading(&self) -> java::lang::String;
+
+	fn footer_heading(&self) -> java::lang::String;
+
+	fn footer(&self) -> &[java::lang::String];
+
+	fn hidden(&self) -> bool;
+
+	fn resource_bundle(&self) -> java::lang::String;
+
+	fn usage_help_width(&self) -> i32;
+
+	fn usage_help_auto_width(&self) -> bool;
+
+	fn exit_code_on_success(&self) -> i32;
+
+	fn exit_code_on_usage_help(&self) -> i32;
+
+	fn exit_code_on_version_help(&self) -> i32;
+
+	fn exit_code_on_invalid_input(&self) -> i32;
+
+	fn exit_code_on_execution_exception(&self) -> i32;
+
+	fn exit_code_list_heading(&self) -> java::lang::String;
+
+	fn exit_code_list(&self) -> &[java::lang::String];
+
+	fn scope(&self) -> ScopeType;
+
+	fn model_transformer(&self) -> java::lang::Class;
+
+	fn preprocessor(&self) -> java::lang::Class;
+}
+
+/// A {@code Command} may define one or more {@code ArgGroups}: a group of options, positional parameters or a mixture of the two.
+/// Groups can be used to:
+/// <ul>
+/// <li>define <b>mutually exclusive</b> arguments. By default, options and positional parameters
+/// in a group are mutually exclusive. This can be controlled with the {@link #exclusive() exclusive} attribute.
+/// Picocli will throw a {@link MutuallyExclusiveArgsException} if the command line contains multiple arguments that are mutually exclusive.</li>
+/// <li>define a set of arguments that <b>must co-occur</b>. Set {@link #exclusive() exclusive = false}
+/// to define a group of options and positional parameters that must always be specified together.
+/// Picocli will throw a {@link MissingParameterException MissingParameterException} if not all the options and positional parameters in a co-occurring group are specified together.</li>
+/// <li>create an <b>option section</b> in the usage help message.
+/// To be shown in the usage help message, a group needs to have a {@link #heading() heading} (which may come from a {@linkplain #headingKey() resource bundle}).
+/// Groups without a heading are only used for validation.
+/// Set {@link #validate() validate = false} for groups whose purpose is only to customize the usage help message.</li>
+/// <li>define <b>composite repeating argument groups</b>. Groups may contain other groups to create composite groups.</li>
+/// </ul>
+/// <p>Groups may be optional ({@code multiplicity = "0..1"}), required ({@code multiplicity = "1"}), or repeating groups ({@code multiplicity = "0..*"} or {@code multiplicity = "1..*"}).
+/// For a group of mutually exclusive arguments, making the group required means that one of the arguments in the group must appear on the command line, or a {@link MissingParameterException MissingParameterException} is thrown.
+/// For a group of co-occurring arguments, all arguments in the group must appear on the command line.
+/// </p>
+/// <p>Groups can be composed for validation purposes:</p>
+/// <ul>
+/// <li>When the parent group is mutually exclusive, only one of the subgroups may be present.</li>
+/// <li>When the parent group is a co-occurring group, all subgroups must be present.</li>
+/// <li>When the parent group is required, at least one subgroup must be present.</li>
+/// </ul>
+/// <p>
+/// Below is an example of an {@code ArgGroup} defining a set of dependent options that must occur together.
+/// All options are required <em>within the group</em>, while the group itself is optional:</p>
+/// <pre>
+/// public class DependentOptions {
+/// &#064;ArgGroup(exclusive = false, multiplicity = "0..1")
+/// Dependent group;
+/// static class Dependent {
+/// &#064;Option(names = "-a", required = true) int a;
+/// &#064;Option(names = "-b", required = true) int b;
+/// &#064;Option(names = "-c", required = true) int c;
+/// }
+/// }</pre>
+/// @see ArgGroupSpec
+/// @since 4.0
+pub trait ArgGroup {
+	fn heading(&self) -> java::lang::String;
+
+	fn heading_key(&self) -> java::lang::String;
+
+	fn exclusive(&self) -> bool;
+
+	fn multiplicity(&self) -> java::lang::String;
+
+	fn validate(&self) -> bool;
+
+	fn order(&self) -> i32;
 }
 
 /// <p>
@@ -7138,7 +7534,7 @@ impl CommandSpec {
 	/// @param cmd the {@code @Command} annotation to get attribute values from
 	/// @param factory factory used to instantiate classes
 	/// @since 3.7
-	pub fn update_command_attributes(&self, cmd: &/* Java */ picocli::CommandLine::Command, factory: &crate::picocli::command_line::IFactory) {
+	pub fn update_command_attributes(&self, cmd: &crate::picocli::command_line::Command, factory: &crate::picocli::command_line::IFactory) {
 		self.parser().update_separator(&self.interpolator.interpolate(&cmd.separator()));
 		self.update_exit_code_on_success(&cmd.exit_code_on_success());
 		self.update_exit_code_on_usage_help(&cmd.exit_code_on_usage_help());
@@ -8448,7 +8844,7 @@ impl UsageMessageSpec {
 		return self;
 	}
 
-	fn update_from_command(&mut self, cmd: &/* Java */ picocli::CommandLine::Command, command_spec: &crate::picocli::command_line::CommandSpec, load_resource_bundle: bool) {
+	fn update_from_command(&mut self, cmd: &crate::picocli::command_line::Command, command_spec: &crate::picocli::command_line::CommandSpec, load_resource_bundle: bool) {
 		if !self.empty(&cmd.resource_bundle()) {
 			// else preserve superclass bundle
 			if load_resource_bundle {
@@ -10275,7 +10671,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(option: &/* Java */ picocli::CommandLine::Option, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(option: &crate::picocli::command_line::Option, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder::new(annotated_element);
 
 		self_.arity = Range::option_arity(annotated_element);
@@ -10312,7 +10708,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(parameters: &/* Java */ picocli::CommandLine::Parameters, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(parameters: &crate::picocli::command_line::Parameters, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder::new(annotated_element);
 
 		self_.arity = Range::parameter_arity(annotated_element);
@@ -12192,7 +12588,7 @@ impl Builder {
 	/// Updates this builder from the specified annotation values.
 	/// @param group annotation values
 	/// @return this builder for method chaining
-	pub fn update_arg_group_attributes(&self, group: &/* Java */ picocli::CommandLine::ArgGroup) -> crate::picocli::command_line::Builder {
+	pub fn update_arg_group_attributes(&self, group: &crate::picocli::command_line::ArgGroup) -> crate::picocli::command_line::Builder {
 		return self.heading(&group.heading()).heading_key(&group.heading_key()).exclusive(&group.exclusive()).multiplicity(&group.multiplicity()).validate(&group.validate()).order(&group.order());
 	}
 
@@ -12410,7 +12806,7 @@ impl UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(getter, null);
 	}
 
-	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.IllegalArgumentException | java.lang.Exception) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
 		let mut self_ = UnmatchedArgsBinding {
 			getter: null,
 			setter: null,
@@ -13755,7 +14151,7 @@ impl CommandReflection {
 		return result;
 	}
 
-	fn inject_spec_into_version_provider(result: &crate::picocli::command_line::CommandSpec, cmd: &/* Java */ picocli::CommandLine::Command, factory: &crate::picocli::command_line::IFactory) {
+	fn inject_spec_into_version_provider(result: &crate::picocli::command_line::CommandSpec, cmd: &crate::picocli::command_line::Command, factory: &crate::picocli::command_line::IFactory) {
 		if result.version_provider() == null {
 			return;
 		}
@@ -13764,7 +14160,7 @@ impl CommandReflection {
 		});
 	}
 
-	fn init_subcommands(cmd: &/* Java */ picocli::CommandLine::Command, cls: &java::lang::Class, parent: &crate::picocli::command_line::CommandSpec, factory: &crate::picocli::command_line::IFactory, hierarchy: &java::util::Set) /* thrown(java.lang.Exception | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
+	fn init_subcommands(cmd: &crate::picocli::command_line::Command, cls: &java::lang::Class, parent: &crate::picocli::command_line::CommandSpec, factory: &crate::picocli::command_line::IFactory, hierarchy: &java::util::Set) /* thrown(java.lang.Exception | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
 		if cmd == null {
 			return;
 		}
@@ -17522,7 +17918,7 @@ impl Interpreter {
 		}
 		// now process the varargs if any
 		let fallback: String = if arg_spec.is_option() && !crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE.equals(&(arg_spec as OptionSpec).fallback_value()) { (arg_spec as OptionSpec).fallback_value() } else { null };
-		let has_fallback: bool = fallback != null || (arg_spec.is_option() && crate::picocli::command_line::CommandLine::NULL_VALUE.equals((arg_spec as OptionSpec).originalFallbackValue));
+		let has_fallback: bool = fallback != null || (arg_spec.is_option() && crate::picocli::command_line::Option::NULL_VALUE.equals((arg_spec as OptionSpec).originalFallbackValue));
 		if has_fallback && consumed == 0 && (args.isEmpty() || !self.vararg_can_consume_next_value(arg_spec, &args.peek()) || (!self.can_consume_one_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.peek(), arg_description))) {
 			args.push(fallback);
 		}

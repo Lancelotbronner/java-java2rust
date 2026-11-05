@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::this_expr::ThisExpr;
 use java::util::Optional;
 

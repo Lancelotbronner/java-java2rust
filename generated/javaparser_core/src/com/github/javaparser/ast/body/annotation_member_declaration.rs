@@ -17,7 +17,7 @@ use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisito
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::OptionalProperty;
+use crate::com::github::javaparser::metamodel::optional_property::OptionalProperty;
 use crate::com::github::javaparser::resolution::resolvable::Resolvable;
 use crate::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration;
 use java::util::Optional;

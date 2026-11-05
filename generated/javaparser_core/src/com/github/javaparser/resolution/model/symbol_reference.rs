@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::quality::Nullable;
+use crate::com::github::javaparser::quality::nullable::Nullable;
 use crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration;
 use java::util::Optional;

@@ -24,6 +24,7 @@ pub mod rust_package;
 pub mod rust_import;
 pub mod rust_param;
 pub mod type_info;
+pub mod annotation_member_info;
 pub mod type_mapper;
 pub mod rust_params;
 pub mod rust_visitor;

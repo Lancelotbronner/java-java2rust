@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective;
 use java::util::Optional;
 

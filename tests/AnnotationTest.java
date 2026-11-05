@@ -42,4 +42,60 @@ public class AnnotationTest {
 	""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// An annotation type declaration is a type like any other nested one: it becomes an item,
+	// so its uses print the registered path (`crate::Command`) instead of the unknown-type marker,
+	// and the declaration prints as a trait. Its members are javaparser's own
+	// AnnotationMemberDeclaration — never a MethodDeclaration — so they need their own info to
+	// give the trait its required methods.
+	@Test
+	public void canConvertNestedAnnotationDeclarationToRust() {
+		String java = """
+			class A {
+				@interface Command {
+					String value();
+				}
+
+				Command cmd;
+
+				void m(Command c) {}
+			}
+			""";
+		String expected = """
+			struct A {
+				cmd: crate::Command,
+			}
+
+			impl A {
+				fn m(&self, c: &crate::Command) {}
+			}
+
+			trait Command {
+				fn value(&self) -> java::lang::String;
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// A top-level annotation prints too, and a member keeps its signature when the declaration
+	// gives it a `default`: Rust traits have no default a method can carry, so the value is dropped
+	// and reported (see stderr.log), while the return type prints through the usual tables.
+	@Test
+	public void canConvertAnnotationMembersWithDefaultsToRust() {
+		String java = """
+			@interface Top {
+				String name();
+
+				int[] counts() default {};
+			}
+			""";
+		String expected = """
+			trait Top {
+				fn name(&self) -> java::lang::String;
+
+				fn counts(&self) -> &[i32];
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

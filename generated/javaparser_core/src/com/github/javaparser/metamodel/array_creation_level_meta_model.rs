@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use java::util::Optional;
 
 /// This file, class, and its contents are completely generated based on:

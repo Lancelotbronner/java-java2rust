@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::utils::utils::Utils::assertNonEmpty;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_types::node_with_identifier::NodeWithIdentifier;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
@@ -9,7 +9,7 @@ use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::NonEmptyProperty;
+use crate::com::github::javaparser::metamodel::non_empty_property::NonEmptyProperty;
 use crate::com::github::javaparser::metamodel::simple_name_meta_model::SimpleNameMetaModel;
 
 /// A name that consists of a single identifier.

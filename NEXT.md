@@ -1,18 +1,27 @@
 # Next Tasks
 
 
-## Bug: An annotation type declaration is never transpiled, so its uses keep the unknown-type marker
+## Bug: The generated Rust is not stable from run to run — `?` propagation moves between lines
 
-`DeclVisitor` has no visitor for `AnnotationTypeDeclaration` (no occurrence of that type anywhere in `src/`), so
-`@interface Command { String value(); }` nested in a class creates no item and no registered id. That is what the four
-remaining `Unknown identifier (not related to type solving)` lines are — picocli's nested `Command`/`Option`/`Parameters`/`ArgGroup`
-— and they leave 7 marker lines in one file:
+Two launches of one unchanged tree print different `.rs` bodies, and that is now the main cost of reading a
+`generated/` diff: the annotation task's finding at the end of this file moved 257 files, 217 of them by at most
+2 lines each — noise, not change.
 
-- `generated/picocli/src/picocli/command_line.rs:7141`: `cmd: &/* Java */ picocli::CommandLine::Command,`
-- `generated/picocli/src/picocli/command_line.rs:12195`: `group: &/* Java */ picocli::CommandLine::ArgGroup)`
+The mechanism is identified (it is the "`?` half" the reproducibility finding left open): `RustVisitor.visit(MethodInvocationExpr)`
+prints the trailing `?` from `if (!isWithinTry && thrown != null) printer.print("?")`
+(`src/java2rust/RustVisitor.java:1044-1045`), and `thrown` is assigned **only** inside the `try` that calls
+`n.resolve()` (`:963-972`). An ambiguous call falls into the `catch` (`:980-985`), which never sets `thrown`,
+so the same call site prints bare `name(args)` in one launch and `name(args)?` — plus `Ok/Err` match arms — in the
+next. The `?` churn is therefore the ambiguous-overload family seen from the printing side, not a second bug:
+`generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs` has 9 `::insert(` call sites while
+`generated/stderr.log` carries 6 `Cannot resolve this call of 'insert'` lines
+(`ArrayUtils.java:1193/1219/1271/1297/1323/1349:54 in ArrayUtils#addFirst`), and *which* of the 9 resolve is
+what flips.
 
-The marker is the right fallback for a type this run never compiles, but a *declared* annotation should print a path the
-way a nested interface does. stderr.log: yes (lines 1316, 1336-1338)
+So stable output needs the resolution **decision** to be deterministic — the same candidate list, considered in
+the same order, whatever the JVM's identity hashes did that launch — rather than making the printing site
+deterministic. The `thrown(...)` half of the same drift is already understood (a `HashSet` joined unsorted in
+`ConstructorInfo.render`) and is one `.sorted()` away; this half has no such local fix.
 
 
 ## Bug: A static member is printed as an instance member
@@ -682,4 +691,36 @@ impl crate::Big for Q {}
 Corpus: 7 record structs in 5 files, none implementing an interface, so no block is added anywhere; the only substantive move is `java2rust/type_info.rs` **16/4**, `analyze_record`'s try/catch rendered with the labeled-block translation the 4 other try sites in that file already use. `stderr.log` 1,459 → **1,458**, and the same code re-ran at **1,455** then **1,458** with every one-sided line inside the recorded ambiguity shuffle (`several overloads match` 239 → 238, `Cannot resolve this call of` 1,007 → 1,006) — drift, not this fix. 11 more files move in the noise band (`array_utils.rs` 4/4, `command_line.rs` 3/3, `jar_type_solver.rs` 2/2, 8 × 1/1).
 
 Tests: `RecordTest.canPrintRecordImplementsMultipleInterfaces` (new) and `canConvertRecordImplementsToRust` re-pinned to gain `impl crate::Big for P2 {}`; with `getAllInterfaces()` restored the suite measures **207 run, 2 failures**, with `getInterfaces()` **207 run, 0 failures**. `cli.Main tests tests` **189 valid, 4 invalid** (was 188). The one record gap left is the compact constructor.
+
+
+## Finding: an annotation type is a trait, and its members are a javaparser node kind of their own
+
+The NEXT item named `AnnotationTypeDeclaration` / `AnnotationTypeMemberDeclaration`; **neither exists in the pinned
+javaparser 3.28.2** (`unzip` on the sources jar: `caution: filename not matched`). The real names are
+`AnnotationDeclaration` — `TypeDeclaration<AnnotationDeclaration>` + `Resolvable<ResolvedAnnotationDeclaration>`,
+documented as "An annotation type declaration. `@interface X { … }`" — and `AnnotationMemberDeclaration`
+(`BodyDeclaration<?>` with `getDefaultValue(): Optional<Expression>`). Check a javaparser API name against the
+sources jar before acting on an item's wording (see the javaparser-API finding).
+
+`AnnotationMemberDeclaration` is **not** a `MethodDeclaration`, so `DeclVisitor.visit(MethodDeclaration, Object)`
+never builds a `MethodInfo` for an annotation member: registering the item alone prints an empty trait.
+`AnnotationMemberInfo` (a `FunctionInfo` over the member node — the same attached-node reading
+`ComponentFieldInfo` does for a record component) supplies the methods, describing the return type from the member's
+own type node, which resolves because it sits inside the parsed unit.
+
+Two consequences the tests pin:
+
+- A member's `default` has nothing to become. `int[] counts() default {};` prints `fn counts(&self) -> &[i32];` and
+  reports `An annotation member's default value: Rust traits have no default, so it is dropped` — **100** such lines
+  in the corpus, all from `picocli-4.7.7-sources.jar/picocli/CommandLine.java`.
+- The member is **not** in `NameRegistry`'s method map: `ResolvedAnnotationMemberDeclaration` extends
+  `ResolvedValueDeclaration` and has no `getQualifiedSignature()`, so only the solver can resolve a *call* of an
+  annotation member. `AnnotationMemberInfo.id()` copies the `<declaring type>.<name>()` shape a zero-argument
+  `MethodInfo` id has, ready for that call-site work but unused by it.
+
+A nested annotation prints where every nested type prints — at file level — while its uses take the registered path
+(`crate::a::Command`, the `InnerClassTest` `crate::B` shape): that is the nesting-path-mismatch item, not this.
+The call-site family `Cannot resolve this call of '…': the solver reached JavaParserAnnotationDeclaration, which it
+cannot use here` (`CommandLine.java:10918:28 in Builder#updateArgGroupAttributes` and its siblings) still measures
+**237** lines naming that declaration, so the fix leaves it untouched.
 

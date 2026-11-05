@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use java::util::ArrayList;
 use java::util::List;
 use java::util::Optional;

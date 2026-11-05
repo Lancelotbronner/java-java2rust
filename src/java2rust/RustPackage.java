@@ -1,10 +1,12 @@
 package java2rust;
 
 import com.github.javaparser.ast.ImportDeclaration;
+import com.github.javaparser.ast.body.AnnotationDeclaration;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.EnumDeclaration;
 import com.github.javaparser.ast.body.RecordDeclaration;
 import com.github.javaparser.ast.comments.Comment;
+import com.github.javaparser.resolution.declarations.ResolvedAnnotationDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedInterfaceDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedRecordDeclaration;
@@ -206,6 +208,20 @@ public final class RustPackage extends RustItem {
 		String name,
 		ClassOrInterfaceDeclaration java,
 		ResolvedInterfaceDeclaration decl,
+		RustVisibility visibility
+	) {
+		//TODO: Ensure trait name is PascalCase
+		RustItem item = new RustItem(name, this, visibility, java, null, decl);
+		items.add(item);
+		return item;
+	}
+
+	/// Declares and returns a new trait for an annotation type declaration (`@interface X`): an
+	/// annotation is a type, and its members read as a trait's required methods.
+	public RustItem annotation(
+		String name,
+		AnnotationDeclaration java,
+		ResolvedAnnotationDeclaration decl,
 		RustVisibility visibility
 	) {
 		//TODO: Ensure trait name is PascalCase

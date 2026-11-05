@@ -50,6 +50,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after a record body renders its members (2026-11-05, 4 sources) | 1453 | 1453 |
 | after a record prints its components as fields (2026-11-05, 4 sources) | 1459 | 1459 |
 | after a record prints its interface impl-for blocks (2026-11-05, 4 sources) | 1458 | 1458 |
+| after an annotation prints as a trait with its members (2026-11-05, 4 sources) | 1558 | 1558 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -164,7 +165,7 @@ most frequent "lines" in the old log.
 | lines | message | shape / root cause | status |
 |---|---|---|---|
 | 404 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
-| 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
+| 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` (a **call** reaching an annotation declaration through the solver — the 237 are unchanged by the annotation-trait task, which only declares those types) | open, one root cause |
 | 238 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (233 / 236 / 239 / 242 across the previous snapshots — the drift band; the whole `Cannot resolve this call of` family reads 1,001 → 1,007 → 1,006 across the record fixes, and the identical build re-ran at 1,455 then 1,458 lines) |
 | 92 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
@@ -172,7 +173,8 @@ most frequent "lines" in the old log.
 | 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9). The current 1,463-line log measures 56: the 12 new lines are one static block's body in `JavassistAnnotationMemberDeclaration#init`, whose `BooleanMemberValue`/`CharMemberValue`/… names are resolved for the first time now that the block's statements are analysed | open |
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
 | 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper`; since the solver-message fix their type position prints the model's `/* Java */ <name>` marker instead of the message | corpus gap |
-| 4 | `Unknown identifier (not related to type solving) '<id>'` | the 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) — the other 6 ids were this project's own **records**, which the preanalyze pass never registered (resolved 2026-11-05, see the section) | open / corpus gap |
+| 0 | `Unknown identifier (not related to type solving) '<id>'` | the 4 picocli nested annotations were the last ids in this family: they are `AnnotationDeclaration`s, now registered as trait items (resolved 2026-11-05, see the section); the other 6 were records (resolved 2026-11-05) | resolved 2026-11-05 |
+| 100 | `An annotation member's default value: Rust traits have no default, so it is dropped` | `DeclVisitor.visit(AnnotationDeclaration)` → `AnnotationMemberInfo.render`: 100 members of picocli's nested `CommandLine.*` annotations declare `default …`, which Rust has no place for | by design, see the section |
 | 0 | `<file>: parse problem: (line L,col C) <message>` | a unit javaparser could not fully parse; every file of the 4-source corpus parses cleanly, so the family is a guard rather than a corpus cost (see the parse-problem section) | resolved 2026-11-05 |
 | 25 | `Cannot resolve this call …: UnsupportedOperationException: Unknown node type: ObjectCreationExpr` (18) / `IllegalArgumentException …` (7) | javaparser's facade rejects node kinds it does not model in that position | open |
 | 9 | `Cannot resolve this scoped name '<a.b>' …` (6 gave up + 3 unknown) | a qualified name the solver cannot bind | open |
@@ -242,7 +244,14 @@ Two follow-ups stay open:
   reports `Cannot resolve the interfaces this type implements: …` (2 lines, measured by pointing that call at `asClass()`
   — the family stays 0 on the corpus, where no record implements one: 7 record structs in 5 files). `stderr.log` only drifts
   here: 1,459 → **1,458** with the same code re-running at 1,455, all of it the ambiguous-overload shuffle (238 / 1,006
-  now). The last record gap is a `CompactConstructorDeclaration` (`public P { }`): no `DeclVisitor` visitor, so it prints
+  now). An **annotation type declaration** is registered the same way now (resolved 2026-11-05): `DeclVisitor.visit(AnnotationDeclaration)` + `RustPackage.annotation` + a `renderTrait` branch in `RustRender.render`, with a new
+  `AnnotationMemberInfo` for the members javaparser keeps in `AnnotationMemberDeclaration` — never a `MethodDeclaration`, so
+  `visit(MethodDeclaration)` never reaches them and registering the item alone printed `trait Command {}`. The 4 lines above
+  and `command_line.rs`'s 7 marker lines are gone (**0**); a member's `default` adds a new family — 100 lines, all
+  `picocli-4.7.7-sources.jar/picocli/CommandLine.java` — because Rust traits have no default a method can carry. `stderr.log`
+  1,458 -> **1,558** = those 100 plus the ambiguous-overload drift (1,007 -> 1,010 / 239 -> 242), while the 237
+  `JavaParserAnnotationDeclaration` **call** lines are untouched; an annotation member still has no `NameRegistry` entry
+  (`ResolvedAnnotationMemberDeclaration` has no `getQualifiedSignature()`). The last record gap is a `CompactConstructorDeclaration` (`public P { }`): no `DeclVisitor` visitor, so it prints
   nothing and reports nothing.
 
 ### A file javaparser cannot fully parse — 0 on the current corpus (resolved 2026-11-05)

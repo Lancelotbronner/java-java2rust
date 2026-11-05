@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr;
 use java::util::Optional;
 

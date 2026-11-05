@@ -2,7 +2,7 @@ use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body::parameter::Parameter;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
-use crate::com::github::javaparser::quality::Nullable;
+use crate::com::github::javaparser::quality::nullable::Nullable;
 use crate::com::github::javaparser::resolution::declarations;
 use crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use crate::com::github::javaparser::resolution::model::value::Value;

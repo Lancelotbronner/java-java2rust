@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::util::List;
 use java::util::Optional;

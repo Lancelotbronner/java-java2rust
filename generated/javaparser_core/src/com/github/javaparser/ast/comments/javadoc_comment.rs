@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseJavadoc;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
 use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;

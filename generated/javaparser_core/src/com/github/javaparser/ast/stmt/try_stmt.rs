@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::expr::expression::Expression;
@@ -10,7 +10,7 @@ use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::OptionalProperty;
+use crate::com::github::javaparser::metamodel::optional_property::OptionalProperty;
 use crate::com::github::javaparser::metamodel::try_stmt_meta_model::TryStmtMetaModel;
 use java::util::Optional;
 use java::util::function::Consumer;

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr;
 use java::util::Optional;
 

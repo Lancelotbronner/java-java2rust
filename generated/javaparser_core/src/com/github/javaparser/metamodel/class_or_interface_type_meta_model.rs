@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 use java::util::Optional;
 

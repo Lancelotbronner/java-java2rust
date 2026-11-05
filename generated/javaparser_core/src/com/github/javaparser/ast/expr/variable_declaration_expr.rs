@@ -12,7 +12,7 @@ use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::NonEmptyProperty;
+use crate::com::github::javaparser::metamodel::non_empty_property::NonEmptyProperty;
 use crate::com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel;
 use java::util::Arrays;
 use java::util::Optional;

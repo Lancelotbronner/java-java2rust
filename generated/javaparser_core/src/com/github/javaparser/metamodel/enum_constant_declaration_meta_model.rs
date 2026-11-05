@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration;
 use java::util::Optional;
 

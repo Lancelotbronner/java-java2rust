@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;

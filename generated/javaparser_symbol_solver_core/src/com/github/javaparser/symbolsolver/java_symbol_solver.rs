@@ -7,7 +7,7 @@ use javaparser_core::com::github::javaparser::ast::stmt::catch_clause::CatchClau
 use javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
 use javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
-use javaparser_core::com::github::javaparser::quality::NotNull;
+use javaparser_core::com::github::javaparser::quality::not_null::NotNull;
 use javaparser_core::com::github::javaparser::resolution::symbol_resolver::SymbolResolver;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;

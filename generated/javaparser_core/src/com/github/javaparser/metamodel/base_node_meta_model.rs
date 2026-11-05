@@ -1,5 +1,5 @@
 use crate::com::github::javaparser::utils::utils::Utils::decapitalize;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use java::lang::reflect::Constructor;

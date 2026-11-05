@@ -1,8 +1,10 @@
 use javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration;
+use javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration;
@@ -48,6 +50,9 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 	fn record(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new trait.
 	fn r#trait(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem;
+	/// /// Declares and returns a new trait for an annotation type declaration (`@interface X`): an
+	/// /// annotation is a type, and its members read as a trait's required methods.
+	fn annotation(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new enum.
 	fn enumeration(&self, java: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
@@ -280,6 +285,14 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 	}
 	/// /// Declares and returns a new trait.
 	fn r#trait(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem {
+		//TODO: Ensure trait name is PascalCase
+		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
+		self.items.add(item);
+		return item;
+	}
+	/// /// Declares and returns a new trait for an annotation type declaration (`@interface X`): an
+	/// /// annotation is a type, and its members read as a trait's required methods.
+	fn annotation(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem {
 		//TODO: Ensure trait name is PascalCase
 		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);

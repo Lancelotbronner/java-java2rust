@@ -4,7 +4,7 @@ use crate::com::github::javaparser::ast::observer::observable::Observable;
 use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use crate::com::github::javaparser::ast::visitor::visitable::Visitable;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::InternalProperty;
+use crate::com::github::javaparser::metamodel::internal_property::InternalProperty;
 use java::util;
 use java::util::function::Consumer;
 use java::util::function::Predicate;

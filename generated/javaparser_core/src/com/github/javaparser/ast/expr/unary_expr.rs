@@ -1,14 +1,14 @@
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_types::node_with_expression::NodeWithExpression;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::clone_visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
-use crate::com::github::javaparser::metamodel::DerivedProperty;
+use crate::com::github::javaparser::metamodel::derived_property::DerivedProperty;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
 use crate::com::github::javaparser::metamodel::unary_expr_meta_model::UnaryExprMetaModel;
 use crate::com::github::javaparser::printer::stringable::Stringable;

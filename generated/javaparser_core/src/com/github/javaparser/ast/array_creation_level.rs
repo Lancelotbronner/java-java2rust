@@ -10,7 +10,7 @@ use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisito
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::OptionalProperty;
+use crate::com::github::javaparser::metamodel::optional_property::OptionalProperty;
 use java::util::Optional;
 
 /// In {@code new int[1][2];} there are two ArrayCreationLevel objects,

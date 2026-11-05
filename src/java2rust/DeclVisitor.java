@@ -116,6 +116,29 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
+	public void visit(AnnotationDeclaration n, Object arg) {
+		RustItem item = modules
+			.peek()
+			.annotation(
+				n.getNameAsString(),
+				n,
+				n.resolve(),
+				RustVisibility.pub(n.isPublic()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		transpiler.registry.register(item);
+		// The members are the trait's required methods: javaparser keeps them in
+		// {@link AnnotationMemberDeclaration}, which is not a {@link MethodDeclaration}, so
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for (BodyDeclaration<?> member : n.getMembers())
+			if (member instanceof AnnotationMemberDeclaration m)
+				item.methods.add(new AnnotationMemberInfo(item, m));
+		items.push(item);
+		super.visit(n, arg);
+		items.pop();
+	}
+
+	@Override
 	public void visit(ConstructorDeclaration n, Object arg) {
 		try {
 			ConstructorInfo method = items.peek().constructor(n);

@@ -1,8 +1,8 @@
 use crate::com::github::javaparser::static_java_parser::StaticJavaParser::parseClassOrInterfaceType;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
 use crate::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;

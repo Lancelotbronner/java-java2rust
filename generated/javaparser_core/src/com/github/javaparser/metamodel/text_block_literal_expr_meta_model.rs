@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr;
 use java::util::Optional;
 

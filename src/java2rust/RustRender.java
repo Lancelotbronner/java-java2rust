@@ -1,5 +1,6 @@
 package java2rust;
 
+import com.github.javaparser.ast.body.AnnotationDeclaration;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.EnumDeclaration;
 import com.github.javaparser.ast.body.RecordDeclaration;
@@ -21,6 +22,10 @@ public final class RustRender {
 			return renderEnum(item);
 		if (item.java instanceof RecordDeclaration d)
 			return renderRecord(item);
+		if (item.java instanceof AnnotationDeclaration d)
+			// An annotation type is a trait: its members are the required methods,
+			// its `@interface` header declares no supertrait and no type parameter.
+			return renderTrait(item);
 		if (item.anon != null)
 			return renderAnon(item);
 		throw new IllegalStateException("No Java node for item %s".formatted(item.name));

@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_types::node_with_optional_scope::NodeWithOptionalScope;
 use crate::com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments;

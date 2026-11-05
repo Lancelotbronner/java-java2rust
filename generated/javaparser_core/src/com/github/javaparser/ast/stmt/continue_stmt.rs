@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::token_range::TokenRange;
-use crate::com::github::javaparser::ast::AllFieldsConstructor;
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 use crate::com::github::javaparser::ast::node_types::node_with_optional_label::NodeWithOptionalLabel;
@@ -10,7 +10,7 @@ use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisito
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::continue_stmt_meta_model::ContinueStmtMetaModel;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::OptionalProperty;
+use crate::com::github::javaparser::metamodel::optional_property::OptionalProperty;
 use java::util::Optional;
 use java::util::function::Consumer;
 

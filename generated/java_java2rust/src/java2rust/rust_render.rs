@@ -1,3 +1,4 @@
+use javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
@@ -21,6 +22,10 @@ impl RustRender {
 		}
 		if java::lang::instance_of::<RecordDeclaration>(item.java) {
 			return crate::java2rust::rust_render::RustRender::render_record(item);
+		}
+		if java::lang::instance_of::<AnnotationDeclaration>(item.java) {
+			// its `@interface` header declares no supertrait and no type parameter.
+			return crate::java2rust::rust_render::RustRender::render_trait(item);
 		}
 		if item.anon != null {
 			return crate::java2rust::rust_render::RustRender::render_anon(item);

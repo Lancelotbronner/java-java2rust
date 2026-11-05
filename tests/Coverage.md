@@ -4,8 +4,34 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 207 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 209 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **209 run, 209 pass, 0 fail, 0 errors** — no regressions.
+An annotation type declaration (`@interface Command { String value(); }`) becomes a **trait**. `DeclVisitor` had no
+visitor for javaparser's `AnnotationDeclaration` — the NEXT item's own wording said `AnnotationTypeDeclaration`, a name
+the pinned 3.28.2 does not have — so the declaration created no item, printed nothing at all, and every use of the type
+fell through `TypeMapper.describeViaId`: `cmd: /* Java */ A::Command` plus an `Unknown identifier (not related to
+type solving) 'A.Command'` line. `RustPackage.annotation` and a `RustRender.render` branch send it to the same
+`renderTrait` an interface uses, and a new `AnnotationMemberInfo` gives the trait its required methods — javaparser
+keeps members in `AnnotationMemberDeclaration`, which is **not** a `MethodDeclaration`, so `visit(MethodDeclaration)`
+never reached one and registering the item alone printed `trait Command {}`. A member's `default` has nothing to
+become: `int[] counts() default {};` prints `fn counts(&self) -> &[i32];` and reports the drop. Corpus: `Unknown
+identifier` 4 -> **0**, `command_line.rs`'s 7 marker lines -> **0**, `pub trait` there 33 -> **41**, and the new family
+is **100** default-value lines, all from `picocli-4.7.7-sources.jar/picocli/CommandLine.java`; `stderr.log` 1,458 ->
+**1,558** = those 100 lines plus the recorded ambiguity drift (`Cannot resolve this call of` 1,007 -> 1,010,
+`several overloads match` 239 -> 242), and the 237 lines naming `JavaParserAnnotationDeclaration` in a **call** position
+are unchanged. `generated/` moves **257 tracked files, 977 insertions / 415 deletions**, plus one new file
+(`java_java2rust/src/java2rust/annotation_member_info.rs`, 84 lines): 7 files carry real change — `command_line.rs`
+409/13, `stderr.log` 132/32, this repo's transpile of itself (`rust_package.rs` 13/0, `rust_render.rs` 5/0),
+javaparser_core's `derived_property.rs` 5/0 and `generated.rs` 7/0, commons_lang3's `to_string_summary.rs` 8/0 —
+while **217** files move ≤2 lines each in the noise band. Tests: `AnnotationTest` 2 -> 4 (canConvertNestedAnnotationDeclarationToRust,
+canConvertAnnotationMembersWithDefaultsToRust); the mutation checks are what prove the pins bind — an early return in the
+new visitor measures **4 run, 2 failures**, dropping `registry.register(item)` **1 failure** with `cmd: /* Java */
+A::Command,` in the actual, and neutering the member loop **2 failures** with an empty `trait Command {}`. `cli.Main
+tests tests` **191 valid, 4 invalid** (was 189; the same four `PatternSwitchTest` previews). Left open: a nested
+annotation prints at file level while its registered path keeps the enclosing type (the nesting-path item), and an
+annotation member is never in `NameRegistry`'s method map (`ResolvedAnnotationMemberDeclaration` has no
+`getQualifiedSignature()`), so a *call* of one still resolves through the solver only.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **207 run, 207 pass, 0 fail, 0 errors** — no regressions.
 A record resolves the interfaces it implements, so it gets the same pre-rendered `impl … for … {}` block a class
 gets. `TypeInfo.analyzeRecord` (`src/java2rust/TypeInfo.java:233`) asked `getAllInterfaces()` under the comment "As records
@@ -308,7 +334,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `GenericsTest.java` | 5 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax, a bound the solver cannot resolve |
 | `PatternSwitchTest.java` | 6 | pattern-matching `switch`, guarded patterns, `instanceof` (plain and pattern), record patterns |
 | `RecordTest.java` | 9 | records (simple, explicit body, `implements` with its impl-for blocks, custom `equals`/`hashCode`/`toString`), header components as struct fields, body statics and `const`, a record used as a field/parameter type, a record nested in a class |
-| `AnnotationTest.java` | 2 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]` |
+| `AnnotationTest.java` | 4 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]`, `@interface` annotations as traits with their members as required methods |
 | `BlockTest.java` | 2 | block / scope statements |
 | `InnerClassTest.java` | 4 | inner / member classes, anonymous class expressions (incl. ctor args), nested type members printed by path |
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
@@ -449,6 +475,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Snippet extraction with source positions (the `tests` subcommand) | — | `TestParserTest`: followsLocalSnippetsToTheirOwnTextBlocks, inlineSnippetsCarryTextAndPosition | Pass |
 | Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |
+| Annotation type declarations (`@interface`) as traits, members as required methods, a `default` dropped | — | `AnnotationTest`: canConvertNestedAnnotationDeclarationToRust, canConvertAnnotationMembersWithDefaultsToRust | Pass |
 
 ### Feature-coverage summary (up to Java 25)
 

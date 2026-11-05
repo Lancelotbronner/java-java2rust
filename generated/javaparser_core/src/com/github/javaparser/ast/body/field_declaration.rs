@@ -23,7 +23,7 @@ use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisito
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::metamodel::field_declaration_meta_model::FieldDeclarationMetaModel;
 use crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel;
-use crate::com::github::javaparser::metamodel::NonEmptyProperty;
+use crate::com::github::javaparser::metamodel::non_empty_property::NonEmptyProperty;
 use crate::com::github::javaparser::resolution::resolvable::Resolvable;
 use crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
 use java::util::Optional;

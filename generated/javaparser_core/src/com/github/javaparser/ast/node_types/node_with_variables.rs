@@ -3,7 +3,7 @@ use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use crate::com::github::javaparser::ast::r#type::array_type::ArrayType;
 use crate::com::github::javaparser::ast::r#type::r#type::Type;
-use crate::com::github::javaparser::metamodel::DerivedProperty;
+use crate::com::github::javaparser::metamodel::derived_property::DerivedProperty;
 use java::util::List;
 use java::util::Optional;
 use java::util::stream::Collectors;

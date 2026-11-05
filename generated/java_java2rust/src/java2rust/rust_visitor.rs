@@ -12,7 +12,7 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_constant_declaration::JavaParserEnumConstantDeclaration;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_field_declaration::JavaParserFieldDeclaration;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_parameter_declaration::JavaParserParameterDeclaration;
-use javaparser_core::com::github::javaparser::quality::NotNull;
+use javaparser_core::com::github::javaparser::quality::not_null::NotNull;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_variable_declaration::JavaParserVariableDeclaration;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_pattern_declaration::JavaParserTypePatternDeclaration;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::reflectionmodel::reflection_enum_constant_declaration::ReflectionEnumConstantDeclaration;

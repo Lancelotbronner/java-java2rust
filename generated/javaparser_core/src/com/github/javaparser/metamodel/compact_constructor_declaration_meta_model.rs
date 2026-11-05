@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Generated;
+use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration;
 use java::util::Optional;
 

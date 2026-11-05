@@ -16,7 +16,7 @@ use crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassO
 use crate::com::github::javaparser::ast::r#type::r#type::Type;
 use crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
-use crate::com::github::javaparser::quality::NotNull;
+use crate::com::github::javaparser::quality::not_null::NotNull;
 use crate::com::github::javaparser::quality::preconditions::Preconditions;
 use java::io;
 use java::nio::charset::Charset;
