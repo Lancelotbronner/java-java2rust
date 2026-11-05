@@ -7,7 +7,7 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
 
 /// @author Federico Tomassetti
 pub struct JavassistEnumConstantDeclaration {
-	ct_field: /* Unsolved symbol : CtField */ CtField,
+	ct_field: /* Java */ CtField,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	r#type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

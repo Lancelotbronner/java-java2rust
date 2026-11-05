@@ -11,7 +11,7 @@ use java::lang::reflect::Modifier;
 
 /// @author Federico Tomassetti
 pub struct JavassistFieldDeclaration {
-	ct_field: /* Unsolved symbol : CtField */ CtField,
+	ct_field: /* Java */ CtField,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 

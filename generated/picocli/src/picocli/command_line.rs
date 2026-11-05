@@ -147,7 +147,7 @@ impl CommandLine {
 		self_
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandLine {
 		let mut self_ = CommandLine {
 			command_spec: null,
 			interpreter: null,
@@ -13028,7 +13028,7 @@ impl TypedMember {
 		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,
@@ -13078,7 +13078,7 @@ impl TypedMember {
 		self_
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,

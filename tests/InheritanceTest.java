@@ -514,4 +514,17 @@ public class InheritanceTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// A supertrait the solver cannot resolve prints from the text of the `extends` clause
+	// it was written in, marked like every other unknown type.
+	@Test
+	public void canPrintAnUnresolvableSupertraitFromItsSourceText() {
+		String java = """
+			interface A extends Foo { }
+			""";
+		String expected = """
+			trait A: /* Java */ Foo {}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

@@ -413,4 +413,31 @@ public class DiagnosticsTest {
 		assertTrue(name.contains("ResolvedLambdaConstraintType"), name);
 	}
 
+	// A failed type lookup keeps the plain `/* Java */` marker in the crate and puts why it
+	// stayed unknown on stderr, where the node's position is: javaparser's own sentence — a
+	// whole node dump for some failures — must never reach the printed program.
+	@Test
+	public void aFailedTypeLookupReportsItsReasonNotItsOwnText() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("solver_src");
+		String java = """
+			package a;
+
+			public class A {
+				Foo f;
+			}
+			"""
+		;
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		assertTrue(
+			log.contains("Couldn't describe type 'Foo': 'Foo' is unknown to the symbol solver"),
+			"expected the failure kind in " + log);
+		String printed = Files.readString(source.resolve("out/solver_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("f: /* Java */ Foo,"),
+			"expected the marker in the crate: " + printed);
+		assertTrue(
+			!printed.contains("Unsolved symbol"),
+			"expected javaparser's text not to reach the crate: " + printed);
+	}
+
 }

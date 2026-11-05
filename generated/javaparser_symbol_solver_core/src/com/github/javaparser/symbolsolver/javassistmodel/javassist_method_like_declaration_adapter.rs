@@ -13,10 +13,10 @@ use java::util::stream::Collectors;
 // use javassist::bytecode::SignatureAttribute;  // no such package in this run
 
 pub struct JavassistMethodLikeDeclarationAdapter {
-	ct_behavior: /* Unsolved symbol : CtBehavior */ CtBehavior,
+	ct_behavior: /* Java */ CtBehavior,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration,
-	method_signature: /* Unsolved symbol : SignatureAttribute.MethodSignature */ SignatureAttribute.MethodSignature,
+	method_signature: /* Java */ SignatureAttribute.MethodSignature,
 }
 
 impl JavassistMethodLikeDeclarationAdapter {

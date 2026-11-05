@@ -16,7 +16,7 @@ use java::util::function::Function;
 
 /// @author Malte Skoruppa
 pub struct JavassistAnnotationMemberDeclaration {
-	annotation_member: /* Unsolved symbol : CtMethod */ CtMethod,
+	annotation_member: /* Java */ CtMethod,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -77,4 +77,4 @@ impl crate::com::github::javaparser::resolution::declarations::resolved_declarat
 
 impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistAnnotationMemberDeclaration {}
 
-static memberValueAsExressionConverter: /* Unsolved symbol : MemberValue */ Map<Class<? extends MemberValue>, Function<MemberValue, ? extends Expression>> = HashMap::new();
+static memberValueAsExressionConverter: /* Java */ Map<Class<? extends MemberValue>, Function<MemberValue, ? extends Expression>> = HashMap::new();

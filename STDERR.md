@@ -44,6 +44,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after Java `instanceof` printed as a java-crate call (2026-11-05, 4 sources) | 1343 | 1343 |
 | after the slice-site array value (2026-11-05, 4 sources) | 1433 | 1433 |
 | after the initializer-block print (2026-11-05, 4 sources) | 1463 | 1463 |
+| after an unresolvable type keeps the unknown-type marker (2026-11-05, 4 sources) | 1464 | 1464 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -165,7 +166,7 @@ most frequent "lines" in the old log.
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
 | 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9). The current 1,463-line log measures 56: the 12 new lines are one static block's body in `JavassistAnnotationMemberDeclaration#init`, whose `BooleanMemberValue`/`CharMemberValue`/… names are resolved for the first time now that the block's statements are analysed | open |
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
-| 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper` | corpus gap |
+| 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper`; since the solver-message fix their type position prints the model's `/* Java */ <name>` marker instead of the message | corpus gap |
 | 10 | `Unknown identifier (not related to type solving) '<id>'` | the 6 later-declared nested types (see the section) + 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) | open / corpus gap |
 | 25 | `Cannot resolve this call …: UnsupportedOperationException: Unknown node type: ObjectCreationExpr` (18) / `IllegalArgumentException …` (7) | javaparser's facade rejects node kinds it does not model in that position | open |
 | 9 | `Cannot resolve this scoped name '<a.b>' …` (6 gave up + 3 unknown) | a qualified name the solver cannot bind | open |
@@ -263,7 +264,11 @@ Quick win 5 closes it: every node-bearing site passes the node to `Diagnostics.e
 change the same failure reads, for instance,
 `src/a/A.java:5:13 in A#m: Cannot resolve this call of 'missingCall' (0 argument(s)): the symbol solver gave up: …` — quick win 11 then leaves the path relative to the root that read the unit (`picocli-4.7.7-sources.jar/picocli/CommandLine.java:14934:100` for a jar entry).
 Residual: when javaparser writes a whole sentence as the unsolved symbol, `reason` can only quote that sentence —
-it is the solver's wording, not ours, and it still stops short of the reason (see the ambiguity section).
+it is the solver's wording, not ours, and it still stops short of the reason (see the ambiguity section). That wording
+now stays **inside the log**: the solver-message fix moved the five print sites that used `e.getMessage()` in their
+fallback string onto the model's own vocabulary (`/* Java */ <name>` for a type, `Diagnostics.reason(e)` for a
+standalone block comment), so a whole-sentence message can no longer land in a Rust signature — which is where it used
+to read as the member's declared type (`f: /* Unsolved symbol : Foo */ Foo,`, 19 corpus sites).
 
 ### Generated output depends on what was analysed earlier in the run
 
@@ -304,6 +309,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the constructor-literal fix (a constructor body building its value as a `self_` local from a struct literal) | 1,444 | 1,006 | 51 |
 | the slice-site array-value fix (an array value prints `&[…]` where the model declares a slice) | 1,433 | 1,006 | 51 |
 | the initializer-block fix (a block's body transpiled, then commented out) | 1,463 | 1,005 | 46 |
+| the solver-message fix (an unresolvable type prints its own text, never javaparser's message) | 1,464 | 1,006 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -333,11 +339,34 @@ constructor` 15, `Unknown identifier` 10, the lone `Cannot analyze this initiali
 live `.class` lines of raw Java (one recipe, both trees: 206 `.class` occurrences in 27 files -> 70 in 22, 192 lines
 -> 62, 0 live among them) and now hold 137 commented `java::lang::class_of::<T>()` calls in 7 files — `concrete_syntax_model.rs` alone turned ~100 lines of raw Java into 100 commented calls — across 20 files, 443 insertions / 363 deletions.
 
+The solver-message row is print-only, and what it removed was **text sitting in the program**, not a report: `Unsolved symbol`
+goes **20 lines in 17 files -> 1** in the corpus's `.rs` (the survivor is javaparser's own
+`unsolved_symbol_exception.rs:28` string argument, counted with the same grep on both trees), while the model's marker
+`/* Java */` climbs **33 lines in 12 files -> 53 in 29** because those 19 sites now print the marker every other unknown
+type already uses. `stderr.log` 1,463 -> **1,464** with `Couldn't describe type` flat at **19** — the fix adds no report and
+removes none — and the single line is band: `Cannot resolve this call of` 1,005 -> 1,006, `several overloads match` 237 ->
+238, `Cannot resolve this type` 56, `no package` 94, `Unknown identifier` 10 and `array_utils.rs`'s 46 `ArrayUtils::clone(`
+flat. Read it with the sorted-set diff rather than a count:
+`diff <(git show HEAD:generated/stderr.log | sort) <(sort generated/stderr.log)` is **71 one-sided lines, 0 of them outside
+the ambiguous-overload family**. Its `generated/` diff is 21 files, 124 insertions / 121 deletions — the 19 sites in 16
+`javaparser_symbol_solver_core` files (14 javassist/cache files, `least_upper_bound_logic.rs`, `jar_type_solver.rs`),
+this repo's own transpiled analysis code (`rust_ty_params.rs` 3/1, `type_info.rs` 3/3, the latter now carrying the model's
+own unknown-type marker as a string literal) and two drift files (`array_utils.rs` 5/5 `)?` markers, `command_line.rs` 3/3
+`thrown(… | …)` order).
+
+The launch band in this pair is measured, not assumed: **two launches of the identical build printed 1,466 then 1,464
+lines**, all of the movement in the ambiguous-overload family, and the same pair flips those two files. Since `generated/`
+is tracked, an unchanged build already produces a non-empty diff — so a print-only change needs that family-scoped diff
+to be attributable at all.
+
 The constructor row is the first one whose `no package` count moves: +1 (`104` -> `105`) is this repo's own new `import org.jspecify.annotations.Nullable;` on `ConstructorInfo`, reported as `src/java2rust/ConstructorInfo.java:13:1: no package org.jspecify.annotations in this run` — the corpus's sources are compiled against a dependency the transpiler never parses, so the line is noise rather than a regression, and the rest of the movement (`1,442` -> `1,444`, `1,005` -> `1,006`) is band: the identical build re-ran at `1,444` with identical family counts and 90 one-sided diff lines, all ambiguous-overload. The fix itself adds no report: the 15 `Cannot analyze this constructor` lines are unchanged.
 
 A comment — a semantics-free change to the corpus’s own sources — moves the log by eleven lines and adds seven
 unresolvable calls; an inert member on `Diagnostics` flips three more `ArrayUtils` calls between `::` and `.`. Expect a band that wide from any change under `src/`: only a difference outside it, or in a
-family that was previously empty, is worth chasing. Investigate before trusting `generated/` diffs that cross
+family that was previously empty, is worth chasing. The band measured at the head of this file is wider still — two
+launches of **one unchanged build** printed 1,466 and 1,464 lines, and that pair alone moves 2 tracked `.rs` files
+(`array_utils.rs`'s `)?` markers, `command_line.rs`'s `thrown(… | …)` order). Attribute a delta to a family, never to a
+count. Investigate before trusting `generated/` diffs that cross
 crate boundaries: the per-crate totals in this file come from one run over this project's sources plus the `--maven` jars, never an isolated per-crate run.
 
 The member-path row is the first fix whose whole effect is invisible in the log: the paths it repairs were never reported

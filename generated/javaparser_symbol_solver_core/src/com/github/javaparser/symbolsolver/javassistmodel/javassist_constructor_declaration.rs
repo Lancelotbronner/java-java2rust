@@ -10,7 +10,7 @@ use java::util::List;
 
 /// @author Fred Lefévère-Laoide
 pub struct JavassistConstructorDeclaration {
-	ct_constructor: /* Unsolved symbol : CtConstructor */ CtConstructor,
+	ct_constructor: /* Java */ CtConstructor,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	method_like_adaper: crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_method_like_declaration_adapter::JavassistMethodLikeDeclarationAdapter,
 }

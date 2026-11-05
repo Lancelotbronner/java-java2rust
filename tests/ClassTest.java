@@ -442,4 +442,29 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// A type the solver cannot resolve keeps the `/* Java */` marker every other unknown
+	// type prints: why the lookup failed is a stderr report on the type's node, not text
+	// pasted into a Rust signature.
+	@Test
+	public void canPrintAnUnresolvableTypeInASignature() {
+		String java = """
+			class A {
+				Foo f;
+				Foo m() { return null; }
+			}
+			""";
+		String expected = """
+			struct A {
+				f: /* Java */ Foo,
+			}
+
+			impl A {
+				fn m(&self) -> /* Java */ Foo {
+					unimplemented!();
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

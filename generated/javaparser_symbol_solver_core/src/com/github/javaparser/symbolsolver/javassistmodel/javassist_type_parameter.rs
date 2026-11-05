@@ -13,7 +13,7 @@ use java::util::Optional;
 
 /// @author Federico Tomassetti
 pub struct JavassistTypeParameter {
-	wrapped: /* Unsolved symbol : SignatureAttribute.TypeParameter */ SignatureAttribute.TypeParameter,
+	wrapped: /* Java */ SignatureAttribute.TypeParameter,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	container: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable,
 }

@@ -59,7 +59,9 @@ impl RustTyParams {
 			match r0 {
 				Err(e) if java::lang::instance_of::<Throwable>(e) => {
 					transpiler.diagnostics.error(&"Cannot resolve the bounds of type parameter '%s': %s".formatted(&param.get_name(), &Diagnostics::reason(e)));
-					self.params.add(Pair::new(&param.get_name(), &"/* %s */".formatted(&e.getMessage())));
+					// A bound has nowhere to put a comment, so the parameter prints unbounded
+					// and the report above is where the failed bound goes.
+					self.params.add(Pair::new(&param.get_name(), ""));
 				},
 				Err(_) => (),
 				Ok(_) => (),

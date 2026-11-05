@@ -51,7 +51,9 @@ public class RustTyParams {
 			} catch (Throwable e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve the bounds of type parameter '%s': %s".formatted(param.getName(), Diagnostics.reason(e)));
-				params.add(new Pair<>(param.getName(), "/* %s */".formatted(e.getMessage())));
+				// A bound has nowhere to put a comment, so the parameter prints unbounded
+				// and the report above is where the failed bound goes.
+				params.add(new Pair<>(param.getName(), ""));
 			}
 		}
 		implCache = toRustImpl();

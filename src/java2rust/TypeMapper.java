@@ -25,8 +25,10 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 			diagnostics.error(
 				"Couldn't describe type '%s': %s".formatted(type, Diagnostics.reason(e)),
 				type);
-			return "/* %s */ %s".formatted(e.getMessage(), type);
 		}
+		// javaparser's own resolution text — one sentence per type, sometimes a whole node
+		// dump — has no home in a Rust signature: the report above carries it, the program
+		// keeps the marker every other unknown type prints.
 		return "/* Java */ %s".formatted(type);
 	}
 

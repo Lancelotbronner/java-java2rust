@@ -7,7 +7,7 @@ use java::util::Optional;
 /// @param <K> The type of the key.
 /// @param <V> The type of the value.
 pub struct GuavaCache<K, V> {
-	guava_cache: /* Unsolved symbol : com.google.common.cache.Cache */ com.google.common.cache.Cache<K, V>,
+	guava_cache: /* Java */ com.google.common.cache.Cache<K, V>,
 }
 
 impl<K, V> GuavaCache {

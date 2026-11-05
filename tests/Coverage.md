@@ -4,9 +4,26 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 196 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 200 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-11-05** (`mvn test`, freshly re-verified): **196 run, 196 pass, 0 fail, 0 errors** — no regressions.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **200 run, 200 pass, 0 fail, 0 errors** — no regressions.
+An unresolvable type now prints the model's marker for an unknown type, `/* Java */ <name>`, instead of javaparser's
+own failure text (D-MSG): that message is a sentence (`Unsolved symbol : CtClass`), and in type position it stops being
+a comment and reads as the member's declared type — the corpus printed 19 such signatures (`fn get_class_from_pool(&self,
+class_name: …) -> /* Unsolved symbol : CtClass */ CtClass {`) and one broken line (`trait A</* Unsolved symbol : Foo */ T>
+{}`). The reason stays on the positioned stderr report, which all five sites (`TypeMapper.describe`, `RustTyParams.analyze`,
+`TypeInfo.analyzeInterface`'s supertraits and type parameters, `TypeInfo.analyzeImpls` through `Diagnostics.reason`) already
+emitted; where a comment cannot stand the construct loses the failed part, so a type parameter prints **unbounded**
+(`class A<T extends Foo>` -> `struct A<T>;`). Corpus (both trees, one recipe): `Unsolved symbol` **20 lines in 17 files ->
+1** (the line left is javaparser's own exception's string argument); the marker `/* Java */` 33 lines in 12 files -> **53
+in 29**; `generated/` diff 21 files / 124+ / 121−; `stderr.log` 1,463 -> **1,464** with `Couldn't describe type` flat at 19
+— and the +1 is band, proven by **two launches of the identical build printing 1,466 then 1,464**, every differing line
+in the ambiguous-overload family (the committed log diff is 71 one-sided lines, **0** outside that family). Covered by
+`ClassTest`: canPrintAnUnresolvableTypeInASignature, `GenericsTest`: canPrintAnUnresolvableTypeParameterUnbounded,
+`InheritanceTest`: canPrintAnUnresolvableSupertraitFromItsSourceText and `DiagnosticsTest`:
+aFailedTypeLookupReportsItsReasonNotItsOwnText. Left open: an unresolvable **superclass** is fatal (`Java2Rust.test` throws
+`UnsolvedSymbolException`, no output), a **local's** unresolvable type prints bare (`let x: Foo = null;` — a different
+route than `describe(Type)`, no marker, no report), and an **array of** one keeps raw Java (`fs: /* Java */ Foo[],`).
 An initializer block now prints its body **translated, then commented out**: `InitInfo.render` describes it through
 the transpiler, `InitInfo.toString` comments every line through the new `RustItem.commented` and puts the reason on
 the block's own line, and `Diagnostics` gets one report per block (`… in <Type>#init: A static initializer block:
@@ -157,20 +174,20 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | File | Tests | Focus |
 |---|---|---|
 | `ForTest.java` | 12 | control-flow loops (for, foreach, while, do-while, infinite, break/continue, labeled continue, do-while+break) |
-| `InheritanceTest.java` | 15 | extends (+ `base` half for a superclass declared later, without fields, or in the assumed JDK crate) / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private / analysis order of `impl <super> for <sub>` signatures |
+| `InheritanceTest.java` | 16 | extends (+ `base` half for a superclass declared later, without fields, or in the assumed JDK crate) / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private / analysis order of `impl <super> for <sub>` signatures / an unresolvable interface supertrait |
 | `ExpressionTest.java` | 11 | operators (binary, comparison, logical, string concat, unary, assignment, bitwise, precedence/short-circuit) + an increment in expression position |
 | `EnumTest.java` | 7 | enums (simple, values, nested, methods, abstract+implements, implements multiple, values()/valueOf()) |
 | `ExceptionTest.java` | 11 | exceptions (try/catch, throw, multi-catch `A|B`+finally, nested try, try-with-resources single/multiple, `AutoCloseable` local, checked/unchecked, a catch arm's runtime type filter) |
 | `IfElseTest.java` | 6 | conditionals (if, else, else-if, ternary, comparison, ternary side effects) |
 | `LambdaTest.java` | 6 | lambdas, functional interfaces, method references, return side effects |
 | `ModifierTest.java` | 6 | `abstract` / `final` / access / `synchronized` / `native` / `strictfp` |
-| `ClassTest.java` | 9 | classes, fields, method parameters, final fields, local variables, self/static, static fields, `&mut self` propagation, static and instance initializer blocks commented out |
+| `ClassTest.java` | 10 | classes, fields, method parameters, final fields, local variables, self/static, static fields, `&mut self` propagation, static and instance initializer blocks commented out, an unresolvable type in a signature |
 | `NameTest.java` | 9 | snake_case naming (calls, vars, method decls, fields) + an unresolved call's scope separator and receiver |
 | `SwitchTest.java` | 7 | switch statement + expression (incl. `default`/no-default) + blocks, switch on `String`, `yield` |
 | `ArrayTest.java` | 10 | arrays (access, init, multidim, declaration, a `new` creation in expression position, in a field/static, as a local declaration, values at slice sites, an array field in the constructor literal, a named variable at a slice site) |
 | `CommentTest.java` | 4 | comments (javadoc, package javadoc, markdown javadoc, line) |
 | `LiteralTest.java` | 6 | numeric / boolean literals (int, double, boolean, char/byte/short/long), class literals (`X.class`, primitives, arrays) |
-| `GenericsTest.java` | 4 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax |
+| `GenericsTest.java` | 5 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax, a bound the solver cannot resolve |
 | `PatternSwitchTest.java` | 6 | pattern-matching `switch`, guarded patterns, `instanceof` (plain and pattern), record patterns |
 | `RecordTest.java` | 4 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`) |
 | `AnnotationTest.java` | 2 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]` |
@@ -179,7 +196,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
 | `ImportPackageTest.java` | 12 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths, member paths printed whole, `use` lines rooted at the module that prints their type (the per-file module), unresolved imports kept as comments |
-| `DiagnosticsTest.java` | 17 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; corpus runs report instead of dying |
+| `DiagnosticsTest.java` | 18 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; a failed type lookup reported with its reason while the crate keeps the unknown-type marker; corpus runs report instead of dying |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
@@ -307,6 +324,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Diagnostic position + failure-kind wording (`<file>:<line>:<col> in <Type>#<member>: ` prefix; `Diagnostics.reason` naming stack overflow / ambiguity / unsolved symbol / messageless throwable) | — | `DiagnosticsTest`: diagnosticsPointAtTheOffendingNode, diagnosticsLeadWithTheUnsolvedSymbol, diagnosticsCallAnAmbiguityAnAmbiguity, diagnosticsLabelAThrowableWithoutAMessage | Pass |
 | Corpus diagnostics kept survivable and honest (an unresolvable static field type reported not fatal, one line per unresolvable call, method-reference qualifier and `instanceof` pattern binding not reported, solver name dumps reduced to their kind) | — | `DiagnosticsTest`: anUnresolvableStaticFieldTypeIsReportedNotFatal, anUnresolvableCallIsReportedOnce, aMethodReferenceQualifierIsNotReportedAsAType, anInstanceOfPatternBindingPrintsWithoutADiagnostic, diagnosticsKeepTheKindOfASolverNameDump | Pass |
 | Diagnostic paths relative to where the unit was read from (the `--sources` directory, or the `-sources.jar` name for a jar entry; the longest matching root wins) | — | `DiagnosticsTest`: diagnosticsNameAJarEntryRelativeToItsSourcesJar, diagnosticsPreferTheLongestMatchingRoot, diagnosticsPointAtTheOffendingNode, anUnresolvableStaticFieldTypeIsReportedNotFatal | Pass |
+| An unresolvable type printing the model's `/* Java */` marker — never javaparser's failure message — with a type parameter whose bound cannot resolve printing unbounded | — | `ClassTest`: canPrintAnUnresolvableTypeInASignature, `GenericsTest`: canPrintAnUnresolvableTypeParameterUnbounded, `InheritanceTest`: canPrintAnUnresolvableSupertraitFromItsSourceText, `DiagnosticsTest`: aFailedTypeLookupReportsItsReasonNotItsOwnText | Pass |
 | Snippet extraction with source positions (the `tests` subcommand) | — | `TestParserTest`: followsLocalSnippetsToTheirOwnTextBlocks, inlineSnippetsCarryTextAndPosition | Pass |
 | Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |

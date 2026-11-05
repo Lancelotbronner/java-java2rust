@@ -21,7 +21,7 @@ use java::util::stream::Stream;
 
 /// @author Federico Tomassetti
 pub struct JavassistTypeDeclarationAdapter {
-	ct_class: /* Unsolved symbol : CtClass */ CtClass,
+	ct_class: /* Java */ CtClass,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
 }

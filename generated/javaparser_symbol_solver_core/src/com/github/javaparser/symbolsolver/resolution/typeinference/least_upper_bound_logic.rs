@@ -266,7 +266,7 @@ impl LeastUpperBoundLogic {
 	/// @param minimalErasedCandidates MEC
 	/// @param supertypes
 	/// @return the set of known parameterizations for each generic type G of MEC
-	fn relevant_parameterizations(&self, minimal_erased_candidates: &java::util::List, supertypes: &java::util::List) -> /* Unsolved symbol : Multimap */ Multimap<ResolvedType, ResolvedType> {
+	fn relevant_parameterizations(&self, minimal_erased_candidates: &java::util::List, supertypes: &java::util::List) -> /* Java */ Multimap<ResolvedType, ResolvedType> {
 		let result: Multimap<ResolvedType, ResolvedType> = Multimaps.new_set_multimap(HashMap::new(), LinkedHashSet::new);
 		for supertypes_set in supertypes {
 			for supertype in supertypes_set {

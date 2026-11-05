@@ -114,4 +114,20 @@ public class GenericsTest {
 				}""");
 	}
 
+	// An unresolvable bound has nowhere to put a comment, so the type parameter prints
+	// unbounded in both forms and the report names the parameter on stderr.
+	@Test
+	public void canPrintAnUnresolvableTypeParameterUnbounded() {
+		String java = """
+			class A<T extends Foo> { }
+			interface B<T extends Foo> { }
+			""";
+		String expected = """
+			struct A<T>;
+
+			trait B<T> {}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
 }

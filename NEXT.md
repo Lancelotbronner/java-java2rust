@@ -1,15 +1,6 @@
 # Next Tasks
 
 
-## Bug: A solver failure message pasted into type position
-
-19 files print `-> /* Unsolved symbol : X */ X {`, so the fallback comment lands inside a signature.
-
-- `generated/javaparser_symbol_solver_core/src/com/github/javaparser/symbolsolver/resolution/typesolvers/jar_type_solver.rs:266`: `fn get_class_from_pool(&self, class_name: &java::lang::String) -> /* Unsolved symbol : CtClass */ CtClass {`
-
-Suspected site: `src/java2rust/TypeMapper.java` line 28 (`return "/* %s */ %s"`). stderr.log: yes (line 312,
-`GuavaCache.java:47:5 …`).
-
 ## Bug: `/* Java */ <path> /**/` placeholders inside live signatures
 
 32 files wrap an unresolvable type in a comment pair, which makes the member unreadable rather than merely unknown.
@@ -385,3 +376,61 @@ Still open, recorded rather than fixed:
   `static` needs an initializer — which is what this fix leaves behind (the `ClassTest` pin keeps it visible).
 - An instance block's writes belong in the constructor's struct literal and land nowhere today: a class with no
   constructor prints no literal (see the constructor-literal finding's 29-site gap).
+
+## Finding: an unresolvable type prints its own text, never the solver's message
+
+Closed in `TypeMapper.describe(Type)`, `RustTyParams.analyze` and `TypeInfo.analyzeInterface` (supertraits,
+type parameters) + `TypeInfo.analyzeImpls`: the five sites that built their fallback string out of `e.getMessage()`
+now print what the source says, and the positioned stderr report — which every one of them already emitted — carries
+the reason. The rule to keep: **javaparser's own failure text never enters the printed program.** It is a sentence,
+sometimes a whole node dump, and in type position it does not print as a comment but as the member's declared type
+(`f: /* Unsolved symbol : Foo */ Foo,`, `trait A: /* Unsolved symbol : Foo */ {}`, `struct A<T: /* … */>;` and,
+worst, the broken Rust `trait A</* Unsolved symbol : Foo */ T> {}`). What the program gets instead is the model's
+existing marker for the same fact: `/* Java */ <name>`, the pair `describeViaId` already prints for an
+unregistered id.
+
+Where a comment cannot stand, the construct loses the failed part: a type-parameter bound has nowhere to put a
+comment, so the parameter prints **unbounded** (`class A<T extends Foo>` → `struct A<T>;`), the same way
+`RustTyParams` already drops a class bound. `analyzeImpls` is the one site with a real comment of its own (a
+standalone `/* … */` block above the item, no signature touched), so it keeps a reason and now takes it from the
+model's own `Diagnostics.reason(e)` — `StackOverflowError`, `MethodAmbiguityException`, `'<X>' is unknown to the
+symbol solver: …` — instead of the raw message.
+
+Measured on the corpus (same route, both trees counted with the identical recipe):
+- `Unsolved symbol` in `.rs`: **20 lines in 17 files → 1 line in 1 file**. The line left is javaparser's own
+  `unsolved_symbol_exception.rs:28` string argument, not a paste; the 19 removed ones count directly in the diff
+  (`git diff generated/ | grep -c '^-.*Unsolved symbol'` = 19).
+- The model's marker `/* Java */`: **33 lines in 12 files → 53 lines in 29 files** (54 occurrences; one line
+  carries two). The +20 is the 19 sites — all 16 paste files were marker-free at HEAD, and they sit in crates
+  disjoint from the 12 marker files, so 12 + 16 + 1 = 29 — plus one
+  line in `type_info.rs`, which now transpiles the model's own `"/* Java */ %s"` string literal.
+- `generated/` diff: 21 files, 124 insertions / 121 deletions — the 19 sites sit in 16
+  `javaparser_symbol_solver_core` files (14 javassist/cache files with 15 sites, `least_upper_bound_logic.rs` 1,
+  `jar_type_solver.rs` 2, whose other 2 lines are thrown-order drift); this repo's own transpiled analysis code
+  (`rust_ty_params.rs` 3/1, `type_info.rs` 3/3); two drift files (`array_utils.rs` 5/5, `command_line.rs` 3/3); and
+  `stderr.log` 89/88.
+- `stderr.log` **1,463 → 1,464**; `Couldn't describe type` stays **19** — a print-only fix adds and removes no
+  report — while the rest is band: `Cannot resolve this call of` 1,005 → 1,006, `several overloads match` 237 → 238,
+  `Cannot resolve this type` 56, `no package` 94, `Unknown identifier` 10 and `array_utils.rs`'s 46
+  `ArrayUtils::clone(` flat. The whole `stderr.log` diff is 71 one-sided lines and **all** of them are ambiguous
+  overloads: `diff <(git show HEAD:generated/stderr.log | sort) <(sort generated/stderr.log)` reports 0 lines outside
+  that family.
+- **The corpus log is not launch-deterministic** (measured, then used to explain the +1): two launches of the
+  *identical* build printed **1,466 then 1,464** lines, all movement in the ambiguous-overload family, and the same
+  pair of launches flips `)?` propagation markers in `array_utils.rs` (5+/5−) and `command_line.rs`'s
+  `/* thrown(… | …) */` order (3/3). So never attribute a `stderr.log` delta to a print-only change without that
+  sorted-set diff — and since `generated/` is tracked, an unchanged build already produces a non-empty diff.
+- Suite: **200 run, 200 pass, 0 fail, 0 errors** (`ClassTest` +1 field+return signature pin, `GenericsTest` +1
+  unbounded class/interface parameter, `InheritanceTest` +1 supertrait from source text, `DiagnosticsTest` +1
+  report-and-crate-file check); `cli.Main tests tests` **184 valid / 4 invalid** (the same 4 preview-FE snippets).
+
+Still open, recorded rather than fixed:
+- An unresolvable **superclass** is fatal, not printed: `class A extends Foo { }` makes `Java2Rust.test` throw
+  `UnsolvedSymbolException{context='null', name='Foo', cause='null'}` — no marker, no item, the whole snippet dies.
+- A **local's** unresolvable type prints **bare** (`let x: Foo = null;`): that path never goes through
+  `TypeMapper.describe(Type)`, so it gets neither marker nor report, and the corpus's 56 `Cannot resolve this type`
+  lines say the failure was seen.
+- An **array of** an unresolvable type keeps raw Java spelling (`fs: /* Java */ Foo[],`) — D-ARR's slice form is not
+  applied on the failure path.
+- The launch-to-launch drift above is a bug in its own right, not noise to be tolerated: the ambiguous-overload
+  set moves between launches, so `generated/` cannot be diffed as a fixed snapshot.

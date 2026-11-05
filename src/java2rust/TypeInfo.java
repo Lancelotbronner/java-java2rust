@@ -258,7 +258,7 @@ public class TypeInfo {
 				transpiler.diagnostics.error(
 					"Cannot resolve this implemented interface: %s".formatted(Diagnostics.reason(e)),
 					item.java);
-				implProblems.add("%s".formatted(e.getMessage()));
+				implProblems.add(Diagnostics.reason(e));
 			}
 		}
 	}
@@ -283,7 +283,7 @@ public class TypeInfo {
 				transpiler.diagnostics.error(
 					"Cannot resolve this supertrait: %s".formatted(Diagnostics.reason(e)),
 					t);
-				supertraits.add("/* %s */".formatted(e.getMessage()));
+				supertraits.add("/* Java */ %s".formatted(t));
 			}
 		}
 
@@ -304,7 +304,7 @@ public class TypeInfo {
 			} catch (Throwable e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve the bounds of type parameter '%s': %s".formatted(param.getName(), Diagnostics.reason(e)));
-				typeParams.add("/* %s */ %s".formatted(e.getMessage(), param.getName()));
+				typeParams.add(param.getName());
 			}
 		}
 	}

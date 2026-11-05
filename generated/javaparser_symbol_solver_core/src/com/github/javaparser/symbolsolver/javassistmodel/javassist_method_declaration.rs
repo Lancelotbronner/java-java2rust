@@ -16,7 +16,7 @@ use java::util::List;
 
 /// @author Federico Tomassetti
 pub struct JavassistMethodDeclaration {
-	ct_method: /* Unsolved symbol : CtMethod */ CtMethod,
+	ct_method: /* Java */ CtMethod,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	method_like_adaper: crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_method_like_declaration_adapter::JavassistMethodLikeDeclarationAdapter,
 }

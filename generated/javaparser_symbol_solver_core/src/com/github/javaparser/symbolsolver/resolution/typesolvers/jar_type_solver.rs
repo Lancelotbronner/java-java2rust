@@ -21,7 +21,7 @@ use java::util::stream::Stream;
 /// Will let the symbol solver look inside a jar file while solving types.
 /// @author Federico Tomassetti
 pub struct JarTypeSolver {
-	class_pool: /* Unsolved symbol : ClassPool */ ClassPool,
+	class_pool: /* Java */ ClassPool,
 	known_classes: java::util::Map,
 	module_to_exported_packages: java::util::Optional,
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
@@ -75,7 +75,7 @@ impl JarTypeSolver {
 		self_
 	}
 
-	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
 			class_pool: null,
 			known_classes: null,
@@ -87,7 +87,7 @@ impl JarTypeSolver {
 		self_
 	}
 
-	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
 			class_pool: null,
 			known_classes: null,
@@ -281,7 +281,7 @@ impl JarTypeSolver {
 		return Err(UnsolvedSymbolException::new(name));
 	}
 
-	fn get_class_from_pool(&self, class_name: &java::lang::String) -> /* Unsolved symbol : CtClass */ CtClass {
+	fn get_class_from_pool(&self, class_name: &java::lang::String) -> /* Java */ CtClass {
 		let r0 = 'try0: {
 			return self.class_pool.get(class_name);
 			break 'try0 Ok(());
