@@ -75,7 +75,7 @@ impl JarTypeSolver {
 		self_
 	}
 
-	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
 			class_pool: null,
 			known_classes: null,
@@ -87,7 +87,7 @@ impl JarTypeSolver {
 		self_
 	}
 
-	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
 			class_pool: null,
 			known_classes: null,

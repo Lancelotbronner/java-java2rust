@@ -5,6 +5,8 @@ import com.github.javaparser.ParseResult;
 import com.github.javaparser.Problem;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.Node;
+import com.github.javaparser.resolution.SymbolResolver;
 
 import org.jspecify.annotations.Nullable;
 
@@ -34,7 +36,26 @@ public final class RustUnit {
 		this.java = java;
 		// The parsed unit carries its file, so a diagnostic about any node in it
 		// can name the source the node was printed from.
-		java.getResult().ifPresent((CompilationUnit unit) -> unit.setData(RustData.UNIT_PATH, path));
+		java.getResult().ifPresent((CompilationUnit unit) -> {
+			unit.setData(RustData.UNIT_PATH, path);
+			// The configured symbol solver goes into the CompilationUnit only for a *successful*
+			// parse (javaparser's own post-processor runs {@code result.ifSuccessful}), so one validator
+			// complaint strips resolution from the whole file — even for a record with a non-static field,
+			// which javac 25 rejects too ("field declaration must be static") — and the first
+			// {@link Node.resolve} of any type in it (TranspilerTypeSolver.reload) then aborts the run
+			// with "Symbol resolution not configured". Re-attach it and keep the AST: a partly valid
+			// file still transpiles and its problems print as "// FIXME:" from {@link toString}.
+			if (!java.isSuccessful())
+				StaticJavaParser.getParserConfiguration()
+					.getSymbolResolver()
+					.ifPresent((SymbolResolver solver) -> unit.setData(Node.SYMBOL_RESOLVER_KEY, solver));
+		});
+		// A parse problem is a fact about the source: without a report the invalid construct
+		// disappears and the rest of the file transpiles from a partial AST as if nothing happened.
+		// {@link toString} puts it in the printed program, which only the single-snippet harness
+		// renders, so it also goes to {@link Diagnostics} (file + javaparser's position).
+		for (Problem problem : java.getProblems())
+			jar.diagnostics.error("%s: parse problem: %s".formatted(path, problem.getVerboseMessage()));
 	}
 
 	public void preanalyze(JavaTranspiler transpiler) {

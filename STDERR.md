@@ -46,6 +46,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after the initializer-block print (2026-11-05, 4 sources) | 1463 | 1463 |
 | after an unresolvable type keeps the unknown-type marker (2026-11-05, 4 sources) | 1464 | 1464 |
 | after a record registers its item (2026-11-05, 4 sources) | 1462 | 1462 |
+| after a partly parsed unit keeps its solver (2026-11-05, 4 sources) | 1456 | 1456 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -161,7 +162,7 @@ most frequent "lines" in the old log.
 |---|---|---|---|
 | 406 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
-| 232 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (was 233, see the member-path section) |
+| 236 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (242 at the previous snapshot — the drift band) |
 | 91 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
@@ -169,6 +170,7 @@ most frequent "lines" in the old log.
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
 | 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper`; since the solver-message fix their type position prints the model's `/* Java */ <name>` marker instead of the message | corpus gap |
 | 4 | `Unknown identifier (not related to type solving) '<id>'` | the 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) — the other 6 ids were this project's own **records**, which the preanalyze pass never registered (resolved 2026-11-05, see the section) | open / corpus gap |
+| 0 | `<file>: parse problem: (line L,col C) <message>` | a unit javaparser could not fully parse; every file of the 4-source corpus parses cleanly, so the family is a guard rather than a corpus cost (see the parse-problem section) | resolved 2026-11-05 |
 | 25 | `Cannot resolve this call …: UnsupportedOperationException: Unknown node type: ObjectCreationExpr` (18) / `IllegalArgumentException …` (7) | javaparser's facade rejects node kinds it does not model in that position | open |
 | 9 | `Cannot resolve this scoped name '<a.b>' …` (6 gave up + 3 unknown) | a qualified name the solver cannot bind | open |
 | 5 | `No param with index N. Number of params: N` (3) + `Unable to resolve method reference …` (1) + `The type of a method reference expr depends on the position and its return value` (1) | method-reference arity and inference in the solver | open |
@@ -217,9 +219,49 @@ Two follow-ups stay open:
 - **Annotation type declarations are never transpiled or registered** — picocli's nested
   `@interface Command { … }` types, 4 ids across 7 marker lines in `command_line.rs`; they now print
   `cmd: &/* Java */ picocli::CommandLine::Command,` with the marker standing but no comment pair.
-- **A record whose body carries a field aborts the run**: `public record P(int a) { String b; }` throws
-  `IllegalStateException: Symbol resolution not configured` out of `TranspilerTypeSolver.reload` during
-  `preanalyze` — pre-existing, unrelated to the registration fix (proven by reverting it and reproducing).
+- **A record body's members are dropped**: for `public record P(int a) { static int s; void m() { } }` the printed
+  item is the bare `#[derive(Debug, Hash, Eq, PartialEq)] pub struct P;` — neither the static field nor the method.
+  Only the non-static body field prints, and only since the parse-problem fix below, which is what used to abort
+  the run on that construct (see that section for the crash and the still-open gap).
+
+### A file javaparser cannot fully parse — 0 on the current corpus (resolved 2026-11-05)
+
+`RustUnit` decides whether a file's nodes can resolve anything at all. javaparser stores the configured
+`SymbolResolver` in the `CompilationUnit` inside a `result.ifSuccessful(…)` post-processor
+(`ParserConfiguration.java:381`), so **one** validator complaint or recoverable syntax error strips resolution
+from the whole file; the first `Node.resolve` of any type in it — `TranspilerTypeSolver.reload`, the first
+statement of `preanalyze` — then throws `IllegalStateException: Symbol resolution not configured` and the run
+dies. It was never records-specific: every partly parsed file did this, which is why the abort read as a record bug
+rather than a parse-handling one.
+
+The reproducer's construct is invalid Java too — `javac --release 25` answers `error: field declaration must be
+static (consider replacing field with record component)` — so the fix is tolerance, not acceptance: re-attach the
+configured solver to a partly parsed unit and report every `Problem`, as `<file>: parse problem: (line L,col C)
+<message>` on stderr and `// FIXME: <message>` in the printed program (only the single-snippet harness renders
+that). The snippet then prints the record with its body field and its use:
+
+```
+#[derive(Debug, Hash, Eq, PartialEq)]
+pub struct Where {
+	method: java::lang::String,
+}
+
+struct TestParser {
+	r#where: crate::Where,
+}
+```
+
+while a disk file declaring `package a;` prints `snippet: crate::a::a::Snippet,` beside that field and a
+`stderr.log` holding only the parse-problem line.
+
+Measured on the corpus with the same four sources: **0** `parse problem` lines — every corpus file parses fully —
+and the 8 `// FIXME:` files are the pre-existing ones, unchanged. The log went 1,462 → **1,456** lines with
+`Cannot resolve this call of` 1,010 → 1,004 and `several overloads match` 242 → 236, both inside that family's
+drift band (earlier launches printed 1,466 / 1,464 / 1,462 / 1,453). A sorted-set diff of the two logs is 32 HEAD /
+26 now one-sided lines, 31 + 25 of them that family and 1 line each side the `RustUnit.java` import shift (`:9:1` →
+`:11:1`), so tolerating a partly parsed file costs nothing on real input: `git diff --numstat generated/` is four
+files — `rust_unit.rs` 13/1 (this fix, transpiled), `array_utils.rs` 2/2 and `jar_type_solver.rs` 2/2 (that drift),
+`stderr.log` 89/95 — and `array_utils.rs` keeps its 46 `ArrayUtils::clone(` (51 tree-wide), flat on both trees.
 
 ### Lowercase names in a type position — 38 on the current corpus
 
@@ -328,6 +370,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the initializer-block fix (a block's body transpiled, then commented out) | 1,463 | 1,005 | 46 |
 | the solver-message fix (an unresolvable type prints its own text, never javaparser's message) | 1,464 | 1,006 | 46 |
 | the record-registration fix (a declared record keeps its registered path, its uses printing it) | 1,462 | 1,010 | 51 |
+| the parse-problem fix (a partly parsed unit keeps its symbol solver and reports its problems) | 1,456 | 1,004 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 

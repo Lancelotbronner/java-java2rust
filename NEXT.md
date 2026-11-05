@@ -1,23 +1,21 @@
 # Next Tasks
 
 
-## Bug: A record whose body carries a field aborts the run
+## Bug: A record body's members are dropped
 
-`class TestParser { public record Where(String file, int line) { String method; } Where where; }` dies during
-`preanalyze`, so the whole snippet is lost — no item, no report, nothing written:
+`public record P(int a) { static int s; int m() { return a; } }` prints an empty item — no field, no method:
 
-```
-Exception in thread "main" java.lang.IllegalStateException: Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration
-	at com.github.javaparser.ast.body.ClassOrInterfaceDeclaration.resolve(ClassOrInterfaceDeclaration.java:485)
-	at java2rust.TranspilerTypeSolver.visit(TranspilerTypeSolver.java:63)
-	at java2rust.TranspilerTypeSolver.reload(TranspilerTypeSolver.java:56)
-	at java2rust.JavaTranspiler.preanalyze(JavaTranspiler.java:151)
+```rust
+#[derive(Debug, Hash, Eq, PartialEq)]
+pub struct P;
 ```
 
-Only the **body's** field triggers it: the same record with an empty body transpiles (`RecordTest.canPrintANestedRecordType`
-keeps its body empty for exactly this reason, and says so). Pre-existing — it reproduces with the record-registration
-fix reverted — and it smells like `TranspilerTypeSolver.reload` resolving the record's members through a node whose
-source unit lost the per-file symbol solver, since a class body holding the same field is fine.
+Measured through the single-snippet harness with the parse-problem fix in place — before it, a non-static body field
+aborted the run and hid the whole question — and it holds for a body **method** and a **static** body field alike; only
+the javac-illegal non-static field prints today (as `b: java::lang::String,` next to its `// FIXME:` line). So a
+record's components render and its body does not: the item is built from the components and the declaration body's
+members are never visited. `RecordTest` keeps its bodies empty, so nothing pins this. stderr.log: no (the corpus has
+no record with a non-empty body)
 
 ## Bug: An annotation type declaration is never transpiled, so its uses keep the unknown-type marker
 
@@ -506,3 +504,48 @@ Still open, recorded rather than fixed:
 - An **annotation-typed** member in a class this run *does* compile still prints the marker: correct fallback, but
   the path is now the only hint — no stderr line names the declared-but-untranspiled type separately from the
   unknown-id line.
+## Finding: javaparser only attaches the symbol solver to a unit that parsed successfully
+
+`## Bug: A record whose body carries a field aborts the run` was not about records, and its stated suspicion —
+`TranspilerTypeSolver.reload` resolving a record's members "through a node whose source unit lost the per-file
+symbol solver" — was wrong twice: the solver is not something a node can lose, and a class body holding the same
+field was never relevant. Measured with a parse dump of the snippet (`Probe13`): `ParseResult.isSuccessful()` is
+**false**, because the JAVA_25 validator emits `(line 2,col 3) Record Declarations must have zero non-static fields.`,
+and javaparser stores the configured solver in the `CompilationUnit` inside `ParserConfiguration.java:381`'s
+`result.ifSuccessful(resultNode -> … setData(Node.SYMBOL_RESOLVER_KEY, …))`. A partly parsed unit therefore has no
+such key, `Node.getSymbolResolver()` throws `IllegalStateException: Symbol resolution not configured`, and since
+`TranspilerTypeSolver.visit` resolves every `TypeDeclaration` — reached from `reload`, the **first** statement of
+`preanalyze` — one validator complaint in one file kills the whole run.
+
+Rule to keep: **a partly parsed unit keeps its solver and reports its problems.** `RustUnit`'s constructor now re-attaches
+`StaticJavaParser.getParserConfiguration().getSymbolResolver()` when the parse was unsuccessful and sends each
+`Problem` to `Diagnostics` as `<file>: parse problem: <javaparser's position and message>`; `toString` still puts
+`// FIXME: …` in the printed program. Keeping the partial AST silently would have been the wrong fix — the invalid
+construct would vanish as if it had never been written.
+
+The construct is genuinely invalid Java: `javac --release 25` on `public record P(int a) { String b; }` answers
+`error: field declaration must be static` / `(consider replacing field with record component)`. javaparser and javac
+agree, so the transpiler's job is to keep going and say so. Measured after the fix:
+
+- snippet `class TestParser { public record Where(String file, int line) { String method; } Where where; }` →
+  `struct TestParser { r#where: crate::Where, }` plus `pub struct Where { method: java::lang::String, }` plus the
+  `// FIXME:` line, and `test.java: parse problem: (line 2,col 3) …` on stderr.
+- a disk harness (`package a;` + the record + `Snippet snippet;`) → `pub struct Snippet { method: java::lang::String, }`,
+  `snippet: crate::a::a::Snippet,`, a `stderr.log` holding only the parse-problem line.
+- corpus (HEAD → now, same four sources): **0** `parse problem` lines — every corpus file parses fully — and the 8
+  `// FIXME:` files are pre-existing and unchanged. `stderr.log` 1,462 → **1,456**; `Cannot resolve this call of`
+  1,010 → 1,004 and `several overloads match` 242 → 236 inside the drift band (earlier launches printed 1,466 / 1,464 /
+  1,462 / 1,453). Sorted-set diff: 32 HEAD / 26 now one-sided lines, 31 + 25 in that ambiguous family and 1 line each
+  side the `RustUnit.java` import shift (`:9:1` → `:11:1`). `git diff --numstat generated/` is 4 files — `rust_unit.rs`
+  13/1 (the fix, transpiled), `array_utils.rs` 2/2 and `jar_type_solver.rs` 2/2 (drift), `stderr.log` 89/95 — with
+  `array_utils.rs`'s 46 `ArrayUtils::clone(` (51 tree-wide) flat on both trees.
+- suite **204 run, 204 pass, 0 fail, 0 errors** (`DiagnosticsTest` 19 → 20: a disk-source run asserting the parse
+  problem appears, that no `Symbol resolution not configured` does, and that both the record's body field and its
+  registered path print); `cli.Main tests tests` **186 valid / 4 invalid** — the new test has no `assertConversion`, so
+  the snippet validator does not see it.
+
+Still open, recorded rather than fixed:
+- **A record body's members are dropped** — a body method and a `static` body field both print
+  `#[derive(Debug, Hash, Eq, PartialEq)] pub struct Where;` (measured through the same harness); only the javac-illegal
+  non-static field prints today. That is the new top-level item.
+- **Annotation type declarations** — unchanged, 4 ids / 7 marker lines in `command_line.rs`.

@@ -463,4 +463,31 @@ public class DiagnosticsTest {
 			"expected no unknown-type placeholder in " + printed);
 	}
 
+	// A record may not declare a non-static field (javac 25: "field declaration must be static"),
+	// so javaparser's parse of this file is unsuccessful — and javaparser puts the configured symbol
+	// solver into a CompilationUnit only for a successful parse, so the whole file used to lose resolution
+	// and the run aborted in TranspilerTypeSolver.reload with "Symbol resolution not configured".
+	@Test
+	public void aParseProblemIsReportedAndTheUnitStillTranspiles() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("parse_src");
+		String log =
+			logOf(
+				source,
+				"package a;\n\npublic record Snippet(String text, int line) {\n\tString method;\n}\n\npublic class A {\n\tSnippet snippet;\n}\n",
+				new ByteArrayOutputStream());
+		assertTrue(
+			log.contains("parse problem: (line 3,col 1) Record Declarations must have zero non-static fields."),
+			"expected the parse problem, with javaparser's position, in " + log);
+		assertTrue(
+			!log.contains("Symbol resolution not configured"),
+			"expected resolution to survive the parse problem, log was: " + log);
+		String printed = Files.readString(source.resolve("out/parse_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("snippet: crate::a::a::Snippet,"),
+			"expected the record's registered path in " + printed);
+		assertTrue(
+			printed.contains("method: java::lang::String,"),
+			"expected the record's body field in " + printed);
+	}
+
 }

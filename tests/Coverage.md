@@ -4,8 +4,23 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 203 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 204 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **204 run, 204 pass, 0 fail, 0 errors** — no regressions.
+A source file javaparser cannot fully parse no longer takes the run down. javaparser attaches the configured symbol
+solver to a `CompilationUnit` only for a *successful* parse, so a single validator complaint — a record declaring a
+non-static field, which `javac --release 25` also rejects (`field declaration must be static`) — used to strip
+resolution from the whole file and `TranspilerTypeSolver.reload`'s first `resolve()` died with
+`IllegalStateException: Symbol resolution not configured`. `RustUnit`'s constructor now re-attaches the solver and
+reports the `Problem` (`<file>: parse problem: (line 3,col 1) Record Declarations must have zero non-static fields.`),
+and the file still transpiles with resolution intact (`snippet: crate::a::a::Snippet,`). Measured on the 4-source
+corpus: **0** `parse problem` lines — every corpus file parses cleanly — and `stderr.log` moved 1,462 → **1,456**
+lines with the whole delta inside the ambiguous-overload family (`Cannot resolve this call of` 1,010 → 1,004,
+`several overloads match` 242 → 236) plus one line's position moving (`RustUnit.java:9:1` → `:11:1`, from the new
+imports): the sorted-set diff is 32 HEAD / 26 now one-sided lines, 31 + 25 of them that family. The `generated/` diff
+is 4 files (`rust_unit.rs` 13/1 — the transpiled fix, `array_utils.rs` 2/2 and `jar_type_solver.rs` 2/2 drift,
+`stderr.log` 89/95); the marker stays at 30
+lines in 21 files, `/**/` at 0, `Unknown identifier` at 4, `// FIXME:` at 8 files (all pre-existing).
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **203 run, 203 pass, 0 fail, 0 errors** — no regressions.
 A record declaration now registers its `RustItem` the way the class, interface and enum visitors do (D-REC), so a use of a record's
 type prints the path its own item prints from — `r#self: crate::java2rust::rust_self::RustSelf,` — instead of an unknown-type
@@ -217,7 +232,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
 | `ImportPackageTest.java` | 12 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths, member paths printed whole, `use` lines rooted at the module that prints their type (the per-file module), unresolved imports kept as comments |
-| `DiagnosticsTest.java` | 19 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; a failed type lookup reported with its reason while the crate keeps the unknown-type marker; corpus runs report instead of dying |
+| `DiagnosticsTest.java` | 20 | diagnostics (a parse problem in a file is reported and that file keeps its symbol solver): every stderr message every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; a failed type lookup reported with its reason while the crate keeps the unknown-type marker; corpus runs report instead of dying |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
