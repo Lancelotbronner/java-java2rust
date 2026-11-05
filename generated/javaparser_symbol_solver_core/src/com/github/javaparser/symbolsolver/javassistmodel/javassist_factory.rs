@@ -7,8 +7,8 @@ use javaparser_core::com::github::javaparser::resolution::types::ResolvedPrimiti
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedVoidType;
 use java::lang::reflect::Modifier;
-use javassist::CtClass;
-use javassist::NotFoundException;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::NotFoundException;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistFactory;

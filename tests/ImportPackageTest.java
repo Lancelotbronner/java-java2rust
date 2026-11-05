@@ -38,6 +38,61 @@ public class ImportPackageTest {
 				}""");
 	}
 
+	// A `use` line may name a crate this run neither generated nor assumes: a `--maven`
+	// dependency registered for solving only (no `-sources.jar`) prints no crate, so the import
+	// stays as a comment and stderr names the package that is missing. The JDK import beside it
+	// survives, because D-JDK assumes the `java`/`javax` crate (cf. TypeMapper.isJdk).
+	@Test
+	public void canCommentOutAnImportOfACrateThisRunNeverGenerated() {
+		Java2Rust.assertConversion(
+			"""
+				package org.apache;
+			
+				import javassist.CtClass;
+				import java.util.List;
+			
+				public class A {
+					void log(List<String> q) { }
+				}
+				""", """
+				// use javassist::CtClass;  // no such package in this run
+				use java::util::List;
+			
+				pub struct A;
+			
+				impl A {
+					fn log(&self, q: &java::util::List) {}
+				}""");
+	}
+
+	// An import of a package this run never generated — here commons_lang3-style `org.jspecify`,
+	// which the `--maven` list registers as neither sources nor a crate — used to print a live
+	// `use` of a module that does not exist on disk. {@link JavaTranspiler.locate} walks up the
+	// qualifier chain, so on disk the import matches commons_lang3's `org` and prints
+	// `use crate::org::jspecify::annotations::NonNull;` (the corpus has 25 such lines in
+	// `rust_package.rs` and friends); the disk-driven test in {@link DiagnosticsTest} pins that
+	// shape, while from a string source nothing matches at all and it prints unrooted.
+	@Test
+	public void canCommentOutAnImportWhosePackageMatchesOnlyShallowly() {
+		Java2Rust.assertConversion(
+			"""
+				package org.apache;
+			
+				import org.jspecify.annotations.NonNull;
+			
+				public class A {
+					void log(@NonNull String m) { }
+				}
+				""", """
+				// use org::jspecify::annotations::NonNull;  // no such package in this run
+			
+				pub struct A;
+			
+				impl A {
+					fn log(&self, m: &java::lang::String) {}
+				}""");
+	}
+
 	// A Java `package-info.java` source file names a Rust module `package-info`,
 	// which is not a valid Rust identifier: it must be sanitized to `package_info`,
 	// both in the parent's `mod` declaration and as the module file on disk.

@@ -2,7 +2,7 @@ use javaparser_core::com::github::javaparser::resolution::Navigator::demandParen
 use javaparser_core::com::github::javaparser::ast::Node;
 use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
 use javaparser_core::com::github::javaparser::ast::expr;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::NodeWithStatements;
+use javaparser_core::com::github::javaparser::ast::node_types::NodeWithStatements;
 use javaparser_core::com::github::javaparser::ast::stmt::ForStmt;
 use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;

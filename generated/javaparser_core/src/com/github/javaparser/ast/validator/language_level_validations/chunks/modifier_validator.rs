@@ -1,12 +1,12 @@
-use crate::com::github::javaparser::ast::Modifier::Keyword;
+use crate::com::github::javaparser::ast::modifier;
 use java::util::Arrays::asList;
 use crate::com::github::javaparser::ast::Modifier;
 use crate::com::github::javaparser::ast::body;
 use crate::com::github::javaparser::ast::expr::LambdaExpr;
 use crate::com::github::javaparser::ast::expr::VariableDeclarationExpr;
 use crate::com::github::javaparser::ast::modules::ModuleRequiresDirective;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithTokenRange;
+use crate::com::github::javaparser::ast::node_types::NodeWithModifiers;
+use crate::com::github::javaparser::ast::node_types::NodeWithTokenRange;
 use crate::com::github::javaparser::ast::stmt::CatchClause;
 use crate::com::github::javaparser::ast::validator::ProblemReporter;
 use crate::com::github::javaparser::ast::validator::VisitorValidator;

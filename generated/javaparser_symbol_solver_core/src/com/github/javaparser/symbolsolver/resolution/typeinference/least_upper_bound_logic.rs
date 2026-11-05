@@ -1,18 +1,18 @@
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration::Bound;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::LazyType;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::NullType;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedReferenceType;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedWildcard;
-use javaparser_core::com::github::javaparser::resolution::types::ResolvedWildcard::BoundType;
-use javaparser_core::com::github::javaparser::resolution::types::parametrization::ResolvedTypeParametersMap::Builder;
+use javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType;
+use javaparser_core::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder;
 use javaparser_core::com::github::javaparser::utils::Pair;
-use javaparser_core::com::google::common::collect::Lists;
-use javaparser_core::com::google::common::collect::Multimap;
-use javaparser_core::com::google::common::collect::Multimaps;
-use javaparser_core::com::google::common::collect::Sets;
+// use com::google::common::collect::Lists;  // no such package in this run
+// use com::google::common::collect::Multimap;  // no such package in this run
+// use com::google::common::collect::Multimaps;  // no such package in this run
+// use com::google::common::collect::Sets;  // no such package in this run
 use java::util;
 use java::util::stream::Collectors;
 

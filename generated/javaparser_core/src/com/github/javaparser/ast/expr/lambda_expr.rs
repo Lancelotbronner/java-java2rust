@@ -5,7 +5,7 @@ use crate::com::github::javaparser::ast::Generated;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::body::Parameter;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithParameters;
+use crate::com::github::javaparser::ast::node_types::NodeWithParameters;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::stmt::BlockStmt;
 use crate::com::github::javaparser::ast::stmt::ExpressionStmt;

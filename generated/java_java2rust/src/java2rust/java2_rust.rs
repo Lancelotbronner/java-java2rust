@@ -6,6 +6,7 @@ use javaparser_core::com::github::javaparser::ast::comments::JavadocComment;
 use javaparser_core::com::github::javaparser::ast::comments::LineComment;
 use commons_lang3::org::apache::commons::lang3::ArrayUtils;
 use java::util::Set;
+use java::util::StringJoiner;
 
 pub struct Java2Rust;
 
@@ -93,7 +94,18 @@ impl Java2Rust {
 		return sb.toString();
 	}
 
-	/// /// Escapes a name that collides with a Rust keyword by prefixing a raw
+	/// /// A Java package path in the module spelling of the tree a run writes: every segment goes
+	/// /// through {@link moduleName}, because that is how the package's directory is named — which is
+	/// /// what {@link RustPackage#id} joins with dots and {@link JavaTranspiler#locate} matches against.
+	/// /// Keyword collisions stay unescaped, as in `id` (`mod r#type;` reads `type.rs`).
+	pub fn package_id(java_path: &java::lang::String) -> java::lang::String {
+		let segments: StringJoiner = StringJoiner::new(".");
+		for segment in java_path.split("\\.") {
+			segments.add(&crate::java2rust::java2_rust::Java2Rust::module_name(segment));
+		}
+		return segments.toString();
+	}
+
 	/// /// identifier marker (`type` -> `r#type`); other names are returned unchanged.
 	pub fn escape_keyword(name: &java::lang::String) -> java::lang::String {
 		if self.RUST_KEYWORDS.contains(name) {

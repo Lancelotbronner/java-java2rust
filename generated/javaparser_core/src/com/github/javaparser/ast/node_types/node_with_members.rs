@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::StaticJavaParser::parseType;
 use crate::com::github::javaparser::ast::Modifier::Keyword;
-use crate::com::github::javaparser::ast::Modifier::Keyword;
+use crate::com::github::javaparser::ast::modifier;
 use crate::com::github::javaparser::ast::Modifier::createModifierList;
 use java::util::Collections::unmodifiableList;
 use java::util::stream::Collectors::toList;

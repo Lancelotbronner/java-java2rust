@@ -3,7 +3,7 @@ use javaparser_core::com::github::javaparser::resolution::Navigator::demandParen
 use java::util::Collections::singletonList;
 use javaparser_core::com::github::javaparser::ast::Node;
 use javaparser_core::com::github::javaparser::ast::expr;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::NodeWithOptionalScope;
+use javaparser_core::com::github::javaparser::ast::node_types::NodeWithOptionalScope;
 use javaparser_core::com::github::javaparser::resolution;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;

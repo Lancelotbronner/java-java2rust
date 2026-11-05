@@ -12,9 +12,9 @@ use java::util::function::Supplier;
 use java::util::stream::Collector;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::Functions::FailableConsumer;
-use crate::org::apache::commons::lang3::Functions::FailableFunction;
-use crate::org::apache::commons::lang3::Functions::FailablePredicate;
+use crate::org::apache::commons::lang3::functions::FailableConsumer;
+use crate::org::apache::commons::lang3::functions::FailableFunction;
+use crate::org::apache::commons::lang3::functions::FailablePredicate;
 
 /// Provides utility functions, and classes for working with the
 /// {@code java.util.stream} package, or more generally, with Java 8 lambdas. More

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::JavaToken::Kind::EOF;
+use crate::com::github::javaparser::java_token::Kind::EOF;
 use crate::com::github::javaparser::Providers::UTF8;
 use crate::com::github::javaparser::Providers::provider;
 use crate::com::github::javaparser::Range::range;
@@ -12,7 +12,7 @@ use crate::com::github::javaparser::ast::comments::Comment;
 use crate::com::github::javaparser::ast::comments::TraditionalJavadocComment;
 use crate::com::github::javaparser::ast::expr::Name;
 use crate::com::github::javaparser::ast::modules::ModuleDeclaration;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithName;
+use crate::com::github::javaparser::ast::node_types::NodeWithName;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

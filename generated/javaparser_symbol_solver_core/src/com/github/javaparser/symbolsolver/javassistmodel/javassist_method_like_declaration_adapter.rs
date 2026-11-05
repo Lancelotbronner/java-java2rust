@@ -7,10 +7,10 @@ use javaparser_core::com::github::javaparser::resolution::model::typesystem::Ref
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use java::util;
 use java::util::stream::Collectors;
-use javassist::CtBehavior;
-use javassist::bytecode::BadBytecode;
-use javassist::bytecode::ExceptionsAttribute;
-use javassist::bytecode::SignatureAttribute;
+// use javassist::CtBehavior;  // no such package in this run
+// use javassist::bytecode::BadBytecode;  // no such package in this run
+// use javassist::bytecode::ExceptionsAttribute;  // no such package in this run
+// use javassist::bytecode::SignatureAttribute;  // no such package in this run
 
 pub struct JavassistMethodLikeDeclarationAdapter {
 	ct_behavior: /* Unsolved symbol : CtBehavior */ CtBehavior,

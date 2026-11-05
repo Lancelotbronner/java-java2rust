@@ -2,9 +2,9 @@ use javaparser_core::com::github::javaparser::utils::Pair;
 use java::util::ArrayList;
 use java::util::List;
 use java::util::Optional;
-use javassist::CtClass;
-use javassist::bytecode::ClassFile;
-use javassist::bytecode::ConstPool;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::bytecode::ClassFile;  // no such package in this run
+// use javassist::bytecode::ConstPool;  // no such package in this run
 
 pub struct JavassistModuleHelper;
 

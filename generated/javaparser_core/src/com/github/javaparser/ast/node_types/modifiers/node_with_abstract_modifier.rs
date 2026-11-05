@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::ast::Modifier::Keyword::ABSTRACT;
+use crate::com::github::javaparser::ast::modifier::Keyword::ABSTRACT;
 use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
+use crate::com::github::javaparser::ast::node_types::NodeWithModifiers;
 
 /// A node that can be abstract.
 pub trait NodeWithAbstractModifier: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> {

@@ -1,12 +1,12 @@
-use crate::com::github::javaparser::ast::Modifier::Keyword::PUBLIC;
+use crate::com::github::javaparser::ast::modifier::Keyword::PUBLIC;
 use crate::com::github::javaparser::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::TokenRange;
 use crate::com::github::javaparser::ast;
-use crate::com::github::javaparser::ast::Modifier::Keyword;
+use crate::com::github::javaparser::ast::modifier::Keyword;
 use crate::com::github::javaparser::ast::expr::AnnotationExpr;
 use crate::com::github::javaparser::ast::expr::SimpleName;
-use crate::com::github::javaparser::ast::nodeTypes;
-use crate::com::github::javaparser::ast::nodeTypes::modifiers;
+use crate::com::github::javaparser::ast::node_types;
+use crate::com::github::javaparser::ast::node_types::modifiers;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::stmt::BlockStmt;
 use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;

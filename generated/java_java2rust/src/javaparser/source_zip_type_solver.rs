@@ -7,7 +7,7 @@ use javaparser_core::com::github::javaparser::resolution::model::SymbolReference
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::cache::GuavaCache;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
 use javaparser_core::com::github::javaparser::utils::SourceZip;
-use javaparser_core::com::google::common::cache::CacheBuilder;
+// use com::google::common::cache::CacheBuilder;  // no such package in this run
 use commons_lang3::org::apache::commons::lang3::StringUtils;
 use java::io::IOException;
 use java::nio::file::Path;

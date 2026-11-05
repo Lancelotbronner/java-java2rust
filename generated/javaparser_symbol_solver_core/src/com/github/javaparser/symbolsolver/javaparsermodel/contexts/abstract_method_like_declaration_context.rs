@@ -1,8 +1,8 @@
 use javaparser_core::com::github::javaparser::ast::Node;
 use javaparser_core::com::github::javaparser::ast::body::Parameter;
 use javaparser_core::com::github::javaparser::ast::body::TypeDeclaration;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::NodeWithParameters;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::NodeWithTypeParameters;
+use javaparser_core::com::github::javaparser::ast::node_types::NodeWithParameters;
+use javaparser_core::com::github::javaparser::ast::node_types::NodeWithTypeParameters;
 use javaparser_core::com::github::javaparser::ast::r#type::TypeParameter;
 use javaparser_core::com::github::javaparser::resolution::SymbolDeclarator;
 use javaparser_core::com::github::javaparser::resolution::TypeSolver;

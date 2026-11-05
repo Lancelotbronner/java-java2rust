@@ -1,7 +1,7 @@
 use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javassist::CtClass;
+// use javassist::CtClass;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistParameterDeclaration {

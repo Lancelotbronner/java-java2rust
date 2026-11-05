@@ -2,8 +2,8 @@ use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedEnumConstantDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
-use javassist::CtField;
-use javassist::bytecode::AccessFlag;
+// use javassist::CtField;  // no such package in this run
+// use javassist::bytecode::AccessFlag;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistEnumConstantDeclaration {

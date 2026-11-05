@@ -8,7 +8,7 @@ use crate::com::github::javaparser::ast::body::VariableDeclarator;
 use crate::com::github::javaparser::ast::expr::Expression;
 use crate::com::github::javaparser::ast::expr::NameExpr;
 use crate::com::github::javaparser::ast::expr::VariableDeclarationExpr;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithBody;
+use crate::com::github::javaparser::ast::node_types::NodeWithBody;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

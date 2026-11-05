@@ -2,8 +2,8 @@ use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::body::VariableDeclarator;
 use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::printer::concretesyntaxmodel;
-use crate::com::github::javaparser::printer::lexicalpreservation::LexicalDifferenceCalculator::CalculatedSyntaxModel;
-use crate::com::github::javaparser::printer::lexicalpreservation::LexicalDifferenceCalculator::CsmChild;
+use crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel;
+use crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CsmChild;
 use java::util;
 
 struct DifferenceElementCalculator {

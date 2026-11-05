@@ -12,12 +12,12 @@ use java::lang::reflect::Proxy;
 use java::util;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use javassist::CtClass;
-use javassist::CtField;
-use javassist::NotFoundException;
-use javassist::bytecode::AccessFlag;
-use javassist::bytecode::BadBytecode;
-use javassist::bytecode::SignatureAttribute;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::CtField;  // no such package in this run
+// use javassist::NotFoundException;  // no such package in this run
+// use javassist::bytecode::AccessFlag;  // no such package in this run
+// use javassist::bytecode::BadBytecode;  // no such package in this run
+// use javassist::bytecode::SignatureAttribute;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistTypeDeclarationAdapter {

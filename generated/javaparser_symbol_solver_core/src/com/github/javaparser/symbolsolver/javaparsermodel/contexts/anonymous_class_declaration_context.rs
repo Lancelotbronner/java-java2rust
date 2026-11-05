@@ -1,7 +1,7 @@
 use javaparser_core::com::github::javaparser::ast::NodeList;
 use javaparser_core::com::github::javaparser::ast::body::TypeDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::ObjectCreationExpr;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::NodeWithTypeArguments;
+use javaparser_core::com::github::javaparser::ast::node_types::NodeWithTypeArguments;
 use javaparser_core::com::github::javaparser::ast::r#type::TypeParameter;
 use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
@@ -17,7 +17,7 @@ use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFac
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserAnonymousClassDeclaration;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::JavaParserTypeParameter;
 use crate::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionClassDeclaration;
-use javaparser_core::com::google::common::base::Preconditions;
+// use com::google::common::base::Preconditions;  // no such package in this run
 use java::util::List;
 use java::util::Optional;
 use java::util::stream::Collectors;

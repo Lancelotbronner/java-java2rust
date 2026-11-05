@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference;
 use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::ReferenceTypeImpl;

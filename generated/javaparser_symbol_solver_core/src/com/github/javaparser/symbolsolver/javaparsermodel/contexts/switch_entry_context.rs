@@ -1,7 +1,7 @@
 use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
 use javaparser_core::com::github::javaparser::ast::Node;
 use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::SwitchNode;
+use javaparser_core::com::github::javaparser::ast::node_types::SwitchNode;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
 use javaparser_core::com::github::javaparser::ast::stmt::SwitchEntry;
 use javaparser_core::com::github::javaparser::resolution::SymbolDeclarator;

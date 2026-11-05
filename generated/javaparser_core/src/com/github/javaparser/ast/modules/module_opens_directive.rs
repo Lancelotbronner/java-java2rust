@@ -5,7 +5,7 @@ use crate::com::github::javaparser::ast::Generated;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::expr::Name;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithName;
+use crate::com::github::javaparser::ast::node_types::NodeWithName;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

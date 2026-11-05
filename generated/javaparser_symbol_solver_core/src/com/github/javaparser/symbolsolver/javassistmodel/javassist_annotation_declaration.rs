@@ -10,7 +10,7 @@ use java::util::Optional;
 use java::util::Set;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
-use javassist::CtClass;
+// use javassist::CtClass;  // no such package in this run
 
 /// @author Malte Skoruppa
 pub trait JavassistAnnotationDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {

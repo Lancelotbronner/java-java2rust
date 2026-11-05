@@ -13,7 +13,7 @@ use java::util::function::Function;
 use java::util::function::Predicate;
 use java::util::function::Supplier;
 use java::util::stream::Stream;
-use crate::org::apache::commons::lang3::Streams::FailableStream;
+use crate::org::apache::commons::lang3::streams::FailableStream;
 use crate::org::apache::commons::lang3::exception::ExceptionUtils;
 use crate::org::apache::commons::lang3::function::Failable;
 use crate::org::apache::commons::lang3::function::FailableBooleanSupplier;

@@ -3,7 +3,7 @@ use crate::com::github::javaparser::TokenRange;
 use crate::com::github::javaparser::ast::expr::AnnotationExpr;
 use crate::com::github::javaparser::ast::expr::Expression;
 use crate::com::github::javaparser::ast::expr::IntegerLiteralExpr;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithAnnotations;
+use crate::com::github::javaparser::ast::node_types::NodeWithAnnotations;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

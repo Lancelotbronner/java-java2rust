@@ -15,7 +15,7 @@ use java::util::function::Supplier;
 use java::util::stream::Stream;
 use crate::org::apache::commons::lang3::exception::ExceptionUtils;
 use crate::org::apache::commons::lang3::stream::Streams;
-use crate::org::apache::commons::lang3::stream::Streams::FailableStream;
+use crate::org::apache::commons::lang3::stream::streams::FailableStream;
 
 /// This class provides utility functions, and classes for working with the {@code java.util.function} package, or more
 /// generally, with Java 8 lambdas. More specifically, it attempts to address the fact that lambdas are supposed not to

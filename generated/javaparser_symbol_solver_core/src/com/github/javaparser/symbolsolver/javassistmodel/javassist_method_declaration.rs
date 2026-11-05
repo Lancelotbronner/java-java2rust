@@ -12,7 +12,7 @@ use crate::com::github::javaparser::symbolsolver::core::resolution::TypeVariable
 use crate::com::github::javaparser::symbolsolver::declarations::common::MethodDeclarationCommonLogic;
 use java::lang::reflect::Modifier;
 use java::util::List;
-use javassist::CtMethod;
+// use javassist::CtMethod;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistMethodDeclaration {

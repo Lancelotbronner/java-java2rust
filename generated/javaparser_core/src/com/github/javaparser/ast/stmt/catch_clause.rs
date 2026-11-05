@@ -4,7 +4,7 @@ use crate::com::github::javaparser::ast;
 use crate::com::github::javaparser::ast::body::Parameter;
 use crate::com::github::javaparser::ast::expr::AnnotationExpr;
 use crate::com::github::javaparser::ast::expr::SimpleName;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithBlockStmt;
+use crate::com::github::javaparser::ast::node_types::NodeWithBlockStmt;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;

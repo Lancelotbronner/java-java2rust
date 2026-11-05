@@ -1,5 +1,5 @@
-use crate::com::github::javaparser::ParserConfiguration::LanguageLevel::POPULAR;
-use crate::com::github::javaparser::UnicodeEscapeProcessingProvider::PositionMapping;
+use crate::com::github::javaparser::parser_configuration::LanguageLevel::POPULAR;
+use crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping;
 use crate::com::github::javaparser::ast::CompilationUnit;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::validator::ProblemReporter;

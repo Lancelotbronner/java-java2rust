@@ -3,7 +3,7 @@ use crate::com::github::javaparser::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
 use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithName;
+use crate::com::github::javaparser::ast::node_types::NodeWithName;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::metamodel::AnnotationExprMetaModel;

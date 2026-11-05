@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::ast::Modifier::Keyword::FINAL;
+use crate::com::github::javaparser::ast::modifier::Keyword::FINAL;
 use crate::com::github::javaparser::ast::Node;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithModifiers;
+use crate::com::github::javaparser::ast::node_types::NodeWithModifiers;
 
 /// A node that can be final.
 pub trait NodeWithFinalModifier: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> {

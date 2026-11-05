@@ -8,7 +8,7 @@ use crate::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
 use crate::com::github::javaparser::ast::body::FieldDeclaration;
 use crate::com::github::javaparser::ast::body::MethodDeclaration;
 use crate::com::github::javaparser::ast::expr::AnnotationExpr;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithAnnotations;
+use crate::com::github::javaparser::ast::node_types::NodeWithAnnotations;
 use java::util::Comparator;
 use java::util::List;
 

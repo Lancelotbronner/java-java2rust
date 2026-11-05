@@ -4,7 +4,7 @@ use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::nodeTypes::SwitchNode;
+use crate::com::github::javaparser::ast::node_types::SwitchNode;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::stmt::SwitchEntry;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;

@@ -18,8 +18,8 @@ use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javapa
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionEnumConstantDeclaration;
 use commons_lang3::org::apache::commons::lang3::StringUtils;
 use commons_lang3::org::apache::commons::lang3::Strings;
-use commons_lang3::org::jspecify::annotations::NonNull;
-use commons_lang3::org::jspecify::annotations::Nullable;
+// use org::jspecify::annotations::NonNull;  // no such package in this run
+// use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util;
 use java::util::stream::Collectors;
 use javaparser_core::com::github::javaparser::utils::PositionUtils::sortByBeginPosition;

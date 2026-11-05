@@ -1,5 +1,5 @@
 use javaparser_core::com::github::javaparser::ParseStart::COMPILATION_UNIT;
-use javaparser_core::com::github::javaparser::ParserConfiguration::LanguageLevel::BLEEDING_EDGE;
+use javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel::BLEEDING_EDGE;
 use javaparser_core::com::github::javaparser::Providers::provider;
 use javaparser_core::com::github::javaparser::JavaParser;
 use javaparser_core::com::github::javaparser::ParserConfiguration;
@@ -14,7 +14,7 @@ use javaparser_core::com::github::javaparser::resolution::model::SymbolReference
 use crate::com::github::javaparser::symbolsolver::cache::GuavaCache;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFacade;
 use crate::com::github::javaparser::symbolsolver::utils::FileUtils;
-use javaparser_core::com::google::common::cache::CacheBuilder;
+// use com::google::common::cache::CacheBuilder;  // no such package in this run
 use java::io::File;
 use java::io::IOException;
 use java::nio::file::DirectoryStream;

@@ -1,7 +1,6 @@
 use javaparser_core::com::github::javaparser::ParserConfiguration;
 use javaparser_core::com::github::javaparser::StaticJavaParser;
 use javaparser_core::com::github::javaparser::ast::expr::Expression;
-use javaparser_core::com::github::javaparser::ast::expr::Name;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
@@ -10,8 +9,9 @@ use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolu
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::ReflectionTypeSolver;
 use javaparser_core::com::github::javaparser::utils::SourceZip;
 use crate::javaparser::SourceZipTypeSolver;
-use commons_lang3::org::apache::commons::io::FilenameUtils;
-use commons_lang3::org::jspecify::annotations::Nullable;
+// use org::apache::commons::io::FilenameUtils;  // no such package in this run
+// use org::jspecify::annotations::NonNull;  // no such package in this run
+// use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::io::File;
 use java::io::IOException;
 use java::nio::file::Files;
@@ -39,21 +39,21 @@ impl JavaTranspiler {
 		self.solvers.add(self.external_type_solver);
 	}
 
-	pub fn locate(&self, name: &mut javaparser_core::com::github::javaparser::ast::expr::name::Name) -> crate::java2rust::rust_package::RustPackage {
-		while true {
-			for r#crate in self.crates {
-				let path: String = name.as_string();
-				let pkg: RustPackage = r#crate.lib.locate(path);
-				if pkg != null {
-					return pkg;
-				}
+	/// /// Finds the generated package a Java package path names, matching {@link RustPackage#id} exactly.
+	/// /// The path has to be the module spelling a run writes its directories in (`nodeTypes`
+	/// /// -> `node_types`, cf. {@link Java2Rust.packageId}): an id is built from the module names on
+	/// /// disk, so the Java spelling never matches a camelCased package. The match stays exact because
+	/// /// a shallow one roots a `use` line at a package the import does not name (cf.
+	/// /// {@link RustImport}); the module a type was printed in sits below its package, which is
+	/// /// what the use line's own type segments name.
+	pub fn locate(&self, package_id: &java::lang::String) -> crate::java2rust::rust_package::RustPackage {
+		for r#crate in self.crates {
+			let pkg: RustPackage = r#crate.lib.locate(package_id);
+			if pkg != null {
+				return pkg;
 			}
-			let qualifier: Optional = name.get_qualifier();
-			if qualifier.isEmpty() {
-				unimplemented!();
-			}
-			name = qualifier.get();
 		}
+		unimplemented!();
 	}
 
 	pub fn add_maven_dependency(&self, maven: &java::lang::String) /* thrown(java.lang.Exception) */ {

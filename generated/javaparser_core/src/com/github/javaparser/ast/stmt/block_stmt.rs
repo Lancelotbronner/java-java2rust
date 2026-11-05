@@ -4,7 +4,7 @@ use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithStatements;
+use crate::com::github::javaparser::ast::node_types::NodeWithStatements;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

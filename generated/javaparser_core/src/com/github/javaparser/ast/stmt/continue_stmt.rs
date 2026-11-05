@@ -3,7 +3,7 @@ use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::expr::SimpleName;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithOptionalLabel;
+use crate::com::github::javaparser::ast::node_types::NodeWithOptionalLabel;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

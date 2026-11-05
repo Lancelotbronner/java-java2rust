@@ -3,7 +3,6 @@ package java2rust;
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.expr.Name;
 import com.github.javaparser.ast.stmt.Statement;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
@@ -13,6 +12,7 @@ import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeS
 import com.github.javaparser.utils.SourceZip;
 import javaparser.SourceZipTypeSolver;
 import org.apache.commons.io.FilenameUtils;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;
@@ -44,19 +44,20 @@ public final class JavaTranspiler {
 		solvers.add(externalTypeSolver);
 	}
 
-	public @Nullable RustPackage locate(Name name) {
-		while (true) {
-			for (RustJar crate : crates) {
-				String path = name.asString();
-				RustPackage pkg = crate.lib.locate(path);
-				if (pkg != null)
-					return pkg;
-			}
-			Optional<Name> qualifier = name.getQualifier();
-			if (qualifier.isEmpty())
-				return null;
-			name = qualifier.get();
+	/// Finds the generated package a Java package path names, matching {@link RustPackage#id} exactly.
+	/// The path has to be the module spelling a run writes its directories in (`nodeTypes`
+	/// -> `node_types`, cf. {@link Java2Rust.packageId}): an id is built from the module names on
+	/// disk, so the Java spelling never matches a camelCased package. The match stays exact because
+	/// a shallow one roots a `use` line at a package the import does not name (cf.
+	/// {@link RustImport}); the module a type was printed in sits below its package, which is
+	/// what the use line's own type segments name.
+	public @Nullable RustPackage locate(@NonNull String packageId) {
+		for (RustJar crate : crates) {
+			RustPackage pkg = crate.lib.locate(packageId);
+			if (pkg != null)
+				return pkg;
 		}
+		return null;
 	}
 
 	public void addMavenDependency(String maven) throws Exception {

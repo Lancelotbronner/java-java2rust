@@ -18,8 +18,8 @@ use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFac
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::JavaParserFactory;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ObjectCreationContext;
 use crate::com::github::javaparser::symbolsolver::logic::AbstractClassDeclaration;
-use javaparser_core::com::google::common::collect::ImmutableList;
-use javaparser_core::com::google::common::collect::Lists;
+// use com::google::common::collect::ImmutableList;  // no such package in this run
+// use com::google::common::collect::Lists;  // no such package in this run
 use java::util;
 use java::util::stream::Collectors;
 

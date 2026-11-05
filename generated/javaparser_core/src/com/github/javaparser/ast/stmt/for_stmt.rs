@@ -6,7 +6,7 @@ use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::expr::BooleanLiteralExpr;
 use crate::com::github::javaparser::ast::expr::Expression;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithBody;
+use crate::com::github::javaparser::ast::node_types::NodeWithBody;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::visitor::CloneVisitor;
 use crate::com::github::javaparser::ast::visitor::GenericVisitor;

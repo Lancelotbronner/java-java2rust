@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::GeneratedJavaParserConstants;
+use crate::com::github::javaparser;
 use crate::com::github::javaparser::utils::LineSeparator;
 
 /// Complements GeneratedJavaParserConstants

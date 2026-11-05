@@ -17,9 +17,9 @@ use java::util::List;
 use java::util::Optional;
 use java::util::Set;
 use java::util::stream::Collectors;
-use javassist::CtClass;
-use javassist::CtField;
-use javassist::bytecode::AccessFlag;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::CtField;  // no such package in this run
+// use javassist::bytecode::AccessFlag;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub trait JavassistEnumDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {

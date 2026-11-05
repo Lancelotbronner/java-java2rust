@@ -15,8 +15,8 @@ use crate::com::github::javaparser::symbolsolver::logic::AbstractTypeDeclaration
 use crate::com::github::javaparser::symbolsolver::resolution::SymbolSolver;
 use java::util;
 use java::util::stream::Collectors;
-use javassist::CtClass;
-use javassist::CtField;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::CtField;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub trait JavassistInterfaceDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {

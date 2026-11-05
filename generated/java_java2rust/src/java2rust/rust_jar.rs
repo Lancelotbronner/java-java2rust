@@ -1,8 +1,8 @@
 use javaparser_core::com::github::javaparser::JavaParser;
 use javaparser_core::com::github::javaparser::StaticJavaParser;
 use javaparser_core::com::github::javaparser::utils::SourceZip;
-use commons_lang3::org::apache::commons::io::FilenameUtils;
-use commons_lang3::org::jspecify::annotations::NonNull;
+// use org::apache::commons::io::FilenameUtils;  // no such package in this run
+// use org::jspecify::annotations::NonNull;  // no such package in this run
 use java::io::IOException;
 use java::nio::file::Files;
 use java::nio::file::Path;

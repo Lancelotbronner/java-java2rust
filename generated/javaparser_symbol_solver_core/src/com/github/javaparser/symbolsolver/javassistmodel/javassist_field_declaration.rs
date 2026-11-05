@@ -5,9 +5,9 @@ use javaparser_core::com::github::javaparser::resolution::declarations::Resolved
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParametrizable;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use java::lang::reflect::Modifier;
-use javassist::CtField;
-use javassist::bytecode::BadBytecode;
-use javassist::bytecode::SignatureAttribute;
+// use javassist::CtField;  // no such package in this run
+// use javassist::bytecode::BadBytecode;  // no such package in this run
+// use javassist::bytecode::SignatureAttribute;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistFieldDeclaration {

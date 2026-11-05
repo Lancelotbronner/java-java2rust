@@ -1,11 +1,11 @@
-use javaparser_core::com::google::common::base::Preconditions::checkNotNull;
+// use com::google::common::base::Preconditions::checkNotNull;  // no such package in this run
 use javaparser_core::com::github::javaparser::resolution::TypeSolver;
 use java::io::File;
 use java::io::IOException;
 use java::nio::file::Path;
 use java::util::ArrayList;
 use java::util::List;
-use commons_lang3::org::checkerframework::checker::nullness::qual::NonNull;
+// use org::checkerframework::checker::nullness::qual::NonNull;  // no such package in this run
 
 /// TypeSolverBuilder was created with the objective of simplifying
 /// the process of creating new type solved. Instead of invoking the

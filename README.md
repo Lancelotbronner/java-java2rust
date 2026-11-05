@@ -31,6 +31,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - *currently no distinction between `>>` and `>>>`*
 - JDK types are left alone: a `java` crate that mirrors the JDK is assumed, so `List` prints as `java::util::List` rather than becoming `Vec`
 - Package and source-file names become Rust module names: sanitized (`package-info.java` -> `package_info`) and escaped where they collide with a Rust keyword (`type` -> `r#type`), while the file on disk keeps the bare name
+- `import` lines are rooted at the module this run printed, package normalized the same way: `import a.barBaz.C;` -> `use crate::a::bar_baz::C;`. An import naming a package no crate in the run contains stays a comment (`// use javassist::CtClass;  // no such package in this run`) and stderr says which package is missing — a `--maven` crate is generated only from a `-sources.jar`, a plain jar just feeds the type solver
 - Java statics become Rust `const`s when their initializer is a compile-time constant; the rest become module-level `static`s, since Rust has no `static` inside `impl`
 - Support for specifying maven dependencies in order to improve analysis
 

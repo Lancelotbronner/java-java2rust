@@ -1,7 +1,7 @@
 use crate::com::github::javaparser::utils::CodeGenerationUtils::f;
 use crate::com::github::javaparser::Problem;
 use crate::com::github::javaparser::TokenRange;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithTokenRange;
+use crate::com::github::javaparser::ast::node_types::NodeWithTokenRange;
 use crate::com::github::javaparser::ast::validator::language_level_validations::UpgradeJavaMessage;
 use java::util::function::Consumer;
 

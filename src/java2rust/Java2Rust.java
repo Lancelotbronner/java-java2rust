@@ -9,6 +9,7 @@ import com.github.javaparser.ast.comments.LineComment;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.Set;
+import java.util.StringJoiner;
 
 public class Java2Rust {
 	/*
@@ -104,7 +105,17 @@ public class Java2Rust {
 		return sb.toString();
 	}
 
-	/// Escapes a name that collides with a Rust keyword by prefixing a raw
+	/// A Java package path in the module spelling of the tree a run writes: every segment goes
+	/// through {@link moduleName}, because that is how the package's directory is named — which is
+	/// what {@link RustPackage#id} joins with dots and {@link JavaTranspiler#locate} matches against.
+	/// Keyword collisions stay unescaped, as in `id` (`mod r#type;` reads `type.rs`).
+	public static String packageId(String javaPath) {
+		StringJoiner segments = new StringJoiner(".");
+		for (String segment : javaPath.split("\\."))
+			segments.add(moduleName(segment));
+		return segments.toString();
+	}
+
 	/// identifier marker (`type` -> `r#type`); other names are returned unchanged.
 	public static String escapeKeyword(String name) {
 		if (RUST_KEYWORDS.contains(name))

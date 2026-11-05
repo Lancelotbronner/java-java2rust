@@ -1,8 +1,8 @@
 use crate::com::github::javaparser::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::TokenRange;
 use crate::com::github::javaparser::ast;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithSimpleName;
-use crate::com::github::javaparser::ast::nodeTypes::modifiers::NodeWithFinalModifier;
+use crate::com::github::javaparser::ast::node_types::NodeWithSimpleName;
+use crate::com::github::javaparser::ast::node_types::modifiers::NodeWithFinalModifier;
 use crate::com::github::javaparser::ast::observer::ObservableProperty;
 use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
 use crate::com::github::javaparser::ast::r#type::Type;

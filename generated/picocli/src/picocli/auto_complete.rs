@@ -14,18 +14,18 @@ use java::util::List;
 use java::util::Map;
 use java::util::Set;
 use java::util::concurrent::Callable;
-use crate::picocli::CommandLine::Command;
-use crate::picocli::CommandLine::HelpCommand;
-use crate::picocli::CommandLine::IExecutionExceptionHandler;
-use crate::picocli::CommandLine::IFactory;
-use crate::picocli::CommandLine::Model::ArgSpec;
-use crate::picocli::CommandLine::Model::CommandSpec;
-use crate::picocli::CommandLine::Model::OptionSpec;
-use crate::picocli::CommandLine::Model::PositionalParamSpec;
-use crate::picocli::CommandLine::Option;
-use crate::picocli::CommandLine::Parameters;
-use crate::picocli::CommandLine::ParseResult;
-use crate::picocli::CommandLine::Spec;
+use crate::picocli::command_line::Command;
+use crate::picocli::command_line::HelpCommand;
+use crate::picocli::command_line::IExecutionExceptionHandler;
+use crate::picocli::command_line::IFactory;
+// use picocli::CommandLine::Model::ArgSpec;  // no such package in this run
+// use picocli::CommandLine::Model::CommandSpec;  // no such package in this run
+// use picocli::CommandLine::Model::OptionSpec;  // no such package in this run
+// use picocli::CommandLine::Model::PositionalParamSpec;  // no such package in this run
+use crate::picocli::command_line::Option;
+use crate::picocli::command_line::Parameters;
+use crate::picocli::command_line::ParseResult;
+use crate::picocli::command_line::Spec;
 
 /// Stand-alone tool that generates bash auto-complete scripts for picocli-based command line applications.
 pub struct AutoComplete;

@@ -14,9 +14,9 @@ use java::util;
 use java::util::jar::JarEntry;
 use java::util::jar::JarFile;
 use java::util::stream::Stream;
-use javassist::ClassPool;
-use javassist::CtClass;
-use javassist::NotFoundException;
+// use javassist::ClassPool;  // no such package in this run
+// use javassist::CtClass;  // no such package in this run
+// use javassist::NotFoundException;  // no such package in this run
 
 /// Will let the symbol solver look inside a jar file while solving types.
 /// @author Federico Tomassetti

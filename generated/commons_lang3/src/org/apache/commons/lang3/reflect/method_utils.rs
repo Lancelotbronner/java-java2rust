@@ -20,7 +20,7 @@ use java::util::stream::Collectors;
 use java::util::stream::Stream;
 use crate::org::apache::commons::lang3::ArrayUtils;
 use crate::org::apache::commons::lang3::ClassUtils;
-use crate::org::apache::commons::lang3::ClassUtils::Interfaces;
+use crate::org::apache::commons::lang3::class_utils::Interfaces;
 use crate::org::apache::commons::lang3::Validate;
 use crate::org::apache::commons::lang3::stream::LangCollectors;
 use crate::org::apache::commons::lang3::stream::Streams;

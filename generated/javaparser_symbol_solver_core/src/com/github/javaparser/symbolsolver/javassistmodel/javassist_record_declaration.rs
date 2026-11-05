@@ -19,8 +19,8 @@ use java::util::ArrayList;
 use java::util::List;
 use java::util::Optional;
 use java::util::Set;
-use javassist::CtClass;
-use javassist::CtField;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::CtField;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub trait JavassistRecordDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {

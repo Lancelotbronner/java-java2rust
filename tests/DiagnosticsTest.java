@@ -37,6 +37,27 @@ public class DiagnosticsTest {
 					persisted.contains(line),
 					"stderr output not persisted in stderr.log: " + line);
 	}
+	// {@link JavaTranspiler.locate} walks up the qualifier chain, so an import of a package this
+	// run never generated still matches a shallow package of the crate being printed: the use line
+	// has to stay a comment — its module path is not on disk — and stderr has to name the package
+	// that is missing.
+	@Test
+	public void useOfAPackageThisRunNeverGeneratedIsReported() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("use_src");
+		String log =
+			logOf(
+				source,
+				"package a;\n\nimport a.bogus.C;\n\npublic class A { }\n",
+				new ByteArrayOutputStream());
+		assertTrue(
+			log.contains("no package a.bogus in this run"),
+			"expected the missing package in " + log);
+		String printed =
+			Files.readString(source.resolve("out/use_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("// use a::bogus::C;  // no such package in this run"),
+			"expected the use line to stay a comment");
+	}
 
 	/// Writes `java` to `<source>/src/a/A.java` and runs the whole pipeline over
 	/// it, returning the log written into `stderr.log` beside the generated crates

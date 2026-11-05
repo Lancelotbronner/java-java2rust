@@ -6,7 +6,7 @@ use javaparser_core::com::github::javaparser::resolution::declarations::Resolved
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use java::util::List;
-use javassist::CtConstructor;
+// use javassist::CtConstructor;  // no such package in this run
 
 /// @author Fred Lefévère-Laoide
 pub struct JavassistConstructorDeclaration {

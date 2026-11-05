@@ -14,11 +14,11 @@ use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::Con
 use java::util;
 use java::util::function::Predicate;
 use java::util::stream::Collectors;
-use javassist::CtBehavior;
-use javassist::CtClass;
-use javassist::CtMethod;
-use javassist::Modifier;
-use javassist::bytecode;
+// use javassist::CtBehavior;  // no such package in this run
+// use javassist::CtClass;  // no such package in this run
+// use javassist::CtMethod;  // no such package in this run
+// use javassist::Modifier;  // no such package in this run
+// use javassist::bytecode;  // no such package in this run
 
 /// @author Federico Tomassetti
 struct JavassistUtils;

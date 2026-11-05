@@ -17,8 +17,8 @@ use crate::com::github::javaparser::symbolsolver::resolution::SymbolSolver;
 use java::util::List;
 use java::util::Optional;
 use java::util::Set;
-use javassist::CtClass;
-use javassist::CtField;
+// use javassist::CtClass;  // no such package in this run
+// use javassist::CtField;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub trait JavassistClassDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration {

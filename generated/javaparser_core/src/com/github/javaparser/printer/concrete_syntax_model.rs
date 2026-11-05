@@ -1,10 +1,10 @@
-use crate::com::github::javaparser::GeneratedJavaParserConstants;
-use crate::com::github::javaparser::ast::observer::ObservableProperty;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmConditional::Condition::FLAG;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmConditional::Condition::IS_EMPTY;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmConditional::Condition::IS_NOT_EMPTY;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmConditional::Condition::IS_PRESENT;
-use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
+use crate::com::github::javaparser;
+use crate::com::github::javaparser::ast::observer;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition::FLAG;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition::IS_EMPTY;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition::IS_NOT_EMPTY;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition::IS_PRESENT;
+use crate::com::github::javaparser::printer::concretesyntaxmodel;
 use crate::com::github::javaparser::GeneratedJavaParserConstants;
 use crate::com::github::javaparser::ast;
 use crate::com::github::javaparser::ast::body;

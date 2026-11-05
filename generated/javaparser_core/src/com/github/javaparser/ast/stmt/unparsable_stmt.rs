@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::ast::Node::Parsedness::UNPARSABLE;
+use crate::com::github::javaparser::ast::node::Parsedness::UNPARSABLE;
 use crate::com::github::javaparser::TokenRange;
 use crate::com::github::javaparser::ast::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::Generated;

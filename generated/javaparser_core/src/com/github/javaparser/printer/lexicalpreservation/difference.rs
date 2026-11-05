@@ -2,19 +2,19 @@ use crate::com::github::javaparser::GeneratedJavaParserConstants::LBRACE;
 use crate::com::github::javaparser::GeneratedJavaParserConstants::RBRACE;
 use crate::com::github::javaparser::GeneratedJavaParserConstants;
 use crate::com::github::javaparser::JavaToken;
-use crate::com::github::javaparser::JavaToken::Kind;
+use crate::com::github::javaparser::java_token::Kind;
 use crate::com::github::javaparser::TokenTypes;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::comments::Comment;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithTypeArguments;
+use crate::com::github::javaparser::ast::node_types::NodeWithTypeArguments;
 use crate::com::github::javaparser::ast::r#type::ArrayType;
 use crate::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
 use crate::com::github::javaparser::ast::r#type::Type;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmElement;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmIndent;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::CsmUnindent;
-use crate::com::github::javaparser::printer::lexicalpreservation::LexicalDifferenceCalculator::CsmChild;
+use crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CsmChild;
 use java::util;
 
 /// A Difference should give me a sequence of elements I should find (to indicate the context) followed by a list of elements

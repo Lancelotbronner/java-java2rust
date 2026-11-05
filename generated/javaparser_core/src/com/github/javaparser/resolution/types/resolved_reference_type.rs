@@ -4,7 +4,7 @@ use crate::com::github::javaparser::resolution::declarations::ResolvedFieldDecla
 use crate::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
 use crate::com::github::javaparser::resolution::declarations::ResolvedReferenceTypeDeclaration;
 use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration;
-use crate::com::github::javaparser::resolution::declarations::ResolvedTypeParameterDeclaration::Bound;
+use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound;
 use crate::com::github::javaparser::resolution::model::typesystem::LazyType;
 use crate::com::github::javaparser::resolution::types::parametrization::ResolvedTypeParameterValueProvider;
 use crate::com::github::javaparser::resolution::types::parametrization::ResolvedTypeParametersMap;

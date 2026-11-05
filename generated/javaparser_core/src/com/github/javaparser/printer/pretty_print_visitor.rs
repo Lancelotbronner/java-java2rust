@@ -1,6 +1,6 @@
-use crate::com::github::javaparser::ast::Node::Parsedness::UNPARSABLE;
+use crate::com::github::javaparser::ast::node::Parsedness::UNPARSABLE;
 use crate::com::github::javaparser::utils::PositionUtils::sortByBeginPosition;
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::utils;
 use java::util::Comparator::comparingInt;
 use java::util::stream::Collectors::joining;
 use crate::com::github::javaparser::ast;
@@ -8,7 +8,7 @@ use crate::com::github::javaparser::ast::body;
 use crate::com::github::javaparser::ast::comments;
 use crate::com::github::javaparser::ast::expr;
 use crate::com::github::javaparser::ast::modules;
-use crate::com::github::javaparser::ast::nodeTypes;
+use crate::com::github::javaparser::ast::node_types;
 use crate::com::github::javaparser::ast::stmt;
 use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::ast::visitor::Visitable;

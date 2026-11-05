@@ -9,7 +9,7 @@ use java::util::ArrayList;
 use java::util::List;
 use java::util::Objects;
 use java::util::Optional;
-use javassist::bytecode::SignatureAttribute;
+// use javassist::bytecode::SignatureAttribute;  // no such package in this run
 
 /// @author Federico Tomassetti
 pub struct JavassistTypeParameter {

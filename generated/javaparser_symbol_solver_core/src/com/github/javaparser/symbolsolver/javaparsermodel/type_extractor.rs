@@ -1,6 +1,6 @@
 use javaparser_core::com::github::javaparser::ast::expr::Expression::EXCLUDE_ENCLOSED_EXPR;
 use javaparser_core::com::github::javaparser::ast::expr::Expression::IS_NOT_ENCLOSED_EXPR;
-use javaparser_core::com::github::javaparser::ast::stmt::SwitchEntry::Type::THROWS_STATEMENT;
+use javaparser_core::com::github::javaparser::ast::stmt::switch_entry::Type::THROWS_STATEMENT;
 use javaparser_core::com::github::javaparser::resolution::Navigator::demandParentNode;
 use javaparser_core::com::github::javaparser::ast::CompilationUnit;
 use javaparser_core::com::github::javaparser::ast::Node;
@@ -37,7 +37,7 @@ use crate::com::github::javaparser::symbolsolver::resolution::typeinference::Lea
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::TypeHelper;
 use javaparser_core::com::github::javaparser::utils::Log;
 use javaparser_core::com::github::javaparser::utils::Pair;
-use javaparser_core::com::google::common::collect::ImmutableList;
+// use com::google::common::collect::ImmutableList;  // no such package in this run
 use java::util::List;
 use java::util::Objects;
 use java::util::Optional;

@@ -2,7 +2,7 @@ use crate::com::github::javaparser::ParserConfiguration;
 use crate::com::github::javaparser::ast::Node;
 use crate::com::github::javaparser::ast::NodeList;
 use crate::com::github::javaparser::ast::expr::VariableDeclarationExpr;
-use crate::com::github::javaparser::ast::nodeTypes::NodeWithTypeArguments;
+use crate::com::github::javaparser::ast::node_types::NodeWithTypeArguments;
 use crate::com::github::javaparser::ast::stmt::ForEachStmt;
 use crate::com::github::javaparser::ast::r#type::PrimitiveType;
 use crate::com::github::javaparser::ast::r#type::Type;

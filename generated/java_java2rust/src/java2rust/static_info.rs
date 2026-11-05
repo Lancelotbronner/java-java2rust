@@ -9,8 +9,8 @@ use javaparser_core::com::github::javaparser::ast::expr::NameExpr;
 use javaparser_core::com::github::javaparser::ast::expr::UnaryExpr;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedFieldDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedValueDeclaration;
-use commons_lang3::org::jspecify::annotations::NonNull;
-use commons_lang3::org::jspecify::annotations::Nullable;
+// use org::jspecify::annotations::NonNull;  // no such package in this run
+// use org::jspecify::annotations::Nullable;  // no such package in this run
 
 /// /// A static field, stored on its {@link VariableDeclarator} node.
 pub struct StaticInfo {

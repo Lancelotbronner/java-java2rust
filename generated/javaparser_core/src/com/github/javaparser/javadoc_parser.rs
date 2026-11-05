@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::Utils;
+use crate::com::github::javaparser::utils;
 use crate::com::github::javaparser::ast::comments::JavadocComment;
 use crate::com::github::javaparser::javadoc::Javadoc;
 use crate::com::github::javaparser::javadoc::JavadocBlockTag;

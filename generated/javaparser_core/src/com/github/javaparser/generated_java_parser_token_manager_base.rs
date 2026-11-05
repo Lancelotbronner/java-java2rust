@@ -1,6 +1,6 @@
 use crate::com::github::javaparser::ast::comments;
 use java::util::ArrayDeque;
-use crate::com::github::javaparser::GeneratedJavaParserConstants;
+use crate::com::github::javaparser;
 
 /// Base class for {@link com.github.javaparser.GeneratedJavaParserTokenManager}
 struct GeneratedJavaParserTokenManagerBase;

@@ -30,15 +30,15 @@ use crate::com::github::javaparser::ast::stmt;
 use crate::com::github::javaparser::ast::r#type;
 use crate::com::github::javaparser::utils;
 use crate::com::github::javaparser::JavaToken::INVALID;
-use crate::com::github::javaparser::ast::Node::Parsedness::UNPARSABLE;
-use crate::com::github::javaparser::utils::Utils;
-use crate::com::github::javaparser::ast::NodeList;
-use crate::com::github::javaparser::GeneratedJavaParser;
-use crate::com::github::javaparser::Range;
-use crate::com::github::javaparser::Position;
-use crate::com::github::javaparser::ast::r#type::ArrayType;
-use crate::com::github::javaparser::GeneratedJavaParserTokenManagerBase;
-use crate::com::github::javaparser::ast::stmt::SwitchEntry::Type;
+use crate::com::github::javaparser::ast::node::Parsedness::UNPARSABLE;
+use crate::com::github::javaparser::utils;
+use crate::com::github::javaparser::ast;
+use crate::com::github::javaparser;
+use crate::com::github::javaparser;
+use crate::com::github::javaparser;
+use crate::com::github::javaparser::ast::r#type;
+use crate::com::github::javaparser;
+use crate::com::github::javaparser::ast::stmt::switch_entry;
 
 /// Token Manager.
 pub struct GeneratedJavaParserTokenManager {

@@ -3,7 +3,7 @@ use javaparser_core::com::github::javaparser::ast::body::ConstructorDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::MethodDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::LambdaExpr;
 use javaparser_core::com::github::javaparser::ast::expr::TypePatternExpr;
-use javaparser_core::com::github::javaparser::ast::nodeTypes::NodeWithStatements;
+use javaparser_core::com::github::javaparser::ast::node_types::NodeWithStatements;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
 use javaparser_core::com::github::javaparser::resolution::Context;
 use javaparser_core::com::github::javaparser::resolution::SymbolDeclarator;

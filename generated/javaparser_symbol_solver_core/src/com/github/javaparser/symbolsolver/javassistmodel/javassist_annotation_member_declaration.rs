@@ -8,11 +8,11 @@ use javaparser_core::com::github::javaparser::resolution::types::ResolvedType;
 use java::util::HashMap;
 use java::util::Map;
 use java::util::function::Function;
-use javassist::CtMethod;
-use javassist::bytecode::AnnotationDefaultAttribute;
-use javassist::bytecode::BadBytecode;
-use javassist::bytecode::SignatureAttribute;
-use javassist::bytecode::annotation;
+// use javassist::CtMethod;  // no such package in this run
+// use javassist::bytecode::AnnotationDefaultAttribute;  // no such package in this run
+// use javassist::bytecode::BadBytecode;  // no such package in this run
+// use javassist::bytecode::SignatureAttribute;  // no such package in this run
+// use javassist::bytecode::annotation;  // no such package in this run
 
 /// @author Malte Skoruppa
 pub struct JavassistAnnotationMemberDeclaration {

@@ -1,4 +1,4 @@
-use crate::com::github::javaparser::utils::CodeGenerationUtils;
+use crate::com::github::javaparser::utils;
 use crate::com::github::javaparser::utils::Utils::assertNotNull;
 use java::nio::file::FileVisitResult;
 use crate::com::github::javaparser::JavaParser;

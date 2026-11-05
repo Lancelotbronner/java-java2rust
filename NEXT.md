@@ -32,18 +32,20 @@ no entry at all. Measured blockers on the current corpus:
 - Closing delegation made this more visible, not less: 879 `<Name>::new(args)` calls now sit inside bodies that never bind
   `self`, and a call to a `new` a struct does not declare is `error[E0599]: no associated function or constant named
   `new` found for struct `A`` (measured against `A::new(5);`).
-## Bug: `use` rooted at a crate that `generated` does not contain
+## Bug: a live `use` line names its type one module too high
 
-47 `use javassist::` lines (18 files), 3 `use javax::xml::stream::`, 24 `use commons_lang3::org::jspecify::annotations::…` —
-those jars were registered for **solving** only, so no crate was generated, yet the import is still emitted.
-
-- `generated/javaparser_symbol_solver_core/src/com/github/javaparser/symbolsolver/utils/javassist_module_helper.rs:5`: `use javassist::CtClass;`
-- `generated/javaparser_core/src/com/github/javaparser/printer/xml_printer.rs:12`: `use javax::xml::stream::XMLOutputFactory;`
-- `generated/java_java2rust/src/java2rust/rust_package.rs:10`: `use commons_lang3::org::jspecify::annotations::NonNull;`
-
-Suspected site: `src/java2rust/RustImport.java` (path built at line 22, printed as `use %s;` at line 35) — nothing
-checks that the crate exists. stderr.log: partly — `GuavaCache.java:47:5: 'com.google.common.cache.Cache' is unknown
-to the symbol solver`.
+The crate root is right, but 3,616 of the 5,130 live `use` lines in `generated/` still name a type at the **package**
+level while the type is printed in the per-**file** module beneath it:
+`generated/javaparser_core/src/com/github/javaparser/ast/body/variable_declarator.rs:1` transpiled
+`import com.github.javaparser.ast.body.VariableDeclarator;` into `use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;`, whereas the struct is declared in
+`src/com/github/javaparser/ast/body/variable_declarator.rs` — a run makes a `RustPackage` for every directory level
+**and** every `.java` file (`JavaTranspiler.addSubItem`, `RustJar.sources`), and `RustPackage.generate` writes a
+`mod.rs` that holds only `pub mod ™;` lines (38 `mod.rs` among that crate's 627 `.rs`), so nothing re-exports the
+type at package level. The type segment has to become the file module: `ast::body::variable_declarator::VariableDeclarator`,
+which means asking where the type's `RustItem` actually lives instead of echoing the import's segments — the same
+ownership `NameRegistry`'s registered path already knows, and what a body needs to print to agree with the import.
+The other live lines split as measured: 1,219 are on-demand imports of a module (`use crate::com::github::javaparser::ast;`) and
+74 really do name a type in the module they point at; 104 lines in 49 files are comments (the unresolved-import case, closed).
 
 ## Bug: An array creation in expression position prints a declaration fragment
 
@@ -256,4 +258,25 @@ to the shape rustc treats as the intended one.
 - The delegation fix needed **two** corpus runs to read at all: `stderr.log` 1,333 → 1,348 on the change, then 1,341 from
   the identical build. Re-run the same build before attributing any log movement to the change — the ambiguous-overload
   family alone moves ±15 between launches (see the drift table in `STDERR.md`).
+
+- `locate` matching **file** modules is the trap behind this fix: a crate built from `src/org/other/Helper.java` holds a
+  `RustPackage` with id `org.other` (the directory) **and** one with id `org.other.helper` (the file). The old
+  qualifier walk queried the import's full name first, hit `helper`, and its `found.id.equals(head)` gate then rejected
+  the match — turning four green pins into comments. An exact-id lookup has no walk to get wrong and needs no gate; the
+  file module is *supposed* to be reachable, it is where the type lives (the NEXT item above).
+- `RustImport.analyze` assumes every segment below the package is part of the package, so a nested-class import asks for
+  a package that does not exist: `import picocli.CommandLine.Model.CommandPoint;` queries `picocli.command_line.model`
+  and is commented out although that crate **is** generated — 12 of the 103 `no package …` diagnostics are that shape.
+  Cutting the query at the first PascalCase segment is the same split the corpus checker below uses, and the same one the
+  NEXT item needs.
+- A `--maven` coordinate with **no** `-sources.jar` is registered in the type solver only, so its types resolve during
+  analysis and never generate a crate: `javassist`, `org.jspecify.annotations`, `com.google.common.*`,
+  `org.apache.commons.io`, `org.checkerframework…`. 103 `no package …` diagnostics are what that gap prints; whether
+  such roots should be assumed external crates (D-JDK's answer for `java`) or stay comments is the open design question.
+- A corpus `use` checker has three ways to lie: unescape `r#type` → `type` before matching a segment against a directory
+  name, stop the path at the first PascalCase segment (a static import's trailing member —
+  `use …::utils::Utils::isNullOrEmpty;` — is a member, not a module), and remember a file module is `<pkg>/<file>.rs`,
+  not `<pkg>/<file>/mod.rs`. Getting those wrong reported **5,130** dangling lines on a tree where 0 exist; the same
+  checker, fixed, reported 220 before the change and 0 after.
+
 
